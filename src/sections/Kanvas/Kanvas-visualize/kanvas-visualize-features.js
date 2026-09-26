@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import { Row, Col } from "../../../reusecore/Layout";
 import PerformanceMetrics from "./images/performance-metrics-bars.svg";
@@ -14,9 +14,9 @@ import InteractiveTerminal from "./images/interactive-terminal.svg";
 import InteractiveTerminalCode from "./images/interactive-terminal-code.svg";
 import LogStream from "./images/log-stream.svg";
 import LogStreamSearch from "./images/log-stream-search.svg";
-import { useState } from "react";
 import { useStyledDarkMode } from "../../../theme/app/useStyledDarkMode";
 import DocsIcon from "../../Pricing/icons/docs.js";
+import { observeFeatureCards } from "./observe-feature-cards";
 
 const VisualizerFeaturesWrapper = styled.div`
   display: flex;
@@ -126,6 +126,32 @@ const VisualizerFeaturesWrapper = styled.div`
     }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .project__block__inner,
+    .project__block__inner p,
+    .feature-image .secondary-image,
+    .feature-image .secondary-image-visible,
+    .feature-image .meter-visible {
+      transition: none;
+    }
+
+    .feature-image .secondary-image,
+    .feature-image .secondary-image-visible,
+    .feature-image .meter-visible {
+      opacity: 1;
+    }
+
+    .feature-image svg.secondary-image,
+    .feature-image svg.meter-visible {
+      transform: rotateZ(200deg);
+    }
+  }
+
+  a:focus-visible {
+    outline: 2px solid ${(props) => props.theme.secondaryColor};
+    outline-offset: 4px;
+  }
+
   .docs-icon-wrapper {
     position: absolute;
     top: 16px;
@@ -134,11 +160,19 @@ const VisualizerFeaturesWrapper = styled.div`
   }
 `;
 
-const KanvasisualizerFeatures = () => {
+const KanvasVisualizerFeatures = () => {
   const [isHovered, setisHovered] = useState(false);
   const [hoveredFeature, sethoveredFeature] = useState("");
 
+  const [inViewFeatures, setInViewFeatures] = useState(() => new Set());
+  const [focusedFeature, setFocusedFeature] = useState("");
+  const cardRefs = useRef([]);
   const { isDark } = useStyledDarkMode();
+
+  useEffect(() => observeFeatureCards(cardRefs.current, setInViewFeatures), []);
+
+  const isFeatureActive = (id) =>
+    hoveredFeature === id || focusedFeature === id || inViewFeatures.has(id);
 
   const handleMouseOver = (num) => {
     setisHovered(true);
@@ -151,7 +185,15 @@ const KanvasisualizerFeatures = () => {
   };
 
   return (
-    <VisualizerFeaturesWrapper>
+    <VisualizerFeaturesWrapper
+      onFocus={(event) => {
+        const card = event.target.querySelector("[data-feature-id]");
+        if (card) setFocusedFeature(card.getAttribute("data-feature-id"));
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocusedFeature("");
+      }}
+    >
       <Row>
         <div className="project__block__wrap">
           <Col $sm={12} $md={6} $lg={4}>
@@ -164,13 +206,19 @@ const KanvasisualizerFeatures = () => {
               }}
             >
               <div
+                ref={(el) => {
+                  cardRefs.current[0] = el;
+                }}
+                data-feature-id="Feature1"
                 className={
                   isHovered && hoveredFeature != "Feature1"
                     ? "project__block__inner darken"
                     : "project__block__inner"
                 }
-                onMouseOver={() => handleMouseOver(1)}
-                onMouseOut={handleMouseOut}
+                onPointerEnter={(event) => {
+                  if (event.pointerType !== "touch") handleMouseOver(1);
+                }}
+                onPointerLeave={handleMouseOut}
               >
                 <div className="docs-icon-wrapper">
                   <DocsIcon />
@@ -185,7 +233,7 @@ const KanvasisualizerFeatures = () => {
                     src={ApplicationImportArrows}
                     alt=""
                     className={
-                      hoveredFeature == "Feature1"
+                      isFeatureActive("Feature1")
                         ? "secondary-image-visible"
                         : "secondary-image"
                     }
@@ -209,13 +257,19 @@ const KanvasisualizerFeatures = () => {
               }}
             >
               <div
+                ref={(el) => {
+                  cardRefs.current[1] = el;
+                }}
+                data-feature-id="Feature2"
                 className={
                   isHovered && hoveredFeature != "Feature2"
                     ? "project__block__inner darken"
                     : "project__block__inner"
                 }
-                onMouseOver={() => handleMouseOver(2)}
-                onMouseOut={handleMouseOut}
+                onPointerEnter={(event) => {
+                  if (event.pointerType !== "touch") handleMouseOver(2);
+                }}
+                onPointerLeave={handleMouseOut}
               >
                 <div className="docs-icon-wrapper">
                   <DocsIcon />
@@ -230,7 +284,7 @@ const KanvasisualizerFeatures = () => {
                     src={PerformanceMetricsGraph}
                     alt=""
                     className={
-                      hoveredFeature == "Feature2"
+                      isFeatureActive("Feature2")
                         ? "secondary-image-visible"
                         : "secondary-image"
                     }
@@ -254,13 +308,19 @@ const KanvasisualizerFeatures = () => {
               }}
             >
               <div
+                ref={(el) => {
+                  cardRefs.current[2] = el;
+                }}
+                data-feature-id="Feature3"
                 className={
                   isHovered && hoveredFeature != "Feature3"
                     ? "project__block__inner darken"
                     : "project__block__inner"
                 }
-                onMouseOver={() => handleMouseOver(3)}
-                onMouseOut={handleMouseOut}
+                onPointerEnter={(event) => {
+                  if (event.pointerType !== "touch") handleMouseOver(3);
+                }}
+                onPointerLeave={handleMouseOut}
               >
                 <div className="docs-icon-wrapper">
                   <DocsIcon />
@@ -275,7 +335,7 @@ const KanvasisualizerFeatures = () => {
                     src={InteractiveTerminalCode}
                     alt=""
                     className={
-                      hoveredFeature == "Feature3"
+                      isFeatureActive("Feature3")
                         ? "secondary-image-visible"
                         : "secondary-image"
                     }
@@ -297,13 +357,19 @@ const KanvasisualizerFeatures = () => {
               }}
             >
               <div
+                ref={(el) => {
+                  cardRefs.current[3] = el;
+                }}
+                data-feature-id="Feature4"
                 className={
                   isHovered && hoveredFeature != "Feature4"
                     ? "project__block__inner darken"
                     : "project__block__inner"
                 }
-                onMouseOver={() => handleMouseOver(4)}
-                onMouseOut={handleMouseOut}
+                onPointerEnter={(event) => {
+                  if (event.pointerType !== "touch") handleMouseOver(4);
+                }}
+                onPointerLeave={handleMouseOut}
               >
                 <div className="docs-icon-wrapper">
                   <DocsIcon />
@@ -318,7 +384,7 @@ const KanvasisualizerFeatures = () => {
                     src={TimelineDVR}
                     alt=""
                     className={
-                      hoveredFeature == "Feature4"
+                      isFeatureActive("Feature4")
                         ? "secondary-image-visible"
                         : "secondary-image"
                     }
@@ -343,13 +409,19 @@ const KanvasisualizerFeatures = () => {
               }}
             >
               <div
+                ref={(el) => {
+                  cardRefs.current[4] = el;
+                }}
+                data-feature-id="Feature5"
                 className={
                   isHovered && hoveredFeature != "Feature5"
                     ? "project__block__inner darken"
                     : "project__block__inner"
                 }
-                onMouseOver={() => handleMouseOver(5)}
-                onMouseOut={handleMouseOut}
+                onPointerEnter={(event) => {
+                  if (event.pointerType !== "touch") handleMouseOver(5);
+                }}
+                onPointerLeave={handleMouseOut}
               >
                 <div className="docs-icon-wrapper">
                   <DocsIcon />
@@ -367,7 +439,7 @@ const KanvasisualizerFeatures = () => {
                   <ServicePerformanceMeter
                     alt=""
                     className={
-                      hoveredFeature == "Feature5"
+                      isFeatureActive("Feature5")
                         ? "meter-visible"
                         : "secondary-image"
                     }
@@ -398,13 +470,19 @@ const KanvasisualizerFeatures = () => {
               }}
             >
               <div
+                ref={(el) => {
+                  cardRefs.current[5] = el;
+                }}
+                data-feature-id="Feature6"
                 className={
                   isHovered && hoveredFeature != "Feature6"
                     ? "project__block__inner darken"
                     : "project__block__inner"
                 }
-                onMouseOver={() => handleMouseOver(6)}
-                onMouseOut={handleMouseOut}
+                onPointerEnter={(event) => {
+                  if (event.pointerType !== "touch") handleMouseOver(6);
+                }}
+                onPointerLeave={handleMouseOut}
               >
                 <div className="docs-icon-wrapper">
                   <DocsIcon />
@@ -419,7 +497,7 @@ const KanvasisualizerFeatures = () => {
                     src={LogStreamSearch}
                     alt=""
                     className={
-                      hoveredFeature == "Feature6"
+                      isFeatureActive("Feature6")
                         ? "secondary-image-visible"
                         : "secondary-image"
                     }
@@ -438,4 +516,4 @@ const KanvasisualizerFeatures = () => {
     </VisualizerFeaturesWrapper>
   );
 };
-export default KanvasisualizerFeatures;
+export default KanvasVisualizerFeatures;
