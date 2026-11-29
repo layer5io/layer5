@@ -371,6 +371,13 @@ export function recordImports(text) {
   return imports;
 }
 
+// /static/... paths live in the repository-root static/ directory. Resolve them
+// against the repo root (derived from this file's location), never against
+// process.cwd(): the tooling runs from hugo/ in CI and in the documented
+// invocation (node scripts/migrate-mdx.mjs ...), where a bare path.resolve
+// would look for hugo/static/... and wrongly report the asset unresolvable.
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+
 export function checkAssetResolvable(importPath, ctx = {}) {
   if (ctx.dir) {
     if (ctx.renames) {
@@ -381,18 +388,18 @@ export function checkAssetResolvable(importPath, ctx = {}) {
       }
     }
     const target = importPath.startsWith('/static/')
-      ? path.resolve(importPath.slice(1))
+      ? path.resolve(REPO_ROOT, importPath.slice(1))
       : importPath.startsWith('/')
-        ? path.resolve('static', importPath.slice(1))
+        ? path.resolve(REPO_ROOT, 'static', importPath.slice(1))
         : path.resolve(ctx.dir, importPath);
     return fs.existsSync(target);
   }
   if (ctx.file) {
     const docDir = path.dirname(ctx.file);
     const target = importPath.startsWith('/static/')
-      ? path.resolve(importPath.slice(1))
+      ? path.resolve(REPO_ROOT, importPath.slice(1))
       : importPath.startsWith('/')
-        ? path.resolve('static', importPath.slice(1))
+        ? path.resolve(REPO_ROOT, 'static', importPath.slice(1))
         : path.resolve('src/collections', docDir, importPath);
     if (fs.existsSync(target)) return true;
   }
