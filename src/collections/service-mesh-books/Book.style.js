@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const BookWrapper = styled.div`
   .book {
-    float: none !important;
+    float: none;
     padding: 20px;
     text-align: center;
     @media only screen and (max-width: 568px) {
