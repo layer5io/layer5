@@ -74,6 +74,7 @@ export const ProfileCardWrapper = styled.div`
 
         .meshmate {
             position: absolute;
+            z-index: 2;
             text-align: center;
             padding: 5px;
             border-radius: 100%;
