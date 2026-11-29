@@ -2038,3 +2038,30 @@ test('own-bundle root-relative img src rewrites to ./localName and respects sist
   const sistentOut = fs.readFileSync(path.join(dest, 'sistent/comp/index.md'), 'utf8');
   assert.match(sistentOut, /<img src="\/sistent\/comp\/pic\.png" alt="sistent" \/>/);
 });
+
+test('normalizes /static/ prefix on imported and literal links/assets and respects sistent exclusion', () => {
+  const src = tree({
+    'programs/hack/index.mdx': [
+      '---',
+      'title: "Hack"',
+      '---',
+      'import slides from "/static/events/2022/hacktoberfest-2022/hacktoberfest-prep-easing-into-cncf-open-source-projects.pdf";',
+      '',
+      '<Link to={slides}>Slides</Link>',
+      '<a href="/static/case-studies/report.pdf">Report</a>',
+      '<Button url="/static/brand/brand-guide.pdf" title="Guide" />',
+      '[Brand](/static/brand/bookmarks.pdf)',
+    ].join('\n'),
+    'sistent/comp/index.mdx': '---\ntitle: "Sistent"\n---\n<img src="/static/images/avatar/2.jpg" />\n',
+  });
+  const dest = outDir();
+  const r = migrate({ src, dest });
+  assert.deepEqual(r.warnings.filter((w) => w.file.startsWith('programs')), []);
+  const progOut = fs.readFileSync(path.join(dest, 'programs/hack/index.md'), 'utf8');
+  assert.match(progOut, /\[Slides\]\(\/events\/2022\/hacktoberfest-2022\/hacktoberfest-prep-easing-into-cncf-open-source-projects\.pdf\)/);
+  assert.match(progOut, /<a href="\/case-studies\/report\.pdf">Report<\/a>/);
+  assert.match(progOut, /\{\{< button url="\/brand\/brand-guide\.pdf" text="Guide" >\}\}/);
+  assert.match(progOut, /\[Brand\]\(\/brand\/bookmarks\.pdf\)/);
+  const sistentOut = fs.readFileSync(path.join(dest, 'sistent/comp/index.md'), 'utf8');
+  assert.match(sistentOut, /src="\/static\/images\/avatar\/2\.jpg"/);
+});
