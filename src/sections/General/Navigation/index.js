@@ -3,6 +3,7 @@ import { graphql, useStaticQuery } from "gatsby";
 import { Link } from "gatsby";
 import { FaBars } from "@react-icons/all-files/fa/FaBars";
 import { IoMdClose } from "@react-icons/all-files/io/IoMdClose";
+import { IoIosArrowDown } from "@react-icons/all-files/io/IoIosArrowDown";
 import Button from "../../../reusecore/Button";
 import { Container } from "../../../reusecore/Layout";
 import { useStyledDarkMode } from "../../../theme/app/useStyledDarkMode";
@@ -197,6 +198,7 @@ const Navigation = () => {
   const [expand, setExpand] = useState(false);
   const [scroll, setScroll] = useState(false);
   const [dropDown, setDropDown] = useState(false);
+  const [openMobileMenu, setOpenMobileMenu] = useState(null);
   const themeToggler = () => toggleDark();
   const [userData, setUserData] = useState(null);
   const dropDownRef = useRef();
@@ -289,6 +291,11 @@ const Navigation = () => {
 
   const closeDropDown = () => {
     dropDownRef.current.classList.remove("expand");
+    setOpenMobileMenu(null);
+  };
+
+  const toggleMobileSubMenu = (index) => {
+    setOpenMobileMenu((prev) => (prev === index ? null : index));
   };
 
   const changeDropdownState = () => {
@@ -339,101 +346,132 @@ const Navigation = () => {
             <div className="mobile-dropdown-container" ref={dropDownRef}>
               <div className="mobile-dropdown">
                 <ul className="mobile-collapsed">
-                  {Data.menuItems.map((menu, index) => (
-                    <li
-                      key={index}
-                      className={
-                        menu.subItems !== undefined
-                          ? "mobile-nav-item has-dropdown"
-                          : "mobile-nav-item"
-                      }
-                    >
-                      <Link
-                        to={menu.path}
-                        onClick={changeDropdownState}
-                        className="menu-item"
-                        activeClassName="nav-link-active"
+                  {Data.menuItems.map((menu, index) => {
+                    const hasSubMenu =
+                      menu.subItems !== undefined ||
+                      menu.actionItems !== undefined;
+                    const isOpen = openMobileMenu === index;
+                    const subMenuId = `mobile-submenu-${index}`;
+                    return (
+                      <li
+                        key={index}
+                        className={`mobile-nav-item${
+                          hasSubMenu ? " has-dropdown" : ""
+                        }${isOpen ? " is-open" : ""}`}
                       >
-                        {menu.name}
-                      </Link>
-                      <ul>
-                        {menu.subItems !== undefined &&
-                          menu.subItems.map((subItems, index) => {
-                            return (
-                              <li key={index} className="mobile-nav-subitem">
-                                {subItems.externalLink ? (
+                        <div className="mobile-nav-item-header">
+                          <Link
+                            to={menu.path}
+                            onClick={changeDropdownState}
+                            className="menu-item"
+                            activeClassName="nav-link-active"
+                          >
+                            {menu.name}
+                          </Link>
+                          {hasSubMenu && (
+                            <button
+                              type="button"
+                              className="mobile-submenu-toggle"
+                              aria-label={`${isOpen ? "Collapse" : "Expand"} ${
+                                menu.name
+                              } menu`}
+                              aria-expanded={isOpen}
+                              aria-controls={subMenuId}
+                              onClick={() => toggleMobileSubMenu(index)}
+                            >
+                              <IoIosArrowDown />
+                            </button>
+                          )}
+                        </div>
+                        {hasSubMenu && (
+                          <ul
+                            id={subMenuId}
+                            className="mobile-submenu"
+                            hidden={!isOpen}
+                          >
+                            {menu.subItems !== undefined &&
+                              menu.subItems.map((subItems, index) => {
+                                return (
+                                  <li
+                                    key={index}
+                                    className="mobile-nav-subitem"
+                                  >
+                                    {subItems.externalLink ? (
+                                      <a
+                                        href={subItems.path}
+                                        target="_blank"
+                                        onClick={() => {
+                                          changeDropdownState();
+                                          closeDropDown();
+                                        }}
+                                        className="mobile-sub-menu-item"
+                                        rel="noreferrer"
+                                      >
+                                        {subItems.name}
+                                      </a>
+                                    ) : (
+                                      <Link
+                                        to={subItems.path}
+                                        onClick={() => {
+                                          changeDropdownState();
+                                          closeDropDown();
+                                        }}
+                                        className={
+                                          subItems.sepLine
+                                            ? "mobile-sub-menu-item"
+                                            : "mobile-nested-menu"
+                                        }
+                                        activeClassName="nav-link-active"
+                                      >
+                                        {subItems.name}
+                                      </Link>
+                                    )}
+                                  </li>
+                                );
+                              })}
+                            {menu.actionItems !== undefined &&
+                              menu.actionItems.map((actionItem, index) =>
+                                actionItem.actionName ===
+                                "Join the discussion" ? (
                                   <a
-                                    href={subItems.path}
+                                    key={index}
+                                    href={actionItem.actionLink}
                                     target="_blank"
+                                    className="mobile-sub-action-item"
+                                    rel="noreferrer"
                                     onClick={() => {
                                       changeDropdownState();
                                       closeDropDown();
                                     }}
-                                    className="mobile-sub-menu-item"
-                                    rel="noreferrer"
                                   >
-                                    {subItems.name}
+                                    <span className="readmore-btn">
+                                      {actionItem.actionName}{" "}
+                                      <IoIosArrowRoundForward />
+                                    </span>
                                   </a>
                                 ) : (
                                   <Link
-                                    to={subItems.path}
+                                    key={index}
+                                    to={actionItem.actionLink}
+                                    partiallyActive={true}
+                                    className="mobile-sub-action-item"
                                     onClick={() => {
                                       changeDropdownState();
                                       closeDropDown();
                                     }}
-                                    className={
-                                      subItems.sepLine
-                                        ? "mobile-sub-menu-item"
-                                        : "mobile-nested-menu"
-                                    }
-                                    activeClassName="nav-link-active"
                                   >
-                                    {subItems.name}
+                                    <span className="readmore-btn">
+                                      {actionItem.actionName}{" "}
+                                      <IoIosArrowRoundForward />
+                                    </span>
                                   </Link>
-                                )}
-                              </li>
-                            );
-                          })}
-                        {menu.actionItems !== undefined &&
-                          menu.actionItems.map((actionItem, index) =>
-                            actionItem.actionName === "Join the discussion" ? (
-                              <a
-                                key={index}
-                                href={actionItem.actionLink}
-                                target="_blank"
-                                className="mobile-sub-action-item"
-                                rel="noreferrer"
-                                onClick={() => {
-                                  changeDropdownState();
-                                  closeDropDown();
-                                }}
-                              >
-                                <span className="readmore-btn">
-                                  {actionItem.actionName}{" "}
-                                  <IoIosArrowRoundForward />
-                                </span>
-                              </a>
-                            ) : (
-                              <Link
-                                key={index}
-                                to={actionItem.actionLink}
-                                partiallyActive={true}
-                                className="mobile-sub-action-item"
-                                onClick={() => {
-                                  changeDropdownState();
-                                  closeDropDown();
-                                }}
-                              >
-                                <span className="readmore-btn">
-                                  {actionItem.actionName}{" "}
-                                  <IoIosArrowRoundForward />
-                                </span>
-                              </Link>
-                            ),
-                          )}
-                      </ul>
-                    </li>
-                  ))}
+                                ),
+                              )}
+                          </ul>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
                 {!userData && (
                   <div>
