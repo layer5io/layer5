@@ -10,6 +10,15 @@ enableGitInfo: false
 # Events are future-dated; Hugo hides future content by default.
 buildFuture: true
 
+module:
+  mounts:
+    - source: static
+      target: static
+    - source: ../static
+      target: static
+      files:
+        - "**/*.pdf"
+
 pagination:
   pagerSize: 9
 

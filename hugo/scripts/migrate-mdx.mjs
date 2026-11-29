@@ -371,6 +371,13 @@ export function recordImports(text) {
   return imports;
 }
 
+// /static/... paths live in the repository-root static/ directory. Resolve them
+// against the repo root (derived from this file's location), never against
+// process.cwd(): the tooling runs from hugo/ in CI and in the documented
+// invocation (node scripts/migrate-mdx.mjs ...), where a bare path.resolve
+// would look for hugo/static/... and wrongly report the asset unresolvable.
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+
 export function checkAssetResolvable(importPath, ctx = {}) {
   if (ctx.dir) {
     if (ctx.renames) {
@@ -380,16 +387,20 @@ export function checkAssetResolvable(importPath, ctx = {}) {
         }
       }
     }
-    const target = importPath.startsWith('/')
-      ? path.resolve('static', importPath.slice(1))
-      : path.resolve(ctx.dir, importPath);
+    const target = importPath.startsWith('/static/')
+      ? path.resolve(REPO_ROOT, importPath.slice(1))
+      : importPath.startsWith('/')
+        ? path.resolve(REPO_ROOT, 'static', importPath.slice(1))
+        : path.resolve(ctx.dir, importPath);
     return fs.existsSync(target);
   }
   if (ctx.file) {
     const docDir = path.dirname(ctx.file);
-    const target = importPath.startsWith('/')
-      ? path.resolve('static', importPath.slice(1))
-      : path.resolve('src/collections', docDir, importPath);
+    const target = importPath.startsWith('/static/')
+      ? path.resolve(REPO_ROOT, importPath.slice(1))
+      : importPath.startsWith('/')
+        ? path.resolve(REPO_ROOT, 'static', importPath.slice(1))
+        : path.resolve('src/collections', docDir, importPath);
     if (fs.existsSync(target)) return true;
   }
   return /\.(png|jpe?g|webp|avif|svg|gif|pdf|ico|mp4|webm)$/i.test(importPath);
@@ -400,6 +411,11 @@ function resolveImportedAssetAttr(a, ctx, tagName) {
   const varName = a.value;
   const impPath = ctx.imports?.get(varName);
   if (impPath && checkAssetResolvable(impPath, ctx)) {
+    if (ctx.collection !== 'sistent' && impPath.startsWith('/static/')) {
+      a.value = impPath.slice('/static'.length);
+      a.literal = true;
+      return true;
+    }
     const bundledName = (ctx.bundle && ctx.collection !== 'sistent' && (impPath.startsWith('../') || (ctx.collection === 'content-learn' && impPath.startsWith('/'))))
       ? ctx.bundle(impPath)
       : null;
@@ -611,7 +627,10 @@ function convertSegment(text, ctx) {
             } else {
               ctx.warn(`<${name}>: "${a.value}" is outside the page bundle — move it next to index.md`);
             }
-          } else if (a.value.startsWith('/static/') || a.value.startsWith('/assets/') || a.value.startsWith('/src/')) {
+          } else if (a.value.startsWith('/static/')) {
+            a.value = a.value.slice('/static'.length);
+            tagChanged = true;
+          } else if (a.value.startsWith('/assets/') || a.value.startsWith('/src/')) {
             ctx.warn(`<${name}>: "${a.value}" is outside the page bundle — move it next to index.md`);
           } else if (name === 'img' && a.key === 'src' && a.value.startsWith('/') && ctx.dir && ctx.file) {
             const relDir = `/${path.dirname(ctx.file).replace(/\\/g, '/')}/`;
@@ -654,16 +673,20 @@ function convertSegment(text, ctx) {
         if (resolveImportedAssetAttr(a, ctx, name)) {
           tag.problems = tag.problems.filter((p) => !p.includes(`non-literal expression for "${a.key}"`));
         }
-      } else if (ctx.collection !== 'sistent' && /^(?:image|src|img|thumbnail|icon)$/i.test(a.key)) {
-        if (a.value.startsWith('../')) {
-          const bundled = ctx.bundle?.(a.value);
-          if (bundled) {
-            a.value = `./${bundled}`;
-          } else {
+      } else if (ctx.collection !== 'sistent' && /^(?:image|src|img|thumbnail|icon|to|url|\$url|href)$/i.test(a.key)) {
+        if (a.value.startsWith('/static/')) {
+          a.value = a.value.slice('/static'.length);
+        } else if (/^(?:image|src|img|thumbnail|icon)$/i.test(a.key)) {
+          if (a.value.startsWith('../')) {
+            const bundled = ctx.bundle?.(a.value);
+            if (bundled) {
+              a.value = `./${bundled}`;
+            } else {
+              ctx.warn(`<${name}>: "${a.value}" is outside the page bundle — move it next to index.md`);
+            }
+          } else if (a.value.startsWith('/assets/') || a.value.startsWith('/src/')) {
             ctx.warn(`<${name}>: "${a.value}" is outside the page bundle — move it next to index.md`);
           }
-        } else if (a.value.startsWith('/static/') || a.value.startsWith('/assets/') || a.value.startsWith('/src/')) {
-          ctx.warn(`<${name}>: "${a.value}" is outside the page bundle — move it next to index.md`);
         }
       }
     }
@@ -881,6 +904,7 @@ export function convertBody(body, ctx) {
       ctx.warn(`![${alt}]: "${url}" is outside the page bundle — move it next to index.md`);
       return full;
     });
+    t = t.replace(/(\[[^\]]*\]\()\/static\//g, '$1/');
   }
   while (/\u0000\d+\u0000/.test(t)) t = t.replace(/\u0000(\d+)\u0000/g, (_, n) => masked[+n]);
   t = t.replace(/\u0000FENCE_(\d+)\u0000/g, (_, n) => maskedFences[+n]);
