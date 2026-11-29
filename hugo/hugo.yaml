@@ -25,6 +25,9 @@ permalinks:
   news: /company/news/:slug/
   events: /community/events/:slug/
   integrations: /cloud-native-management/meshery/integrations/:slug/
+  categories: /blog/category/:slug/
+  tags: /blog/tag/:slug/
+  programs: /careers/programs/:slug/
 
 markup:
   goldmark:
