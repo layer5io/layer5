@@ -16,31 +16,29 @@ const PartnerItemWrapper = styled.section`
         margin-right:1.5rem;
     }
     .partner-slider{
+        width: 100%;
+        overflow: hidden;
+    }
+    .partner-track{
         display: flex;
-        justify-content: center;
-        flex-wrap: nowrap;
-        @media(max-width: 1400px){
-            flex-wrap: wrap;
+        align-items: center;
+        width: max-content;
+        animation: partner-marquee 35s linear infinite;
+        will-change: transform;
+    }
+    @keyframes partner-marquee {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
         }
     }
-		.slick-dots li button:before{
-			color: ${props => props.theme.blue477E96ToGreen00B39F};
-            transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-		}
-		.slick-dots li.slick-active button:before {
-			color: ${props => props.theme.green009A89ToGreen00B39F};
-            transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-		}
-		.slick-dots li button:hover{
-				box-shadow: none;
-		}
 
     a.partner-card {
-        @media(max-width: 1400px){
-            flex: 0 0 12%;
-            margin-left:0.5rem;
-            margin-right:0.5rem;
-        }
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
 
         &:hover
         {
@@ -51,17 +49,8 @@ const PartnerItemWrapper = styled.section`
 
         #VMware:hover
         {
-        
            filter:brightness(10%);
-        
-
-         }
-
-        flex-shrink: 3;
-    
-
-       
-
+        }
     }
     img {
         width: 2rem;
@@ -91,6 +80,7 @@ const PartnerItemWrapper = styled.section`
         margin: 0px;
         filter:  ${props => props.theme.invertColor};
         display: flex;
+        align-items: center;
         transition: all 0.2s ease-in-out;
         height: 110px;
     }

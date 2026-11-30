@@ -4,27 +4,8 @@ import SectionTitle from "../../../reusecore/SectionTitle";
 import PartnerItemWrapper from "./partnerSection.style";
 import { Link } from "gatsby";
 import { partners } from "./partners-home-data";
-import Slider from "react-slick";
 
-const settings = {
-  initialSlide: 1,
-  lazyLoad: false,
-  arrows: false,
-  dots: false,
-  infinite: true,
-  speed: 500,
-  centerMode: true,
-  variableWidth: true,
-  autoplay: true,
-  autoplaySpeed: 1500,
-  className: "partner-slider",
-  responsive: [
-    {
-      breakpoint: 1400,
-      settings: "unslick"
-    }
-  ]
-};
+const partnerSlides = [...partners, ...partners];
 
 const LazyPartnerImage = ({ partner }) => {
   const [imageSrc, setImageSrc] = useState("");
@@ -65,15 +46,26 @@ const Projects = () => {
           </SectionTitle>
         </Row>
       </Container>
-      <Slider {...settings}>
-        {partners.map((partner, index) => (
-          <Link className="partner-card" to={partner.imageRoute} key={index}>
-            <div className={partner.innerDivStyle}>
-              <LazyPartnerImage partner={partner} />
-            </div>
-          </Link>
-        ))}
-      </Slider>
+      <div className="partner-slider">
+        <div className="partner-track">
+          {partnerSlides.map((partner, index) => {
+            const isDuplicate = index >= partners.length;
+            return (
+              <Link
+                className="partner-card"
+                to={partner.imageRoute}
+                key={`${partner.name}-${index}`}
+                aria-hidden={isDuplicate ? true : undefined}
+                tabIndex={isDuplicate ? -1 : undefined}
+              >
+                <div className={partner.innerDivStyle}>
+                  <LazyPartnerImage partner={partner} />
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
     </PartnerItemWrapper>
   );
 };
