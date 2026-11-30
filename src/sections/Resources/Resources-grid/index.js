@@ -9,21 +9,25 @@ import EmptyResources from "../Resources-error/emptyStateTemplate";
 import { ResourcePageWrapper } from "./resourceGrid.style";
 
 const sortOptions = [
+  { value: "newest", label: "Newest" },
   { value: "az", label: "A-Z" },
   { value: "za", label: "Z-A" },
 ];
 const ResourceGrid = (props) => {
-  const [sortBy, setSortBy] = useState("az");
+  const [sortBy, setSortBy] = useState("newest");
   const handleSortByChange = (event) => {
     setSortBy(event.target.value);
     props.setCurrentPage(1);
   };
-  const sortedData = [...props.data].sort((a, b) => {
-    const titleA = a.frontmatter?.title ?? "";
-    const titleB = b.frontmatter?.title ?? "";
-    if (sortBy === "za") return titleB.localeCompare(titleA);
-    return titleA.localeCompare(titleB);
-  });
+  const sortedData =
+    sortBy === "newest"
+      ? props.data
+      : [...props.data].sort((a, b) => {
+          const titleA = a.frontmatter?.title ?? "";
+          const titleB = b.frontmatter?.title ?? "";
+          if (sortBy === "za") return titleB.localeCompare(titleA);
+          return titleA.localeCompare(titleB);
+        });
 
   // Get current posts
   const indexOfLastPost = props.currentPage * props.postsPerPage;
