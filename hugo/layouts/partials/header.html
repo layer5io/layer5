@@ -5,11 +5,42 @@
       <span>Layer5</span>
     </a>
     <nav class="nav" aria-label="Primary">
-      {{ $current := . }}
-      {{ range site.Menus.main }}
-        {{ $menuUrl := .URL }}
-        {{ with .Page }}{{ $menuUrl = .RelPermalink }}{{ end }}
-        <a href="{{ $menuUrl }}"{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ $nav := hugo.Data.nav }}
+      {{ $page := . }}
+      {{ range $nav.menus }}
+        {{ $menu := . }}
+        {{ if .items }}
+          {{ $panelId := printf "nav-menu-%s" (anchorize .name) }}
+          <div class="nav__item" data-menu>
+            {{ partial "nav-link.html" (dict "item" $menu "origin" $nav.legacy_origin "page" $page "class" "nav__link") }}
+            <button class="nav__toggle" type="button" data-menu-toggle aria-haspopup="true" aria-expanded="false" aria-controls="{{ $panelId }}" aria-label="{{ .name }} menu" hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="mega" id="{{ $panelId }}" data-menu-panel hidden>
+              <div class="mega__card">
+                <ul class="mega__list">
+                  {{ range .items }}
+                    <li class="mega__group">
+                      {{ partial "nav-link.html" (dict "item" . "origin" $nav.legacy_origin "page" $page "class" "mega__link") }}
+                      {{ with .children }}
+                        <ul class="mega__sub">
+                          {{ range . }}<li>{{ partial "nav-link.html" (dict "item" . "origin" $nav.legacy_origin "page" $page "class" "mega__link") }}</li>{{ end }}
+                        </ul>
+                      {{ end }}
+                    </li>
+                  {{ end }}
+                </ul>
+                {{ with .actions }}
+                  <ul class="mega__actions">
+                    {{ range . }}<li>{{ partial "nav-link.html" (dict "item" . "origin" $nav.legacy_origin "page" $page "class" "mega__action") }}</li>{{ end }}
+                  </ul>
+                {{ end }}
+              </div>
+            </div>
+          </div>
+        {{ else }}
+          <div class="nav__item">{{ partial "nav-link.html" (dict "item" $menu "origin" $nav.legacy_origin "page" $page "class" "nav__link") }}</div>
+        {{ end }}
       {{ end }}
     </nav>
     <div class="tools">
