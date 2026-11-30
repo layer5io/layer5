@@ -101,6 +101,7 @@ const SoSpecialWrapper = styled.div`
     text-align: center;
     width: 100%;
     border-radius: 1rem;
+    overflow: hidden;
     background-color: ${(props) => props.theme.grey212121ToWhite};
     box-shadow: 0 2px ${(props) => props.theme.projectPageShadowsize}
       ${(props) => props.theme.green00D3A9ToBlackFour};
@@ -113,6 +114,7 @@ const SoSpecialWrapper = styled.div`
     height: 17rem;
     width: 100%;
     overflow: hidden;
+    border-radius: 1rem 1rem 0 0;
     .gatsby-image-wrapper,
     .old-gatsby-image-wrapper {
       height: 100%;
