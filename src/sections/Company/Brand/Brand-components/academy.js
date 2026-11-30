@@ -13,6 +13,9 @@ const AcademyWrapper = styled.section`
   .academy-logo-light {
     background: ${props => props.theme.DarkTheme ? "none" : props.theme.blackToGreen3C494F};
     padding: 0.95rem;
+    border-radius: 4px;
+    max-width: 200px;
+    margin: auto;
     transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
@@ -79,17 +82,19 @@ const AcademyBrand = () => {
                       alt="Academy Logo"
                     />
                   </Col>
-                  <Col $xs={12} $sm={4} className="academy-logo-light">
-                    <img
-                      src={AcademyLight}
-                      style={{
-                        width: "100%",
-                        maxWidth: "200px",
-                        display: "block",
-                        margin: "auto",
-                      }}
-                      alt="AcademyLight Logo"
-                    />
+                  <Col $xs={12} $sm={4}>
+                    <div className="academy-logo-light">
+                      <img
+                        src={AcademyLight}
+                        style={{
+                          width: "100%",
+                          maxWidth: "200px",
+                          display: "block",
+                          margin: "auto",
+                        }}
+                        alt="AcademyLight Logo"
+                      />
+                    </div>
                   </Col>
                 </Row>
               </SRLWrapper>
