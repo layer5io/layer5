@@ -13,6 +13,9 @@ const SoSpecialWrapper = styled.div`
   .slick-list .slick-track {
     width: 5000px;
   }
+  .slick-list {
+    padding: 10px 0 14px !important;
+  }
   @media only screen and (max-width: 600px) {
     padding: 1rem;
   }
@@ -105,10 +108,6 @@ const SoSpecialWrapper = styled.div`
     transition:
       transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
       box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-    &:hover {
-      transform: translateY(-6px) scale(1.02);
-      box-shadow: 0 12px 32px ${(props) => props.theme.green00D3A9ToBlackFour};
-    }
   }
   #special-cont_img {
     height: 17rem;
