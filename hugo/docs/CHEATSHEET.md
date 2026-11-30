@@ -101,7 +101,7 @@ Buttons support both `<a>` links and `<button>` elements, transition over 450ms,
 - `.btn`: Base button styling (`display: inline-flex`, `min-width: 170px`, `padding: 14px 20px`, `border-radius: 5px`, `font-size: 16px`).
 - `.btn-primary` / `.btn--primary`: Saffron CTA (`background: var(--color-highlight)`).
 - `.btn-default` / `.btn--default`: Accessible green action (`background: var(--color-brand-strong)`).
-- `.btn-secondary` / `.btn--secondary` / `.btn-brand`: Caribbean Green (`background: var(--color-brand)`).
+- `.btn-secondary` / `.btn--secondary` / `.btn-brand`: Caribbean Green (`background: var(--color-brand)`, dark text for accessible contrast).
 - `.btn-ghost` / `.btn--ghost`: Surface button with border.
 - `.btn-outline` / `.btn--outline`: Transparent with 2px heading-colored border.
 - `.btn-invert`: Inverted dark button.
