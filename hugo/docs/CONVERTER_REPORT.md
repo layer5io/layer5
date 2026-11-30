@@ -9,8 +9,8 @@
 | **Documents Converted** | 1006 / 1006 |
 | **Excluded Collections** | `sistent` (138 files skipped) |
 | **Skipped Templates** | 11 |
-| **Files with Warnings** | **15** |
-| **Unowned Warning Files** | **1** |
+| **Files with Warnings** | **14** |
+| **Unowned Warning Files** | **0** |
 | **Zero-Byte Assets Logged** | 4 |
 | **Asset Normalization Renames** | 26 |
 
@@ -23,9 +23,8 @@ Each file lists one primary owner; a file only becomes warning-free when all of 
 |---|---|---|
 | `#8402` | 9 | Content hand-fix backlog (wrapper indents, bare links, button props) |
 | `#8456` | 4 | P3-07 Handbook bespoke components & data loops (`BadgeRow`, `Table`, `React.Fragment`, `Row/Col`, `mentorship-programs`, `recognition`, `repository-overview`) |
-| `Unassigned` | 1 | Files without an assigned owner issue |
 | `#8401` | 1 | Imported assets backlog (`<img src={var}>`, `<CTA_FullWidth image={var}>`) |
-| **Total** | **15** | **100% accounted for (sum equals files with warnings)** |
+| **Total** | **14** | **100% accounted for (sum equals files with warnings)** |
 
 ## 3. Warnings Breakdown by Key
 
@@ -35,7 +34,6 @@ Each file lists one primary owner; a file only becomes warning-free when all of 
 | `bare-relative link` | 7 | #8402 | Links with bare-relative paths (e.g. `<Link to="newcomer">`) |
 | `zero-byte asset` | 4 | #8308 | Zero-byte SVG files in source integrations |
 | `unknown components` | 3 | Phase 3 | Components not yet mapped to Hugo shortcodes |
-| `<img>: "/blog/2024/11-05-what-is-the-kanvas-catalog/import-design-gif.gif" is missing from the page bundle` | 2 | #8402 | Manual review |
 | `duplicate alias` | 2 | #8402 | Manual review |
 | `external prop warning` | 1 | #8402 | Non-http(s) link marked with external prop |
 | `missing front matter` | 1 | #8402 | Document missing YAML front matter; minimal front matter generated |
@@ -54,7 +52,6 @@ Every warning file outside Sistent is tracked below with its primary owning issu
 
 | File | Warning Details | Primary Owner |
 |---|---|---|
-| `blog/2024/11-05-what-is-the-kanvas-catalog/index.mdx` | <img>: "/blog/2024/11-05-what-is-the-kanvas-catalog/import-design-gif.gif" is missing from the page bundle<br><img>: "/blog/2024/11-05-what-is-the-kanvas-catalog/import-design-gif.gif" is missing from the page bundle | `Unassigned` |
 | `blog/2026/04-02-open-source-maintenance-ai-contributors/index.mdx` | non-literal expression for "src" on <img> | `#8401` |
 | `events/2024/kubecon-EU-2024/index.mdx` | events/2024/kubecon-EU-2024/index.mdx: <Button> has external="true" on non-http(s) URL "/cncf-tag-network/KubeCon-EU-2024-CNCF-TAG-Network.pdf" (<Button secondary title="KubeCon EU 2024 CNCF TAG Network Slide" url="/cncf-tag-network/KubeCon-EU-2024-CNCF-TAG-Network.pdf" external={ true } />); review manually | `#8402` |
 | `handbook/faq/index.mdx` | unknown components: HandbookFaqAccordion | `#8456` |
