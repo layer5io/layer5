@@ -181,26 +181,6 @@ const CollaboratorFeaturesWrapper = styled.section`
     }
   }
 
-  .collaborator-trigger-container {
-    &:hover {
-      .fixed {
-        background: #ebc017;
-        & > h1 {
-          color: #000000;
-        }
-        .learn-more h5 {
-          color: #000000 !important;
-        }
-      }
-      #add-border {
-        border-color: #ebc017;
-      }
-      .features > li {
-        border-color: #ebc017;
-      }
-    }
-  }
-
   .fixed {
     top: 6rem;
     font-weight: 300;
@@ -228,6 +208,23 @@ const CollaboratorFeaturesWrapper = styled.section`
     @media (max-width: 991px) {
       border: none;
       box-shadow: none;
+    }
+  }
+
+  @media (max-width: 991px) {
+    .collaborator-trigger-container:hover {
+      .fixed {
+        background: #ebc017;
+        & > h1 {
+          color: #000000;
+        }
+        .learn-more h5 {
+          color: #000000 !important;
+        }
+      }
+      #add-border {
+        border-color: #ebc017;
+      }
     }
   }
 

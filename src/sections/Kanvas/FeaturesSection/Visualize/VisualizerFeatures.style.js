@@ -185,17 +185,8 @@ const VisualizerFeaturesWrapper = styled.section`
     &:hover {
       .fixed {
         background: #ebc017;
-        & > h1 {
-          color: #000000;
-        }
-        .learn-more h5 {
-          color: #000000 !important;
-        }
       }
       #add-border {
-        border-color: #ebc017;
-      }
-      .visualizer-features > li {
         border-color: #ebc017;
       }
     }
@@ -226,6 +217,18 @@ const VisualizerFeaturesWrapper = styled.section`
       box-shadow: none;
     }
   }
+
+  @media (max-width: 991px) {
+    .visualizer-trigger-container:hover {
+      .fixed > h1 {
+        color: #000000;
+      }
+      .learn-more h5 {
+        color: #000000 !important;
+      }
+    }
+  }
+
   .hideInMobile {
     @media (max-width: 991px) {
       display: none;

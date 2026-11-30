@@ -186,17 +186,8 @@ const DesignerFeaturesWrapper = styled.section`
     &:hover {
       .fixed {
         background: #ebc017;
-        & > h1 {
-          color: #000000;
-        }
-        .learn-more h5 {
-          color: #000000 !important;
-        }
       }
       #add-border {
-        border-color: #ebc017;
-      }
-      .features > li {
         border-color: #ebc017;
       }
     }
@@ -228,6 +219,18 @@ const DesignerFeaturesWrapper = styled.section`
       box-shadow: none;
     }
   }
+
+  @media (max-width: 991px) {
+    .design-trigger-container:hover {
+      .fixed > h1 {
+        color: #000000;
+      }
+      .learn-more h5 {
+        color: #000000 !important;
+      }
+    }
+  }
+
   .hideInMobile {
     @media (max-width: 991px) {
       display: none;
