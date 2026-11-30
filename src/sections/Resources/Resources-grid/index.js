@@ -1,20 +1,37 @@
-import React from "react";
+import React, { useState } from "react";
 import Card from "../../../components/Card";
 import { Row, Col } from "../../../reusecore/Layout";
 import Pagination from "./paginate";
 import SearchBox from "../../../reusecore/Search";
+import SortBox from "./sortbox";
 import EmptyResources from "../Resources-error/emptyStateTemplate";
 
 import { ResourcePageWrapper } from "./resourceGrid.style";
 
+const sortOptions = [
+  { value: "az", label: "A-Z" },
+  { value: "za", label: "Z-A" },
+];
 const ResourceGrid = (props) => {
+  const [sortBy, setSortBy] = useState("az");
+  const handleSortByChange = (event) => {
+    setSortBy(event.target.value);
+    props.setCurrentPage(1);
+  };
+  const sortedData = [...props.data].sort((a, b) => {
+    const titleA = a.frontmatter?.title ?? "";
+    const titleB = b.frontmatter?.title ?? "";
+    if (sortBy === "za") return titleB.localeCompare(titleA);
+    return titleA.localeCompare(titleB);
+  });
+
   // Get current posts
   const indexOfLastPost = props.currentPage * props.postsPerPage;
   const indexOfFirstPost = indexOfLastPost - props.postsPerPage;
   const searchedResource =
     props.postsPerPage > 0
-      ? props.data.slice(indexOfFirstPost, indexOfLastPost)
-      : props.data;
+      ? sortedData.slice(indexOfFirstPost, indexOfLastPost)
+      : sortedData;
 
   const paginate = (pageNumber) => {
     props.setCurrentPage(pageNumber);
@@ -29,6 +46,14 @@ const ResourceGrid = (props) => {
     <ResourcePageWrapper>
       <div className="resource-grid-wrapper">
         <div className="search">
+          <div className="sort-by">
+            <SortBox
+              id="resource-sort"
+              value={sortBy}
+              onChange={handleSortByChange}
+              options={sortOptions}
+            />
+          </div>
           <div className="searchBox">
             <SearchBox
               searchQuery={props.searchQuery}
