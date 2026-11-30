@@ -36,16 +36,17 @@ const SortField = ({ id, value, onChange, options }) => {
       $focus={theme.palette.primary.main}
       $hover={theme.palette.action.hover}
     >
-      <span id="resource-sort-label">Sort By</span>
+      <span id={`${id}-label`}>Sort By</span>
       <button
+        ref={triggerRef}
         type="button"
         className="sort-button"
-        aria-labelledby="resource-sort-label"
+        aria-labelledby={`${id}-label ${id}-value`}
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((isOpen) => !isOpen)}
       >
-        {current.label}
+        <span id={`${id}-value`}>{current.label}</span>
       </button>
       {open && (
         <ul
