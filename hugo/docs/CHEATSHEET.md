@@ -36,3 +36,151 @@
 2. Add it to `COMPONENTS` in `scripts/migrate-mdx.mjs` and a case in `scripts/test/`.
 3. Use it in a page, run `make serve`, run `make test`.
 4. Tick it off in `data/migration.json` → it appears on `/migration/`.
+
+
+---
+
+## Phase 2 · Shared Core Primitives
+
+Shared UI primitives and design tokens defined in accordance with `hugo/DESIGN.md` (#8562) and Sistent. Always prefer these tokens and shared classes over hardcoding hex values or introducing ad-hoc styles.
+
+### 1. Semantic Design Tokens
+
+Available as CSS custom properties in both light and dark mode (`[data-theme="dark"]`):
+
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| `--color-bg` | `#FFFFFF` | `#121212` | Main page background |
+| `--color-bg-muted` | `#EEEEEE` | `#212121` | Alternate section background |
+| `--color-surface` | `#FFFFFF` | `#212121` | Cards and raised surfaces |
+| `--color-nav-bg` | `#FFFFFF` | `#000000` | Navigation background |
+| `--color-text` | `#000000` | `#FFFFFF` | Body text |
+| `--color-heading` | `#1E2117` | `#FFFFFF` | Headings |
+| `--color-primary` | `#3C494F` | `#FFFFFF` | Strong neutral UI and hover text |
+| `--color-link` | `#007A6B` | `#00D3A9` | Text links |
+| `--color-brand` | `#00D3A9` | `#00D3A9` | Caribbean Green brand accent |
+| `--color-brand-strong` | `#007A6B` | `#00B39F` | Accessible green actions and focus ring |
+| `--color-active` | `#3C494F` | `#3C494F` | Button hover and active state |
+| `--color-highlight` | `#EBC017` | `#EBC017` | Saffron primary CTA |
+| `--color-error` | `#D32F2F` | `#FF6B6B` | Error states |
+| `--color-success` | `#237A57` | `#4CCB91` | Success states |
+| `--color-warning` | `#7A5700` | `#EBC017` | Warning states |
+| `--color-border` | `#D6D6D6` | `#424242` | Borders and dividers |
+| `--color-scrollbar` | `#3C494F` | `#00D3A9` | Scrollbar thumb |
+
+#### Spacing Scale (8px base)
+`--space-0` (0), `--space-1` (2px), `--space-2` (4px), `--space-3` (8px), `--space-4` (16px), `--space-5` (24px), `--space-6` (32px), `--space-7` (40px), `--space-8` (48px), `--space-9` (56px), `--space-10` (64px), `--space-11` (72px), `--space-12` (80px).
+
+#### Typography Tokens
+- `--font-heading`: `"Qanelas Soft", sans-serif;`
+- `--font-body`: `"Open Sans", sans-serif;`
+
+---
+
+### 2. Typography Scale
+
+Headings use `--font-heading` (Qanelas Soft) and reduce automatically at `@media (max-width: 62rem)`:
+
+| Element | Desktop | Mobile | Weight |
+|---|---|---|---|
+| `h1` | 3.125rem (50px) | 2.125rem (34px) | 700 |
+| `h2` | 2.125rem (34px) | 1.75rem (28px) | 600 |
+| `h3` | 1.75rem (28px) | 1.5rem (24px) | 500 |
+| `h4` | 1.5rem (24px) | 1.25rem (20px) | 400 |
+| `h5` | 1.25rem (20px) | 1.1rem (17.6px) | 300 |
+| `h6` | 1rem (16px) | 1rem (16px) | 200 |
+| Body | 1.125rem (18px) | 1rem (16px) | 400 |
+
+---
+
+### 3. Buttons
+
+Buttons support both `<a>` links and `<button>` elements, transition over 450ms, and scale to 0.98 on active press.
+
+#### CSS Classes
+- `.btn`: Base button styling (`display: inline-flex`, `min-width: 170px`, `padding: 14px 20px`, `border-radius: 5px`, `font-size: 16px`).
+- `.btn-primary` / `.btn--primary`: Saffron CTA (`background: var(--color-highlight)`).
+- `.btn-default` / `.btn--default`: Accessible green action (`background: var(--color-brand-strong)`).
+- `.btn-secondary` / `.btn--secondary` / `.btn-brand`: Caribbean Green (`background: var(--color-brand)`).
+- `.btn-ghost` / `.btn--ghost`: Surface button with border.
+- `.btn-outline` / `.btn--outline`: Transparent with 2px heading-colored border.
+- `.btn-invert`: Inverted dark button.
+
+#### Hugo Partial
+```go-html-template
+{{ partial "button.html" (dict "url" "/learn" "text" "Explore" "style" "primary") }}
+{{ partial "button.html" (dict "text" "Submit" "type" "submit" "style" "primary") }}
+```
+
+#### Markdown Shortcode
+```markdown
+{{< button url="/learn" text="Explore" style="primary" >}}
+```
+
+---
+
+### 4. Cards
+
+Cards render on `--color-surface` with `--shadow-card`, hover elevation `--shadow-card-hover`, and subtle 16:9 thumbnail zoom.
+
+#### CSS Classes
+- `.card`: Base card container (`border-radius: 0.5rem`).
+- `.card__media`: 16:9 aspect-ratio container with image zoom on hover.
+- `.card__body`: Content container (`padding: var(--space-4)`).
+- `.card__title`: Heading link or text.
+- `.card__text`: Card description.
+- `.card__footer`: Action links (with hover-animated arrow).
+
+#### Hugo Partial
+```go-html-template
+{{ partial "card.html" (dict "title" "Service Mesh Pattern" "content" "Learn patterns." "url" "/patterns" "image" "thumb.png") }}
+```
+
+#### Markdown Shortcode
+```markdown
+{{< card title="Service Mesh Pattern" url="/patterns" >}}
+Learn patterns.
+{{< /card >}}
+```
+
+---
+
+### 5. Containers and Grids
+
+Layout primitives adhere to the 12-column responsive grid with 15px column padding (30px gutter) and centered containers.
+
+#### CSS Classes
+- `.container`: Centered container (540px @ 576px, 720px @ 768px, 960px @ 992px, 1170px @ 1200px).
+- `.container--fluid`: 100% wide container with 15px horizontal padding.
+- `.row`: Flexbox row with `-15px` margins.
+- `.col`, `.col--1` through `.col--12`: Column width spans.
+- Responsive column classes: `.col--sm-*`, `.col--md-*`, `.col--lg-*`.
+
+#### Hugo Partial
+```go-html-template
+{{ partial "container.html" (dict "content" "<h1>Section Title</h1>" "class" "my-section") }}
+```
+
+#### Markdown Shortcodes
+```markdown
+{{< row >}}
+  {{< col md="6" >}}Column 1{{< /col >}}
+  {{< col md="6" >}}Column 2{{< /col >}}
+{{< /row >}}
+
+{{< grid spacing="2" >}}
+  {{< grid-item xs="12" md="6" >}}Grid item 1{{< /grid-item >}}
+  {{< grid-item xs="12" md="6" >}}Grid item 2{{< /grid-item >}}
+{{< /grid >}}
+```
+
+---
+
+### 6. Form Controls
+
+All form controls inherit interface fonts and use semantic tokens:
+
+- `.form-group`: Spacing wrapper with `var(--space-4)` bottom margin.
+- `.form-label` / `label`: Semibold label in `--color-heading`.
+- `.form-control` / `input`, `select`, `textarea`: Themed input fields with 3px visible focus ring (`--color-brand-strong`).
+- `.form-status`, `.form-error`, `.form-help`: Semantic status text (`--color-error`, `--color-success`).
