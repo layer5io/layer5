@@ -49,6 +49,7 @@ const PartnerItemWrapper = styled.section`
     overflow: hidden;
 
     &.is-paused .partner-track,
+    &:hover .partner-track,
     .partner-track:active {
       animation-play-state: paused;
     }
@@ -79,6 +80,23 @@ const PartnerItemWrapper = styled.section`
     }
     100% {
       transform: translateX(calc(-100% / var(--partner-copies, 2)));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .partner-controls {
+      display: none;
+    }
+    .partner-slider {
+      padding: 6px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .partner-track {
+      animation: none;
+      transform: translateX(0);
+    }
+    a.partner-card[aria-hidden="true"] {
+      display: none;
     }
   }
 

@@ -42,7 +42,15 @@ const Projects = () => {
     const updateRepeatCount = () => {
       const slider = sliderRef.current;
       const track = trackRef.current;
-      if (!slider || !track || slider.matches(":focus-within")) return;
+      if (
+        !slider ||
+        !track ||
+        slider.matches(":focus-within") ||
+        (typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      ) {
+        return;
+      }
 
       const sliderWidth = slider.clientWidth;
       const setWidth = track.scrollWidth / repeatCountRef.current;
