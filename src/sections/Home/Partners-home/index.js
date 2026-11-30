@@ -39,6 +39,11 @@ const Projects = () => {
   repeatCountRef.current = repeatCount;
 
   useEffect(() => {
+    const motionQuery =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-reduced-motion: reduce)")
+        : null;
+
     const updateRepeatCount = () => {
       const slider = sliderRef.current;
       const track = trackRef.current;
@@ -46,8 +51,7 @@ const Projects = () => {
         !slider ||
         !track ||
         slider.matches(":focus-within") ||
-        (typeof window.matchMedia === "function" &&
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        motionQuery?.matches
       ) {
         return;
       }
@@ -84,6 +88,9 @@ const Projects = () => {
     if (slider) {
       slider.addEventListener("focusout", handleFocusOut);
     }
+    if (motionQuery) {
+      motionQuery.addEventListener("change", updateRepeatCount);
+    }
     window.addEventListener("resize", updateRepeatCount);
 
     return () => {
@@ -95,6 +102,9 @@ const Projects = () => {
       }
       if (slider) {
         slider.removeEventListener("focusout", handleFocusOut);
+      }
+      if (motionQuery) {
+        motionQuery.removeEventListener("change", updateRepeatCount);
       }
       window.removeEventListener("resize", updateRepeatCount);
     };
