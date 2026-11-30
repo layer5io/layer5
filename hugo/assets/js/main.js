@@ -57,6 +57,8 @@
         const links = $$('a', panel);
         if (e.key === 'ArrowDown' && document.activeElement === btn) {
           e.preventDefault(); closeAll(m); setOpen(m, true); links[0]?.focus();
+        } else if (e.key === 'ArrowUp' && document.activeElement === btn) {
+          e.preventDefault(); closeAll(m); setOpen(m, true); links[links.length - 1]?.focus();
         } else if (panel.contains(document.activeElement) && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
           if (!links.length) return;
           e.preventDefault();
