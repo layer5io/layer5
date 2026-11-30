@@ -48,11 +48,12 @@ const PartnerItemWrapper = styled.section`
     padding: 6px 0;
     overflow: hidden;
 
-    &.is-paused .partner-track {
+    &.is-paused .partner-track,
+    .partner-track:active {
       animation-play-state: paused;
     }
 
-    &:focus-within {
+    &:has(:focus-visible) {
       padding: 6px;
       overflow-x: auto;
       overflow-y: hidden;

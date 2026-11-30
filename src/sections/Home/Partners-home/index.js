@@ -56,16 +56,37 @@ const Projects = () => {
 
     updateRepeatCount();
 
+    const slider = sliderRef.current;
+    let focusOutTimer = null;
+    const handleFocusOut = () => {
+      if (focusOutTimer !== null) {
+        clearTimeout(focusOutTimer);
+      }
+      focusOutTimer = setTimeout(() => {
+        focusOutTimer = null;
+        updateRepeatCount();
+      }, 0);
+    };
+
     let resizeObserver = null;
-    if (typeof ResizeObserver !== "undefined" && sliderRef.current) {
+    if (typeof ResizeObserver !== "undefined" && slider) {
       resizeObserver = new ResizeObserver(updateRepeatCount);
-      resizeObserver.observe(sliderRef.current);
+      resizeObserver.observe(slider);
+    }
+    if (slider) {
+      slider.addEventListener("focusout", handleFocusOut);
     }
     window.addEventListener("resize", updateRepeatCount);
 
     return () => {
+      if (focusOutTimer !== null) {
+        clearTimeout(focusOutTimer);
+      }
       if (resizeObserver) {
         resizeObserver.disconnect();
+      }
+      if (slider) {
+        slider.removeEventListener("focusout", handleFocusOut);
       }
       window.removeEventListener("resize", updateRepeatCount);
     };
