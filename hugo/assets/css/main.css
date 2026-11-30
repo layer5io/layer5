@@ -45,6 +45,38 @@ main { min-height: 60vh; padding-block: 2.5rem 1rem; }
 .btn-icon:hover { border-color: var(--accent); }
 kbd { font: .75rem var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 0 .35rem; color: var(--muted); }
 .icon-moon { display: none; } html[data-theme="dark"] .icon-sun { display: none; } html[data-theme="dark"] .icon-moon { display: block; }
+/* Header navigation: desktop mega-menu (>= 800px). Below that the nav stays the scrollable row of top-level links until the mobile menu lands (#8565). */
+.nav__item { display: flex; align-items: center; gap: .15rem; }
+.nav__toggle, .mega { display: none; }
+@media (min-width: 800px) {
+  .nav { align-self: stretch; align-items: stretch; gap: .9rem; overflow: visible; }
+  .nav__item { position: relative; }
+  .nav__toggle { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; background: transparent; border: 0; border-radius: 6px; color: var(--muted); cursor: pointer; }
+  .nav__toggle:hover, .nav__item.is-open > .nav__toggle { color: var(--text); }
+  .nav__toggle svg { transition: transform .15s ease; }
+  .nav__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .nav__item.is-open > .nav__link { color: var(--text); box-shadow: 0 2px 0 var(--accent); }
+  .mega { display: block; position: absolute; top: 100%; left: 0; z-index: 30; width: max-content; min-width: 16rem; max-width: min(24rem, calc(100vw - 2.5rem)); }
+  .mega[hidden] { display: none; }
+  .nav__item:nth-last-child(-n+2) > .mega { left: auto; right: 0; }
+  .mega__card { background: var(--surface); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); box-shadow: 0 12px 28px rgb(0 0 0 / .14); padding: .5rem; animation: mega-in .14s ease-out; }
+  html[data-theme="dark"] .mega__card { box-shadow: 0 12px 28px rgb(0 0 0 / .55); }
+  .mega__list, .mega__sub, .mega__actions { list-style: none; margin: 0; padding: 0; }
+  .mega__group { padding-block: .2rem; }
+  .mega__group:not(:last-child) { border-bottom: 1px solid var(--line); }
+  .mega__sub { padding-left: .9rem; }
+  .nav .mega__link, .nav .mega__action { display: block; white-space: normal; padding: .4rem .6rem; border-radius: 6px; color: var(--text); font-size: .93rem; line-height: 1.35; box-shadow: none; }
+  .nav .mega__sub .mega__link { color: var(--muted); }
+  .nav .mega__link:hover, .nav .mega__action:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--text); box-shadow: none; }
+  .nav .mega__link[aria-current="page"], .nav .mega__action[aria-current="page"] { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--text); font-weight: 600; box-shadow: none; }
+  .mega__actions { display: flex; flex-wrap: wrap; gap: .25rem .5rem; margin-top: .35rem; padding: .6rem .5rem .2rem; border-top: 1px solid var(--line); }
+  .nav .mega__action { padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; font-weight: 600; color: var(--accent-ink); }
+  .nav .mega__action:hover { border-color: var(--accent); }
+}
+/* Compact header band: hide the search label and tighten nav spacing so the flat row never scroll-clips. */
+@media (min-width: 768px) and (max-width: 62rem) { .site-header .hide-sm { display: none; } .site-header__inner { gap: 1rem; } .nav { gap: .35rem; } }
+@keyframes mega-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mega__card { animation: none; } .nav__toggle svg { transition: none; } }
 
 /* buttons */
 .btn { display: inline-block; padding: .7rem 1.2rem; border-radius: 8px; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; font: inherit; font-weight: 600; }

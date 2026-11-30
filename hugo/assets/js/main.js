@@ -17,6 +17,73 @@
     syncToggle();
   });
 
+  /* Header mega-menu (desktop): hover or click opens, Escape/outside click/focus-out closes.
+     Without JS the top-level links still work and the disclosure buttons stay hidden. */
+  const menus = $$('[data-menu]');
+  if (menus.length) {
+    const desktop = matchMedia('(min-width: 800px)');
+    const setOpen = (m, open, byHover = false) => {
+      const btn = $('[data-menu-toggle]', m), panel = $('[data-menu-panel]', m);
+      if (!btn || !panel) return;
+      btn.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+      m.classList.toggle('is-open', open);
+      m.dataset.hover = String(open && byHover);
+    };
+    const closeAll = (except) => menus.forEach((m) => m !== except && setOpen(m, false));
+    menus.forEach((m) => {
+      const btn = $('[data-menu-toggle]', m), panel = $('[data-menu-panel]', m);
+      if (!btn || !panel) return;
+      btn.hidden = false; /* JS is running, so the disclosure control is usable */
+      const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+      let timer;
+      btn.addEventListener('click', () => {
+        if (m.dataset.hover === 'true') { m.dataset.hover = 'false'; return; } /* opened by hover: a click pins it open */
+        closeAll(m); setOpen(m, !isOpen());
+      });
+      m.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse' || !desktop.matches) return;
+        clearTimeout(timer); closeAll(m);
+        if (!isOpen()) setOpen(m, true, true);
+      });
+      m.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        timer = setTimeout(() => { if (m.dataset.hover === 'true' || (isOpen() && !m.contains(document.activeElement))) setOpen(m, false); }, 150);
+      });
+      m.addEventListener('focusout', (e) => {
+        if (isOpen() && !m.contains(e.relatedTarget) && !m.matches(':hover')) setOpen(m, false);
+      });
+      m.addEventListener('keydown', (e) => {
+        const links = $$('a', panel);
+        if (e.key === 'ArrowDown' && document.activeElement === btn) {
+          e.preventDefault(); closeAll(m); setOpen(m, true); links[0]?.focus();
+        } else if (panel.contains(document.activeElement) && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+          if (!links.length) return;
+          e.preventDefault();
+          const i = links.indexOf(document.activeElement);
+          let next;
+          if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = links.length - 1;
+          else if (i === -1) next = e.key === 'ArrowDown' ? 0 : links.length - 1;
+          else next = (i + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
+          links[next].focus();
+        }
+      });
+    });
+    /* Escape closes the open menu wherever focus is, including a menu opened by pointer hover. */
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const open = menus.find((m) => m.classList.contains('is-open'));
+      if (!open) return;
+      const btn = $('[data-menu-toggle]', open);
+      const inside = open.contains(document.activeElement);
+      setOpen(open, false);
+      if (inside && btn) btn.focus();
+    });
+    document.addEventListener('click', (e) => { if (!e.target.closest('[data-menu]')) closeAll(); });
+    desktop.addEventListener('change', () => closeAll());
+  }
+
   /* {{< terminal >}} copy-to-clipboard */
   document.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-copy]');
