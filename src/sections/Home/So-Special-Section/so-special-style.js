@@ -104,13 +104,10 @@ const SoSpecialWrapper = styled.div`
     color: ${(props) => props.theme.text};
     transition:
       transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 0.3s ease;
-    border: 1.5px solid transparent;
+      box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
     &:hover {
       transform: translateY(-6px) scale(1.02);
       box-shadow: 0 12px 32px ${(props) => props.theme.green00D3A9ToBlackFour};
-      border-color: ${(props) => props.theme.primaryColor};
     }
   }
   #special-cont_img {
