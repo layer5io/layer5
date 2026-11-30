@@ -3,15 +3,11 @@ import { SistentThemeProvider, useTheme } from "@sistent/sistent";
 import { useStyledDarkMode } from "../../../theme/app/useStyledDarkMode";
 import { Field } from "./sortbox.style";
 
-const options = [
-  { value: "az", label: "A-Z" },
-  { value: "za", label: "Z-A" },
-];
-
-const SortField = ({ value, onChange }) => {
+const SortField = ({ id, value, onChange, options }) => {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
+  const triggerRef = useRef(null);
   const current =
     options.find((option) => option.value === value) ?? options[0];
 
