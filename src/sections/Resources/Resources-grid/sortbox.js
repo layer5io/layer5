@@ -24,6 +24,7 @@ const SortField = ({ id, value, onChange, options }) => {
   const choose = (next) => {
     onChange({ target: { value: next } });
     setOpen(false);
+    triggerRef.current?.focus();
   };
 
   return (
