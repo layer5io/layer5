@@ -18,6 +18,7 @@ module:
       target: static
       files:
         - "**/*.pdf"
+        - "fonts/**"
 
 pagination:
   pagerSize: 9

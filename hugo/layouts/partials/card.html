@@ -1,0 +1,60 @@
+{{- /* Native Hugo Card Partial (DESIGN.md §9.2)
+     Usage:
+       {{ partial "card.html" (dict "title" "Service Mesh" "content" "Learn about service mesh." "url" "/learn") }}
+*/ -}}
+{{- $title := .title | default "" -}}
+{{- $url := .url | default "" -}}
+{{- $image := .image | default "" -}}
+{{- $imageAlt := .image_alt | default (.imageAlt | default $title) -}}
+{{- $content := .content | default (.body | default "") -}}
+{{- $footer := .footer | default "" -}}
+{{- $badge := .badge | default "" -}}
+{{- $class := .class | default "" -}}
+
+{{- $cardClass := "card" -}}
+{{- with $url -}}
+  {{- $cardClass = printf "%s card--link" $cardClass -}}
+{{- end -}}
+{{- with $class -}}
+  {{- $cardClass = printf "%s %s" $cardClass . -}}
+{{- end -}}
+
+<div class="{{ $cardClass }}">
+  {{- with $image -}}
+  <div class="card__media">
+    <img src="{{ if or (hasPrefix . "http://") (hasPrefix . "https://") }}{{ . }}{{ else }}{{ . | strings.TrimPrefix "/" | relURL }}{{ end }}" alt="{{ $imageAlt }}" loading="lazy">
+  </div>
+  {{- end -}}
+  <div class="card__body">
+    {{- with $badge -}}
+    <span class="chip chip--static">{{ . }}</span>
+    {{- end -}}
+    {{- with $title -}}
+    <h3 class="card__title">
+      {{- if $url -}}
+        {{- $isHttp := or (hasPrefix $url "http://") (hasPrefix $url "https://") -}}
+        {{- $ext := or $isHttp (hasPrefix $url "#") (hasPrefix $url "mailto:") -}}
+        <a href="{{ if $ext }}{{ $url }}{{ else }}{{ $url | strings.TrimPrefix "/" | relURL }}{{ end }}"{{ if $isHttp }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ . }}</a>
+      {{- else -}}
+        {{ . }}
+      {{- end -}}
+    </h3>
+    {{- end -}}
+    {{- with $content -}}
+    <div class="card__text">
+      {{ if reflect.IsSlice . }}{{ delimit . " " }}{{ else }}{{ . | safeHTML }}{{ end }}
+    </div>
+    {{- end -}}
+    {{- with $footer -}}
+    <div class="card__footer">
+      {{ . | safeHTML }}
+    </div>
+    {{- else -}}
+      {{- if $url -}}
+      <div class="card__footer">
+        <span class="card__link">Read more</span>
+      </div>
+      {{- end -}}
+    {{- end -}}
+  </div>
+</div>
