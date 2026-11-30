@@ -14,7 +14,7 @@ const AcademyWrapper = styled.section`
     background: ${props => props.theme.DarkTheme ? "none" : props.theme.blackToGreen3C494F};
     padding: 0.95rem;
     border-radius: 4px;
-    max-width: 200px;
+    width: fit-content;
     margin: auto;
     transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
