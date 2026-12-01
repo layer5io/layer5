@@ -1,2 +1,5 @@
+{{ $consentOptions := dict "targetPath" "js/cookie-consent.js" "minify" true }}
+{{ $consentJS := resources.Get "js/cookie-consent.mjs" | js.Build $consentOptions | resources.Fingerprint }}
+<script src="{{ $consentJS.RelPermalink }}" integrity="{{ $consentJS.Data.Integrity }}" defer></script>
 {{ $js := resources.Get "js/main.js" | resources.Minify | resources.Fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

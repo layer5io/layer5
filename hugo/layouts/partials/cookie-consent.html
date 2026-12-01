@@ -1,0 +1,28 @@
+{{- $gtmID := site.Params.analytics.gtmId | default "" -}}
+<div
+  class="cookie-consent"
+  data-cookie-consent-root
+  {{- if hugo.IsProduction }} data-analytics-production="true"{{ end }}
+  {{- if and hugo.IsProduction $gtmID }} data-gtm-id="{{ $gtmID }}"{{ end }}
+  data-pagefind-ignore
+>
+  <section
+    class="cookie-consent__banner"
+    data-cookie-banner
+    role="dialog"
+    aria-live="polite"
+    aria-label="Cookie consent"
+    hidden
+  >
+    <p class="cookie-consent__copy">
+      We use cookies to enhance your browsing experience. By clicking “Accept”, you consent to our use of cookies. Read more in our
+      <a href="https://layer5.io/company/legal/cookie-notice/">Cookie Notice</a>,
+      <a href="https://layer5.io/company/legal/privacy/">Privacy Policy</a> or visit our
+      <a href="https://layer5.io/company/legal/">Trust Center</a>.
+    </p>
+    <div class="cookie-consent__actions">
+      <button class="btn btn-outline cookie-consent__button" type="button" data-cookie-reject>Decline</button>
+      <button class="btn btn-secondary cookie-consent__button" type="button" data-cookie-accept>Accept</button>
+    </div>
+  </section>
+</div>
