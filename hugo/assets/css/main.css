@@ -367,13 +367,14 @@ main { min-height: 60vh; padding-block: 2.5rem 1rem; }
 @media (prefers-reduced-motion: reduce) { .mega__card { animation: none; } .nav__toggle svg { transition: none; } }
 @media (max-width: 799.98px) {
   .site-header__inner { flex-wrap: wrap; gap: .75rem; }
-  .mobile-nav-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding: .4rem; }
+  .mobile-nav-toggle[hidden] { display: none; }
+  .mobile-nav-toggle:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding: .4rem; }
   .nav { order: 3; flex: 0 0 100%; flex-direction: column; align-items: stretch; gap: 0; max-height: calc(100vh - 4rem); overflow-x: hidden; overflow-y: auto; transition: max-height 0.3s ease; border-top: 1px solid var(--color-border); }
   .nav__item { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0; min-width: 0; border-bottom: 1px solid var(--color-border); }
   .nav > .nav__item > .nav__link { flex: 1 1 auto; min-width: 0; padding: .65rem .25rem; white-space: normal; }
-  .nav[hidden] { display: block; max-height: 0; overflow: hidden; }
-  .nav.nav-open { max-height: calc(100vh - 4rem); }
-  .nav__mobile-toggle { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 2.75rem; min-height: 2.75rem; padding: .5rem; border: 0; border-radius: 6px; background: transparent; color: var(--color-text); cursor: pointer; }
+  .nav[hidden] { display: block; max-height: 0; overflow: hidden; visibility: hidden; }
+  .nav.nav-open { max-height: calc(100vh - 4rem); visibility: visible; }
+  .nav__mobile-toggle:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 2.75rem; min-height: 2.75rem; padding: .5rem; border: 0; border-radius: 6px; background: transparent; color: var(--color-text); cursor: pointer; }
   .nav__mobile-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
   .nav__mobile-toggle svg { transition: transform .15s ease; }
   .nav__toggle { display: none !important; }
