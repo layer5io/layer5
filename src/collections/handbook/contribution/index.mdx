@@ -4,22 +4,22 @@ description: "Pull requests (PRs) are the best ways to propose changes to a proj
 type: Handbook
 contents:
   - id: 0
-    link: "#Clone your fork"
+    link: "#clone-your-fork"
     text: "Clone your fork"
   - id: 1
-    link: "#Checkout a new branch"
+    link: "#checkout-a-new-branch"
     text: "Checkout a new branch"
   - id: 2
-    link: "#Commit your changes"
+    link: "#commit-your-changes"
     text: "Commit your changes"
   - id: 3
-    link: "#Sign-off commits"
+    link: "#sign-off-commits"
     text: "Sign-off commits"
   - id: 4
-    link: "#Push changes to Github"
+    link: "#push-changes-to-github"
     text: "Push changes to Github"
   - id: 5
-    link: "#Create a pull request"
+    link: "#create-a-pull-request"
     text: "Create a pull request"
 ---
 
@@ -35,7 +35,7 @@ import createPrImg from "./create-pr.webp";
 
 Pull requests (PRs) are the best ways to propose changes to a project repository. At Layer5 org, we use the Github Flow:
 
-<a id="Clone your fork"><h3>Clone your fork to your local machine</h3></a>
+<h3 id="clone-your-fork">Clone your fork to your local machine</h3>
 
 - Fork the repository you are working on.
 - Go to your GitHub account, open the forked repository, click on the code button and then click the "copy to clipboard" icon if you intend to use a command-line tool.
@@ -53,7 +53,7 @@ Pull requests (PRs) are the best ways to propose changes to a project repository
   </div>
   Here "layer5" is used as the example repo. Be sure to reference the actual repo you are contributing to.
 
-<a id="Checkout a new branch"><h3>Create and checkout a new branch</h3></a>
+<h3 id="checkout-a-new-branch">Create and checkout a new branch</h3>
 
 - Whenever you begin to work on a new feature or bugfix, it's important that you create a new branch. Not only is it a proper git workflow, but it also keeps your changes organized and separated from the master branch so that you can easily submit and manage multiple pull requests for every task completed.
 - Perform the flow:
@@ -77,14 +77,14 @@ Pull requests (PRs) are the best ways to propose changes to a project repository
     <Code codeString=" git add ." />
   </div>
 
-<a id="Commit your changes"><h3>Commit the changes made</h3></a>
+<h3 id="commit-your-changes">Commit the changes made</h3>
 
 - Now commit those changes using the git commit command:
   <div className="codes">
     <Code codeString='git commit -s -m "This is my commit message"' />
   </div>
 
-<a id="Sign-off commits"><h3>Make sure to <a href="https://github.com/layer5io/layer5/blob/master/CONTRIBUTING.md#signing-off-on-commits">Sign-off</a> on your Commits (Developer Certificate of Origin)</h3></a>
+<h3 id="sign-off-commits">Make sure to <a href="https://github.com/layer5io/layer5/blob/master/CONTRIBUTING.md#signing-off-on-commits">Sign-off</a> on your Commits (Developer Certificate of Origin)</h3>
 
 To contribute to this project, you must agree to the Developer Certificate of Origin (DCO) for each commit you make. The DCO is a simple statement that you, as a contributor, have the legal right to contribute.
 
@@ -117,14 +117,14 @@ Or you may configure your IDE, for example, Visual Studio Code to automatically 
 <img src={signoffImg} alt="Git signoff configuration in VS Code" />
 
 
-<a id="Push changes to Github"><h3>Push changes to Github</h3></a>
+<h3 id="push-changes-to-github">Push changes to Github</h3>
 
 - To push your changes, run the git command:
   <div className="codes">
     <Code codeString="git push origin your_branch_name" />
   </div>
 
-<a id="Create a pull request"><h3>Create a pull request (PR)</h3></a>
+<h3 id="create-a-pull-request">Create a pull request (PR)</h3>
 
 - Head over to your forked repository on GitHub and you'll see a Compare & pull request button. Click on that button.
   <br/>
