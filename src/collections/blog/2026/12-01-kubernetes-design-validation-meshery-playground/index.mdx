@@ -84,12 +84,12 @@ Sign in to <a href="https://playground.meshery.io/" target="_blank" rel="noopene
 
 1. Add `storefront-config` (`ConfigMap`), `catalog-api` (`Deployment`), `catalog-api-svc` (`Service`), `web-frontend` (`Deployment`), `web-frontend-svc` (`Service`), and `storefront-ingress` (`Ingress`) inside `playground-sandbox`.
 2. Open any component's configuration form in the side panel to edit fields visually rather than counting YAML spaces.
-3. Inspect the semantic edges Kanvas renders automatically: a dotted `reference` edge from `storefront-config` to `catalog-api`, a `network` edge (`8080/TCP`) from `catalog-api-svc` to `catalog-api`, and a `network` edge (`catalog-api-svc/8080`) from `storefront-ingress`.
+3. Inspect the semantic edges Kanvas renders automatically upon import: a dotted `reference` edge from `storefront-config` to `catalog-api` and a `network` edge (`catalog-api-svc/8080`) from `storefront-ingress` to `catalog-api-svc`. Notice that `catalog-api-svc` does not connect to `catalog-api` yet because `multi-tier-app-starter.yaml` contains an intentional selector mismatch - the `8080/TCP` `network` edge appears once its selector is corrected to `catalog-api` in Step 3 (shown in the connected topology below).
 
 <img
   src={playgroundCanvasImg}
   className="image-center-shadow"
-  alt="Meshery Playground Kanvas canvas showing ConfigMap reference edge and Service and Ingress network edges inside playground-sandbox"
+  alt="Meshery Playground Kanvas canvas showing the post-correction topology with ConfigMap reference edge and connected Service and Ingress network edges inside playground-sandbox"
 />
 
 Explore how Kubernetes workloads, services, and relationships compose interactively in an embedded Meshery design below:
@@ -152,7 +152,7 @@ On the Meshery Playground canvas, Meshery's relationship engine evaluates **matc
   </figcaption>
 </figure>
 
-Fix `catalog-api-svc` by updating `spec.selector.app` to `catalog-api` so the `network` edge reconnects on the canvas.
+Fix `catalog-api-svc` by updating `spec.selector.app` to `catalog-api` so the `network` edge (`8080/TCP`) appears between `catalog-api-svc` and `catalog-api`, matching the connected topology shown in Step 1.
 
 <Blockquote quote="Schema checks catch malformed fields, relationship evaluation catches broken wiring on the canvas, and server-side dry-run verifies what the target Kubernetes API server will actually accept." />
 
