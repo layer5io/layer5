@@ -4,7 +4,11 @@
       <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 2 3 9l13 7 13-7z" fill="var(--accent)"/><path d="m3 15 13 7 13-7" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><path d="m3 21 13 7 13-7" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" opacity=".55"/></svg>
       <span>Layer5</span>
     </a>
-    <nav class="nav" aria-label="Primary">
+    <button class="mobile-nav-toggle btn-icon" type="button" data-mobile-nav-toggle aria-expanded="false" aria-controls="primary-navigation" aria-label="Open primary navigation" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav class="nav" id="primary-navigation" aria-label="Primary">
       {{ $nav := hugo.Data.nav }}
       {{ $page := . }}
       {{ range $nav.menus }}
@@ -13,6 +17,9 @@
           {{ $panelId := printf "nav-menu-%s" (anchorize .name) }}
           <div class="nav__item" data-menu>
             {{ partial "nav-link.html" (dict "item" $menu "origin" $nav.legacy_origin "page" $page "class" "nav__link") }}
+            <button class="nav__mobile-toggle" type="button" data-mobile-submenu-toggle="{{ .name }}" aria-expanded="false" aria-controls="{{ $panelId }}" aria-label="Expand {{ .name }} submenu" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
             <button class="nav__toggle" type="button" data-menu-toggle aria-haspopup="true" aria-expanded="false" aria-controls="{{ $panelId }}" aria-label="{{ .name }} menu" hidden>
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
