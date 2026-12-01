@@ -12,7 +12,6 @@ export const partners = [
   {
     name: "Exoscale",
     imageLink: () => import("../../../assets/images/partners/exoscale_black.svg"),
-    imageRoute: "/partners#exoscale",
     innerDivStyle: "partner__block__inner",
     imageHeight: 130,
     imageWidth: 120,
@@ -52,15 +51,22 @@ export const partners = [
   {
     name: "Hewlett-Packard Enterprise",
     imageLink: () => import("../../../assets/images/partners/hpe_side_black.svg"),
-    imageRoute: "/partners#hpe",
+    imageRoute: "/resources/case-study/hpes-adoption-of-meshery-and-kanvas",
     innerDivStyle: "partner__block__inner",
     imageHeight: 69,
     imageWidth: 178,
   },
   {
+    name: "TCS Labs",
+    imageLink: () => import("../../../components/Case-study-banner/icons/tcs-labs-logo-dark.svg"),
+    imageRoute: "/resources/case-study/tcs-labs-adoption-of-meshery-and-kanvas",
+    innerDivStyle: "partner__block__inner",
+    imageHeight: 38,
+    imageWidth: 148,
+  },
+  {
     name: "National Institute of Technology Karnataka",
     imageLink: () => import("../../../assets/images/partners/nitk_black.svg"),
-    imageRoute: "/partners#nitk",
     innerDivStyle: "partner__block__inner",
     imageHeight: 433,
     imageWidth: 409,
@@ -68,7 +74,6 @@ export const partners = [
   {
     name: "Rackspace Technology",
     imageLink: () => import("../../../assets/images/partners/rackspace_black.svg"),
-    imageRoute: "/partners#rackspace",
     innerDivStyle: "partner__block__inner",
     imageHeight: 124,
     imageWidth: 400,
@@ -76,7 +81,6 @@ export const partners = [
   {
     name: "UEM",
     imageLink: () => import("../../../assets/images/partners/uem_black.svg"),
-    imageRoute: "/partners#uem",
     innerDivStyle: "partner__block__inner",
     imageHeight: 164,
     imageWidth: 302,
@@ -116,7 +120,6 @@ export const partners = [
   {
     name: "Citibank",
     imageLink: () => import("../../../assets/images/partners/citibank_black.svg"),
-    imageRoute: "/partners#citibank",
     innerDivStyle: "partner__block__inner ",
     imageHeight: 130,
     imageWidth: 120,
@@ -124,7 +127,6 @@ export const partners = [
   {
     name: "Aya Pay",
     imageLink: () => import("../../../assets/images/partners/aya_pay_black.svg"),
-    imageRoute: "/partners",
     innerDivStyle: "partner__block__inner ",
     imageHeight: 130,
     imageWidth: 120,
