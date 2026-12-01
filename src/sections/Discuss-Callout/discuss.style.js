@@ -74,7 +74,7 @@ const DiscussWrapper = styled.div`
     button{
         color: #1E2117;
         padding: 0.2em 1em;
-        border: 2px solid;
+        border: none;
         background: none;
         transition: color 0.25s,border-color 0.25s,transform 0.25s,box-shadow 0.25s;
         cursor: pointer;
