@@ -724,6 +724,70 @@ th { color: var(--muted); font-weight: 600; }
 .newsletter { display: flex; gap: .5rem; flex-wrap: wrap; }
 .newsletter input { flex: 1 1 12rem; padding: .65rem .8rem; border-radius: 8px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); font: inherit; }
 
+/* Cookie consent */
+.cookie-consent__banner[hidden] { display: none; }
+.cookie-consent__banner {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  z-index: 1400;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  width: 32.5rem;
+  max-width: calc(100% - 3rem);
+  padding: 0.75rem;
+  transform: translateX(-50%);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 0;
+  border-radius: 0.5rem;
+  box-shadow: 0 3px 5px -1px rgb(0 0 0 / 0.2), 0 6px 10px 0 rgb(0 0 0 / 0.14), 0 1px 18px 0 rgb(0 0 0 / 0.12);
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+.cookie-consent__copy {
+  flex: 1;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+.cookie-consent__copy a { color: #00b39f; }
+.cookie-consent__actions { display: flex; flex: 0 0 auto; justify-content: flex-end; gap: 0.5rem; }
+.cookie-consent__button { min-width: 5.75rem; padding: 0.625rem 0.875rem; white-space: nowrap; }
+.cookie-consent__banner .cookie-consent__button {
+  min-width: 92px;
+  padding: 10px 14px;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+  transition: 450ms all;
+}
+.cookie-consent__banner .btn-outline {
+  color: var(--color-text);
+  background: transparent;
+  border: 2px solid var(--color-text);
+}
+.cookie-consent__banner .btn-outline:hover {
+  color: var(--color-text);
+  background: transparent;
+}
+.cookie-consent__banner .btn-secondary,
+.cookie-consent__banner .btn-secondary:hover {
+  color: #ffffff;
+  background: #00b39f;
+}
+.cookie-consent__banner .btn-secondary:hover { background: #00d3a9; }
+@media (max-width: 37.5rem) {
+  .cookie-consent__banner { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 40rem) {
+  .cookie-consent__banner { bottom: 1rem; max-width: calc(100% - 2rem); }
+}
+
 /* Form Controls */
 .form-group {
   margin-bottom: var(--space-4);
