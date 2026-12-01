@@ -14,7 +14,7 @@ const SoSpecialWrapper = styled.div`
         width:5000px;
     }
     .slick-list{
-        padding: 10px 0 14px !important;
+        padding: 20px 0 32px !important;
     }
     @media only screen and (max-width:600px){
         padding:1rem;
@@ -144,6 +144,7 @@ const SoSpecialWrapper = styled.div`
         background-color:${(props) => props.theme.body};
         color:black;
         height: 30rem;
+        padding: 18px 28px;
         border:none;
         transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
         &:hover{
