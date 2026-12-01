@@ -66,13 +66,23 @@ const Projects = () => {
         </Row>
       </Container>
       <Slider {...settings}>
-        {partners.map((partner, index) => (
-          <Link className="partner-card" to={partner.imageRoute} key={index}>
+        {partners.map((partner) => {
+          const logo = (
             <div className={partner.innerDivStyle}>
               <LazyPartnerImage partner={partner} />
             </div>
-          </Link>
-        ))}
+          );
+
+          return partner.imageRoute ? (
+            <Link className="partner-card" to={partner.imageRoute} key={partner.name}>
+              {logo}
+            </Link>
+          ) : (
+            <div className="partner-card" key={partner.name}>
+              {logo}
+            </div>
+          );
+        })}
       </Slider>
     </PartnerItemWrapper>
   );
