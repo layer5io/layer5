@@ -34,6 +34,9 @@ test('template exposes the footer hook and guards the GTM parameter with hugo.Is
 
   assert.match(partial, /hugo\.IsProduction/);
   assert.match(partial, /site\.Params\.analytics\.gtmId/);
+  assert.match(partial, /https:\/\/layer5\.io\/company\/legal\/cookie-notice\//);
+  assert.match(partial, /https:\/\/layer5\.io\/company\/legal\/privacy\//);
+  assert.match(partial, /https:\/\/layer5\.io\/company\/legal\//);
   assert.match(script, /\[data-cookie-settings\]/);
   assert.match(script, /open-cookie-settings/);
   assert.match(script, /window\.openCookieSettings/);
