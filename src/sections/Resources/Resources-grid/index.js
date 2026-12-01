@@ -15,7 +15,7 @@ const sortOptions = [
   { value: "za", label: "Z-A" },
 ];
 const ResourceGrid = (props) => {
-  const [sortBy, setSortBy] = useState("newest");
+  const [sortBy, setSortBy] = useState("recent");
   const handleSortByChange = (event) => {
     setSortBy(event.target.value);
     props.setCurrentPage(1);
