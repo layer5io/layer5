@@ -455,6 +455,7 @@ html[data-theme="dark"] .icon-moon { display: block; }
 }
 .btn-ghost:hover, .btn--ghost:hover {
   border-color: var(--color-brand);
+  color: var(--color-text);
   text-decoration: none;
 }
 
