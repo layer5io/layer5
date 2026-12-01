@@ -54,6 +54,7 @@
         if (isOpen() && !m.contains(e.relatedTarget) && !m.matches(':hover')) setOpen(m, false);
       });
       m.addEventListener('keydown', (e) => {
+        if (!desktop.matches) return;
         const links = $$('a', panel);
         if (e.key === 'ArrowDown' && document.activeElement === btn) {
           e.preventDefault(); closeAll(m); setOpen(m, true); links[0]?.focus();
@@ -84,6 +85,108 @@
     });
     document.addEventListener('click', (e) => { if (!e.target.closest('[data-menu]')) closeAll(); });
     desktop.addEventListener('change', () => closeAll());
+  }
+
+  /* Mobile primary navigation (kept separate from the desktop mega-menu handlers). */
+  const mobileNavButton = $('[data-mobile-nav-toggle]');
+  const primaryNav = $('#primary-navigation');
+  if (mobileNavButton && primaryNav) {
+    const mobile = matchMedia('(max-width: 799.98px)');
+    const submenuButtons = $$('[data-mobile-submenu-toggle]', primaryNav);
+    const setSubmenuOpen = (button, open) => {
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      if (!panel) return;
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', `${open ? 'Collapse' : 'Expand'} ${button.dataset.mobileSubmenuToggle} submenu`);
+      panel.hidden = !open;
+    };
+    const closeSubmenus = () => submenuButtons.forEach((button) => setSubmenuOpen(button, false));
+    let closeTimer = null;
+    let transitionEndHandler = null;
+
+    const clearNavigationClose = () => {
+      if (closeTimer !== null) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      if (transitionEndHandler) {
+        primaryNav.removeEventListener('transitionend', transitionEndHandler);
+        transitionEndHandler = null;
+      }
+    };
+
+    const finishNavigationClose = () => {
+      clearNavigationClose();
+      primaryNav.hidden = true;
+    };
+
+    const setNavigationOpen = (open, immediate = false) => {
+      mobileNavButton.setAttribute('aria-expanded', String(open));
+      mobileNavButton.setAttribute('aria-label', `${open ? 'Close' : 'Open'} primary navigation`);
+
+      if (open) {
+        clearNavigationClose();
+        primaryNav.hidden = false;
+        requestAnimationFrame(() => {
+          if (mobileNavButton.getAttribute('aria-expanded') === 'true') {
+            primaryNav.classList.add('nav-open');
+          }
+        });
+        return;
+      }
+
+      closeSubmenus();
+      primaryNav.classList.remove('nav-open');
+
+      if (immediate || !mobile.matches || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        clearNavigationClose();
+        primaryNav.hidden = mobile.matches;
+        return;
+      }
+
+      clearNavigationClose();
+      transitionEndHandler = (event) => {
+        if (event.target !== primaryNav || event.propertyName !== 'max-height') return;
+        finishNavigationClose();
+      };
+      primaryNav.addEventListener('transitionend', transitionEndHandler);
+      closeTimer = setTimeout(finishNavigationClose, 350);
+    };
+    const syncBreakpoint = () => {
+      mobileNavButton.hidden = !mobile.matches;
+      submenuButtons.forEach((button) => { button.hidden = !mobile.matches; });
+      closeSubmenus();
+      setNavigationOpen(false, true);
+    };
+
+    syncBreakpoint();
+    mobile.addEventListener('change', syncBreakpoint);
+    mobileNavButton.addEventListener('click', () => setNavigationOpen(mobileNavButton.getAttribute('aria-expanded') !== 'true'));
+    submenuButtons.forEach((button) => button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      closeSubmenus();
+      setSubmenuOpen(button, open);
+    }));
+    document.addEventListener('click', (event) => {
+      if (!mobile.matches || mobileNavButton.getAttribute('aria-expanded') !== 'true') return;
+      if (event.target.closest('#primary-navigation, [data-mobile-nav-toggle]')) return;
+      setNavigationOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (!mobile.matches || event.key !== 'Escape') return;
+      const openButton = submenuButtons.find((button) => button.getAttribute('aria-expanded') === 'true');
+      if (openButton) {
+        event.preventDefault();
+        setSubmenuOpen(openButton, false);
+        openButton.focus();
+        return;
+      }
+      if (mobileNavButton.getAttribute('aria-expanded') === 'true') {
+        event.preventDefault();
+        setNavigationOpen(false);
+        mobileNavButton.focus();
+      }
+    });
   }
 
   /* {{< terminal >}} copy-to-clipboard */
