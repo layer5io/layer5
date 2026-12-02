@@ -17,7 +17,7 @@ Our cloud native application and infrastructure management software enables orga
 Our projects establish industry standards and enable developers, operators, and product owners with repeatable patterns and best practices for managing all aspects of distributed services.
 
 - [Meshery](https://meshery.io) — the cloud native manager for Kubernetes and multi-cluster infrastructure, with [hundreds of integrations](/cloud-native-management/meshery/integrations/).
-- [Layer5 Community](/handbook/) — an inclusive open source community of contributors, maintainers, and MeshMates.
+- [Layer5 Community](/community/handbook/) — an inclusive open source community of contributors, maintainers, and MeshMates.
 
 ## We are principled
 
