@@ -1019,6 +1019,95 @@ textarea:focus {
 }
 
 /* ==========================================================================
+   Breadcrumbs & 404 Page (#8568)
+   ========================================================================== */
+.breadcrumbs {
+  margin-bottom: var(--space-4);
+}
+.breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.breadcrumbs__link {
+  color: var(--color-link);
+}
+.breadcrumbs__sep {
+  color: var(--muted);
+  user-select: none;
+}
+.breadcrumbs__item--current span {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.not-found {
+  padding-block: var(--space-9) var(--space-8);
+}
+.not-found__hero {
+  text-align: center;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.not-found__code {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 10vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-link);
+}
+.not-found__title {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.2;
+  margin-bottom: var(--space-4);
+}
+.not-found__body {
+  margin-inline: auto;
+  margin-bottom: var(--space-4);
+}
+.not-found__subtitle {
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--muted);
+  margin: 0 0 var(--space-6);
+}
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+.not-found__recovery {
+  margin-top: var(--space-10);
+  padding-top: var(--space-7);
+  border-top: 1px solid var(--color-border);
+}
+.not-found__recovery-title {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: var(--space-5);
+}
+.not-found__links {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+.not-found__link-card h3 {
+  font-size: 1.125rem;
+}
+
+/* ==========================================================================
    Reduced Motion (DESIGN.md §8.3)
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

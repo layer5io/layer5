@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article class="wrap prose-wrap">
-  <p class="meta"><a href="{{ .Parent.RelPermalink }}">Integrations</a> / {{ .Params.category }}</p>
+  {{ partial "breadcrumbs.html" . }}
   <h1>{{ .Title }}</h1>
   <p class="lede">{{ .Params.summary | default .Description }}</p>
   <dl class="facts">

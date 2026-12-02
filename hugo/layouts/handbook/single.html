@@ -8,6 +8,7 @@
     </ul>
   </nav>
   <article class="docs__body">
+    {{ partial "breadcrumbs.html" . }}
     <h1>{{ .Title }}</h1>
     <div class="prose">{{ .Content }}</div>
   </article>
