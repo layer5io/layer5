@@ -250,15 +250,16 @@ const MembersPage = () => {
   /**
    * state storing the currently selected categories.
    */
-  const [members, setMembers] = useState([activeMember]);
+  const [members, setMembers] = useState(activeMember ? [activeMember] : []);
   const handleChange = (selection, { action, option }) => {
-    if (action === "select-option" && memberStatuses.has(option.value)) {
-      setMembers(selection.filter(({ value }) =>
+    const selected = selection ?? [];
+    if (action === "select-option" && memberStatuses.has(option?.value)) {
+      setMembers(selected.filter(({ value }) =>
         !memberStatuses.has(value) || value === option.value
       ));
       return;
     }
-    setMembers(selection);
+    setMembers(selected);
   };
   return (
     <>
