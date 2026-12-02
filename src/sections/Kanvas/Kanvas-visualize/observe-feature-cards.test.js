@@ -7,13 +7,28 @@ function setup(matches = true, legacy = false) {
   const changes = [];
   let listener;
   const media = { matches };
-  const add = (...args) => { listener = args.at(-1); };
-  const remove = (...args) => { assert.equal(args.at(-1), listener); listener = undefined; };
-  Object.assign(media, legacy ? { addListener: add, removeListener: remove } : { addEventListener: add, removeEventListener: remove });
-  const cards = Array.from({ length: 6 }, (_, i) => ({ getAttribute: () => `Feature${i + 1}` }));
+  const add = (...args) => {
+    listener = args.at(-1);
+  };
+  const remove = (...args) => {
+    assert.equal(args.at(-1), listener);
+    listener = undefined;
+  };
+  Object.assign(
+    media,
+    legacy
+      ? { addListener: add, removeListener: remove }
+      : { addEventListener: add, removeEventListener: remove },
+  );
+  const cards = Array.from({ length: 6 }, (_, i) => ({
+    getAttribute: () => `Feature${i + 1}`,
+  }));
   const browser = {
     matchMedia(query) {
-      assert.equal(query, "(max-width: 992px), (hover: none), (any-pointer: coarse)");
+      assert.equal(
+        query,
+        "(max-width: 992px), (hover: none), (any-pointer: coarse)",
+      );
       return media;
     },
     IntersectionObserver: class {
@@ -24,18 +39,45 @@ function setup(matches = true, legacy = false) {
         assert.equal(options.threshold, 0.25);
         observers.push(this);
       }
-      observe(card) { this.cards.push(card); }
-      disconnect() { this.disconnected = true; }
+      observe(card) {
+        this.cards.push(card);
+      }
+      disconnect() {
+        this.disconnected = true;
+      }
     },
   };
-  const cleanup = observeFeatureCards([...cards, null], (value) => changes.push([...value]), browser);
-  const entry = (i, ratio, intersecting = true) => ({ target: cards[i], intersectionRatio: ratio, isIntersecting: intersecting });
-  return { observers, changes, cleanup, entry, cards, change(value) { media.matches = value; listener(); }, hasListener: () => !!listener };
+  const cleanup = observeFeatureCards(
+    [...cards, null],
+    (value) => changes.push([...value]),
+    browser,
+  );
+  const entry = (i, ratio, intersecting = true) => ({
+    target: cards[i],
+    intersectionRatio: ratio,
+    isIntersecting: intersecting,
+  });
+  return {
+    observers,
+    changes,
+    cleanup,
+    entry,
+    cards,
+    change(value) {
+      media.matches = value;
+      listener();
+    },
+    hasListener: () => !!listener,
+  };
 }
 
 test("SSR and missing browser APIs never update state", () => {
   for (const browser of [undefined, {}, { matchMedia() {} }]) {
-    const cleanup = observeFeatureCards([], () => assert.fail("unexpected state update"), browser);
+    const cleanup = observeFeatureCards(
+      [],
+      () => assert.fail("unexpected state update"),
+      browser,
+    );
     cleanup();
   }
 });

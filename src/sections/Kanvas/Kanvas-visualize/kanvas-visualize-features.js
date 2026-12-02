@@ -191,7 +191,8 @@ const KanvasVisualizerFeatures = () => {
         if (card) setFocusedFeature(card.getAttribute("data-feature-id"));
       }}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setFocusedFeature("");
+        if (!event.currentTarget.contains(event.relatedTarget))
+          setFocusedFeature("");
       }}
     >
       <Row>
