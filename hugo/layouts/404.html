@@ -8,8 +8,8 @@
 
     <div class="not-found__actions">
       {{ partial "button.html" (dict "url" site.Home.RelPermalink "text" "Return to Layer5" "style" "secondary" "id" "return-layer5") }}
-      <button class="btn btn-default" type="button" data-404-next aria-label="Show another 404 message">Show another message</button>
-      <button class="btn btn-ghost" type="button" data-search-open aria-label="Search Layer5">Search layer5.io</button>
+      <button class="btn btn-default" type="button" data-404-next>Show another message</button>
+      <button class="btn btn-ghost" type="button" data-search-open>Search layer5.io</button>
       <button class="btn btn-outline" type="button" id="report-broken-link" data-404-report aria-label="Report broken link">Report Broken Link</button>
     </div>
   </div>
@@ -185,7 +185,7 @@
 
     const brokenUrl = sanitizeUrl(window.location.href);
     const referrer = document.referrer ? sanitizeUrl(document.referrer) : "Direct / Bookmark";
-    const platform = navigator.platform || "Unknown OS";
+    const platform = navigator.userAgentData?.platform || navigator.platform || "Unknown OS";
     const browserName = getBrowserName(navigator.userAgent);
     const issueTitle = encodeURIComponent("[404] Broken Link Found");
     const issueBody = encodeURIComponent(
