@@ -9,6 +9,9 @@ const DataCardWrapper = styled.div`
   color: ${(props) => props.theme.text};
   padding: 2rem;
   transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  @media (max-width: 62rem) {
+    padding: 1.5rem;
+  }
 
   ul {
     list-style: none;
@@ -17,12 +20,13 @@ const DataCardWrapper = styled.div`
   .col-1 li {
     display: flex;
     align-items: center;
-    vertical-align: center;
+    gap: 1rem;
     margin-bottom: 1.5rem;
     img {
-      margin-right: 1rem;
+      flex-shrink: 0;
     }
     h5 {
+      margin: 0;
       font-weight: 600;
       transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
