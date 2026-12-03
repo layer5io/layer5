@@ -10,9 +10,9 @@ export const ResourceNavigationWrapper = styled.div`
       float: right;
       background: transparent;
       border: none;
-      border-radius: 4px;
-      padding: 0.15rem 0.45rem;
+      padding: 0;
       font-family: inherit;
+      line-height: inherit;
       font-size: 0.9rem;
       color: ${(props) => props.theme.primaryColor};
       cursor: pointer;
@@ -24,8 +24,12 @@ export const ResourceNavigationWrapper = styled.div`
         height: 1rem; 
       }
 
+      &:hover{
+        box-shadow: none;
+      }
+
       &:focus-visible{
-        box-shadow: 0 0 0 2px rgba(0, 179, 159, 0.35);
+        border-radius: 4px;
       }
     }
   }
@@ -35,7 +39,7 @@ export const ResourceNavigationWrapper = styled.div`
   }
   .heading-name>.clear-filters-btn:hover:not(:disabled){
     color: ${(props) => props.theme.secondaryColor};
-    box-shadow: 0 2px 8px rgba(0, 179, 159, 0.22);
+    box-shadow: none;
   }
 
   .heading-name>strong{
@@ -71,17 +75,8 @@ export const ResourceNavigationWrapper = styled.div`
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 179, 159, 0.28);
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
-    &:hover{
-      box-shadow: 0 4px 12px rgba(0, 179, 159, 0.4);
-    }
-    &:active{
-      transform: translateY(1px);
-      box-shadow: 0 1px 4px rgba(0, 179, 159, 0.25);
-    }
     &:focus-visible{
-      box-shadow: 0 0 0 2px rgba(0, 179, 159, 0.35);
+      border-radius: 5px;
     }
     span{
       padding-left: 0.5rem;
@@ -163,24 +158,22 @@ input[type="checkbox"] {
                 width: 100%;
                 background: transparent;
                 border: none;
-                border-radius: 6px;
-                padding: 0.25rem 0.4rem;
+                padding: 0;
                 font: inherit;
-                color: inherit;
+                color: ${(props) => props.theme.text};
                 text-align: left;
-                transition: background-color 0.2s ease, box-shadow 0.2s ease;
+                transition: color 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
                 span,
                 p{
                     display:inline;
+                    color: inherit;
                 }
                 cursor: pointer;
                 &:hover{
-                    background-color: rgba(0, 179, 159, 0.08);
-                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+                    box-shadow: none;
                 }
                 &:focus-visible{
-                    border-radius: 6px;
-                    box-shadow: 0 0 0 2px rgba(0, 179, 159, 0.35);
+                    border-radius: 4px;
                 }
             }
          
