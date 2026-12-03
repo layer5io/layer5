@@ -14,12 +14,23 @@ export const BooksPageWrapper = styled.div`
         margin: -1.25rem auto 2rem;
     }
     .slick-slide{
+        position: relative;
         filter: drop-shadow(0px 0px 8px gray) brightness(0.75);
+        transition: filter 0.3s ease-in-out;
         .book_image{
-            cursor: grab;
+            cursor: pointer;
         }
         .book_image:active{
             cursor: grabbing;
+        }
+        &:hover,
+        &:focus-within{
+            z-index: 2;
+            filter: drop-shadow(0px 0px 12px rgba(0, 179, 159, 0.45)) brightness(1);
+            .book_image{
+                cursor: pointer;
+                transform: scale(1.06);
+            }
         }
     }
 
@@ -35,6 +46,21 @@ export const BooksPageWrapper = styled.div`
             z-index: 1;
             transform: scale(1.1);
         }
+        &:hover,
+        &:focus-within{
+            z-index: 2;
+            filter: drop-shadow(0px 0px 12px rgba(0, 179, 159, 0.45));
+            .book_image{
+                transform: scale(1.13);
+            }
+        }
+    }
+
+    .book_image{
+        position: relative;
+        width: 100% !important;
+        max-width: 30rem;
+        transition: transform 0.35s ease-in-out;
         a{
             cursor: pointer;
             position: absolute;
@@ -42,13 +68,18 @@ export const BooksPageWrapper = styled.div`
             left: 0;
             bottom: 0;
             right: 0;
+            &:focus-visible{
+                outline: 2px solid #00b39f;
+                outline-offset: 4px;
+            }
         }
     }
 
-    .book_image{
-        width: 100% !important;
-        max-width: 30rem;
-        transition: all 0.5s ease-in-out;
+    @media (prefers-reduced-motion: reduce){
+        .slick-slide,
+        .book_image{
+            transition: none;
+        }
     }
 
     /* Same slide padding as the 1050px block, so cover spacing is consistent above 1050px. */
