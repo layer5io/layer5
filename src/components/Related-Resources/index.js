@@ -72,7 +72,7 @@ const RelatedResources = props => {
       </div>
       {
         hasMounted &&
-                <Slider key={`related-resources-slider-${slidesToShow}`} {...sliderSettings}>
+                <Slider {...sliderSettings}>
                   {
                     resourceType === "resources" ? relatedResources.map(({ resource }) => {
                       return (
