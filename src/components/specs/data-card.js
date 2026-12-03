@@ -9,6 +9,13 @@ const DataCardWrapper = styled.div`
   color: ${(props) => props.theme.text};
   padding: 2rem;
   transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  @media (max-width: 62rem) {
+    padding: 1.5rem;
+  }
+
+  .data-card-row {
+    flex-wrap: wrap;
+  }
 
   ul {
     list-style: none;
@@ -17,12 +24,13 @@ const DataCardWrapper = styled.div`
   .col-1 li {
     display: flex;
     align-items: center;
-    vertical-align: center;
+    gap: 1rem;
     margin-bottom: 1.5rem;
     img {
-      margin-right: 1rem;
+      flex-shrink: 0;
     }
     h5 {
+      margin: 0;
       font-weight: 600;
       transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
@@ -42,8 +50,8 @@ const DataCardWrapper = styled.div`
 const DataCard = () => {
   return (
     <DataCardWrapper>
-      <Row $Vcenter>
-        <Col className="col-1" $sm={6} $lg={6}>
+      <Row className="data-card-row" $Vcenter>
+        <Col className="col-1" $xs={12} $lg={6}>
           <ul>
             <li>
               <img src={List_Icon} alt="" aria-hidden="true" loading="lazy" />
@@ -59,7 +67,7 @@ const DataCard = () => {
             </li>
           </ul>
         </Col>
-        <Col className="col-1" $sm={6} $lg={6}>
+        <Col className="col-1" $xs={12} $lg={6}>
           <ul>
             <li>
               <img src={List_Icon} alt="" aria-hidden="true" loading="lazy" />
