@@ -28,11 +28,11 @@ const NavTitle = styled.div`
 `;
 
 const NavList = styled.ul`
-  list-style: none !important;
+  list-style: none;
   margin: 0;
   padding-left: 1rem;
   li {
-    list-style: none !important;
+    list-style: none;
     margin-bottom: 0.5rem;
   }
   li a {
@@ -48,6 +48,21 @@ const NavList = styled.ul`
   li a.active {
     color: #00b39f;
     font-weight: 600;
+  }
+`;
+
+const SubNavList = styled.ul`
+  list-style: none !important;
+  margin: 0.35rem 0 0 0;
+  padding-left: 0.85rem;
+  border-left: 1px solid ${(props) => props.theme.grey1D1817ToGreyE6E6E6};
+  li {
+    list-style: none !important;
+    margin-bottom: 0.35rem;
+  }
+  li a {
+    font-size: 0.8rem;
+    opacity: 0.85;
   }
 `;
 
@@ -84,7 +99,11 @@ const LfxPageNav = ({ items }) => {
       setShowTop(scrolled >= total - 100);
 
       let current = "";
-      items.forEach((item) => {
+      const flatItems = items.flatMap((item) => [
+        item,
+        ...(item.children || []),
+      ]);
+      flatItems.forEach((item) => {
         const el = document.querySelector(item.href);
         if (el && window.scrollY >= el.offsetTop - LFX_SCROLL_OFFSET) {
           current = item.href;
@@ -93,6 +112,7 @@ const LfxPageNav = ({ items }) => {
       setActiveHref(current);
     };
     window.addEventListener("scroll", onScroll);
+    onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, [items]);
 
@@ -121,10 +141,27 @@ const LfxPageNav = ({ items }) => {
               <a
                 href={item.href}
                 className={activeHref === item.href ? "active" : ""}
-                onClick={(e) => handleNavClick(e, item.href)}
+                aria-current={activeHref === item.href ? "location" : undefined}
               >
                 {item.label}
               </a>
+              {item.children && (
+                <SubNavList>
+                  {item.children.map((child) => (
+                    <li key={child.href}>
+                      <a
+                        href={child.href}
+                        className={activeHref === child.href ? "active" : ""}
+                        aria-current={
+                          activeHref === child.href ? "location" : undefined
+                        }
+                      >
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </SubNavList>
+              )}
             </li>
           ))}
         </NavList>
