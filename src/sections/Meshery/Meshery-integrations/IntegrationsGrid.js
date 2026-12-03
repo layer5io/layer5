@@ -119,7 +119,7 @@ const IntegrationsGrid = ({ category, count }) => {
     setSearchQuery,
     searchQuery,
     ["frontmatter", "title"],
-    ["frontmatter", "title"],
+    ["fields", "slug"],
   );
   const [activeIntegrationList, setIntegrationList] = useState([]);
   const [hideFilter, setHideFilter] = useState(false);
