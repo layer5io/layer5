@@ -19,6 +19,33 @@ const RelatedResources = props => {
     return frontmatter?.type === "Article" || frontmatter?.type === "Comparison";
   };
 
+  const sliderSettings = {
+    dots: false,
+    arrows: true,
+    infinite: false,
+    speed: 500,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    responsive: [
+      {
+        breakpoint: 991,
+        settings: {
+          slidesToShow: 2,
+          arrows: false,
+          dots: true,
+        },
+      },
+      {
+        breakpoint: 720,
+        settings: {
+          slidesToShow: 1,
+          arrows: false,
+          dots: true,
+        },
+      },
+    ],
+  };
+
   return (
     <RelatedResourcesWrapper>
       <div className="widgets-title">
@@ -26,14 +53,7 @@ const RelatedResources = props => {
       </div>
       {
         hasMounted &&
-                <Slider
-                  dots= { window.innerWidth < 992 }
-                  arrows={ window.innerWidth >= 992 }
-                  infinite= {false}
-                  speed= "500"
-                  slidesToShow= {window.innerWidth <= 720 ? 1 : window.innerWidth <= 991 ? 2 : 3}
-                  slidesToScroll= {1}
-                >
+                <Slider {...sliderSettings}>
                   {
                     resourceType === "resources" ? relatedResources.map(({ resource }) => {
                       return (
