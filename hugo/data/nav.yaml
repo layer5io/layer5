@@ -58,7 +58,7 @@ menus:
     path: /community
     items:
       - { name: Open Source Projects, path: /projects }
-      - { name: Handbook, path: /community/handbook }
+      - { name: Handbook, path: /community/handbook, local: true }
       - name: Members
         path: /community/members
         children:

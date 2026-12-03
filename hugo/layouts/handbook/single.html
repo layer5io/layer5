@@ -1,19 +1,36 @@
 {{ define "main" }}
+{{ $base := .CurrentSection.RelPermalink }}
+{{ with resources.Get "css/handbook.css" }}
+{{ $css := . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}
+<header class="docs-hero"><div class="wrap"><h1>{{ .Title }}</h1></div></header>
 <div class="wrap docs">
-  <nav class="docs__nav" aria-label="Handbook" data-pagefind-ignore>
-    <p class="footer-title">{{ .CurrentSection.Title }}</p>
-    <ul class="plain">
-      {{ $here := . }}
-      {{ range .CurrentSection.Pages.ByWeight }}<li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $here.RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a></li>{{ end }}
-    </ul>
+  <button class="btn-icon docs__toggle" type="button" aria-controls="handbook-nav" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" aria-hidden="true">
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+    <span>Handbook menu</span>
+  </button>
+  <div class="docs__scrim" hidden aria-hidden="true"></div>
+
+  <nav id="handbook-nav" class="docs__nav" aria-label="Handbook" data-pagefind-ignore>
+    <button class="btn-icon docs__close" type="button">Close menu</button>
+    <p class="docs__label"><a href="{{ $base }}">{{ .CurrentSection.Title }}</a></p>
+    {{ partial "handbook-sidebar.html" (dict "nodes" site.Data.handbook.tree "current" . "base" $base) }}
   </nav>
+
   <article class="docs__body">
-    <h1>{{ .Title }}</h1>
     <div class="prose">{{ .Content }}</div>
   </article>
-  <aside class="docs__toc" data-pagefind-ignore>
-    <p class="footer-title">On this page</p>
-    {{ .TableOfContents }}
+
+  <aside class="docs__toc" aria-label="On this page" data-pagefind-ignore>
+    {{ partial "handbook-toc.html" . }}
   </aside>
 </div>
+{{ with resources.Get "js/handbook.js" }}
+{{ $js := . | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}
 {{ end }}
