@@ -1,19 +1,13 @@
 import React from "react";
-import { SistentThemeProvider, useTheme } from "@sistent/sistent";
+import { HiOutlineChevronDown } from "@react-icons/all-files/hi/HiOutlineChevronDown";
 import { useStyledDarkMode } from "../../../theme/app/useStyledDarkMode";
 import { Field } from "./sortbox.style";
 
-const SortField = ({ id, value, onChange, options }) => {
-  const theme = useTheme();
+const SortBox = ({ id, value, onChange, options }) => {
+  const { isDark } = useStyledDarkMode();
 
   return (
-    <Field
-      $text={theme.palette.text.primary}
-      $fill={theme.palette.background.paper}
-      $border={theme.palette.text.secondary}
-      $focus={theme.palette.primary.main}
-      $hover={theme.palette.action.hover}
-    >
+    <Field $isDark={isDark}>
       <select
         id={id}
         value={value}
@@ -26,20 +20,8 @@ const SortField = ({ id, value, onChange, options }) => {
           </option>
         ))}
       </select>
+      <HiOutlineChevronDown className="sort-chevron" aria-hidden="true" />
     </Field>
-  );
-};
-
-const SortBox = (props) => {
-  const { isDark } = useStyledDarkMode();
-
-  return (
-    <SistentThemeProvider
-      initialMode={isDark ? "dark" : "light"}
-      key={isDark ? "dark" : "light"}
-    >
-      <SortField {...props} />
-    </SistentThemeProvider>
   );
 };
 
