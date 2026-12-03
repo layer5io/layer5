@@ -1,0 +1,17 @@
+{{ define "walk" }}
+  {{ $ctx := .ctx }}{{ $trail := .trail }}
+  {{ range .nodes }}
+    {{ $node := . }}
+    {{ $body := $node.body | default (printf "Sample content for %s.\n\n## Overview\n\nPlaceholder text.\n\n## Details\n\nMore placeholder text.\n\n### A sub-point\n\nEven more placeholder text.\n\n## Related\n\nLinks go here.\n" $node.title) }}
+    {{ $ctx.AddPage (dict
+      "path" $node.id
+      "title" $node.title
+      "params" (dict "node_id" $node.id "ancestors" $trail)
+      "content" (dict "mediaType" "text/markdown" "value" $body)
+    ) }}
+    {{ with $node.children }}
+      {{ template "walk" (dict "ctx" $ctx "nodes" . "trail" ($trail | append $node.id)) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ template "walk" (dict "ctx" . "nodes" site.Data.handbook.tree "trail" (slice)) }}
