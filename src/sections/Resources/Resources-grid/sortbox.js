@@ -18,6 +18,7 @@ const SortField = ({ id, value, onChange, options }) => {
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
+        aria-label="sort resources"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
