@@ -10,14 +10,13 @@ import { ResourcePageWrapper } from "./resourceGrid.style";
 
 const sortOptions = [
   { value: "recent", label: "Recent" },
-  { value: "oldest", label: "Oldest" },
   { value: "az", label: "A-Z" },
   { value: "za", label: "Z-A" },
 ];
 const ResourceGrid = (props) => {
   const [sortBy, setSortBy] = useState("recent");
-  const handleSortByChange = (event) => {
-    setSortBy(event.target.value);
+  const handleSortByChange = (value) => {
+    setSortBy(value);
     props.setCurrentPage(1);
   };
   const sortedData = [...props.data].sort((a, b) => {
@@ -25,7 +24,6 @@ const ResourceGrid = (props) => {
     const titleB = b.frontmatter?.title ?? "";
     const dateA = new Date(a.frontmatter?.date).getTime() || 0;
     const dateB = new Date(b.frontmatter?.date).getTime() || 0;
-    if (sortBy === "oldest") return dateA - dateB;
     if (sortBy === "az") return titleA.localeCompare(titleB);
     if (sortBy === "za") return titleB.localeCompare(titleA);
     return dateB - dateA;

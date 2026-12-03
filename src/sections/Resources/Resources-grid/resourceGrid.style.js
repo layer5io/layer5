@@ -6,7 +6,7 @@ export const ResourcePageWrapper = styled.div`
 
   .search {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-around;
     align-items: center;
     gap: 1rem;
     width: 100%;
@@ -15,7 +15,6 @@ export const ResourcePageWrapper = styled.div`
     .sort-by {
       flex: 0 0 30%;
       min-width: 0;
-      margin-bottom: 1.5rem;
     }
     .searchBox {
       flex: 0 0 50%;
