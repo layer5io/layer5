@@ -32,9 +32,9 @@ export const repo_data = [
         image: five,
         site: "https://layer5.io/",
         language: "Gatsby",
-        maintainers_name: ["Rajesh Nagarajan", "Rian Cteulp"],
+        maintainers_name: ["Saurabh Raghuvanshi", "Rian Cteulp"],
         link: [
-          "https://layer5.io/community/members/rajesh-nagarajan",
+          "https://layer5.io/community/members/saurabh-raghuvanshi",
           "https://layer5.io/community/members/rian-cteulp",
         ],
         repository: "https://github.com/layer5io/layer5",
