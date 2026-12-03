@@ -28,7 +28,6 @@ export const BooksPageWrapper = styled.div`
             z-index: 2;
             filter: drop-shadow(0px 0px 12px rgba(0, 179, 159, 0.45)) brightness(1);
             .book_image{
-                cursor: pointer;
                 transform: scale(1.06);
             }
         }
@@ -48,8 +47,6 @@ export const BooksPageWrapper = styled.div`
         }
         &:hover,
         &:focus-within{
-            z-index: 2;
-            filter: drop-shadow(0px 0px 12px rgba(0, 179, 159, 0.45));
             .book_image{
                 transform: scale(1.13);
             }

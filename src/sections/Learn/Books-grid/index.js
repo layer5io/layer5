@@ -13,13 +13,14 @@ const BooksPage = ({ hide_path }) => {
   const lastSlidIndexRef = useRef(null);
   const slideTimerRef = useRef(null);
 
-  useEffect(() => {
-    return () => {
-      if (slideTimerRef.current) {
-        clearTimeout(slideTimerRef.current);
-      }
-    };
-  }, []);
+  const clearSlideTimer = () => {
+    if (slideTimerRef.current) {
+      clearTimeout(slideTimerRef.current);
+      slideTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => clearSlideTimer, []);
 
   const data = useStaticQuery(
     graphql`query allBooks {
@@ -62,9 +63,7 @@ const BooksPage = ({ hide_path }) => {
       isSlidingRef.current = true;
       lastSlidIndexRef.current = index;
       sliderRef.current.slickGoTo(index);
-      if (slideTimerRef.current) {
-        clearTimeout(slideTimerRef.current);
-      }
+      clearSlideTimer();
       slideTimerRef.current = setTimeout(() => {
         slideTimerRef.current = null;
         isSlidingRef.current = false;
@@ -84,10 +83,7 @@ const BooksPage = ({ hide_path }) => {
   };
 
   const handleAfterChange = () => {
-    if (slideTimerRef.current) {
-      clearTimeout(slideTimerRef.current);
-      slideTimerRef.current = null;
-    }
+    clearSlideTimer();
     isSlidingRef.current = false;
     const hovered = hoveredCardRef.current;
     if (hovered && hovered.index !== lastSlidIndexRef.current) {
