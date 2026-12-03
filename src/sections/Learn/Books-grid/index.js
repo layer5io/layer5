@@ -141,6 +141,8 @@ const BooksPage = ({ hide_path }) => {
               key={id}
               onMouseEnter={(event) => handleBookHover(index, event)}
               onMouseLeave={handleBookLeave}
+              onFocus={(event) => handleBookHover(index, event)}
+              onBlur={handleBookLeave}
             >
               <div className="blog-slider_img">
                 <img src={frontmatter.cover.publicURL} alt={frontmatter.title} />
