@@ -73,7 +73,7 @@
   var links = document.querySelectorAll('.hb-toc a');
   if (!links.length) return;
 
-  var SCROLL_LINE = 110;   /* px from viewport top; keep close to scroll-margin-top (6rem = 96px) */
+  var SCROLL_LINE = 110;   /* px from viewport top; must exceed html scroll-padding-top (5rem = 80px) */
   var LOCK_MS = 700;
   var byId = {}, heads = [], active = null, lockUntil = 0, ticking = false;
 

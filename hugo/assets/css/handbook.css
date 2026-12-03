@@ -171,10 +171,10 @@
     font-size: 1.4rem;
 }
 
-/* Leave room for the sticky header when jumping to a heading from the TOC.
-   Must be >= SCROLL_LINE in handbook.js minus a few px. */
-.docs .docs__body .prose :is(h2, h3, h4) {
-    scroll-margin-top: 6rem;
+/* TOC jumps: main.css's html scroll-padding-top (5rem) already clears the sticky
+   header. The bottom space lets short pages scroll their last heading up there. */
+.docs .docs__body {
+    padding-bottom: 60vh;
 }
 
 /* Mobile drawer (< 992px, same breakpoint as main.css's 62rem) */
