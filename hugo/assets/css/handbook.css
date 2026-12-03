@@ -2,6 +2,7 @@
    Every selector is prefixed with .docs so it beats the older .docs__nav li a /
    .docs__toc rules in main.css without !important. */
 
+/* Layout */
 .docs {
     grid-template-columns: 16rem minmax(0, 1fr) 14rem;
     gap: var(--space-6);
@@ -21,22 +22,39 @@
     font-size: .92rem;
 }
 
+.docs .docs__toggle,
+.docs .docs__scrim,
+.docs .docs__close {
+    display: none;
+}
+
+/* Hero banner: matches layer5.io handbook */
+.docs-hero {
+    background: linear-gradient(90deg, var(--color-active) 0%, var(--color-brand-strong) 100%);
+    color: #ffffff;
+    text-align: center;
+    padding-block: var(--space-10);
+    margin-bottom: var(--space-8);
+}
+
+.docs-hero h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+}
+
+/* Sidebar label */
 .docs .docs__label {
-    margin: 0 0 var(--space-3);
+    margin: 0 0 var(--space-4);
     font-family: var(--font-heading);
-    font-weight: 600;
+    font-size: 1.15rem;
+    font-weight: 400;
     color: var(--color-heading);
 }
 
 .docs .docs__label a {
     color: inherit;
     text-decoration: none;
-}
-
-.docs .docs__toggle,
-.docs .docs__scrim,
-.docs .docs__close {
-    display: none;
 }
 
 /* Sidebar tree */
@@ -61,24 +79,21 @@
     flex: 1 1 auto;
     min-width: 0;
     display: block;
-    padding: var(--space-2) var(--space-3);
+    padding: var(--space-3);
     border-radius: 6px;
-    color: var(--muted);
+    color: var(--color-text);
+    font-size: 1.05rem;
     text-decoration: none;
-    background: transparent;
 }
 
 .docs .hb-tree__link:hover {
-    color: var(--color-text);
-    background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+    color: var(--color-link);
     text-decoration: none;
 }
 
 .docs .hb-tree__link[aria-current="page"] {
-    color: var(--color-text);
+    color: var(--color-link);
     font-weight: 600;
-    background: color-mix(in srgb, var(--color-brand) 14%, transparent);
-    box-shadow: inset 2px 0 0 var(--color-brand);
 }
 
 .docs .hb-tree__toggle {
@@ -108,7 +123,7 @@
     transform: none;
 }
 
-/* TOC */
+/* TOC ("On this page") */
 .docs .hb-toc ul {
     list-style: none;
     margin: 0;
@@ -121,10 +136,10 @@
 
 .docs .hb-toc a {
     display: block;
-    padding: var(--space-2) 0 var(--space-2) var(--space-3);
-    color: var(--muted);
+    padding: var(--space-2) 0;
+    color: var(--color-link);
+    font-size: 1.05rem;
     text-decoration: none;
-    border-left: 2px solid var(--color-border);
 }
 
 .docs .hb-toc a:hover {
@@ -134,7 +149,32 @@
 .docs .hb-toc a.is-active {
     color: var(--color-link);
     font-weight: 600;
-    border-left-color: var(--color-brand);
+    text-decoration: underline;
+}
+
+/* Article content */
+.docs .docs__body .prose {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.docs .docs__body .prose> :first-child {
+    margin-top: 0;
+}
+
+.docs .docs__body .prose h2 {
+    font-size: 1.9rem;
+    margin: var(--space-8) 0 var(--space-4);
+}
+
+.docs .docs__body .prose h3 {
+    font-size: 1.4rem;
+}
+
+/* Leave room for the sticky header when jumping to a heading from the TOC.
+   Must be >= SCROLL_LINE in handbook.js minus a few px. */
+.docs .docs__body .prose :is(h2, h3, h4) {
+    scroll-margin-top: 6rem;
 }
 
 /* Mobile drawer (< 992px, same breakpoint as main.css's 62rem) */
@@ -212,74 +252,3 @@
         transition: none;
     }
 }
-/* Match layer5.io handbook: teal hero banner, plain-text nav, teal TOC links */
-.docs-hero {
-    background: linear-gradient(90deg, var(--color-active) 0%, var(--color-brand-strong) 100%);
-    color: #ffffff;
-    text-align: center;
-    padding-block: var(--space-10);
-    margin-bottom: var(--space-8);
-}
-
-.docs-hero h1 {
-    margin: 0;
-    color: #ffffff;
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
-}
-
-.docs .docs__label {
-    font-size: 1.15rem;
-    font-weight: 400;
-    margin-bottom: var(--space-4);
-}
-
-.docs .hb-tree__link {
-    color: var(--color-text);
-    font-size: 1.05rem;
-    padding: var(--space-3) var(--space-3);
-}
-
-.docs .hb-tree__link:hover {
-    background: transparent;
-    color: var(--color-link);
-}
-
-.docs .hb-tree__link[aria-current="page"] {
-    background: transparent;
-    box-shadow: none;
-    color: var(--color-link);
-    font-weight: 600;
-}
-
-.docs .docs__body .prose {
-    font-size: 1.1rem;
-    line-height: 1.7;
-}
-
-.docs .docs__body .prose h2 {
-    font-size: 1.9rem;
-    margin: 0 0 var(--space-4);
-}
-
-.docs .docs__body .prose h3 {
-    font-size: 1.4rem;
-}
-
-.docs .hb-toc a {
-    border-left: 0;
-    padding-left: 0;
-    color: var(--color-link);
-    font-size: 1.05rem;
-}
-
-.docs .hb-toc a.is-active {
-    border-left: 0;
-    text-decoration: underline;
-}
-
-.docs .docs__label:has(+ .hb-toc) {
-    display: none;
-}
-
-.docs .docs__body .prose h2 { margin-top: var(--space-8); }
-.docs .docs__body .prose > :first-child { margin-top: 0; }
