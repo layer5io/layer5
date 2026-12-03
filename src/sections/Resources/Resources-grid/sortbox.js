@@ -14,7 +14,6 @@ const SortField = ({ id, value, onChange, options }) => {
       $focus={theme.palette.primary.main}
       $hover={theme.palette.action.hover}
     >
-      <label htmlFor={id}>Sort By</label>
       <select
         id={id}
         value={value}
