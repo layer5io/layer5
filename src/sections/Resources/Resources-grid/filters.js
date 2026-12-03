@@ -69,52 +69,62 @@ const Navigation = (props) => {
     <ResourceNavigationWrapper>
       <div className="filter">
         <div className="heading">
-          <div onClick={() => {
-            setExpandFilter(!expandFilter);
-          }} className="filter-menu-icon"
-          >
-            {expandFilter ? (
-              <button className="filter-btn">
-                <IoClose className="filter-icon filter-close" />
-                <span>Filters</span>
-              </button>
-            )  :
-              (
-                <button className="filter-btn">
-                  <FiFilter className="filter-icon filter-open"/>
-                  <span>Filters</span>
-                </button>
+          <div className="filter-menu-icon">
+            <button
+              type="button"
+              className="filter-btn"
+              aria-expanded={expandFilter}
+              aria-controls={expandFilter ? "filters-boxes" : undefined}
+              onClick={() => setExpandFilter(!expandFilter)}
+            >
+              {expandFilter ? (
+                <IoClose className="filter-icon filter-close" aria-hidden="true" />
+              ) : (
+                <FiFilter className="filter-icon filter-open" aria-hidden="true" />
               )}
+              <span>Filters</span>
+            </button>
           </div>
-          <p className="heading-name" >
+          <p className="heading-name">
             <strong>Filters</strong>
-            <span className= {`${props.resources.length === 0 ? "clear-disabled" : "clear-enabled"} desk-view`} onClick={props.clear}>
+            <button
+              type="button"
+              className={`clear-filters-btn ${props.resources.length === 0 ? "clear-disabled" : "clear-enabled"} desk-view`}
+              onClick={props.clear}
+              disabled={props.resources.length === 0}
+            >
               Clear Filters
-            </span>
-            {expandFilter ? (<span className= {`${props.resources.length === 0 ? "clear-disabled" : "clear-enabled mob-view"}`} onClick={props.clear}>
-              Clear Filters
-            </span>) : ""}
+            </button>
+            {expandFilter && (
+              <button
+                type="button"
+                className={`clear-filters-btn ${props.resources.length === 0 ? "clear-disabled" : "clear-enabled"} mob-view`}
+                onClick={props.clear}
+                disabled={props.resources.length === 0}
+              >
+                Clear Filters
+              </button>
+            )}
           </p>
         </div>
 
-        <div className="filters-boxes" id={expandFilter ? "filters-boxes" : ""}>
-          <div className="toggle-btn"  onClick={function () {
-            setExpandType(!expandType);
-          }}
+        <div className="filters-boxes" id={expandFilter ? "filters-boxes" : undefined}>
+          <button
+            type="button"
+            className="toggle-btn"
+            aria-expanded={expandType}
+            aria-controls="filter-type-list"
+            onClick={() => setExpandType(!expandType)}
           >
-            <p><strong>Type</strong></p>
+            <span><strong>Type</strong></span>
             {expandType ? (
-              <HiOutlineChevronUp
-                className="menu-icon"
-              />
+              <HiOutlineChevronUp className="menu-icon" aria-hidden="true" />
             ) : (
-              <HiOutlineChevronDown
-                className="menu-icon"
-              />
+              <HiOutlineChevronDown className="menu-icon" aria-hidden="true" />
             )}
-          </div>
+          </button>
           <div className="list">
-            <ul className={`ul ${expandType ? "ul-open" : ""}`}>
+            <ul id="filter-type-list" className={`ul ${expandType ? "ul-open" : ""}`}>
               {typeOptions[0].subdata.map((x) => (
                 <li key={x.id}>
                   <label>
@@ -133,23 +143,22 @@ const Navigation = (props) => {
             </ul>
           </div>
 
-          <div className="toggle-btn" onClick={function () {
-            setExpandProduct(!expandProduct);
-          }}
+          <button
+            type="button"
+            className="toggle-btn"
+            aria-expanded={expandProduct}
+            aria-controls="filter-product-list"
+            onClick={() => setExpandProduct(!expandProduct)}
           >
-            <p><strong>Product</strong></p>
+            <span><strong>Product</strong></span>
             {expandProduct ? (
-              <HiOutlineChevronUp
-                className="menu-icon"
-              />
+              <HiOutlineChevronUp className="menu-icon" aria-hidden="true" />
             ) : (
-              <HiOutlineChevronDown
-                className="menu-icon"
-              />
+              <HiOutlineChevronDown className="menu-icon" aria-hidden="true" />
             )}
-          </div>
+          </button>
           <div className="list">
-            <ul className={`ul ${expandProduct ? "ul-open" : ""}`}>
+            <ul id="filter-product-list" className={`ul ${expandProduct ? "ul-open" : ""}`}>
               {productOptions[0].subdata.map((x) => (
                 <li key={x.id}>
                   <label>
@@ -168,23 +177,22 @@ const Navigation = (props) => {
             </ul>
           </div>
 
-          <div className="toggle-btn" onClick={function () {
-            setExpandTech(!expandTech);
-          }}
+          <button
+            type="button"
+            className="toggle-btn"
+            aria-expanded={expandTech}
+            aria-controls="filter-tech-list"
+            onClick={() => setExpandTech(!expandTech)}
           >
-            <p><strong>Technology</strong></p>
+            <span><strong>Technology</strong></span>
             {expandTech ? (
-              <HiOutlineChevronUp
-                className="menu-icon"
-              />
+              <HiOutlineChevronUp className="menu-icon" aria-hidden="true" />
             ) : (
-              <HiOutlineChevronDown
-                className="menu-icon"
-              />
+              <HiOutlineChevronDown className="menu-icon" aria-hidden="true" />
             )}
-          </div>
+          </button>
           <div className="list">
-            <ul className={`ul ${expandTech ? "ul-open" : ""}`}>
+            <ul id="filter-tech-list" className={`ul ${expandTech ? "ul-open" : ""}`}>
               {techOptions[0].subdata.map((x) => (
                 <li key={x.id}>
                   <label>
@@ -204,23 +212,22 @@ const Navigation = (props) => {
             </ul>
           </div>
 
-          <div className="toggle-btn" onClick={function () {
-            setExpandMesh(!expandMesh);
-          }}
+          <button
+            type="button"
+            className="toggle-btn"
+            aria-expanded={expandMesh}
+            aria-controls="filter-mesh-list"
+            onClick={() => setExpandMesh(!expandMesh)}
           >
-            <p><strong>Service Mesh</strong></p>
+            <span><strong>Service Mesh</strong></span>
             {expandMesh ? (
-              <HiOutlineChevronUp
-                className="menu-icon"
-              />
+              <HiOutlineChevronUp className="menu-icon" aria-hidden="true" />
             ) : (
-              <HiOutlineChevronDown
-                className="menu-icon"
-              />
+              <HiOutlineChevronDown className="menu-icon" aria-hidden="true" />
             )}
-          </div>
+          </button>
           <div className="list">
-            <ul className={`ul ${expandMesh ? "ul-open" : ""}`}>
+            <ul id="filter-mesh-list" className={`ul ${expandMesh ? "ul-open" : ""}`}>
               {meshOptions[0].subdata.map((x) => (
                 <li key={x.id}>
                   <label>
