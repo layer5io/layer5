@@ -116,8 +116,8 @@
   "aaa5778d.js": "aaa5778d-482586b5ac363def8690.js",
   "ac581ebe.js": "ac581ebe-d8f297aa0b7917a0edd2.js",
   "acf8f1d7eae75e3466fba11dc4ad63bf7bf526ff.js": "acf8f1d7eae75e3466fba11dc4ad63bf7bf526ff-fa0ed47fab01f10f19f9.js",
-  "app-068d730915def092d986.js.LICENSE.txt": "app-068d730915def092d986.js.LICENSE.txt",
-  "app.js": "app-068d730915def092d986.js",
+  "app-df4d4012afda8195c223.js.LICENSE.txt": "app-df4d4012afda8195c223.js.LICENSE.txt",
+  "app.js": "app-df4d4012afda8195c223.js",
   "b5f6012b.js": "b5f6012b-0d788a08c9a6ff5be2b5.js",
   "b94c7d6e898e669bbfd99da21b2e9e67976b8f68.js": "b94c7d6e898e669bbfd99da21b2e9e67976b8f68-c41c7d24dd9cb777d7a6.js",
   "ba5828f4dac0658416d102e02536a23fbd61d3fb.js": "ba5828f4dac0658416d102e02536a23fbd61d3fb-680d94241fafedb1da8d.js",
@@ -182,7 +182,7 @@
   "component---src-pages-learn-index-js.js": "component---src-pages-learn-index-js-6c771d286c9c25affbb9.js",
   "component---src-pages-learn-kanvas-labs-js.js": "component---src-pages-learn-kanvas-labs-js-a2a6ce38778a9fcd6da8.js",
   "component---src-pages-learn-learning-paths-js.js": "component---src-pages-learn-learning-paths-js-aa16c55aa1bc1e7cbc06.js",
-  "component---src-pages-learn-service-mesh-books-js.js": "component---src-pages-learn-service-mesh-books-js-6398996a35896a67953f.js",
+  "component---src-pages-learn-service-mesh-books-js.js": "component---src-pages-learn-service-mesh-books-js-4e2360c4bb2d056a8861.js",
   "component---src-pages-learn-workshops-js.js": "component---src-pages-learn-workshops-js-9f01c04ccf4a0bef6556.js",
   "component---src-pages-newcomers-js.js": "component---src-pages-newcomers-js-e68599e587edcb82dea0.js",
   "component---src-pages-partners-js.js": "component---src-pages-partners-js-7b2911db4b5bd40a1b9c.js",
@@ -1465,7 +1465,7 @@
   "framework-68cec114a4c8cc45b448.js.LICENSE.txt": "framework-68cec114a4c8cc45b448.js.LICENSE.txt",
   "framework.js": "framework-68cec114a4c8cc45b448.js",
   "icon-library.gif": "static/icon-library-7a9eca699194351110d483fc21317036.gif",
-  "integration-image-colorMode.svg": "static/integration-image-colorMode.154ef79b.svg",
+  "integration-image-colorMode.svg": "static/integration-image-colorMode.90d3dccb.svg",
   "kubernetes.svg": "static/kubernetes.1984069f.svg",
   "layer5-products-overview-dark.svg": "static/layer5-products-overview-dark.e3465d19.svg",
   "layer5-products-overview.svg": "static/layer5-products-overview.e3465d19.svg",
@@ -2169,5 +2169,5 @@
   "static/yash-sharma.webp": "static/yash-sharma-54aa26b6e5743f0557cfc76aa9797f2d.webp",
   "static/yogi.webp": "static/yogi-d00ca1cc48ab74938a23d4359ef3fb01.webp",
   "styles.css": "styles.1c2518f9ab118c640d21.css",
-  "webpack-runtime.js": "webpack-runtime-871b694ab5e3796729c5.js"
+  "webpack-runtime.js": "webpack-runtime-d6a5387a8b9e2b46f797.js"
 }
