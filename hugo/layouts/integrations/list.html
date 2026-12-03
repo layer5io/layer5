@@ -1,5 +1,6 @@
 {{ define "main" }}
 <section class="wrap" data-filter-root>
+  {{ partial "breadcrumbs.html" . }}
   <h1>{{ .Title }}</h1>
   {{ with .Content }}<p class="lede">{{ . | plainify }}</p>{{ end }}
   {{ $cats := slice }}

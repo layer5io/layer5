@@ -1,5 +1,6 @@
 {{ define "main" }}
 <article class="wrap prose-wrap">
+  {{ partial "breadcrumbs.html" . }}
   <header class="post-head">
     <p class="meta">{{ .Date.Format "January 2, 2006" }} · {{ .ReadingTime }} min read{{ with .Params.categories }} · {{ delimit . ", " }}{{ end }}</p>
     <h1>{{ .Title }}</h1>

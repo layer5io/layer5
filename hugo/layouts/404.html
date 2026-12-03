@@ -1,0 +1,210 @@
+{{ define "main" }}
+<section class="wrap not-found" data-pagefind-ignore>
+  <div class="not-found__hero">
+    <p class="not-found__code" aria-hidden="true">404</p>
+    <h1 class="not-found__title" data-404-headline>404: Not Found in This Namespace</h1>
+    <p class="lede not-found__body" data-404-body>We scanned every namespace. Twice. The page is now officially in the void.</p>
+    <p class="not-found__subtitle">Page does not exist.</p>
+
+    <div class="not-found__actions">
+      {{ partial "button.html" (dict "url" site.Home.RelPermalink "text" "Return to Layer5" "style" "secondary" "id" "return-layer5") }}
+      <button class="btn btn-default" type="button" data-404-next>Show another message</button>
+      <button class="btn btn-ghost" type="button" data-search-open>Search layer5.io</button>
+      <button class="btn btn-outline" type="button" id="report-broken-link" data-404-report aria-label="Report broken link">Report Broken Link</button>
+    </div>
+  </div>
+
+  <nav class="not-found__recovery" aria-label="Helpful recovery links">
+    <h2 class="not-found__recovery-title">Explore popular destinations</h2>
+    <div class="not-found__links">
+      {{ with site.GetPage "/integrations" }}
+        <a class="card card--link not-found__link-card" href="{{ .RelPermalink }}">
+          <div class="card__body">
+            <h3>Integrations</h3>
+            <p class="card__text">Browse Meshery cloud native integrations and supported infrastructure.</p>
+            <span class="card__footer"><span class="card__link">View integrations</span></span>
+          </div>
+        </a>
+      {{ end }}
+      {{ with site.GetPage "/blog" }}
+        <a class="card card--link not-found__link-card" href="{{ .RelPermalink }}">
+          <div class="card__body">
+            <h3>Blog</h3>
+            <p class="card__text">Read engineering deep dives, tutorials, and community announcements.</p>
+            <span class="card__footer"><span class="card__link">Read the blog</span></span>
+          </div>
+        </a>
+      {{ end }}
+      {{ with site.GetPage "/handbook" }}
+        <a class="card card--link not-found__link-card" href="{{ .RelPermalink }}">
+          <div class="card__body">
+            <h3>Community Handbook</h3>
+            <p class="card__text">Learn how the Layer5 community works and how to start contributing.</p>
+            <span class="card__footer"><span class="card__link">Open handbook</span></span>
+          </div>
+        </a>
+      {{ end }}
+      {{ with site.GetPage "/members" }}
+        <a class="card card--link not-found__link-card" href="{{ .RelPermalink }}">
+          <div class="card__body">
+            <h3>Community Members</h3>
+            <p class="card__text">Meet the maintainers, contributors, and MeshMates across Layer5.</p>
+            <span class="card__footer"><span class="card__link">Meet the community</span></span>
+          </div>
+        </a>
+      {{ end }}
+    </div>
+  </nav>
+</section>
+
+<script>
+(() => {
+  const messages = [
+    {
+      headline: "404: Not Found in This Namespace",
+      body: "We scanned every namespace. Twice. The page is now officially in the void.",
+    },
+    {
+      headline: "GitOps Says It's Deployed",
+      body: "Pipeline is green. The cluster is gaslighting us. Welcome to reality.",
+    },
+    {
+      headline: "The Demo Worked Perfectly",
+      body: "Then someone merged to main. This is the part where we all pretend we're surprised.",
+    },
+    {
+      headline: "This Page Is Currently in the Backlog",
+      body: "Right below 'actually improve the 404 page' and above 'fix the broken links'.",
+    },
+    {
+      headline: "Even Kanvas Couldn't Design This Page",
+      body: "We tried dragging it onto the canvas. It refused to exist. Rude.",
+    },
+    {
+      headline: "Page Evicted from the Cluster",
+      body: "Insufficient resources or it just didn't want to be here anymore. Can't blame it.",
+    },
+    {
+      headline: "404: Desired State vs. Actual State",
+      body: "Our GitOps repo insists this page exists. The universe strongly disagrees.",
+    },
+    {
+      headline: "This URL Has Been Rolled Back",
+      body: "For safety. Or because someone had a moment of panic during a deploy. We're not naming names.",
+    },
+    {
+      headline: "We Searched the Entire Repo",
+      body: "Including the weird branch no one touches and that one forgotten docs folder. Still nothing.",
+    },
+    {
+      headline: "404: Maintainer Not Found",
+      body: "Our contributors are excellent at shipping code. Updating links? Less so.",
+    },
+    {
+      headline: "404: This Page Achieved 'Deprecated' Status",
+      body: "It was here yesterday. Then we did a 'quick refactor' at 2 a.m.",
+    },
+    {
+      headline: "The Link You Followed Has Left the Repo",
+      body: "Probably living its best life on a feature branch that never got merged.",
+    },
+    {
+      headline: "Even With 10k+ GitHub Stars...",
+      body: "we still couldn't find this page. Meshery manages entire clusters better than we manage our own URLs.",
+    },
+    {
+      headline: "This Content Is Experiencing a Rolling Update",
+      body: "It'll be back any second now. Or never. We stopped checking after the third deploy.",
+    },
+    {
+      headline: "Congratulations, You Found a Rare 404",
+      body: "Most people just get the boring ones. You get the special edition.",
+    },
+    {
+      headline: "404: Your Request Was Dropped by the Load Balancer",
+      body: "It had better things to do. Like route traffic that actually exists.",
+    },
+    {
+      headline: "We Looked in the Docs, Slack, and Git History",
+      body: "Still nothing. Time to file an issue and assign it to someone else?",
+    },
+  ];
+
+  const headlineEl = document.querySelector("[data-404-headline]");
+  const bodyEl = document.querySelector("[data-404-body]");
+  const nextBtn = document.querySelector("[data-404-next]");
+  const reportBtn = document.querySelector("[data-404-report]");
+
+  let currentIndex = 0;
+  const pickRandomIndex = (exclude) => {
+    if (messages.length <= 1) return 0;
+    let idx = Math.floor(Math.random() * messages.length);
+    if (idx === exclude) idx = (idx + 1) % messages.length;
+    return idx;
+  };
+
+  const renderMessage = (idx) => {
+    currentIndex = idx;
+    const msg = messages[idx];
+    if (headlineEl) headlineEl.textContent = msg.headline;
+    if (bodyEl) bodyEl.textContent = msg.body;
+  };
+
+  renderMessage(pickRandomIndex(-1));
+
+  nextBtn?.addEventListener("click", () => {
+    renderMessage(pickRandomIndex(currentIndex));
+  });
+
+  const sanitizeUrl = (url) => {
+    try {
+      const parsed = new URL(url);
+      return `${parsed.origin}${parsed.pathname}`;
+    } catch {
+      return "Unknown";
+    }
+  };
+
+  const getBrowserName = (ua) => {
+    if (!ua) return "Unknown Browser";
+    if (/Edg\//.test(ua)) return "Edge";
+    if (/OPR\//.test(ua)) return "Opera";
+    if (/Firefox\//.test(ua)) return "Firefox";
+    if (/Chrome\//.test(ua)) return "Chrome";
+    if (/Safari\//.test(ua)) return "Safari";
+    return "Unknown Browser";
+  };
+
+  reportBtn?.addEventListener("click", () => {
+    if (!document.referrer) {
+      const confirmed = window.confirm(
+        "It looks like you may have accessed this page directly. If you manually entered the URL, please double-check it before reporting a broken link.\n\nDo you still want to continue?"
+      );
+      if (!confirmed) return;
+    }
+
+    const brokenUrl = sanitizeUrl(window.location.href);
+    const referrer = document.referrer ? sanitizeUrl(document.referrer) : "Direct / Bookmark";
+    const platform = navigator.userAgentData?.platform || navigator.platform || "Unknown OS";
+    const browserName = getBrowserName(navigator.userAgent);
+    const issueTitle = encodeURIComponent("[404] Broken Link Found");
+    const issueBody = encodeURIComponent(
+      "### Description\n\n" +
+        "Broken link encountered on the Layer5 website.\n\n" +
+        `- Broken URL: ${brokenUrl}\n` +
+        `- Referrer: ${referrer}\n\n` +
+        "### Expected Behavior\n\n" +
+        "The requested page should resolve successfully instead of returning a 404 page.\n\n" +
+        "### Screenshots\n\n" +
+        "N/A\n\n" +
+        "### Environment:\n" +
+        `- Host OS: ${platform}\n` +
+        `- Browser: ${browserName}\n`
+    );
+
+    const url = `https://github.com/layer5io/layer5/issues/new?template=bug_report.md&title=${issueTitle}&body=${issueBody}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+})();
+</script>
+{{ end }}

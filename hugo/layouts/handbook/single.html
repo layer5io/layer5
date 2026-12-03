@@ -22,6 +22,7 @@
   </nav>
 
   <article class="docs__body">
+    {{ partial "breadcrumbs.html" . }}
     <div class="prose">{{ .Content }}</div>
   </article>
 

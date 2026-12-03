@@ -1,5 +1,6 @@
 {{ define "main" }}
 <section class="wrap">
+  {{ partial "breadcrumbs.html" . }}
   <h1>{{ .Title }}</h1>
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
   <ul class="plain list-rows">
