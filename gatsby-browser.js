@@ -1,9 +1,35 @@
 import "./fonts.css";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { isSidebarPush } from "./src/components/Animated-steps-list/sidebar-navigation";
 
 export const disableCorePrefetching = () =>
   process.env.NODE_ENV === "development";
+
+export const shouldUpdateScroll = ({ prevRouterProps, routerProps }) => {
+  const { location } = routerProps;
+  return !(
+    isSidebarPush(location) &&
+    prevRouterProps?.location.pathname === location.pathname &&
+    prevRouterProps.location.search === location.search &&
+    location.pathname.replace(/\/$/, "") ===
+      "/cloud-native-management/meshery/getting-started" &&
+    ["#install", "#patterns", "#performance"].includes(location.hash)
+  );
+};
+
+export const onPreRouteUpdate = ({ location }) => {
+  if (
+    location.pathname.replace(/\/$/, "") ===
+      "/cloud-native-management/meshery/getting-started" &&
+    ["#install", "#patterns", "#performance"].includes(location.hash)
+  ) {
+    // gatsby-plugin-anchor-links otherwise starts a second animation with its
+    // global -50px offset. These steps handle their own offset and focus.
+    // The plugin consumes and clears this override in onRouteUpdate.
+    window.gatsby_scroll_hash = "none";
+  }
+};
 
 const STORAGE_KEY = "cookie_consent";
 
