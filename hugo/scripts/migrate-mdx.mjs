@@ -1021,6 +1021,9 @@ export function gatsbyRoute(collection, rel, fm) {
 const IMAGE_KEY = /^(thumbnail|darkthumbnail|thumbnail_svg|darkthumbnail_svg|image|cover|cardImage)\s*:\s*(.*)$/;
 // Keys Hugo reserves for itself: `type`/`layout` would pick templates (`type: Blog` → layouts/Blog/), so they are renamed.
 const FM_RENAME = { type: 'content_type', layout: 'gatsby_layout' };
+// Image paths nested inside a list, e.g. the learning-path `meshesYouLearn: [{ imagepath: "...", name: ... }]`.
+// Keeps the indentation, quote style and trailing comma so the flow-style YAML stays valid.
+const NESTED_IMAGE_KEY = /^(\s+)(imagepath)(\s*:\s*)(['"]?)(.*?)\4(\s*,?)\s*$/;
 
 /**
  * `route` (from gatsbyRoute) adds the explicit `url:` with a trailing slash, `draft: true` for unpublished documents,
@@ -1120,6 +1123,20 @@ export function convertFrontMatter(fm, slug, ctx, route) {
     if (!converted && (m = /^(type|layout)(\s*:.*)$/.exec(line))) {
       out.push(FM_RENAME[m[1]] + m[2]);
       ctx.count(`${m[1]}Renamed`);
+      continue;
+    }
+
+    if ((m = NESTED_IMAGE_KEY.exec(line))) {
+      const [, indent, key, sep, quote, v, tail] = m;
+      const name = /^\.\.\//.test(v) && ctx.bundle?.(v);
+      if (name) {
+        out.push(`${indent}${key}${sep}${quote}${name}${quote}${tail}`);
+      } else {
+        if (/^\.\.\//.test(v) || /^\/?(static|assets|src)\//.test(v)) {
+          ctx.warn(`${key}: "${v}" is outside the page bundle — move it next to index.md`);
+        }
+        out.push(line);
+      }
       continue;
     }
 

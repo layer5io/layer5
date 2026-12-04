@@ -2210,3 +2210,32 @@ test('MesheryDesignEmbed becomes {{< meshery-embed >}} with snake_case params; s
   assert.deepEqual(stats.unknown, {});
   assert.match(convertFile(src, { slug: 'e', file: 'sistent/e/index.mdx' }).output, /<MesheryDesignEmbed/);
 });
+
+test('nested meshesYouLearn imagepath values are bundled, and unbundlable ones warn', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-imagepath-'));
+  fs.mkdirSync(path.join(tmp, 'assets'), { recursive: true });
+  fs.writeFileSync(path.join(tmp, 'assets/istio.svg'), '<svg></svg>');
+  const dir = path.join(tmp, 'content-learn/course');
+  fs.mkdirSync(dir, { recursive: true });
+  const src = `---
+title: "Course"
+meshesYouLearn:
+  [
+    {
+      imagepath: "../../assets/istio.svg",
+      name: "Istio",
+    },
+    {
+      imagepath: '../../assets/missing.svg',
+      name: "Missing",
+    },
+  ]
+---
+Hello
+`;
+  const { output, stats } = convertFile(src, { slug: 'course', file: 'content-learn/course/index.mdx', collection: 'content-learn', dir });
+  assert.match(output, /^      imagepath: "istio\.svg",$/m);
+  assert.match(output, /^      imagepath: '\.\.\/\.\.\/assets\/missing\.svg',$/m);
+  assert.deepEqual(stats.assets.map((a) => a.name), ['istio.svg']);
+  assert.ok(stats.warnings.some((w) => w.includes('imagepath: "../../assets/missing.svg" is outside the page bundle')));
+});
