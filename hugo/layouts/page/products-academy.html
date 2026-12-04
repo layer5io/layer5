@@ -1,0 +1,13 @@
+{{- /* /products/academy/ — Gatsby src/pages/products/academy/index.js → components/Academy/*. Sections are
+       partials/sections/products/academy/ (one per Gatsby component); copy in data/products/academy.yaml.
+       Root class .academy scopes every rule, because products.css (section "products") loads here too. */ -}}
+{{ define "main" }}
+{{- $d := hugo.Data.products.academy -}}
+<div class="g-page academy">
+  {{ partial "sections/products/academy/hero.html" $d.hero }}
+  {{ partial "sections/products/academy/features-mobile-swiper.html" $d.features }}
+  {{ partial "sections/products/academy/features-carousel.html" $d.features }}
+  {{ partial "sections/products/academy/learners.html" $d.learners }}
+  {{ partial "sections/products/academy/enterprise.html" $d.enterprise }}
+</div>
+{{ end }}

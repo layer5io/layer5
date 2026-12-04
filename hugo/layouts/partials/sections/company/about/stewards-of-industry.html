@@ -1,0 +1,10 @@
+{{- /* "Creators of cloud native standards" banner (Gatsby: sections/Company/Stewards-of-industry). */ -}}
+{{- $s := .d -}}
+{{- $bg := "" }}{{ with resources.Get (printf "images/%s" $s.background) }}{{ $bg = (.Process "webp q70").RelPermalink }}{{ end -}}
+<section class="stewards" aria-labelledby="stewards-heading">
+  <div class="stewards__bg"{{ with $bg }} style="background-image: url('{{ . }}')"{{ end }}>
+    <h2 class="section-header" id="stewards-heading">{{ $s.heading }}</h2>
+    <p class="stewards__sub">{{ $s.subheading }}</p>
+    {{ partial "button.html" (dict "url" $s.button_url "text" $s.button_text "style" "primary" "class" "section-button") }}
+  </div>
+</section>

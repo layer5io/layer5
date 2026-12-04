@@ -1,0 +1,10 @@
+{{- /* sections/meshery/code-block.html — Gatsby src/components/CodeBlock (Night Owl panel, line numbers for multi-line
+       code, Copy button wired in assets/js/sections/meshery-getting-started.js;
+       data-no-copy keeps assets/js/content.js from adding a second one). Context: (dict "code" "…" "class" "…") */ -}}
+{{- $lines := split (strings.TrimRight "\n " .code) "\n" -}}
+<div class="mshr-code{{ with .class }} {{ . }}{{ end }}" data-no-copy>
+  <button type="button" class="mshr-code__copy" data-mshr-copy aria-live="polite">Copy</button>
+  <pre class="mshr-code__pre"><code>
+    {{- range $i, $l := $lines }}<span class="mshr-code__line">{{ if gt (len $lines) 1 }}<span class="mshr-code__no" aria-hidden="true">{{ add $i 1 }}</span>{{ end }}<span class="mshr-code__text">{{ $l }}</span></span>{{ end -}}
+  </code></pre>
+</div>

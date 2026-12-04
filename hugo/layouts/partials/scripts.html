@@ -8,3 +8,11 @@
 <script src="{{ $accountJS.RelPermalink }}" integrity="{{ $accountJS.Data.Integrity }}" defer></script>
 {{ $contentJS := resources.Get "js/content.js" | resources.Minify | resources.Fingerprint }}
 <script src="{{ $contentJS.RelPermalink }}" integrity="{{ $contentJS.Data.Integrity }}" defer></script>
+{{- /* Phase 3 page scripts: assets/js/sections/<name>.js for the page's section, type and layout, plus front matter
+     `scripts: [...]`. Small vanilla JS only; heavy widgets are Phase 4 islands. */}}
+{{- $scriptNames := slice (cond .IsHome "home" .Section) .Type .Layout -}}
+{{- with .Params.scripts }}{{ $scriptNames = $scriptNames | append . }}{{ end -}}
+{{- range $scriptNames | uniq }}{{ with . }}{{ with resources.Get (printf "js/sections/%s.js" .) }}
+{{- $j := . | resources.Minify | resources.Fingerprint }}
+<script src="{{ $j.RelPermalink }}" integrity="{{ $j.Data.Integrity }}" defer></script>
+{{- end }}{{ end }}{{ end }}

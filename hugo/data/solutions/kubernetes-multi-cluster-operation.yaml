@@ -1,0 +1,38 @@
+# /solutions/kubernetes-multi-cluster-operation/ (Gatsby: src/sections/kubernetes-multi-cluster). Images: assets/images/solutions/.
+hero:
+  heading: Kubernetes Multi-cluster Operation
+  sub_heading: Manage all of your Kubernetes clusters with the cloud native management plane, Meshery.
+  image: solutions/common/cluster.webp
+  alt: Meshery dashboard listing Kubernetes resources across clusters
+features:
+  - heading: Docker Extension for Meshery
+    caption: From the convenience of your Docker Desktop interface, connect Meshery with your Kubernetes cluster. Watch as MeshSync discovers all of your Kuberentes clusters.
+    url: /docker-extension-meshery
+    image: solutions/kubernetes-multi-cluster-operation/docker-extension-meshery.webp
+    alt: Meshery, Docker Extension for Meshery
+    kind: plain
+    image_first: true
+  - heading: Meshery Operator
+    caption: The Kubernetes operator for Meshery, supports discovery and eventing of greenfield and brownfield of your workloads, services, deployments, replicasets, pods, containers, services, persistent volumes and all of your Kubernetes-based infrastructure.
+    url: /cloud-native-management/meshery/meshery-operator
+    image: solutions/kubernetes-multi-cluster-operation/meshery-operator-dark.svg
+    alt: Meshery Operator
+    kind: catalog
+  - heading: MeshSync
+    caption: MeshSync was designed from the ground up to perform tiered discovery of your Kubernetes enviroment. MeshSync's working snapshot of the state of each cluster is stored in-memory and continuously refreshed.
+    image: solutions/kubernetes-multi-cluster-operation/meshsync.svg
+    alt: MeshSync
+    kind: catalog
+    image_first: true
+uses:
+  title: Wrangling your services one cluster at-a-time
+  cards:
+    - heading: Streamlined Multi-Cluster Operations
+      subtitle: Empower your workflow with Meshery's multi-context feature, enabling seamless deployment and operations across clusters while simplifying visualization for efficient management.
+      image: solutions/kubernetes-multi-cluster-operation/deploy.webp
+    - heading: Uniform Cluster Management Made Easy
+      subtitle: Meshery's intuitive context switcher allows swift selection and execution of tasks, enhancing productivity in cluster management.
+      image: solutions/common/cluster.webp
+    - heading: Seamless Meshery Configuration
+      subtitle: Effortlessly manage Meshery across multiple clusters through the Settings page. Add, remove, or modify clusters with ease, and fine-tune configurations to tailor Meshery's awareness to your infrastructure needs.
+      image: solutions/kubernetes-multi-cluster-operation/config.webp

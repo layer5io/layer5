@@ -1,0 +1,47 @@
+{{- /*
+  sections/careers/programs-grid.html — src/sections/Careers/Careers-Programs-grid: the green "Open Source is in our DNA"
+  band, the "Open Source Internship Programs" header and one card per program. Gatsby sorts programs by archived (ASC,
+  unset last) then title DESC, keeps the first document of each `program`, and reverses the list: current programs by
+  title, then archived ones. Cards link to /programs/<programSlug> (Layer5 links to its own page, /careers/internships/).
+  Context: (dict "sub_section" bool) — true inside the internships grid (smaller cards).
+*/ -}}
+{{- $sub := .sub_section | default false -}}
+{{- $all := where (where site.RegularPages "Section" "programs") "Params.program" "!=" nil -}}
+{{- $groups := slice (where $all "Params.archived" "!=" true) (where $all "Params.archived" true) -}}
+{{- $programs := slice -}}
+{{- range $groups -}}
+  {{- $seen := slice }}{{ $picked := slice -}}
+  {{- range sort . "Title" "desc" }}{{ if not (in $seen .Params.program) }}{{ $seen = $seen | append .Params.program }}{{ $picked = $picked | append . }}{{ end }}{{ end -}}
+  {{- range seq (len $picked) }}{{ $programs = $programs | append (index $picked (sub (len $picked) .)) }}{{ end -}}
+{{- end -}}
+<div class="programs-grid">
+  <div class="opensource-band">
+    <div class="opensource-band__text">
+      <h2 class="opensource-band__title">Open Source is in our DNA</h2>
+      <p>Layer5 projects are open source software. Anyone can download, use, work on, and share it with others. It's built on principles like collaboration, globalism, and innovation. Layer5 projects are distributed under the terms of Apache v2.</p>
+      <p>We believe that all contributors should expect and be part of a safe and friendly environment for constructive contribution. We can more effectively and successfully compare and challenge different ideas to find the best solutions for advancement, while building the size, diversity, and strength of our community.</p>
+    </div>
+    <div class="opensource-band__img">{{ partial "image.html" (dict "src" "images/careers/open-source.webp" "alt" "Five" "sizes" "(min-width: 600px) 700px, 90vw") }}</div>
+  </div>
+  <header class="l5-page-header programs-grid__header">
+    <h2 class="programs-grid__title">Open Source Internship Programs</h2>
+    <p class="programs-grid__subtitle">Build Your Career at Layer5</p>
+  </header>
+  <div class="{{ if $sub }}programs-grid__sub{{ else }}programs-grid__page{{ end }}">
+    <div class="container">
+      <div class="programs-grid__row">
+        {{- range $programs }}
+        {{- $archived := or .Params.archived (eq .Params.programSlug "gsod") }}
+        {{- $url := cond (eq .Params.program "Layer5") (.Params.url | relURL) (printf "/programs/%s/" .Params.programSlug | relURL) }}
+        <div class="programs-grid__col">
+          <a href="{{ $url }}" class="program-card{{ if $sub }} program-card--sub{{ end }}{{ if $archived }} program-card--archived{{ end }}">
+            <div class="program-card__icon">{{ partial "image-thumbnail.html" (dict "page" . "alt" .Title "sizes" "12rem") }}</div>
+            <h3 class="program-card__name">{{ .Params.program }}{{ if $archived }}<span class="program-card__archived">(Archived)</span>{{ end }}</h3>
+          </a>
+        </div>
+        {{- end }}
+      </div>
+      <p class="programs-grid__outro">Layer5 is driven by its people, who are the stewards of our culture and principles. Join us on the journey to enabling the world's most innovative companies make the transition to cloud native and multi-cloud through engineering-empowered automation.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+{{- /* sections/meshery/inline-quotes.html — Gatsby src/components/Inline-quotes (quote box with author).
+       Context: (dict "quote" "…" "person" "…" "title" "…" "image" "meshery/quotes/x.webp") */ -}}
+<figure class="mshr-quote">
+  <div class="mshr-quote__box">
+    <blockquote class="mshr-quote__text"><p>❝ {{ .quote }} ❞</p></blockquote>
+    <hr>
+    <figcaption class="mshr-quote__author">
+      {{- with .image }}{{ partial "image.html" (dict "src" . "alt" $.person "class" "mshr-quote__img" "sizes" "96px") }}{{ end }}
+      <div class="mshr-quote__source">
+        <p class="mshr-quote__person">{{ .person }}</p>
+        <p>{{ .title }}</p>
+      </div>
+    </figcaption>
+  </div>
+</figure>

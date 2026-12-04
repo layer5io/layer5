@@ -1,0 +1,16 @@
+{{- /* sections/events/subscribe.html — "Join the Layer5 community. Subscribe." band (src/sections/subscribe/subscribe.js,
+     form "footer-subscribe"). Submits through the shared [data-newsletter] handler in assets/js/main.js. */ -}}
+<section class="ev-subscribe">
+  <form class="ev-subscribe__form" name="contactform" method="post" data-newsletter data-endpoint="{{ site.Params.forms.newsletter }}" data-interests="community-newsletter" novalidate>
+    <div class="ev-subscribe__title">
+      <h2>Join the <span>Layer5</span> community. Subscribe.</h2>
+    </div>
+    <div class="ev-subscribe__fields">
+      <label class="sr-only" for="ev-sub-email">Email Address</label>
+      <input id="ev-sub-email" type="email" name="EMAIL" placeholder="Email Address" autocomplete="email" required>
+      <div class="sr-only" aria-hidden="true"><label for="ev-sub-website">Company website</label><input id="ev-sub-website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-secondary ev-subscribe__submit" type="submit">Subscribe</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+</section>

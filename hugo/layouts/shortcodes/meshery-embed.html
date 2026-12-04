@@ -7,5 +7,5 @@
 {{- if not $id }}{{ errorf "meshery-embed: missing embed_id (%s)" .Position }}{{ end -}}
 {{- $uuid := strings.TrimPrefix "embedded-design-" $id -}}
 <div class="l5-meshery-embed" id="{{ $id }}"{{ with .Get "embed_script_src" }} data-embed-script="{{ . }}"{{ end }}>
-  <a class="l5-meshery-embed__link" href="https://cloud.layer5.io/catalog/content/catalog/{{ $uuid }}" target="_blank" rel="noopener noreferrer">View this Meshery design in Layer5 Cloud</a>
+  <a class="l5-meshery-embed__link" href="https://cloud.layer5.io/catalog/content/design/{{ $uuid }}" target="_blank" rel="noopener noreferrer">View this Meshery design in Layer5 Cloud</a>
 </div>

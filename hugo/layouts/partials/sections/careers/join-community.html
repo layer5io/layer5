@@ -1,0 +1,10 @@
+{{- /* sections/careers/join-community.html — src/sections/Community/Join-community with the community.webp backdrop. */ -}}
+{{- $img := resources.Get "images/careers/community.webp" -}}
+{{- $bg := $img.Process "resize 1400x webp q80" -}}
+<div class="join-community" style="background-image: linear-gradient(0deg, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.5)), url('{{ $bg.RelPermalink }}');">
+  <div class="join-community__body">
+    <h2 class="join-community__title">Join the community!</h2>
+    <p>Checkout the Layer5 community by joining us on Slack</p>
+    {{ partial "button.html" (dict "url" "https://slack.layer5.io/" "text" "Join Our Talented Community" "style" "secondary") }}
+  </div>
+</div>

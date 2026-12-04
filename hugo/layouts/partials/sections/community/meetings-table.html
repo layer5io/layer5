@@ -1,0 +1,24 @@
+{{- /* Weekly meetings table (src/components/MeetInfo-Table). Input: dict "rows" "header" (bool: title + subtitle). */ -}}
+<div class="cm-meet">
+  {{- if .header }}
+  <h2 class="cm-meet__title"><a href="#meetings">Layer5 Meetings</a></h2>
+  <p class="cm-meet__subtitle">Everyone is welcome to join. Engage!</p>
+  {{- end }}
+  <div class="cm-meet__scroll" tabindex="0" role="region" aria-label="Layer5 meetings">
+  <table{{ if .header }} id="meetings"{{ end }}>
+    <thead><tr><th>Meeting</th><th>Day</th><th>Slack Channel</th><th>Meeting Minutes</th><th>Meeting Link</th><th>Meeting Recordings</th></tr></thead>
+    <tbody>
+      {{- range .rows }}
+      <tr>
+        <td>{{ .meeting }}</td>
+        <td>{{ .day }}</td>
+        <td><a href="{{ .slack_link }}">{{ .slack_channel }}</a></td>
+        <td><a href="{{ .meeting_minutes }}">Minutes</a></td>
+        <td><a href="{{ .meeting_link }}">Zoom</a></td>
+        <td>{{ if ne .slack_channel "#smi" }}<a href="{{ .meeting_recordings }}">YouTube</a>{{ else }}N/A{{ end }}</td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+  </div>
+</div>

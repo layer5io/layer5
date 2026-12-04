@@ -1,0 +1,34 @@
+{{- /* sections/members/about-community.html — the two "AboutCommunity" blocks under the member grid (Members-grid/index.js). */ -}}
+{{- $vintage := partial "sections/members/asset.html" "app/vintage-1.svg" -}}
+<section class="members-about" aria-labelledby="members-about-community">
+  <div class="members-about__media">
+    <h2 class="members-about__title" id="members-about-community">Community Membership</h2>
+    <img src="{{ partial "sections/members/asset.html" "community/community-green.svg" }}" alt="Layer5 Community" width="593" height="445">
+  </div>
+  <div class="members-about__details">
+    <p>The open source community at Layer5 goes out of its way to welcome and encourage new contributors. We often assign newcomers an onboarding buddy, a <a href="{{ "/community/meshmates" | relURL }}">MeshMate</a>, to ensure that newcomers get both introduced to the projects within the community and introduced around to other individuals. We strive to help them get a foothold on a crevice of one of our initiatives, instilling and nurturing a sense of ownership, so that they feel at-home as they become a regular contributor.</p>
+    <p>We also spend a great deal of time trying to recognize and uplift contributors on the Layer5 and Meshery Twitter accounts whether "contribution" means code or any of the other various forms of being involved in the projects and community. Likewise, we try to lift up contributors' works on the <a href="https://www.linkedin.com/company/layer5" target="_blank" rel="noreferrer">Layer5</a>, <a href="https://www.linkedin.com/showcase/meshery" target="_blank" rel="noreferrer">Meshery</a>, <a href="https://getnighthawk.dev/" target="_blank" rel="noreferrer">Nighthawk</a>, and <a href="https://www.linkedin.com/showcase/kanvas-new" target="_blank" rel="noreferrer">Service Mesh Performance</a> LinkedIn pages, too. We openly and publicly share our community meetings on <a href="https://www.youtube.com/Layer5io?sub_confirmation=1" target="_blank" rel="noreferrer">YouTube</a>.</p>
+    <p>Open source contributors come in all shapes, sizes, colors and so on. All are welcome in the Layer5 projects and community!!</p>
+    <p class="members-about__ask">Would you like to participate?</p>
+    <div class="members-about__actions"{{ with $vintage }} style="--vintage: url('{{ . }}')"{{ end }}>
+      <a class="btn btn-primary members-about__btn" href="{{ "/community/handbook" | relURL }}">{{ partial "sections/members/icon.html" "book" }}<span>Read The Community Handbook</span></a>
+      <a class="btn btn-secondary members-about__btn" href="https://slack.layer5.io" target="_blank" rel="noopener noreferrer">{{ partial "sections/members/icon.html" "users" }}<span>Join The Community</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="members-about" aria-labelledby="members-about-recognition">
+  <div class="members-about__media">
+    <h2 class="members-about__title" id="members-about-recognition">Recognition Program</h2>
+    {{ partial "image.html" (dict "src" "recognition-program/recognition-program.webp" "alt" "Recognition Program Logo" "class" "members-about__badge" "sizes" "22rem") }}
+  </div>
+  <div class="members-about__details">
+    <p>Layer5 badges are one of the many ways that we recognize the efforts of our contributors and uplift our users. Layer5 badges represent milestones that you achieve both in using and in contributing to Layer5-supported open source projects. As a contributor, this is how you demonstrate your ownership, dedication, skills and loyalty to Layer5. As a user, this is how you demonstrate your prowess.</p>
+    <p>Community members, whether users or contributors, receive badges upon achieving various milestones throughout their journey. These milestones can be related to community activities or aspects of using or contributing to a project. Every community member, whether contributing with code or not, has the opportunity to earn any number of badges in recognition of your achievements.</p>
+    <p>See what badges you can earn by visiting the Layer5 badges site. Collect the whole set!</p>
+    <div class="members-about__actions"{{ with $vintage }} style="--vintage: url('{{ . }}')"{{ end }}>
+      <a class="btn btn-primary members-about__btn" href="https://badges.layer5.io/" target="_blank" rel="noopener noreferrer">{{ partial "sections/members/icon.html" "certificate" }}<span>Collect Badges</span></a>
+      <a class="btn btn-secondary members-about__btn" href="https://slack.layer5.io" target="_blank" rel="noopener noreferrer">{{ partial "sections/members/icon.html" "users" }}<span>Join The Community</span></a>
+    </div>
+  </div>
+</section>

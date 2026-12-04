@@ -1,0 +1,30 @@
+# /community/open-source-program/ (src/sections/Community/Open-Source-Program: index.js, signup-form.js).
+# The application form is the {{< common-form >}} in content/community/open-source-program.md.
+hero:
+  heading: Layer5-Sponsored Open Source Program
+  body: The open source community is at the heart of modern development. Developers around the world create new technology using open source and we're here to help make those innovations a reality. In the Layer5 Open Source program, non-commercial open source developers can continue to collaborate, innovate, and push their projects forward — all with the support of Layer5 offered tools
+  image: images/community/open-source-program/layer5-products-overview.svg
+  image_dark: images/community/open-source-program/layer5-products-overview-dark.svg
+who:
+  heading: Who can Apply?
+  body: Layer5-Sponsored Open Source program is ideal for developers working on projects without a path to commercialization.
+why:
+  heading: Why join the Layer5-Sponsored Open Source program?
+  items:
+    - { title: Unlock Free Access to Advanced Cloud Native Design Tools, body: "Gain access to Layer5's drag-and-drop cloud-native infrastructure designer, which includes 350+ built-in models and public catalog patterns, starting templates, enabling teams to design, configure, and deploy their workloads effortlessly." }
+    - { title: Collaborative Infrastructure Design, body: "Access advanced tools like real-time collaborative infrastructure design and team workspaces. Enhance productivity with shared environments that allow multiple contributors to design, edit, and review infrastructure configurations simultaneously." }
+    - { title: Comprehensive Cloud Native Support, body: "Leverage tools for discovering existing infrastructure, visualizing Kubernetes applications, and managing multi-cloud clusters. Layer5 provides built-in components, public catalogs, and performance profiling to streamline your project's development." }
+criteria:
+  heading: Qualification Criteria
+  intro: "To qualify for the Layer5-Sponsored Open Source program, your project namespace must:"
+  items:
+    - Be shared in public repositories on Github or GitLab etc. and the source code must also be publicly accessible on its respective repository.
+    - Meet the <a href="https://opensource.org/docs/osd">Open Source Initiative definition.</a>
+    - Not have a pathway to commercialization. Your organization must not seek to make a profit through services or by charging for higher tiers. Accepting donations to sustain your efforts is permissible.
+terms:
+  heading: Layer5-Sponsored Open Source program Terms of Agreement
+  items:
+    - Program benefits are provided only to project leads and core project committers.
+    - Program status and benefits are valid for one year and can be renewed if your project still meets the program requirements.
+    - You may use the program benefits solely for developing non-commercial open-source projects.
+    - Layer5 licenses are for use only by project collaborators and cannot be shared with any third party.

@@ -1,0 +1,35 @@
+{{- /* ServiceMeshTimeline (src/sections/Landscape/ServiceMeshTimeline.js, react-vertical-timeline-component).
+       Gatsby reverses non_functional and keeps entries with timeline_order: newest first, 5 shown, the rest behind the
+       "show more" button (assets/js/sections/landscape.js). Odd timeline_order → left column. */ -}}
+{{- $all := index .data "non-functional" -}}
+{{- $items := slice -}}
+{{- range $all }}{{ if .timeline_order }}{{ $items = $items | append . }}{{ end }}{{ end -}}
+{{- $items = collections.Reverse $items -}}
+<div class="vertical-timeline vertical-timeline--two-columns timeline" data-landscape-timeline>
+  {{- range $i, $m := $items }}
+  {{- $side := mod $m.timeline_order 2 }}
+  <div class="vertical-timeline-element vertical-timeline-element--{{ if eq $side 1 }}left{{ else }}right{{ end }}"{{ if ge $i 5 }} hidden data-timeline-more{{ end }}>
+    <span class="meshBubble vertical-timeline-element-icon" aria-hidden="true"></span>
+    <div class="vertical-timeline-element-content">
+      <div class="meshtitle-img-{{ $side }}">
+        {{- if $m.icon }}
+        {{ partial "image.html" (dict "src" $m.icon "dark" ($m.darkIcon | default "") "alt" $m.name "class" (cond (eq $m.name "Vulcand") "vulcan-img" "")) }}
+        {{- else }}
+        {{ partial "image.html" (dict "src" "service-mesh-icons/service-mesh.svg" "alt" $m.name) }}
+        {{- end }}
+      </div>
+      <h3 class="vertical-timeline-element-title title-{{ $side }}">{{ $m.name }}</h3>
+      <p class="vertical-timeline-element-subtitle subtitle-{{ $side }}">{{ $m.announce_date }}</p>
+      <p class="dashLine-{{ $side }}"></p>
+    </div>
+  </div>
+  {{- end }}
+  {{- if gt (len $items) 5 }}
+  <div class="vertical-timeline-element vertical-timeline-element--no-children" data-timeline-toggle-wrap>
+    <button type="button" class="moreIcon vertical-timeline-element-icon" data-timeline-toggle aria-label="Show {{ sub (len $items) 5 }} more service meshes">
+      <svg class="showMoreIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+    </button>
+    <div class="vertical-timeline-element-content" aria-hidden="true"></div>
+  </div>
+  {{- end }}
+</div>

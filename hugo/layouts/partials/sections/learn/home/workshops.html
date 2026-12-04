@@ -1,0 +1,43 @@
+{{- /* Gatsby: src/sections/Learn/LearnPage-Sections/workshops.js — latest workshops + feedback slider (react-slick).
+     The slider is Phase 4 (data-island="learn-feedback"); the static HTML shows the first slide, like the live page on load. */ -}}
+{{- $d := .data -}}
+{{- $workshops := (where site.RegularPages "Section" "workshops").ByDate.Reverse | first ($d.limit | default 3) -}}
+<section class="lh-workshops">
+  <div class="lh-workshops__wrapper">
+    <div class="lh-workshops__col lh-workshops__intro">
+      <h2>{{ $d.heading }}</h2>
+      <p>{{ $d.text | safeHTML }}</p>
+      {{ partial "button.html" (dict "url" $d.button.url "text" $d.button.text "style" "primary") }}
+    </div>
+    <div class="lh-workshops__col lh-workshops__cards">
+      {{- range $workshops }}
+      <div class="lh-workshops__card">
+        <a href="{{ .RelPermalink }}" class="lh-workshops__thumb">
+          {{ partial "image-thumbnail.html" (dict "page" . "alt" .Title "sizes" "(max-width: 768px) 100vw, 30vw") }}
+        </a>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+  <div class="lh-feedback" data-island="learn-feedback" aria-roledescription="carousel" aria-label="Workshop feedback">
+    <div class="lh-feedback__slider">
+      <button type="button" class="lh-feedback__arrow lh-feedback__prev" aria-label="Previous feedback" hidden>{{ partial "sections/learn/home/icon-arrow.html" "fi-left" }}</button>
+      <div class="lh-feedback__list">
+        {{- range $i, $f := .feedback }}
+        <figure class="lh-feedback__slide{{ if eq $i 0 }} is-active{{ end }}" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ len $.feedback }}"{{ if ne $i 0 }} aria-hidden="true"{{ end }}>
+          {{ partial "image.html" (dict "src" "blockquote/quote-left.svg" "decorative" true "class" "lh-feedback__quote") }}
+          <blockquote><p>{{ $f.feedback }}</p></blockquote>
+          <figcaption>
+            <span class="lh-feedback__workshop">{{ $f.workshop }}</span>
+            <span class="lh-feedback__name">{{ $f.name }}</span>
+          </figcaption>
+        </figure>
+        {{- end }}
+      </div>
+      <button type="button" class="lh-feedback__arrow lh-feedback__next" aria-label="Next feedback">{{ partial "sections/learn/home/icon-arrow.html" "fi" }}</button>
+    </div>
+    <ul class="lh-feedback__dots" aria-hidden="true">
+      {{- range $i, $f := .feedback }}<li{{ if eq $i 0 }} class="is-active"{{ end }}></li>{{ end }}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+# Extra fields of the "open-source-pricing" common form (Gatsby src/components/CommonForm).
+commercialization: ["Yes", "No", "Maybe"]
+licenses:
+  - GNU Affero General Public License v3.0
+  - Apache 2.0
+  - BSD 2-Clause license
+  - BSD-3-Clause license
+  - BSD 4-Clause
+  - GNU General Public License v3.0
+  - GNU Lesser General Public License v3.0
+  - MIT License
+  - Mozilla Public License 2.0
+  - Boost Software License 1.0
+  - The Unlicense
+  - BSD Zero Clause
+  - Academic Free License v3.0
+  - Creative Commons Attribution 4.0 International
+  - Creative Commons Attribution Share Alike 4.0 International
+  - Creative Commons Zero v1.0 Universal
+  - Eclipse Public License 2.0
+  - CeCILL Free Software License Agreement v2.1
+  - Educational Community License v2.0
+  - European Union Public License 1.2
+  - ISC License
+  - Microsoft Public License
+  - Open Data Commons Open Database License v1.0
+  - Common Development and Distribution License
+  - Eiffel Forum License 2.0
+  - Adaptive Public License 1.0
+  - Mulan Permissive Software License, Version 2
+note: >-
+  Does this project have a pathway to commercialization? Your organization can accept donations to
+  sustain its work, but it can't seek to make a profit by selling services, by charging for enhancements
+  or add-ons, or by other means specifically for this project. If you don't meet this criteria, Please
+  reach out to Layer5 sales team who will assist you find a partner program that may better fit your needs.

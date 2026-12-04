@@ -1,21 +1,23 @@
 {
-  "generated": "2026-11-02",
+  "generated": "2026-12-04",
   "source": "seed from the migration plan (estimates) and POC sample content",
   "collections": [
-    {"name": "blog", "estimate": 200, "converted": 3, "owner": ""},
+    {"name": "blog", "estimate": 121, "converted": 121, "owner": ""},
     {"name": "integrations", "estimate": 382, "converted": 382, "owner": ""},
-    {"name": "members", "estimate": 289, "converted": 288, "owner": ""},
-    {"name": "handbook", "estimate": 60, "converted": 2, "owner": ""},
-    {"name": "events", "estimate": 40, "converted": 2, "owner": ""},
-    {"name": "news", "estimate": 40, "converted": 1, "owner": ""},
-    {"name": "programs", "estimate": 20, "converted": 0, "owner": ""},
-    {"name": "resources", "estimate": 100, "converted": 0, "owner": ""},
-    {"name": "service-mesh-books", "estimate": 10, "converted": 0, "owner": ""},
+    {"name": "members", "estimate": 289, "converted": 289, "owner": ""},
+    {"name": "handbook", "estimate": 17, "converted": 17, "owner": ""},
+    {"name": "events", "estimate": 56, "converted": 56, "owner": ""},
+    {"name": "news", "estimate": 43, "converted": 43, "owner": ""},
+    {"name": "programs", "estimate": 26, "converted": 26, "owner": ""},
+    {"name": "resources", "estimate": 50, "converted": 50, "owner": ""},
+    {"name": "service-mesh-books", "estimate": 4, "converted": 4, "owner": ""},
     {"name": "workshops", "estimate": 8, "converted": 8, "owner": ""},
-    {"name": "sistent", "estimate": 50, "converted": 0, "owner": ""},
+    {"name": "sistent", "estimate": 138, "converted": 0, "owner": ""},
     {"name": "kanvas-labs", "estimate": 9, "converted": 9, "owner": ""},
     {"name": "service-mesh-workshops", "estimate": 14, "converted": 14, "owner": ""},
-    {"name": "use-cases", "estimate": 5, "converted": 5, "owner": ""}
+    {"name": "use-cases", "estimate": 5, "converted": 5, "owner": ""},
+    {"name": "careers", "estimate": 7, "converted": 7, "owner": ""},
+    {"name": "learning-paths", "estimate": 61, "converted": 61, "owner": ""}
   ],
   "budget": [
     {"metric": "Full site build", "gatsby": "12–22 min (CI)", "target": "< 6 s", "measured": ""},
@@ -42,5 +44,5 @@
     {"name": "meshery-embed", "jsx": "meshery-design-embed", "status": "static fallback; island in P4-07"},
     {"name": "sistent-demo", "jsx": "Sistent docs demos", "status": "spike: page-scoped React island (P1-11, docs/decisions/sistent.md)"}
   ],
-  "source_sha": "322851b4f05c6e2ab26ad0a5fc780bf58e960b41"
+  "source_sha": "9073392136d1a9803c0822aa3148d0a1c6907c00"
 }

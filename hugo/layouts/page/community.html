@@ -1,0 +1,100 @@
+{{- /* /community/ — port of src/sections/Community/index.js (+ community.style.js). Content: data/community/landing.yaml.
+     Styles: assets/css/sections/community.css. The member photo slider is a Phase 4 island (data-island="community-slider");
+     without JS the first slide shows. Section headings are h2 (the live page repeats h1), sized like live. */ -}}
+{{ define "main" }}
+{{- $d := hugo.Data.community.landing -}}
+{{- $p := . -}}
+{{- $hero := "" }}{{ with resources.Get $d.hero.image }}{{ $hero = (.Process "resize 1920x webp q80").RelPermalink }}{{ end }}
+<div class="cm-page cm-landing">
+  <div class="cm-landing__hero" style="background-image: url('{{ $hero }}')">
+    <div class="cm-landing__header">
+      <h1>{{ $d.hero.title }}</h1>
+      <p class="cm-landing__tagline">{{ $d.hero.subtitle }}</p>
+    </div>
+  </div>
+
+  <div class="cm-landing__sections">
+    <div class="container">
+      <div class="row cm-landing__intro">
+        <div class="col cm-half">
+          <h2>{{ $d.intro.heading }}</h2>
+          <p>{{ $d.intro.body }}</p>
+        </div>
+        <div class="col cm-half">
+          {{ partial "image.html" (dict "src" $d.intro.image "alt" $d.intro.image_alt "sizes" "(min-width: 992px) 570px, 100vw") }}
+        </div>
+      </div>
+      <div class="cm-landing__oss">
+        <h2>{{ $d.open_source.heading }}</h2>
+        <p>{{ $d.open_source.body }}</p>
+      </div>
+    </div>
+
+    <div class="cm-landing__members">
+      <div class="row cm-landing__members-row">
+        <div class="col cm-half cm-landing__members-text">
+          <p class="cm-kicker">{{ $d.members.kicker }}</p>
+          <h2 class="cm-h1">{{ $d.members.heading }}</h2>
+          {{- range $d.members.paragraphs }}<p>{{ . }}</p>{{ end }}
+          {{ partial "button.html" (dict "url" $d.members.button.url "text" $d.members.button.text "style" "primary") }}
+        </div>
+        <div class="col cm-half cm-landing__slider" data-island="community-slider">
+          <div class="cm-slider" role="group" aria-roledescription="carousel" aria-label="Community pictures">
+            {{- range $i, $s := $d.members.slides }}
+            <div class="cm-slider__slide"{{ if $i }} hidden{{ end }}>{{ partial "image.html" (dict "src" $s.src "alt" $s.alt "sizes" "(min-width: 992px) 560px, 100vw") }}</div>
+            {{- end }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="cm-landing__recognition">
+        <div class="cm-badges" aria-hidden="true">
+          <div class="cm-badges__stack">
+            {{- range $d.recognition.badges }}
+            <div class="cm-badges__item">{{ partial "image.html" (dict "src" .src "alt" .alt "sizes" "250px") }}</div>
+            {{- end }}
+          </div>
+        </div>
+        <div class="cm-landing__recognition-text">
+          <p class="cm-kicker cm-kicker--dark">{{ $d.recognition.kicker }}</p>
+          <h2 class="cm-h1">{{ $d.recognition.heading }}</h2>
+          {{- range $d.recognition.paragraphs }}<p>{{ . | safeHTML }}</p>{{ end }}
+          {{ partial "button.html" (dict "url" $d.recognition.button.url "text" $d.recognition.button.text "style" "primary") }}
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="row cm-landing__meshmate">
+        <div class="col cm-half cm-landing__meshmate-text">
+          <p class="cm-kicker cm-kicker--dark">{{ $d.meshmates.kicker }}</p>
+          <h2 class="cm-h1">{{ $d.meshmates.heading }}</h2>
+          {{- range $d.meshmates.paragraphs }}<p>{{ . }}</p>{{ end }}
+        </div>
+        <div class="col cm-half">
+          {{ partial "image.html" (dict "src" "images/meshmate/meshmate-stack-colorMode.svg" "alt" "MeshMate" "inline" true "class" "cm-meshmate-logo") }}
+          <a class="cm-meshmate-link" href="{{ $d.meshmates.link.url | relURL }}">
+            <span class="cm-meshmate-link__text">{{ $d.meshmates.link.text }}</span>
+            <span class="cm-meshmate-link__icon" aria-hidden="true"><svg viewBox="0 0 448 512" width="20" height="20" fill="currentColor"><path d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      {{ partial "sections/community/newcomers-callout.html" (dict "d" $d.newcomers) }}
+    </div>
+
+    <div class="container">
+      {{ partial "sections/community/inline-quote.html" $d.quote }}
+    </div>
+  </div>
+
+  {{ partial "sections/community/join-community.html" (dict "image" $d.join.image) }}
+  <div class="container">
+    {{ partial "sections/community/callouts.html" . }}
+  </div>
+</div>
+{{ end }}

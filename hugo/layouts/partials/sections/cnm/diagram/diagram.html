@@ -1,0 +1,27 @@
+{{- /* Gatsby src/sections/{AWS,GCP,Kubernetes}-Diagram/diagram.js: alternating image / text rows (Gatsby passes md={8}/md={4} without the $ prefix, so both columns are 50%),
+     then components/RelatedPicks. Context: dict "key" "aws|gcp|kubernetes". */ -}}
+{{- $key := .key -}}
+{{- $d := index hugo.Data.cnm.diagrams $key -}}
+<div class="dg">
+  <div class="cnm-container dg__container">
+    {{- range $i, $r := $d.rows }}
+    {{- $img := partial "image.html" (dict "src" $r.image "alt" $r.alt "class" "dg__img") }}
+    <div class="cnm-row dg__row{{ if modBool $i 2 }} dg__row--img-first{{ else }} dg__row--text-first{{ end }}">
+      {{- if modBool $i 2 }}
+      <div class="cnm-col dg__image"><div class="dg__image-wrapper">{{ $img }}</div></div>
+      {{- end }}
+      <div class="cnm-col dg__detail">
+        <h2 class="dg__heading">{{ $r.heading }}</h2>
+        <p class="dg__caption">{{ $r.caption }}</p>
+        {{- with $r.link }}
+        <a class="dg__link" href="{{ . }}">{{ $r.link_text }} &rarr;</a>
+        {{- end }}
+      </div>
+      {{- if not (modBool $i 2) }}
+      <div class="cnm-col dg__image"><div class="dg__image-wrapper">{{ $img }}</div></div>
+      {{- end }}
+    </div>
+    {{- end }}
+    {{ partial "sections/cnm/diagram/related-picks.html" (dict "key" $key) }}
+  </div>
+</div>

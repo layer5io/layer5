@@ -1,0 +1,31 @@
+{{- /* Gatsby src/sections/Home/MeshmapDesignHighlight (DesignDefault). The diagram fades in on scroll → final state. */ -}}
+<section class="dd">
+  <div class="dd__section">
+    <div class="cnm-row dd__row">
+      <div class="cnm-col dd__left-col">
+        <div class="dd__left">
+          <div class="dd__left-child">
+            <div class="dd__title">
+              <h4 class="dd__step">Step onto</h4>
+              <div class="dd__demo">The <span>world's most integrated visual management platform</span></div>
+              <div class="dd__statement">
+                <div class="dd__description">
+                  <p>Drag-and-drop your cloud native infrastructure using a palette of thousands of versioned Kubernetes components. Say goodbye to YAML configurations.</p>
+                  <p>Play with powerful features including context-aware designs and namespace configurations to easily manage all services.</p>
+                </div>
+              </div>
+              <div class="dd__join">
+                <a class="cnm-btn cnm-btn--primary" href="/projects">Extend your control</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cnm-col dd__right-col">
+        <div class="dd__diagram">
+          {{ partial "image.html" (dict "src" "kanvas/operate/integration-image-light.svg" "dark" "kanvas/operate/integration-image-dark.svg" "alt" "Integrations around the Layer5 logo: Docker, Kubernetes, Prometheus, Argo, Terraform and more") }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

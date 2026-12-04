@@ -1,0 +1,17 @@
+# /cloud-native-management/kanvas/collaborate/peer-reviews/ (Gatsby src/sections/Comments/index.js).
+hero:
+  heading: Brainstorm with Comments
+  sub_heading: Use comments for effective design reviews and real-time collaboration
+  image: kanvas/peer-reviews/comment.svg
+  cta_title: Try Now!
+  cta_url: https://cloud.layer5.io
+cards:
+  - heading: Dynamic collaboration
+    subtitle: Bring your ideas to life by adding visual annotations and comments directly onto your Kanvas canvas.
+    image: kanvas/peer-reviews/use-case-1.webp
+  - heading: Seamless communication
+    subtitle: Keep the conversation flowing with instant updates and notifications, ensuring everyone stays in the loop.
+    image: kanvas/peer-reviews/use-case-2.webp
+  - heading: Track discussion with comment history
+    subtitle: Revisit and relive your digital conversations effortlessly with Comment History. Explore the evolution of your discussions, track key moments, and gain valuable insights
+    image: kanvas/peer-reviews/use-case-3.webp

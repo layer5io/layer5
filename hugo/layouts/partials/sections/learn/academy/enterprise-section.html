@@ -1,0 +1,40 @@
+{{- /* Gatsby: src/components/Academy/Enterprise-Section/EnterpriseSection.js */ -}}
+<section class="ac-audience ac-enterprise">
+  <div class="ac-audience__content">
+    <div class="ac-demo">
+      <div class="ac-demo__header">{{ .card_heading }}</div>
+      <div class="ac-demo__content">
+        <div class="ac-demo__progress">
+          {{- range .progress }}
+          <div class="ac-demo__item">
+            <span>{{ .label }}</span>
+            <span class="ac-demo__value">{{ .value }}</span>
+          </div>
+          {{- end }}
+        </div>
+        <div class="ac-demo__stats">
+          {{- range .stats }}
+          <div class="ac-demo__stat">
+            <span class="ac-demo__number">{{ .number }}</span>
+            <span class="ac-demo__label">{{ .label }}</span>
+          </div>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+    <div class="ac-audience__text">
+      <h2>{{ .heading }}</h2>
+      <p>{{ .text | safeHTML }}</p>
+      <ul class="ac-audience__features">
+        {{- range .features }}
+        <li>{{ . | safeHTML }}</li>
+        {{- end }}
+      </ul>
+      <div class="ac-audience__buttons">
+        {{- range .buttons }}
+        {{ partial "button.html" (dict "url" .url "text" .text "style" "primary") }}
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>

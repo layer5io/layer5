@@ -1,0 +1,39 @@
+/* /cloud-native-management/kanvas-vs-lucidchart-diagrams-net/ (listed in the page's styles:) — Gatsby PageWrapper in the page file. */
+.cnm--cnm-kanvas-vs-lucidchart .kvl {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  line-height: 1.6;
+}
+.cnm--cnm-kanvas-vs-lucidchart .kvl h1 { font-size: 2rem; line-height: 1.25; }
+.cnm--cnm-kanvas-vs-lucidchart .kvl h2 { margin-top: 2.5rem; font-size: 2.125rem; font-weight: 600; }
+.cnm--cnm-kanvas-vs-lucidchart .kvl h3 { margin-top: 1.5rem; font-size: 1.75rem; font-weight: 500; }
+.cnm--cnm-kanvas-vs-lucidchart .kvl ul { margin: 0 0 1rem; padding-left: 40px; }
+.cnm--cnm-kanvas-vs-lucidchart .kvl a { color: var(--color-link); text-decoration: none; }
+.cnm--cnm-kanvas-vs-lucidchart .kvl a:hover { color: var(--color-primary); }
+.cnm--cnm-kanvas-vs-lucidchart .kvl__table { overflow-x: auto; }
+.cnm--cnm-kanvas-vs-lucidchart .kvl table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.cnm--cnm-kanvas-vs-lucidchart .kvl th,
+.cnm--cnm-kanvas-vs-lucidchart .kvl td {
+  padding: 0.6rem;
+  border: 1px solid #dddddd;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+  color: var(--color-text);
+  background: none;
+  text-transform: none;
+  letter-spacing: normal;
+}
+/* Live: column headers sit on #f4f4f4. Their text is kept dark in both themes (live shows white on #f4f4f4 in dark). */
+.cnm--cnm-kanvas-vs-lucidchart .kvl thead th { font-weight: 700; color: #1e2117; background: #f4f4f4; }
+.cnm--cnm-kanvas-vs-lucidchart .kvl thead td { background: #f4f4f4; }
+@media (max-width: 62rem) {
+  .cnm--cnm-kanvas-vs-lucidchart .kvl h2 { font-size: 1.75rem; }
+  .cnm--cnm-kanvas-vs-lucidchart .kvl h3 { font-size: 1.5rem; }
+}

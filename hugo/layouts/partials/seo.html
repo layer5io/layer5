@@ -1,23 +1,68 @@
-{{- $desc := .Description | default .Summary | default site.Params.description | plainify | truncate 200 -}}
-{{- $defaultImage := site.Params.image | default "/images/layer5-gradient.webp" | absURL -}}
+{{- /*
+  seo.html: per-page meta, src/components/seo.js parity. Front matter it reads:
+    seo_title      title override (partials/seo-title.html)
+    description    meta/og/twitter description, untruncated (collections also try abstract / bio / subtitle, as their
+                   Gatsby templates do); then params.seo_description (Gatsby siteMetadata.description), params.description
+    image          og/twitter/meta image, resolved like Gatsby's toAbsoluteUrl via partials/image-resolve.html:
+                   page bundle resource -> assets/images/<path> -> static path. Collections fall back to the field
+                   their Gatsby template passes (thumbnail, thumbnail_svg, image_path, integrationIcon), then params.image.
+    keywords       list or string -> <meta name="keywords">
+    canonical      canonical override (Gatsby canonical prop); default .Permalink (trailing slash, P1-09)
+    schema_markup  map/list or JSON string -> page-level <script type="application/ld+json"> (Gatsby schemaMarkup)
+*/ -}}
+{{- $title := partial "seo-title.html" . -}}
+{{- /* Per-collection fallbacks: the fields each Gatsby template passes to <SEO> (src/templates/*-single.js). */ -}}
+{{- $type := .Type -}}
+{{- $descKeys := slice "description" -}}
+{{- $imgKeys := slice "image" -}}
+{{- if in (slice "blog" "events" "news" "resources" "workshops" "service-mesh-books" "service-mesh-workshops") $type }}{{ $imgKeys = $imgKeys | append "thumbnail" "thumbnail_svg" }}{{ end -}}
+{{- if eq $type "blog" }}{{ $imgKeys = $imgKeys | append "darkthumbnail" "darkthumbnail_svg" }}{{ end -}}
+{{- if in (slice "workshops" "service-mesh-books" "service-mesh-workshops") $type }}{{ $descKeys = $descKeys | append "abstract" }}{{ end -}}
+{{- if eq $type "members" }}{{ $imgKeys = $imgKeys | append "image_path" }}{{ $descKeys = $descKeys | append "bio" }}{{ end -}}
+{{- if eq $type "integrations" }}{{ $imgKeys = $imgKeys | append "integrationIcon" }}{{ $descKeys = $descKeys | append "subtitle" }}{{ end -}}
+{{- $desc := "" -}}
+{{- range $descKeys }}{{ if not $desc }}{{ with index $.Params (lower .) }}{{ $desc = . }}{{ end }}{{ end }}{{ end -}}
+{{- $desc = $desc | default site.Params.seo_description | default site.Params.description | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- $src := "" -}}
+{{- range $imgKeys }}{{ if not $src }}{{ with index $.Params (lower .) }}{{ $src = . }}{{ end }}{{ end }}{{ end -}}
 {{- $image := "" -}}
-{{- with .Params.thumbnail }}{{ with $.Resources.GetMatch (strings.TrimPrefix "./" .) }}{{ if reflect.IsImageResourceProcessable . }}{{ $image = (.Resize "1200x webp q85").Permalink }}{{ else }}{{ $image = $defaultImage }}{{ end }}{{ end }}{{ end -}}
-{{- $image = $image | default $defaultImage -}}
+{{- with $src -}}
+  {{- if findRE `^(?:[a-zA-Z]+:)?//` . 1 -}}
+    {{- $image = . -}}
+  {{- else -}}
+    {{- $r := partial "image-resolve.html" (dict "page" $ "src" .) -}}
+    {{- with $r.res -}}
+      {{- if and (reflect.IsImageResourceProcessable .) (gt .Width 1200) }}{{ $image = (.Resize "1200x webp q85").Permalink }}{{ else }}{{ $image = .Permalink }}{{ end -}}
+    {{- else -}}
+      {{- $image = strings.TrimPrefix "./" . | absURL -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $image = $image | default (site.Params.image | default "/images/layer5-gradient.webp" | absURL) -}}
+{{- $canonical := .Permalink -}}
+{{- with .Params.canonical }}{{ $canonical = absURL . }}{{ end -}}
 <meta name="description" content="{{ $desc }}">
-<link rel="canonical" href="{{ .Permalink }}">
-<meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:title" content="{{ .Title }}">
+<meta name="image" content="{{ $image }}">
+<meta name="author" content="Layer5, Inc.">
+{{- with .Params.keywords }}
+<meta name="keywords" content="{{ if reflect.IsSlice . }}{{ delimit . ", " }}{{ else }}{{ . }}{{ end }}">
+{{- end }}
+<link rel="canonical" href="{{ $canonical }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
+<meta property="og:image" content="{{ $image }}">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:type" content="{{ if eq .Section "blog" }}{{ if .IsPage }}article{{ else }}website{{ end }}{{ else }}website{{ end }}">
-{{ with $image }}<meta property="og:image" content="{{ . }}">{{ end }}
 <meta name="twitter:card" content="summary_large_image">
-{{ if and .IsPage (eq .Section "blog") }}
-{{- $ld := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "mainEntityOfPage" .Permalink "description" $desc -}}
-{{- with $image }}{{ $ld = merge $ld (dict "image" .) }}{{ end -}}
+<meta name="twitter:creator" content="@layer5">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $image }}">
+<meta name="twitter:url" content="{{ .Permalink }}">
+{{- with .Params.schema_markup }}
+<script type="application/ld+json">{{ if reflect.IsMap . }}{{ . | jsonify | safeJS }}{{ else if reflect.IsSlice . }}{{ . | jsonify | safeJS }}{{ else }}{{ . | safeJS }}{{ end }}</script>
+{{- end }}
+{{- if and .IsPage (eq .Section "blog") }}
+{{- $ld := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "mainEntityOfPage" .Permalink "description" $desc "image" $image }}
 <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
-{{ end }}
-{{ if .IsHome }}
-{{- $org := dict "@context" "https://schema.org" "@type" "Organization" "name" site.Title "url" site.Home.Permalink "sameAs" (slice site.Params.repo) -}}
-<script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
-{{ end }}
+{{- end }}

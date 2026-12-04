@@ -1,0 +1,108 @@
+{{- /* /solutions/devrel-platform-for-kubernetes-and-cloud-native-content/ — Gatsby src/pages/solutions/devrel-platform-for-kubernetes-
+       and-cloud-native-content/index.js → src/sections/Devrel-platform (header.js, content.js, picture-slider.js, JourneySection.js;
+       + components/Inline-quotes). Data: data/solutions/devrel.yaml. CSS: solutions-devrel.css (+ solutions-devrel-quotes.css). */ -}}
+{{ define "main" }}
+{{- $d := hugo.Data.solutions.devrel -}}
+{{- $q := "sections/solutions/platform-engineering/inline-quote.html" -}}
+{{- $list := "sections/solutions/devrel/list.html" -}}
+{{- $slider := "sections/solutions/devrel/slider.html" -}}
+<div class="g-page sdr">
+  <div class="sdr-header">
+    <div class="g-container">
+      <div class="g-row sdr-header__row">
+        <div class="g-col g-col--md-6 sdr-header__detail">
+          <h1 class="sdr-header__title">DevRel Platform for Kubernetes and Cloud Native Content</h1>
+          <p class="sdr-header__desc">Are you a CNCF Ambassador, Docker Captain, AWS Hero, Google Developer Expert, or cloud native enthusiast looking to showcase your expertise and grow your following? Layer5 offers a powerful platform to create, share, and teach cloud native technologies while building your personal brand and expanding your reach.</p>
+        </div>
+        <div class="g-col g-col--xs-10 g-col--md-4 g-col--lg-5 sdr-header__image">
+          {{ partial "image.html" (dict "src" "solutions/devrel/integration-image-colorMode.svg" "alt" "You, surrounded by cloud native project logos" "eager" true) }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sdr-content">
+    <div class="g-container sdr-container">
+      <div class="g-row sdr-row">
+        <div class="g-col g-col--md-6 sdr-row__image">
+          <div class="sdr-row__image-wrapper">
+            <a href="https://kanvas.new/" target="_blank" rel="noopener noreferrer">{{ partial "image.html" (dict "src" "solutions/devrel/layer5-kanvas-designer.webp" "alt" "Kanvas designer with a live Kubernetes cluster" "sizes" "(min-width: 768px) 555px, 100vw") }}</a>
+          </div>
+        </div>
+        <div class="g-col g-col--md-6 sdr-row__detail">
+          <h2 class="sdr-row__heading">Visual, Collaborative Teaching Environment</h2>
+          {{ partial $list $d.teaching }}
+        </div>
+      </div>
+      <div class="g-row">{{ partial $q $d.quotes.nic }}</div>
+      <div class="g-row sdr-row">
+        <div class="g-col g-col--md-6 sdr-row__detail">
+          <h2 class="sdr-row__heading">Content Creation and Publishing</h2>
+          {{ partial $list $d.content }}
+        </div>
+        <div class="g-col g-col--md-6 sdr-row__image">{{ partial $slider $d.slides_content }}</div>
+      </div>
+      <div class="g-row">{{ partial $q $d.quotes.dhruv }}</div>
+      <div class="g-row sdr-row">
+        <div class="g-col g-col--md-6 sdr-row__image">
+          <div class="sdr-row__image-wrapper">{{ partial "image.html" (dict "src" "solutions/devrel/build-your-profile.webp" "alt" "Public Layer5 Cloud user profile with badges and published designs" "sizes" "(min-width: 768px) 555px, 100vw") }}</div>
+        </div>
+        <div class="g-col g-col--md-6 sdr-row__detail">
+          <h2 class="sdr-row__heading">Build Your Professional Brand</h2>
+          {{ partial $list $d.brand }}
+        </div>
+      </div>
+      <div class="g-row">{{ partial $q $d.quotes.ruth }}</div>
+      <div class="g-row sdr-row">
+        <div class="g-col g-col--md-6 sdr-row__detail">
+          <h2 class="sdr-row__heading">Turn Knowledge into Credentials</h2>
+          {{ partial $list $d.credentials }}
+        </div>
+        <div class="g-col g-col--md-6 sdr-row__image">{{ partial $slider $d.slides_academy }}</div>
+      </div>
+      <div class="g-row sdr-row">
+        <div class="sdr-badges">
+          <div class="sdr-badges__section">
+            <div class="sdr-badges__stack">
+              {{- range $i, $b := $d.badges }}
+              <div class="sdr-badges__item">{{ partial "image.html" (dict "src" (printf "solutions/devrel/badges/%s" .image) "alt" .alt "sizes" "250px" "class" (cond (eq $i 2) "sdr-badges__meshmate" "")) }}</div>
+              {{- end }}
+            </div>
+          </div>
+        </div>
+        <div class="g-col g-col--md-6 sdr-row__detail sdr-row__detail--recognition">
+          <h2 class="sdr-row__heading">Recognition Program</h2>
+          {{ partial $list $d.recognition }}
+        </div>
+      </div>
+      <div class="g-row sdr-row">{{ partial $q $d.quotes.yash }}</div>
+    </div>
+  </div>
+
+  <div class="sdr-journey">
+    <div class="g-container">
+      <div class="sdr-journey__header">
+        <h2>Expand Your Network and Visibility in the Cloud Native Community</h2>
+        <p>Connect with ambassadors, developer evangelists, maintainers, and experts while collaborating on CNCF projects.</p>
+      </div>
+      <div class="sdr-journey__timeline">
+        <div class="g-row sdr-journey__row">
+          {{- range $d.journey }}
+          <div class="g-col g-col--md-4 sdr-journey__step">
+            <div class="sdr-journey__card">
+              <div class="sdr-journey__number">{{ .number }}</div>
+              <div class="sdr-journey__icon">{{ (resources.Get (printf "images/solutions/devrel/icons/%s.svg" .icon)).Content | safeHTML }}</div>
+              <h3>{{ .title }}</h3>
+              <p>{{ .description }}</p>
+            </div>
+          </div>
+          {{- end }}
+        </div>
+      </div>
+      <div class="sdr-journey__actions">
+        <a class="g-btn g-btn--primary" href="https://cloud.layer5.io/" target="_blank" rel="noreferrer">Start Your DevRel Journey With Layer5 Cloud</a>
+      </div>
+    </div>
+  </div>
+</div>
+{{ end }}

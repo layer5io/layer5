@@ -1,0 +1,12 @@
+{{- /* DockerExtensionCTA after a book (src/sections/Docker-Meshery/docker-extension-CTA.js).
+     /docker-extension-meshery is not built by Hugo yet: link the live page, like layouts/shortcodes/docker-extension-cta.html. */ -}}
+<div class="l5-container">
+  <div class="l5-docker-callout">
+    {{ partial "image.html" (dict "src" "docker-extension/Docker_animated.svg" "alt" "Docker and Meshery") }}
+    <div class="l5-docker-callout__right">
+      <h2>Docker Extension for Meshery<br> is now available!</h2>
+      <p>Managing cloud native infrastructure has never been easier.</p>
+      {{ partial "button.html" (dict "url" (printf "%s/docker-extension-meshery" hugo.Data.nav.legacy_origin) "text" "Use the Meshery Docker Extension" "style" "primary" "target" "_self") }}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+{{- /*
+  sections/careers/internship-grid.html — src/sections/Careers/Careers-Internship-grid: internship and full-time cards
+  (career posts by `type`, title A→Z), the programs grid (sub-section), the FAQ (src/sections/General/Faq, the shared
+  partials/sections/company/faq/faq.html; the page front matter loads `styles`/`scripts: [company]`) and partners.
+  Context: (dict "hide_heading" bool) — /careers embeds it without the "Internships at Layer5" header.
+*/ -}}
+{{- $careers := where site.RegularPages "Section" "careers" -}}
+<div class="internships">
+  {{- if not .hide_heading }}
+  <header class="l5-page-header internships__header">
+    <h1>Internships at Layer5</h1>
+    <p class="l5-page-header__subtitle internships__subtitle">Available Opportunities</p>
+  </header>
+  {{- end }}
+  <div class="container">
+    <div class="opportunities">
+      <div>
+        <h2><span>Explore our world-class</span> internship experience</h2>
+        <div class="opportunities__grid">{{ range sort (where $careers "Params.content_type" "internship") "Title" }}{{ partial "sections/careers/opportunity-card.html" . }}{{ end }}</div>
+      </div>
+      <p>At Layer5, we take our internships seriously. Interns are expected to work hard, learn much, and be recognized for doing so. Past interns have presented their projects at KubeCon, DockerCon, and similar technical conferences.</p>
+      <p>Our community of contributors is the key ingredient to the success of every one of our projects. Interns engage as part of the community. Whether interning directly with Layer5 or through one of Layer5's partner programs, your contributions will affect people you've never met as the Layer5 projects are being broadly referenced and used in organizations large and small.</p>
+      <div>
+        <h2><span>Join other industry leaders in a </span> full-time position</h2>
+        <div class="opportunities__grid opportunities__grid--full">{{ range sort (where $careers "Params.content_type" "job") "Title" }}{{ partial "sections/careers/opportunity-card.html" . }}{{ end }}</div>
+      </div>
+      <div>{{ partial "sections/careers/programs-grid.html" (dict "sub_section" true) }}</div>
+      <div class="faq-page">{{ partial "sections/company/faq/faq.html" . }}</div>
+      <div>
+        <h2 class="internships__partners-title">Participating Partners</h2>
+        <div class="partners-row">
+          <div class="partner-card">
+            <div class="partner-card__image">{{ partial "image.html" (dict "src" "images/partners/texas_partner.webp" "alt" "University of Texas, Austin" "sizes" "22rem") }}</div>
+            <h3 class="partner-card__name">UT Austin Coding Boot Camp</h3>
+          </div>
+          <div class="partner-card">
+            <div class="partner-card__image">{{ partial "image.html" (dict "src" "images/partners/uem_partner.webp" "alt" "UEM Jaipur" "sizes" "22rem") }}</div>
+            <h3 class="partner-card__name">UEM Jaipur</h3>
+          </div>
+        </div>
+        <p><br>The Layer5 community includes software engineers, researchers, students, artists, system administrators, operators and web designers -- all of whom will be happy to help you get started. We believe that all contributors should be afforded a safe and friendly environment for constructive learning. Our projects are improved through diversity and empathic community.</p>
+      </div>
+    </div>
+  </div>
+</div>

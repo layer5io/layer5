@@ -1,0 +1,40 @@
+# /solutions/cloud-native-deployments-by-diagram/ (Gatsby: src/sections/CloudNativeDeployments). Images: assets/images/solutions/.
+hero:
+  heading: Cloud Native Deployments by Diagram
+  sub_heading: Design and Deploy your Kubernetes-based, cloud native deployments
+  image: solutions/cloud-native-deployments-by-diagram/whiteboarding.svg
+  alt: Kubernetes deployment designed on the Kanvas whiteboard
+features:
+  - heading: Kanvas Designer
+    caption: Drag-and-drop your cloud native infrastructure using a palette of thousands of versioned Kubernetes components.
+    url: /cloud-native-management/kanvas/design
+    image: solutions/cloud-native-deployments-by-diagram/meshery_designer.svg
+    alt: Kanvas Designer
+    kind: diagram
+    image_first: true
+  - heading: Kanvas Operator
+    caption: Deploy designs, apply patterns, manage and operate your deployments in real-time. Bring all your Kubernetes clusters under a common point of management.
+    url: /cloud-native-management/kanvas/operate
+    image: solutions/cloud-native-deployments-by-diagram/meshery_visualizer.svg
+    alt: Kanvas Operator
+    kind: diagram
+  - heading: Cloud Native Catalog
+    caption: Discover and use top-quality patterns and conventions as templates for your cloud native infrastructure and save time with design patterns.
+    url: /cloud-native-management/catalog
+    image: solutions/cloud-native-deployments-by-diagram/catalog-light.svg
+    dark: solutions/cloud-native-deployments-by-diagram/catalog-dark.svg
+    alt: Cloud Native Catalog
+    kind: catalog
+    image_first: true
+uses:
+  title: Seamless Deployment Across Multiple Kubernetes Clusters for Every Meshery Design
+  cards:
+    - heading: Bring those ideas to life
+      subtitle: Designer and Operator live side-by-side, so all design work, from ideation to operation, can be found in one place.
+      image: solutions/cloud-native-deployments-by-diagram/switcher.webp
+    - heading: Discover more with intuitive zoom levels
+      subtitle: Effectively narrow down the focus starting from a multi cluster infrastructure to individual service mechanisms. Get more clarity, yield better outputs.
+      image: solutions/cloud-native-deployments-by-diagram/cluster.svg
+    - heading: Stop finger-pointing
+      subtitle: Make infrastructure and application management less about finger-pointing and more about collaborating.
+      image: solutions/common/collaborate.svg

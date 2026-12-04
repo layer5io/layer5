@@ -1,34 +1,39 @@
+{{- /*
+  members/list.html — /community/members/ (src/pages/community/members.js).
+  PageHeader + the react-select badge/status/role filter (Members-grid/Dropdown.js, rebuilt in assets/js/sections/members.js
+  from data/members/filters.yaml), the profile-card grid (Members-grid/index.js + components/Profile-card) and the
+  "Community Membership" / "Recognition Program" blocks. Cards carry data-filter-status / data-filter-tags; the
+  initial state (Active) is rendered server-side, so the page is correct without JavaScript.
+*/ -}}
 {{ define "main" }}
-<section class="wrap" data-filter-root>
-  {{ partial "breadcrumbs.html" . }}
-  <h1>{{ .Title }}</h1>
-  {{ with .Content }}<p class="lede">{{ . | plainify }}</p>{{ end }}
+{{- $members := sort .Pages "Params.name" -}}
+{{- $default := slice -}}
+{{- range hugo.Data.members.filters.groups }}{{ range .options }}{{ if .default }}{{ $default = $default | append . }}{{ end }}{{ end }}{{ end -}}
+{{- $shown := 0 -}}
+<div class="members-page" data-filter-root="members">
+  <header class="l5-page-header members-page__header">
+    <h1>{{ .Params.heading | default .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="l5-page-header__subtitle members-page__subtitle">{{ . }}</p>{{ end }}
+  </header>
 
-  {{ $roles := slice }}
-  {{ range .Pages.ByWeight }}{{ with .Params.role }}{{ $roles = $roles | append . }}{{ end }}{{ end }}
-
-  <div class="filters" data-pagefind-ignore>
-    <button type="button" class="chip" data-filter-chip="" aria-pressed="true">All</button>
-    {{ range uniq $roles | sort }}
-      <button type="button" class="chip" data-filter-chip="{{ . }}" aria-pressed="false">{{ . }}</button>
-    {{ end }}
-    <p class="muted" role="status" aria-live="polite"><span data-filter-count>{{ len .Pages }}</span> of {{ len .Pages }} shown</p>
+  <div class="members-wrap">
+    {{ partial "sections/members/filter.html" (dict "selected" $default) }}
   </div>
 
-  <div class="grid grid--4">
-    {{ range .Pages.ByWeight }}
-      <a class="card card--link" href="{{ .RelPermalink }}"
-         data-filter-item
-         data-category="{{ .Params.role }}"
-         data-name="{{ .Title | lower }}">
-        <div class="card__body">
-          <div class="avatar" aria-hidden="true">{{ substr .Title 0 1 }}</div>
-          <h3>{{ .Title }}</h3>
-          <p class="muted">{{ .Params.role }}</p>
-        </div>
-      </a>
-    {{ end }}
+  <div class="members-wrap members-grid">
+    <ul class="plain members-grid__cards" aria-label="Community members">
+      {{- range $members }}
+        {{- $p := partial "sections/members/flags.html" . -}}
+        {{- $ok := true -}}
+        {{- range $default }}{{ if not (in (slice "all" $p.status) .value) }}{{ if not (in $p.tags .value) }}{{ $ok = false }}{{ end }}{{ end }}{{ end -}}
+        {{- if $ok }}{{ $shown = add $shown 1 }}{{ end }}
+        {{ partial "sections/members/profile-card.html" (dict "page" . "flags" $p "hidden" (not $ok)) }}
+      {{- end }}
+    </ul>
+    <p class="members-grid__status sr-only" role="status" aria-live="polite"><span data-filter-count>{{ $shown }}</span> of {{ len $members }} members shown</p>
+    <p class="members-grid__empty" data-filter-empty{{ if $shown }} hidden{{ end }}>No members match these filters.</p>
+
+    {{ partial "sections/members/about-community.html" . }}
   </div>
-  <p class="muted" data-filter-empty hidden>No members match. Clear the filter to see everyone.</p>
-</section>
+</div>
 {{ end }}

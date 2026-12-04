@@ -1,0 +1,24 @@
+{{- /* /deploy-service-mesh/ — Gatsby src/pages/deploy-service-mesh.js → sections/DeployServiceMesh. Static port: the
+       questionnaire is one <form data-marketing-form="common"> posted by assets/js/main.js (form "questionnaire");
+       assets/js/sections/deploy-service-mesh.js drives the sliders, the meter, "Continue" and the message field.
+       Sections: partials/sections/deploy-service-mesh/; copy: data/products/deploy-service-mesh.yaml. */ -}}
+{{ define "main" }}
+{{- $d := index hugo.Data.products "deploy-service-mesh" -}}
+<div class="g-page dsm">
+  <div class="dsm__hero">
+    <h1>{{ $d.hero.title }}</h1>
+    <p class="dsm__sub-heading">{{ $d.hero.subtitle }}</p>
+  </div>
+  {{ partial "sections/deploy-service-mesh/info.html" (dict "info" (index $d.info 0) "button" $d.button) }}
+  <div class="dsm__meter">
+    <h2>{{ $d.meter_title }}</h2>
+    <div class="dsm__scale" aria-hidden="true"><p>Lightly</p><p class="dsm__scale-right">Strongly</p></div>
+    <div class="dsm__progress" role="meter" aria-label="{{ $d.meter_title }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-dsm-meter>
+      <div class="dsm__progress-done" style="width: 50%"></div>
+    </div>
+  </div>
+  {{ partial "sections/deploy-service-mesh/info.html" (dict "info" (index $d.info 1) "button" $d.button) }}
+  {{ partial "sections/deploy-service-mesh/form.html" $d }}
+  {{ partial "sections/deploy-service-mesh/book.html" $d.book }}
+</div>
+{{ end }}

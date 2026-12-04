@@ -1,0 +1,24 @@
+# Legal pages: side navigation and Previous/Next order (Gatsby src/components/legal-navigation/content.js)
+# and the Trust Center cards (src/sections/Company/Legal/index.js).
+nav:
+  - { url: /company/legal/privacy, text: Privacy }
+  - { url: /company/legal/code-of-conduct, text: Code Of Conduct }
+  - { url: /company/legal/sub-processors, text: Sub-Processors }
+  - { url: /company/legal/terms-of-service, text: Terms of Service }
+  - { url: /company/legal/cookie-notice, text: Cookie Notice }
+cards:
+  - title: Privacy
+    url: /company/legal/privacy
+    description: Layer5 offers cloud native application management by harnessing the power of a developer-friendly applications management system that supports visualization of the modern infrastructure leading to effective operation with best practices.
+  - title: Code of Conduct
+    url: /company/legal/code-of-conduct
+    description: At Layer5 We follow the CNCF Code of Conduct. We pledge to respect all people who contribute through reporting issues, to submit pull requests or patches, and other activities.
+  - title: Sub-Processors and Service Providers
+    url: /company/legal/sub-processors
+    description: We use third-party service providers (sub-processors) to help us provide and improve our services. These sub-processors may have access to your personal data as necessary to perform their functions.
+  - title: Terms of Service
+    url: /company/legal/terms-of-service
+    description: "Please read these Terms of Service ('Terms', 'Terms of Service') carefully before using the https://layer5.io website (the 'Service') operated by Layer5, Inc ('us', 'we', or 'our')."
+  - title: Cookie Notice
+    url: /company/legal/cookie-notice
+    description: Learn how Layer5 uses cookies and similar technologies to enhance your experience, support analytics, and protect your privacy. Review the types of cookies we use and manage your preferences.

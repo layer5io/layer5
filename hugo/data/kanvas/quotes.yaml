@@ -1,0 +1,32 @@
+# InlineQuotes on /cloud-native-management/kanvas/ (Gatsby src/sections/Kanvas/index.js), keyed by position.
+# Photos live in assets/images/kanvas/quotes/.
+guy:
+  person: Guy Menahem
+  title: Software Engineer at AWS
+  quote: I love visuals for creating IaC. I think it can be amazingly impactful for self-serve platforms for developers.
+  image: guym.jpg
+kaur:
+  person: Kaur Kallas
+  title: Software Architect at Entigo
+  quote: The fact that Kanvas automatically renders our Kubernetes configuration is a game-changer for our team.
+  image: kaur-kallas.webp
+abdechakour:
+  person: Abdechakour Hrouchan
+  title: Software Engineer at Atlas Cloud Services
+  quote: Wow, just tried Kanvas and it's exactly what I needed! Dragging that Helm chart was so smooth, and the smart features really caught my attention. Definitely sharing this with my dev team before everyone else discovers it!
+  image: abdechakour-h.jpeg
+phillip:
+  person: Phillip Ulberg
+  title: Solutions Architect at Raymond James Financial, Inc.
+  quote: Kanvas is unreal. Support for air-gapped deployments is all the better, too.
+  image: phillip-ulberg.jpeg
+alex:
+  person: Alex
+  title: Infrastructure Engineering at Docker, Inc.
+  quote: Do we like Kanvas? ABSOLUTELY!
+  image: alex-hokanson.jpeg
+ala:
+  person: Ala Eddine BENHASSIR
+  title: Networks & Systems Engineer at AYRADE
+  quote: Guys, I love Kanvas! This tool is crazy!
+  image: ala-eddine-benhassir.jpeg

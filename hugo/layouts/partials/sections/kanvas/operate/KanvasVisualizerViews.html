@@ -1,0 +1,13 @@
+{{- /* Gatsby src/sections/Kanvas/Kanvas-visualize/kanvas-visualize-views.js (fade-in on scroll → final visible state). */ -}}
+<div class="op-views">
+  <div class="op-views__section">
+    <div class="op-views__image">
+      {{ partial "image.html" (dict "src" "kanvas/operate/visualizer-views-light.svg" "dark" "kanvas/operate/visualizer-views-dark.svg" "alt" "Zoom levels: multi cluster, cluster, nodes, namespaces, workloads and services" "class" "op-views__levels") }}
+      {{ partial "image.html" (dict "src" "kanvas/operate/visualizer-views-lines.svg" "decorative" true "class" "op-views__lines") }}
+    </div>
+    <div class="op-views__text">
+      <h1 class="op-views__title"><span>Discover more with intuitive zoom levels</span></h1>
+      <h4>Effectively narrow down the focus starting from a multi cluster infrastructure to individual service mechanisms. Get more clarity, yield better outputs.</h4>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+# /solutions/developer-defined-infrastructure/ (Gatsby: src/sections/Developer-Infrastructure). Images: assets/images/solutions/.
+hero:
+  heading: Developer-defined Infrastructure
+  sub_heading: Cloud Native application and infrastructure management software that empowers organizations to expect more from their infrastructure.
+  image: solutions/developer-defined-infrastructure/kubernetes.svg
+  alt: Kubernetes infrastructure designed in Kanvas
+features:
+  - heading: Design Architecture Diagram
+    caption: Effortlessly create software architectures, application architectures and system architectures in minutes.
+    url: /solutions/architecture-diagram
+    image: solutions/developer-defined-infrastructure/whiteboard.webp
+    alt: Kubernetes Diagrams for anything
+    kind: diagram
+    image_first: true
+  - heading: Orchestration Management
+    caption: Optimize and streamline operations through strategic orchestration of your infrastructure.
+    url: /solutions/orchestration-management
+    image: solutions/common/orchestration-dark.svg
+    alt: Orchestration Management
+    kind: top
+uses:
+  title: Seamless Deployment Across Multiple Kubernetes Clusters
+  cards:
+    - heading: Build the bridge
+      subtitle: Go from developer handoffs to ongoing conversations with a shared language between design and development.
+      image: solutions/developer-defined-infrastructure/config.svg
+    - heading: Continuous visibility across all of your clusters and workloads.
+      subtitle: Import your existing Kubernetes, Helm, or Docker Compose applications. Interactively connect to terminal sessions or initiate and search log streams from your containers.
+      image: solutions/common/cluster.webp
+    - heading: Inclusive collaboration from start to finish
+      subtitle: Kanvas is an end-to-end management platform, here to help teams understand problems, explore options, and build solutions—together.
+      image: solutions/common/collaborate.svg

@@ -1,0 +1,27 @@
+{{- /* Logo grid block (Gatsby: <Row><Col><h2>Logos</h2></Col><SRLWrapper><Row className="ImgDiv">…).
+     Rows are either a list of items or { class, style, items }. Item: src, alt, col, col_class, box, img_class,
+     style, caption (inline text), label (small caption under the image). Params: page, block. */ -}}
+{{- $b := .block -}}{{- $page := .page -}}
+<div class="b-row b-row--wrap">
+  <div class="b-col{{ with $b.heading_col }} b-col-{{ . }}{{ end }}"><h3 class="layerH3 in">{{ $b.title | default "Logos" }}</h3></div>
+  {{- $rowsHTML := "" -}}
+  {{- range $b.rows -}}
+    {{- $items := . }}{{ $cls := $b.row_class | default "" }}{{ $style := "" -}}
+    {{- if reflect.IsMap . }}{{ $items = .items }}{{ $cls = .class }}{{ $style = .style | default "" }}{{ end -}}
+    {{- $r := "" -}}
+    {{- range $items -}}
+      {{- $img := partial "sections/company/brand/img.html" (dict "page" $page "src" .src "alt" .alt "class" .img_class "style" .style) -}}
+      {{- with .box }}{{ $img = printf `<div class="%s">%s</div>` . $img }}{{ end -}}
+      {{- $cols := "" }}{{ range split (.col | default "") " " }}{{ with . }}{{ $cols = printf "%s b-col-%s" $cols . }}{{ end }}{{ end -}}
+      {{- $r = printf `%s<div class="b-col%s%s">%s%s%s</div>` $r $cols (cond (ne (.col_class | default "") "") (printf " %s" .col_class) "") $img (.caption | default "" | htmlEscape) (cond (ne (.label | default "") "") (printf `<p class="logo-label">%s</p>` .label) "") -}}
+    {{- end -}}
+    {{- $rowsHTML = printf `%s<div class="b-row b-row--vcenter%s%s %s"%s>%s</div>` $rowsHTML (cond ($b.row_hcenter | default false) " b-row--hcenter" "") (cond ($b.row_wrap | default false) " b-row--wrap" "") $cls (cond (ne $style "") (printf ` style="%s"` $style) "") $r -}}
+  {{- end -}}
+  {{- if eq $b.lightbox false -}}
+    {{ $rowsHTML | safeHTML }}
+  {{- else if $b.wrap_col -}}
+  <div class="b-col b-col-{{ $b.wrap_col }}"><div class="brand-lightbox" data-island="lightbox">{{ $rowsHTML | safeHTML }}</div></div>
+  {{- else -}}
+  <div class="brand-lightbox" data-island="lightbox">{{ $rowsHTML | safeHTML }}</div>
+  {{- end }}
+</div>

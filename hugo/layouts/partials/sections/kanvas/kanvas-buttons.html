@@ -1,0 +1,7 @@
+{{- /* Gatsby src/sections/Kanvas/kanvas-buttons.js (KanvasBtn): "Explore Kanvas" + "Book a demo".
+     Context: (dict "title" "…" "class" "…") — title overrides "Explore Kanvas"; class adds a modifier. Reused read-only by
+     the Kanvas sub-pages, so keep the name stable. */ -}}
+<div class="kanvas-btns{{ with .class }} {{ . }}{{ end }}">
+  <a class="cnm-btn cnm-btn--primary" href="https://kanvas.new/" target="_blank" rel="noreferrer">{{ .title | default "Explore Kanvas" }}</a>
+  <a class="cnm-btn cnm-btn--secondary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3pmcApaDP4xd8hvG5fy8ylxuFxD3akIRc5vpWJ60q-HemQi80SFFAVftbiIsq9pgiA2o8yvU56?gv=true" target="_blank" rel="noreferrer" aria-label="Book a demo">Book a demo</a>
+</div>

@@ -1,10 +1,53 @@
 {{- /*
   executive-bio.html — /community/members/<x>/bio/ (src/templates/executive-bio.js → sections/Community/Member-single/executive_bio.js).
-  The converter writes a stub per `executive_bio: true` member (`layout: executive-bio`, `source_page: /members/<x>`).
-  Renders that member page on the article shell with partials/hooks/executive-bio/: header (name, "position, company", photo),
-  before-content ("Executive Bio"), after-content (profile download + social links, "Go Back to Member Profile").
+  The converter writes a stub per `executive_bio: true` member (`layout: executive-bio`, `source_page: /members/<x>`);
+  this renders that member: name + "executive_position, company" | executive photo, then "Executive Bio" + the member's
+  body | profile download and social links, then "Go Back to Member Profile". Styles: assets/css/sections/members.css.
 */ -}}
 {{ define "main" }}
-{{- with site.GetPage .Params.source_page }}{{ partial "shells/article.html" (dict "page" . "hooks" "executive-bio") }}
+{{- with site.GetPage .Params.source_page }}
+{{- $name := .Params.name | default .Title -}}
+{{- $page := . -}}
+<div class="exec-bio members-wrap">
+  <div class="member-single__row">
+    <div class="exec-bio__main">
+      <div class="member-single__header">
+        <h1 class="member-single__name">{{ $name }}</h1>
+        {{ with .Params.executive_position }}<p class="member-single__position">{{ . }}, {{ $page.Params.company }}</p>{{ end }}
+      </div>
+    </div>
+    <div class="exec-bio__side">
+      {{- with .Params.executive_image }}{{ $r := partial "image-resolve.html" (dict "page" $page "src" .) }}{{ with $r.res }}
+      <div class="exec-bio__image">
+        <a class="exec-bio__photo" href="{{ .RelPermalink }}">
+          {{- if and (in (slice "jpeg" "png" "webp") .MediaType.SubType) .Width }}{{ $i := .Process "resize 280x webp q85" }}
+          <img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="{{ $name }}" fetchpriority="high" decoding="async">
+          {{- else }}
+          <img src="{{ .RelPermalink }}" alt="{{ $name }}" decoding="async">
+          {{- end }}
+        </a>
+      </div>
+      {{- end }}{{ end }}
+    </div>
+  </div>
+  <div class="member-single__row">
+    <div class="exec-bio__main">
+      <h2 class="exec-bio__heading">Executive Bio</h2>
+      <div class="exec-bio__body">{{ .Content }}</div>
+    </div>
+    <div class="exec-bio__side">
+      <div class="exec-bio__image">
+        <ul class="plain member-links member-links--social" aria-label="Profiles">
+          {{- with .Params.profile }}<li class="member-links__item"><a class="member-links__github" href="{{ . | relURL }}" aria-label="Download the executive profile of {{ $name }}">{{ partial "shortcode-icon.html" "download" }}</a></li>{{ end }}
+          {{- with .Params.github }}<li class="member-links__item"><a class="member-links__github" href="https://github.com/{{ . }}" aria-label="{{ $name }} on GitHub">{{ partial "shortcode-icon.html" "github" }}</a></li>{{ end }}
+          {{- with .Params.twitter }}<li class="member-links__item"><a class="member-links__twitter" href="https://twitter.com/{{ . }}" aria-label="{{ $name }} on Twitter">{{ partial "shortcode-icon.html" "twitter" }}</a></li>{{ end }}
+          {{- with .Params.linkedin }}<li class="member-links__item"><a class="member-links__linkedin" href="https://Linkedin.com/in/{{ . }}" aria-label="{{ $name }} on LinkedIn">{{ partial "shortcode-icon.html" "linkedin" }}</a></li>{{ end }}
+          {{- with .Params.email }}<li class="member-links__item"><a class="member-links__github" href="mailto:{{ . }}" aria-label="Email {{ $name }}">{{ partial "shortcode-icon.html" "mail" }}</a></li>{{ end }}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <a class="member-back exec-bio__back" href="{{ .RelPermalink }}">{{ partial "shortcode-icon.html" "back" }}<span>Go Back to Member Profile</span></a>
+</div>
 {{- else }}{{ errorf "executive-bio: source_page %q not found (%s)" .Params.source_page .RelPermalink }}{{ end -}}
 {{ end }}

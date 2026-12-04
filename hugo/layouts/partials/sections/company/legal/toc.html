@@ -1,0 +1,20 @@
+{{- /* Legal side navigation (Gatsby src/components/legal-navigation/index.js). Items: data/company/legal.yaml nav.
+     Below 751px the list collapses behind a toggle button (assets/js/sections/legal.js). */ -}}
+{{- $here := strings.TrimSuffix "/" .RelPermalink -}}
+<nav class="legal-toc" aria-label="Legal pages">
+  <div class="legal-toc__head">
+    <a class="legal-toc__back" href="{{ "/company/legal" | relURL }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      <span class="legal-toc__title">Table of Contents</span>
+    </a>
+    <button type="button" class="legal-toc__toggle" aria-expanded="false" aria-controls="legal-toc-list" aria-label="Show legal pages">
+      <svg class="legal-toc__icon-open" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M256 48C141.1 48 48 141.1 48 256s93.1 208 208 208 208-93.1 208-208S370.9 48 256 48zm92.5 178.4l-83.3 83.3c-2.6 2.6-5.9 3.7-9.2 3.7s-6.6-1.2-9.2-3.7l-83.3-83.3c-5.1-5.1-5.1-13.3 0-18.4 5.1-5.1 13.3-5.1 18.4 0l74.1 74.1 74.1-74.1c5.1-5.1 13.3-5.1 18.4 0 5.1 5.1 5.1 13.3 0 18.4z"/></svg>
+      <svg class="legal-toc__icon-close" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M405 136.798L375.202 107 256 226.202 136.798 107 107 136.798 226.202 256 107 375.202 136.798 405 256 285.798 375.202 405 405 375.202 285.798 256z"/></svg>
+    </button>
+  </div>
+  <ul class="legal-toc__list" id="legal-toc-list">
+    {{- range hugo.Data.company.legal.nav }}
+    <li><a href="{{ .url | relURL }}"{{ if eq .url $here }} class="active" aria-current="page"{{ end }}>{{ .text }}</a></li>
+    {{- end }}
+  </ul>
+</nav>

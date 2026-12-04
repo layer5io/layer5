@@ -1,0 +1,31 @@
+# /community/meshmates/ (src/sections/Community/Meshmates/index.js). Rendered by layouts/page/community-meshmates.html.
+# The MeshMate cards come from content/members (front matter meshmate: yes), sorted by name.
+hero:
+  kicker: A warm and welcoming collection of open sourcers
+  heading: Layer5 MeshMates
+  body: Layer5 MeshMates are committed to helping community members be successful contributors. MeshMates aid in identifying areas of projects to engage within, working groups to join, and in helping community members grow in their open source and cloud native knowledge. By connecting one-on-one, MeshMates will share tips on how to have the best community experience possible.
+groups:
+  active:
+    heading: Active MeshMates
+    body: MeshMate is a distinction that Layer5 awards select members of the community that who innately align with the Layer5 culture of helping others, paying it forward, and have a commitment to sharing their knowledge of Layer5 projects with the community. MeshMates are Layer5 ambassadors (not employees) and their commitment to helping others and sharing their expertise has a huge impact on the Layer5 community – don't hesitate to reach out to them!
+  inactive:
+    heading: Inactive MeshMates
+    body: These MeshMates are currently on hiatus from active participation in the program but remain valued members of our community.
+  emeritus:
+    heading: Emeritus MeshMates
+    body: These MeshMates have previously served the Layer5 community with distinction. While they are no longer active in the MeshMate program, their contributions and impact continue to influence our community.
+expect:
+  kicker: What to Expect
+  heading: Engaging with a MeshMate
+  paragraphs:
+    - The program pairs experienced Layer5 community members with community newcomers to ensure a smooth onboarding experience. There is a lot going in the Layer5 community. Projects and working groups move fast. MeshMates are committed to helping their mentees in identifying an area of the projects to engage within, working groups to join, growing their Cloud Native knowledge, and network of relationships. By connecting one-on-one, MeshMates will share tips on how to have the best community experience possible.
+    - Meshtees are encouraged to reach out to any MeshMate directly in order to pair up. Introduce yourself either on in the <a href="https://discuss.meshery.io/c/community/12">Layer5 discussion forum</a>. Help your MeshMate understand your current skills, ideal topics of learning, and areas of passion. Doing so will help them to point out various aspects of projects that you might find your first foothold.
+meet:
+  heading: Meeting Your MeshMate
+  body: 'After pairing up on the <a href="https://discuss.meshery.io/c/community/12">Layer5 discussion forum</a>, the community Slack’s video chat or Google Hangouts are both available for your use as tools for getting to know one another. While getting acquainted and onboarding into the community, we suggest the following goals:'
+  goals:
+    - { title: Get familiar with all of the projects, body: "Spend time understanding each of the Layer5 initiatives through high level overviews available in the community drive and in discussion with your MeshMate." }
+    - { title: Identify your area of interest, body: "Use time with your MeshMate to familiarize with the architecture and technologies used in the projects. Inform your MeshMate of your current skills and what skills you would like to develop." }
+    - { title: Run Meshery, body: "Put on your user hat and walk-through all of Meshery’s features and functions as a user." }
+    - { title: Build Meshery, body: "Confirm that you have a usable development environment." }
+    - { title: Contribute, body: "Grab an open issue or suggest a new one." }

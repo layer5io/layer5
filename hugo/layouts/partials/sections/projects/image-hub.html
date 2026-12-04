@@ -1,0 +1,50 @@
+{{- /* Image Hub (Gatsby: src/sections/Projects/Image-Hub). Styles: assets/css/sections/projects-image-hub.css.
+       The react-slick slider is a scroll-snap track with prev/next buttons (assets/js/sections/projects.js);
+       data-island="image-hub-slider" marks it for the Phase 4 carousel. */ -}}
+{{- $slides := slice
+  (dict "src" "images/projects/image-hub/service-mesh-architecture-consul.webp" "alt" "Consul Service Mesh Architecture")
+  (dict "src" "images/projects/image-hub/image-hub-on-consul-with-wasm-and-meshery.webp" "alt" "Image Hub on Consul with WASM and Meshery") -}}
+<section class="pj image-hub-page">
+  <div class="banner-background">
+    <div class="container">
+      <div class="banner">
+        {{ partial "image.html" (dict "src" "images/image-hub/layer5-image-hub.webp" "alt" "Image Hub logo" "class" "logo" "eager" true "sizes" "200px") }}
+        <div class="title-text">
+          <p class="title-text__kicker">Purpose and Overview</p>
+          <h1>Image Hub</h1>
+        </div>
+        <p>Image Hub is a sample application written to run on Consul for exploring WebAssembly modules used as Envoy filters written in Rust. These modules can be used to implement multi-tenancy or to implement per user rate limiting in your application's endpoints. This application was first demonstrated at DockerCon 2020.</p>
+        <p>Watch the demo to learn more about how WebAssembly (WASM) modules are dynamically loadable and reloadable in service mesh data planes, enabling them to be more intelligent and responsive in real-time.
+          This project examines how to let application infrastructure concerns melt off your service mesh workloads and have your infrastructure implement multi-tenancy on your behalf.</p>
+        <p>Learn how to use Docker Desktop and Kubernetes as your development platforms of choice in combination with Meshery, the cloud native management plane, to easily deploy a service mesh. Using Consul and Envoy's latest capabilities, see how WASM can be used to move user authentication and authorization from your application to the infrastructure.</p>
+        <iframe class="iframe-div" src="https://www.youtube.com/embed/5BrbbKZOctw" title="Service Meshing with Docker Desktop and WebAssembly (video)" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="showcase">
+      <div class="slider" data-slider data-island="image-hub-slider">
+        <button class="slider-arrow slider-arrow--prev" type="button" aria-label="Previous image" data-slider-prev disabled>‹</button>
+        <ul class="slider__track" data-slider-track>
+          {{- range $slides }}
+          {{- $r := resources.Get .src }}
+          <li class="slider__slide"><a href="{{ $r.RelPermalink }}">{{ partial "image.html" (dict "src" .src "alt" .alt "sizes" "(min-width: 1200px) 800px, 85vw") }}</a></li>
+          {{- end }}
+        </ul>
+        <button class="slider-arrow slider-arrow--next" type="button" aria-label="Next image" data-slider-next>›</button>
+      </div>
+      <p>Consul Service Mesh Architecture w/WebAssembly</p>
+    </div>
+    <div class="contributors">
+      <h2>Contributors</h2>
+      <p>This demo application has been enabled by experimental works of Nic Jackson of HashiCorp, and Kanishkar J, Lee Calcote, and other contributors of Layer5.
+        Learn more about the Layer5 and HashiCorp Partnership.</p>
+      {{- $vintage := resources.Get "images/app/vintage-1.svg" }}
+      <div class="contributors__buttons pj-vintage" style="--pj-vintage: url('{{ $vintage.RelPermalink }}')">
+        {{ partial "button.html" (dict "url" "/partners" "text" "Layer5 And HashiCorp" "style" "primary") }}
+        {{ partial "button.html" (dict "url" "https://discuss.meshery.io/c/webassembly-filters/11" "text" "Discuss WASM Filters" "style" "secondary") }}
+      </div>
+      <p><br>See the <a href="https://github.com/layer5io/wasm-filters">WASM Filters repository</a>.</p>
+    </div>
+  </div>
+</section>

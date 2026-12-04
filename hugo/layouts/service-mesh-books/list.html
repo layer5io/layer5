@@ -1,0 +1,22 @@
+{{- /* /learn/service-mesh-books/ (src/sections/Learn/Books-grid + src/sections/Kanvas/kanvas-cta). Live is a react-slick
+     carousel of the book covers (oldest first); this is its first state, and data-island="books-carousel" is the
+     Phase 4 hook for the sliding behavior. */ -}}
+{{ define "main" }}
+<div class="l5-learn l5-books">
+  <header class="l5-learn-header l5-books__header"><h1>Service mesh with the best</h1></header>
+  <p class="l5-books__sub">Learn to service mesh from the world’s authority </p>
+  <div class="l5-books__carousel" data-island="books-carousel">
+    <ul class="l5-books__track plain">
+      {{- range $i, $p := .Pages.ByDate }}
+      <li class="l5-books__slide{{ if eq $i 0 }} is-current{{ end }}">
+        <div class="l5-books__book">
+          {{ with $p.Params.cover }}{{ partial "image.html" (dict "page" $p "src" . "alt" $p.Title "sizes" "(min-width: 1050px) 30rem, 15rem") }}{{ end }}
+          <a class="l5-books__link" href="{{ $p.RelPermalink }}" aria-label="{{ $p.Title }}"></a>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+  {{ partial "sections/learn/collections/kanvas-cta.html" . }}
+</div>
+{{ end }}

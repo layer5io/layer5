@@ -1,0 +1,86 @@
+{{- /* sections/meshery/meshery-operator.html — Gatsby src/sections/Meshery/meshery-operator (hero, controllers,
+       deployment diagrams slider, deploy/delete lists). The two-slide react-slick slider shows slide 1 with prev/next
+       buttons (assets/js/sections/meshery-operator.js; Phase 4 island "operator-slider"). */ -}}
+{{- $slides := slice
+  (dict "src" "meshery/operator/deployment.svg" "alt" "Meshery Operator and MeshSync Deployment")
+  (dict "src" "meshery/operator/initialization.svg" "alt" "Meshery Operator and MeshSync Initialization") -}}
+<section class="mshr-op">
+  <div class="cnm-container">
+    <div class="mshr-op__hero">
+      <div class="cnm-row">
+        <div class="cnm-col cnm-col--sm-12 cnm-col--md-6 cnm-col--lg-6">
+          {{ partial "image.html" (dict "src" "meshery/operator/meshery-operator.svg" "alt" "Meshery Operator" "class" "mshr-op__logo" "eager" true) }}
+        </div>
+        <div class="cnm-col cnm-col--sm-12 cnm-col--md-6 cnm-col--lg-6">
+          <div class="mshr-op__hero-text">
+            <h1>Meshery Operator</h1>
+            <p>Meshery Operator is the multi-service mesh operator (a Kubernetes custom controller) that manages MeshSync and its messaging broker.</p>
+            <p>Meshery Operator is a Kubernetes controller manager, otherwise known as a Kubernetes Operator. Meshery Operator manages the lifecycle of every Meshery component that is deployed or running inside of a Kubernetes cluster.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mshr-op__explain">
+      <h2>Controllers managed by Meshery Operator</h2>
+      <div class="mshr-op__cards">
+        <div class="cnm-row">
+          <div class="cnm-col cnm-col--sm-12 cnm-col--md-6 cnm-col--lg-6 mshr-op__card-col">
+            <div class="mshr-op__card">
+              <h3>BROKER CONTROLLER</h3>
+              <p>Broker Controller manages the lifecycle of broker that meshery uses for data streaming across the cluster and the outside world.</p>
+            </div>
+          </div>
+          <div class="cnm-col cnm-col--sm-12 cnm-col--md-6 cnm-col--lg-6 mshr-op__card-col">
+            <div class="mshr-op__card">
+              <h3>MESHSYNC CONTROLLER</h3>
+              <p>MeshSync Controller manages the lifecycle of MeshSync that is deployed for resource synchronization in the cluster.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mshr-op__showcase">
+      <h2>DEPLOYMENTS</h2>
+      <div class="mshr-op__slider" data-island="operator-slider" data-mshr-slider>
+        <button type="button" class="mshr-op__arrow mshr-op__arrow--prev" data-dir="-1" aria-label="Previous diagram" disabled><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M11.5 6 7.5 10l4 4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        {{- range $i, $s := $slides }}
+        {{- $res := resources.Get (printf "images/%s" $s.src) }}
+        <div class="mshr-op__slide"{{ if $i }} hidden{{ end }}>
+          <a href="{{ $res.RelPermalink }}" target="_blank" rel="noopener noreferrer">
+            <img class="mshr-op__diagram" src="{{ $res.RelPermalink }}" alt="{{ $s.alt }}" width="960" height="540" loading="lazy">
+          </a>
+        </div>
+        {{- end }}
+        <button type="button" class="mshr-op__arrow mshr-op__arrow--next" data-dir="1" aria-label="Next diagram"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M8.5 6l4 4-4 4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="mshr-op__lists">
+      <div class="cnm-row">
+        <div class="cnm-col cnm-col--sm-12 cnm-col--md-6 cnm-col--lg-6">
+          <div class="mshr-op__text">
+            <h2>When is Meshery Operator deployed and when is it deleted?</h2>
+            <p>As a Kubernetes custom controller, Meshery Operator is provisioned and deprovisioned when Meshery Server is connected to or disconnected from a Kubernetes cluster. Meshery Server connections to Kubernetes clusters are controlled using Meshery Server clients: mesheryctl or Meshery UI. This behavior is described below and is consistent whether your Meshery deployment uses Docker or Kubernetes as its host platform.</p>
+          </div>
+        </div>
+        <div class="cnm-col cnm-col--sm-12 cnm-col--md-6 cnm-col--lg-6">
+          <ul class="mshr-op__listed">
+            <li>
+              {{ partial "sections/meshery/icon.html" (dict "name" "check-box" "class" "mshr-check--fixed") }}
+              <div class="mshr-op__service">
+                <h3>Meshery CLI</h3>
+                Initiates connection to Kubernetes cluster when <span class="command">mesheryctl</span> system start is executed and disconnects when <span class="command">mesheryctl system stop</span> is executed. This behavior is consistent whether your Meshery deployment is using Docker or Kubernetes as the platform to host the Meshery deployment.
+              </div>
+            </li>
+            <li>
+              {{ partial "sections/meshery/icon.html" (dict "name" "check-box" "class" "mshr-check--fixed") }}
+              <div class="mshr-op__service">
+                <h3>Meshery UI</h3>
+                Offers more granular control over the deployment of Meshery Operator. You can remove Meshery Operator from a Kubernetes cluster without disconnecting Meshery Server from the Kubernetes cluster. You can control the deployment of Meshery Operator using the on/off switch found in the Meshery Operator section of Settings.
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

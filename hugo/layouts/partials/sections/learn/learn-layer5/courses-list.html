@@ -1,0 +1,31 @@
+{{- /* Courses-List (src/sections/Learn-Layer5/Courses-List): /learn/learning-paths/<path>/ — prerequisites and the
+     path's courses (order ascending, missing = 100, ties in path order). Context: the learning path page. */ -}}
+{{- $rows := slice -}}
+{{- range where .Sections "Params.pageType" "course" -}}
+  {{- $rows = $rows | append (dict "key" (printf "%05d|%s" (int (.Params.order | default 100)) .File.Path) "page" .) -}}
+{{- end -}}
+<div class="l5-learn l5-courses-list">
+  <div class="l5-learn-back">
+    <a href="{{ "/learn/learning-paths/" | relURL }}">{{ partial "sections/learn/learn-layer5/icon.html" "chevron-left" }}<span>Learning Paths</span></a>
+  </div>
+  <header class="l5-learn-header l5-courses-list__header"><h1>{{ .Title }}</h1></header>
+  <div class="l5-container">
+    <div class="l5-courses-list__content">
+      {{ partial "sections/learn/learn-layer5/setup-prereq.html" . }}
+      <div class="l5-courses-list__courses" id="courses-list">
+        <h2>Courses</h2>
+        <ol class="plain">
+          {{- range $i, $r := sort $rows "key" }}{{ with $r.page }}
+          <li id="{{ .Params.courseTitle }}"><a class="l5-content-card" href="{{ .RelPermalink }}">
+            <span class="l5-content-card__number" aria-hidden="true">{{ add $i 1 }}</span>
+            <div class="l5-content-card__desc">
+              <h3>{{ .Params.chapterTitle | default .Params.courseTitle }}</h3>
+              <p class="l5-content-card__text">{{ .Description }}</p>
+            </div>
+          </a></li>
+          {{- end }}{{ end }}
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>

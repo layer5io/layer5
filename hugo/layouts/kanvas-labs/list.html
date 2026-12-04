@@ -1,0 +1,51 @@
+{{- /* /learn/kanvas-labs/ (src/sections/Learn/Kanvas-Labs + src/components/ScenarioCard): vertical tabs of
+     scenario cards; a card opens in place (assets/js/sections/learn.js, [data-learn-tabs] / [data-scenario]). */ -}}
+{{ define "main" }}
+<div class="l5-learn l5-labs">
+  <header class="l5-learn-header l5-labs__header"><h1>Learn how to manage Kubernetes</h1><p class="l5-learn-header__subtitle">with interactive labs</p></header>
+  <div class="l5-labs__section">
+    <div class="l5-container">
+      <div class="l5-labs__tabs" data-learn-tabs>
+        <div class="l5-labs__tablist" role="tablist" aria-orientation="vertical">
+          {{- range $i, $c := (index hugo.Data.learn "kanvas-labs") }}
+          <button type="button" role="tab" class="l5-labs__tab" id="lab-tab-{{ $c.id }}" aria-controls="lab-panel-{{ $c.id }}" aria-selected="{{ cond (eq $i 0) "true" "false" }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}><span>{{ $c.title }}</span></button>
+          {{- end }}
+        </div>
+        {{- range $i, $c := (index hugo.Data.learn "kanvas-labs") }}
+        <div class="l5-labs__panel" role="tabpanel" id="lab-panel-{{ $c.id }}" aria-labelledby="lab-tab-{{ $c.id }}"{{ if ne $i 0 }} hidden{{ end }}>
+          <ul class="l5-labs__cards plain">
+            {{- range $c.scenarios }}
+            <li class="l5-labs__card-col" data-scenario>
+              <div class="l5-scenario">
+                <a class="l5-scenario__site" href="{{ .link | relURL }}" aria-label="Open {{ .title }}">{{ partial "sections/learn/collections/icon.html" "external" }}</a>
+                <div class="l5-scenario__row">
+                  <div class="l5-scenario__cover">{{ partial "image.html" (dict "src" .cover "decorative" true "class" "l5-scenario__image") }}</div>
+                  <div class="l5-scenario__desc">
+                    <h2 class="l5-scenario__title">{{ .title }}</h2>
+                    <p class="l5-scenario__info">{{ .info }}</p>
+                    <button type="button" class="l5-scenario__toggle" data-scenario-toggle aria-expanded="false">
+                      <span data-scenario-label>Open Scenario</span>
+                      <span class="l5-scenario__down">{{ partial "sections/learn/collections/icon.html" "arrow-down" }}</span>
+                      <span class="l5-scenario__up">{{ partial "sections/learn/collections/icon.html" "arrow-up" }}</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="l5-scenario__content" data-scenario-content hidden>
+                  <div class="l5-scenario__sub">Sign into the&nbsp;<a href="https://playground.meshery.io">Meshery Playground</a>&nbsp;(free account) to continue your lab.</div>
+                </div>
+              </div>
+            </li>
+            {{- end }}
+          </ul>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+    <div class="l5-labs__community">
+      <h2>Use Service Mesh Patterns</h2>
+      <p>Service mesh patterns help you get the most out of any service mesh. Each pattern can be used as a template and is customizable.</p>
+      {{ partial "button.html" (dict "url" "https://service-mesh-patterns.github.io/service-mesh-patterns/" "text" "Visit Service Mesh Patterns website" "style" "primary") }}
+    </div>
+  </div>
+</div>
+{{ end }}

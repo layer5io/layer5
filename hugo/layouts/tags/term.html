@@ -1,0 +1,6 @@
+{{- /* /blog/tag/<slug>/ — src/templates/blog-tag-list.js (BlogList): blog posts with any tag whose slug is <slug>
+     (Gatsby's tagsBySlug merge; Hugo merges them too because term keys are case-insensitive). Other sections' tags
+     (news, resources) share the taxonomy, so the page lists blog posts only. */ -}}
+{{ define "main" }}
+{{- partial "sections/blog/term-page.html" (dict "page" . "kind" "tag") -}}
+{{ end }}

@@ -1,0 +1,26 @@
+{{- /* Gatsby sections/Community/Open-Source-Program (index.js + signup-form.js). Prose: the page's .md body.
+     The application form is the shared common-form shortcode with its "open-source-pricing" fields. */ -}}
+<div class="osp">
+  {{ partial "image.html" (dict "src" "pricing/open-source-program/background-dots-pattern.svg" "decorative" true "class" "osp__dots") }}
+  <div class="container osp__container">
+    <div class="osp__hero">
+      <div class="osp__hero-text">
+        <h1>{{ .Params.heading }}</h1>
+        <p>{{ .Params.intro }}</p>
+      </div>
+      <div class="osp__hero-image">
+        {{ partial "image.html" (dict "src" "pricing/open-source-program/layer5-products-overview.svg" "dark" "pricing/open-source-program/layer5-products-overview-dark.svg" "alt" "Layer5 products" "eager" true) }}
+      </div>
+    </div>
+    <div class="osp__signup">
+      <div class="osp__body">
+        {{ .Content }}
+      </div>
+      <div class="osp__form">
+        {{- with .Params.form }}
+        {{ $.RenderString (printf `{{< common-form title=%q form="open-source-pricing" submit_title=%q >}}%s{{< /common-form >}}` .title .submit_title .submit_body) }}
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</div>

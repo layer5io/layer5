@@ -1,0 +1,5 @@
+{{- /* /blog/category/<slug>/ — src/templates/blog-category-list.js (BlogList): the category's blog posts, newest first.
+     Only blog posts count: other sections may reuse the categories taxonomy. */ -}}
+{{ define "main" }}
+{{- partial "sections/blog/term-page.html" (dict "page" . "kind" "category") -}}
+{{ end }}

@@ -1,0 +1,35 @@
+{{- /* Gatsby: src/components/Learn-Components/Card-Component. Context: a learning path section page. */ -}}
+{{- $slug := .Params.learnpath | default (path.Base .File.Dir) -}}
+{{- $url := .RelPermalink | default (printf "/learn/learning-paths/%s/" $slug | relURL) -}}
+{{- $count := len .Sections -}}
+{{- $title := .Title | default .Params.courseTitle -}}
+{{- $color := .Params.themeColor | default "rgb(117, 232, 168)" -}}
+{{- $disabled := eq (printf "%v" .Params.disabled) "yes" -}}
+<div class="lp-card">
+  {{- if $disabled }}
+  <div class="lp-card__parent lp-card__parent--disabled" style="{{ printf "border-top-color: %s" $color | safeCSS }}">
+    <div>
+      <div class="lp-card__head">
+        <h3>{{ $title }}</h3>
+        <div class="lp-card__badge"><span>Coming Soon</span></div>
+      </div>
+      <div class="lp-card__desc"><p>{{ .Description }}</p></div>
+    </div>
+    {{ with .Params.cardImage }}<div class="lp-card__image">{{ partial "image.html" (dict "page" $ "src" . "alt" $title) }}</div>{{ end }}
+  </div>
+  {{- else }}
+  <a href="{{ $url }}" class="lp-card__link">
+    <div class="lp-card__parent lp-card__parent--active" style="{{ printf "border-top-color: %s" $color | safeCSS }}">
+      <div>
+        <div class="lp-card__head">
+          <h3>{{ $title }}</h3>
+          {{ with .Params.status }}<p class="lp-card__badge"><span>New</span></p>{{ end }}
+        </div>
+        <div class="lp-card__desc"><p>{{ .Description }}</p></div>
+        <div class="lp-card__sub"><p>{{ $count }} Course{{ if ne $count 1 }}s{{ end }}</p></div>
+      </div>
+      {{ with .Params.cardImage }}<div class="lp-card__image">{{ partial "image.html" (dict "page" $ "src" . "alt" $title) }}</div>{{ end }}
+    </div>
+  </a>
+  {{- end }}
+</div>

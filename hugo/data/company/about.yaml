@@ -1,0 +1,94 @@
+# /company/about/ content (Gatsby: src/sections/Company/About, Layer5-statement, WhoWeAre, Stewards-of-industry).
+# Rendered by layouts/company/about.html and partials/sections/company/about/*.
+
+intro:
+  heading: About Us
+  icon: layer5/5 icon/svg/light/5-light-bg.svg
+  icon_alt: About Layer5
+  lead: "At Layer5, we champion <i>developer-defined</i> infrastructure, giving engineers the power to reshape application delivery. We empower operators in reimagining how they manage modern infrastructure: collaboratively."
+  subheading: We are enablers.
+  body: "We believe innovation is furthered by collaboration and that collaboration is enabled by infrastructure. Layer5 encourages organizations to view their infrastructure through a fresh lens, constantly asking, \"What have you done for me lately?\" Our suite of multi-cluster, multi-cloud infrastructure management products, with open source projects at their core, form the bedrock of our offerings. Our cloud native application and infrastructure management software enables organizations to expect more from their infrastructure."
+
+projects:
+  image: company/about/layer5-projects.webp
+  alt: About Layer5 Projects
+
+open_source:
+  heading: Open Source First
+  lead: Our projects establish industry standards and enable developers, operators, and product owners with repeatable patterns and best practices for managing all aspects of distributed services.
+  subheading: We are principled.
+  body: We are proud of the inclusive and kind community and work environment we have built. We support each other as we work to solve important problems. We take our work seriously, and execute with integrity and in alignment with our core principles of paying it forward, challenging ourselves and those around to be and to do better.
+  image: company/about/layer5-community-stats.webp
+  alt: Layer5 Community Stat
+
+statement:
+  background: homePage-images/background.svg
+  eyebrow: "We make cloud native manageable by "
+  heading: harnessing the power of a developer-friendly applications management system that supports visualization of the modern infrastructure leading to effective operation with best practices.
+  tagline: Layer5 empowers developers, operator, and service owners alike
+  button_text: Our Projects
+  button_url: /projects/
+  image: homePage-images/Lee-Calcote-Cloud-Native-Rejekts.webp
+  alt: Lee Calcote speaking at Cloud Native Rejekts
+
+community:
+  heading: Community First
+  lead: Layer5 is powered by a growing community of collaborators representing industry leading, cloud native, open source software.
+  subheading: We are remote oriented.
+  body: Our remote working model has been in our DNA since our genesis in 2020, which allows us to maintain a flexible working environment and gives us access to a global pool of diverse talent.
+  link_text: Learn how Layer5 works
+  link_url: /careers/
+  image: company/about/Community_meetup.webp
+  alt: Layer5 community members at the Open Source Africa Community conference
+  caption: Layer5 community members at Open Source Africa Community conference, March 2022.
+
+who_we_are:
+  eyebrow: Who Are We?
+  heading: Industry stewards
+  lead: Recognized Cloud Native leaders.
+  icon: company/about/check-circle_lightgreen.svg
+  # Each inner list is one row of badges (live lays them out 4 / 3 / 3).
+  rows:
+    - - Cloud Native Leaders
+      - CNCF TOC Contributors
+      - Docker Captains
+      - Cloud Native Ambassadors
+    - - Cloud Native Performance Maintainers
+      - Kubernetes Authors and Trainers
+      - Meshery Creators
+    - - CNCF Working Group Chairs
+      - Kubernetes Certified Administrators
+      - CNCF Technical Advisory Group Chairs
+
+collaborate:
+  heading: Collaborate
+  lead: Join the community and collaborate on our projects all around the world.
+  image: company/about/layer5-collaboration-map.svg
+  alt: Layer5 Collaborators from around the globe
+
+locations:
+  heading: Locations
+  icon: company/about/location.svg
+  items:
+    - country: USA
+      map_url: https://goo.gl/maps/3oeuqrsMtHPQSTmQ8
+      address:
+        - Layer5, Inc., Corporate Headquarters
+        - 701 Brazos Street, Suite 1600
+        - Austin, TX 78701
+    - country: Scotland
+      map_url: https://goo.gl/maps/1nF7vNmVq5fm2GLS6
+      address:
+        - Layer5, Inc., Engineering
+        - 3 Queen Street
+        - Edinburgh, EH2 1JE
+        - United Kingdom
+  button_text: Contact Us
+  button_url: /company/contact/
+
+stewards:
+  background: stewards/stewards.webp
+  heading: Creators of cloud native standards
+  subheading: Open source leaders
+  button_text: See Our Projects
+  button_url: /projects/

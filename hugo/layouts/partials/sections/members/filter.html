@@ -1,0 +1,29 @@
+{{- /* sections/members/filter.html — the members multi-select (Members-grid/Dropdown.js, react-select isMulti).
+     Context: (dict "selected" <options preselected>). Options come from data/members/filters.yaml; selected options show as
+     chips in the control and are hidden from the menu. Behavior: assets/js/sections/members.js. */ -}}
+{{- $sel := slice }}{{ range .selected }}{{ $sel = $sel | append .value }}{{ end -}}
+<div class="members-filter" data-members-filter>
+  <div class="members-filter__control" data-filter-control>
+    <ul class="plain members-filter__values" aria-label="Selected filters" data-filter-values>
+      {{- range .selected }}{{ partial "sections/members/filter-chip.html" . }}{{ end }}
+    </ul>
+    <button type="button" class="members-filter__clear" data-filter-clear aria-label="Clear all filters"{{ if not $sel }} hidden{{ end }}>
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.348 14.849c-.469.469-1.229.469-1.697 0L10 11.819l-2.651 3.029c-.469.469-1.229.469-1.697 0-.469-.469-.469-1.229 0-1.697l2.758-3.15-2.759-3.152c-.469-.469-.469-1.228 0-1.697s1.228-.469 1.697 0L10 8.183l2.651-3.031c.469-.469 1.228-.469 1.697 0s.469 1.229 0 1.697l-2.758 3.152 2.758 3.15c.469.469.469 1.229 0 1.698z"/></svg>
+    </button>
+    <span class="members-filter__sep" aria-hidden="true"></span>
+    <button type="button" class="members-filter__toggle" data-filter-toggle aria-expanded="false" aria-controls="members-filter-menu" aria-label="Filter members by badge, status or role">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.516 7.548c.436-.446 1.043-.481 1.576 0L10 11.295l3.908-3.747c.533-.481 1.141-.446 1.574 0 .436.445.408 1.197 0 1.615-.406.418-4.695 4.502-4.695 4.502-.217.223-.502.335-.787.335s-.57-.112-.789-.335c0 0-4.287-4.084-4.695-4.502s-.436-1.17 0-1.615z"/></svg>
+    </button>
+  </div>
+  <div class="members-filter__menu" id="members-filter-menu" data-filter-menu hidden>
+    {{- range $gi, $g := hugo.Data.members.filters.groups }}
+    <div class="members-filter__group" role="group" aria-labelledby="members-filter-g{{ $gi }}">
+      <p class="members-filter__heading" id="members-filter-g{{ $gi }}">{{ $g.label }}</p>
+      {{- range $g.options }}
+      {{- $icon := "" }}{{ with .icon }}{{ $icon = partial "sections/members/asset.html" . }}{{ end }}
+      <button type="button" class="members-filter__option{{ if not .icon }} members-filter__option--noicon{{ end }}" data-filter-option="{{ .value }}"{{ if $g.status }} data-filter-exclusive{{ end }} data-label="{{ .label }}"{{ with $icon }} data-icon="{{ . }}" style="--icon: url('{{ . }}')"{{ end }}{{ if in $sel .value }} hidden{{ end }}>{{ .label }}</button>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</div>

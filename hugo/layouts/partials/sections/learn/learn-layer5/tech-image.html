@@ -1,0 +1,15 @@
+{{- /* tech-image.html — the image of a meshesYouLearn entry whose name matches a section (case-insensitive), as
+     (dict "src" <assets/images sub-path> "name" <entry name>), or nil. Gatsby (Course-Overview, Chapters) only shows
+     technologies that have an image. Paths under src/assets/images keep their sub-path; integration icons
+     (src/collections/integrations/…) were copied to assets/images/learn/technologies/.
+     Context: (dict "course" <course page> "section" <section slug>). */ -}}
+{{- $found := false -}}
+{{- range .course.Params.meshesYouLearn -}}
+  {{- if and (not $found) (eq (lower .name) $.section) .imagepath -}}
+    {{- $p := .imagepath -}}
+    {{- $src := "" -}}
+    {{- if in $p "src/assets/images/" }}{{ $src = index (split $p "src/assets/images/") 1 }}{{ else }}{{ $src = printf "learn/technologies/%s" (path.Base $p) }}{{ end -}}
+    {{- if resources.Get (printf "images/%s" $src) }}{{ $found = dict "src" $src "name" .name }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $found -}}

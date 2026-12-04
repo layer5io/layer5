@@ -1,0 +1,21 @@
+{{- /* sections/products/cards.html — Kanvas / Meshery / Cloud cards (Gatsby: src/sections/Products, CardsData).
+       Context: (dict "data" data/products/products.yaml). */ -}}
+<div class="products__cards-wrap">
+  <ul class="products__cards">
+    {{- range .data.cards }}
+    <li class="products__card">
+      <div class="products__card-head">
+        {{ partial "image.html" (dict "src" .logo "decorative" true "class" "products__card-logo") }}
+        <h2 class="products__card-title">{{ .title }}</h2>
+        <div class="products__card-icons">
+          {{- range .icons }}{{ partial "image.html" (dict "src" . "decorative" true) }}{{ end -}}
+        </div>
+      </div>
+      <p class="products__card-text">{{ .text }}</p>
+      <div class="products__card-bottom">
+        <a class="products__learn" href="{{ if hasPrefix .url "http" }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}" aria-label="Learn more about {{ .title }}">Learn more</a>
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</div>

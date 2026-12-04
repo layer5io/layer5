@@ -1,0 +1,14 @@
+{{- /* sections/integrations/cta-performance.html — Cloud Native Performance CTA, only for categories containing
+     "observability" (Individual-Integrations/cta-performance.js). */ -}}
+{{- if in (lower (printf "%v" .Params.category)) "observability" }}
+<div class="ig-perf">
+  <div class="ig-perf__body" style="background-image: url('{{ (resources.Get "images/smp-page/smp-hero.webp").RelPermalink }}')">
+    <div><img class="ig-perf__logo" src="{{ (resources.Get "images/smp-page/smp-white.svg").RelPermalink }}" alt="Cloud Native Performance logo" loading="lazy"></div>
+    <div class="ig-perf__text">
+      <h2><span>Cloud Native Performance</span></h2>
+      <p class="ig-perf__subtext">Standardizing Service Mesh Value Measurement</p>
+      {{ partial "button.html" (dict "url" "/projects/cloud-native-performance" "text" "Learn More" "style" "primary" "class" "ig-btn") }}
+    </div>
+  </div>
+</div>
+{{- end }}

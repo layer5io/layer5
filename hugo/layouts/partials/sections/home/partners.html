@@ -1,0 +1,22 @@
+{{- /* sections/home/partners.html — "Engaging and collaborating with" (Gatsby: src/sections/Home/Partners-home).
+       Data: data/home/partners.yaml. Gatsby autoplays a react-slick carousel below 1400px; this renders its static
+       first state (one row, starting at the second logo like initialSlide: 1). Autoplay is Phase 4 (data-island="partners-slider"). */ -}}
+<section class="home-partners">
+  <div class="g-container">
+    <div class="g-row">
+      <div class="g-title g-title--left home-partners__title">
+        <h2>ENGAGING AND COLLABORATING WITH</h2>
+      </div>
+    </div>
+  </div>
+  <div class="home-partners__slider" data-island="partners-slider">
+    {{- range hugo.Data.home.partners }}
+    {{- $logo := partial "image.html" (dict "src" .image "alt" .name "class" "home-partners__img") }}
+    {{- if .url }}
+    <a class="home-partners__card" href="{{ .url | relURL }}"><div class="home-partners__inner">{{ $logo }}</div></a>
+    {{- else }}
+    <div class="home-partners__card"><div class="home-partners__inner">{{ $logo }}</div></div>
+    {{- end }}
+    {{- end }}
+  </div>
+</section>

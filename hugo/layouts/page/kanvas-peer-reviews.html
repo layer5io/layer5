@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{- /* Gatsby src/pages/cloud-native-management/kanvas/collaborate/peer-reviews/index.js → sections/Comments.
+     Data: data/kanvas/peer-reviews.yaml. */ -}}
+{{- $d := index hugo.Data.kanvas "peer-reviews" -}}
+<div class="cnm cnm-base cnm--kanvas-peer-reviews">
+  {{ partial "sections/kanvas/peer-reviews/FeatureHero.html" $d.hero }}
+  {{ partial "sections/kanvas/peer-reviews/Comments.html" $d.cards }}
+  {{ partial "sections/kanvas/peer-reviews/Partners.html" . }}
+  {{ partial "sections/kanvas/peer-reviews/SeeYou.html" . }}
+</div>
+{{ end }}

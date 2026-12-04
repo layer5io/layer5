@@ -1,0 +1,21 @@
+{{- /* Resource single footer: CTA_Bottom category "Kanvas", the "All Resources" back link and Related Resources
+     (components/Related-Resources/relatedResourcesFactory.js: other published resources, newest first, scored
+     2 points for the same category and 1 per shared tag, top 6; none when the page has no tags or category). */ -}}
+{{ partial "sections/resources/cta-bottom.html" . }}
+<div class="rn-back">
+  <a href="{{ "resources/" | relURL }}"><svg viewBox="0 0 512 512" width="28" height="28" aria-hidden="true" focusable="false"><path fill="currentColor" d="M256 48C141.1 48 48 141.1 48 256s93.1 208 208 208 208-93.1 208-208S370.9 48 256 48zm43.4 289.1c7.5 7.5 7.5 19.8 0 27.3-3.8 3.8-8.7 5.6-13.6 5.6s-9.9-1.9-13.7-5.7l-94-94.3c-6.9-7.6-6.7-19.3.6-26.6l95.4-95.7c7.5-7.5 19.7-7.6 27.3 0 7.5 7.5 7.6 19.7 0 27.3l-81.9 81 79.9 81.1z"/></svg><h4>All Resources</h4></a>
+</div>
+{{- $self := . -}}
+{{- $cat := .Params.category | default "" -}}
+{{- $tags := .Params.tags | default slice -}}
+{{- $related := slice -}}
+{{- if and $cat (gt (len $tags) 0) -}}
+  {{- $scored := slice -}}
+  {{- range $i, $p := (where (where site.RegularPages "Section" "resources") "Permalink" "ne" $self.Permalink).ByDate.Reverse -}}
+    {{- $pts := cond (eq $p.Params.category $cat) 2 0 -}}
+    {{- range $p.Params.tags | default slice }}{{ if in $tags . }}{{ $pts = add $pts 1 }}{{ end }}{{ end -}}
+    {{- $scored = $scored | append (dict "p" $p "k" (printf "%04d-%05d" (sub 1000 $pts) $i)) -}}
+  {{- end -}}
+  {{- range first 6 (sort $scored "k") }}{{ $related = $related | append .p }}{{ end -}}
+{{- end -}}
+{{ partial "sections/resources/related.html" (dict "pages" $related "heading" "Related Resources" "last" "All Resources" "link" "/resources" "fit" true) }}

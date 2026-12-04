@@ -1,0 +1,5 @@
+{{- /* sections/integrations/icon.html — resolve an integration bundle file (front matter icon paths are bundle-relative).
+     Context: (dict "page" <integration> "src" <path>). Returns the RelPermalink, or "" when the file is not in the bundle. */ -}}
+{{- $u := "" -}}
+{{- with .src }}{{ with $.page.Resources.GetMatch (strings.TrimPrefix "./" .) }}{{ $u = .RelPermalink }}{{ end }}{{ end -}}
+{{- return $u -}}

@@ -1,0 +1,29 @@
+{{- /* sections/solutions/platform-engineering/playground.html — Gatsby src/sections/Home/Playground-home ("Manage your Cloud
+       Native mess"): two integration columns scrolling in opposite directions (CSS animation) beside the text.
+       Data: data/solutions/platform-engineering.yaml (integrations_left/right). */ -}}
+{{- $d := (index hugo.Data.solutions "platform-engineering") -}}
+<div class="spe-views">
+  <div class="spe-views__section">
+    <div class="spe-views__image" aria-hidden="true">
+      <div class="spe-views__cols">
+        {{- range $col := slice (dict "items" $d.integrations_left "dir" "down") (dict "items" $d.integrations_right "dir" "up") }}
+        <div class="spe-views__line spe-views__line--{{ $col.dir }}">
+          <div class="spe-views__track">
+            {{- range seq 3 }}{{ range $col.items }}
+            <div class="spe-views__box">
+              {{ partial "image.html" (dict "src" (printf "solutions/platform-engineering/integrations/%s" .img) "decorative" true "class" "spe-views__img") }}
+              <div class="spe-views__name">{{ .name }}</div>
+            </div>
+            {{- end }}{{ end }}
+          </div>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+    <div class="spe-views__text">
+      <h2><span>Manage your Cloud Native mess</span></h2>
+      <p>Employ a set of learning paths that incorporate an application networking centric curriculum featuring training on 200+ integrations.</p>
+      <div><a class="g-btn g-btn--primary" href="https://playground.meshery.io/" target="_blank" rel="noreferrer">Open in Demo System &rarr;</a></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+{{- /* sections/meshery/meshery-manage-mesh.html — Gatsby src/sections/Meshery/Meshery-mange-mesh, which renders
+       src/sections/Home/Playground-home ("Manage your Cloud Native mess" with two scrolling integration columns; CSS animation).
+       Data: data/meshery/integrations_marquee.yaml */ -}}
+{{- $d := hugo.Data.meshery.integrations_marquee -}}
+<div class="mshr-manage">
+  <div class="cnm-container">
+    <div class="mshr-views">
+      <div class="mshr-views__section">
+        <div class="mshr-views__image" aria-hidden="true">
+          <div class="mshr-views__cols">
+            {{- range $col := slice (dict "items" $d.left "dir" "down") (dict "items" $d.right "dir" "up") }}
+            <div class="mshr-views__line mshr-views__line--{{ $col.dir }}">
+              <div class="mshr-views__track">
+                {{- range seq 3 }}
+                {{- range $col.items }}
+                <div class="mshr-views__box">
+                  {{ partial "image.html" (dict "src" (printf "meshery/integrations/%s" .img) "decorative" true "class" "mshr-views__img") }}
+                  <div class="mshr-views__name">{{ .name }}</div>
+                </div>
+                {{- end }}
+                {{- end }}
+              </div>
+            </div>
+            {{- end }}
+          </div>
+        </div>
+        <div class="mshr-views__text">
+          <h2><span>Manage your Cloud Native mess</span></h2>
+          <p>Employ a set of learning paths that incorporate an application networking centric curriculum featuring training on 200+ integrations.</p>
+          <div><a class="cnm-btn cnm-btn--primary" href="https://playground.meshery.io/" target="_blank" rel="noreferrer">Open in Demo System &rarr;</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

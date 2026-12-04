@@ -1,0 +1,12 @@
+{{- /* sections/resources/service-mesh-focused.html — src/sections/Home/Service-mesh-focussed with bookName
+     "service-mesh-patterns" (the book promo under the /resources hub). */ -}}
+<section class="rn-book" aria-label="Service Mesh Patterns book">
+  <div class="rn-book__row">
+    <div class="rn-book__cover">{{ partial "image.html" (dict "src" "homePage-images/service-mesh-patterns.webp" "alt" "The-Enterprise-Path-to-Service-Mesh-Architectures" "class" "rn-book__img" "sizes" "(min-width: 75rem) 500px, (min-width: 36rem) 45vw, 90vw") }}</div>
+    <div class="rn-book__text">
+      {{ partial "image.html" (dict "src" "blockquote/quote-left.svg" "alt" "Quote from book" "class" "rn-book__quote-icon") }}
+      <p class="rn-book__quote">"A service mesh is a layer in your infrastructure that facilitates communication between services… and so much more. Its value is enormous, and the value you derive from one is very much related to what role you play in the design, implementation, and operations of your cloud native applications and infrastructure."</p>
+      <a class="btn btn-primary rn-book__btn" href="{{ "learn/service-mesh-books/service-mesh-patterns" | relURL }}">Read Book <svg viewBox="0 0 448 512" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"/></svg></a>
+    </div>
+  </div>
+</section>

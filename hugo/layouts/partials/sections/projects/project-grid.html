@@ -1,0 +1,22 @@
+{{- /* Project grid (Gatsby: src/sections/Projects/Project-grid/index.js). Cards come from data/projects/grid.yaml. */ -}}
+<div class="pj projects-page">
+  <header class="projects-page__header">
+    <h1 class="projects-page__title">Cloud Native Management</h1>
+  </header>
+  <p class="projects-page__tagline">for the {{ partial "image.html" (dict "src" "images/layer5/5 icon/svg/gray/5-gray-60.svg" "alt" "Layer 5 icon") }}th layer of distributed systems</p>
+  <div class="container">
+    <div class="project__grid">
+      {{- range hugo.Data.projects.grid }}
+      <a href="{{ .url }}/" class="project__card {{ .class }}">
+        {{- $cc := "project__card-container" }}{{ with .container }}{{ $cc = cond (eq . "seven") "project__card-container_seven" (printf "project__card-container project__card-container_%s" .) }}{{ end }}
+        <div class="{{ $cc }}">
+          {{ partial "image.html" (dict "src" .image "dark" (.dark | default "") "alt" (.alt | default .title)) }}
+          <h2 class="project__card-title">{{ .title }}</h2>
+        </div>
+      </a>
+      {{- end }}
+    </div>
+    {{ partial "sections/projects/kanvas-cta.html" . }}
+  </div>
+  {{ partial "sections/projects/so-special.html" . }}
+</div>

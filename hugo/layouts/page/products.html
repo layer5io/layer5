@@ -1,0 +1,34 @@
+{{- /* /products/ — Gatsby src/pages/products/index.js → src/sections/Products. Hero, product cards and the free-tier band
+       are partials/sections/products/; the plan cards and the review slider reuse the /pricing partials
+       (partials/sections/pricing/, styles: [pricing]), as the Gatsby page reuses those components. */ -}}
+{{ define "main" }}
+{{- $d := hugo.Data.products.products -}}
+<div class="g-page products">
+  <div class="products__free-cont">
+    {{ partial "sections/products/hero.html" (dict "data" $d) }}
+    {{ partial "sections/products/cards.html" (dict "data" $d) }}
+    {{ partial "sections/products/free-tier.html" (dict "data" $d) }}
+    <div class="products__headers products__bot-gap">
+      <h2 class="products__heading"><span>Plans</span> For Every Team Size</h2>
+      <p class="products__para-info">Choose the ideal plan to propel your infrastructure goals. From startups to seasoned enterprises, we have a plan designed to fit your unique needs.</p>
+    </div>
+    <div class="pricing-page products__plans" data-period="monthly">
+      {{ partial "sections/pricing/plan-cards.html" . }}
+    </div>
+    <div class="g-row g-row--vcenter g-row--hcenter products__comparison">
+      <a class="g-btn g-btn--primary" href="{{ "pricing/#feature-comparison" | relURL }}">Feature Comparison</a>
+    </div>
+    <div class="products__headers products__gap">
+      <h2 class="products__heading">Don’t Just Take Our Word For It, <span class="products__bolder">Experience</span> It!</h2>
+      <div class="products__paras">
+        <p>See how our products can transform your cloud experience today.</p>
+        <p class="products__para-info">Book to see it in action! Our experts are eager to guide you through the incredible possibilities that Layer5 offers. Take this opportunity to discover what more your infrastructure can do for you!</p>
+      </div>
+      <a class="g-btn g-btn--primary" href="{{ $d.demo_url }}" target="_blank" rel="noreferrer">Book a Demo</a>
+    </div>
+  </div>
+  <div class="pricing-page products__reviews">
+    {{ partial "sections/pricing/reviews.html" . }}
+  </div>
+</div>
+{{ end }}

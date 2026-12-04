@@ -1,0 +1,13 @@
+{{- /* "Kanvas is here!" call-to-action (Gatsby: sections/Kanvas/kanvas-cta). Context: docker-extension-meshery.yaml kanvas_cta. */ -}}
+<div class="g-container">
+  <div class="docker-ext__cta">
+    <div>
+      {{ partial "image.html" (dict "src" "products/docker-extension/locator.svg" "decorative" true "class" "docker-ext__cta-img") }}
+    </div>
+    <div class="docker-ext__cta-text">
+      <h2><span>{{ .title_big }}</span> {{ .title_rest }}</h2>
+      <h3 class="docker-ext__cta-sub">{{ .subtext }}</h3>
+      <a class="g-btn g-btn--primary" href="{{ .button.url | relURL }}">{{ .button.text }}</a>
+    </div>
+  </div>
+</div>

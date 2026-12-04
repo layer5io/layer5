@@ -1,0 +1,12 @@
+{{- /* /thank-you and /unsubscribed (Gatsby sections/thank-you and sections/unsubscribed), each followed by the Kanvas CTA. */ -}}
+{{ define "main" }}
+<div class="company-page subscribe-result">
+  <div class="subscribe-result__card">
+    {{- with .Params.heading }}<h1>{{ . }}</h1>{{ end }}
+    {{- with .Params.subheading }}<h1 class="subscribe-result__h2">{{ . }}</h1>{{ end }}
+    {{- with .Params.tagline }}<p class="subscribe-result__tagline">{{ . }}</p>{{ end }}
+    {{- with .Content }}<div class="subscribe-result__text">{{ . }}</div>{{ end }}
+  </div>
+  {{ partial "sections/projects/kanvas-cta.html" . }}
+</div>
+{{ end }}

@@ -1,12 +1,13 @@
-<div class="handbook-faq-accordion">
-  {{ $faqs := hugo.Data.handbook.faq }}
-  {{ range $faqs }}
-    <details class="faq-item">
-      <summary><h5>{{ .question }}</h5></summary>
-      <div class="faq-answer">
-        {{ .answer | markdownify }}
-      </div>
-    </details>
-  {{ end }}
+{{- /* Handbook FAQ accordion (src/collections/handbook/faq/faq-wrapper.js). Rows from data/handbook/faq.yaml.
+     Native <details>: works without JS; the JS in assets/js/sections/handbook.js only keeps one item open at a time. */ -}}
+<div class="hb-faq" data-hb-accordion>
+  {{- range hugo.Data.handbook.faq }}
+  <details class="hb-faq__item">
+    <summary class="hb-faq__head">
+      <h3 class="hb-faq__q">{{ .question }}</h3>
+      <svg class="hb-faq__icon" viewBox="0 0 512 512" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M256 294.1L383 167c9.4-9.4 24.6-9.4 33.9 0s9.3 24.6 0 34L273 345c-9.1 9.1-23.7 9.3-33.1.7L95 201.1c-4.7-4.7-7-10.9-7-17s2.3-12.3 7-17c9.4-9.4 24.6-9.4 33.9 0l127.1 127z"/></svg>
+    </summary>
+    <div class="hb-faq__body">{{ .answer | safeHTML }}</div>
+  </details>
+  {{- end }}
 </div>
-

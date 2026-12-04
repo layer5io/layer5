@@ -1,0 +1,16 @@
+{{- /* sections/solutions/common/feature-use-card.html — Gatsby src/components/FeatureUseCard: one card (image in a
+       bordered frame, bold title, grey description) in a reusecore Col. Gatsby passes $sm/$md/$lg but the card reads
+       sm/md/lg, so the Col never gets a width: cards share the row equally (flex). Keep that here.
+     Interface: (dict "card" <map: heading, subtitle, image (assets/images sub-path), alt? (defaults to heading)>). */ -}}
+{{- $c := .card -}}
+<div class="g-col sol-use-card">
+  <div class="sol-use-card__inner">
+    <div class="sol-use-card__image">
+      {{- partial "image.html" (dict "src" $c.image "alt" ($c.alt | default $c.heading) "sizes" "(min-width: 992px) 280px, 100vw") -}}
+    </div>
+    <div class="sol-use-card__info">
+      <p class="sol-use-card__title">{{ $c.heading }}</p>
+      <span class="sol-use-card__desc">{{ $c.subtitle }}</span>
+    </div>
+  </div>
+</div>

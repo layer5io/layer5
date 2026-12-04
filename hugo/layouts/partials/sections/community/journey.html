@@ -1,0 +1,14 @@
+{{- /* "Contributor's Journey" row (JourneySection in src/collections/handbook/about/index.mdx and
+     src/sections/Community/Newcomers-guide/index.js): heading + "Start Here" arrow, then the newcomers map. */ -}}
+<div class="row newcomers-journey">
+  <div class="col journey-col heading">
+    <h2>Contributor's Journey</h2>
+    <div class="heading-start">
+      <h3 class="heading-start__label">Start Here</h3>
+      {{ partial "image.html" (dict "src" "images/community/newcomers-guide/long-arrow.svg" "decorative" true "class" "heading-start__arrow") }}
+    </div>
+  </div>
+  <div class="col journey-col">
+    {{ partial "sections/community/newcomers-map.html" . }}
+  </div>
+</div>

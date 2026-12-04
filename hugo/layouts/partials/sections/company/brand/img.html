@@ -1,0 +1,11 @@
+{{- /* Brand image: the original file as a plain <img>, like Gatsby's imported assets. No srcset on purpose: several
+     brand rules size images from their natural size (width: 70% / auto inside shrink-to-fit flex items), and a
+     srcset `sizes` value would change that size. Rasters carry their natural width/height; SVGs carry none, since
+     most brand SVGs only have a viewBox and must size like Gatsby's <img src=svg>.
+     Params: src (under assets/images/), alt, class, style. */ -}}
+{{- with resources.Get (printf "images/%s" .src) -}}
+  {{- $raster := and (ne .MediaType.SubType "svg") (gt .Width 0) -}}
+<img src="{{ .RelPermalink }}" alt="{{ $.alt }}"{{ if $raster }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ with $.class }} class="{{ . }}"{{ end }}{{ with $.style }} style="{{ . | safeCSS }}"{{ end }} loading="lazy" decoding="async">
+{{- else -}}
+  {{- errorf "brand img.html: %q not found in assets/images" .src -}}
+{{- end -}}

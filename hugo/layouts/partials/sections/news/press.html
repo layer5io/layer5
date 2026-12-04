@@ -1,0 +1,32 @@
+{{- /* sections/news/press.html — src/sections/Company/News-grid/press.js (Media Resources band under the news grid). */ -}}
+<section class="rn-press" aria-labelledby="rn-press-title">
+  <div class="container">
+    <div class="rn-press__heading"><h2 id="rn-press-title">Media Resources</h2></div>
+    <h4>For any press or analyst inquiries, please reach out:</h4>
+    <div class="rn-press__row">
+      <a class="rn-press__card" href="mailto:press@layer5.io" target="_blank" rel="noreferrer">
+        <h5>Media Contacts</h5>
+        <p>Kate Suttons</p>
+        {{ partial "sections/news/icon.html" "mail" }}
+        <p>press@layer5.io</p>
+      </a>
+      <a class="rn-press__card" href="{{ "company/brand" | relURL }}">
+        <h5>Brand Kit</h5>
+        <p>Get our brand, logo assets and more.</p>
+        {{ partial "image.html" (dict "src" "layer5/5 icon/svg/light/5-light-no-trim.svg" "alt" "Five Logo" "class" "rn-press__five") }}<br>
+        <span class="btn btn-secondary">Layer5 Brand Kit</span>
+      </a>
+      <div class="rn-press__card">
+        <h5>Follow Us</h5>
+        <p>On Social Media</p>
+        <a href="https://www.linkedin.com/company/layer5" aria-label="Layer5 on LinkedIn">{{ partial "sections/news/icon.html" "linkedin" }}</a>
+        <a href="https://twitter.com/layer5" aria-label="Layer5 on X (Twitter)">{{ partial "sections/news/icon.html" "twitter" }}</a>
+        <a href="https://www.youtube.com/channel/UCFL1af7_wdnhHXL1InzaMvA?sub_confirmation=1" aria-label="Layer5 on YouTube">{{ partial "sections/news/icon.html" "youtube" }}</a>
+        <br>
+        <a href="https://github.com/layer5io" aria-label="Layer5 on GitHub">{{ partial "sections/news/icon.html" "github" }}</a>
+        <a href="https://discuss.meshery.io/" aria-label="Meshery discussion forum">{{ partial "sections/news/icon.html" "discourse" }}</a>
+        <a href="https://hub.docker.com/u/layer5/" aria-label="Layer5 on Docker Hub">{{ partial "sections/news/icon.html" "docker" }}</a>
+      </div>
+    </div>
+  </div>
+</section>

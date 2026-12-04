@@ -1,0 +1,18 @@
+# /products page (Gatsby: src/sections/Products/index.js). Images: assets/images/products/<file>.
+demo_url: https://calendar.google.com/calendar/appointments/schedules/AcZssZ3pmcApaDP4xd8hvG5fy8ylxuFxD3akIRc5vpWJ60q-HemQi80SFFAVftbiIsq9pgiA2o8yvU56?gv=true
+cards:
+  - title: Kanvas
+    logo: products/kanvas-icon-color.svg
+    icons: [products/codicon_extensions.svg, products/fluent_desktop-mac.svg]
+    text: GitOps-infused cloud native visual designer for Kubernetes and cloud native infrastucture.
+    url: /cloud-native-management/kanvas
+  - title: Meshery
+    logo: products/meshery-logo-light.svg
+    icons: [products/fluent_desktop-mac.svg]
+    text: As a self-service engineering platform, Meshery enables collaborative design and operation of cloud native infrastructure.
+    url: /cloud-native-management/meshery
+  - title: Cloud
+    logo: products/5-light-no-trim.svg
+    icons: [products/cloud.svg, products/codicon_extensions.svg, products/fluent_desktop-mac.svg]
+    text: The Meshery Remote Provider with identity and collaboration services, private catalogs, GitOps, and multi-Meshery management.
+    url: https://docs.layer5.io/cloud

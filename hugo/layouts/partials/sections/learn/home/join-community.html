@@ -1,0 +1,13 @@
+{{- /* Gatsby: src/sections/Community/Join-community (with the Learn page props). */ -}}
+{{- $d := .data -}}
+{{- $bg := resources.Get "images/learn/istio-book-giveaway.webp" -}}
+{{- $bg = $bg.Process "resize 1600x webp q80" -}}
+<section class="lh-join">
+  <div class="lh-join__bg" style="{{ printf "background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(%s);" $bg.RelPermalink | safeCSS }}">
+    <div class="lh-join__content">
+      <h2>{{ $d.heading }}</h2>
+      <p>{{ $d.text }}</p>
+      {{ partial "button.html" (dict "url" $d.button.url "text" $d.button.text "style" "secondary" "class" "lh-join__btn") }}
+    </div>
+  </div>
+</section>

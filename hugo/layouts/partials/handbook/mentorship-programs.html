@@ -1,15 +1,28 @@
-<div class="mentorship-programs-list">
-  {{ range hugo.Data.handbook.mentorship_programs }}
-    <div class="program-item {{ .imagePosition }}">
-      <h2>{{ .name }}</h2>
-      <p>{{ .description }}</p>
-      {{ if .buttonLink }}
-        <a href="{{ .buttonLink | relURL }}" class="btn btn-primary">Learn More</a>
-      {{ end }}
-      {{ if .image }}
-        <img src="{{ .image | relURL }}" alt="{{ .name }}" loading="lazy">
-      {{ end }}
+{{- /* Mentorship programs list (src/collections/handbook/mentorship-programs/index.mdx). Input: the page (logos are its
+     resources). Rows from data/handbook/mentorship_programs.yaml; `inline` logos are inlined so the theme CSS can recolor them. */ -}}
+{{- $page := . -}}
+{{- range hugo.Data.handbook.mentorship_programs }}
+<div class="{{ .imagePosition }}">
+  <div class="explain-2 list">
+    <div class="row">
+      <div class="col hb-program__col hb-program__text-col">
+        <div class="text">
+          <h2>{{ .name }}</h2>
+          <p>{{ .description }}</p>
+          {{ partial "button.html" (dict "url" .buttonLink "text" "Learn More" "style" "primary" "aria_label" (printf "Learn more about %s" .name)) }}
+        </div>
+      </div>
+      <div class="col hb-program__col hb-program__logo-col">
+        {{- $p := . }}
+        {{- with $page.Resources.Get .image }}
+          {{- if $p.inline }}
+          <div class="hb-program__logo" role="img" aria-label="{{ $p.name }}">{{ .Content | safeHTML }}</div>
+          {{- else }}
+          <img src="{{ .RelPermalink }}" alt="{{ $p.name }}" title="Click to know More about our partner" loading="lazy">
+          {{- end }}
+        {{- end }}
+      </div>
     </div>
-  {{ end }}
+  </div>
 </div>
-
+{{- end }}

@@ -1,0 +1,50 @@
+{{- /* /cloud-native-management/kanvas/ — Gatsby src/pages/cloud-native-management/kanvas/index.js → src/sections/Kanvas/index.js.
+     One partial per Gatsby section in partials/sections/kanvas/; copy in data/kanvas/*.yaml; styles in
+     assets/css/sections/kanvas.css (+ cnm, cnm-common, cnm-reviews); teaser modal in assets/js/sections/kanvas.js. */ -}}
+{{ define "main" }}
+{{- $q := hugo.Data.kanvas.quotes -}}
+{{- $quote := "sections/kanvas/inline-quotes.html" -}}
+<script type="application/ld+json">
+{{ dict
+  "@context" "https://schema.org"
+  "@type" "SoftwareApplication"
+  "name" "Kanvas"
+  "applicationCategory" "DeveloperApplication"
+  "operatingSystem" "Web"
+  "url" "https://www.kanvas.new"
+  "author" (dict "@type" "Organization" "name" "Layer5" "url" "https://layer5.io")
+  "description" "A collaborative cloud infrastructure diagramming tool for engineering teams. Design, review, and deploy Kubernetes and multi-cloud infrastructure visually, with GitOps reviews and live cluster operation."
+  | jsonify | safeJS }}
+</script>
+<div class="cnm cnm--kanvas cnm-base">
+  <div class="kanvas">
+    <div class="cnm-container">
+      {{ partial "sections/kanvas/kanvas_banner.html" . }}
+      <div class="kanvas__mobile-modes">
+        {{- $slides := slice }}
+        {{- range hugo.Data.kanvas.modes.carousel }}{{ $slides = $slides | append . }}{{ end }}
+        {{ partial "sections/kanvas/features-carousel.html" (dict "heading" "Kanvas Modes" "features" $slides) }}
+      </div>
+      {{ partial "sections/kanvas/kanvas-modes.html" . }}
+      {{ partial $quote (merge $q.guy (dict "image" (printf "kanvas/quotes/%s" $q.guy.image))) }}
+      {{ partial "sections/kanvas/features-section.html" (dict "kind" "designer") }}
+      {{ partial $quote (merge $q.kaur (dict "image" (printf "kanvas/quotes/%s" $q.kaur.image))) }}
+      {{ partial "sections/kanvas/features-section.html" (dict "kind" "visualizer") }}
+      {{ partial $quote (merge $q.abdechakour (dict "image" (printf "kanvas/quotes/%s" $q.abdechakour.image))) }}
+      {{ partial "sections/kanvas/features-section.html" (dict "kind" "collaborator") }}
+      {{ partial $quote (merge $q.phillip (dict "image" (printf "kanvas/quotes/%s" $q.phillip.image))) }}
+      {{ partial "sections/kanvas/kanvas-feature.html" . }}
+      {{ partial "sections/kanvas/kanvas-catalog.html" . }}
+      {{ partial $quote (merge $q.alex (dict "image" (printf "kanvas/quotes/%s" $q.alex.image))) }}
+      {{ partial "sections/kanvas/kanvas-buttons.html" (dict "class" "kanvas-btns--spaced") }}
+      {{ partial "sections/kanvas/kanvas-platform.html" . }}
+      {{ partial $quote (merge $q.ala (dict "image" (printf "kanvas/quotes/%s" $q.ala.image))) }}
+    </div>
+    {{ partial "sections/cnm/review-slider.html" . }}
+    {{ partial "sections/kanvas/teaser-modal.html" (dict "title" "Kanvas Teaser") }}
+  </div>
+  <p class="kanvas__compare">
+    Compare Kanvas with <a href="/cloud-native-management/kanvas-vs-lucidchart-diagrams-net">Lucidchart and diagrams.net</a> for collaborative cloud infrastructure diagramming.
+  </p>
+</div>
+{{ end }}

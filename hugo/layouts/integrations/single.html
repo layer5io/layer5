@@ -1,17 +1,66 @@
+{{- /*
+  integrations/single.html — /cloud-native-management/meshery/integrations/<slug>/ (src/templates/integrations.js →
+  sections/Meshery/Meshery-integrations/Individual-Integrations/index.js), section by section:
+  hero (theme-aware logo, "<title> with Kanvas", subtitle) · Features + Overview (body, Get Started, See Documentation) ·
+  components grid · catalog designs (Phase 4 island) · orchestration specs band · How it Works slides · related integrations
+  (same category) · Cloud Native Performance CTA (observability categories) · book CTA.
+*/ -}}
 {{ define "main" }}
-<article class="wrap prose-wrap">
-  {{ partial "breadcrumbs.html" . }}
-  <h1>{{ .Title }}</h1>
-  <p class="lede">{{ .Params.summary | default .Params.subtitle | default .Description }}</p>
-  <dl class="facts">
-    {{ with .Params.category }}<div><dt>Category</dt><dd>{{ . }}</dd></div>{{ end }}
-    {{ with .Params.status }}<div><dt>Status</dt><dd>{{ . }}</dd></div>{{ end }}
-    {{ with .Params.docs | default .Params.docURL }}<div><dt>Docs</dt><dd><a href="{{ . }}" rel="noopener">{{ . }}</a></dd></div>{{ end }}
-  </dl>
-  {{ with .Params.components }}
-    <h2>Components</h2>
-    <ul class="chips plain">{{ range . }}<li class="chip chip--static">{{ if reflect.IsMap . }}{{ .name }}{{ else }}{{ . }}{{ end }}</li>{{ end }}</ul>
-  {{ end }}
-  <div class="prose">{{ .Content }}</div>
-</article>
+{{- $light := partial "sections/integrations/icon.html" (dict "page" . "src" .Params.integrationIcon) -}}
+{{- $dark := partial "sections/integrations/icon.html" (dict "page" . "src" .Params.darkModeIntegrationIcon) -}}
+{{- $bullet := (resources.Get "images/meshery/icon-only/meshery-logo-light.svg").RelPermalink -}}
+<div class="ig-single">
+  <section class="ig-hero">
+    {{- if and $dark (ne $dark $light) }}
+    <img class="ig-hero__icon ig-theme--dark" src="{{ $dark }}" alt="{{ .Title }}" fetchpriority="high">
+    <img class="ig-hero__icon ig-theme--light" src="{{ $light }}" alt="{{ .Title }}" fetchpriority="high">
+    {{- else if $light }}
+    <img class="ig-hero__icon" src="{{ $light }}" alt="{{ .Title }}" fetchpriority="high">
+    {{- end }}
+    <h1 class="ig-hero__title">{{ .Title }} with <span>Kanvas</span></h1>
+    {{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
+  </section>
+
+  <section class="ig-overview">
+    <div class="ig-overview__features">
+      <h2>Features</h2>
+      <ul class="plain">
+        {{- range .Params.featureList }}{{ with trim (printf "%v" .) " " }}
+        <li><img src="{{ $bullet }}" alt="" width="10" height="10">{{ . }}</li>
+        {{- end }}{{ end }}
+      </ul>
+    </div>
+    <div class="ig-overview__content">
+      <h2>Overview</h2>
+      {{ .Content }}
+      <div class="ig-overview__actions">
+        {{ partial "button.html" (dict "url" "/cloud-native-management/meshery/getting-started" "text" "Get Started" "style" "primary" "class" "ig-btn") }}
+        {{- with .Params.docURL }}
+        <a class="ig-doc-link" href="{{ . }}">See Documentation <svg viewBox="0 0 448 512" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"/></svg></a>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+
+  {{- with .Params.components }}
+  <section class="ig-collection">{{ partial "sections/integrations/components-grid.html" $ }}</section>
+  {{- end }}
+
+  {{- /* Individual-Integrations/CatalogGrid.js fetches the published designs for this technology from Layer5 Cloud and renders
+       nothing until it has some. Phase 4 island (P4-05); the technology is the last segment of docURL. */}}
+  {{- $tech := "" }}{{ with .Params.docURL }}{{ $tech = path.Base (strings.TrimSuffix "/" .) }}{{ end }}
+  <section class="ig-collection ig-catalog" data-island="integration-catalog" data-technology="{{ $tech }}" data-title="{{ .Title }}" hidden></section>
+
+  {{ partial "sections/integrations/specs.html" . }}
+  {{ partial "sections/integrations/how-it-works.html" . }}
+
+  <section class="ig-collection ig-related" aria-labelledby="ig-related-title">
+    <h2 id="ig-related-title">Related Integrations</h2>
+    {{- $all := sort .CurrentSection.RegularPages "File.ContentBaseName" }}
+    {{ partial "sections/integrations/integrations-grid.html" (dict "all" $all "items" (where $all "Params.category" .Params.category) "category" .Params.category "related" true) }}
+  </section>
+
+  {{ partial "sections/integrations/cta-performance.html" . }}
+  {{ partial "sections/integrations/cta-book.html" . }}
+</div>
 {{ end }}

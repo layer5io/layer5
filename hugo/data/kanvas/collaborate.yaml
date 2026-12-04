@@ -1,0 +1,31 @@
+# /cloud-native-management/kanvas/collaborate/ (Gatsby src/sections/Kanvas/Kanvas-collaborate).
+# team: collaboration-feature-team.js rows. reverse: true = image on the right (row-reverse).
+# image: assets/images/ path (theme pair via image_dark) or a site path served from static/ (static: true).
+team:
+  - title: Collaborate with your Team
+    text: Build an iterative design flow with live collaboration that keeps you in the loop whether you are working in the office or remotely.
+    image: kanvas/collaborate/collab4.svg
+    image_dark: kanvas/collaborate/collab4-dark.svg
+    alt: "Kanvas collaboration: teammates' cursors on a shared design with Ingress Gateway, Service Interface, Kubernetes Service, Pod and Prometheus Operator"
+    reverse: true
+    svg: true
+  - title: Integrated Comments
+    text: Add comments directly to give feedback or ask questions. Great for discussing changes without leaving the canvas.
+    image: /images/kanvas-collaborate/conversation.png
+    alt: Conversation feature illustration
+    reverse: false
+  - title: Shared Component Library
+    text: Access to a library of reusable components and designs. Save time by using or modifying shared designs.
+    image: /images/kanvas-collaborate/components.webp
+    alt: Shared Component Library
+    reverse: true
+  - title: Live Activity Log
+    text: See real-time updates of edits, comments, and actions by you and your team.
+    image: /images/kanvas-collaborate/activity-logs.png
+    alt: Live Activity Log
+    reverse: false
+  - title: Undo & Revert Changes
+    text: Made a mistake? No worries — you can easily undo recent actions. Go back to a previous state without losing your progress.
+    image: /images/kanvas-collaborate/undo-redo.png
+    alt: Undo & Revert Changes
+    reverse: true

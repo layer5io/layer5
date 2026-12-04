@@ -1,0 +1,14 @@
+{{- /* Gatsby src/sections/FeatureHero (heading, sub heading, CTA, big image). The scroll tilt on the image is not ported
+     (decorative). Context: dict "data" <hero map from data/cnm/diagrams.yaml>. */ -}}
+{{- $d := .data -}}
+<div class="cnm-container fh">
+  <div class="fh__title">
+    <h1 class="fh__heading">{{ $d.heading }}</h1>
+    <p class="fh__text">{{ $d.sub_heading }}</p>
+    {{- $ext := hasPrefix $d.cta_url "http" }}
+    <a class="cnm-btn cnm-btn--primary" href="{{ $d.cta_url }}"{{ if $ext }} target="_blank" rel="noreferrer"{{ end }}>{{ $d.cta_title }}</a>
+  </div>
+  <div class="fh__image">
+    {{ partial "image.html" (dict "src" $d.image "alt" $d.alt "eager" true) }}
+  </div>
+</div>

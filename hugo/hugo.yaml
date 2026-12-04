@@ -19,6 +19,15 @@ module:
       files:
         - "**/*.pdf"
         - "fonts/**"
+        - "press/kits/**"    # news Press Kit downloads (presskit: front matter, layouts/partials/hooks/news)
+        # Phase 3: files that keep their exact Gatsby URL, served from the repo's static/ instead of copied into hugo/static.
+        # Only files that pages link to directly: partials/image-resolve.html (image.html, seo.html) checks hugo/static
+        # with fileExists, which can't see mounts, so any image a template resolves must live in hugo/static or assets/.
+        - "brand/**"         # /company/brand downloads
+        - "embed-test/**"    # Meshery design embeds (learning paths, blog)
+        - "five/**"          # /community/adventures-of-five-and-friends comic
+        - "video/**"         # /cloud-native-management/meshery dashboard video
+        - "blog/2024/11-05-what-is-the-kanvas-catalog/import-design-gif.gif"
 
 pagination:
   pagerSize: 9
@@ -30,7 +39,8 @@ pagination:
 taxonomies:
   tag: tags
   category: categories
-  program: programs
+  # No `programs` taxonomy: Gatsby builds no program term pages (/careers/programs/<x> is a 404 on live), and its
+  # /programs/ list page collided with the /programs/ redirect and the /programs/<programSlug> edition pages (P3-08).
 
 # Workstream 4: preserve Gatsby URL patterns.
 # Content pages carry an explicit `url:` that scripts/migrate-mdx.mjs computes from gatsby-node.js, so collections
@@ -39,12 +49,13 @@ taxonomies:
 permalinks:
   categories: /blog/category/:slug/
   tags: /blog/tag/:slug/
-  programs: /careers/programs/:slug/
 
 markup:
   goldmark:
     renderer:
       unsafe: true        # MDX content contains inline HTML
+    extensions:
+      typographer: false  # Gatsby/MDX keeps straight quotes, -- and ...; legal text must match live exactly
   highlight:
     noClasses: false
     lineNos: false
@@ -55,6 +66,14 @@ markup:
 outputs:
   home: [HTML, RSS]
   section: [HTML, RSS]
+
+outputFormats:
+  # /blog/feed.xml (gatsby-plugin-feed "Layer5 Blog"): the 20 newest posts. content/blog/_index.md opts in with
+  # `outputs: [HTML, BlogFeed]`; template layouts/blog/list.blogfeed.xml.
+  BlogFeed:
+    mediaType: application/rss+xml
+    baseName: feed
+    rel: alternate
 
 related:
   includeNewer: true
@@ -67,6 +86,8 @@ related:
 params:
   description: Layer5 — the cloud native management company, home of Meshery.
   image: /images/layer5-gradient.webp
+  # Default meta description for pages without one: Gatsby siteMetadata.description (gatsby-config.js), partials/seo.html.
+  seo_description: "Expect more from your infrastructure. Cloud native, open source software for your internal development platforms, your DevOps, platform engineering and site reliability engineering teams. Less finger-pointing and more collaborating. Allowing developers to focus on business logic, not infrastructure concerns. Empowering operators to confidently run modern infrastructure."
   not_found_title: "Merge conflict!"  # <title> of the 404 page (src/pages/404.js Head), partials/head.html
   theme_color: "#00b39f"              # <meta name="theme-color">, same as static/manifest.webmanifest
   repo: https://github.com/layer5io/layer5

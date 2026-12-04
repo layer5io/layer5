@@ -1,0 +1,21 @@
+{{- /* sections/meshery/meshery-hero.html — hero of /cloud-native-management/meshery/ (Gatsby: src/sections/Meshery/index.js,
+       the .info block). The dashboard video is static/video/meshery/dashboard.webm (same URL as Gatsby). */ -}}
+<div class="mshr-info">
+  <div class="cnm-row mshr-description">
+    <div class="cnm-col cnm-col--xs-8 cnm-col--sm-10 cnm-col--md-6 cnm-col--lg-6 mshr-desc-text">
+      <h1 class="mshr-hero-title"><span class="mshr-heading-1">Wrangle your infrastructure</span> <span class="mshr-heading-2">collaboratively</span></h1>
+      <p class="mshr-desc-p">Confidently design, deploy, and operate your infrastructure and workloads with Meshery.</p>
+      <a class="cnm-btn cnm-btn--primary mshr-banner-btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3pmcApaDP4xd8hvG5fy8ylxuFxD3akIRc5vpWJ60q-HemQi80SFFAVftbiIsq9pgiA2o8yvU56?gv=true" target="_blank" rel="noreferrer">
+        {{- partial "sections/meshery/icon.html" (dict "name" "clockwork" "class" "cnm-btn__icon") -}}Schedule a Demo</a>
+      <a class="cnm-btn cnm-btn--secondary mshr-banner-btn" href="/cloud-native-management/meshery/getting-started">
+        {{- partial "sections/meshery/icon.html" (dict "name" "download-cloud" "class" "cnm-btn__icon") -}}Run Meshery</a>
+    </div>
+    <div class="cnm-col cnm-col--md-6 cnm-col--lg-6 mshr-hero-img mshr-desc-text">
+      <video class="mshr-video" autoplay muted loop playsinline controls aria-label="Meshery dashboard demo">
+        <source src="/video/meshery/dashboard.webm" type="video/webm">
+      </video>
+      <a class="cnm-btn cnm-btn--primary mshr-banner-btn mshr-align-btn" href="https://github.com/meshery/meshery" target="_blank" rel="noreferrer">
+        {{- partial "sections/meshery/icon.html" (dict "name" "github" "class" "cnm-btn__icon") -}}Star the Repository</a>
+    </div>
+  </div>
+</div>

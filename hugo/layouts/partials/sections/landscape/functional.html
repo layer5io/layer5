@@ -1,0 +1,9 @@
+{{- /* Functional tab (src/sections/Landscape/functional.js) — the default tab. */ -}}
+{{- $cols := slice
+  (dict "header" "Service Mesh" "key" "name") (dict "header" "Auto Proxy Injection" "key" "autoinject")
+  (dict "header" "TCP + WebSockets" "key" "tcp_web") (dict "header" "HTTP, HTTP/2" "key" "h2") (dict "header" "gRPC" "key" "grpc")
+  (dict "header" "Multi-Cluster" "key" "multi_cluster") (dict "header" "Multi-Tenant" "key" "multi_tenant")
+  (dict "header" "Prometheus Integration" "key" "prometheus") (dict "header" "Tracing Integration" "key" "tracing")
+  (dict "header" "Encryption" "key" "encryption") (dict "header" "SPIFFE" "key" "spiffe") (dict "header" "SPIRE" "key" "spire")
+-}}
+{{ partial "sections/landscape/landscape-table.html" (dict "columns" $cols "rows" .meshes "placeholder" "Find your mesh...") }}

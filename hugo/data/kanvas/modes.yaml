@@ -1,0 +1,24 @@
+# Gatsby src/sections/Kanvas/index.js "Kanvas Modes" Features-carousel (mobile) and kanvas-modes.js (desktop).
+carousel:
+  - title: Designer Mode
+    description: Drag-and-drop your cloud native infrastructure using a palette of thousands of versioned Kubernetes components and Cloud services. Collaborate wtih teammates using this self-service engineering platform. Using GitOps? Integrate advanced performance analysis into your pipeline.
+    image: kanvas/KanvasDesigner.webp
+    alt: Designer Mode
+    class: designer-img
+  - title: Operator Mode
+    description: Operator offers an interactive topology of your Kubernetes clusters with live terminal sessions, log streaming and performance testing of your applications. Designs created in Designer mode can be deployed and viewed as running in your environment using Operator.
+    image: kanvas/KanvasVisualizer.webp
+    alt: Operator Mode
+modes:
+  - name: Designer
+    heading: Discover and model your cloud native deployments
+    image: kanvas/KanvasDesignerN.webp
+    alt: Kanvas Designer
+    class: designer-img
+    description: Drag-and-drop your cloud native infrastructure using a palette of thousands of versioned Kubernetes components. Using GitOps? Integrate advanced performance analysis into your pipeline.
+  - name: Operator
+    heading: Apply patterns and manage many Kubernetes clusters
+    image: kanvas/Kanvas-Operator.webp
+    alt: Kanvas Operator
+    class: visualizer-img
+    description: Deploy designs, apply patterns, manage and operate your deployments in real-time. Bring all your Kubernetes clusters under a common point of management. Interactively connect to terminal sessions or initiate and search log streams from your containers.

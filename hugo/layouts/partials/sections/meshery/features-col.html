@@ -1,0 +1,26 @@
+{{- /* sections/meshery/features-col.html — "Your full-service cloud native manager" (Gatsby: src/sections/Meshery/Features-Col).
+       Data: data/meshery/features_col.yaml. Counters show their final value; the performance count is live data (Phase 4 island). */ -}}
+<section class="mshr-features-col">
+  <div class="mshr-features-col__title">
+    <h2><span class="light">Your</span> full-service<span class="light"> cloud native manager</span></h2>
+  </div>
+  <div class="mshr-features-col__grid">
+    {{- range hugo.Data.meshery.features_col }}
+    <div class="mshr-feature-col">
+      <div class="mshr-feature-col__head">
+        <h3>{{ .name }}</h3>
+        <p>{{ .description }}</p>
+      </div>
+      <ul class="mshr-feature-col__list">
+        {{- range .services }}
+        <li>{{ partial "sections/meshery/icon.html" (dict "name" "check-box") }}<span>{{ . }}</span></li>
+        {{- end }}
+      </ul>
+      <div class="mshr-feature-col__count">
+        <p class="count"{{ with .count.island }} data-island="{{ . }}"{{ end }}>{{ .count.value }}{{ .count.suffix }}</p>
+        <p class="count-desc">{{ .count.description }}</p>
+      </div>
+    </div>
+    {{- end }}
+  </div>
+</section>

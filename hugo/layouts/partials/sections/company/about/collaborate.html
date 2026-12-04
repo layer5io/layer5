@@ -1,0 +1,30 @@
+{{- /* "Collaborate", "Locations" and the Contact button (Gatsby: sections/Company/About/index.js, last Containers). */ -}}
+{{- $p := .page }}{{ $c := .d.collaborate }}{{ $l := .d.locations -}}
+<div class="container">
+  <div class="section-title collaborate">
+    <h2 class="about-h">{{ $c.heading }}</h2>
+    <p class="colab">{{ $c.lead }}</p>
+    {{ partial "image.html" (dict "page" $p "src" $c.image "alt" $c.alt "class" "map-back") }}
+  </div>
+</div>
+<div class="container">
+  <h2 class="about-h bottom-sect-head">{{ $l.heading }}</h2>
+  <div class="ab-row location-row">
+    {{- range $l.items }}
+    <div class="ab-col ab-col--half">
+      <div class="footer-section">
+        <a href="{{ .map_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .country }} office on Google Maps">
+          {{ partial "image.html" (dict "page" $p "src" $l.icon "decorative" true "class" "location") }}
+        </a>
+        <div class="loc">
+          <p class="country">{{ .country }}</p>
+          <p class="address">{{ delimit .address "<br>" | safeHTML }}</p>
+        </div>
+      </div>
+    </div>
+    {{- end }}
+  </div>
+  <div class="contactButton">
+    {{ partial "button.html" (dict "url" $l.button_url "text" $l.button_text "style" "primary" "id" "contact") }}
+  </div>
+</div>

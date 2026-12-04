@@ -1,0 +1,47 @@
+{{- /* Intro, feature rows, resources and the lead form (Gatsby: sections/Docker-Meshery/docker-extension-meshery.js). */ -}}
+<div class="g-container">
+  <div class="g-row docker-ext__intro">
+    <h2>{{ .intro.title }}</h2>
+    <p>{{ .intro.text }}</p>
+  </div>
+  <div class="g-row">
+    <div class="g-col g-col--sm-12 g-col--md-6">
+      {{ partial "image.html" (dict "src" "products/docker-extension/docker-extension-meshery.webp" "alt" "Meshery Docker Extension" "class" "docker-ext__shot" "sizes" "(max-width: 767px) 100vw, 555px") }}
+      <p>Install Meshery Docker Extension from <a href="{{ .hub_url }}">Docker Hub</a> and get:</p>
+      {{- range $i, $f := .features }}
+      {{- $img := partial "image.html" (dict "src" $f.img "alt" $f.alt "sizes" (printf "%dpx" $f.width)) }}
+      <div class="g-row{{ if $i }} docker-ext__feature{{ end }}{{ if $f.reverse }} docker-ext__reverse{{ end }}">
+        {{- if not $f.reverse }}
+        <div class="g-col g-col--lg-2 docker-ext__feature-img" style="--w: {{ $f.width }}px">{{ $img }}</div>
+        {{- end }}
+        <div class="g-col g-col--lg-10">
+          <div class="docker-ext__feature-title">{{ $f.title }}</div>
+          <i>{{ $f.text | safeHTML }}</i>
+        </div>
+        {{- if $f.reverse }}
+        <div class="g-col g-col--lg-2 docker-ext__feature-img" style="--w: {{ $f.width }}px">{{ $img }}</div>
+        {{- end }}
+      </div>
+      {{- end }}
+      <div class="g-row docker-ext__feature">
+        <div class="g-col g-col--lg-10">
+          <div class="docker-ext__resources">
+            <strong>Resources</strong>
+            <p>{{ .resources.text }}</p>
+            <ul>
+              {{- range .resources.links }}
+              <li><a href="{{ .url }}">{{ .text }}</a></li>
+              {{- end }}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="g-col g-col--sm-12 g-col--md-6">
+      <p class="docker-ext__install">
+        <a class="g-btn g-btn--primary" href="{{ .hub_url }}" target="_blank" rel="noopener noreferrer">Install Meshery Docker Extension</a>
+      </p>
+      {{ partial "sections/docker-extension/common-form.html" .form }}
+    </div>
+  </div>
+</div>

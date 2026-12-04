@@ -1,0 +1,11 @@
+{{- /* /learn/academy/. Gatsby: src/pages/learn/academy.js → src/components/Academy/*. Copy: data/learn/academy.yaml. */ -}}
+{{ define "main" }}
+{{- $d := hugo.Data.learn.academy -}}
+<div class="academy-page">
+  {{ partial "sections/learn/academy/hero-section.html" $d.hero }}
+  {{ partial "sections/learn/academy/features-mobile-swiper.html" $d.features }}
+  {{ partial "sections/learn/academy/features-carousel.html" $d.features }}
+  {{ partial "sections/learn/academy/learner-section.html" $d.learners }}
+  {{ partial "sections/learn/academy/enterprise-section.html" $d.enterprise }}
+</div>
+{{ end }}

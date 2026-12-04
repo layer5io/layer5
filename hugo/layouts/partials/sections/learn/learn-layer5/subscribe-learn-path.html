@@ -1,0 +1,13 @@
+{{- /* SubscribeLearnPath (src/sections/subscribe/SubscribeLearnPath.js): newsletter form "footer-subscribe".
+     Posting is handled by assets/js/main.js ([data-newsletter]), like the footer form (partials/newsletter.html). */ -}}
+<form class="l5-subscribe-learn" name="contactform" method="post" data-newsletter data-endpoint="{{ site.Params.forms.newsletter }}" data-interests="community-newsletter" novalidate>
+  <h2>Join the Layer5 community</h2>
+  <p class="l5-subscribe-learn__text">Subscribe to our newsletter to receive updates on new learning paths, courses, and more.</p>
+  <div class="l5-subscribe-learn__row">
+    <label class="sr-only" for="learn-subscribe-email">Email Address</label>
+    <input id="learn-subscribe-email" class="subscribe-email" type="email" name="EMAIL" placeholder="Email Address" required autocomplete="email">
+    <div class="hp" aria-hidden="true"><label for="learn-company-website">Company website</label><input id="learn-company-website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
+    <button class="btn btn-secondary" id="mc-embedded-subscribe" type="submit">Subscribe</button>
+  </div>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>

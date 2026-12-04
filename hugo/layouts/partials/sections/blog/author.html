@@ -1,0 +1,18 @@
+{{- /* sections/blog/author.html — src/sections/Blog/Blog-single/author.js: About the Author (floats right on wide
+     screens, hidden under 771px), shown only when the post's author is a published member.
+     {{ partial "sections/blog/author.html" (dict "member" $memberPage "page" $post) }} */ -}}
+{{- $m := .member -}}
+<aside class="blog-author" aria-labelledby="blog-author-title">
+  <h2 id="blog-author-title" class="blog-author__title">About the Author</h2>
+  {{- with $m.Params.image_path }}
+  <div class="blog-author__headshot"><a href="{{ $m.RelPermalink }}" tabindex="-1">{{ partial "image.html" (dict "page" $m "src" . "alt" $m.Params.name "sizes" "150px") }}</a></div>
+  {{- end }}
+  <h3 class="blog-author__name">{{ $m.Params.name }}</h3>
+  {{ with $m.Params.bio }}<p class="blog-author__bio">{{ . }}</p>{{ end }}
+  <div class="blog-author__meshery">
+    <h3>Meshery</h3>
+    <p>Meshery is the world's only collaborative cloud manager.</p>
+    {{ partial "button.html" (dict "url" "/cloud-native-management/kanvas" "text" "Get Started" "style" "secondary" "class" "blog-author__cta") }}
+  </div>
+  <div class="blog-author__share">{{ partial "sections/blog/share.html" (dict "page" .page "heading" "Share" "level" 3) }}</div>
+</aside>

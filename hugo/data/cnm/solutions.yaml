@@ -1,0 +1,78 @@
+# /cloud-native-management/solutions/ repeated blocks (Gatsby src/sections/Solutions/*.js). Images: assets/images/cnm/solutions/.
+issues:
+  - - "On the one hand, cloud adoption offers the ability to quickly scale resources up or down, yet enterprises might overprovision resources due to a lack of proper monitoring and scaling strategies."
+    - "Also, very often, cloud resources are provisioned but not actively utilized, which creates unwanted room for waste without proper resource management and much-needed de-provisioning, thus increasing running cost of these resources."
+  - - "On some other occasions, some professionals have tools that already enable certain functionalities that ease workflow and implementation, and a lack of integration of these platforms can lead to further frustrations when implementing desired solutions. All of this can lead to higher, avoidable, and unnecessary costs."
+    - "Additionally, cloud environments are often distributed, dynamic, and composed of various interconnected services. This level of complexity can make it challenging to both identify the root cause of incidents and effectively coordinate controlled chaos experiments to test the resilience of cloud infrastructure."
+
+minimize:
+  description:
+    - "Meshery helps users weigh the value of their cloud native deployments against the overhead cost incurred in running different deployment scenarios and different configurations. This empowers them with much needed information they require to optimize decision making for the business."
+    - "Predefined patterns and profiles are already setup to make the configuration of service mesh and its features simpler both to understand and execute. This reduces the learning curve required to implement complex service mesh functionalities. Less time spent learning means appropriate utilization of resources which further minimizes incurred cost."
+  products:
+    - { url: "https://meshery.io", image: meshery-logo.svg, alt: "Meshery" }
+    - { url: "https://layer5.io/cloud-native-management/kanvas", image: kanvas-icon.svg, alt: "Kanvas" }
+    - { url: "https://docs.meshery.io/concepts/architecture/meshsync", image: meshsync.svg, alt: "MeshSync" }
+    - { url: "https://service-mesh-patterns.github.io/service-mesh-patterns/", image: service-mesh.svg, alt: "Service Mesh Patterns" }
+    - { url: "https://smp-spec.io/", image: smp.svg, alt: "Service Mesh Performance", wide: true }
+    - { url: "https://getnighthawk.dev/", image: nighthawk-logo.svg, alt: "Nighthawk" }
+  lead: "Expect efficiency when you apply our suggestions and utilize our toolset with respect to incident management and chaos experiment discharge. Achieve optimization as you:"
+  checklist:
+    - "Make use of our established service mesh patterns since they promote best practices for handling incidents and failures and will guide you on how to design and configure your service mesh for optimal resilience."
+    - "Find in our playbooks, step-by-step procedures for identifying, diagnosing, and resolving common incidents that can occur in service mesh environments."
+    - "Use Meshery's integration of the Chaos Toolkit and our readily available chaos experiment template to mitigate cost when you streamline and speed up workflow while defining and executing controlled chaos experiments on your service mesh deployments."
+    - "Accurately monitor applications and infrastructure during chaos tests. Using data-driven insights gained from monitoring, you are able to observe how the system behaves under stress and when failures occur and then make improvements in your architecture using this information."
+
+procedures:
+  - title: "Optimize workflow"
+    icon: optimize-workflow-icon.svg
+    image: optimize-workflow.svg
+    image_alt: "Optimize Workflow Diagram"
+    text:
+      - "Streamline and accelerate workflow while you monitor infrastructure during controlled chaos tests and thus diminish cost."
+      - "Further use data insights gathered while monitoring to optimize your architecture."
+  - title: "Execute with efficiency"
+    icon: execute-with-efficiency-icon.svg
+    image: execute-with-efficiency.svg
+    image_alt: "Execute with Efficiency Diagram"
+    text:
+      - "Spend less time learning and execute more with predefined service mesh patterns that allow accurate configuration and management of service meshes."
+      - "Reduce human error, adjust traffic routing, and de-provision services when no longer required."
+
+deployments:
+  title: "Organize all deployments"
+  points:
+    - "Utilize Meshery's user-friendly interface, to manage service mesh deployments by observing for and de-provisioning specific mesh configurations that are no longer required."
+    - "Capture and sync your configuration changes and service mesh events across various service mesh implementations making use of the unified data plane that MeshSync provides."
+  cards:
+    - { icon: integration-icon.svg, alt: "Integration", text: "Integrate tools already in use and get rid of potential frustrations that could hinder maximum functionality." }
+    - { icon: money-icon.svg, alt: "Compare cost", text: "Compare cost incurred in running scenarios and configurations to value of deployed resources." }
+    - { icon: patterns-icon.svg, alt: "Predefined patterns", text: "Predefined patterns provide design guides for configuration of service meshes to ensure resilience." }
+    - { icon: chaos-icon.svg, alt: "Chaos engineering", text: "Incorporation of chaos engineering tools facilitates conduction of controlled chaos experiments." }
+
+qa:
+  - question: "Why use Meshery?"
+    answer:
+      - "As a self-service engineering platform, Meshery enables collaborative design and operation of cloud and cloud native infrastructure."
+      - "Meshery is an open source, highly extensible, vendor neutral project, created for the world of AI and remote knowledge workers."
+    link: /cloud-native-management/meshery/operating-cloud-native-infra
+    linktext: "Operating cloud native infrastructure"
+  - question: "I am already operating Kubernetes clusters. Can I use Meshery?"
+    answer:
+      - "Yes, as a management plane, Meshery provides value in a number of ways post-adoption Kubernetes. For example, Meshery analyzes your deployments in evaluation of cloud native best practices and patterns, highlighting where you might be deviating."
+      - "Meshery performs deep discovery of your environment and currently running applications and infrastructure"
+  - question: "Is Kanvas cloud or a self-hosted solution?"
+    answer:
+      - "Yes, Kanvas is available both as a hosted solution and is also deployable on-premises as a self-hosted solution."
+      - "Kanvas can be self-hosted to keep your designs and applications internal to your premises. You can also choose to have Kanvas hosted as SaaS solution offered by Layer5."
+      - "Whether self-hosted or hosted by Layer5, we are here to support you."
+  - question: "How can I try out Kanvas?"
+    answer:
+      - "Kanvas is available in beta today. Visit https://kanvas.new to use it."
+      - "Kanvas is cloud native collaboration tool for managing your infrastructure and applications. Kanvas has two modes: Visualizer for operating your actively running Kubernetes clusters and Designer for configuring your Kubernetes clusters and creating your creating your application deployments."
+    link: "https://kanvas.new"
+    linktext: "Open kanvas.new"
+  - question: "Are Layer5's solutions open source?"
+    answer:
+      - "Yes, all of Layer5's projects are licensed under Apache v2."
+      - "Layer5 also offers extensions to the Meshery project in which Enterprise-grade functionality is commercially offered and supported."

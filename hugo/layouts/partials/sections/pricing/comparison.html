@@ -1,0 +1,52 @@
+{{- /* Gatsby sections/Pricing/comparison.js + generateDetails.js: features.json rows grouped by data/pricing/categories.yaml. */ -}}
+{{- $features := hugo.Data.pricing.features -}}
+{{- $tiers := slice "free" "teamDesigner" "teamOperator" "enterprise" -}}
+{{- $yes := `<svg class="yes-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M17.47 250.9C88.82 328.1 158 397.6 224.5 485.5c72.3-143.8 146.3-288.1 268.4-444.37L460 26.06C356.9 135.4 276.8 238.9 207.2 361.9c-48.4-43.6-126.62-105.3-174.38-137z"/></svg><span class="sr-only">Included</span>` -}}
+{{- $no := `<svg class="no-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg><span class="sr-only">Not included</span>` -}}
+<div class="pricing-comparison">
+  <h2>{{ .Params.comparison.title }}</h2>
+  <p class="pricing-comparison__subtitle" id="feature-comparison">{{ .Params.comparison.subtitle }}</p>
+  <div class="container">
+    <div class="pricing-comparison__main" tabindex="0" role="region" aria-label="Feature comparison by plan">
+      <table class="price-table">
+        <thead>
+          <tr>
+            <td class="price-blank"></td>
+            <td class="price-blank"></td>
+            <td class="price-table-popular">Most popular</td>
+            <td class="price-blank"></td>
+            <td class="price-blank"></td>
+          </tr>
+          <tr class="price-table-head">
+            <td></td>
+            <th scope="col">Free</th>
+            <th scope="col">Team Designer</th>
+            <th scope="col">Team Operator</th>
+            <th scope="col">Enterprise</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- range $ci, $c := hugo.Data.pricing.categories }}
+          <tr class="category-row">
+            <td colspan="5">
+              <div class="categories">
+                {{ partial "image.html" (dict "src" (printf "pricing/icons/%s" $c.icon) "decorative" true "class" "category-icon") }}
+                <h3 class="category">{{ $c.name }}</h3>
+              </div>
+            </td>
+          </tr>
+          {{- range $fi, $f := where $features "category" $c.name }}
+          <tr>
+            <td>{{ partial "sections/pricing/feature-details.html" (dict "id" (printf "compare-%d-%d" $ci $fi) "name" $f.function "desc" $f.feature "link" $f.docs) }}</td>
+            {{- range $tiers }}
+            {{- $v := lower (index $f.comparison_tiers .) }}
+            <td class="feature">{{ if eq $v "x" }}{{ $yes | safeHTML }}{{ else }}{{ $no | safeHTML }}{{ end }}</td>
+            {{- end }}
+          </tr>
+          {{- end }}
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

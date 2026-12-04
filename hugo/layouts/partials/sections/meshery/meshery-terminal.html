@@ -1,0 +1,44 @@
+{{- /* sections/meshery/meshery-terminal.html — Gatsby src/sections/Meshery/Meshery-terminal: the hero
+       (components/Animated-steps-list/hero) and the scroll-linked steps list with its sticky terminal
+       (components/Animated-steps-list). The terminal shows each step's last frame; assets/js/sections/meshery-getting-started.js
+       follows the step in view (Phase 4 island "animated-terminal" for the typing animation). Data: data/meshery/getting_started.yaml */ -}}
+{{- $d := hugo.Data.meshery.getting_started -}}
+<div class="mshr-gs-hero">
+  <div class="mshr-gs-hero__content">
+    <h1>{{ $d.hero.title }}</h1>
+    <p>{{ $d.hero.initial }}</p>
+    <div class="mshr-gs-hero__code">{{ partial "sections/meshery/code-block.html" (dict "code" $d.hero.code) }}</div>
+    <p class="mshr-gs-hero__end">{{ $d.hero.end }}</p>
+  </div>
+</div>
+<div class="mshr-steps" data-island="animated-terminal" data-mshr-steps>
+  <div class="mshr-steps__indicator">
+    <ul>
+      {{- range $i, $s := $d.steps }}
+      <li{{ if not $i }} class="active"{{ end }}>{{ $s.name }}</li>
+      {{- end }}
+    </ul>
+  </div>
+  <ul class="mshr-steps__list">
+    {{- range $i, $s := $d.steps }}
+    <li class="mshr-step" data-step="{{ $i }}">
+      <h2>{{ $s.name }}</h2>
+      <div class="mshr-step__description">{{ $s.description | safeHTML }}</div>
+      <div class="mshr-logo-list">
+        <ul>
+          {{- range $s.logos }}
+          {{- $ext := hasPrefix .link "http" }}
+          <li><a href="{{ .link }}" aria-label="{{ .alt }}" title="{{ .alt }}"{{ if $ext }} target="_blank" rel="noopener noreferrer"{{ end }}{{ with .platform }} data-mshr-platform="{{ . }}"{{ end }}>{{ partial "image.html" (dict "src" .src "alt" .alt) }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+  <div class="mshr-steps__terminal">
+    {{ partial "sections/meshery/terminal.html" (dict "lines" $d.hero.terminal "id" "mshr-term-0") }}
+    {{- range $i, $s := $d.steps }}
+    {{ partial "sections/meshery/terminal.html" (dict "lines" $s.terminal "id" (printf "mshr-term-%d" (add $i 1)) "hidden" true) }}
+    {{- end }}
+  </div>
+</div>

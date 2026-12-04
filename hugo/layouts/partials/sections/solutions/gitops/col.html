@@ -1,0 +1,10 @@
+{{- /* sections/solutions/gitops/col.html — ColumnContainer (src/sections/gitops/common.js): a centered column holding either a
+       floating logo above the cone or a screenshot. Params: logo (image.html dict) | shot (image.html dict), heading (h2 text, HTML). */ -}}
+<div class="g-col sgs__col">
+  {{- with .logo }}
+  {{ partial "image.html" (merge . (dict "class" "sgs__logo")) }}
+  {{ partial "image.html" (dict "src" "solutions/gitops/conelight.svg" "decorative" true "class" "sgs__cone") }}
+  {{- end }}
+  {{- with .shot }}{{ partial "image.html" . }}{{ end }}
+  {{- with .heading }}<h2 class="sgs__h">{{ . | safeHTML }}</h2>{{ end }}
+</div>

@@ -1,0 +1,45 @@
+# /cloud-native-management/kanvas/operate/ (Gatsby src/sections/Kanvas/Kanvas-visualize).
+# features: kanvas-visualize-features.js cards. image = base image, overlay = the image revealed on hover/in view
+# (opacity 0 → 1); meter: true = the overlay also rotates into place. Paths are under assets/images/.
+features:
+  - title: Application Import
+    description: Import your existing Kubernetes, Helm, or Docker Compose applications.
+    url: https://docs.layer5.io/kanvas/getting-started/import-designs/
+    image: kanvas/operate/application-import-boxes.svg
+    alt: Application Import
+    overlay: kanvas/operate/application-import-arrows.svg
+  - title: Real-time performance metrics
+    description: Monitor your clusters performing in action, set alerts and work with object-specific metrics.
+    url: https://docs.layer5.io/kanvas/operator/resource-details/
+    image: kanvas/operate/performance-metrics-bars.svg
+    alt: Performance Metrics
+    overlay: kanvas/operate/performance-metrics-graph.svg
+  - title: Interactive Terminal
+    description: Establish sessions with one or more pods at a time.
+    url: https://docs.layer5.io/kanvas/operator/#understanding-interactive-terminal
+    image: kanvas/operate/interactive-terminal.svg
+    alt: Interactive Terminal
+    overlay: kanvas/operate/interactive-terminal-code.svg
+    variant: terminal
+  - title: Timeline (DVR)
+    description: Playback service transactions. Scrub over the history of changes to your deployments.
+    url: https://docs.layer5.io/kanvas/operator
+    image: kanvas/operate/timeline-dvr-clock.svg
+    alt: Timeline
+    overlay: kanvas/operate/timeline-dvr.svg
+    variant: timeline
+  - title: Service Performance
+    description: Continuous visibility across all of your clusters and workloads metrics.
+    url: https://docs.layer5.io/kanvas/operator/performance-testing
+    image: kanvas/operate/service-performance-gear-light.svg
+    image_dark: kanvas/operate/service-performance-gear-dark.svg
+    alt: Service Performance
+    overlay: kanvas/operate/service-performance-meter-light.svg
+    overlay_dark: kanvas/operate/service-performance-meter-dark.svg
+    variant: meter
+  - title: Log Stream
+    description: Stream and filter through the logs using keywords for multiple Kubernetes Pods simultaneously.
+    url: https://docs.layer5.io/kanvas/operator/#understanding-log-streamer
+    image: kanvas/operate/log-stream.svg
+    alt: Log Stream
+    overlay: kanvas/operate/log-stream-search.svg

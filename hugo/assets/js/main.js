@@ -17,11 +17,19 @@
     syncToggle();
   });
 
+  /* Sticky header: live adds a shadow once the page scrolls past 50px. */
+  const header = $('[data-site-header]');
+  if (header) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 50);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   /* Header mega-menu (desktop): hover or click opens, Escape/outside click/focus-out closes.
      Without JS the top-level links still work and the disclosure buttons stay hidden. */
   const menus = $$('[data-menu]');
   if (menus.length) {
-    const desktop = matchMedia('(min-width: 800px)');
+    const desktop = matchMedia('(min-width: 1101px)'); /* navigation.style.js: <= 1100px is the mobile menu */
     const setOpen = (m, open, byHover = false) => {
       const btn = $('[data-menu-toggle]', m), panel = $('[data-menu-panel]', m);
       if (!btn || !panel) return;
@@ -83,7 +91,7 @@
       setOpen(open, false);
       if (inside && btn) btn.focus();
     });
-    document.addEventListener('click', (e) => { if (!e.target.closest('[data-menu]')) closeAll(); });
+    document.addEventListener('click', (e) => { if (desktop.matches && !e.target.closest('[data-menu]')) closeAll(); });
     desktop.addEventListener('change', () => closeAll());
   }
 
@@ -91,7 +99,7 @@
   const mobileNavButton = $('[data-mobile-nav-toggle]');
   const primaryNav = $('#primary-navigation');
   if (mobileNavButton && primaryNav) {
-    const mobile = matchMedia('(max-width: 799.98px)');
+    const mobile = matchMedia('(max-width: 1100px)');
     const submenuButtons = $$('[data-mobile-submenu-toggle]', primaryNav);
     const setSubmenuOpen = (button, open) => {
       const panel = document.getElementById(button.getAttribute('aria-controls'));
@@ -146,7 +154,7 @@
 
       clearNavigationClose();
       transitionEndHandler = (event) => {
-        if (event.target !== primaryNav || event.propertyName !== 'max-height') return;
+        if (event.target !== primaryNav || event.propertyName !== 'opacity') return;
         finishNavigationClose();
       };
       primaryNav.addEventListener('transitionend', transitionEndHandler);
@@ -156,6 +164,8 @@
       mobileNavButton.hidden = !mobile.matches;
       submenuButtons.forEach((button) => { button.hidden = !mobile.matches; });
       closeSubmenus();
+      /* Live's mobile card lists every submenu expanded; desktop panels open on demand. */
+      $$('[data-menu-panel]', primaryNav).forEach((panel) => { panel.hidden = !mobile.matches; });
       setNavigationOpen(false, true);
     };
 

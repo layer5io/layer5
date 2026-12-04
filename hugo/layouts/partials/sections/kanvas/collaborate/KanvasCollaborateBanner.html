@@ -1,0 +1,19 @@
+{{- /* Gatsby src/sections/Kanvas/Kanvas-collaborate/kanvas-collaborate-banner.js. The design pieces fly in and the
+     arrows fade in when scrolled into view; rendered in that final, assembled state. */ -}}
+{{- $b := "kanvas/collaborate/banner-transitions/" -}}
+<div class="kc-banner-wrap">
+  <div class="kc-banner">
+    <div class="kc-banner__text">
+      <h1>Collaborate with the team. <br> Build solutions together </h1>
+      <h4>Designer and Operator live side-by-side, so all design work, from ideation to operation, can be found in one place.</h4>
+      <a class="cnm-btn cnm-btn--primary" href="https://kanvas.new/" target="_blank" rel="noreferrer">Start Collaborating</a>
+    </div>
+    <div class="kc-banner__transition" role="img" aria-label="A Kanvas design assembling: Ingress Gateway, Service Interface, Kubernetes Service, Pod and Prometheus Operator connected by arrows">
+      {{ partial "image.html" (dict "src" (print $b "empty-light.svg") "dark" (print $b "empty-dark.svg") "decorative" true "class" "kc-banner__canvas") }}
+      {{- range slice "service-interface" "ingress-gateway" "kubernetes" "pod" "prometheus" }}
+      <div>{{ partial "image.html" (dict "src" (printf "%s%s-partial.svg" $b .) "dark" (printf "%s%s-partial-dark.svg" $b .) "decorative" true "class" "kc-banner__piece") }}</div>
+      {{- end }}
+      {{ partial "image.html" (dict "src" (print $b "supporting-arrows.svg") "decorative" true "class" "kc-banner__piece") }}
+    </div>
+  </div>
+</div>

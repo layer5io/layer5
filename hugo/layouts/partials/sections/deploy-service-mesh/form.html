@@ -1,0 +1,48 @@
+{{- /* Questionnaire (Gatsby DeployServiceMesh #form + .additional). One <form data-marketing-form="common"> posted by
+       assets/js/main.js to /api/marketing/forms/questionnaire with {firstName, lastName, organization, email, scope,
+       message, company_website}; deploy-service-mesh.js fills `message` from the sliders and handles "Continue"
+       (the last five factors stay blurred until the contact fields are valid). Context: deploy-service-mesh.yaml. */ -}}
+{{- $base := strings.TrimSuffix "/" (site.Params.forms.marketing | default "") -}}
+{{- $id := "dsm-form" -}}
+<form class="dsm__form" id="form" data-marketing-form="common" data-endpoint="{{ with $base }}{{ . }}/api/marketing/forms/questionnaire{{ end }}" data-dsm-form novalidate>
+  <div class="g-container">
+    <div class="dsm__scale dsm__scale--form" aria-hidden="true"><p>Lightly</p><p class="dsm__scale-right">Strongly</p></div>
+    <div class="dsm__sliders">
+      {{- range first 3 .factors }}{{ partial "sections/deploy-service-mesh/slider.html" . }}{{ end }}
+    </div>
+  </div>
+  <div class="g-container">
+    <div class="dsm__additional">
+      <div class="dsm__submit" data-dsm-gate>
+        <h2>{{ .survey_title | safeHTML }}</h2>
+        <label class="sr-only" for="{{ $id }}-first">First Name</label>
+        <input class="dsm__field" id="{{ $id }}-first" name="firstName" placeholder="First Name" required autocomplete="given-name">
+        <label class="sr-only" for="{{ $id }}-last">Second Name</label>
+        <input class="dsm__field" id="{{ $id }}-last" name="lastName" placeholder="Second Name" required autocomplete="family-name">
+        <br>
+        <label class="sr-only" for="{{ $id }}-org">Organization or Company</label>
+        <input class="dsm__field" id="{{ $id }}-org" name="organization" placeholder="Organization or Company" required autocomplete="organization">
+        <label class="sr-only" for="{{ $id }}-email">Email Address</label>
+        <input class="dsm__field" id="{{ $id }}-email" name="email" type="email" placeholder="Email Address" required autocomplete="email">
+        {{- partial "marketing-honeypot.html" $id }}
+        <br>
+        <button class="g-btn g-btn--secondary dsm__continue" type="button" data-dsm-continue>Continue &rarr;</button>
+      </div>
+      <div class="dsm__locked" data-dsm-locked>
+        <div class="dsm__sliders">
+          {{- range after 3 .factors }}{{ partial "sections/deploy-service-mesh/slider.html" . }}{{ end }}
+        </div>
+        <div class="dsm__submit-btn">
+          <input type="hidden" name="scope" value="Meshery">
+          <input type="hidden" name="message" value="" data-dsm-message>
+          <button class="g-btn g-btn--secondary" type="submit">Submit &rarr;</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+<div class="dsm__done lead-form__done" tabindex="-1" hidden>
+  <h3 role="status">{{ .done }}</h3>
+  {{ partial "marketing-thanks.html" }}
+</div>

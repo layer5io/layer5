@@ -1,0 +1,28 @@
+{{- /* Gatsby src/sections/Solutions/organize-deployments.js */ -}}
+{{- $d := hugo.Data.cnm.solutions.deployments -}}
+<section class="sol-section sol-deployments">
+  <div class="sol-inner sol-stack">
+    <div class="sol-main-card">
+      <div class="sol-main-card__content">
+        <div class="sol-card__header sol-main-card__header">
+          {{ partial "image.html" (dict "src" "cnm/solutions/deploy-icon.svg" "alt" $d.title) }}
+          <h3 class="sol-main-card__title">{{ $d.title }}</h3>
+        </div>
+        <ul class="sol-main-card__list">
+          {{- range $d.points }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </div>
+      <div class="sol-main-card__image">
+        {{ partial "image.html" (dict "src" "cnm/solutions/deploy.svg" "alt" "Deployments Diagram") }}
+      </div>
+    </div>
+    <div class="sol-small-cards">
+      {{- range $d.cards }}
+      <div class="sol-small-card">
+        {{ partial "image.html" (dict "src" (printf "cnm/solutions/%s" .icon) "alt" .alt "class" "sol-small-card__icon") }}
+        <p class="sol-text">{{ .text }}</p>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>

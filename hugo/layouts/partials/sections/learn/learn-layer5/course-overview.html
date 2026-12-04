@@ -1,0 +1,70 @@
+{{- /* Course-Overview (src/sections/Learn-Layer5/Course-Overview): /learn/learning-paths/<path>/<course>/.
+     Hero in the course themeColor, overview body, table of contents (front matter `toc`, each slug resolved to the
+     first docType "Chapter" page with that chapter name, in path order), technologies, discuss and subscribe callouts.
+     "Get Started" becomes "Start Again" + "Resume" when the visitor has a bookmark (assets/js/sections/learn.js).
+     Context: the course page. */ -}}
+{{- $course := . -}}
+{{- $chapters := sort (where .RegularPagesRecursive "Params.docType" "Chapter") "File.Path" -}}
+{{- $find := dict -}}
+{{- range $chapters }}{{ if not (index $find .Params.chapter) }}{{ $find = merge $find (dict .Params.chapter .) }}{{ end }}{{ end -}}
+{{- $toc := .Params.toc | default slice -}}
+{{- $first := "#" }}{{ with index $toc 0 }}{{ with index $find . }}{{ $first = .RelPermalink }}{{ end }}{{ end -}}
+{{- $sections := slice -}}
+{{- range sort .RegularPagesRecursive "File.Path" }}{{ if eq .Params.pageType "chapter" }}{{ $sections = $sections | append .Params.section }}{{ end }}{{ end -}}
+{{- $techs := slice -}}
+{{- range $sections | uniq }}{{ with partial "sections/learn/learn-layer5/tech-image.html" (dict "course" $course "section" .) }}{{ $techs = $techs | append . }}{{ end }}{{ end -}}
+<div class="l5-learn l5-course" data-learn-course="{{ .Params.course }}">
+  <div class="l5-course__back">
+    <a href="{{ printf "/learn/learning-paths/%s/" .Params.learnpath | relURL }}">{{ partial "sections/learn/learn-layer5/icon.html" "chevron-back" }}<span>Learning Paths/Courses</span></a>
+  </div>
+  <div class="l5-course__hero" style="background-color: {{ .Params.themeColor | safeCSS }}">
+    <div class="l5-course__info">
+      <div class="l5-course__head">
+        <h1>{{ .Params.courseTitle | default .Title }}</h1>
+        <p>{{ .Description }}</p>
+      </div>
+      <div class="l5-course__meta">
+        <div class="l5-course__meta-item">{{ partial "sections/learn/learn-layer5/icon.html" "document" }} <span>{{ len $toc }} Chapters</span></div>
+      </div>
+      <a class="btn l5-course__start" href="{{ $first }}" data-learn-start>Get Started</a>
+      <a class="btn btn-primary l5-course__resume" href="{{ $first }}" data-learn-resume hidden>Resume</a>
+    </div>
+    <div class="l5-course__hero-image">
+      {{ with .Params.cardImage }}{{ partial "image.html" (dict "page" $course "src" . "decorative" true) }}{{ end }}
+    </div>
+  </div>
+  <div class="l5-course__body" id="toc">
+    <div class="l5-course__main">
+      <h2 class="l5-course__overview">Overview</h2>
+      <div class="l5-course__content">{{ .Content }}</div>
+      <h2 class="l5-course__toc-title">Table Of Contents</h2>
+      <ol class="plain">
+        {{- range $i, $slug := $toc }}{{ $ch := index $find $slug }}
+        <li><a class="l5-chapter-card" href="{{ with $ch }}{{ .RelPermalink }}{{ else }}#{{ end }}">
+          <span class="l5-chapter-card__number" aria-hidden="true">{{ add $i 1 }}</span>
+          <div class="l5-chapter-card__desc">
+            <h3>{{ with $ch }}{{ .Params.chapterTitle | default .Title }}{{ end }}</h3>
+            <p>{{ with $ch }}{{ .Description }}{{ end }}</p>
+          </div>
+        </a></li>
+        {{- end }}
+      </ol>
+    </div>
+    <aside class="l5-course__aside">
+      {{- if $techs }}
+      <div class="l5-course__techs">
+        <h2>Technologies You Can Learn</h2>
+        {{- range $techs }}
+        <div class="l5-course__tech">{{ partial "image.html" (dict "src" .src "alt" .name) }}</div>
+        {{- end }}
+      </div>
+      {{- end }}
+      {{ partial "sections/learn/learn-layer5/discuss-callout.html" . }}
+      {{ partial "sections/learn/learn-layer5/subscribe-learn-path.html" . }}
+    </aside>
+  </div>
+  <div class="l5-bookmark-note" data-learn-note role="status">
+    <p>We track your progress so you don't need to worry about the 'mesh' of remembering where you left.</p>
+    <button type="button" class="l5-bookmark-note__close" data-learn-note-close aria-label="Dismiss notification">{{ partial "sections/learn/learn-layer5/icon.html" "cancel" }}</button>
+  </div>
+</div>

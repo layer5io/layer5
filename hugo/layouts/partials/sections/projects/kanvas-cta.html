@@ -1,0 +1,16 @@
+{{- /* Kanvas CTA band (Gatsby: src/sections/Kanvas/kanvas-cta). Used by /projects/, /projects/cloud-native-performance/,
+       /projects/service-mesh-interface-conformance/. Styles: assets/css/sections/projects.css (.kanvas-cta). */ -}}
+<div class="kanvas-cta">
+  <div class="container">
+    <div class="kanvas-cta__body">
+      <div>
+        {{ partial "image.html" (dict "src" "images/projects/kanvas-cta/locator.svg" "decorative" true "class" "kanvas-cta__rotate") }}
+      </div>
+      <div class="kanvas-cta__text">
+        <h2><span>Kanvas</span> is here!</h2>
+        <p class="kanvas-cta__subtext">Discover a catalog of best practice cloud native patterns.</p>
+        {{ partial "button.html" (dict "url" "/cloud-native-management/kanvas" "text" "Try Kanvas Now!" "style" "primary" "class" "kanvas-cta__button") }}
+      </div>
+    </div>
+  </div>
+</div>

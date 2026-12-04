@@ -1,0 +1,36 @@
+# Members directory filter (src/pages/community/members.js `options`). Groups render as headings in the dropdown;
+# each option is one test against a member (src/sections/Community/Members-grid/MemberList.js):
+#   status  → front matter `status` (Active / Inactive; "all" matches everyone)
+#   role    → front matter flag set to "yes" (maintainer, meshmate, community_manager)
+#   badge   → value listed in front matter `badges`
+# Selected options are ANDed; picking a status replaces the other status. `default: true` is preselected.
+groups:
+  - label: BADGES
+    options:
+      - { value: community, label: Community, icon: community/community-green.svg }
+      - { value: writer, label: Writer, icon: writer-program/writer-program-badge.svg }
+      - { value: landscape, label: Landscape, icon: landscape/layer5_landscape_green.svg }
+      - { value: docker-extension, label: Docker Extension, icon: docker-extension/docker-extension-meshery-logo.svg }
+      - { value: image-hub, label: Image Hub, icon: image-hub/layer5-image-hub.svg }
+      - { value: docs, label: Docs, icon: docs/docs.svg }
+      - { value: meshery, label: Meshery, icon: meshery/icon-only/meshery-logo-light.svg }
+      - { value: meshery-catalog, label: Meshery Catalog, icon: meshery/meshery-catalog.svg }
+      - { value: meshery-operator, label: Meshery Operator, icon: meshery-operator/meshery-operator-dark.svg }
+      - { value: kanvas, label: Kanvas, icon: kanvas/badges/kanvas.svg }
+      - { value: sistent, label: Sistent, icon: sistent/badges/sistent-contributor.svg }
+      - { value: smp, label: Cloud Native Performance, icon: service-mesh-performance/icon/smp-dark.svg }
+      - { value: nighthawk, label: Nighthawk, icon: nighthawk/icon-only/SVG/nighthawk-logo.svg }
+      - { value: patterns, label: Cloud Native Patterns, icon: service-mesh-patterns/service-mesh-pattern.svg }
+      - { value: ui-ux, label: "UI/UX'er", icon: uiuxr/uiuxr.svg }
+      - { value: employee, label: Employee, icon: "layer5/5 icon/svg/light/5-light-no-trim.svg" }
+  - label: STATUS
+    status: true
+    options:
+      - { value: all, label: All Members }
+      - { value: active, label: Active, icon: status/active.webp, default: true }
+      - { value: inactive, label: Inactive, icon: status/inactive.webp }
+  - label: ROLE
+    options:
+      - { value: maintainers, label: Maintainers, icon: "layer5/5 icon/svg/light/5-light-no-trim.svg" }
+      - { value: meshmates, label: Meshmates, icon: meshmate/meshmate-icon.svg }
+      - { value: community_managers, label: Community Managers, icon: community/community-green.svg }

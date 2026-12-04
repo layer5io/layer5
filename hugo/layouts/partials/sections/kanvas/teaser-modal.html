@@ -1,0 +1,10 @@
+{{- /* Gatsby src/components/TeaserModal: a YouTube teaser that opens on load only when the URL has ?teaser=play.
+     A native <dialog>; assets/js/sections/kanvas.js opens it and sets the iframe src then (no request otherwise). */ -}}
+<dialog class="kanvas-teaser" data-kanvas-teaser aria-label="{{ .title | default "Kanvas Teaser" }}">
+  <button class="kanvas-teaser__close cnm-btn cnm-btn--secondary" type="button" data-kanvas-teaser-close aria-label="Close modal">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 7l10 10M7 17L17 7"/></svg>
+  </button>
+  <div class="kanvas-teaser__video">
+    <iframe data-src="https://www.youtube.com/embed/034nVaQUyME?autoplay=1&amp;vq=large" title="Kanvas Teaser" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</dialog>

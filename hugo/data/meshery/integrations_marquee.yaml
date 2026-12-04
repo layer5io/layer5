@@ -1,0 +1,32 @@
+# "Manage your Cloud Native mess" scrolling integration columns (Gatsby: src/sections/Home/Playground-home, used by
+# Meshery-mange-mesh on the getting-started page). Icons: assets/images/meshery/integrations/.
+left:
+  - { img: argo-cd-color.svg, name: Argo }
+  - { img: cert-manager-color.svg, name: Cert Manager }
+  - { img: cilium-color.svg, name: Cilium }
+  - { img: cloudevents-color.svg, name: CloudEvents }
+  - { img: containerd-color.svg, name: containerd }
+  - { img: coredns-color.svg, name: CoreDNS }
+  - { img: cri-o-color.svg, name: cri-o }
+  - { img: envoy-color.svg, name: Envoy }
+  - { img: etcd-cluster-operator-color.svg, name: etcd }
+  - { img: falco-color.svg, name: Falco }
+  - { img: fluentd-color.svg, name: Fluentd }
+  - { img: flux-color.svg, name: Flux }
+  - { img: harbor-operator-color.svg, name: Harbor }
+  - { img: helm-controller-color.svg, name: Helm }
+right:
+  - { img: istio-base-color.svg, name: Istio }
+  - { img: jaeger-color.svg, name: Jaeger }
+  - { img: keda-color.svg, name: KEDA }
+  - { img: kubegems-edge-color.svg, name: KubeEdge }
+  - { img: kubernetes-color.svg, name: Kubernetes }
+  - { img: linkerd-color.svg, name: Linkerd }
+  - { img: opa.svg, name: Open Policy Agent }
+  - { img: prometheus-color.svg, name: Prometheus }
+  - { img: rook-color.svg, name: Rook }
+  - { img: spiffe-color.svg, name: SPIFFE }
+  - { img: spire-color.svg, name: SPIRE }
+  - { img: tuf-color.svg, name: TUF }
+  - { img: tikv-operator-color.svg, name: TiKV }
+  - { img: vitess-color.svg, name: Vitess }

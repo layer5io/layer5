@@ -1,0 +1,54 @@
+# /projects/ card grid (Gatsby: src/sections/Projects/Project-grid/index.js). `class` keeps the Gatsby grid-area class.
+- title: Sistent
+  url: /projects/sistent
+  class: sistent
+  container: one
+  image: images/sistent/sistent-logo.svg
+- title: Academy
+  url: /learn/academy
+  class: academy
+  container: one
+  image: images/academy/academy.svg
+- title: Landscape
+  url: /service-mesh-landscape
+  class: one
+  container: one
+  image: images/landscape/layer5_landscape_green.svg
+- title: Meshery
+  url: /cloud-native-management/meshery
+  class: two
+  container: meshery
+  image: images/meshery/icon-only/meshery-logo-light.svg
+- title: Image Hub
+  url: /projects/image-hub
+  class: three
+  image: images/image-hub/layer5-image-hub.svg
+- title: Kanvas
+  url: /cloud-native-management/kanvas
+  class: four
+  image: images/kanvas/icon-only/kanvas-icon-color.svg
+- title: Cloud Native Performance
+  url: /projects/cloud-native-performance
+  class: five
+  image: images/service-mesh-performance/icon/smp-dark.svg
+  dark: images/service-mesh-performance/icon/smp-light.svg
+- title: NightHawk
+  alt: Nighthawk
+  url: /projects/nighthawk
+  class: six
+  container: nighthawk
+  image: images/nighthawk/icon-only/SVG/nighthawk-logo.svg
+- title: Meshery Docker Extension
+  url: /docker-extension-meshery
+  class: seven
+  container: seven
+  image: images/docker-extension/docker-extension-meshery-logo.svg
+- title: Cloud Native Patterns
+  url: /learn/service-mesh-books/service-mesh-patterns
+  class: eight
+  image: images/service-mesh-patterns/service-mesh-pattern.svg
+- title: Catalog
+  url: /cloud-native-management/catalog
+  class: ten
+  container: nighthawk
+  image: images/catalog-icon/catalog.svg

@@ -1,0 +1,51 @@
+# /resources hub filters (src/sections/Resources/Resources-grid/options.js). `field` is the front matter key the
+# option matches; `label` is what the checkbox shows. An option only gets a checkbox when at least one hub document has
+# that value, like the Gatsby group counts.
+- category: Type
+  id: type
+  field: content_type
+  options:
+    - { value: Article }
+    - { value: Blog }
+    - { value: News }
+    - { value: Workshop }
+    - { value: Recorded Webinar }
+    - { value: Event }
+    - { value: Tutorial }
+    - { value: Case Study }
+    - { value: Infographic }
+    - { value: Guide }
+    - { value: FAQ }
+    - { value: Interview }
+    - { value: Comparison }
+- category: Product
+  id: product
+  field: product
+  options:
+    - { value: Meshery }
+    - { value: Kanvas }
+    - { value: Docker Extension }
+    - { value: Service Mesh Performance, label: SMP }
+    - { value: Service Mesh Landscape }
+    - { value: Nighthawk }
+- category: Technology
+  id: tech
+  field: technology
+  options:
+    - { value: API }
+    - { value: Cloud }
+    - { value: Docker }
+    - { value: JWT }
+    - { value: Kubernetes }
+    - { value: WebAssembly }
+- category: Service Mesh
+  id: mesh
+  field: mesh
+  options:
+    - { value: Consul }
+    - { value: Linkerd }
+    - { value: Istio }
+    - { value: Open Service Mesh }
+    - { value: Kuma }
+    - { value: Network Service Mesh }
+    - { value: Traefik Mesh }

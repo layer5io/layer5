@@ -1,0 +1,21 @@
+{{- /* Gatsby src/sections/Comments/index.js "Use comments to streamline design reviews" + components/FeatureUseCard. */ -}}
+<div class="cnm-container">
+  <div class="pr-use">
+    <div>
+      <h2 class="pr-use__heading">Use <span class="pr-use__highlight">comments</span> to streamline design reviews</h2>
+    </div>
+    <div class="pr-use__cards">
+      {{- range . }}
+      <div class="cnm-col cnm-col--sm-12 cnm-col--md-6 cnm-col--lg-4">
+        <div class="pr-card">
+          <div class="pr-card__image">{{ partial "image.html" (dict "src" .image "alt" .heading "sizes" "(min-width: 992px) 360px, 100vw") }}</div>
+          <div class="pr-card__info">
+            <p class="pr-card__title">{{ .heading }}</p>
+            <span class="pr-card__desc">{{ .subtitle }}</span>
+          </div>
+        </div>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+# /cloud-native-management/kanvas/design/ (Gatsby src/sections/Kanvas/Kanvas-design). Copy kept verbatim from live.
+# carousel: kanvas-design-features-carousel.js (desktop pop-out cards, > 767px).
+# swiper: Kanvas_Mobile_swiper/KanvasMobileSwiper.js (≤ 767px). Images are under assets/images/.
+carousel:
+  - title: Confidently make changes to your infrastructure
+    image: kanvas/design/drag-drop-components.gif
+    description: Kanvas automatically catalogs and provides insight into all of your services, datastores and the connections between them, allowing teams to deeply understand application architecture.
+  - title: Visualize and automate infrastructure understanding
+    image: kanvas/design/merge-design.gif
+    description: Kanvaselps automate infrastructure understanding from the architecture to a single PR so your team can ship, refactor and onboard to legacy or existing applications faster.
+  - title: Make working across services as easy as working across files
+    image: kanvas/design/connect-components.gif
+    description: Get automatic visibility into how your services interact in your application so you can confidently change, update or migrate to microservices.
+  - title: Stop finger-pointing
+    image: kanvas/design/share-design.gif
+    description: Share your designs publically or in private to collaborate with others in real-time.
+swiper:
+  - title: Confidently make changes to your infrastructure
+    image: kanvas/design/drag-drop-components.gif
+    description: Kanvas automatically catalogs and provides insight into all of your services, datastores and the connections between them, allowing teams to deeply understand application architecture.
+    gradient: one
+  - title: Understand your infrastructure with visualization and automation
+    image: kanvas/design/merge-design.gif
+    description: Kanvaselps your team automate infrastructure understanding from the architecture to a single PR so your team can ship, refactor and onboard to legacy or existing applications faster.
+    gradient: two
+  - title: Make working across services as easy as working across files
+    image: kanvas/design/connect-components.gif
+    description: Get automatic visibility into how your services interact in your application so you can confidently change, update or migrate to microservices.
+    gradient: three
+  - title: Stop finger-pointing
+    image: kanvas/design/share-design.gif
+    description: Share your designs publically or in private to collaborate with others in real-time.
+    gradient: four

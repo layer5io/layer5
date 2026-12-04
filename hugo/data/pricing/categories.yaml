@@ -1,0 +1,14 @@
+# Feature comparison table groups, in display order (Gatsby generateDetails.js).
+# `name` matches the `category` field in features.json; icons live in assets/images/pricing/icons/.
+- { name: Configuration Management, icon: configuration.svg }
+- { name: Lifecycle Management, icon: lifecycle.svg }
+- { name: Kanvas, icon: kanvas-icon.svg }
+- { name: Performance Management, icon: perf.svg }
+- { name: Collaboration, icon: collaboration.svg }
+- { name: Identity & Access Management, icon: identity.svg }
+- { name: Workspaces, icon: spaces.svg }
+- { name: Catalog, icon: catalog.svg }
+- { name: Security, icon: security.svg }
+- { name: Managed Service Provider, icon: support.svg }
+- { name: Support and Deployment, icon: support.svg }
+- { name: Academy, icon: academy.svg }

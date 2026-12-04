@@ -1,0 +1,19 @@
+{{- /* Gatsby: src/components/Academy/Features-Section/AcademyFeaturesCarousel.js + components/PopOutCardCarousel.
+     Desktop (≥768px) pop-out card stack. Static first state: card 0 open, the others stacked behind it.
+     Phase 4 hook: data-island="academy-features" (cards rotate on click). */ -}}
+<section class="ac-features" data-island="academy-features">
+  <div class="ac-features__left"><h2>{{ .heading }}</h2></div>
+  <div class="ac-features__right">
+    {{- range $i, $c := .items }}
+    <div class="ac-popout ac-popout--{{ $i }}{{ if eq $i 0 }} is-active{{ end }}" data-index="{{ $i }}">
+      <div class="ac-popout__text">
+        <h3>{{ $c.title }}</h3>
+        <p>{{ $c.description }}</p>
+      </div>
+      <div class="ac-popout__img">
+        {{ partial "image.html" (dict "src" $c.img "alt" $c.title "sizes" "(max-width: 1200px) 300px, 520px") }}
+      </div>
+    </div>
+    {{- end }}
+  </div>
+</section>

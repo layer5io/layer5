@@ -1,0 +1,14 @@
+{{- /* Gatsby src/sections/FeatureHero (heading, sub heading, CTA, whiteboard image). The scroll-linked rotateX tilt
+     of the image is a Phase 4 nicety; the image renders in its resting state. */ -}}
+<div class="pr-hero">
+  <div class="cnm-container pr-hero__container">
+    <div class="pr-hero__title">
+      <h1 class="pr-hero__heading">{{ .heading }}</h1>
+      <p class="pr-hero__text">{{ .sub_heading }}</p>
+      <a class="cnm-btn cnm-btn--primary" href="{{ .cta_url }}" target="_blank" rel="noreferrer">{{ .cta_title }}</a>
+    </div>
+    <div class="pr-hero__image">
+      {{ partial "image.html" (dict "src" .image "alt" "Kanvas canvas with a comment thread open beside the design" "eager" true) }}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,336 @@
+/* home-base.css: shared base for the P3-11 hand-written marketing pages (home, /products, /solutions/*,
+   /docker-extension-meshery, /deploy-service-mesh). Each page lists `styles: [home-base]` (the home page via
+   content/_index.md). It reproduces the Gatsby global styles (src/sections/app.style.js), the theme pairs from
+   src/theme/app/themeStyles.js that have no site-wide token, and the reusecore Layout, SectionTitle and Button,
+   so the ported sections keep the live site's spacing and typography. Wrap a page in <div class="g-page">. */
+
+/* The Gatsby pages have no <main> padding: every section sets its own. */
+main:has(> .g-page) { padding: 0; }
+
+.g-page {
+  --g-primary: #3c494f;           /* primaryColor */
+  --g-secondary: #00b39f;         /* secondaryColor */
+  --g-keppel: #00d3a9;            /* keppelColor / caribbeanGreenColor */
+  --g-highlight: #ebc017;         /* highlightColor / saffronColor */
+  --g-highlight-light: #ead07d;   /* highlightLightColor */
+  --g-text: #000000;              /* text */
+  --g-body: #ffffff;              /* body */
+  --g-tertiary: #1e2117;          /* tertiaryColor (headings) */
+  --g-white-black: #000000;       /* whiteToBlack */
+  --g-link: #00b39f;              /* linkColor */
+  --g-shadow-btn: rgb(0 0 0 / 0.4);         /* whiteFourToBlackFour */
+  --g-shadow-btn-active: rgb(255 255 255 / 0.4); /* blackFourToWhiteFour */
+  --g-grey-eee: #eeeeee;          /* grey232323ToGreyEEEEEE */
+  --g-surface: #ffffff;           /* grey212121ToWhite */
+  --g-invert: none;               /* invertColor (logos) */
+  font-size: 1.125rem;
+  line-height: 28px;
+  color: var(--g-text);
+  overflow-x: clip;
+}
+[data-theme="dark"] .g-page {
+  --g-primary: #ffffff;
+  --g-text: #ffffff;
+  --g-body: #121212;
+  --g-tertiary: #ffffff;
+  --g-white-black: #ffffff;
+  --g-link: #00d3a9;
+  --g-shadow-btn: rgb(255 255 255 / 0.4);
+  --g-shadow-btn-active: rgb(0 0 0 / 0.4);
+  --g-grey-eee: #232323;
+  --g-surface: #212121;
+  --g-invert: invert(100%);
+}
+@media (max-width: 62rem) { .g-page { font-size: 1rem; } }
+
+:where(.g-page) :is(h1, h2, h3, h4, h5, h6) {
+  font-family: "Qanelas Soft", sans-serif;
+  color: var(--g-tertiary);
+  margin: 0;
+  line-height: normal;
+  letter-spacing: normal;
+  transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:where(.g-page) p { margin: 0 0 1rem; font-size: 1.125rem; font-weight: 400; }
+@media (max-width: 62rem) { :where(.g-page) p { font-size: 1rem; } }
+:where(.g-page) a { color: var(--g-link); text-decoration: none; }
+:where(.g-page) a:hover { color: var(--g-primary); text-decoration: none; }
+:where(.g-page) img { display: inline-block; }
+:where(.g-page) section { position: relative; }
+
+/* Specificity: element rules use :where(.g-page) (0,0,1), so they beat main.css only by load order; the reusecore
+   classes are single classes (0,1,0). Page stylesheets may load before this file (the section name comes first in
+   head.html), so a page rule that overrides one of these classes uses two classes, e.g. `.home-cnm .g-btn`. */
+
+/* reusecore/Layout/Container */
+.g-container { width: 100%; padding-inline: 15px; margin-inline: auto; }
+@media (min-width: 768px) { .g-container { max-width: 720px; } }
+@media (min-width: 992px) { .g-container { max-width: 960px; } }
+@media (min-width: 1200px) { .g-container { max-width: 1170px; } }
+.g-container--fluid { max-width: 100% !important; }
+
+/* reusecore/Layout/Row ($Vcenter, $Hcenter) */
+.g-row { display: flex; margin-inline: -15px; }
+@media (max-width: 760px) { .g-row { flex-wrap: wrap; } }
+.g-row--vcenter { align-items: center; }
+.g-row--hcenter { justify-content: center; }
+
+/* reusecore/Layout/Col: .g-col plus .g-col--{xs,sm,md,lg,xl}-N (Gatsby $xs/$sm/$md/$lg/$xl). */
+.g-col { position: relative; width: 100%; padding-inline: 15px; }
+@media (min-width: 315px) {
+  .g-col--xs-1 { flex: 0 0 8.333333%; max-width: 8.333333%; }
+  .g-col--xs-2 { flex: 0 0 16.666667%; max-width: 16.666667%; }
+  .g-col--xs-3 { flex: 0 0 25%; max-width: 25%; }
+  .g-col--xs-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+  .g-col--xs-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
+  .g-col--xs-6 { flex: 0 0 50%; max-width: 50%; }
+  .g-col--xs-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+  .g-col--xs-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+  .g-col--xs-9 { flex: 0 0 75%; max-width: 75%; }
+  .g-col--xs-10 { flex: 0 0 83.333333%; max-width: 83.333333%; }
+  .g-col--xs-11 { flex: 0 0 91.666667%; max-width: 91.666667%; }
+  .g-col--xs-12 { flex: 0 0 100%; max-width: 100%; }
+}
+@media (min-width: 576px) {
+  .g-col--sm-1 { flex: 0 0 8.333333%; max-width: 8.333333%; }
+  .g-col--sm-2 { flex: 0 0 16.666667%; max-width: 16.666667%; }
+  .g-col--sm-3 { flex: 0 0 25%; max-width: 25%; }
+  .g-col--sm-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+  .g-col--sm-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
+  .g-col--sm-6 { flex: 0 0 50%; max-width: 50%; }
+  .g-col--sm-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+  .g-col--sm-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+  .g-col--sm-9 { flex: 0 0 75%; max-width: 75%; }
+  .g-col--sm-10 { flex: 0 0 83.333333%; max-width: 83.333333%; }
+  .g-col--sm-11 { flex: 0 0 91.666667%; max-width: 91.666667%; }
+  .g-col--sm-12 { flex: 0 0 100%; max-width: 100%; }
+}
+@media (min-width: 768px) {
+  .g-col--md-1 { flex: 0 0 8.333333%; max-width: 8.333333%; }
+  .g-col--md-2 { flex: 0 0 16.666667%; max-width: 16.666667%; }
+  .g-col--md-3 { flex: 0 0 25%; max-width: 25%; }
+  .g-col--md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+  .g-col--md-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
+  .g-col--md-6 { flex: 0 0 50%; max-width: 50%; }
+  .g-col--md-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+  .g-col--md-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+  .g-col--md-9 { flex: 0 0 75%; max-width: 75%; }
+  .g-col--md-10 { flex: 0 0 83.333333%; max-width: 83.333333%; }
+  .g-col--md-11 { flex: 0 0 91.666667%; max-width: 91.666667%; }
+  .g-col--md-12 { flex: 0 0 100%; max-width: 100%; }
+}
+@media (min-width: 992px) {
+  .g-col--lg-1 { flex: 0 0 8.333333%; max-width: 8.333333%; }
+  .g-col--lg-2 { flex: 0 0 16.666667%; max-width: 16.666667%; }
+  .g-col--lg-3 { flex: 0 0 25%; max-width: 25%; }
+  .g-col--lg-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+  .g-col--lg-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
+  .g-col--lg-6 { flex: 0 0 50%; max-width: 50%; }
+  .g-col--lg-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+  .g-col--lg-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+  .g-col--lg-9 { flex: 0 0 75%; max-width: 75%; }
+  .g-col--lg-10 { flex: 0 0 83.333333%; max-width: 83.333333%; }
+  .g-col--lg-11 { flex: 0 0 91.666667%; max-width: 91.666667%; }
+  .g-col--lg-12 { flex: 0 0 100%; max-width: 100%; }
+}
+@media (min-width: 1200px) {
+  .g-col--xl-1 { flex: 0 0 8.333333%; max-width: 8.333333%; }
+  .g-col--xl-2 { flex: 0 0 16.666667%; max-width: 16.666667%; }
+  .g-col--xl-3 { flex: 0 0 25%; max-width: 25%; }
+  .g-col--xl-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+  .g-col--xl-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
+  .g-col--xl-6 { flex: 0 0 50%; max-width: 50%; }
+  .g-col--xl-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+  .g-col--xl-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+  .g-col--xl-9 { flex: 0 0 75%; max-width: 75%; }
+  .g-col--xl-10 { flex: 0 0 83.333333%; max-width: 83.333333%; }
+  .g-col--xl-11 { flex: 0 0 91.666667%; max-width: 91.666667%; }
+  .g-col--xl-12 { flex: 0 0 100%; max-width: 100%; }
+}
+
+/* reusecore/SectionTitle */
+.g-title { margin-inline: auto; width: 40%; text-align: center; }
+.g-title--left { text-align: left; }
+.g-title--right { text-align: right; }
+.g-title h4 { font-size: 20px; font-weight: 500; color: #000000; margin: 0 0 16px; }
+.g-title h2 { font-size: 40px; font-weight: 300; line-height: 50px; color: var(--g-white-black); margin: 0 0 75px; }
+.g-title h2 span { font-weight: 600; color: #3c494f; }
+@media only screen and (max-width: 912px) {
+  .g-title { width: 100% !important; }
+  .g-title h2 { font-size: 24px; line-height: 35px; }
+}
+
+/* reusecore/Button: <a class="g-btn g-btn--primary"> (Gatsby wraps a <button> in the link; one element here). */
+.g-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 28px;
+  text-decoration: none;
+  text-transform: capitalize;
+  border: 0;
+  min-width: 170px;
+  padding: 14px;
+  border-radius: 5px;
+  transition: 450ms all;
+  position: relative;
+  color: #ffffff;
+  background-color: #00b39f;
+}
+.g-btn:hover { color: #ffffff; background: var(--color-active); box-shadow: 0 2px 10px var(--g-shadow-btn); text-decoration: none; }
+.g-btn:active { box-shadow: 0 2px 10px var(--g-shadow-btn-active); transform: scale(0.98); }
+.g-btn:focus-visible { outline: 3px solid var(--g-secondary); outline-offset: 3px; }
+.g-btn .icon-left { margin-right: 8px; flex: none; }
+.g-btn .icon-right { margin-left: 8px; flex: none; }
+.g-btn--primary { color: #000000; background: var(--g-highlight); }
+.g-btn--primary:hover { color: #000000; background: var(--g-highlight); box-shadow: 0 2px 10px var(--g-shadow-btn); }
+.g-btn--secondary { color: #ffffff; background: var(--g-secondary); }
+.g-btn--secondary:hover { color: #ffffff; background: var(--g-keppel); }
+.g-btn--outlined { background: transparent; border: 2px solid var(--g-white-black); color: var(--g-white-black); }
+.g-btn--outlined:hover { background: transparent; color: var(--g-white-black); }
+
+/* reusecore/VintageBox: dotted decoration (images/home/vintage-1.svg) behind a button group. */
+.g-vintage { display: inline-block; position: relative; }
+.g-vintage__dots { position: absolute; bottom: -30px; right: -45px; width: 140px; height: 56px; pointer-events: none; }
+@media screen and (max-width: 450px) and (min-width: 402px) { .g-vintage__dots { right: -10px; } }
+@media screen and (max-width: 402px) { .g-vintage__dots { display: none !important; } }
+
+/* Static first state of a play-on-click video (Phase 4 island: data-island="video"). */
+.g-video { position: relative; display: block; cursor: pointer; }
+.g-video__play { position: absolute; top: 50%; left: 50%; width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; border-radius: 50%; transition: box-shadow .3s; }
+.g-video:hover .g-video__play, .g-video:focus-visible .g-video__play { box-shadow: 0 0 16px 3px #00b39f; }
+
+/* Scroll reveal: assets/js/sections/home-base.js toggles .fade-in on [data-reveal] (IntersectionObserver).
+   Elements start hidden only when scripting is enabled, so the page is complete without JS. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not(.fade-in) { opacity: 0; }
+}
+
+
+/* Shared sections (partials/sections/home/{partners,case-study-banner,subscribe}.html), used by home and the
+   solutions pages. */
+.g-page {
+  --home-partners-title: #4c4a4a;        /* grey737373ToGrey4C4A4A */
+  --home-subscribe-bg: #fafafa;          /* grey1D1D1DToGreyFAFAFA */
+  --home-cs-side-left: #fff;             /* bannerGradientBackgroundToWhite */
+  --home-cs-side-right: #fff;            /* bannerGradientBackground2ToWhite */
+  --home-cs-border: linear-gradient(to right bottom, #00b39f, #fff 110%);
+  --home-cs-border-hover: linear-gradient(to left top, #00b39f, #fff 120%);
+  --home-cs-desc: linear-gradient(122.25deg, #00b39f 26.92%, #195e4a 46.51%, #1f787d 74.85%);
+  --home-cs-ribbon: rgb(235, 192, 23);
+}
+[data-theme="dark"] .g-page {
+  --home-partners-title: #737373;
+  --home-subscribe-bg: #1d1d1d;
+  --home-cs-side-left: linear-gradient(90.01deg, rgba(0, 179, 159, 0.54) 0.53%, rgba(71, 126, 150, 0.26) 51.1%, rgba(18, 18, 18, 0.16) 99.99%);
+  --home-cs-side-right: linear-gradient(90.01deg, rgba(18, 18, 18, 0.16) 0.01%, rgba(71, 126, 150, 0.26) 49.9%, rgba(0, 179, 159, 0.54) 99.47%);
+  --home-cs-border: linear-gradient(to right top, #00b39f, #121212 80%);
+  --home-cs-border-hover: linear-gradient(to left top, #00b39f, #121212 100%);
+  --home-cs-desc: #121212;
+  --home-cs-ribbon: linear-gradient(#00d3a9 0%, #00b39f 100%);
+}
+
+/* ==========================================================================
+   Partners (src/sections/Home/Partners-home)
+   ========================================================================== */
+.home-partners { padding: 2rem 0; margin: 0 0 5rem; overflow: hidden; }
+.home-partners .home-partners__title { width: 75%; }
+.home-partners .home-partners__title h2 {
+  font-size: 20px; font-weight: 500; line-height: normal; margin: .5rem 0 16px; color: var(--home-partners-title); text-align: center;
+  transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.home-partners__slider { display: flex; flex-wrap: nowrap; justify-content: flex-start; }
+.home-partners__card { flex: none; }
+.home-partners__inner { padding: 5px; margin: 0; filter: var(--g-invert); display: flex; transition: all .2s ease-in-out; height: 110px; }
+.home-partners .home-partners__img {
+  width: 2rem; min-width: 7rem; max-width: 100%; height: auto; max-height: 100px; margin: 0 1.5rem; opacity: .7;
+}
+.home-partners__card[href]:hover .home-partners__img { opacity: 1; }
+.home-partners__card[href*="VMware"]:hover .home-partners__img { filter: brightness(10%); }
+@media (max-width: 1399px) {
+  /* Static first state of the carousel: initialSlide 1, so the first logo moves to the end. */
+  .home-partners__card:first-child { order: 1; }
+}
+@media (min-width: 1400px) {
+  .home-partners__slider { justify-content: center; }
+  .home-partners__card { flex: 0 1 auto; flex-shrink: 3; }
+}
+@media (max-width: 800px) { .home-partners .home-partners__img { min-width: 5.5rem; } }
+@media only screen and (max-width: 575px) { .home-partners { margin: 2rem auto; } }
+
+/* ==========================================================================
+   Case study banner (src/components/Case-study-banner, caseStudy="hpe")
+   ========================================================================== */
+.g-page .case-study-banner { display: block; text-decoration: none; }
+.case-study-banner__large { display: flex; max-width: 100%; overflow: hidden; margin: 5% 0; }
+.case-study-banner__side {
+  display: flex; flex: 0 0 20%; text-align: center; justify-content: center; align-items: center; padding: 3%;
+  border: 2px solid transparent; border-image: var(--home-cs-border); border-image-slice: 1; transition: border .4s ease-in-out;
+  transform: skewX(-25deg);
+}
+.case-study-banner__side--left { background: var(--home-cs-side-left); transform-origin: top right; }
+.case-study-banner__side--right { background: var(--home-cs-side-right); transform-origin: bottom left; }
+.case-study-banner__side > img { transition: transform .4s ease; transform: skewX(25deg); width: auto; height: 85px; max-width: 60%; object-fit: contain; }
+.case-study-banner__side--right > img { max-width: 75%; }
+.case-study-banner__large:hover .case-study-banner__side { border-image: var(--home-cs-border-hover); border-image-slice: 1; }
+.case-study-banner__large:hover .case-study-banner__side > img { transform: skewX(25deg) scale(1.4); }
+.case-study-banner__desc {
+  display: flex; background: var(--home-cs-desc); flex: 0 0 60%; text-align: center; border: 2px solid #00b39f;
+  transition: border .4s ease-in-out; justify-content: center; align-items: center; transform: skewX(-25deg); position: relative;
+}
+.case-study-banner__desc > * { transform: skewX(25deg); }
+.g-page .case-study-banner__desc h2 { text-align: center; width: 85%; color: #fff; padding: 0 4rem 0 2rem; margin: 0; line-height: 1.35; font-size: 1.65rem; }
+.case-study-banner__ribbon { display: flex; align-items: center; position: absolute; right: -3px; top: -5px; z-index: 1; overflow: hidden; width: 120px; height: 120px; text-align: right; }
+.case-study-banner__ribbon span {
+  padding-left: 1.75rem; font-size: 13px; font-weight: bold; color: var(--g-white-black); text-transform: uppercase; text-align: center;
+  line-height: 20px; transform: rotate(45deg); width: 150px; display: block; background: var(--home-cs-ribbon);
+  box-shadow: 0 3px 10px -5px #000; position: absolute; top: 20px; right: -19px;
+}
+.case-study-banner__ribbon span::before, .case-study-banner__ribbon span::after { content: ""; position: absolute; top: 100%; z-index: -1; border: 3px solid transparent; border-top-color: #00b39f; }
+.case-study-banner__ribbon span::before { left: 0; border-left-color: #00b39f; }
+.case-study-banner__ribbon span::after { right: 0; border-right-color: #00b39f; }
+.case-study-banner__small { display: none; text-align: center; align-items: center; justify-content: center; flex-direction: column; margin: 1.5rem 0; }
+.case-study-banner__small-desc { width: 80%; }
+.g-page .case-study-banner__small-desc h2 { font-size: 1.15rem; margin-bottom: .75rem; }
+.case-study-banner__graphic { margin-top: 5%; width: 80%; border: 1px solid #fff; }
+.case-study-banner__graphic img { width: 100%; height: auto; display: block; }
+@media screen and (max-width: 1200px) { .g-page .case-study-banner__desc h2 { font-size: 1.45rem; } }
+@media screen and (max-width: 800px) { .g-page .case-study-banner__desc h2 { font-size: 1.25rem; padding: 0 2.5rem 0 1rem; } }
+@media screen and (max-width: 600px) {
+  .case-study-banner__large { display: none; }
+  .case-study-banner__small { display: flex; }
+}
+
+/* ==========================================================================
+   Subscribe (src/sections/subscribe/subscribe.js)
+   ========================================================================== */
+.home-subscribe { background-color: var(--home-subscribe-bg); padding: 3.125rem .625rem; overflow: hidden; min-height: 200px; position: relative; width: 100%; transition: .8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.home-subscribe .home-subscribe__title h2 { font-weight: 600; font-size: 1.875rem; line-height: 50px; margin: 1.25rem 0; color: var(--g-text); }
+.home-subscribe .home-subscribe__title h2 span { color: var(--g-primary); font-weight: 600; }
+.home-subscribe #mce-EMAIL {
+  display: block; padding: .9375rem; width: 90%; height: 3rem; font-family: "Qanelas Soft", sans-serif; font-size: 1rem;
+  border-radius: 5px; box-shadow: none; transition: 450ms all; border: 1px solid #000; margin: 1.5625rem; background: #fff; color: #000;
+}
+.home-subscribe #mce-EMAIL:hover, .home-subscribe #mce-EMAIL:focus { border-color: var(--g-secondary); }
+.home-subscribe #mc-embedded-subscribe { margin: 1.5625rem .3125rem 0; background: linear-gradient(123deg, #00b39f 60%, #00b39f 100%); }
+.home-subscribe #mc-embedded-subscribe:hover { box-shadow: var(--g-shadow-btn) 0 2px 10px; }
+.home-subscribe .form-status { flex-basis: 100%; margin: .5rem 15px 0; font-size: 1rem; }
+.home-subscribe .form-status:empty { display: none; }
+@media only screen and (max-width: 1050px) { .home-subscribe__email-cont { justify-content: center; } }
+@media only screen and (max-width: 912px) {
+  .home-subscribe form { padding: 0 1.875rem; }
+  .home-subscribe .home-subscribe__title h2 { font-size: 1.75rem; line-height: 35px; margin: 1.5625rem 0; }
+  .home-subscribe #mce-EMAIL { height: 3.125rem; }
+}
+@media only screen and (max-width: 568px) { .home-subscribe #mce-EMAIL { margin-bottom: 30px; } }
+@media only screen and (min-width: 768px) and (max-width: 800px) {
+  .home-subscribe #mce-EMAIL { margin: 1.5625rem 0; width: 100%; }
+  .home-subscribe__email-cont { align-items: center; }
+  .home-subscribe #mc-embedded-subscribe { margin: 0 .3125rem; }
+  .home-subscribe__email-cont > div { padding: 0; width: 50%; }
+}
+@media only screen and (max-width: 500px) { .home-subscribe #mce-EMAIL { margin: 1.5625rem 0; width: 100%; } }
+

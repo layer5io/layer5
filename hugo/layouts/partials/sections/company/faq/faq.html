@@ -1,0 +1,76 @@
+{{- /* Grouped FAQ accordion with category/subcategory filters (Gatsby sections/General/Faq/index.js).
+     Groups keep the data order; a subcategory heading shows only when a category has more than one. */ -}}
+{{- $faqs := hugo.Data.faq -}}
+{{- $cats := slice -}}
+{{- range $faqs }}{{ if not (in $cats .category) }}{{ $cats = $cats | append .category }}{{ end }}{{ end -}}
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq__head">
+      <h1>Frequently Asked Questions</h1>
+      <div class="faq__controls">
+        {{ partial "button.html" (dict "text" "Show Filters" "style" "primary" "class" "faq__toggle" "aria_label" "Show filters") }}
+        {{ partial "button.html" (dict "text" "Reset Filters" "style" "secondary" "class" "faq__reset") }}
+      </div>
+      <div class="faq__filters" id="faq-filters" hidden>
+        <fieldset>
+          <legend class="faq__filter-title">Filter by Category</legend>
+          <div class="faq__options">
+            {{- range sort $cats }}
+            <label class="faq__option"><input type="checkbox" name="category" value="{{ . }}"> {{ . }}</label>
+            {{- end }}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="faq__filter-title">Filter by Subcategory</legend>
+          <div class="faq__options" data-faq-subcategories></div>
+          <p class="faq__filter-message" data-faq-sub-message>Please select a category first to see relevant subcategories.</p>
+        </fieldset>
+      </div>
+      <div class="faq__summary" aria-live="polite"><p data-faq-count>Showing {{ len $faqs }} FAQs</p></div>
+    </div>
+
+    <div class="faq__list">
+      {{- range $cat := $cats }}
+      {{- $items := where $faqs "category" $cat -}}
+      {{- $subs := slice -}}
+      {{- range $items }}{{ $s := .subcategory | default "General" }}{{ if not (in $subs $s) }}{{ $subs = $subs | append $s }}{{ end }}{{ end }}
+      <div class="faq__category" data-category="{{ $cat }}">
+        <h2 class="faq__category-name">{{ $cat }}</h2>
+        {{- range $sub := $subs }}
+        <div class="faq__subcategory" data-subcategory="{{ $sub }}">
+          {{- if gt (len $subs) 1 }}<h3 class="faq__subcategory-name">{{ $sub }}</h3>{{ end }}
+          {{- range $f := $items }}{{ if eq ($f.subcategory | default "General") $sub }}
+          <details class="faq__item" name="faq">
+            <summary>
+              <span class="faq__question">{{ .question }}</span>
+              <svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M256 294.1L383 167c9.4-9.4 24.6-9.4 33.9 0s9.3 24.6 0 34L273 345c-9.1 9.1-23.7 9.3-33.1.7L95 201.1c-4.7-4.7-7-10.9-7-17s2.3-12.3 7-17c9.4-9.4 24.6-9.4 33.9 0l127.1 127z"/></svg>
+            </summary>
+            <div class="faq__answer">
+              {{- if .answer }}
+              <ul>
+                {{- range .answer }}
+                <li><p>{{ . }}</p></li>
+                {{- end }}
+              </ul>
+              {{- else }}<br>{{ end }}
+              {{- with .link }}
+              <div class="faq__button">{{ partial "button.html" (dict "url" . "text" $f.linktext "style" "primary") }}</div>
+              {{- end }}
+            </div>
+          </details>
+          {{- end }}{{ end }}
+        </div>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    <div class="faq__empty" hidden>
+      <h3>No FAQs match the selected filters</h3>
+    </div>
+
+    <div class="faq__ask">
+      <h2>Didn't find an answer to your question?</h2>
+      {{ partial "button.html" (dict "url" "/company/contact" "text" "Just Ask" "style" "default") }}
+    </div>
+  </div>
+</section>

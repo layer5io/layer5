@@ -1,0 +1,13 @@
+{{- /* Gatsby src/sections/Solutions/solutions-issues.js */ -}}
+<section class="sol-section sol-issues">
+  <div class="sol-inner">
+    <h2 class="sol-h2">The issues</h2>
+    <div class="sol-issues__cols">
+      {{- range hugo.Data.cnm.solutions.issues }}
+      <div class="sol-issues__col">
+        {{- range . }}<p class="sol-text">{{ . }}</p>{{ end }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>

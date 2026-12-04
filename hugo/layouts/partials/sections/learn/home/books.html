@@ -1,0 +1,27 @@
+{{- /* Gatsby: src/sections/Learn/LearnPage-Sections/books.js — first published books by date (ascending). */ -}}
+{{- $d := .data -}}
+{{- $books := (where site.RegularPages "Section" "service-mesh-books").ByDate | first ($d.limit | default 2) -}}
+<section class="lh-books">
+  <div class="lh-container">
+    <h2 class="lh-books__heading">{{ $d.heading }}</h2>
+    <div class="lh-books__list">
+      {{- range $books }}
+      <div class="lh-books__card">
+        <a class="lh-books__link" href="{{ .RelPermalink }}">
+          <div class="lh-books__image">
+            {{ partial "image-thumbnail.html" (dict "page" . "alt" .Title "sizes" "18rem") }}
+          </div>
+          <div class="lh-books__details">
+            <h3>{{ .Title }}</h3>
+            <p>{{ .Params.abstract }}</p>
+          </div>
+          <span class="lh-books__arrow" aria-hidden="true">{{ partial "sections/learn/home/icon-arrow.html" "fa" }}</span>
+        </a>
+      </div>
+      {{- end }}
+    </div>
+    <div class="lh-center lh-books__more">
+      {{ partial "button.html" (dict "url" $d.button.url "text" $d.button.text "style" "primary") }}
+    </div>
+  </div>
+</section>

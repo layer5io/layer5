@@ -1,0 +1,59 @@
+{{- /* Gatsby sections/Pricing/review-slider.js (react-slick, autoplay) with reusecore/Blockquote/Blockquote-image cards.
+     Static first state: the track starts at the first slide; 3 slides show above 1024px, 2 above 800px, else 1.
+     Autoplay / sliding is the Phase 4 island "pricing-reviews". Data: data/pricing/reviews.yaml. */ -}}
+<section class="pricing-reviews" aria-labelledby="pricing-reviews-title">
+  <h2 id="pricing-reviews-title">{{ .Params.reviews_title }}</h2>
+  <div class="pricing-reviews__viewport" data-island="pricing-reviews">
+    <ul class="pricing-reviews__track">
+      {{- range hugo.Data.pricing.reviews }}
+      {{- $img := partial "image.html" (dict "src" (printf "pricing/reviews/%s" .image) "alt" .person "sizes" "90px") }}
+      <li class="pricing-reviews__slide">
+        <div class="bq-section">
+          <div class="type-one-wrapper">
+          {{- if eq .type 1 }}
+            <div class="type-one-quote">
+              <div class="type-one-quote-userpic">{{ $img }}</div>
+              <div class="type-one-quote-qmark" aria-hidden="true">&#10077;</div>
+              <div class="type-one-quote-pattern"></div>
+              <div class="type-one-quote-base">
+                <blockquote class="type-one-text">{{ .quote }}</blockquote>
+                <div class="type-one-quote-meta">
+                  <div class="type-one-author"><cite>{{ .person }}</cite></div>
+                  <div class="type-one-source">{{ .title }}</div>
+                </div>
+              </div>
+            </div>
+          {{- else if eq .type 2 }}
+            <div class="type-two-quote">
+              <div class="type-two-quote-pattern"><div class="type-two-quote-qmark" aria-hidden="true">&#10077;</div></div>
+              <div class="type-two-quote-userpic">{{ $img }}</div>
+              <div class="type-two-quote-base">
+                <blockquote class="type-two-quote-text">{{ .quote }}</blockquote>
+                <div class="type-two-quote-meta">
+                  <div class="type-two-quote-author"><cite>{{ .person }}</cite></div>
+                  <div class="type-two-quote-source">{{ .title }}</div>
+                </div>
+              </div>
+            </div>
+          {{- else }}
+            <div class="type-three-quote">
+              <div class="type-three-quote-qmark" aria-hidden="true">&#10078;</div>
+              <div class="type-three-quote-base">
+                <blockquote class="type-three-quote-text">{{ .quote }}</blockquote>
+                <div class="type-three-quote-meta">
+                  <div class="type-three-quote-userpic">{{ $img }}</div>
+                  <div class="type-three-quote-meta-info">
+                    <div class="type-three-quote-author"><cite>{{ .person }}</cite></div>
+                    <div class="type-three-quote-source">{{ .title }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {{- end }}
+          </div>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

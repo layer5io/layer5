@@ -1,0 +1,12 @@
+{{- /* Discuss + Adventures callout cards (src/sections/Discuss-Callout, src/sections/Adventures-Callout). */ -}}
+<div class="cm-callouts">
+  <a class="cm-callout" href="https://discuss.meshery.io/" target="_blank" rel="noreferrer">
+    <span class="cm-callout__title">Join the Conversation</span>
+    <span class="cm-callout__text">Ask questions, find answers and share knowledge on our Discussion Forum</span>
+    <span class="cm-callout__logo">{{ partial "image.html" (dict "src" "/images/layer5-discuss-white.webp" "alt" "Discuss" "class" "cm-callout__discuss") }}</span>
+  </a>
+  <a class="cm-callout cm-callout--five" href="{{ "community/adventures-of-five-and-friends/" | relURL }}">
+    <span class="cm-callout__title">Adventures of Five &amp; Friends</span>
+    {{ partial "image.html" (dict "src" "images/community/layer_five.webp" "alt" "Adventures of Five & Friends" "sizes" "380px" "class" "cm-callout__five") }}
+  </a>
+</div>

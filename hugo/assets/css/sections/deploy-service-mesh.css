@@ -1,0 +1,142 @@
+/* deploy-service-mesh.css: /deploy-service-mesh/ (layouts/page/deploy-service-mesh.html,
+   partials/sections/deploy-service-mesh/), ported from src/sections/DeployServiceMesh/DeployServiceMesh.style.js.
+   Base: home-base.css. Headings are one level lower than on Gatsby (one h1 per page); sizes match the live page. */
+
+.dsm { scroll-behavior: smooth; }
+.dsm .dsm__h1-size { font-size: 3.125rem; font-weight: 700; }
+
+/* ---------- Hero ---------- */
+.dsm .dsm__hero h1 { color: var(--g-tertiary); }
+.dsm__hero { background-color: #ebc017; height: 35rem; text-align: center; padding: 200px 0 10px; }
+.dsm .dsm__sub-heading {
+  margin: 2rem 0 0; padding: 0; color: #ffffff; font-family: "Qanelas Soft", sans-serif;
+  font-size: 1.75rem; font-weight: 500; font-style: italic; line-height: normal; text-align: center;
+}
+@media (max-width: 62rem) { .dsm .dsm__sub-heading { font-size: 1.5rem; } }
+
+/* ---------- Info bands ---------- */
+.dsm__info { padding: 70px 0; }
+.dsm .dsm__info-title { font-size: 1.75rem; font-weight: 650; }
+.dsm .dsm__info-col { font-size: 1.5rem; font-weight: 600; padding-bottom: 15px; }
+@media (max-width: 62rem) {
+  .dsm .dsm__info-title { font-size: 1.5rem; }
+  .dsm .dsm__info-col { font-size: 1.25rem; }
+}
+.dsm .dsm__info p { color: #737373; font-size: 1.2em; padding-right: 20px; }
+.dsm__info-button { text-align: center; padding-top: 20px; }
+
+/* ---------- "How strongly" meter (.arrow) ---------- */
+.dsm__meter { width: auto; min-height: 400px; margin: 3rem 13%; padding: 20px; border-radius: 50px; background-color: #000000; }
+.dsm .dsm__meter h2 { padding-top: 40px; color: #ffffff; font-size: 2.5em; font-weight: 700; text-align: center; }
+.dsm__scale { display: flex; color: #ffffff; padding: 30px 40px 0; }
+.dsm .dsm__scale p { padding: 0 20px; font-size: 1.2em; color: inherit; }
+.dsm .dsm__scale .dsm__scale-right { margin-left: auto; }
+.dsm__progress { position: relative; width: 90%; height: 30px; margin: 20px auto; border-radius: 20px; background-color: #d8d8d8; }
+.dsm__progress-done {
+  height: 100%; border-radius: 20px;
+  background: linear-gradient(to left, #00b39f, #00d3a9);
+  box-shadow: 0 3px 3px -5px #00b39f, 0 2px 5px #00b39f;
+  transition: width 1s ease 0.3s;
+}
+
+/* ---------- Questionnaire ---------- */
+.dsm .dsm__scale--form { color: #000000; padding: 30px 60px 20px 150px; }
+.dsm .dsm__scale--form p { font-weight: 600; font-size: inherit; padding: 0; }
+.dsm .dsm__scale--form .dsm__scale-right { padding-left: 10px; }
+.dsm__slider-row { display: flex; }
+.dsm .dsm__slider-label {
+  font-family: "Qanelas Soft", sans-serif; font-size: 1.5rem; font-weight: 400; line-height: normal; color: var(--g-tertiary);
+}
+@media (max-width: 62rem) { .dsm .dsm__slider-label { font-size: 1.25rem; } }
+.dsm__slider-wrap { position: relative; display: inline-block; width: 100%; margin: 0 auto; line-height: 28px; }
+/* The long :not() chain outranks main.css's global input rule. */
+.dsm input.dsm__slider:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]) {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  margin: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background-color: #d2cecc;
+  background-image: linear-gradient(to right, #0098a6 var(--v), #d2cecc var(--v));
+  opacity: 0.7;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: opacity 0.2s;
+}
+.dsm .dsm__slider:hover, .dsm .dsm__slider:focus-visible { opacity: 1; }
+.dsm .dsm__slider:focus-visible { outline: 3px solid #00b39f; outline-offset: 6px; }
+.dsm .dsm__slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 26px; height: 26px; border-radius: 50%; border: 5px solid #00b39f; background: #ffffff; cursor: pointer;
+}
+.dsm .dsm__slider::-moz-range-thumb { width: 25px; height: 25px; border-radius: 50%; border: 0; background: #4caf50; cursor: pointer; }
+.dsm__bubble {
+  visibility: hidden;
+  position: absolute;
+  z-index: 3000;
+  bottom: 100%;
+  left: 50%;
+  width: 300px;
+  margin-left: -140px;
+  padding: 1rem;
+  font-size: 0.9125rem;
+  line-height: 1.25rem;
+  text-align: center;
+  color: #ffffff;
+  background: var(--g-tertiary);
+  border-radius: 6px 6px 0.8rem 0.8rem;
+  transform: translateX(-50%);
+  transition: all 0.5s ease;
+}
+.dsm__slider-wrap:hover .dsm__bubble, .dsm__slider:focus-visible + .dsm__bubble { visibility: visible; }
+[data-theme="dark"] .dsm .dsm__bubble { color: #000000; }
+.dsm .dsm__value { font-size: 16px; font-weight: 700; margin: 7px 0 0 10px; line-height: normal; color: var(--g-tertiary); }
+
+.dsm__additional { position: relative; }
+.dsm__locked.is-locked { filter: blur(4px); }
+.dsm__submit {
+  position: absolute;
+  z-index: 3000;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 90%;
+  margin: auto;
+  padding: 150px 0 200px;
+  text-align: center;
+  background-color: rgba(228, 231, 237, 0.8);
+}
+.dsm__submit[hidden] { display: none; }
+.dsm .dsm__submit h2 { font-weight: 700; padding: 0 0 20px; }
+.dsm input.dsm__field:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]) {
+  width: 200px; height: 48px; padding: 15px; margin: 5px; border-radius: 5px; font: inherit; font-size: 15px;
+  border: 2px solid #767676; background: #ffffff; color: #000000;
+}
+.dsm input.dsm__field:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):focus { outline: 2px solid #00b39f; outline-offset: 0; border-color: #767676; }
+.dsm__submit-btn { text-align: center; padding: 20px 0 100px; }
+.dsm__submit-btn .form-status { margin-top: 1rem; }
+.dsm__submit-btn .form-status:empty { display: none; }
+.dsm__done { text-align: center; padding: 3rem 1rem 6rem; }
+.dsm__done h3 { font-weight: 700; }
+
+/* ---------- Book promo (.book_cover) ---------- */
+.dsm .dsm__book { display: flex; margin: auto; background: #00b39f; }
+.dsm .dsm__book-col { max-height: 40rem; }
+.dsm .dsm__book-text { padding: 5rem 5rem 5rem 13rem; }
+@media screen and (max-width: 1200px) { .dsm .dsm__book-text { padding: 5rem 5rem 5rem 10rem; } }
+@media screen and (max-width: 950px) { .dsm .dsm__book-text { padding: 5rem; } }
+@media screen and (max-width: 750px) { .dsm .dsm__book-text { padding: 2rem; } }
+.dsm .dsm__book-tag { border: 2px solid #ffffff; width: 240px; padding: 10px; text-align: center; color: #ffffff; }
+.dsm .dsm__book-text h2 { font-size: 3.125rem; font-weight: 700; color: #ffffff; }
+@media (max-width: 62rem) { .dsm .dsm__book-text h2 { font-size: 2.125rem; } }
+.dsm .dsm__book-text p { color: #ffffff; }
+.dsm .dsm__book .dsm__learn { color: #ffffff; }
+.dsm__book-img { text-align: center; align-self: center; }
+.dsm .dsm__book-img img { max-height: 38rem; width: auto; height: auto; vertical-align: middle; }
+@media screen and (max-width: 576px) { .dsm .dsm__book-img img { max-height: 28rem; margin: 1rem auto; } }
+
+/* reusecore Button renders a <button> (line-height: normal) inside the link. */
+.dsm .g-btn { line-height: normal; }

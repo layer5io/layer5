@@ -1,0 +1,11 @@
+{{- /* kanvas-cta (src/sections/Kanvas/kanvas-cta). */ -}}
+<div class="l5-container">
+  <div class="l5-kanvas-cta">
+    <div>{{ partial "image.html" (dict "src" "learn/kanvas-cta/locator.svg" "decorative" true "class" "l5-kanvas-cta__img") }}</div>
+    <div class="l5-kanvas-cta__text">
+      <h2><span>Kanvas</span> is here!</h2>
+      <p class="l5-kanvas-cta__sub">Discover a catalog of best practice cloud native patterns.</p>
+      {{ partial "button.html" (dict "url" "/cloud-native-management/kanvas" "text" "Try Kanvas Now!" "style" "primary") }}
+    </div>
+  </div>
+</div>

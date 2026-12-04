@@ -4,11 +4,12 @@
 {{- if or (eq hugo.Environment "preview") (eq (getenv "HUGO_PREVIEW") "true") }}
 <meta name="robots" content="noindex,nofollow">
 {{- end }}
-{{- /* 404: the live page's <title> (src/pages/404.js Head), params.not_found_title. */}}
-<title>{{ if .IsHome }}{{ site.Title }} — {{ site.Params.description }}{{ else if and (eq .Kind "404") site.Params.not_found_title }}{{ site.Params.not_found_title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+{{- /* SEO title exactly as Gatsby prints it (no site suffix): partials/seo-title.html. */}}
+<title>{{ partial "seo-title.html" . }}</title>
 {{/* Theme: inline + synchronous so there is never a flash of the wrong theme (Workstream 2). */}}
 <script>
 (function () {
+  document.documentElement.classList.add('js');
   try {
     var t = localStorage.getItem('theme');
     /* The Gatsby site stores "system" under the same key: treat it like no preference. */
@@ -17,6 +18,9 @@
   } catch (e) { document.documentElement.dataset.theme = 'light'; }
 })();
 </script>
+{{- /* Live preloads the two Qanelas Soft faces it ships (Regular 400, SemiBold 600). */}}
+<link rel="preload" href="{{ "fonts/qanelas-soft/QanelasSoftRegular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/qanelas-soft/QanelasSoftSemiBold.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ $css := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{ $quotesCss := resources.Get "css/quotes-callouts.css" | resources.Minify | resources.Fingerprint }}
@@ -27,6 +31,14 @@
 <link rel="stylesheet" href="{{ $componentsCss.RelPermalink }}" integrity="{{ $componentsCss.Data.Integrity }}">
 {{ $layoutsCss := resources.Get "css/layouts.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $layoutsCss.RelPermalink }}" integrity="{{ $layoutsCss.Data.Integrity }}">
+{{- /* Phase 3 page styles: assets/css/sections/<name>.css for the page's section, type and layout, plus any names
+     listed in front matter `styles: [...]`. Each Phase 3 area owns its own file, so pages load only what they use. */}}
+{{- $styleNames := slice (cond .IsHome "home" .Section) .Type .Layout -}}
+{{- with .Params.styles }}{{ $styleNames = $styleNames | append . }}{{ end -}}
+{{- range $styleNames | uniq }}{{ with . }}{{ with resources.Get (printf "css/sections/%s.css" .) }}
+{{- $s := . | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ $s.RelPermalink }}" integrity="{{ $s.Data.Integrity }}">
+{{- end }}{{ end }}{{ end }}
 {{ partial "seo.html" . }}
 {{- /* Icons and web manifest: the set gatsby-plugin-manifest generates from src/assets/images/favicon.webp. */}}
 {{ with site.Params.theme_color }}<meta name="theme-color" content="{{ . }}">{{ end }}

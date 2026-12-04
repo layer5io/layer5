@@ -1,0 +1,20 @@
+{{- /* Gatsby src/sections/Cloud-Native-Catalog/catalog.js: alternating image / text rows. Copy: data/cnm/catalog.yaml */ -}}
+<div class="cat-rows">
+  <div class="cnm-container">
+    {{- range $i, $r := hugo.Data.cnm.catalog.rows }}
+    {{- $img := partial "image.html" (dict "src" $r.image "dark" ($r.dark | default "") "alt" $r.alt "class" "cat-rows__img") }}
+    <div class="cnm-row cat-row{{ if modBool $i 2 }} cat-row--img-first{{ else }} cat-row--text-first{{ end }}">
+      {{- if modBool $i 2 }}
+      <div class="cnm-col cnm-col--md-6 cat-row__image"><div class="cat-row__image-wrapper">{{ $img }}</div></div>
+      {{- end }}
+      <div class="cnm-col cnm-col--md-6 cat-row__detail">
+        <h2 class="cat-row__heading">{{ $r.heading }}</h2>
+        <p class="cat-row__caption">{{ $r.caption }}</p>
+      </div>
+      {{- if not (modBool $i 2) }}
+      <div class="cnm-col cnm-col--md-6 cat-row__image"><div class="cat-row__image-wrapper">{{ $img }}</div></div>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</div>

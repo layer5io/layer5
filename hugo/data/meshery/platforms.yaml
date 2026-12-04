@@ -1,0 +1,76 @@
+# "Step 1: Choose your platform" (Gatsby: src/sections/Meshery/Meshery-platforms). Each block: h2/h3/h4/p (HTML allowed) or code.
+- name: Apple
+  icon: meshery/platforms/apple.svg
+  steps:
+    - h2: MacOS User
+    - h4: "Install on Mac using Homebrew:"
+    - code: "brew install mesheryctl\nmesheryctl system start"
+- name: Docker
+  icon: meshery/platforms/docker_white.svg
+  tall: true
+  steps:
+    - h2: Docker User
+    - code: "curl -L https://meshery.io/install | PLATFORM=docker bash -"
+    - h2: Using mesheryctl
+      spaced: true
+    - code: "mesheryctl system context create docker --platform docker --set\nmesheryctl system start"
+    - h2: Docker Extension
+      spaced: true
+    - code: "docker extension install meshery/docker-extension-meshery:stable-latest"
+- name: EKS
+  icon: meshery/platforms/eks_white.svg
+  steps:
+    - h2: AWS Elastic Kubernetes Service User
+    - code: "mesheryctl system config eks\nmesheryctl system start"
+- name: GKE
+  icon: meshery/platforms/gke.svg
+  steps:
+    - h2: Google Kubernetes Engine User
+    - code: "mesheryctl system config gke --token *PATH_TO_TOKEN*\n./generate_kubeconfig_gke.sh cluster-admin-sa-gke default\nmesheryctl system start"
+- name: Helm
+  icon: meshery/platforms/helm-icon-white.svg
+  tall: true
+  steps:
+    - h2: Helm Chart
+    - p: "Install on Kubernetes using Helm:"
+    - code: "helm repo add meshery https://meshery.io/charts/\nhelm install my-meshery meshery/meshery --version 2.1.2"
+    - h3: Using kubectl
+      spaced: true
+    - code: "kubectl create ns meshery\nhelm repo add meshery https://meshery.io/charts\nhelm install meshery meshery/meshery -n meshery"
+- name: HomeBrew
+  icon: meshery/platforms/homebrew.svg
+  steps:
+    - h2: Brew User
+    - h4: "Install on Mac or Linux using Homebrew:"
+    - code: "brew install mesheryctl\nmesheryctl system start"
+- name: Kubernetes
+  icon: meshery/platforms/kubernetes_white.svg
+  steps:
+    - h2: Kubernetes User
+    - code: "curl -L https://meshery.io/install | PLATFORM=kubernetes bash -\nmesheryctl system start"
+- name: Linux
+  icon: meshery/platforms/linux.svg
+  tall: true
+  steps:
+    - h3: Install Using Kubernetes
+    - code: "curl -L https://meshery.io/install | PLATFORM=kubernetes bash -"
+    - h3: Install Using Docker
+      spaced: true
+    - code: "curl -L https://meshery.io/install | PLATFORM=docker bash -"
+- name: Minikube
+  icon: meshery/platforms/minikube.svg
+  steps:
+    - h2: Minikube User
+    - code: "mesheryctl system config minikube -t ~/Downloads/auth.json"
+- name: AKS
+  icon: meshery/platforms/aks_white.svg
+  steps:
+    - h2: Azure Kubernetes Service User
+    - p: Install mesheryctl and configure Meshery to communicate with AKS.
+    - code: "mesheryctl system config aks\nmesheryctl system start"
+- name: WSL2
+  icon: meshery/platforms/wsl2.svg
+  steps:
+    - h2: Windows User
+    - p: 'Download and unzip mesheryctl from the <a href="https://github.com/layer5io/meshery/releases/">Meshery releases page</a>. Add mesheryctl to your PATH for ease of use. Then, execute:'
+    - code: "mesheryctl system start"

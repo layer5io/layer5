@@ -1,0 +1,19 @@
+{{- /* Gatsby src/components/Inline-quotes (InlineQuotes) as used on the Kanvas pages.
+     Context: (dict "quote" "…" "person" "…" "title" "…" "image" "<assets/images sub-path>").
+     The live box swaps its gradient border corner when in view (IntersectionObserver); the static
+     version shows the in-view state. */ -}}
+<div class="kanvas-quote">
+  <figure class="kanvas-quote__box{{ if not (or .image .person .title) }} kanvas-quote__box--only{{ end }}">
+    <blockquote class="kanvas-quote__text"><p>❝ {{ .quote }} ❞</p></blockquote>
+    {{- if or .image .person .title }}
+    <hr aria-hidden="true">
+    <figcaption class="kanvas-quote__author">
+      {{- with .image }}{{ partial "image.html" (dict "src" . "alt" ($.person | default "Quote author") "sizes" "96px" "class" "kanvas-quote__img") }}{{ end }}
+      <span class="kanvas-quote__source">
+        {{- with .person }}<cite class="kanvas-quote__person">{{ . }}</cite>{{ end }}
+        {{- with .title }}<span class="kanvas-quote__title">{{ . }}</span>{{ end }}
+      </span>
+    </figcaption>
+    {{- end }}
+  </figure>
+</div>

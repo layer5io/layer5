@@ -1,0 +1,66 @@
+{{- /* sections/home/features.html — "Deploy faster together with confidence" (Gatsby: src/sections/Home/FeaturesContainer,
+       components/Features and Features/TwoColLayout). Data: data/home/features.yaml. Blocks fade in on scroll
+       (assets/js/sections/home-base.js); the wandering collaborator cursors are a Phase 4 island (data-island="feature-cursors"). */ -}}
+{{- $d := hugo.Data.home.features -}}
+{{- $cursor := resources.Get "images/home/features/cursor.svg" -}}
+<div class="home-features">
+  <h2 class="home-features__title" data-reveal>{{ $d.title_html | safeHTML }}</h2>
+  <p class="home-features__subtitle" data-reveal>{{ $d.subtitle }}</p>
+  {{- range $d.items }}
+  {{- $link := .url | default (index .cards 0).url }}
+  <div class="home-features__item" data-reveal>
+    <div class="feature" style="cursor: url({{ $cursor.RelPermalink }}), auto">
+      <div class="feature__content">
+        <h3>{{ .title }}</h3>
+        <p class="feature__text">{{ .desc_html | safeHTML }}</p>
+        {{- with .url }}
+        <a href="{{ . | relURL }}">Learn more &rarr;</a>
+        {{- else }}
+        <div class="feature__cards">
+          {{- range .cards }}
+          <a class="feature__card" href="{{ .url | relURL }}">
+            {{- partial "image.html" (dict "src" .image "dark" .image_dark "alt" .alt "class" "feature__card-img") -}}
+            <span>{{ .text }}</span>
+          </a>
+          {{- end }}
+        </div>
+        {{- end }}
+      </div>
+      <div class="feature__image{{ if not .perspective }} feature__image--slide{{ end }}"{{ if .cursors }} data-island="feature-cursors"{{ end }}>
+        {{- if .cursors }}
+        <div class="feature__person feature__person--1" aria-hidden="true">{{ with resources.Get "images/home/features/cursor-1.svg" }}<img src="{{ .RelPermalink }}" alt="">{{ end }}</div>
+        <div class="feature__person feature__person--2" aria-hidden="true">{{ with resources.Get "images/home/features/cursor-2.svg" }}<img src="{{ .RelPermalink }}" alt="">{{ end }}</div>
+        {{- end }}
+        <a href="{{ $link | relURL }}" tabindex="-1">
+          {{- partial "image.html" (dict "src" .image "dark" .image_dark "alt" (printf "%s illustration" .title)) -}}
+        </a>
+      </div>
+    </div>
+  </div>
+  {{- end }}
+  <div class="home-features__two-col">
+    {{- range $i, $c := $d.two_col }}
+    <div class="feature-col feature-col--{{ cond (eq (mod $i 2) 0) "left" "right" }}" data-reveal>
+      <div class="feature-col__image">
+        <a href="{{ .image_url | relURL }}" tabindex="-1">
+          {{- partial "image.html" (dict "src" .image "dark" .image_dark "alt" (printf "%s illustration" .title)) -}}
+        </a>
+      </div>
+      <div class="feature-col__content" data-reveal>
+        <h3>{{ .title }}</h3>
+        <p class="feature__text">{{ .desc }}</p>
+        {{- with .cards }}
+        <div class="feature__cards">
+          {{- range . }}
+          <a aria-label="{{ .label }}" class="feature__card" href="{{ .url | relURL }}">
+            {{- partial "image.html" (dict "src" .image "dark" .image_dark "alt" .label "class" "feature__card-img") -}}
+          </a>
+          {{- end }}
+        </div>
+        {{- end }}
+        {{- with .url }}<a href="{{ . | relURL }}">Learn more &rarr;</a>{{ end }}
+      </div>
+    </div>
+    {{- end }}
+  </div>
+</div>

@@ -1,0 +1,27 @@
+{{- /* sections/solutions/common/feature-rows.html — the alternating image/text rows ("features.js", FeatureWrapper)
+       of the Gatsby SolutionHero pages (CloudNativeDeployments, Developer-Infrastructure, kubernetes-multi-cluster).
+     Interface: (dict "rows" [ {heading, caption, url?, image, dark?, alt, kind, image_first?} ]).
+       kind: "diagram" (wide image, .kubernetes-image), "catalog" (max 300px, .calalog-image), "plain" (no cap) or "top" (no cap, top-aligned block column).
+       image_first: true puts the image column first; below 768px the image always comes first (Gatsby order rules). */ -}}
+<section class="sol-rows">
+  <div class="g-container">
+    {{- range .rows }}
+    {{- $img := partial "image.html" (dict "src" .image "dark" (.dark | default "") "alt" .alt "class" (printf "sol-rows__img sol-rows__img--%s" .kind) "sizes" "(min-width: 1200px) 540px, 100vw") }}
+    <div class="g-row sol-rows__row{{ if not .image_first }} sol-rows__row--text-first{{ end }}">
+      {{- if .image_first }}
+      <div class="g-col sol-rows__media"><div class="sol-rows__wrap">{{ $img }}</div></div>
+      {{- end }}
+      <div class="g-col sol-rows__detail">
+        <h2 class="sol-rows__heading">{{ .heading }}</h2>
+        <p class="sol-rows__caption">{{ .caption }}</p>
+        {{- with .url }}
+        <a class="sol-rows__link" href="{{ . | strings.TrimPrefix "/" | relURL }}">Learn more &rarr;</a>
+        {{- end }}
+      </div>
+      {{- if not .image_first }}
+      <div class="g-col sol-rows__media"><div class="sol-rows__wrap">{{ $img }}</div></div>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>

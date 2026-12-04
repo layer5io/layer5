@@ -1,0 +1,34 @@
+{{- /* Contact page (Gatsby src/sections/Company/Contact + components/Card-Outline). The "Contact" card toggles the
+     marketing form from the page body (assets/js/sections/company.js). */ -}}
+{{ define "main" }}
+{{- $d := hugo.Data.company.contact -}}
+<section class="company-page contact-page">
+  <div class="container">
+    <div class="contact-page__header">
+      <h1>{{ $d.heading }}</h1>
+      <p class="contact-page__subtitle">{{ $d.subtitle }}</p>
+    </div>
+    <div class="contact-page__cards">
+      {{- range $d.cards }}
+      {{ partial "sections/company/contact/card-outline.html" . }}
+      {{- end }}
+    </div>
+    <div class="contact-page__form-row">
+      {{- with $d.form_card }}
+      <div class="card-outline-wrap">
+        <div class="card-outline card-outline--wide">
+          <div class="card-outline__image">{{ partial "image.html" (dict "src" .icon "alt" .alt) }}</div>
+          <button type="button" class="card-outline__link contact-page__toggle" aria-expanded="false" aria-controls="contact-form">
+            <span class="card-outline__title">{{ .title }}</span>
+            <span class="card-outline__content">{{ .content }}</span>
+          </button>
+        </div>
+      </div>
+      {{- end }}
+      <div class="contact-page__form" id="contact-form">
+        {{ .Content }}
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

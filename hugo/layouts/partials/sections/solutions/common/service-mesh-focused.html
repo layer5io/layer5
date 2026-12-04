@@ -1,0 +1,29 @@
+{{- /* sections/solutions/common/service-mesh-focused.html — Gatsby src/sections/Home/Service-mesh-focussed.
+     Interface: (dict "book" "enterprise-path") adds the "Cloud native focused" heading row and The Enterprise Path
+     book; any other value (or none) shows the Service Mesh Patterns book. Data: data/solutions/common.yaml.
+     Gatsby renders that heading as a second h1; it is an h2 here (one h1 per page), styled like the h1. */ -}}
+{{- $key := cond (eq .book "enterprise-path") "enterprise-path" "patterns" -}}
+{{- $d := index hugo.Data.solutions.common.service_mesh_focused $key -}}
+<section class="sol-smf">
+  <div class="g-container">
+    {{- with $d.title }}
+    <div class="g-row sol-smf__heading">
+      <div class="g-col">
+        <p class="sol-smf__epic">{{ $d.kicker }}</p>
+        <h2 class="sol-smf__title">{{ . }}</h2>
+        <p class="sol-smf__epic2">{{ $d.tagline }}</p>
+      </div>
+    </div>
+    {{- end }}
+    <div class="g-row g-row--vcenter">
+      <div class="g-col g-col--xs-12 g-col--sm-6 g-col--lg-6 sol-smf__book-col">
+        {{- partial "image.html" (dict "src" $d.image "alt" $d.alt "class" "sol-smf__book" "sizes" "(min-width: 1200px) 460px, 50vw") -}}
+      </div>
+      <div class="g-col g-col--xs-12 g-col--sm-6 g-col--lg-6">
+        {{- partial "image.html" (dict "src" "blockquote/quote-left.svg" "decorative" true "class" "sol-smf__quote-icon") }}
+        <p class="sol-smf__quote">{{ $d.quote }}</p>
+        <a class="g-btn g-btn--primary sol-smf__btn" href="{{ $d.url | strings.TrimPrefix "/" | relURL }}">Read Book{{ (resources.Get "images/solutions/common/icons/arrow-right.svg").Content | safeHTML }}</a>
+      </div>
+    </div>
+  </div>
+</section>

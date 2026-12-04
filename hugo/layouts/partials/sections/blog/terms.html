@@ -1,0 +1,22 @@
+{{- /* sections/blog/terms.html — the sidebar's Categories and Tags (Blog-sidebar allMdx group queries).
+     Gatsby groups by the raw front-matter value, so "Docker" and "docker" are two entries here even though they share
+     one /blog/tag/docker/ page. Sorted by post count, descending; ties keep Gatsby's group order (byte order of the name,
+     so capitalized names come first). Returns (dict "categories" [{name, slug, count}] "tags" [...]).
+     {{ $t := partialCached "sections/blog/terms.html" . "blog-terms" }} */ -}}
+{{- /* Plain slices, not dicts: Hugo map keys are case-insensitive, and the sidebar must keep "Docker" and "docker" apart. */ -}}
+{{- $cats := slice }}{{ $tags := slice -}}
+{{- range where site.RegularPages "Section" "blog" -}}
+  {{- with .Params.category }}{{ $cats = $cats | append (string .) }}{{ end -}}
+  {{- range .Params.tags | default slice }}{{ $tags = $tags | append (string .) }}{{ end -}}
+{{- end -}}
+{{- $out := dict -}}
+{{- range $kind, $m := dict "categories" $cats "tags" $tags -}}
+  {{- $rows := slice -}}
+  {{- range $name := uniq $m -}}
+    {{- $n := 0 }}{{ range $m }}{{ if eq . $name }}{{ $n = add $n 1 }}{{ end }}{{ end -}}
+    {{- $upper := cond (eq (substr $name 0 1) (upper (substr $name 0 1))) 0 1 -}}
+    {{- $rows = $rows | append (dict "name" $name "slug" (partial "sections/blog/slugify.html" $name) "count" $n "k" (printf "%05d|%d|%s" (sub 99999 $n) $upper $name)) -}}
+  {{- end -}}
+  {{- $out = merge $out (dict $kind (sort $rows "k")) -}}
+{{- end -}}
+{{- return $out -}}

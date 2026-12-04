@@ -1,0 +1,44 @@
+{{- /* About intro, projects map and "Open Source First" (Gatsby: sections/Company/About/index.js, first Container). */ -}}
+{{- $p := .page }}{{ $i := .d.intro }}{{ $pr := .d.projects }}{{ $o := .d.open_source -}}
+<div class="container">
+  <div class="ab-row ab-row--center aboutus-title">
+    <div class="ab-col">
+      <div class="ab-row ab-row--center row-img-cont-1">
+        <div class="ab-col ab-col--half">
+          {{ partial "image.html" (dict "page" $p "src" $i.icon "alt" $i.icon_alt "eager" true "class" "five-icon") }}
+        </div>
+        <div class="ab-col ab-col--half">
+          <div class="about-text text-one">
+            <h1>{{ $i.heading }}</h1>
+            <p>{{ $i.lead | safeHTML }}</p>
+            <div class="head-images-mobile">
+              {{ partial "image.html" (dict "page" $p "src" $i.icon "decorative" true "class" "five-icon") }}
+            </div>
+            <p class="section-title">{{ $i.subheading }}</p>
+            <p>{{ $i.body }}</p>
+          </div>
+        </div>
+      </div>
+      {{ partial "image.html" (dict "page" $p "src" $pr.image "alt" $pr.alt "class" "About-projects" "sizes" "(min-width: 1200px) 1140px, 100vw") }}
+      <div class="ab-row ab-row--center row-img-cont-2">
+        <div class="ab-col ab-col--half">
+          {{ partial "image.html" (dict "page" $p "src" $pr.image "decorative" true "class" "About-projects-mobile") }}
+          <div class="about-text text-two">
+            <h2 class="about-h">{{ $o.heading }}</h2>
+            <p class="indent">{{ $o.lead }}</p>
+            <div class="head-images-2-mobile">
+              {{ partial "image.html" (dict "page" $p "src" $o.image "decorative" true "sizes" "100vw") }}
+            </div>
+            <p class="section-title">{{ $o.subheading }}</p>
+            <p>{{ $o.body }}</p>
+          </div>
+        </div>
+        <div class="ab-col ab-col--half">
+          <div class="head-images-2">
+            {{ partial "image.html" (dict "page" $p "src" $o.image "alt" $o.alt "sizes" "(min-width: 1200px) 540px, 50vw") }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

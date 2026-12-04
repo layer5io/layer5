@@ -1,0 +1,6 @@
+{{- /* sections/members/filter-chip.html — one selected value in the members filter (react-select multiValue). Context: an option from data/members/filters.yaml. members.js clones this markup for chips added in the browser. */ -}}
+{{- $icon := "" }}{{ with .icon }}{{ $icon = partial "sections/members/asset.html" . }}{{ end -}}
+<li class="members-filter__value{{ if not $icon }} members-filter__value--noicon{{ end }}" data-value="{{ .value }}"{{ with $icon }} style="--icon: url('{{ . }}')"{{ end }}>
+  <span class="members-filter__value-label">{{ .label }}</span>
+  <button type="button" class="members-filter__remove" data-filter-remove aria-label="Remove {{ .label }}"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.348 14.849c-.469.469-1.229.469-1.697 0L10 11.819l-2.651 3.029c-.469.469-1.229.469-1.697 0-.469-.469-.469-1.229 0-1.697l2.758-3.15-2.759-3.152c-.469-.469-.469-1.228 0-1.697s1.228-.469 1.697 0L10 8.183l2.651-3.031c.469-.469 1.228-.469 1.697 0s.469 1.229 0 1.697l-2.758 3.152 2.758 3.15c.469.469.469 1.229 0 1.698z"/></svg></button>
+</li>

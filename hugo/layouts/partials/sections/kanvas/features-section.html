@@ -1,0 +1,55 @@
+{{- /* Gatsby src/sections/Kanvas/FeaturesSection/{Design/DesignerFeatures,Visualize/VisualizerFeatures,
+     Collaborate/CollaboratorFeatures}.js + *_diagram.js + sections/Kanvas/features (Feature).
+     Context: (dict "kind" "designer"|"visualizer"|"collaborator"); copy in data/kanvas/features-section.yaml.
+     Desktop (≥992px): the live panel is pinned by GSAP ScrollTrigger and scrolls its feature list past a diagram that
+     cross-fades per feature. Static first state: the first feature and first diagram are visible (the 600px panel
+     clips the rest) + Phase 4 island "kanvas-feature-scroll". Below 992px every feature is a card with its own image,
+     exactly as live. */ -}}
+{{- $kind := .kind -}}
+{{- $d := index hugo.Data.kanvas "features-section" $kind -}}
+{{- $dir := printf "kanvas/features-section/%s-features" $kind -}}
+{{- $heading := printf `<div class="kanvas-fs__heading"><h2>%s</h2><div class="kanvas-fs__more"><span>Learn more</span>%s%s</div></div>`
+    $d.heading
+    (partial "image.html" (dict "src" "kanvas/features-section/link-arrow-dark.svg" "decorative" true "class" "kanvas-fs__arrow"))
+    (partial "image.html" (dict "src" "kanvas/features-section/link-arrow.svg" "decorative" true "class" "kanvas-fs__arrow kanvas-fs__arrow--hover")) -}}
+{{- $diagram := "" -}}
+{{- $imgs := "" -}}
+{{- range $i, $f := $d.features -}}
+  {{- $imgs = printf `%s<div class="kanvas-fs__frame%s">%s</div>` $imgs (cond (eq $i 0) " is-active" "")
+      (partial "image.html" (dict "src" (printf "%s/%s.svg" $dir $f.image) "dark" (printf "%s/%s-dark.svg" $dir $f.image) "alt" $f.title)) -}}
+{{- end -}}
+{{- if eq $kind "collaborator" -}}
+  {{- $avatars := "" -}}
+  {{- range $i, $a := slice "avatar1.webp" "avatar2.webp" "avatar3.webp" -}}
+    {{- $avatars = printf `%s<div class="kanvas-fs__frame%s">%s</div>` $avatars (cond (eq $i 0) " is-active" "")
+        (partial "image.html" (dict "src" (printf "%s/%s" $dir $a) "decorative" true "sizes" "160px")) -}}
+  {{- end -}}
+  {{- $diagram = printf `<div class="kanvas-fs__transitions"><div class="kanvas-fs__avatars">%s</div><div class="kanvas-fs__frames">%s</div></div>` $avatars $imgs -}}
+{{- else -}}
+  {{- $diagram = printf `<div class="kanvas-fs__frames">%s</div>` $imgs -}}
+{{- end -}}
+{{- $list := "" -}}
+{{- range $i, $f := $d.features -}}
+  {{- $media := partial "image.html" (dict "src" (printf "%s/%s.svg" $dir $f.image) "dark" (printf "%s/%s-dark.svg" $dir $f.image) "alt" $f.title) -}}
+  {{- with $f.avatar }}{{ $media = printf `<span class="kanvas-fs__avatar">%s</span>%s` (partial "image.html" (dict "src" (printf "%s/%s" $dir .) "decorative" true "sizes" "48px")) $media }}{{ end -}}
+  {{- $list = printf `%s<li class="kanvas-fs__item"><div class="kanvas-fs__text"><h3>%s</h3><hr><p>%s</p><div class="kanvas-fs__mobile-img%s">%s</div></div></li>` $list (htmlEscape $f.title) (htmlEscape $f.description) (cond (default false $f.shift) " is-shifted" "") $media -}}
+{{- end -}}
+<section class="kanvas-fs kanvas-fs--{{ $kind }}" data-island="kanvas-feature-scroll">
+  <div class="kanvas-fs__container">
+    {{- if eq $kind "collaborator" }}
+    <a class="kanvas-fs__link" href="{{ $d.url }}">{{ $heading | safeHTML }}</a>
+    <div class="kanvas-fs__content">
+      <a class="kanvas-fs__diagram" href="{{ $d.url }}" tabindex="-1" aria-hidden="true">{{ $diagram | safeHTML }}</a>
+      <ul class="kanvas-fs__features">{{ $list | safeHTML }}</ul>
+    </div>
+    {{- else }}
+    <a class="kanvas-fs__link" href="{{ $d.url }}">
+      {{ $heading | safeHTML }}
+      <div class="kanvas-fs__content">
+        <div class="kanvas-fs__diagram" aria-hidden="true">{{ $diagram | safeHTML }}</div>
+        <ul class="kanvas-fs__features">{{ $list | safeHTML }}</ul>
+      </div>
+    </a>
+    {{- end }}
+  </div>
+</section>

@@ -1,0 +1,20 @@
+{{- /* Gatsby src/sections/Solutions/manage-procedures.js */ -}}
+<section class="sol-section sol-procedures">
+  <div class="sol-inner sol-stack">
+    <h2 class="sol-h2 sol-h2--center">Manage procedures and output conveniently</h2>
+    <div class="sol-procedures__cards">
+      {{- range hugo.Data.cnm.solutions.procedures }}
+      <div class="sol-card">
+        <div class="sol-card__header">
+          {{ partial "image.html" (dict "src" (printf "cnm/solutions/%s" .icon) "alt" .title) }}
+          <h3 class="sol-card__title">{{ .title }}</h3>
+        </div>
+        <div class="sol-card__body">
+          {{- range .text }}<p class="sol-text">{{ . }}</p>{{ end }}
+        </div>
+        {{ partial "image.html" (dict "src" (printf "cnm/solutions/%s" .image) "alt" .image_alt "class" "sol-card__image") }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>

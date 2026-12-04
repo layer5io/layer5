@@ -1,0 +1,22 @@
+{{- /* "Unlock Your Cloud Native Journey" pop-out card stack, >= 768px (Gatsby: Features-Section/AcademyFeaturesCarousel.js
+       + components/PopOutCardCarousel). Static first state: card 0 is open. assets/js/sections/products-academy.js
+       rotates data-i on click like the React state; Phase 4 island: data-island="academy-features". */ -}}
+<div class="academy__features" data-island="academy-features">
+  <div class="academy__features-head">
+    <h2 class="academy__h1">{{ .title }}</h2>
+  </div>
+  <div class="academy__features-stack">
+    {{- range $i, $c := .items }}
+    <div class="academy__pop{{ if eq $i 0 }} is-active{{ end }}" data-i="{{ $i }}">
+      <div class="academy__pop-text">
+        <h3>{{ $c.title }}</h3>
+        <p>{{ $c.description }}</p>
+      </div>
+      <div class="academy__pop-img">
+        {{- /* Plain <img>, as on Gatsby: academy-catalog.webp is an animated WebP that image processing would flatten. */ -}}
+        {{ with resources.Get (printf "images/%s" $c.img) }}<img src="{{ .RelPermalink }}" alt="{{ $c.title }}" loading="lazy" decoding="async">{{ end }}
+      </div>
+    </div>
+    {{- end }}
+  </div>
+</div>

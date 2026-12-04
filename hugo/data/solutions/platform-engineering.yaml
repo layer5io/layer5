@@ -1,0 +1,57 @@
+# /solutions/platform-engineering/ (Gatsby: src/sections/Platform-Engineering). Layout: layouts/page/solutions-platform-engineering.html.
+benefits:
+  - heading: Visualize and Design Infrastructure Effortlessly
+    caption: Leverage the model and component library to visually design cloud-native infrastructure using pre-built tools and patterns. Simplify architecture creation with reusable components and drag-and-drop precision.
+    image: components.gif
+  - heading: Leverage Ready-to-Use Building Blocks
+    caption: Speed up development and architecture design with a rich library of reusable components. Empower teams to assemble systems quickly using proven, out-of-the-box patterns.
+    image: catalog-light.svg
+    reverse: true
+  - heading: Enhance developer productivity
+    caption: Remove infrastructure complexity from developer workflows by providing self-service portals, automated provisioning, and pre-configured environments. Enable teams to focus on feature development rather than operational overhead through streamlined tooling and instant access to development resources.
+    image: workspace.webp
+  - heading: Scale DevOps practices
+    caption: Extend DevOps methodologies organization-wide through platform automation, standardized pipelines, and collaborative infrastructure management. Bridge the gap between development and operations teams with shared tooling and consistent deployment processes across all environments.
+    image: scale-devops-practices.webp
+    reverse: true
+  - heading: Accelerate delivery cycles
+    caption: Compress time-from-idea-to-production through automated infrastructure provisioning, integrated testing pipelines, and rapid deployment capabilities. Reduce manual bottlenecks and enable continuous delivery through platform-driven automation and validation processes.
+    image: delivery-cycles.webp
+quote:
+  quote: The fact that Kanvas automatically renders our Kubernetes configuration is a game-changer for our team
+  person: Maximiliano Churichi
+  title: Software Engineer at HPE
+  image: solutions/platform-engineering/Maximiliano-Churichi.webp
+# Related Resources: newest published blog posts in these categories (Gatsby graphql filter), max 6.
+related_categories: [Docker, Kubernetes, Cloud Native, Platform]
+# "Manage your Cloud Native mess" (src/sections/Home/Playground-home). Icons: assets/images/solutions/platform-engineering/integrations/.
+integrations_left:
+  - { img: argo-cd-color.svg, name: Argo }
+  - { img: cert-manager-color.svg, name: Cert Manager }
+  - { img: cilium-color.svg, name: Cilium }
+  - { img: cloudevents-color.svg, name: CloudEvents }
+  - { img: containerd-color.svg, name: containerd }
+  - { img: coredns-color.svg, name: CoreDNS }
+  - { img: cri-o-color.svg, name: cri-o }
+  - { img: envoy-color.svg, name: Envoy }
+  - { img: etcd-cluster-operator-color.svg, name: etcd }
+  - { img: falco-color.svg, name: Falco }
+  - { img: fluentd-color.svg, name: Fluentd }
+  - { img: flux-color.svg, name: Flux }
+  - { img: harbor-operator-color.svg, name: Harbor }
+  - { img: helm-controller-color.svg, name: Helm }
+integrations_right:
+  - { img: istio-base-color.svg, name: Istio }
+  - { img: jaeger-color.svg, name: Jaeger }
+  - { img: keda-color.svg, name: KEDA }
+  - { img: kubegems-edge-color.svg, name: KubeEdge }
+  - { img: kubernetes-color.svg, name: Kubernetes }
+  - { img: linkerd-color.svg, name: Linkerd }
+  - { img: opa.svg, name: Open Policy Agent }
+  - { img: prometheus-color.svg, name: Prometheus }
+  - { img: rook-color.svg, name: Rook }
+  - { img: spiffe-color.svg, name: SPIFFE }
+  - { img: spire-color.svg, name: SPIRE }
+  - { img: tuf-color.svg, name: TUF }
+  - { img: tikv-operator-color.svg, name: TiKV }
+  - { img: vitess-color.svg, name: Vitess }

@@ -1,0 +1,59 @@
+{{- /* /solutions/platform-engineering/ — Gatsby src/pages/solutions/platform-engineering/index.js → src/sections/Platform-Engineering
+       (header.js + Home/Partners-home, platform.js + banner.js, Inline-quotes, Home/Playground-home, Related-Posts,
+       Case-study-banner "infor"). Data: data/solutions/platform-engineering.yaml. CSS: solutions-platform-engineering.css.
+       Gatsby's extra h1s ("What is…", "Benefits of…") are h2 here, styled the same. The images open in a lightbox in Gatsby
+       (simple-react-lightbox): Phase 4 island "lightbox". */ -}}
+{{ define "main" }}
+{{- $d := (index hugo.Data.solutions "platform-engineering") -}}
+{{- $p := "sections/solutions/platform-engineering/" -}}
+<div class="g-page spe">
+  <div class="spe-header">
+    <div class="g-container">
+      <div class="g-row spe-header__row">
+        <div class="g-col g-col--md-6 spe-header__detail">
+          <h1 class="spe-header__title">Platform Engineering</h1>
+          <p class="spe-header__desc">Deliver reliable self-service toolchains and workflows for all dev teams, at scale, with observability, security, and automation.</p>
+          <div class="spe-header__buttons">
+            <a class="g-btn g-btn--primary" href="https://kanvas.new" target="_blank" rel="noreferrer">Try Kanvas</a>
+            <span class="spe-header__doc"><a href="{{ "cloud-native-management/kanvas" | relURL }}">See Documentation</a>{{ (resources.Get "images/solutions/platform-engineering/icons/arrow-right.svg").Content | safeHTML }}</span>
+          </div>
+        </div>
+        <div class="g-col g-col--md-6 spe-header__image" data-island="lightbox">
+          {{ partial "image.html" (dict "src" "solutions/platform-engineering/meshery-dashboard-hero-image.svg" "alt" "Meshery Dashboard" "eager" true) }}
+        </div>
+      </div>
+    </div>
+  </div>
+  {{ partial "sections/home/partners.html" . }}
+
+  <div class="g-container spe-details">
+    <div class="spe-what">
+      <h2>What is Platform Engineering </h2>
+      <p>Platform engineering can be defined as the process of designing, building, and maintaining a stable and scalable foundation upon which software applications and services can be developed, deployed, and operated. It involves creating a set of reusable and customizable components, tools, and frameworks that enable developers to build and deploy applications with greater efficiency and speed.</p>
+      {{ partial "image.html" (dict "src" "solutions/platform-engineering/meshery-integrations.jpg" "alt" "what is platform engineering" "sizes" "(min-width: 1200px) 912px, 80vw") }}
+    </div>
+    <div class="spe-banner">
+      <div class="spe-banner__content">
+        <span class="spe-banner__text">Discover best practices and reusable templates for Kubernetes and cloud-native infrastructure.</span>
+        <a class="g-btn g-btn--primary" href="{{ "cloud-native-management/catalog" | relURL }}">{{ (resources.Get "images/solutions/platform-engineering/icons/arrow-up-right.svg").Content | safeHTML }}Cloud native catalog</a>
+      </div>
+    </div>
+    <h2 class="spe-benefits-title">Benefits of Platform Engineering</h2>
+    {{- range $d.benefits }}
+    <div class="g-row spe-benefit{{ if .reverse }} spe-benefit--reverse{{ end }}">
+      <div class="g-col g-col--md-6 spe-benefit__detail">
+        <h3 class="spe-benefit__heading">{{ .heading }}</h3>
+        <p class="spe-benefit__caption">{{ .caption }}</p>
+      </div>
+      <div class="g-col g-col--md-6 spe-benefit__image">
+        <div class="spe-benefit__img-wrapper" data-island="lightbox">{{ partial "image.html" (dict "src" (printf "solutions/platform-engineering/%s" .image) "alt" .heading "sizes" "600px") }}</div>
+      </div>
+    </div>
+    {{- end }}
+    {{ partial (print $p "inline-quote.html") $d.quote }}
+    {{ partial (print $p "playground.html") . }}
+    {{ partial (print $p "related.html") . }}
+  </div>
+  {{ partial (print $p "case-study-infor.html") . }}
+</div>
+{{ end }}

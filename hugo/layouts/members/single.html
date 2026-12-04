@@ -1,11 +1,95 @@
+{{- /*
+  members/single.html — /community/members/<slug>/ (src/templates/member-single.js → sections/Community/Member-single/index.js).
+  Go Back + photo | "Layer5 Community Member", name, position, location, project badges (data/members/badges.yaml), bio,
+  body, social links (Executive Bio link when executive_bio), then "posts by this member" and the contribute CTA.
+  Posts: any regular page whose `author` equals the member's name — the rule Gatsby's PageHeader uses to link an author
+  to /community/members/<slugify(name)>. Queried across all sections, so blog, news, resources… are all picked up.
+*/ -}}
 {{ define "main" }}
-<article class="wrap prose-wrap">
-  {{ partial "breadcrumbs.html" . }}
-  <div class="avatar avatar--lg" aria-hidden="true">{{ substr .Title 0 1 }}</div>
-  <h1>{{ .Title }}</h1>
-  <p class="lede">{{ .Params.role | default .Params.position }}</p>
-  <div class="prose">{{ .Content }}</div>
-  {{ $posts := where (where site.RegularPages "Section" "blog") "Params.author" .File.ContentBaseName }}
-  {{ with $posts }}<h2>Posts by {{ $.Title }}</h2><ul class="plain list-rows">{{ range .ByDate.Reverse }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>{{ end }}
-</article>
+{{- $name := .Params.name | default .Title -}}
+{{- $inactive := in (printf "%v" .Params.status) "Inactive" -}}
+{{- $badges := .Params.badges | default slice -}}
+{{- if not (reflect.IsSlice $badges) }}{{ $badges = slice }}{{ end -}}
+{{- $b := slice }}{{ range $badges }}{{ $b = $b | append (trim (printf "%v" .) " ") }}{{ end -}}
+<div class="member-single members-wrap">
+  <div class="member-single__row member-single__head">
+    <div class="member-single__col">
+      <a class="member-back" href="{{ "/community/members" | relURL }}">{{ partial "shortcode-icon.html" "back" }}<span>Go Back</span></a>
+    </div>
+    <div class="member-single__col">
+      <h1 class="member-single__heading">Layer5 Community Member</h1>
+    </div>
+  </div>
+  <div class="member-single__row">
+    <div class="member-single__col member-single__photo-col">
+      {{- with .Params.image_path }}{{ $r := partial "image-resolve.html" (dict "page" $ "src" .) }}{{ with $r.res }}
+      <div class="member-single__photo{{ if $inactive }} member-single__photo--inactive{{ end }}">
+        {{- if and (in (slice "jpeg" "png" "webp") .MediaType.SubType) .Width }}{{ $i := .Process (printf "resize %dx webp q85" (int (math.Min .Width 1000))) }}
+        <img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="{{ $name }}" fetchpriority="high" decoding="async">
+        {{- else }}
+        <img src="{{ .RelPermalink }}" alt="{{ $name }}" decoding="async">
+        {{- end }}
+      </div>
+      {{- end }}{{ end }}
+    </div>
+    <div class="member-single__col">
+      <div class="member-single__header">
+        <p class="member-single__name">{{ $name }}</p>
+        {{ with .Params.position }}<p class="member-single__position">{{ . }}</p>{{ end }}
+      </div>
+      <div class="member-single__info">
+        {{ with .Params.location }}<p class="member-single__text member-single__location"><strong>{{ . }}</strong></p>{{ end }}
+        {{- if .Params.badges }}
+        <ul class="plain member-links" aria-label="Project badges">
+          {{- range hugo.Data.members.badges }}{{ if in $b .key }}
+          <li class="member-links__item">
+            <a href="{{ cond (hasPrefix .url "http") .url (relURL .url) }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noreferrer"{{ end }}><img src="{{ partial "sections/members/asset.html" .icon }}" alt="{{ .alt }}" width="32" height="32"></a>
+            <span class="member-links__tip" aria-hidden="true">{{ .tip }}</span>
+          </li>
+          {{- end }}{{ end }}
+        </ul>
+        {{- end }}
+        {{ with .Params.bio }}<p class="member-single__text member-single__bio">{{ . }}</p>{{ end }}
+        {{ with .Content }}<div class="member-single__content">{{ . }}</div>{{ end }}
+      </div>
+      <ul class="plain member-links member-links--social" aria-label="Profiles">
+        {{- if .Params.executive_bio }}
+        <li class="member-links__item"><a class="member-links__bio" href="{{ printf "%sbio/" .RelPermalink }}">{{ partial "sections/members/icon.html" "user-tie" }}<span class="member-links__tip">Executive Bio</span></a></li>
+        {{- end }}
+        {{- with .Params.github }}
+        <li class="member-links__item"><a class="member-links__github" href="https://github.com/{{ . }}">{{ partial "shortcode-icon.html" "github" }}<span class="member-links__tip{{ partial "sections/members/tip-size.html" . }}"><span class="sr-only">GitHub: </span>{{ . }}</span></a></li>
+        {{- end }}
+        {{- with .Params.twitter }}
+        <li class="member-links__item"><a class="member-links__twitter" href="https://twitter.com/{{ . }}">{{ with resources.Get "images/socialIcons/twitter.svg" }}{{ replaceRE `^(?s).*?<svg` `<svg aria-hidden="true" focusable="false"` .Content | safeHTML }}{{ end }}<span class="member-links__tip{{ partial "sections/members/tip-size.html" . }}"><span class="sr-only">X (Twitter): </span>{{ . }}</span></a></li>
+        {{- end }}
+        {{- with .Params.linkedin }}
+        <li class="member-links__item"><a class="member-links__linkedin" href="https://Linkedin.com/in/{{ . }}">{{ partial "shortcode-icon.html" "linkedin" }}<span class="member-links__tip{{ partial "sections/members/tip-size.html" . }}"><span class="sr-only">LinkedIn: </span>{{ . }}</span></a></li>
+        {{- end }}
+        {{- with .Params.layer5 }}
+        <li class="member-links__item"><a href="https://cloud.layer5.io/user/{{ . }}"><img src="{{ partial "sections/members/asset.html" "meshery/icon-only/meshery-logo-light.svg" }}" alt="" width="32" height="32"><span class="member-links__tip">Meshery</span></a></li>
+        {{- end }}
+        {{- with .Params.meshmate }}
+        <li class="member-links__item"><a href="{{ "/community/meshmates" | relURL }}"><img src="{{ partial "sections/members/asset.html" "meshmate/meshmate-icon.svg" }}" alt="" width="32" height="32"><span class="member-links__tip">Meshmate</span></a></li>
+        {{- end }}
+      </ul>
+    </div>
+  </div>
+
+  {{- $posts := where site.RegularPages "Params.author" $name -}}
+  {{- with $posts }}
+  <section class="member-posts" aria-labelledby="member-posts-title">
+    <h2 class="member-posts__title" id="member-posts-title">Posts by {{ $name }}</h2>
+    <ul class="plain member-posts__list">
+      {{- range .ByDate.Reverse }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if not .Date.IsZero }} <time class="member-posts__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>{{ end }}</li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  <div class="member-single__cta">
+    <p>Would you Like a Member Profile?</p>
+    {{ partial "button.html" (dict "url" "/community" "text" "Start Contributing Today" "style" "primary" "class" "member-single__cta-btn") }}
+  </div>
+</div>
 {{ end }}

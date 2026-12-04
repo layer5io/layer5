@@ -1,0 +1,10 @@
+{{- /* sections/blog/date.html — Gatsby (moment) date strings used by the blog.
+     {{ partial "sections/blog/date.html" (dict "date" .Date "style" "short|long|nocomma") }}
+     short "MMM Do, YYYY" (Dec 1st, 2026) · long "MMMM Do, YYYY" (December 1st, 2026) · nocomma "MMM Do YYYY" (Dec 1st 2026) */ -}}
+{{- $t := .date }}{{ $d := $t.Day }}{{ $sfx := "th" -}}
+{{- if not (in (slice 11 12 13) (mod $d 100)) }}{{ $sfx = index (dict "1" "st" "2" "nd" "3" "rd") (string (mod $d 10)) | default "th" }}{{ end -}}
+{{- $s := "" -}}
+{{- if eq .style "long" }}{{ $s = printf "%s %d%s, %d" ($t.Format "January") $d $sfx $t.Year -}}
+{{- else if eq .style "nocomma" }}{{ $s = printf "%s %d%s %d" ($t.Format "Jan") $d $sfx $t.Year -}}
+{{- else }}{{ $s = printf "%s %d%s, %d" ($t.Format "Jan") $d $sfx $t.Year }}{{ end -}}
+{{- return $s -}}

@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { internalRefs, checkLinks } from '../check-links.mjs';
+import { internalRefs, checkLinks, lycheeIgnore } from '../check-links.mjs';
 import { readAllowList } from '../verify-urls.mjs';
 
 const script = path.join(path.dirname(fileURLToPath(import.meta.url)), '../check-links.mjs');
@@ -18,6 +18,11 @@ test('internalRefs: root-relative only, normalized, query/hash dropped, unquoted
 test('internalRefs: absolute layer5.io links are internal, other hosts are not', () => {
   const html = '<a href="https://layer5.io/learn/academy">a</a> <a href="https://layer5.io">h</a> <a href="https://www.layer5.io/pricing#x">w</a> <a href="https://layer5.io.evil/x">e</a> <a href="https://cloud.layer5.io/x">c</a>';
   assert.deepEqual(internalRefs(html), ['/learn/academy/', '/', '/pricing/']);
+});
+
+test('internalRefs: HTML-escaped ampersands in attribute values are decoded', () => {
+  const html = '<img src="/i/aws-a-&amp;-b/x-&amp;-y.svg">';
+  assert.deepEqual(internalRefs(html), ['/i/aws-a-&-b/x-&-y.svg']);
 });
 
 test('checkLinks: built targets pass, live URLs in allow-listed collections are pending, the rest are broken', () => {
@@ -50,8 +55,32 @@ test('CLI: pages, alias stubs and files resolve; a broken link exits 1', () => {
   const allow = path.join(dir, 'allow');
   fs.writeFileSync(allow, 'blog\n');
   const ok = execFileSync(process.execPath, [script, '--public', pub, '--allow', allow], { encoding: 'utf8' });
-  assert.match(ok, /pending \(live, not migrated yet\): 1 {2}BROKEN: 0/);
+  assert.match(ok, /pending \(live, not migrated yet\): 1 {2}known \(404 on live too\): 0 {2}BROKEN: 0/);
   put('a/index.html', '<a href="/missing/">m</a>');
   assert.throws(() => execFileSync(process.execPath, [script, '--public', pub, '--allow', allow], { stdio: 'pipe', encoding: 'utf8' }),
     (e) => e.status === 1 && /\/missing\/ {2}\(1 page, e\.g\. \/a\/index\.html\)/.test(e.stdout));
+});
+
+test('CLI: --known targets (404 on live too) are reported but do not fail; stale entries are listed', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-known-'));
+  const pub = path.join(dir, 'public');
+  fs.mkdirSync(pub, { recursive: true });
+  fs.writeFileSync(path.join(pub, 'index.html'), '<a href="/gone/">g</a>');
+  const known = path.join(dir, 'known');
+  fs.writeFileSync(known, '# comment\n/gone\n/old-entry/\n');
+  const out = execFileSync(process.execPath, [script, '--public', pub, '--allow', path.join(dir, 'none'), '--known', known], { encoding: 'utf8' });
+  assert.match(out, /known \(404 on live too\): 1  BROKEN: 0/);
+  assert.match(out, /Known broken[\s\S]*\/gone\//);
+  assert.match(out, /Stale [\s\S]*\/old-entry\//);
+  assert.match(out, /OK: no broken internal links/);
+});
+
+test('lycheeIgnore: escaped path, optional trailing slash, anchored at the end', () => {
+  const [a, b] = lycheeIgnore(['/projects/sistent/', '/blog/v1.2/']);
+  assert.equal(b, '/projects/sistent/?$');
+  assert.equal(a, '/blog/v1\\.2/?$');
+  const re = new RegExp(b);
+  assert.ok(re.test('file:///w/hugo/public/projects/sistent'));
+  assert.ok(re.test('file:///w/hugo/public/projects/sistent/'));
+  assert.ok(!re.test('file:///w/hugo/public/projects/sistent/button'));
 });

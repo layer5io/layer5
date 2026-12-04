@@ -1,0 +1,14 @@
+{{- /* Page header band (Gatsby: sections/Docker-Meshery/index.js, .page-header-section). */ -}}
+<div class="docker-ext__header">
+  <div class="g-row">
+    <div class="g-col g-col--sm-12 g-col--md-6">
+      <h1>{{ .title }}</h1>
+    </div>
+    <div class="g-col g-col--sm-12 g-col--md-3">
+      {{ partial "image.html" (dict "src" "products/docker-extension/meshery-logo-white.svg" "alt" "Meshery" "class" "docker-ext__logo" "eager" true) }}
+    </div>
+    <div class="g-col g-col--sm-12 g-col--md-3">
+      {{ partial "image.html" (dict "src" "products/docker-extension/docker_white.svg" "alt" "Docker" "class" "docker-ext__logo" "eager" true) }}
+    </div>
+  </div>
+</div>

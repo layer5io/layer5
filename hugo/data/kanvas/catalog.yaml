@@ -1,0 +1,45 @@
+# Gatsby src/sections/Kanvas/kanvas-catalog.js: the four catalog icons and the 15 spinning catalog cards.
+services:
+  - title: Cloud Native Patterns
+    image: kanvas/catalog/service-mesh-pattern.svg
+    alt: Kanvas dashboard showing service retries in Kubernetes visualization
+  - title: Design
+    image: kanvas/icon-only/kanvas-icon-color.svg
+    alt: Design logo
+  - title: Models
+    image: kanvas/catalog/meshery-logo.svg
+    alt: Models logo
+  - title: OPA Policies
+    image: kanvas/opa.svg
+    alt: OPA policies management illustration in Kanvas service mesh
+cards:
+  - image: mutual-tls.svg
+    alt: Kanvas Mutual TLS security feature for Kubernetes workloads
+  - image: retries.svg
+    alt: Kanvas dashboard showing service retries in Kubernetes visualization
+  - image: traces.svg
+    alt: Kanvas tracing visualization for distributed Kubernetes services
+  - image: denial.svg
+    alt: Access denial control feature in Kanvas service mesh
+  - image: correlate-event.svg
+    alt: Event correlation view in Kanvas dashboard
+  - image: only-wagent.svg
+    alt: Kanvas only agent monitoring feature for clusters
+  - image: node-agent.svg
+    alt: Kanvas node agent metrics visualization for Kubernetes
+  - image: single-tenant.svg
+    alt: Single tenant Kubernetes deployment dashboard in Kanvas
+  - image: pre-provision.svg
+    alt: Kanvas pre-provisioning configuration for Kubernetes clusters
+  - image: circuit-breaker.svg
+    alt: Circuit breaker monitoring in Kanvas service mesh
+  - image: retry-deadline.svg
+    alt: Retry deadline feature in Kanvas observability dashboard
+  - image: singleton.svg
+    alt: Singleton service pattern visualization in Kanvas
+  - image: jwt.svg
+    alt: JWT transformer process view in Kanvas Kubernetes dashboard
+  - image: multicluster.svg
+    alt: Multi-cluster management view in Kanvas
+  - image: http.svg
+    alt: HTTP metrics monitoring dashboard in Kanvas for Kubernetes

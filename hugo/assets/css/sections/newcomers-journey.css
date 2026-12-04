@@ -1,0 +1,26 @@
+/* Contributor's Journey row + newcomers map (partials/sections/community/{journey,newcomers-map}.html).
+   Ports the .newcomers-journey / .heading-start rules of Handbook.style.js and NewcomersPageWrapper.style.js, and
+   newcomers-map.js. Loaded with front matter `styles: [newcomers-journey]`. */
+.newcomers-journey { display: flex; flex-wrap: wrap; align-items: center; margin: 2.5rem 0 3rem; text-align: center; }
+.newcomers-journey > .journey-col { flex: 0 0 100%; max-width: 100%; }
+.newcomers-journey h2 { margin: 0 0 2rem; padding: 0; font-size: 2.125rem; font-weight: 600; line-height: normal; }
+.newcomers-journey .heading { display: flex; flex-direction: column; align-items: center; }
+.heading-start { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: center; margin-top: -2rem; }
+.heading-start__label { margin: 0 0 .5rem; font-size: 1.125rem; font-weight: 400; line-height: normal; letter-spacing: normal; }
+.heading-start img, .heading-start svg { width: 4rem; height: 3rem; margin: 20px 0; transform: rotate(90deg); transition: .5s; object-fit: contain; }
+@media (min-width: 1300px) {
+  .newcomers-journey { margin: 2.5rem 5rem 3rem 0; }
+  .newcomers-journey > .journey-col { flex: 0 0 50%; max-width: 50%; }
+  .heading-start { flex-direction: row; align-self: flex-end; margin-right: 2rem; }
+  .heading-start__label { margin: 0 1rem 0 0; }
+  .heading-start img, .heading-start svg { transform: none; }
+  .heading-start img:hover { padding-left: 1rem; }
+}
+.newcomers-map .poly-1, .newcomers-map .poly-2, .newcomers-map .poly-3 { fill: #ffffff; }
+.newcomers-map a path { fill: #3c494e; transition: fill .5s; }
+.newcomers-map a:hover path, .newcomers-map a:focus-visible path { fill: #00b39f; transition: fill 0s; }
+.newcomers-journey .heading:hover ~ .journey-col #nc-newcomers-guide path { fill: #00b39f; }
+.newcomers-map-wrap svg { width: 100%; height: auto; }
+.newcomers-map path { stroke: #00b39f; }
+html[data-theme="dark"] .newcomers-map path { stroke: #00d3a9; }
+@media (max-width: 62rem) { .newcomers-journey h2 { font-size: 1.75rem; } }

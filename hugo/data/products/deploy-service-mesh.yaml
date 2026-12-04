@@ -1,0 +1,33 @@
+# /deploy-service-mesh/ (layouts/page/deploy-service-mesh.html). Gatsby: src/sections/DeployServiceMesh/index.js.
+hero:
+  title: '"When should I deploy a service mesh?"'
+  subtitle: "the adopter's dilemma"
+info:
+  - title: "Factors of your service mesh's functionality"
+    columns:
+      - { title: "it depends...", text: "At this point, you might be thinking, “I have a container orchestrator. Why do I need another infrastructure layer?”" }
+      - { title: "Service-level needs", text: "With microservices and containers mainstreaming, container orchestrators provide much of what the cluster (nodes and containers) need." }
+  - title: "Factors of your enviroment and workloads"
+    columns:
+      - { title: "Service communication", text: "The higher volume of service requests that you have to internal and external services there are, the more insight and control you will need and the higher the return on investment your service mesh will deliver." }
+      - { title: "Observability", text: "Edge focus—metrics and usage are for response time to clients and request failure rates." }
+button: "Take The Full Questionaire"
+meter_title: "How Strongly to Consider a Service Mesh"
+# Factors, in Gatsby order. The first three are open; the rest unlock after "Continue". `message` is the line
+# prefix of the submitted summary (Gatsby submitSurvey), `tip` the hover bubble.
+factors:
+  - { id: dsm-interservice-communication, label: "Interservice Communication", message: "Interservice communication", tip: "The higher volume of service requests that you have to internal and external services there are, the more insight and control you will need and the higher the return on investment your service mesh will deliver." }
+  - { id: dsm-observability, label: "Observability", message: "Observability", tip: "Edge focus—metrics and usage are for response time to clients and request failure rates." }
+  - { id: dsm-api-perspective, label: "Perspective from which you think of your APIs", message: "API perspective", tip: "Strong separation of external and internal users. Focused on external API experience. APIs are used primarily for client-facing interaction.APIs are for clients only." }
+  - { id: dsm-security-model, label: "Security Model", message: "Security model", tip: "The security characteristics are desirable qualities of any deployment. Apply defense-in-depth. Why not pull these into a single layer of control?" }
+  - { id: dsm-service-count, label: "# of services", message: "Number of services", tip: "Deploy a service mesh early. Doing so lowers risk and affords you time to become confident with the operations of a service mesh." }
+  - { id: dsm-service-reliability, label: "Service reliability", message: "Service reliability", tip: "Resilient infrastructure and highly available services are ideal in any environment. Let the service mesh do the heavy lifting for you." }
+  - { id: dsm-organization-size, label: "Size of your organization", message: "Organization size", tip: "a very small (<5 engineer) team" }
+  - { id: dsm-stack-diversity, label: "Diversity of application stack", message: "Application stack diversity", tip: "Whether your environment is polyglot or not, service mesh instrumentation delivers uniformity, decouples Dev and Ops, and melts infrastructure concern off of application code." }
+survey_title: "Complete the survey and receive <br>an in-depth analysis"
+done: "Your response has been recorded!"
+book:
+  tag: "Services-first Network"
+  title: "Learn about <br>cloud-native architecture."
+  text: "Service meshes provide intent-based networking for microservices describing desired behavior of the network in the face of constantly changing conditions and network topology."
+  url: "/learn/service-mesh-books/the-enterprise-path-to-service-mesh-architectures-2nd-edition"

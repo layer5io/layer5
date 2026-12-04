@@ -1,0 +1,36 @@
+# Plan cards (Gatsby src/sections/Pricing/generatePlans.js). `key` matches subscription_tier in features.json.
+# Prices are USD; the currency picker is a Phase 4 island (data-island="pricing-currency").
+- key: Free
+  tier: Personal
+  featured: false
+  label: Free Forever
+  monthly: 0
+  yearly: 0
+  byline: The basics for individuals and organizations
+  byline2: Everything from Open Source, plus...
+  button: { text: Join for Free, url: "https://cloud.layer5.io" }
+- key: TeamDesigner
+  tier: Team Designer
+  featured: true
+  label: Most Popular
+  monthly: 16
+  yearly: 164
+  byline: Advanced collaboration for declarative DevOps
+  byline2: "← Everything included in Free, plus..."
+  button: { text: Start Free Trial, url: "https://cloud.layer5.io" }
+- key: TeamOperator
+  tier: Team Operator
+  featured: false
+  monthly: 16
+  yearly: 164
+  byline: Advanced collaboration for imperative DevOps
+  byline2: "← Everything included in Free, plus..."
+  button: { text: Start Free Trial, url: "https://cloud.layer5.io" }
+- key: Enterprise
+  tier: Enterprise
+  featured: false
+  monthly: 44
+  yearly: 449
+  byline: Flexible deployment, and MSP multi-tenancy.
+  byline2: "← Everything included in Team, plus..."
+  button: { text: Contact Sales, url: /company/contact }

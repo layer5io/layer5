@@ -1,0 +1,20 @@
+{{- /* Gatsby src/sections/Playground/playground-features.js. Copy: data/cnm/playground.yaml */ -}}
+{{- $d := hugo.Data.cnm.playground -}}
+<div class="pg-features">
+  <h2 class="pg-features__title">{{ $d.title }}</h2>
+  <hr class="pg-features__rule">
+  {{- range $d.features }}
+  <div class="pg-feature{{ if .reverse }} pg-feature--reverse{{ end }}">
+    <div class="pg-feature__text">
+      <h3>{{ .title }}</h3>
+      <p class="pg-feature__desc">{{ .text }}</p>
+      {{- with .url }}
+      <a class="cnm-btn pg-feature__btn" href="{{ . }}">Learn more</a>
+      {{- end }}
+    </div>
+    <div class="pg-feature__image{{ if .scaled }} pg-feature__image--scaled{{ end }}">
+      {{ partial "image.html" (dict "src" .image "dark" (.dark | default "") "alt" .alt) }}
+    </div>
+  </div>
+  {{- end }}
+</div>

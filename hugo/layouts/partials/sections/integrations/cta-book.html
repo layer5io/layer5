@@ -1,0 +1,13 @@
+{{- /* sections/integrations/cta-book.html — "Learn about cloud native architecture" book CTA (Individual-Integrations/cta-book.js). */ -}}
+{{- $book := "/learn/service-mesh-books/the-enterprise-path-to-service-mesh-architectures-2nd-edition" -}}
+<section class="ig-book">
+  <div class="ig-book__text">
+    <p class="ig-book__cover">Services-first Network</p>
+    <h2>Learn about<br>cloud native architecture</h2>
+    <p>Service meshes provide intent-based networking for microservices describing desired behavior of the network in the face of constantly changing conditions and network topology.</p>
+    {{ partial "button.html" (dict "url" $book "text" "Learn More" "style" "primary" "class" "ig-btn") }}
+  </div>
+  <div class="ig-book__img">
+    <a href="{{ $book | relURL }}">{{ partial "image.html" (dict "src" "learn/book-cover.webp" "alt" "Book Image" "sizes" "(min-width: 576px) 50vw, 100vw") }}</a>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{- /* /cloud-native-management/generate-aws-architecture-diagram/ — Gatsby src/sections/AWS-Diagram (FeatureHero, diagram, review slider).
+     Shared partials: partials/sections/cnm/diagram/; copy: data/cnm/diagrams.yaml (aws). */ -}}
+{{- $d := hugo.Data.cnm.diagrams.aws -}}
+<div class="cnm cnm--cnm-diagram cnm--cnm-aws-diagram cnm-base">
+  {{ partial "sections/cnm/diagram/feature-hero.html" (dict "data" $d.hero) }}
+  {{ partial "sections/cnm/diagram/diagram.html" (dict "key" "aws") }}
+  {{ partial "sections/cnm/review-slider.html" . }}
+</div>
+{{ end }}

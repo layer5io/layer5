@@ -1,0 +1,11 @@
+{{- /* Previous / Next buttons (src/sections/Community/Handbook/handbook-single/HandbookPagination.js).
+     Input: dict "page" "pages" (handbook pages sorted by title). */ -}}
+{{- $page := .page -}}
+{{- $i := -1 -}}
+{{- range $k, $p := .pages }}{{ if eq $p $page }}{{ $i = $k }}{{ end }}{{ end -}}
+{{- if ge $i 0 }}
+<div class="hb-pager">
+  {{- if gt $i 0 }}{{ with index $.pages (sub $i 1) }}{{ partial "button.html" (dict "url" .RelPermalink "text" "← Previous" "style" "default" "aria_label" (printf "Previous: %s" .Title)) }}{{ end }}{{ end -}}
+  {{- if lt $i (sub (len .pages) 1) }}{{ with index $.pages (add $i 1) }}{{ partial "button.html" (dict "url" .RelPermalink "text" "Next →" "style" "primary" "aria_label" (printf "Next: %s" .Title)) }}{{ end }}{{ end -}}
+</div>
+{{- end }}

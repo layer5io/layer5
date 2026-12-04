@@ -1,0 +1,37 @@
+# Integrations whose color logo is too dark for the dark theme: the list grid shows their darkModeIntegrationIcon instead
+# (DARK_MODE_LOGO_SLUGS in src/sections/Meshery/Meshery-integrations/IntegrationsGrid.js). Values are URL slugs.
+- actions-runner-controller-arc
+- aerospike-kubernetes-operator
+- awx-operator
+- chaosblade
+- cloudnativepg
+- contrail-analytics
+- cortex
+- dapr
+- github-actions-runner-operator
+- github-actions-runners
+- helm-controller
+- intel-device-plugins-operator
+- kommander
+- kong-api-gateway
+- kong-mesh
+- kubevela
+- kuma
+- skooner
+- vela-workflow
+- victoria-metrics-k8s-stack
+- containerd
+- tuf
+- tikv-operator
+- ngrok-operator
+- kube-rs
+- kubeform-provider-aws
+- wordpress-operator
+- scheduler-plugins
+- aws-node-termination-handler
+- aws-target-group-binding
+- aws-vpc-cni
+- rustrial-aws-eks-iam-auth-controller
+- aws-opensearch-service
+- aws-simple-queuing-service
+- aws-systems-manager

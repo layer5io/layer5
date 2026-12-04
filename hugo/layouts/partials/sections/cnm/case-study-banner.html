@@ -1,0 +1,17 @@
+{{- /* Gatsby src/components/Case-study-banner, caseStudy="tcs" (used on /cloud-native-management/solutions/).
+     The hover zoom on the side logos is CSS (cnm-solutions.css, .cnm-csb). */ -}}
+{{- $title := "See how TCS Labs powers its Internal Developer Platform with Kanvas" -}}
+<a class="cnm-csb" href="/resources/case-study/tcs-labs-adoption-of-meshery-and-kanvas" aria-label="{{ $title }}">
+  <div class="cnm-csb__small">
+    <div class="cnm-csb__small-desc"><h2>{{ $title }}</h2></div>
+    <div class="cnm-csb__graphic">{{ partial "image.html" (dict "src" "cnm/case-study/tcs-labs-meshery.svg" "alt" "TCS Labs Meshery Case Study") }}</div>
+  </div>
+  <div class="cnm-csb__large">
+    <div class="cnm-csb__side cnm-csb__side--left">{{ partial "image.html" (dict "src" "cnm/case-study/kanvas-icon-color.svg" "alt" "Kanvas Logo") }}</div>
+    <div class="cnm-csb__desc">
+      <h2>{{ $title }}</h2>
+      <div class="cnm-csb__ribbon"><span>Case Study</span></div>
+    </div>
+    <div class="cnm-csb__side cnm-csb__side--right">{{ partial "image.html" (dict "src" "cnm/case-study/tcs-labs-logo-dark.svg" "dark" "cnm/case-study/tcs-labs-logo-light.svg" "alt" "TCS Labs Logo") }}</div>
+  </div>
+</a>

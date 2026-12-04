@@ -1,0 +1,31 @@
+{{- /*
+  sections/events/upcoming.html — the "upcoming events" slider (src/components/UpcomingEventCard, Swiper).
+  Context: the events with `upcoming: true`, newest first. Renders every slide; the first is shown and the dots switch
+  slides (assets/js/sections/events.js). data-island="events-upcoming" marks it for the Phase 4 swipe/mousewheel port.
+*/ -}}
+{{- with . }}
+<div class="upcoming" data-island="events-upcoming" role="region" aria-roledescription="carousel" aria-label="Upcoming events">
+  <div class="upcoming__slides">
+    {{- range $i, $p := . }}
+    <div class="upcoming__slide" id="upcoming-{{ $i }}" role="group" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ len $ }}"{{ if $i }} hidden{{ end }}>
+      <div class="upcoming__img">
+        <a href="{{ .RelPermalink }}" aria-label="View event: {{ .Title }}">{{ partial "image-thumbnail.html" (dict "page" . "alt" .Title "eager" (eq $i 0) "sizes" "(min-width: 50rem) 480px, 90vw") }}</a>
+      </div>
+      <div class="upcoming__content">
+        <h3 class="upcoming__title">{{ .Title }}</h3>
+        <p class="upcoming__date">{{ partial "date-long.html" .Date }}</p>
+        {{ with .Params.abstract }}<p class="upcoming__description">{{ . }}</p>{{ end }}
+        {{ partial "button.html" (dict "url" (.Params.eurl | default .RelPermalink) "text" "Join Now" "style" "secondary" "class" "upcoming__button") }}
+      </div>
+    </div>
+    {{- end }}
+  </div>
+  {{- if gt (len .) 1 }}
+  <div class="upcoming__dots" role="group" aria-label="Choose slide">
+    {{- range $i, $p := . }}
+    <button type="button" class="upcoming__dot{{ if not $i }} active{{ end }}" data-slide="{{ $i }}" aria-controls="upcoming-{{ $i }}" aria-label="Go to slide {{ add $i 1 }}"{{ if not $i }} aria-current="true"{{ end }}></button>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+{{- end }}

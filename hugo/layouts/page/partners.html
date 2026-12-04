@@ -1,0 +1,33 @@
+{{- /* /partners/ — Gatsby: src/pages/partners.js → sections/Partners (index.js, partners.js, partner.style.js).
+     Content: data/company/partners.yaml. Styles: css/sections/partners.css. */ -}}
+{{ define "main" }}
+{{- $d := hugo.Data.company.partners -}}
+{{- $p := . -}}
+<div class="partners-page">
+  {{ partial "sections/partners/hero.html" (dict "page" $p "d" $d.hero) }}
+  <div class="container">
+    <div class="academic-container">
+      <div class="acad-container-body">
+        <h2 class="heading">{{ $d.academic.heading }}</h2>
+        {{ $d.academic.body }}
+      </div>
+    </div>
+    {{- $n := len $d.academic.partners }}
+    {{- range $i, $partner := $d.academic.partners }}
+    {{ partial "sections/partners/partner.html" (dict "page" $p "partner" $partner "index" $i) }}
+    {{- end }}
+    <h2 class="heading">{{ $d.technology.heading }}</h2>
+    {{- range $i, $partner := $d.technology.partners }}
+    {{ partial "sections/partners/partner.html" (dict "page" $p "partner" $partner "index" (add $i $n)) }}
+    {{- end }}
+    <div class="partner-button-cont">
+      <div class="partner-btn-cont-head">
+        <h2>{{ $d.cta.heading }}</h2>
+      </div>
+      <div class="partner-btn-cont-body">
+        {{ partial "button.html" (dict "url" $d.cta.button_url "text" $d.cta.button_text "style" "primary") }}
+      </div>
+    </div>
+  </div>
+</div>
+{{ end }}

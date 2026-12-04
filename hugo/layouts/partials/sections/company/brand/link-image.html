@@ -1,0 +1,13 @@
+{{- /* Large linked preview (brand guide, bookmarks). Params: page, block (title, text, url, src, alt). */ -}}
+{{- $b := .block -}}
+<div class="b-row{{ if $b.title }} b-row--wrap{{ end }}">
+  {{- with $b.title }}
+  <div class="b-col b-col-xs-12"><h3 class="layerH3 in">{{ . }}</h3></div>
+  {{- end }}
+  <div class="b-col b-col-xs-12">
+    {{- with $b.text }}<p class="layerH3">{{ . }}</p>{{ end }}
+    <div class="b-row bookmarks">
+      <a href="{{ $b.url | relURL }}" target="_blank" rel="noreferrer">{{ partial "sections/company/brand/img.html" (dict "page" $.page "src" $b.src "alt" $b.alt "class" "bookmarks") }}</a>
+    </div>
+  </div>
+</div>

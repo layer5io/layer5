@@ -1,0 +1,64 @@
+# /learn/ landing page (Gatsby: src/sections/Learn/index.js + LearnPage-Sections/*).
+hero:
+  title: "Learn Cloud Native"
+  subtitle: "Free training and how-tos on cloud native architectures, deployment models with Kubernetes, Istio, Prometheus, Open Policy Agent, Jaeger, Terraform, Linkerd, Consul..."
+books:
+  heading: "Service Mesh Books"
+  limit: 2
+  button: { text: "Checkout all service mesh books", url: "/learn/service-mesh-books/" }
+workshops:
+  heading: "Workshops"
+  text: "Register for the service mesh workshops given by the experts at Layer5 and learn how to <i>mesh</i>"
+  limit: 3
+  button: { text: "Checkout all workshops", url: "/learn/workshops/" }
+# LearnPage-Sections/feedbackData.js
+feedback:
+  - feedback: "I couldn't have enjoyed this workshop more than I did. The Advanced Istio workshop given by Docker Captains was great."
+    workshop: "DockerCon: Advanced Istio"
+    name: "Ryan Anders"
+  - feedback: "I am much more confident than before. The service mesh training from Layer5 is what I needed to kickstart our use of Linkerd."
+    workshop: "Introduction to Service Mesh with Linkerd"
+    name: "Raul Perez"
+  - feedback: "Meshery made understanding how Linkerd and Istio are different and where their strengths lie much easier. We're going to use Meshery in our CI process now."
+    workshop: "O'Reilly Training: Introduction to Linkerd"
+    name: "Abel Kahn"
+  - feedback: "Amazing content. I really enjoyed how the instructors made sure that I was able to keep up. No student was left behind."
+    workshop: "KubeCon: Using Istio"
+    name: "David Johnson"
+  - feedback: "The workshop changed my understanding of what a service mesh can do. I didn't realize (how) many functions Istio can provide."
+    workshop: "CCOSS: Understanding and Contributing to Istio"
+    name: "Miguel V. Santos"
+  - feedback: "Very knowledgeable instructors. Patient with my questions, too."
+    workshop: "OSCON: Advanced Service Meshing"
+    name: "Wei Zhang"
+# LearnPage-Sections/learn.js (labs: first four scenarios of Kanvas-Labs/courseData.js)
+labs:
+  heading_highlight: "Meshery - "
+  heading: "Learn how to manage Kubernetes"
+  courses:
+    - { text: "Getting started with any service mesh", url: "/learn/kanvas-labs/" }
+    - { text: "Managing the performance of your microservices", url: "/learn/kanvas-labs/" }
+  subheading: "Learn to DevOps through interactive labs"
+  scenarios:
+    - title: "Working with Meshery and Istio"
+      info: "Learn how to run Meshery, install Istio and deploy a sample app"
+      url: "/learn/kanvas-labs/working-with-meshery-and-istio"
+    - title: "Working with Meshery and Linkerd"
+      info: "Learn how to run Meshery, install Linkerd and deploy a sample app"
+      url: "/learn/kanvas-labs/working-with-meshery-and-linkerd"
+    - title: "Working with Meshery and Consul"
+      info: "Learn how to run Meshery, install Consul and deploy a sample app"
+      url: "/learn/kanvas-labs/working-with-meshery-and-consul"
+    - title: "Working with Meshery and Kuma"
+      info: "Learn how to run Meshery, install Kuma and deploy a sample app"
+      url: "/learn/kanvas-labs/working-with-meshery-and-kuma"
+  button: { text: "Checkout all the labs", url: "/learn/kanvas-labs/" }
+learning_paths:
+  heading: "Learning Paths"
+  subtitle: "Learn DevOps and platform engineering"
+  button: { text: "Checkout all learning paths", url: "/learn/learning-paths/" }
+# src/sections/Community/Join-community (props from Learn/index.js)
+join:
+  heading: "Don't Learn Alone"
+  text: "Check out the Layer5 community, join us on Slack and learn with the community"
+  button: { text: "Join Our Talented Community", url: "https://slack.layer5.io/" }

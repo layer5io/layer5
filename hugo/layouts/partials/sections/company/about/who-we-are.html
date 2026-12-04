@@ -1,0 +1,21 @@
+{{- /* "Who Are We? / Industry stewards" badges (Gatsby: sections/Company/WhoWeAre). */ -}}
+{{- $p := .page }}{{ $w := .d -}}
+<div class="whoweare" id="whoweare">
+  <div class="container">
+    <p class="demo-2">{{ $w.eyebrow }}</p>
+    <h2 class="about-h">{{ $w.heading }}</h2>
+    <p class="demo">{{ $w.lead }}</p>
+  </div>
+  {{- range $i, $row := $w.rows }}
+  <ul class="whoweare__row{{ if $i }} whoweare__row--center{{ end }}">
+    {{- range $row }}
+    <li class="columnWrap">
+      <div class="item">
+        {{ partial "image.html" (dict "page" $p "src" $w.icon "decorative" true) }}
+        <p>{{ . }}</p>
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</div>

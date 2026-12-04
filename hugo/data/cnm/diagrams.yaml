@@ -1,0 +1,113 @@
+# The three "generate-*-architecture-diagram" pages (Gatsby src/sections/{AWS,GCP,Kubernetes}-Diagram/{index,diagram}.js,
+# sections/FeatureHero, components/RelatedPicks). Images: assets/images/cnm/diagram/. Rows alternate image/text, as live.
+related:
+  # components/RelatedPicks: use-cases with category "supportedplatform" (alphabetical, as live); the current page is left out.
+  - key: aws
+    title: "AWS orchestration and architecture diagramming"
+    url: /cloud-native-management/generate-aws-architecture-diagram
+    image: cnm/diagram/related/aws-light.svg
+    dark: cnm/diagram/related/aws.svg
+  - key: gcp
+    title: "GCP orchestration and architecture diagramming"
+    url: /cloud-native-management/generate-gcp-architecture-diagram
+    image: cnm/diagram/related/gcp-diagram-light.svg
+    dark: cnm/diagram/related/gcp-diagram-dark.svg
+  - key: kubernetes
+    title: "Kubernetes orchestration and architecture diagramming"
+    url: /cloud-native-management/generate-kubernetes-architecture-diagram
+    image: cnm/diagram/related/kubernetes-light.svg
+    dark: cnm/diagram/related/kubernetes.svg
+
+aws:
+  hero:
+    heading: "AWS Orchestration and Diagramming Software"
+    sub_heading: "Orchestrate and Design Amazon Web Services architecture diagrams easily with predefined templates and symbols designed for professionals."
+    image: cnm/diagram/related/aws.svg
+    alt: "AWS architecture diagram designed in Kanvas"
+    cta_title: "Try Kanvas Now!"
+    cta_url: /cloud-native-management/kanvas
+  rows:
+    - heading: "Diagram + Config = Awesome!"
+      caption: "Stop wrestling with code templates! Our visual configuration interface gives you the precision of code with the ease of a diagram."
+      image: cnm/diagram/aws/config.gif
+      alt: "AWS Diagrams for anything"
+    - heading: "Deploy  with No Code AWS"
+      caption: "Our visual AWS interface enables anyone to deploy production-grade software with no code. Whether you're new to AWS and are looking for the best way to learn or a seasoned pro, Kanvas has all the features you need to be successful in deploying and configuring your software, all with no code."
+      image: cnm/diagram/aws/deploy.gif
+      alt: "AWS Diagrams for anything"
+    - heading: "Visual drag & drop"
+      caption: "Kanvas allow you to drag, drop and connect all your cloud components together simply and easily - no-code required!"
+      image: cnm/diagram/aws/drag-drop.gif
+      alt: "AWS Diagrams for anything"
+      link: /cloud-native-management/kanvas/design
+      link_text: "Learn more"
+    - heading: "Extensive AWS Icon Library"
+      caption: "Utilize a vast and continually expanding collection of AWS icons designed for both diagramming and orchestration scenarios. Craft globally comprehensible diagrams that are not only authentic but also aligned with the latest industry standards."
+      image: cnm/diagram/aws/icon-library.gif
+      alt: "AWS Diagrams for anything"
+    - heading: "Kickstart with Ready-to-Use Templates"
+      caption: "Jumpstart your projects with our quick-start templates designed for both AWS diagramming and orchestration management. Access a range of professionally crafted templates that are fully customizable, ensuring you can tailor them to your specific needs."
+      image: cnm/diagram/aws/templates-dark.svg
+      alt: "Designing AWS Diagrams with Kanvas"
+      link: /cloud-native-management/catalog
+      link_text: "Learn more"
+
+gcp:
+  hero:
+    heading: "GCP Orchestration and Diagramming Software"
+    sub_heading: "Orchestrate and design Google Cloud Platform architecture diagrams easily with predefined templates designed for professionals."
+    image: cnm/diagram/related/gcp-diagram-dark.svg
+    alt: "Google Cloud Platform architecture diagram designed in Kanvas"
+    cta_title: "Try Kanvas Now!"
+    cta_url: /cloud-native-management/kanvas
+  rows:
+    - heading: "Visual drag & drop"
+      caption: "Kanvas allow you to drag, drop and connect all your cloud components together simply and easily - no-code required!"
+      image: cnm/diagram/gcp/gcp-drag-drop.gif
+      alt: "GCP Diagrams for anything"
+      link: /cloud-native-management/kanvas/design
+      link_text: "Learn more"
+    - heading: "Extensive GCP component library"
+      caption: "Utilize a vast and continually expanding collection of GCP icons designed for both diagramming and orchestration scenarios. Craft globally comprehensible diagrams that are not only authentic but also aligned with the latest industry standards."
+      image: cnm/diagram/gcp/gcp-icon-library.gif
+      alt: "GCP Diagrams for anything"
+    - heading: "Kickstart with Ready-to-Use Templates"
+      caption: "Jumpstart your projects with our quick-start templates designed for both GCP diagramming and orchestration management. Access a range of professionally crafted templates that are fully customizable, ensuring you can tailor them to your specific needs."
+      image: cnm/diagram/gcp/gcp-catalog-dark.svg
+      alt: "Designing GCP Diagrams with Kanvas"
+      link: /cloud-native-management/catalog
+      link_text: "Learn more"
+
+kubernetes:
+  hero:
+    heading: "Kubernetes Orchestration and Diagramming software"
+    sub_heading: "Orchestrate and design Kubernetes architecture diagrams easily with predefined templates and symbols designed for professionals."
+    image: cnm/diagram/related/kubernetes.svg
+    alt: "Kubernetes architecture diagram designed in Kanvas"
+    cta_title: "Try Now!"
+    cta_url: "https://cloud.layer5.io"
+  rows:
+    - heading: "Kubernetes made simple."
+      caption: "Ditch the code complexity. Design your Kubernetes clusters visually, then deploy with confidence."
+      image: cnm/diagram/kubernetes/config.gif
+      alt: "Kubernetes Diagrams for anything"
+    - heading: "No Code Kubernetes Deployments"
+      caption: "Kanvas for Kubernetes empowers anyone to deploy production-ready infrastructure effortlessly. No coding experience? No problem! Kanvas offers all the tools you need to deploy and configure your software on Kubernetes, the top container orchestrator, without writing a single line of code. Perfect for beginners learning the ropes or seasoned professionals seeking streamlined workflows, Kanvas ensures success in deploying and managing your applications on Kubernetes."
+      image: cnm/diagram/kubernetes/deploy.gif
+      alt: "Kubernetes Diagrams for anything"
+    - heading: "From Idea to Infrastructure in Seconds"
+      caption: "Unlock the power of cloud-native computing without the coding complexity. Kanvas' drag-and-drop interface lets you visualize and build your cloud infrastructure effortlessly."
+      image: cnm/diagram/kubernetes/drag-drop.gif
+      alt: "Kubernetes Diagrams for anything"
+      link: /cloud-native-management/kanvas/design
+      link_text: "Learn more"
+    - heading: "Comprehensive Kubernetes Toolkit for Platform Engineers"
+      caption: "Leverage an extensive and continuously updated library of Kubernetes components, meticulously designed for both diagramming and orchestration. Create accurate, industry-standard diagrams that communicate your infrastructure designs effectively across teams. Click \"dry run\" before deploying to ensure your configurations are error-free."
+      image: cnm/diagram/kubernetes/icon-library.gif
+      alt: "Kubernetes Diagrams for anything"
+    - heading: "From Zero to Kubernetes in Minutes"
+      caption: "Fast-track your Kubernetes projects with our curated collection of quick-start templates for both diagramming and orchestration. These professional-grade blueprints are fully customizable, giving you the flexibility to adapt them to your unique requirements."
+      image: cnm/diagram/kubernetes/kubernetes-catalog-dark.svg
+      alt: "Designing Kubernetes Diagrams with Kanvas"
+      link: /cloud-native-management/catalog
+      link_text: "Explore Kubernetes templates"

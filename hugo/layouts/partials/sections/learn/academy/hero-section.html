@@ -1,0 +1,20 @@
+{{- /* Gatsby: src/components/Academy/Hero-Section/HeroSection.js */ -}}
+<section class="ac-hero">
+  <div class="ac-container">
+    <div class="ac-hero__row">
+      <div class="ac-hero__content">
+        <h1 class="ac-hero__title">{{ .title }}</h1>
+        <p class="ac-hero__description">{{ .description }}</p>
+        <div class="ac-hero__buttons">
+          {{ partial "button.html" (dict "url" .button.url "text" .button.text "style" "primary") }}
+        </div>
+      </div>
+      <div class="ac-hero__visual">
+        <div class="ac-hero__image">
+          {{ partial "image.html" (dict "src" "gitops/conelight.svg" "decorative" true "class" "ac-hero__cone" "eager" true) }}
+          {{ partial "image.html" (dict "src" "academy/academy.svg" "alt" "Layer5 Academy" "inline" true "class" "ac-hero__logo") }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

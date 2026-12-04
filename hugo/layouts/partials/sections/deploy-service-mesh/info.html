@@ -1,0 +1,19 @@
+{{- /* Info band: title + two columns + questionnaire button (Gatsby DeployServiceMesh .info). Context: (dict "info" … "button" …). */ -}}
+<div class="dsm__info">
+  <div class="g-container">
+    <div class="g-row">
+      <div class="g-col g-col--sm-12 g-col--md-6 g-col--lg-4">
+        <h2 class="dsm__info-title">{{ .info.title }}</h2>
+      </div>
+      {{- range .info.columns }}
+      <div class="g-col g-col--sm-12 g-col--md-6 g-col--lg-4">
+        <h3 class="dsm__info-col">{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </div>
+      {{- end }}
+    </div>
+    <div class="dsm__info-button">
+      <a class="g-btn g-btn--secondary" href="{{ "deploy-service-mesh/#form" | relURL }}">{{ .button }}</a>
+    </div>
+  </div>
+</div>

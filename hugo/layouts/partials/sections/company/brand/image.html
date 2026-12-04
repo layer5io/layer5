@@ -1,0 +1,6 @@
+{{- /* Full-width image (social backgrounds). Params: page, block (src, alt). */ -}}
+<div class="b-row">
+  <div class="b-row b-row--vcenter ImgDiv">
+    <div class="b-col b-col-full social-backgrounds">{{ partial "sections/company/brand/img.html" (dict "page" .page "src" .block.src "alt" .block.alt) }}</div>
+  </div>
+</div>

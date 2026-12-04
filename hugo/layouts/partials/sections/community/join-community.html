@@ -1,0 +1,10 @@
+{{- /* "Join the community!" banner (src/sections/Community/Join-community). Input: dict "image" (assets path)
+     "header" "text" "primary" (bool: saffron button instead of green). */ -}}
+{{- $bg := "" }}{{ with resources.Get .image }}{{ $bg = (.Process "resize 1600x webp q80").RelPermalink }}{{ end -}}
+<div class="cm-join" style="--cm-join-bg: url('{{ $bg }}')">
+  <div class="cm-join__body">
+    <h2>{{ .header | default "Join the community!" }}</h2>
+    <p>{{ .text | default "Checkout the Layer5 community by joining us on Slack" }}</p>
+    {{ partial "button.html" (dict "url" "https://slack.layer5.io/" "text" "Join Our Talented Community" "style" (cond (.primary | default false) "primary" "default")) }}
+  </div>
+</div>

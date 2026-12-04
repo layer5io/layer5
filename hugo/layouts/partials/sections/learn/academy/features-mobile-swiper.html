@@ -1,0 +1,19 @@
+{{- /* Gatsby: src/components/Academy/Features-Section/AcademyFeaturesMobileSwiper.js (Swiper "cards" effect, autoplay).
+     Mobile (<768px) only. Static first state: first card on top, the rest stacked behind.
+     Phase 4 hook: data-island="academy-features-mobile". */ -}}
+<section class="ac-swiper" data-island="academy-features-mobile">
+  <div class="ac-swiper__container">
+    <h2 class="ac-swiper__heading">{{ .heading }}</h2>
+    <div class="ac-swiper__stack">
+      {{- range $i, $c := .items }}
+      <div class="ac-swiper__slide ac-swiper__slide--{{ $i }}"{{ if ne $i 0 }} aria-hidden="true"{{ end }}>
+        <div class="ac-swiper__card ac-swiper__card--{{ $i }}">
+          <h3>{{ $c.title }}</h3>
+          <p>{{ $c.description }}</p>
+          {{ partial "image.html" (dict "src" $c.img "decorative" true "sizes" "70vw") }}
+        </div>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>

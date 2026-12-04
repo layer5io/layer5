@@ -1,0 +1,42 @@
+{{- /* sections/meshery/meshery-platforms.html — Gatsby src/sections/Meshery/Meshery-platforms ("Step 1: Choose your platform").
+       No platform is selected at first (as on the live page); the buttons open their install steps
+       (assets/js/sections/meshery-getting-started.js). Data: data/meshery/platforms.yaml */ -}}
+<div class="mshr-platforms" id="choose-platform">
+  <div class="mshr-platforms__content">
+    <div class="mshr-platforms__step-1">
+      <p>Start managing cloud native infrastructure easily with a single command. </p>
+      <h2><span>Step 1:</span> Choose your platform</h2>
+    </div>
+    <div class="mshr-platforms__grid" data-mshr-platforms>
+      {{- range hugo.Data.meshery.platforms }}
+      {{- $id := lower .name }}
+      <div class="cnm-col cnm-col--xs-6 cnm-col--sm-4 cnm-col--md-3 cnm-col--lg-2">
+        <button type="button" class="mshr-platform" id="platform-{{ $id }}" aria-expanded="false" aria-controls="platform-steps-{{ $id }}">
+          {{ partial "image.html" (dict "src" .icon "alt" .name) }}
+        </button>
+      </div>
+      {{- end }}
+    </div>
+    <div class="cnm-container mshr-platforms__steps">
+      {{- range hugo.Data.meshery.platforms }}
+      <div class="mshr-platforms__install" id="platform-steps-{{ lower .name }}" hidden>
+        {{- range .steps }}
+        {{- $sp := .spaced | default false }}
+        {{- with .h2 }}<h3 class="h2{{ if $sp }} spaced{{ end }}">{{ . }}</h3>{{ end }}
+        {{- with .h3 }}<h3{{ if $sp }} class="spaced"{{ end }}>{{ . }}</h3>{{ end }}
+        {{- with .h4 }}<h4>{{ . }}</h4>{{ end }}
+        {{- with .p }}<p>{{ . | safeHTML }}</p>{{ end }}
+        {{- with .code }}{{ partial "sections/meshery/code-block.html" (dict "code" .) }}{{ end }}
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    <div class="mshr-platforms__step-2">
+      <h2><span>Step 2:</span> Manage your Cloud Native Infra</h2>
+      <p>There is no step 2. Login and manage cloud native infrastructure! For more detailed instructions, visit <a href="https://docs.meshery.io">Meshery Docs</a></p>
+      <a href="/cloud-native-management/meshery" class="mshr-platforms__logo-link" aria-label="Meshery">
+        {{ partial "image.html" (dict "src" "meshery/logos/meshery-logo-complete-white-side.svg" "alt" "Meshery" "class" "mshr-platforms__logo") }}
+      </a>
+    </div>
+  </div>
+</div>

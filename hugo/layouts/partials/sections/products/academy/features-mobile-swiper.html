@@ -1,0 +1,19 @@
+{{- /* "Unlock Your Cloud Native Journey" card swiper, < 768px (Gatsby: Features-Section/AcademyFeaturesMobileSwiper.js,
+       Swiper effect "cards" + autoplay; styles from Kanvas mobile-swiper.style.js). Static first state: the first card
+       on top of the stack. Phase 4 island: data-island="academy-swiper". */ -}}
+<div class="academy__swiper-wrap">
+  <div class="academy__swiper" data-island="academy-swiper">
+    <h2 class="academy__swiper-title">{{ .title }}</h2>
+    <ul class="academy__swiper-stack">
+      {{- range $i, $c := .items }}
+      <li class="academy__swiper-slide" data-i="{{ $i }}">
+        <div class="academy__swiper-card academy__swiper-card--{{ $c.gradient }}"><div class="academy__swiper-inner">
+          <h3>{{ $c.title }}</h3>
+          <p>{{ $c.description }}</p>
+          {{ with resources.Get (printf "images/%s" $c.img) }}<img src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async">{{ end }}
+        </div></div>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</div>

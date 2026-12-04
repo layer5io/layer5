@@ -1,0 +1,29 @@
+{{- /* Gatsby src/components/Features-carousel (mobile half only: the desktop FeaturesList is display:none wherever
+     these pages use it, because the parent hides it above 768px). react-slick autoplay → static first slide
+     (the others stay in the DOM, hidden) + Phase 4 island "kanvas-features-carousel".
+     Context: (dict "heading" "…" (empty = blank spacer) "features" (slice (dict "title" "description" "image" "alt" "url" "class"))). */ -}}
+<div class="kanvas-fc" data-island="kanvas-features-carousel">
+  {{- /* Platform passes heading " " on live (an empty heading that only keeps its spacing). */}}
+  {{- with trim (.heading | default "") " " }}
+  <h2 class="kanvas-fc__heading">{{ . }}</h2>
+  {{- else }}
+  <div class="kanvas-fc__heading" aria-hidden="true">&nbsp;</div>
+  {{- end }}
+  <div class="kanvas-fc__track">
+    {{- range $i, $f := .features }}
+    <div class="kanvas-fc__slide"{{ if $i }} hidden{{ end }}>
+      <div class="kanvas-fc__feature">
+        <h3 class="kanvas-fc__title">{{ $f.title }}</h3>
+        <p>{{ $f.description }}</p>
+      </div>
+      <div class="kanvas-fc__media">
+        {{- $img := partial "image.html" (dict "src" $f.image "alt" $f.alt "sizes" "(max-width: 768px) 100vw, 720px" "class" (printf "modes-image %s" ($f.class | default ""))) }}
+        {{- with $f.url }}<a href="{{ . }}">{{ $img }}</a>{{ else }}{{ $img }}{{ end }}
+      </div>
+    </div>
+    {{- end }}
+  </div>
+  <ul class="kanvas-fc__dots" aria-hidden="true">
+    {{- range $i, $f := .features }}<li{{ if not $i }} class="is-active"{{ end }}></li>{{ end }}
+  </ul>
+</div>

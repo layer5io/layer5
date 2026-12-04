@@ -1,0 +1,28 @@
+{{- /* "Layer5 in the news" (Gatsby: src/sections/Home/So-Special-Section): the 8 newest news posts.
+       Gatsby renders a react-slick carousel; this is its static first state as a scrollable track with prev/next
+       buttons (assets/js/sections/projects.js). data-island="so-special" lets Phase 4 swap in the shared carousel. */ -}}
+{{- $news := first 8 (where (where site.RegularPages "Section" "news") "Draft" false).ByDate.Reverse -}}
+<section class="so-special" aria-labelledby="so-special-title" data-island="so-special">
+  <div class="so-special__head">
+    <p>LAYER5 IN THE NEWS</p>
+    <h2 id="so-special-title" class="so-special__title">We're making a splash</h2>
+  </div>
+  <div class="so-special__carousel" data-slider>
+    <button class="slider-arrow slider-arrow--prev" type="button" aria-label="Previous news" data-slider-prev disabled>‹</button>
+    <ul class="so-special__track" data-slider-track>
+      {{- range $n := $news }}
+      <li class="so-special__slide">
+        <a class="so-special__card" href="{{ .RelPermalink }}">
+          <span class="so-special__img">
+            {{- with (.Params.thumbnail | default .Params.thumbnail_svg) }}
+            {{ partial "image.html" (dict "page" $n "src" . "alt" $n.Title "sizes" "320px") }}
+            {{- end }}
+          </span>
+          <span class="so-special__para">{{ .Title }}</span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+    <button class="slider-arrow slider-arrow--next" type="button" aria-label="Next news" data-slider-next>›</button>
+  </div>
+</section>

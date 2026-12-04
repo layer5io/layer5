@@ -1,0 +1,7 @@
+{{- /* Side navigation (Gatsby: .brand-nav). Plain anchors; assets/js/sections/brand.js moves .selected with the
+     scroll position. Layer5 starts selected, as on the live page. Params: the sections list. */ -}}
+<nav class="brand-nav" aria-label="Brand kits">
+  {{- range . }}{{ if .nav }}
+  <a class="header_link{{ if eq .id "layer5" }} selected{{ end }}" href="#{{ .id }}"><span>{{ .nav }}</span></a>
+  {{- end }}{{ end }}
+</nav>

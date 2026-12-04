@@ -1,0 +1,9 @@
+{{- /* sections/events/cta-bottom.html — src/components/Call-To-Actions/CTA_Bottom with category="Kanvas" (event pages). */ -}}
+<div class="ev-cta">
+  {{ partial "image.html" (dict "page" . "src" "images/kanvas/kanvas-collaborate.webp" "alt" "Kanvas" "class" "ev-cta__img" "sizes" "(min-width: 508px) 400px, 100vw") }}
+  <div class="ev-cta__content">
+    <h3>Get started with Kanvas!</h3>
+    <p>Explore and understand your infrastructure at a glance with our powerful Operator tool. Gain insights, track dependencies, and optimize performance effortlessly.</p>
+    {{ partial "button.html" (dict "url" "/cloud-native-management/kanvas" "text" "Try Kanvas now!" "style" "primary") }}
+  </div>
+</div>

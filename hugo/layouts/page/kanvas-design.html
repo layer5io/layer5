@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{- /* Gatsby src/pages/cloud-native-management/kanvas/design.js → sections/Kanvas/Kanvas-design/index.js.
+     Data: data/kanvas/design.yaml. */ -}}
+{{- $d := index hugo.Data.kanvas "design" -}}
+<div class="cnm cnm-base cnm--kanvas-design">
+  {{ partial "sections/kanvas/design/KanvasDesignBanner.html" . }}
+  {{ partial "sections/kanvas/design/KanvasHeroSection.html" . }}
+  {{ partial "sections/kanvas/design/KanvasIntegrationsSection.html" . }}
+  {{ partial "sections/kanvas/design/KanvasMobileSwiper.html" $d.swiper }}
+  {{ partial "sections/kanvas/design/KanvasDesignFeatureCarousel.html" $d.carousel }}
+  {{ partial "sections/cnm/review-slider.html" . }}
+</div>
+{{ end }}

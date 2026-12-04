@@ -1,0 +1,40 @@
+{{- /* Gatsby: src/sections/Learn/LearnPage-Sections/learn.js — Meshery labs (first four Kanvas Labs scenarios). */ -}}
+{{- $d := .data -}}
+<section class="lh-labs">
+  <div class="lh-labs__particle">
+    {{ partial "image.html" (dict "src" "meshery/icon-only/meshery-logo-light.svg" "decorative" true) }}
+  </div>
+  <h2 class="lh-labs__heading"><span>{{ $d.heading_highlight }}</span> {{ $d.heading }}</h2>
+  <div class="lh-container">
+    <div class="lh-labs__courses">
+      {{- range $d.courses }}
+      <div class="lh-labs__course">
+        <a class="lh-labs__course-btn" href="{{ .url | relURL }}">{{ .text }}</a>
+      </div>
+      {{- end }}
+      {{ partial "image.html" (dict "src" "learn/oreilly-logo-rgb.svg" "alt" "O'Reilly logo" "class" "lh-labs__oreilly") }}
+    </div>
+  </div>
+  <div class="lh-labs__cards-section">
+    <h3 class="lh-labs__subheading">{{ $d.subheading }}</h3>
+    <div class="lh-labs__cards">
+      {{- range $d.scenarios }}
+      <div class="lh-labs__col">
+        <a class="lh-labs__link" href="{{ .url | relURL }}">
+          <div class="lh-labs__card">
+            <h4>{{ .title }}</h4>
+            <p>{{ .info }}</p>
+            <div class="lh-labs__card-link">
+              <span>Start Scenario</span>
+              {{ partial "sections/learn/home/icon-arrow.html" "fa" }}
+            </div>
+          </div>
+        </a>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+  <div class="lh-center lh-labs__more">
+    {{ partial "button.html" (dict "url" $d.button.url "text" $d.button.text "style" "primary") }}
+  </div>
+</section>

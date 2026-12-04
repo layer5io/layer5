@@ -1,0 +1,70 @@
+{{- /* /community/meshmates/ — port of src/sections/Community/Meshmates (index.js + meshmates.style.js).
+     Text: data/community/meshmates.yaml. Cards: content/members with meshmate: yes (members agent's profile-card partial,
+     styles: [members]), split into active / inactive / emeritus like the Gatsby filters. */ -}}
+{{ define "main" }}
+{{- $d := hugo.Data.community.meshmates -}}
+{{- $yes := slice "yes" "true" -}}
+{{- $active := slice }}{{ $inactive := slice }}{{ $emeritus := slice -}}
+{{- range (where site.RegularPages "Section" "members").ByParam "name" -}}
+  {{- if in $yes (lower (printf "%v" .Params.meshmate)) -}}
+    {{- if in $yes (lower (printf "%v" .Params.emeritus)) }}{{ $emeritus = $emeritus | append . -}}
+    {{- else if eq (printf "%v" .Params.status) "Inactive" }}{{ $inactive = $inactive | append . -}}
+    {{- else }}{{ $active = $active | append . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+<div class="cm-page cm-meshmates">
+  <div class="container">
+    <div class="row cm-meshmates__hero">
+      <div class="col cm-half">
+        <p class="cm-meshmates__kicker">{{ $d.hero.kicker }}</p>
+        <h1>{{ $d.hero.heading }}</h1>
+        <p class="cm-meshmates__lead">{{ $d.hero.body }}</p>
+      </div>
+      <div class="col cm-half cm-meshmates__logo">
+        {{ partial "image.html" (dict "src" "images/meshmate/meshmate-stack-colorMode.svg" "alt" "meshmate logo" "inline" true "class" "cm-meshmate-logo") }}
+      </div>
+    </div>
+    {{- range $g := slice (dict "k" "active" "l" $active) (dict "k" "inactive" "l" $inactive) (dict "k" "emeritus" "l" $emeritus) }}
+    {{- $t := index $d.groups $g.k }}
+    {{- if or (eq $g.k "active") $g.l }}
+    <section class="cm-grid-section cm-grid-section--{{ $g.k }}">
+      <h2 class="cm-h1">{{ $t.heading }}</h2>
+      <p>{{ $t.body }}</p>
+      <ul class="cm-cards">
+        {{- range $g.l }}
+        {{ partial "sections/members/profile-card.html" (dict "page" . "flags" (partial "sections/members/flags.html" .) "hidden" false) }}
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+    {{- end }}
+    <div class="cm-meshmates__expect">
+      <p class="cm-meshmates__kicker">{{ $d.expect.kicker }}</p>
+      <h2>{{ $d.expect.heading }}</h2>
+      <div class="cm-meshmates__book">{{ partial "sections/community/book.html" . }}</div>
+      {{- range $d.expect.paragraphs }}<p>{{ . | safeHTML }}</p>{{ end }}
+    </div>
+    <div class="cm-meshmates__meet">
+      <div class="row cm-meshmates__meet-row">
+        <div class="col cm-half">
+          <h2>{{ $d.meet.heading }}</h2>
+          <p>{{ $d.meet.body | safeHTML }}</p>
+          <ul class="cm-goals">
+            {{- range $d.meet.goals }}
+            <li>
+              {{ partial "image.html" (dict "src" "images/community/meshmates/c-icon.svg" "decorative" true "class" "cm-goals__icon") }}
+              <div><h3>{{ .title }}</h3><p>{{ .body }}</p></div>
+            </li>
+            {{- end }}
+          </ul>
+        </div>
+        <div class="col cm-half">{{ partial "sections/community/community-call-card.html" . }}</div>
+      </div>
+    </div>
+    <div class="cm-conduct">
+      <p class="cm-conduct__more">Get to know about <a class="cm-readmore" href="{{ "community/community-managers/" | relURL }}">Layer5 Community Managers <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
+    </div>
+    {{ partial "sections/community/code-of-conduct.html" . }}
+  </div>
+</div>
+{{ end }}

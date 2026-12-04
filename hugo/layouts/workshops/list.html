@@ -1,0 +1,46 @@
+{{- /* /learn/workshops/ (src/sections/Learn/Workshop-grid + src/components/Workshop-Card): newest first; a card
+     expands in place to show its abstract (assets/js/sections/learn.js, [data-workshop-card]). */ -}}
+{{ define "main" }}
+<div class="l5-learn l5-workshops">
+  <header class="l5-learn-header"><h1>Cloud Native Workshops</h1></header>
+  <p class="l5-workshops__sub">Over 5,000 engineers trained.</p>
+  <div class="l5-workshops__page">
+    <div class="l5-container">
+      <div class="l5-workshops__grid-wrap">
+        <ul class="l5-workshops__grid plain">
+          {{- range $p := .Pages.ByDate.Reverse }}
+          <li class="l5-workshops__col" data-workshop-col>
+            <div class="l5-workshop-card" data-workshop-card>
+              <button type="button" class="l5-workshop-card__toggle" data-workshop-toggle aria-expanded="false">
+                <span class="sr-only">Show details: {{ .Title }}</span>
+              </button>
+              <div class="l5-workshop-card__main">
+                <div class="l5-workshop-card__image">
+                  {{ with $p.Params.thumbnail }}{{ partial "image.html" (dict "page" $p "src" . "alt" $p.Title "sizes" "(min-width: 1200px) 370px, (min-width: 576px) 50vw, 100vw") }}{{ end }}
+                </div>
+                {{ if ne .Params.status "delivered" }}<div class="l5-workshop-card__upcoming"><span>Upcoming...</span></div>{{ end }}
+                <div class="l5-workshop-card__content"><h2 class="l5-workshop-card__title">{{ .Title }}</h2></div>
+              </div>
+              <div class="l5-workshop-card__abstract" data-workshop-abstract hidden><p>{{ .Params.abstract }}</p></div>
+              <div class="l5-workshop-card__actions">
+                <div class="l5-workshop-card__left">
+                  {{- if and .Params.slack (eq .Params.status "delivered") }}
+                  <a class="l5-workshop-card__slack" href="{{ .Params.slack }}" target="_blank" rel="noreferrer">{{ partial "image.html" (dict "src" "socialIcons/slack-light.svg" "decorative" true) }}Slack</a>
+                  {{- end }}
+                  <a class="l5-workshop-card__site" href="{{ .RelPermalink }}" aria-label="Open {{ .Title }}">{{ partial "sections/learn/collections/icon.html" "window" }}</a>
+                </div>
+                <a class="l5-workshop-card__more" href="{{ .RelPermalink }}">Read More {{ partial "sections/learn/collections/icon.html" "arrow-right" }}<span class="sr-only">: {{ .Title }}</span></a>
+              </div>
+            </div>
+          </li>
+          {{- end }}
+        </ul>
+        <div class="l5-workshops__request">
+          {{ partial "image.html" (dict "src" "workshops/workshops.svg" "alt" "WorkshopImage" "class" "l5-workshops__bottom-image") }}
+          {{ partial "button.html" (dict "url" "mailto:support@layer5.io" "text" "Request A Workshop" "style" "primary") }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,40 @@
+{{- /* Learn-Layer5 (src/sections/Learn-Layer5/index.js): /learn/learning-paths/ — learning path cards, LearnInfo counts,
+     WhatAwaitsSection and JoinCommunity. Context: the learning-paths section page. */ -}}
+{{- $all := .RegularPagesRecursive -}}
+{{- $courses := slice }}{{ $chapters := slice }}{{ $techs := slice -}}
+{{- range $all }}{{ with .Params.chapter }}{{ $chapters = $chapters | append . }}{{ end }}{{ with .Params.section }}{{ $techs = $techs | append . }}{{ end }}{{ end -}}
+{{- range .Sections }}{{ range .Sections }}{{ $courses = $courses | append .Params.course }}{{ end }}{{ end -}}
+<div class="l5-learn l5-lp-index">
+  <div class="l5-container">
+    <header class="l5-learn-header"><h1>Learning Paths</h1></header>
+    <div class="l5-lp-index__subtitle">
+      <p>Learn how to build an application and </p>
+      <p>manage it using cloud native infrastructure</p>
+    </div>
+    <ul class="l5-lp-index__cards plain">
+      {{- range sort .Sections "File.Path" }}
+      <li>{{ partial "sections/learn/learn-layer5/path-card.html" . }}</li>
+      {{- end }}
+    </ul>
+  </div>
+  <div class="l5-container">
+    {{- /* LearnInfo: distinct course / chapter / section (technology) names, like filterData(). */}}
+    {{- $nc := len ($courses | uniq) }}{{ $nch := len ($chapters | uniq) }}{{ $nt := len ($techs | uniq) }}
+    <div class="l5-learn-info">
+      <div>
+        <h2>{{ $nc }} {{ cond (eq $nc 1) "course" "courses" }}</h2>
+        <p>Cloud-native is about how, not where. These learning paths will teach you the principles, patterns, and technologies that help you build more scalable, changeable, resilient, and manageable software.</p>
+      </div>
+      <div>
+        <h2>{{ $nch }} {{ cond (eq $nch 1) "chapter" "chapters" }}</h2>
+        <p>Start learning with step-by-step, hands-on, command-line tutorials, videos, and hosted terminal sessions. Actionable examples help you learn to provision, secure, connect, or run any application on any infrastructure.</p>
+      </div>
+      <div>
+        <h2>{{ $nt }} {{ cond (eq $nt 1) "technology" "technologies" }}</h2>
+        <p>Learn the core principles behind cloud native infrastructure in context of popular CNCF projects and platforms like Kubernetes, AWS, Azure, and GCP.</p>
+      </div>
+    </div>
+    {{ partial "sections/learn/learn-layer5/what-awaits.html" . }}
+    {{ partial "sections/learn/learn-layer5/join-community.html" (dict "image" "learn/istio-book-giveaway.webp" "header" "Don't Learn Alone" "text" "Check Out the Layer5 community, join us on Slack and learn with the community") }}
+  </div>
+</div>

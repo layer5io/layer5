@@ -1,0 +1,3 @@
+{{- /* sections/members/tip-size.html — tooltip width modifier by text length (Member-single/index.js: >20 large, >10 small). */ -}}
+{{- $n := len (printf "%v" .) -}}
+{{- if gt $n 20 }} member-links__tip--lg{{ else if gt $n 10 }} member-links__tip--sm{{ end -}}

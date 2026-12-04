@@ -1,0 +1,46 @@
+{{- /* {{< handbook-content-form >}}: Writing Program proposal form (src/collections/handbook/writing-program/content-form.js).
+     Static port: assets/js/main.js submits [data-marketing-form="content"] to site.Params.forms.marketing and then shows
+     the thank-you box that follows the form. Styles: assets/css/sections/handbook.css (.hb-content-form). */ -}}
+{{- $base := strings.TrimSuffix "/" (site.Params.forms.marketing | default "") -}}
+{{- $id := printf "content-form-%d" .Ordinal -}}
+<section class="hb-content-form">
+  <div class="form-data">
+    <form class="form" data-marketing-form="content" data-endpoint="{{ with $base }}{{ . }}/api/marketing/forms/contact{{ end }}" novalidate>
+      <label for="{{ $id }}-email" class="form-name">Email Address <span class="required-sign" aria-hidden="true">*</span></label>
+      <input id="{{ $id }}-email" name="email" type="email" class="text-field" required autocomplete="email">
+      <label for="{{ $id }}-name" class="form-name">Name <span class="required-sign" aria-hidden="true">*</span></label>
+      <input id="{{ $id }}-name" name="name" type="text" class="text-field" required autocomplete="name">
+      <fieldset class="form-group">
+        <legend class="form-name">Are you a member of the Layer5 Slack Community?<span class="required-sign" aria-hidden="true">*</span></legend>
+        <label><input type="radio" name="slack" value="yes" required>Yes</label>
+        <label><input type="radio" name="slack" value="no">No</label>
+      </fieldset>
+      <label for="{{ $id }}-slack-name" class="form-name">If yes, please mention your username on Slack. If no, you are welcome to join - https://slack.layer5.io/</label>
+      <input id="{{ $id }}-slack-name" name="slackName" type="text" class="text-field" maxlength="32">
+      <fieldset class="form-group">
+        <legend class="form-name">Choose the type of content<span class="required-sign" aria-hidden="true">*</span></legend>
+        <label><input type="radio" name="content" value="blog" required>Blog Post</label>
+        <label><input type="radio" name="content" value="article">Article</label>
+        <label><input type="radio" name="content" value="tutorial">Tutorial</label>
+        <label><input type="radio" name="content" value="workshop">Workshop</label>
+        <label><input type="radio" name="content" value="event">Event</label>
+        <label><input type="radio" name="content" value="other">Other</label>
+      </fieldset>
+      <label for="{{ $id }}-title" class="form-name">Title</label>
+      <input id="{{ $id }}-title" name="title" type="text" class="text-field">
+      <label for="{{ $id }}-details" class="form-name">Details</label>
+      <input id="{{ $id }}-details" name="details" type="text" class="text-field">
+      <label for="{{ $id }}-comment" class="form-name">Comments</label>
+      <input id="{{ $id }}-comment" name="comment" type="text" class="text-field">
+      {{- partial "marketing-honeypot.html" $id }}
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <div class="form-submit">{{ partial "button.html" (dict "text" "Submit" "type" "submit" "style" "default") }}</div>
+    </form>
+    <div class="thank-you-box" tabindex="-1" hidden>
+      <h3>Thank you for your interest in the Layer5 Writing Program!</h3>
+      <p>You will soon receive detailed guidance from our content team. We'll get back to you as soon as we can.</p>
+      <p>In the meantime, please visit our <a href="https://discuss.meshery.io">community forum</a> or join us in our <a href="https://slack.layer5.io">community Slack</a>.</p>
+      <p class="thank-you-box__team">- Team Layer5</p>
+    </div>
+  </div>
+</section>

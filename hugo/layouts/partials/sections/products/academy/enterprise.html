@@ -1,0 +1,39 @@
+{{- /* "For Large Organizations" (Gatsby: components/Academy/Enterprise-Section/EnterpriseSection.js). Context: academy.yaml enterprise. */ -}}
+<section class="academy__audience academy__enterprise">
+  <div class="academy__audience-content">
+    <div class="academy__demo-card">
+      <div class="academy__demo-header">{{ .demo_header }}</div>
+      <div class="academy__demo-progress">
+        {{- range .progress }}
+        <div class="academy__progress-item">
+          <span><span aria-hidden="true">{{ .icon }}</span> {{ .label }}</span>
+          <span class="academy__progress-value">{{ .value }}</span>
+        </div>
+        {{- end }}
+      </div>
+      <div class="academy__demo-stats">
+        {{- range .stats }}
+        <div class="academy__demo-stat">
+          <span class="academy__demo-stat-number">{{ .number }}</span>
+          <span class="academy__demo-stat-label">{{ .label }}</span>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+    <div class="academy__audience-text academy__enterprise-text">
+      <h2>{{ .title }}</h2>
+      <p>{{ .text | safeHTML }}</p>
+      <ul class="academy__checks">
+        {{- range .features }}
+        <li>{{ . | safeHTML }}</li>
+        {{- end }}
+      </ul>
+      <div class="academy__buttons">
+        {{- range .buttons }}
+        {{- $ext := hasPrefix .url "http" }}
+        <a class="g-btn g-btn--primary" href="{{ if $ext }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}"{{ if $ext }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .text }}</a>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>

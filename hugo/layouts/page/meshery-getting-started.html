@@ -1,0 +1,15 @@
+{{- /* /cloud-native-management/meshery/getting-started/ (Gatsby: src/pages/cloud-native-management/meshery/getting-started.js:
+       Meshery-terminal, Meshery-platforms, Meshery-mange-mesh, Meshery-quotes (empty on the live site: only its spacing)).
+       Styles: assets/css/sections/meshery-getting-started.css; script: assets/js/sections/meshery-getting-started.js. */ -}}
+{{ define "main" }}
+<div class="cnm cnm--meshery-getting-started mshr">
+  <section class="mshr-gs">
+    <div class="cnm-container">
+      {{ partial "sections/meshery/meshery-terminal.html" . }}
+    </div>
+  </section>
+  {{ partial "sections/meshery/meshery-platforms.html" . }}
+  {{ partial "sections/meshery/meshery-manage-mesh.html" . }}
+  <div class="mshr-quotes" aria-hidden="true"></div>
+</div>
+{{ end }}

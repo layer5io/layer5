@@ -1,0 +1,17 @@
+{{- /* Trust Center, /company/legal/ (Gatsby src/sections/Company/Legal/index.js + components/HandbookCard). */ -}}
+{{ define "main" }}
+<section class="company-page legal-page trust-center">
+  {{ partial "sections/company/page-header.html" (.Params.heading | default .Title) }}
+  <div class="community-home-subtitle"><h2>{{ .Params.subtitle }}</h2></div>
+  <div class="community-home-container">
+    {{- range hugo.Data.company.legal.cards }}
+    <a class="handbook-card" href="{{ .url | relURL }}">
+      <h3 class="handbook-card__head">{{ .title }}</h3>
+      <div class="handbook-card__line"></div>
+      <p class="handbook-card__para">{{ .description }}</p>
+      <span class="handbook-card__more">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

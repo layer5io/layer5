@@ -1,0 +1,46 @@
+{{- /* /solutions/gitops/snapshot/ — Gatsby src/pages/solutions/gitops/snapshot.js → src/sections/gitops/SnapshotPage.js
+       (snapshot.style.js, common.js). CSS: assets/css/sections/solutions-gitops.css (front matter styles). Row headings are
+       h1 in Gatsby; the hero keeps h1, the rest are h2 styled the same. */ -}}
+{{ define "main" }}
+{{- $pt := "sections/solutions/gitops/square-point.html" -}}
+{{- $col := "sections/solutions/gitops/col.html" -}}
+{{- $kanvas := dict "src" "solutions/gitops/kanvas-stacked-white.svg" "alt" "Kanvas" -}}
+<div class="g-page sgs">
+  <div class="sgs__gradient" aria-hidden="true"></div>
+  <div class="sgs__gradient sgs__gradient--2" aria-hidden="true"></div>
+
+  <div class="sgs__cont sgs__cont--hero">
+    <div class="g-row sgs__row">
+      <div class="g-col sgs__text">
+        <h1 class="sgs__h">Visual insights in every pull request</h1>
+        <p class="sgs__desc">Verify your workload designs and Kubernetes cluster configurations prior to accepting and merging pull requests.</p>
+        <a class="g-btn g-btn--primary sgs__btn" href="https://cloud.layer5.io/connect/github/new" target="_blank" rel="noreferrer">INSTALL</a>
+      </div>
+      {{ partial $col (dict "logo" (merge $kanvas (dict "eager" true))) }}
+    </div>
+  </div>
+
+  <div class="sgs__cont">
+    <div class="g-row sgs__row">
+      {{ partial $col (dict "shot" (dict "src" "solutions/gitops/GithubActionComment.webp" "alt" "Kanvas Snapshot GitHub Action comment on a pull request" "class" "sgs__screenshot" "sizes" "530px")) }}
+      {{ partial $col (dict "heading" "See your deployment <br> before you merge.") }}
+    </div>
+  </div>
+
+  <div class="sgs__cont">
+    <div class="g-row sgs__row">
+      <div class="g-col sgs__text">
+        <h2 class="sgs__h">Using Meshery's Snapshot GitHub Action</h2>
+        {{ partial $pt "Kanvas Snapshot GitHub Action is available in the GitHub Marketplace." }}
+        {{ partial $pt "Connect Kanvas to your GitHub repo and see changes pull request-to-pull request." }}
+        {{ partial $pt "You can configure this action to trigger with each of your releases, on every pull request." }}
+      </div>
+      {{ partial $col (dict "logo" $kanvas) }}
+    </div>
+  </div>
+
+  <div class="pricing-page sgs__reviews">
+    {{ partial "sections/pricing/reviews.html" . }}
+  </div>
+</div>
+{{ end }}

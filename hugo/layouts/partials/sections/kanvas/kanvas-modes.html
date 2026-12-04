@@ -1,0 +1,17 @@
+{{- /* Gatsby src/sections/Kanvas/kanvas-modes.js (KanvasModes, desktop only: hidden at ≤768px).
+     The panels widen on hover and reveal their content; that is plain CSS, kept in kanvas.css.
+     Click-to-enlarge on the screenshot is left to the Phase 4 island "kanvas-modes". */ -}}
+<div class="kanvas-modes" data-island="kanvas-modes">
+  <section class="kanvas-modes__wrapper" aria-label="Kanvas modes">
+    {{- range hugo.Data.kanvas.modes.modes }}
+    <div class="kanvas-modes__mode" tabindex="0">
+      <div class="kanvas-modes__name"><p>{{ .name }}</p></div>
+      <div class="kanvas-modes__content">
+        <h3>{{ .heading }}</h3>
+        {{ partial "image.html" (dict "src" .image "alt" .alt "sizes" "480px" "class" .class) }}
+        <p>{{ .description }}</p>
+      </div>
+    </div>
+    {{- end }}
+  </section>
+</div>
