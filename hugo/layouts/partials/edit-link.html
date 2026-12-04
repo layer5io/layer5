@@ -1,0 +1,14 @@
+{{- /*
+  edit-link.html — "Edit this page" on GitHub. Until cutover it points at the master MDX source:
+  front matter `source_path` (emitted by the converter, e.g. src/collections/blog/2021/…/index.mdx).
+  Fallback: the Hugo file (hugo/content/<path>) — correct after cutover. Pages without a file render nothing.
+  {{ partial "edit-link.html" . }} or (dict "page" . "text" "Edit This Page" "class" "…")
+*/ -}}
+{{- $page := . }}{{ $text := "Edit this page on GitHub" }}{{ $class := "l5-edit-link" -}}
+{{- if reflect.IsMap . }}{{ $page = .page }}{{ $text = .text | default $text }}{{ $class = .class | default $class }}{{ end -}}
+{{- $repo := site.Params.repo | default "https://github.com/layer5io/layer5" -}}
+{{- $path := "" -}}
+{{- with $page.Params.source_path }}{{ $path = strings.TrimPrefix "/" . }}{{ else }}{{ with $page.File }}{{ $path = printf "hugo/content/%s" (replace .Path "\\" "/") }}{{ end }}{{ end -}}
+{{- with $path -}}
+<a class="{{ $class }}" href="{{ $repo }}/blob/master/{{ . }}" target="_blank" rel="noopener noreferrer">{{ $text }}</a>
+{{- end -}}

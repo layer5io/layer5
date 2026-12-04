@@ -1,21 +1,60 @@
-{{- $desc := .Description | default .Summary | default site.Params.description | plainify | truncate 200 -}}
+{{- /*
+  seo.html (P2-02) — the tags src/components/seo.js renders, with the same precedence:
+    title       .Title → params.default_title (no " | Layer5" suffix, as on the live site); 404 page: params.not_found_title
+    description .Description → .Params.abstract → params.home_description (home) → params.description
+    image       .Params.image → thumbnail → thumbnail_svg → darkthumbnail → darkthumbnail_svg → params.image (absolute)
+    canonical   .Params.canonical → page permalink (HUGO_PREVIEW=true: always the permalink + noindex)
+    JSON-LD     .Params.schema_markup (JSON string or map) → params.organization_jsonld on the home page
+  Agreed difference (P1-09): URLs end with a slash; Gatsby's og:url/canonical do not.
+*/ -}}
+{{- $title := .Title | default site.Params.default_title -}}
+{{- if eq .Kind "404" }}{{ $title = site.Params.not_found_title | default $title }}{{ end -}}
+{{- $desc := .Description | default .Params.abstract -}}
+{{- if not $desc }}{{ $desc = cond .IsHome (site.Params.home_description | default site.Params.description) site.Params.description }}{{ end -}}
+{{- $desc = $desc | plainify | htmlUnescape | strings.TrimSpace -}}
+
+{{- $src := "" -}}
+{{- range slice "image" "thumbnail" "thumbnail_svg" "darkthumbnail" "darkthumbnail_svg" }}{{ if not $src }}{{ with index $.Params . }}{{ if reflect.IsMap . }}{{ $src = .src | default "" }}{{ else }}{{ $src = . }}{{ end }}{{ end }}{{ end }}{{ end -}}
 {{- $image := "" -}}
-{{- with .Params.thumbnail }}{{ with $.Resources.GetMatch . }}{{ $image = (.Resize "1200x webp q85").Permalink }}{{ end }}{{ end -}}
+{{- if $src -}}
+  {{- if or (hasPrefix $src "http://") (hasPrefix $src "https://") -}}{{ $image = $src -}}
+  {{- else if templates.Exists "partials/image-resolve.html" -}}
+    {{- $r := partial "image-resolve.html" (dict "page" . "src" $src) -}}
+    {{- with $r.res }}{{ $image = .Permalink }}{{ else }}{{ with $r.url }}{{ $image = . | absURL }}{{ end }}{{ end -}}
+  {{- else -}}
+    {{- with .Resources.GetMatch (strings.TrimPrefix "./" $src) }}{{ $image = .Permalink }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $image = $image | default (site.Params.image | absURL) -}}
+
+{{- $preview := eq (getenv "HUGO_PREVIEW") "true" -}}
+{{- $url := .Permalink -}}
+{{- $canonical := .Params.canonical | default $url -}}
+{{- if $preview }}{{ $canonical = $url }}{{ end -}}
+
+<title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
-<link rel="canonical" href="{{ .Permalink }}">
-<meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:title" content="{{ .Title }}">
+<meta name="image" content="{{ $image }}">
+<meta name="author" content="{{ site.Params.author }}">
+{{- if $preview }}
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+{{- end }}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
-<meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:type" content="{{ if eq .Section "blog" }}{{ if .IsPage }}article{{ else }}website{{ end }}{{ else }}website{{ end }}">
-{{ with $image }}<meta property="og:image" content="{{ . }}">{{ end }}
-<meta name="twitter:card" content="{{ if $image }}summary_large_image{{ else }}summary{{ end }}">
-{{ if and .IsPage (eq .Section "blog") }}
-{{- $ld := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "mainEntityOfPage" .Permalink "description" $desc -}}
-{{- with $image }}{{ $ld = merge $ld (dict "image" .) }}{{ end -}}
+<meta property="og:image" content="{{ $image }}">
+<meta property="og:url" content="{{ $url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="{{ site.Params.twitter }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $image }}">
+<meta name="twitter:url" content="{{ $url }}">
+<link rel="canonical" href="{{ $canonical }}">
+{{- $ld := .Params.schema_markup -}}
+{{- if and (not $ld) .IsHome }}{{ $ld = site.Params.organization_jsonld }}{{ end -}}
+{{- with $ld }}
+{{- if not (reflect.IsMap .) }}{{ $ld = transform.Unmarshal . }}{{ end }}
 <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
-{{ end }}
-{{ if .IsHome }}
-{{- $org := dict "@context" "https://schema.org" "@type" "Organization" "name" site.Title "url" site.Home.Permalink "sameAs" (slice site.Params.repo) -}}
-<script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
-{{ end }}
+{{- end }}

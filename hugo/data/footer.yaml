@@ -1,0 +1,75 @@
+# Site footer (P2-04). Rendered by partials/footer.html; no link text lives in the template.
+# Source of truth on the Gatsby site: src/sections/General/Footer/index.js and
+# src/components/SocialLinks-Color/index.js.
+description: >-
+  Layer5 is the steward of Meshery and creator of Kanvas, the collaborative canvas for cloud-native
+  infrastructure. We bridge the gap between design and operation, allowing engineers to create,
+  configure, and deploy orchestratable diagrams in real time. Whether managing Kubernetes or
+  multi-cloud environments, Layer5 provides the tooling needed to oversee modern infrastructure
+  with confidence.
+
+# Icons live in static/images/chrome/social/ (copied from src/assets/images/socialIcons);
+# `inline: twitter` uses the inline currentColor SVG instead (as the Gatsby footer does).
+social:
+  - { title: Layer5 Discussion Forum, url: "https://discuss.meshery.io", icon: forum.svg, alt: forum }
+  - { title: Email Layer5 Community, url: "mailto:community@layer5.io", icon: mail_keppel.svg, alt: mail, class: mail_icon }
+  - { title: Join Layer5 on Slack, url: "https://slack.layer5.io/", icon: slack-light.svg, alt: slack }
+  - { title: Follow Layer5 on X (Twitter), url: "https://x.com/layer5", inline: twitter, class: footer_twitter }
+  - { title: Follow Layer5 on Bluesky, url: "https://bsky.app/profile/layer5.bsky.social", icon: bluesky.svg, alt: bluesky }
+  - { title: Layer5 on GitHub, url: "https://github.com/layer5io", icon: github.svg, alt: github, class: github }
+  - { title: Layer5 on LinkedIn, url: "https://www.linkedin.com/company/layer5", icon: linkedin-light.svg, alt: linkedin }
+  - { title: Layer5 on YouTube, url: "https://youtube.com/Layer5io?sub_confirmation=1", icon: youtube.svg, alt: youtube }
+  - { title: Layer5 on Docker Hub, url: "https://hub.docker.com/u/layer5/", icon: docker.svg, alt: docker }
+
+columns:
+  - title: RESOURCES
+    url: /resources
+    links:
+      - { name: Docs, url: "https://docs.layer5.io" }
+      - { name: Academy, url: /learn/academy }
+      - { name: Blog, url: /blog }
+      - { name: Videos, url: "https://docs.layer5.io/videos" }
+      - { name: Learning Paths, url: /learn/learning-paths }
+      - { name: Cloud Native Workshops, url: /learn/workshops }
+  - title: COMMUNITY
+    url: /community
+    links:
+      - { name: Events, url: /community/events }
+      - { name: Forum, url: "https://discuss.meshery.io" }
+      - { name: FAQs, url: /company/faq }
+      - { name: Internship Programs, url: /careers/programs }
+      - { name: Handbook, url: /community/handbook }
+      - { name: Recognition Program, url: "https://badges.layer5.io/" }
+  - title: SOLUTIONS
+    url: /cloud-native-management/solutions
+    links:
+      - { name: Developer-defined Infrastructure, url: /solutions/developer-defined-infrastructure }
+      - { name: Cloud Native Deployments by Diagram, url: /solutions/cloud-native-deployments-by-diagram }
+      - { name: Kubernetes Multi-cluster Operation, url: /solutions/kubernetes-multi-cluster-operation }
+      - { name: Collaborative GitOps, url: /cloud-native-management/kanvas/collaborate }
+      - { name: GitOps with Cloud Native Insights, url: /solutions/gitops }
+      - { name: "Kubernetes & Cloud Native DevRel", url: /solutions/devrel-platform-for-kubernetes-and-cloud-native-content }
+  - title: COMPANY
+    url: /company/about
+    links:
+      - { name: News, url: /company/news }
+      - { name: Brand, url: /company/brand }
+      - { name: Pricing, url: /pricing }
+      - { name: Careers, url: /careers }
+      - { name: Partners, url: /partners }
+      - { name: Contact, url: /company/contact }
+
+newsletter:
+  label: Subscribe to our Newsletter
+  placeholder: Email Address
+  button: Subscribe
+
+copyright: "Copyright ©Layer5, Inc | All Rights Reserved"   # prefixed with the build year
+
+misc:
+  - { name: Layer5 Cloud Status, url: "https://layer5.statuspage.io", status: true }
+
+policies:
+  - { name: Privacy, url: /company/legal/privacy }
+  - { name: Terms, url: /company/legal/terms-of-service }
+  - { name: Cookie Settings, action: open-cookie-settings }

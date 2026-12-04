@@ -1,0 +1,14 @@
+{{- /* chrome/user-menu.html — signed-in avatar menu (P2-03). Hidden until assets/js/chrome/user.js gets a profile from
+       data.api (Gatsby: Navigation/index.js, CLOUD_USER_API). Context: hugo.Data.navigation.account. */ -}}
+{{- $icons := dict "cloud" "cloud-icon.svg" "kanvas" "kanvas-icon-color.svg" "meshery" "meshery-icon.svg" -}}
+<div class="account" data-account data-api="{{ .api }}" data-token-cookie="{{ .token_cookie }}" data-logout="{{ .logout }}" hidden>
+  <button class="account__avatar" type="button" aria-expanded="false" aria-controls="account-menu" aria-label="Account menu" data-account-toggle>
+    {{ partial "chrome/icon.html" "avatar" }}
+  </button>
+  <ul class="account__menu" id="account-menu" hidden>
+    {{- range .links }}
+    <li><a class="account__item" href="{{ replace .url "{id}" "" }}" target="_blank" rel="noreferrer" data-href-template="{{ .url }}"><img src="{{ printf "images/chrome/%s" (index $icons .icon) | relURL }}" alt="" width="24" height="24" loading="lazy">{{ .name }}</a></li>
+    {{- end }}
+    <li><button class="account__item" type="button" data-account-logout><img src="{{ "images/chrome/logout-icon.svg" | relURL }}" alt="" width="24" height="24" loading="lazy">Logout</button></li>
+  </ul>
+</div>

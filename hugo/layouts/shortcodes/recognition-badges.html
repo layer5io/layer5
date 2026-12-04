@@ -1,0 +1,35 @@
+{{- /*
+  {{< recognition-badges group="activity" >}} — one badge table on /community/handbook/recognition (BadgeRow in
+  src/collections/handbook/recognition) from data/handbook/badges.yaml. group: activity | project | special-recognition.
+  Columns: Badge (50px image: page-bundle file, or the badge URL on badges.layer5.io as on the live site), Name, Badge Key,
+  Description (HTML allowed). Missing key → slug of the name; missing description → "—" (normalizeBadge / BadgeRow).
+*/ -}}
+{{- $group := .Get "group" -}}
+{{- $all := hugo.Data.handbook.badges -}}
+{{- if not $all }}{{ errorf "recognition-badges: data/handbook/badges.yaml is missing or empty (%s)" .Position }}{{ end -}}
+{{- $badges := index $all $group -}}
+{{- if not $badges }}{{ errorf "recognition-badges: unknown group %q (activity, project, special-recognition) (%s)" $group .Position }}{{ end -}}
+{{- $page := .Page -}}
+<div class="table-container l5-badges">
+  <table>
+    <thead>
+      <tr><th>Badge</th><th>Name</th><th>Badge Key</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      {{- range $badges }}
+      {{- $name := .name | default .title | default "—" }}
+      <tr>
+        <td>
+          {{- with .image }}
+          {{- if or (hasPrefix . "https://") (hasPrefix . "http://") }}<img class="l5-badges__img" src="{{ . }}" alt="{{ $name }}" width="50" height="50" loading="lazy" decoding="async">
+          {{- else }}{{ partial "image.html" (dict "page" $page "src" . "alt" $name "class" "l5-badges__img" "sizes" "50px") }}{{ end }}
+          {{- end -}}
+        </td>
+        <td><b>{{ $name }}</b></td>
+        <td><code>{{ .key | default (replaceRE `\s+` "-" (lower $name)) }}</code></td>
+        <td>{{ .description | default "—" | safeHTML }}</td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>

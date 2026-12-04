@@ -1,0 +1,17 @@
+{{- /* {{< playground-cta >}} — replaces <PlaygroundCTA> (src/sections/Playground/playground-CTA.js). No params. */ -}}
+{{- $bg := resources.Get "images/playground/playground-bg-CTA.webp" -}}
+{{- $dots := resources.Get "images/playground/small-dots.webp" -}}
+{{- $icon := resources.Get "images/meshery/icon-only/meshery-logo.webp" -}}
+<div class="l5-playground-cta" style="{{ printf "--pg-bg: url(%q); --pg-dots: url(%q); --pg-icon: url(%q)" $bg.RelPermalink $dots.RelPermalink $icon.RelPermalink | safeCSS }}">
+  <div class="l5-playground-cta__dots" aria-hidden="true"></div>
+  <div class="l5-playground-cta__left">
+    {{ partial "image.html" (dict "src" "playground/meshery-title.svg" "alt" "Meshery" "class" "l5-playground-cta__title") }}
+    <div class="l5-playground-cta__word">Playground</div>
+  </div>
+  <div class="l5-playground-cta__line" aria-hidden="true"></div>
+  <div class="l5-playground-cta__right">
+    <p class="l5-playground-cta__lede">Connect to live clusters<br>Discover, validate, and visualize<br>Kubernetes infrastructure with ease.</p>
+    {{ partial "shortcode-button.html" (dict "url" "https://play.meshery.io/" "text" "Try Playground now!" "variant" "primary") }}
+  </div>
+  <div class="l5-playground-cta__icon" aria-hidden="true"></div>
+</div>

@@ -1,0 +1,35 @@
+{{- /* shells/sidebar-doc.html — implementation of layouts/_default/sidebar-doc.html (documented there). */ -}}
+{{- $page := . -}}
+{{- $hook := dict "page" . "section" (.Section | default "_default") -}}
+{{- $sec := cond .IsSection . .CurrentSection -}}
+{{- $list := $sec.Pages.ByTitle -}}
+{{- if where $sec.Pages "Weight" "!=" 0 }}{{ $list = $sec.Pages.ByWeight }}{{ end -}}
+<div class="l5-doc">
+  {{- with partial "shells/hook.html" (merge $hook (dict "name" "header")) }}{{ partial . $page }}{{ else }}
+  <header class="l5-doc__band"><h1>{{ .Title }}</h1></header>
+  {{- end }}
+  <div class="l5-doc__grid wrap">
+    {{- with partial "shells/hook.html" (merge $hook (dict "name" "nav")) }}{{ partial . $page }}{{ else }}
+    <nav class="l5-doc__nav" aria-label="{{ $sec.Title }}" data-pagefind-ignore>
+      <p class="l5-doc__nav-title"><a href="{{ $sec.RelPermalink }}"{{ if eq $sec $page }} aria-current="page"{{ end }}>{{ $sec.Title }}</a></p>
+      <ul class="plain">
+        {{- range $list }}<li><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>{{ end -}}
+      </ul>
+    </nav>
+    {{- end }}
+    <article class="l5-doc__body">
+      {{ partial "breadcrumbs.html" . }}
+      <div class="prose">{{ .Content }}</div>
+      {{ with partial "shells/hook.html" (merge $hook (dict "name" "after-content")) }}{{ partial . $page }}{{ end }}
+      {{- if not .IsSection }}
+      {{- $i := 0 }}{{ range $k, $p := $list }}{{ if eq $p $page }}{{ $i = $k }}{{ end }}{{ end }}
+      <div class="l5-doc__pager">
+        {{- if gt $i 0 }}{{ partial "shortcode-button.html" (dict "url" (index $list (sub $i 1)).RelPermalink "text" "← Previous" "variant" "secondary" "aria_label" (printf "Previous: %s" (index $list (sub $i 1)).LinkTitle)) }}{{ end -}}
+        {{- if lt $i (sub (len $list) 1) }}{{ partial "shortcode-button.html" (dict "url" (index $list (add $i 1)).RelPermalink "text" "Next →" "variant" "primary" "class" "l5-doc__next" "aria_label" (printf "Next: %s" (index $list (add $i 1)).LinkTitle)) }}{{ end -}}
+      </div>
+      {{- end }}
+      <p class="l5-article__edit">{{ partial "edit-link.html" . }}</p>
+    </article>
+    <aside class="l5-doc__toc">{{ partial "toc.html" . }}</aside>
+  </div>
+</div>

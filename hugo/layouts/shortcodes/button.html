@@ -1,1 +1,8 @@
-{{- partial "shortcode-button.html" (dict "url" (.Get "url" | default "#") "text" (.Get "text" | default "Learn more") "style" (.Get "style")) -}}
+{{- /*
+  {{< button url="/join" text="Join" variant="secondary" >}} — replaces the non-Sistent <Button> (src/reusecore/Button).
+  Params (snake_case of the React props): url, text | title, variant (default|primary|secondary|outlined) or the booleans
+  primary/secondary/outlined (a leading "$" is ignored), external (true|false), icon, id, class, aria_label. Not paired.
+*/ -}}
+{{- $d := dict "page" .Page -}}
+{{- if .IsNamedParams }}{{ range $k, $v := .Params }}{{ $d = merge $d (dict (strings.TrimPrefix "$" $k) $v) }}{{ end }}{{ end -}}
+{{- partial "shortcode-button.html" $d -}}

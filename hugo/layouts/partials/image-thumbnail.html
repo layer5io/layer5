@@ -1,0 +1,13 @@
+{{- /*
+  image-thumbnail.html — a page's front-matter thumbnail, theme-aware (P2-06).
+  Reads thumbnail | thumbnail_svg and darkthumbnail | darkthumbnail_svg, like the Gatsby templates.
+  {{ partial "image-thumbnail.html" (dict "page" . "alt" .Title "sizes" "…" "eager" true) }} — other params as image.html.
+*/ -}}
+{{- $p := .page.Params -}}
+{{- $light := $p.thumbnail | default $p.thumbnail_svg -}}
+{{- $dark := $p.darkthumbnail | default $p.darkthumbnail_svg -}}
+{{- /* A dark variant that does not resolve (missing file in the source bundle) falls back to the light image. */ -}}
+{{- with $dark }}{{ $r := partial "image-resolve.html" (dict "page" $.page "src" .) }}{{ if not (or $r.res $r.url) }}{{ $dark = "" }}{{ end }}{{ end -}}
+{{- with $light -}}
+  {{- partial "image.html" (merge $ (dict "src" . "dark" ($dark | default ""))) -}}
+{{- end -}}

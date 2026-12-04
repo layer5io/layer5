@@ -1,0 +1,18 @@
+{{- /*
+  toc.html — "On this page" (h2–h3, markup.tableOfContents in hugo.yaml). Front matter `contents: [{link, text}]`
+  (the Gatsby handbook's hand-written list) wins over the generated one. Renders nothing when there are no headings.
+  {{ partial "toc.html" . }}
+*/ -}}
+{{- with .Params.contents -}}
+<nav class="l5-toc" aria-label="On this page" data-pagefind-ignore>
+  <p class="l5-toc__title">On this page</p>
+  <ul>{{ range . }}<li><a href="{{ .link }}">{{ .text }}</a></li>{{ end }}</ul>
+</nav>
+{{- else -}}
+  {{- if .Fragments.Headings -}}{{- if findRE `<li>` .TableOfContents 1 -}}
+<nav class="l5-toc" aria-label="On this page" data-pagefind-ignore>
+  <p class="l5-toc__title">On this page</p>
+  {{ .TableOfContents | replaceRE `^<nav id="TableOfContents">|</nav>$` "" | safeHTML }}
+</nav>
+  {{- end }}{{ end -}}
+{{- end -}}

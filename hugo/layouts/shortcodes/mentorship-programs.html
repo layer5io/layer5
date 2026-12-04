@@ -1,0 +1,27 @@
+{{- /*
+  {{< mentorship-programs >}} — the program list on /community/handbook/mentorship-programs (the data.map(...) block of
+  src/collections/handbook/mentorship-programs/index.mdx) from data/handbook/mentorship_programs.yaml:
+  name, description, url ("Learn More" button), image (page-bundle file), image_position (first = image left on wide screens).
+  SVG logos are inlined with svgr-style class prefixes (partials/shortcode-svg.html) so the theme can recolor them, as in Gatsby.
+*/ -}}
+{{- $programs := hugo.Data.handbook.mentorship_programs -}}
+{{- if not $programs }}{{ errorf "mentorship-programs: data/handbook/mentorship_programs.yaml is missing or empty (%s)" .Position }}{{ end -}}
+<div class="l5-mentorship">
+  {{- range $programs }}
+  <section class="l5-mentorship__program l5-mentorship__program--{{ .image_position | default "second" }}">
+    <div class="l5-mentorship__text">
+      <h2>{{ .name }}</h2>
+      <p>{{ .description }}</p>
+      {{ partial "shortcode-button.html" (dict "url" .url "text" "Learn More" "variant" "primary" "aria_label" (printf "Learn more about %s" .name)) }}
+    </div>
+    <div class="l5-mentorship__logo">
+      {{- $r := partial "image-resolve.html" (dict "page" $.Page "src" .image) -}}
+      {{- if and $r.res (eq $r.res.MediaType.SubType "svg") -}}
+        {{ partial "shortcode-svg.html" (dict "res" $r.res "alt" .name) }}
+      {{- else -}}
+        {{ partial "image.html" (dict "page" $.Page "src" .image "alt" .name "sizes" "23rem" "class" (cond (strings.Contains .image "gsod") "l5-mentorship__archived" "")) }}
+      {{- end -}}
+    </div>
+  </section>
+  {{- end }}
+</div>

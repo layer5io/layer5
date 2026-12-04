@@ -1,0 +1,115 @@
+# Header navigation (P2-03). Rendered by partials/header.html; no link text lives in templates.
+# Source of truth: the live site = Gatsby repo `master` (newer than this branch): src/sections/General/Navigation/utility/menu-items.js (menu),
+# src/sections/General/Navigation/index.js (CTA buttons, mobile extras, signed-in menu).
+#
+# items[]:
+#   name, url            top-level link (also the mega-menu heading)
+#   match                URL prefixes that mark this item as the current section (default: url)
+#   children[]           mega-menu links; `group: true` starts a new group (Gatsby `sepLine`), `external: true`
+#   actions[]            "read more" links under the list (Gatsby `actionItems`)
+#   featured             right-hand cards: `kanvas` (promo card), `cards` (static list below),
+#                        or `{section, limit, param}` = latest pages of a section (param: only pages where it is true)
+items:
+  - name: Solutions
+    url: /cloud-native-management/solutions
+    match: [/cloud-native-management/solutions, /solutions/]
+    children:
+      - { name: Developer-defined Infrastructure, url: /solutions/developer-defined-infrastructure, group: true }
+      - { name: Cloud Native Deployments by Diagram, url: /solutions/cloud-native-deployments-by-diagram, group: true }
+      - { name: Kubernetes Multi-cluster Operation, url: /solutions/kubernetes-multi-cluster-operation, group: true }
+      - { name: Collaborative GitOps, url: /cloud-native-management/kanvas/collaborate, group: true }
+      - { name: GitOps with Cloud Native Insights, url: /solutions/gitops, group: true }
+      - { name: "Kubernetes & Cloud Native DevRel", url: /solutions/devrel-platform-for-kubernetes-and-cloud-native-content, group: true }
+      - { name: Platform Engineering, url: /solutions/platform-engineering, group: true }
+    actions:
+      - { name: Pricing, url: /pricing }
+    featured: kanvas
+
+  - name: Products
+    url: /products
+    match: [/products, /cloud-native-management/kanvas, /cloud-native-management/catalog, /cloud-native-management/meshery/, /pricing]
+    children:
+      - { name: Kanvas, url: /cloud-native-management/kanvas, group: true }
+      - { name: Designer, url: /cloud-native-management/kanvas/design }
+      - { name: Operator, url: /cloud-native-management/kanvas/operate }
+      - { name: Cloud, url: /cloud-native-management/catalog, group: true }
+      - { name: Academy, url: /learn/academy }
+      - { name: Catalog, url: /cloud-native-management/catalog }
+      - { name: Open source projects, url: /projects, group: true }
+      - { name: Meshery, url: /cloud-native-management/meshery }
+      - { name: NightHawk, url: /projects/nighthawk }
+    actions:
+      - { name: Pricing, url: /pricing }
+    featured: cards
+    cards:
+      - title: Kanvas, collaborative infrastructure management
+        url: /cloud-native-management/kanvas
+        image: /images/chrome/kanvas-icon-color.svg
+      - title: Layer5 Cloud & Catalog
+        url: /cloud-native-management/catalog
+        image: /images/chrome/layer5-cloud-dark.svg       # light theme
+        image_dark: /images/chrome/layer5-cloud-light.svg  # dark theme
+
+  - name: Integrations
+    url: /cloud-native-management/meshery/integrations
+    match: [/cloud-native-management/meshery/integrations]
+
+  - name: Community
+    url: /community
+    match: [/community, /projects, /careers/programs]
+    children:
+      - { name: Open Source Projects, url: /projects, group: true }
+      - { name: Handbook, url: /community/handbook, group: true }
+      - { name: Members, url: /community/members, group: true }
+      - { name: Newcomers, url: /community/newcomers }
+      - { name: MeshMates, url: /community/meshmates }
+      - { name: Events, url: /community/events, group: true }
+      - { name: Calendar, url: /community/calendar }
+    actions:
+      - { name: Recognition Program, url: "https://badges.layer5.io", external: true }
+      - { name: Discussion forum, url: "https://discuss.meshery.io", external: true }
+      - { name: Open source internships, url: /careers/programs }
+    featured: { section: events, limit: 2, param: published }
+
+  - name: Resources
+    url: /resources
+    match: [/resources, /blog, /learn, /news, /company/news]
+    children:
+      - { name: Blog, url: /blog, group: true }
+      - { name: Docs, url: "https://docs.layer5.io", group: true, external: true }
+      - { name: Videos, url: "https://docs.layer5.io/videos", group: true, external: true }
+      - { name: Case Studies, url: "/resources?filter=Case%20Study", group: true }
+      - { name: Learn, url: /learn, group: true }
+      - { name: Academy, url: /learn/academy }
+      - { name: Books, url: /learn/service-mesh-books }
+      - { name: Workshops, url: /learn/workshops }
+      - { name: Learning Paths, url: /learn/learning-paths }
+      - { name: Interactive Labs, url: /learn/kanvas-labs }
+    actions:
+      - { name: Layer5 in the news, url: /company/news }
+      - { name: Recent announcements, url: /blog/category/announcements }
+    featured: { section: blog, limit: 2, param: featured }
+
+# Right-hand buttons (signed-out). The signed-in island swaps them for the avatar menu.
+cta:
+  - { name: Get Started, url: "https://cloud.layer5.io/login", id: get-started-2, variant: primary }
+  - { name: Playground, url: "https://playground.meshery.io", id: book-a-demo, variant: ghost }
+
+# Extra link at the bottom of the mobile drawer.
+mobile_extra:
+  - { name: Playground, url: "https://play.meshery.io" }
+
+# Signed-in avatar menu (P2-03 island, partials/chrome/user-menu.html + assets/js/chrome/user.js).
+# `{id}` is replaced with the profile id returned by the API.
+account:
+  api: "https://cloud.layer5.io/api/identity/users/profile"
+  token_cookie: provider_token
+  logout: "https://cloud.layer5.io/logout"
+  links:
+    - { name: Cloud, url: "https://cloud.layer5.io/user/{id}", icon: cloud }
+    - { name: Kanvas, url: "https://playground.meshery.io/extension/meshmap?mode=visualize&view=default", icon: kanvas }
+    - { name: Playground, url: "https://playground.meshery.io", icon: meshery }
+
+# Shown only when hugo.Environment != "production" (POC dashboard).
+dev_only:
+  - { name: Migration, url: /migration/ }

@@ -12,19 +12,18 @@ buildFuture: true
 
 pagination:
   pagerSize: 9
+  # Gatsby (gatsby-awesome-pagination) serves pager N at /<prefix>/N, e.g. /community/events/2. An empty path makes
+  # Hugo write pagers to /<section>/N/ too, so the old URLs resolve as real pages (P2-07). partials/pagination.html
+  # collapses the "//" Hugo then puts in .Paginator URLs.
+  path: ""
 
 taxonomies:
   tag: tags
   category: categories
   program: programs
 
-# Workstream 4: preserve Gatsby URL patterns.
-# NOTE: verify against the live sitemap with `make verify-urls` before trusting these.
-permalinks:
-  blog: /blog/:year/:slug/
-  news: /company/news/:slug/
-  events: /community/events/:slug/
-  integrations: /cloud-native-management/meshery/integrations/:slug/
+# URLs: every converted page carries an explicit `url:` computed by scripts/migrate-mdx.mjs
+# from gatsby-node.js (no `permalinks:` block; Hugo's urlize differs from src/utils/slugify.js).
 
 markup:
   goldmark:
@@ -37,20 +36,11 @@ markup:
     startLevel: 2
     endLevel: 3
 
-mediaTypes:
-  text/netlify:
-    delimiter: ""
-    suffixes: [""]
-
-# Workstream 4: Netlify / Cloudflare Pages style _redirects built from `aliases`
-outputFormats:
-  Redirects:
-    mediaType: text/netlify
-    baseName: _redirects
-    isPlainText: true
-    notAlternative: true
+# Hosting stays GitHub Pages (docs/DECISIONS.md, P1-09). GitHub Pages ignores `_redirects`, so redirects are
+# Hugo `aliases` rendered as HTML stubs by layouts/alias.html, the same mechanism the Gatsby site uses today.
+# No `_redirects` output format: re-add one only if a host that reads it (Netlify, Cloudflare Pages) is chosen.
 outputs:
-  home: [HTML, RSS, Redirects]
+  home: [HTML, RSS]
   section: [HTML, RSS]
 
 related:
@@ -62,16 +52,47 @@ related:
     - { name: date, weight: 10 }
 
 params:
-  description: Layer5 — the cloud native management company, home of Meshery.
+  # SEO defaults (P2-02). Mirrors gatsby-config.js siteMetadata and the precedence in src/components/seo.js:
+  #   title       = page title, else default_title
+  #   description = .Description / .Params.abstract, else home_description (home) / description
+  #   image       = .Params.image / thumbnail / thumbnail_svg / darkthumbnail…, else image
+  #   canonical   = .Params.canonical, else the page permalink
+  default_title: Layer5 - Expect more from your infrastructure
+  not_found_title: "Merge conflict!"  # <title> of the 404 page (src/pages/404.js Head)
+  description: >-
+    Expect more from your infrastructure. Cloud native, open source software for your internal development platforms,
+    your DevOps, platform engineering and site reliability engineering teams. Less finger-pointing and more collaborating.
+    Allowing developers to focus on business logic, not infrastructure concerns. Empowering operators to confidently run
+    modern infrastructure.
+  home_description: >-
+    Layer5 is the steward of the Meshery and creator of Kanvas, the collaborative canvas for cloud-native infrastructure.
+    We bridge the gap between design and operation, allowing engineers to create, configure, and deploy orchestratable
+    diagrams in real time. Whether managing Kubernetes or multi-cloud environments, Layer5 provides the tooling needed to
+    oversee modern infrastructure with confidence.
+  author: Layer5, Inc.
+  image: /images/layer5-gradient.webp
+  twitter: "@layer5"
+  theme_color: "#00b39f"
+  # Schema.org JSON-LD for the home page (src/pages/index.js), kept as a JSON string because Hugo lower-cases
+  # param keys (sameAs → sameas). Other pages: front matter `schema_markup` (JSON string).
+  organization_jsonld: >-
+    {"@context":"https://schema.org","@type":"Corporation","name":"Layer5","url":"https://layer5.io/",
+    "logo":"https://layer5.io/images/layer5-gradient.webp","sameAs":["https://twitter.com/layer5",
+    "https://www.linkedin.com/company/layer5/","https://github.com/layer5io",
+    "https://www.youtube.com/c/Layer5io?sub_confirmation=1"]}
+  # <link rel="alternate"> feeds and sitemap advertised on every page (same list as the live <head>).
+  feeds:
+    - { title: Layer5 News, url: /news/feed.xml }
+    - { title: Meshery RSSFeed, url: /meshery-community-feed.xml }
+    - { title: Layer5 Blog, url: /blog/feed.xml }
+    - { title: Layer5 Events, url: /events/feed.xml }
+  sitemap: /sitemap-index.xml
+  # Google Tag Manager, loaded only after cookie consent (assets/js/chrome/consent.js).
+  gtm: GTM-PS26QB9
   repo: https://github.com/layer5io/layer5
   forms:
-    # Point at the real Layer5 / HubSpot endpoint. Empty = demo mode (no network call).
-    newsletter: ""
+    # Same endpoint the live footer posts to (Gatsby master src/components/MarketingForm/client.js, form
+    # "footer-subscribe"): JSON {email, company_website, interests:["community-newsletter"]}. Empty = demo mode.
+    newsletter: "https://cloud.layer5.io/api/marketing/subscribe"
 
-menus:
-  main:
-    - { name: Cloud Native Management, url: /cloud-native-management/meshery/integrations/, weight: 10 }
-    - { name: Blog, url: /blog/, weight: 20 }
-    - { name: Community, url: /members/, weight: 30 }
-    - { name: Handbook, url: /handbook/, weight: 40 }
-    - { name: Migration, url: /migration/, weight: 50 }
+# Header and footer links live in data/navigation.yaml and data/footer.yaml (P2-03, P2-04).

@@ -1,0 +1,8 @@
+{{- /*
+  sidebar-doc.html — docs shell for the handbook, Sistent and learning-path chapters (P2-07).
+  Select with `layout: sidebar-doc` or `{{ define "main" }}{{ partial "shells/sidebar-doc.html" . }}{{ end }}`.
+  Gradient title band, left page list (the section's pages by weight, then title), content, Previous/Next buttons,
+  right "On this page" (front matter `contents`, else h2–h3), edit link.
+  Hooks (partials/hooks/<section>/<name>.html, each gets the page): header, nav, after-content.
+*/ -}}
+{{ define "main" }}{{ partial "shells/sidebar-doc.html" . }}{{ end }}

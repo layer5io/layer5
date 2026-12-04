@@ -1,0 +1,34 @@
+{{- /* 404.html — parity with src/pages/404.js + src/sections/404: random message, Return / Show another / Report Broken Link.
+     <title> "Merge conflict!" (404.js Head) comes from params.not_found_title in partials/seo.html. */ -}}
+{{ define "main" }}
+{{- $messages := slice
+  (slice "404: Not Found in This Namespace" "We scanned every namespace. Twice. The page is now officially in the void.")
+  (slice "GitOps Says It's Deployed" "Pipeline is green. The cluster is gaslighting us. Welcome to reality.")
+  (slice "The Demo Worked Perfectly" "Then someone merged to main. This is the part where we all pretend we're surprised.")
+  (slice "This Page Is Currently in the Backlog" "Right below 'actually improve the 404 page' and above 'fix the broken links'.")
+  (slice "Even Kanvas Couldn't Design This Page" "We tried dragging it onto the canvas. It refused to exist. Rude.")
+  (slice "Page Evicted from the Cluster" "Insufficient resources or it just didn't want to be here anymore. Can't blame it.")
+  (slice "404: Desired State vs. Actual State" "Our GitOps repo insists this page exists. The universe strongly disagrees.")
+  (slice "This URL Has Been Rolled Back" "For safety. Or because someone had a moment of panic during a deploy. We're not naming names.")
+  (slice "We Searched the Entire Repo" "Including the weird branch no one touches and that one forgotten docs folder. Still nothing.")
+  (slice "404: Maintainer Not Found" "Our contributors are excellent at shipping code. Updating links? Less so.")
+  (slice "404: This Page Achieved 'Deprecated' Status" "It was here yesterday. Then we did a 'quick refactor' at 2 a.m.")
+  (slice "The Link You Followed Has Left the Repo" "Probably living its best life on a feature branch that never got merged.")
+  (slice "Even With 10k+ GitHub Stars..." "we still couldn't find this page. Meshery manages entire clusters better than we manage our own URLs.")
+  (slice "This Content Is Experiencing a Rolling Update" "It'll be back any second now. Or never. We stopped checking after the third deploy.")
+  (slice "Congratulations, You Found a Rare 404" "Most people just get the boring ones. You get the special edition.")
+  (slice "404: Your Request Was Dropped by the Load Balancer" "It had better things to do. Like route traffic that actually exists.")
+  (slice "We Looked in the Docs, Slack, and Git History" "Still nothing. Time to file an issue and assign it to someone else?")
+-}}
+{{- $first := index $messages 0 -}}
+<section class="l5-404 wrap" data-404="{{ $messages | jsonify }}">
+  <h1 class="l5-404__message" data-404-headline>{{ index $first 0 }}</h1>
+  <p class="l5-404__body" data-404-body>{{ index $first 1 }}</p>
+  <h2 class="l5-404__subtitle">Page does not exist.</h2>
+  <div class="l5-404__actions">
+    {{ partial "shortcode-button.html" (dict "url" "/" "text" "Return to Layer5" "variant" "secondary" "id" "return-layer5") }}
+    {{ partial "shortcode-button.html" (dict "text" "Show another message" "id" "show-another-message") }}
+    <a class="l5-btn l5-btn--secondary" id="report-broken-link" href="{{ site.Params.repo | default "https://github.com/layer5io/layer5" }}/issues/new?template=bug_report.md" target="_blank" rel="noopener noreferrer" data-404-report>Report Broken Link</a>
+  </div>
+</section>
+{{ end }}

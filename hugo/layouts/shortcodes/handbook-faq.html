@@ -1,0 +1,15 @@
+{{- /*
+  {{< handbook-faq >}} — the community handbook FAQ (src/collections/handbook/faq/faq-wrapper.js: HandbookFaqAccordion)
+  from data/handbook/faq.yaml (question, answer as HTML). One <details> per question; the shared `name` keeps one answer
+  open at a time, like allowMultipleExpanded={false}. No params.
+*/ -}}
+{{- $faq := hugo.Data.handbook.faq -}}
+{{- if not $faq }}{{ errorf "handbook-faq: data/handbook/faq.yaml is missing or empty (%s)" .Position }}{{ end -}}
+<div class="l5-faq">
+  {{- range $faq }}
+  <details class="l5-faq__item" name="handbook-faq">
+    <summary class="l5-faq__question"><h3>{{ .question }}</h3>{{ partial "shortcode-icon.html" "chevron-down" }}</summary>
+    <div class="l5-faq__answer">{{ .answer | safeHTML }}</div>
+  </details>
+  {{- end }}
+</div>

@@ -1,0 +1,25 @@
+{{- /*
+  image.html — the one image partial (P2-06). Replaces gatsby-plugin-image and @svgr.
+  {{ partial "image.html" (dict "page" . "src" "cover.png" "alt" "…") }}
+  Params:
+    src          bundle file, assets/images/ sub-path, or static path (lookup: image-resolve.html)
+    alt          required unless decorative=true (the build fails otherwise)
+    decorative   true → alt="" (image adds no information)
+    dark         optional dark-theme source; both images are emitted and [data-theme] picks one (no reload)
+    sizes        srcset sizes (default 100vw)       eager   true for the hero / LCP image (loading=eager, fetchpriority=high)
+    inline       true → inline an SVG so it can use currentColor     class   extra class on the <img>/<svg>
+  Rasters → WebP srcset via .Process, explicit width/height. SVG and GIF → copied as-is.
+*/ -}}
+{{- if not (or .alt .decorative) -}}
+  {{- $where := "a layout" }}{{ with .page }}{{ with .File }}{{ $where = .Path }}{{ end }}{{ end -}}
+  {{- errorf "image.html: alt is required for %q on %s (pass decorative=true for purely decorative images)" .src $where -}}
+{{- end -}}
+{{- $dark := .dark | default "" -}}
+{{- if and $dark (ne $dark .src) -}}
+<span class="themed-img">
+  {{- partial "image-one.html" (merge . (dict "class" (printf "themed-img__light %s" (.class | default "")) "dark" "")) -}}
+  {{- partial "image-one.html" (merge . (dict "src" $dark "class" (printf "themed-img__dark %s" (.class | default "")) "dark" "")) -}}
+</span>
+{{- else -}}
+  {{- partial "image-one.html" . -}}
+{{- end -}}

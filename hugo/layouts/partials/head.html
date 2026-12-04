@@ -1,19 +1,41 @@
+{{- /* <head> (P2-02). Order matters: theme script before the stylesheet so the first paint already has the right theme. */ -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }} — {{ site.Params.description }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
-{{/* Theme: inline + synchronous so there is never a flash of the wrong theme (Workstream 2). */}}
+{{- /* No-flash theme: same logic and localStorage key ("theme") as Gatsby's onRenderBody.js.
+     Stored "light"/"dark" wins; "system" or nothing → light only if the OS prefers light, otherwise dark. */}}
 <script>
 (function () {
+  var mode = 'dark';
   try {
-    var t = localStorage.getItem('theme');
-    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.dataset.theme = t;
-  } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    var s = localStorage.getItem('theme') || 'system';
+    if (s === 'light' || s === 'dark') mode = s;
+    else if (s === 'system') mode = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  } catch (e) {}
+  var r = document.documentElement;
+  r.setAttribute('data-theme', mode);
+  r.style.setProperty('--initial-color-mode', mode);
+  window.__theme = mode;
 })();
 </script>
-{{ $css := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint }}
+{{- /* The two weights used above the fold (same pair the live site preloads). */}}
+<link rel="preload" href="{{ "fonts/qanelas-soft/QanelasSoftRegular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="{{ "fonts/qanelas-soft/QanelasSoftSemiBold.woff2" | relURL }}" as="font" type="font/woff2" crossorigin="anonymous">
+{{- /* One stylesheet, concatenated in cascade order. tokens → fonts → base/chrome → components → page shells. */ -}}
+{{ $css := slice }}
+{{ range slice "tokens" "fonts" "main" "components" "layouts" }}{{ with resources.Get (printf "css/%s.css" .) }}{{ $css = $css | append . }}{{ end }}{{ end }}
+{{ $css = $css | resources.Concat "css/site.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{ partial "seo.html" . }}
-{{ range .AlternativeOutputFormats -}}
-  {{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
-{{ end -}}
+{{- /* Icons and manifest: the set gatsby-plugin-manifest generates from src/assets/images/favicon.webp. */}}
+<meta name="theme-color" content="{{ site.Params.theme_color }}">
+<link rel="icon" href="{{ "favicon-32x32.png" | relURL }}" type="image/png">
+<link rel="shortcut icon" type="image/webp" href="{{ "favicon.webp" | relURL }}">
+<link rel="manifest" href="{{ "manifest.webmanifest" | relURL }}" crossorigin="anonymous">
+{{- range slice 48 72 96 144 192 256 384 512 }}
+<link rel="apple-touch-icon" sizes="{{ . }}x{{ . }}" href="{{ printf "icons/icon-%dx%d.png" . . | relURL }}">
+{{- end }}
+{{- /* Feeds + sitemap advertised site-wide, like the live <head>. */}}
+{{ with site.Params.sitemap }}<link rel="sitemap" type="application/xml" href="{{ . | relURL }}">{{ end }}
+{{- range site.Params.feeds }}
+<link rel="alternate" type="application/rss+xml" title="{{ .title }}" href="{{ .url | relURL }}">
+{{- end }}

@@ -1,0 +1,11 @@
+{{- /*
+  {{< meshery-embed embed_id="embedded-design-<uuid>" embed_script_src="/embed-test/….js" >}} — <MesheryDesignEmbed>
+  (@layer5/meshery-design-embed). Static fallback until the Phase 4 island (P4-07) renders the design: a link to the
+  design in the Layer5 Cloud catalog. The container keeps the embed id and script path for the island to pick up.
+*/ -}}
+{{- $id := .Get "embed_id" -}}
+{{- if not $id }}{{ errorf "meshery-embed: missing embed_id (%s)" .Position }}{{ end -}}
+{{- $uuid := strings.TrimPrefix "embedded-design-" $id -}}
+<div class="l5-meshery-embed" id="{{ $id }}"{{ with .Get "embed_script_src" }} data-embed-script="{{ . }}"{{ end }}>
+  <a class="l5-meshery-embed__link" href="https://cloud.layer5.io/catalog/content/catalog/{{ $uuid }}" target="_blank" rel="noopener noreferrer">View this Meshery design in Layer5 Cloud</a>
+</div>

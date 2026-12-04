@@ -1,21 +1,54 @@
+{{- /* footer.html (P2-04) — src/sections/General/Footer parity. Links, social icons and copy come from data/footer.yaml.
+       Always dark (the live footer is black in both themes). */ -}}
+{{- $f := hugo.Data.footer -}}
 <footer class="site-footer" data-pagefind-ignore>
-  <div class="wrap footer-grid">
-    <div>
-      <p class="footer-title">Stay in the loop</p>
-      <p class="muted">Release notes, community calls and new integrations. No spam.</p>
-      {{ partial "newsletter.html" . }}
-    </div>
-    <div>
-      <p class="footer-title">Explore</p>
-      <ul class="plain">
-        {{ range site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
-        <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
+  <img class="site-footer__particle" src="{{ "images/chrome/bubbles-element.svg" | relURL }}" alt="" width="674" height="666" loading="lazy">
+  <div class="wrap">
+    <div class="footer-head">
+      <a href="{{ "/" | relURL }}" class="footer-logo-link"><img src="{{ "images/chrome/layer5-footer-logo.svg" | relURL }}" class="footer-logo" alt="Layer5" width="200" height="54" loading="lazy"></a>
+      <ul class="social" aria-label="Layer5 elsewhere">
+        {{- range $f.social }}
+        <li><a class="{{ .class }}" href="{{ .url }}" target="_blank" rel="noreferrer" title="{{ .title }}" aria-label="{{ .title }}">
+          {{- if eq .inline "twitter" }}{{ partial "chrome/icon.html" "twitter" }}{{ else }}<img src="{{ printf "images/chrome/social/%s" .icon | relURL }}" alt="" width="32" height="30" loading="lazy">{{ end -}}
+        </a></li>
+        {{- end }}
       </ul>
     </div>
-    <div>
-      <p class="footer-title">Build</p>
-      <p class="muted">Built by Hugo {{ hugo.Version }} in {{ now.Format "2006-01-02" }}. No Node.js required to build.</p>
-      <p><a href="{{ site.Params.repo }}">github.com/layer5io/layer5</a></p>
+
+    <div class="footer-body">
+      <p class="footer-desc">{{ $f.description }}</p>
+      <div class="footer-cols">
+        <nav class="footer-sections" aria-label="Footer">
+          {{- range $f.columns }}
+          <div class="footer-section">
+            <h2 class="footer-section__title"><a href="{{ partial "chrome/href.html" .url }}">{{ .title }}</a></h2>
+            <ul>
+              {{- range .links }}
+              <li><a href="{{ partial "chrome/href.html" .url }}">{{ .name }}</a></li>
+              {{- end }}
+            </ul>
+          </div>
+          {{- end }}
+        </nav>
+        <div class="footer-subscribe">
+          {{ partial "newsletter.html" (dict "page" . "copy" $f.newsletter) }}
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">{{ now.Year }} {{ $f.copyright }}</p>
+      <ul class="footer-misc">
+        {{- if templates.Exists "partials/edit-link.html" }}{{ with partial "edit-link.html" (dict "page" . "text" "Edit This Page" "class" "footer-edit") }}<li>{{ . }}</li>{{ end }}{{ end }}
+        {{- range $f.misc }}
+        <li><a class="{{ if .status }}status-link{{ end }}" href="{{ .url }}" target="_blank" rel="noreferrer">{{ .name }}{{ if .status }} <span class="pulse-icon" aria-hidden="true"></span>{{ end }}</a></li>
+        {{- end }}
+      </ul>
+      <ul class="footer-policies">
+        {{- range $f.policies }}
+        <li>{{ if .action }}<button type="button" data-cookie-settings>{{ .name }}</button>{{ else }}<a href="{{ partial "chrome/href.html" .url }}">{{ .name }}</a>{{ end }}</li>
+        {{- end }}
+      </ul>
     </div>
   </div>
 </footer>

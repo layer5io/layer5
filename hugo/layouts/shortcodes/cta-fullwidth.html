@@ -1,2 +1,7 @@
-{{- /* {{< cta-fullwidth title="…" description="…" button_text="…" button_url="…" >}} — replaces <CTA_FullWidth> */ -}}
-{{- partial "shortcode-cta.html" (dict "title" (.Get "title") "description" (.Get "description") "button_text" (.Get "button_text") "button_url" (.Get "button_url")) -}}
+{{- /*
+  {{< cta-fullwidth heading="…" content="…" button_text="…" url="…" image="cta.webp" alt="…" external_link="false" >}} — replaces <CTA_FullWidth>.
+  Also: category="Community", secondary_button_text/secondary_button_url, and the POC names title/description/button_url.
+*/ -}}
+{{- $d := dict "page" .Page -}}
+{{- if .IsNamedParams }}{{ range $k, $v := .Params }}{{ $d = merge $d (dict $k $v) }}{{ end }}{{ end -}}
+{{- partial "shortcode-cta.html" $d -}}

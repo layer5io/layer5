@@ -87,9 +87,11 @@ export function runBenchmark() {
   // 1. Generate synthetic content
   execSync(`node scripts/generate-synthetic-content.mjs --pages ${pagesIn} --out .bench/content`, { stdio: 'inherit' });
 
-  // 2. Clean
+  // 2. Clean. The bench uses its own resource dir so a cold run never deletes the site's resources/_gen
+  //    (other builds, CI cache) and a dev server running next to it is unaffected.
   rmSync('.bench/public', { recursive: true, force: true });
-  rmSync('resources/_gen', { recursive: true, force: true });
+  rmSync('.bench/resources', { recursive: true, force: true });
+  process.env.HUGO_RESOURCEDIR = '.bench/resources';
 
   // 3. Detect method and run
   const method = detectMethod();

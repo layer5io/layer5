@@ -1,0 +1,49 @@
+{{- /* migration/tokens.html (P2-01) — every custom property in assets/css/tokens.css, grouped by its source comment,
+       rendered in a light cell and a dark cell side by side (cells set data-theme, so the swatches are live CSS). */ -}}
+{{ define "main" }}
+{{- $css := (resources.Get "css/tokens.css").Content -}}
+{{- $light := index (index (findRESubmatch `(?s):root,\s*\[data-theme="light"\]\s*\{(.*?)\n\}` $css 1) 0) 1 -}}
+{{- $darkBlock := index (index (findRESubmatch `(?s)\n\[data-theme="dark"\]\s*\{(.*?)\n\}` $css 1) 0) 1 -}}
+{{- $dark := dict -}}
+{{- range findRESubmatch `--([\w-]+):\s*([^;]+);` (replaceRE `(?s)/\*.*?\*/` "" $darkBlock) -1 }}{{ $dark = merge $dark (dict (index . 1) (index . 2)) }}{{ end -}}
+<section class="wrap">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+
+  <h2 id="type">Typography</h2>
+  <div class="token-themes">
+    {{- range slice "light" "dark" }}
+    <div class="token-theme type-specimen" data-theme="{{ . }}">
+      <p class="muted">{{ . }}</p>
+      <h1>Heading 1 · Qanelas Soft</h1><h2>Heading 2</h2><h3>Heading 3</h3><h4>Heading 4</h4><h5>Heading 5</h5><h6>Heading 6</h6>
+      <p>Body · Expect more from your infrastructure. <a href="#type">A link</a>.</p>
+      <p style="font-family: var(--font-family-open-sans)">Open Sans 400 · <strong>600/700</strong></p>
+      <p><code>Consolas, monospace · kubectl apply -f design.yaml</code></p>
+    </div>
+    {{- end }}
+  </div>
+
+  {{- range after 1 (split $light "/*") }}
+  {{- $parts := split . "*/" }}
+  {{- $title := index $parts 0 | strings.TrimSpace }}
+  {{- $decls := findRESubmatch `--([\w-]+):\s*([^;]+);` (index $parts 1) -1 }}
+  {{- with $decls }}
+  <h2>{{ $title }}</h2>
+  <div class="table-wrap"><table class="token-table">
+    <thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+    <tbody>
+    {{- range . }}
+      {{- $name := index . 1 }}{{ $lv := index . 2 }}{{ $dv := index $dark $name | default $lv }}
+      {{- $swatch := not (findRE `^(font|spacing|radius|container|header-height|wrap|mono|font)(-|$)|size|line-height|weight|shadow|initial` $name) }}
+      <tr>
+        <td><code>--{{ $name }}</code></td>
+        <td data-theme="light"><span class="token">{{ if $swatch }}<span class="token__swatch" style="--swatch: var(--{{ $name }})"></span>{{ end }}<span class="token__value">{{ $lv }}</span></span></td>
+        <td data-theme="dark"><span class="token">{{ if $swatch }}<span class="token__swatch" style="--swatch: var(--{{ $name }})"></span>{{ end }}<span class="token__value">{{ $dv }}</span></span></td>
+      </tr>
+    {{- end }}
+    </tbody>
+  </table></div>
+  {{- end }}
+  {{- end }}
+</section>
+{{ end }}

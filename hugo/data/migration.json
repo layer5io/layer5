@@ -3,16 +3,19 @@
   "source": "seed from the migration plan (estimates) and POC sample content",
   "collections": [
     {"name": "blog", "estimate": 200, "converted": 3, "owner": ""},
-    {"name": "integrations", "estimate": 300, "converted": 8, "owner": ""},
-    {"name": "members", "estimate": 200, "converted": 4, "owner": ""},
+    {"name": "integrations", "estimate": 382, "converted": 382, "owner": ""},
+    {"name": "members", "estimate": 289, "converted": 289, "owner": ""},
     {"name": "handbook", "estimate": 60, "converted": 2, "owner": ""},
     {"name": "events", "estimate": 40, "converted": 2, "owner": ""},
     {"name": "news", "estimate": 40, "converted": 1, "owner": ""},
     {"name": "programs", "estimate": 20, "converted": 0, "owner": ""},
     {"name": "resources", "estimate": 100, "converted": 0, "owner": ""},
     {"name": "service-mesh-books", "estimate": 10, "converted": 0, "owner": ""},
-    {"name": "workshops", "estimate": 30, "converted": 0, "owner": ""},
-    {"name": "sistent", "estimate": 50, "converted": 0, "owner": ""}
+    {"name": "workshops", "estimate": 8, "converted": 8, "owner": ""},
+    {"name": "sistent", "estimate": 50, "converted": 0, "owner": ""},
+    {"name": "kanvas-labs", "estimate": 9, "converted": 9, "owner": ""},
+    {"name": "service-mesh-workshops", "estimate": 14, "converted": 14, "owner": ""},
+    {"name": "use-cases", "estimate": 5, "converted": 5, "owner": ""}
   ],
   "budget": [
     {"metric": "Full site build", "gatsby": "12–22 min (CI)", "target": "< 6 s", "measured": ""},
@@ -21,13 +24,22 @@
     {"metric": "Lighthouse (perf / SEO / a11y)", "gatsby": "not recorded", "target": "95 / 100 / 100", "measured": ""}
   ],
   "shortcodes": [
-    {"name": "button", "jsx": "Button", "status": "done in POC"},
-    {"name": "cta-fullwidth", "jsx": "CTA_FullWidth", "status": "done in POC"},
+    {"name": "button", "jsx": "Button", "status": "done: variants default/primary/secondary/outlined (P2-05)"},
+    {"name": "blockquote", "jsx": "Blockquote", "status": "done: default (P2-05)"},
+    {"name": "blockquote variant=alt", "jsx": "BlockquoteAlt", "status": "done (P2-05)"},
+    {"name": "blockquote variant=inline", "jsx": "InlineQuotes", "status": "done (P2-05)"},
+    {"name": "callout", "jsx": "Callout", "status": "done: note/tip/warning/caution/important (P2-05)"},
+    {"name": "cta-fullwidth", "jsx": "CTA_FullWidth", "status": "done: image, secondary button, category (P2-05)"},
+    {"name": "playground-cta", "jsx": "PlaygroundCTA", "status": "done (P2-05)"},
+    {"name": "docker-extension-cta", "jsx": "DockerExtensionCTA", "status": "done (P2-05)"},
+    {"name": "meet-the-maintainer", "jsx": "MeetTheMaintainer", "status": "done (P2-05)"},
+    {"name": "fenced code", "jsx": "CodeBlock / Code", "status": "done: Night Owl highlighting + copy (P2-05)"},
     {"name": "terminal", "jsx": "Terminal", "status": "done in POC"},
     {"name": "accordion", "jsx": "Accordion", "status": "done in POC"},
     {"name": "card", "jsx": "Card", "status": "done in POC"},
     {"name": "topology", "jsx": "Cytoscape graph", "status": "done in POC"},
     {"name": "calendar", "jsx": "FullCalendar", "status": "done in POC"},
-    {"name": "meshery-embed", "jsx": "meshery-design-embed", "status": "open: good first issue"}
-  ]
+    {"name": "meshery-embed", "jsx": "meshery-design-embed", "status": "static fallback; island in P4-07"}
+  ],
+  "source_sha": "322851b4f05c6e2ab26ad0a5fc780bf58e960b41"
 }

@@ -1,0 +1,10 @@
+{{- /*
+  executive-bio.html — /community/members/<x>/bio/ (src/templates/executive-bio.js → sections/Community/Member-single/executive_bio.js).
+  The converter writes a stub per `executive_bio: true` member (`layout: executive-bio`, `source_page: /members/<x>`).
+  Renders that member page on the article shell with partials/hooks/executive-bio/: header (name, "position, company", photo),
+  before-content ("Executive Bio"), after-content (profile download + social links, "Go Back to Member Profile").
+*/ -}}
+{{ define "main" }}
+{{- with site.GetPage .Params.source_page }}{{ partial "shells/article.html" (dict "page" . "hooks" "executive-bio") }}
+{{- else }}{{ errorf "executive-bio: source_page %q not found (%s)" .Params.source_page .RelPermalink }}{{ end -}}
+{{ end }}

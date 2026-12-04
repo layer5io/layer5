@@ -1,0 +1,5 @@
+{{- /*
+  {{< meet-the-maintainer >}}…{{< /meet-the-maintainer >}} — replaces the <MeetTheMaintainer> wrapper (src/collections/blog/MeetTheMaintainer.style.js).
+  The body is Markdown/HTML; style interview turns with <div class="interviewer">, <div class="interviewee">, <div class="note"> and <span>Name:</span>.
+*/ -}}
+<div class="l5-mtm">{{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}</div>

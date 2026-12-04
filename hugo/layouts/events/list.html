@@ -1,0 +1,2 @@
+{{- /* Events list at /community/events/ with Gatsby pagers /community/events/2/, … (P2-07; pagination.path in hugo.yaml). */ -}}
+{{ define "main" }}{{ partial "shells/card-grid.html" (dict "page" . "pager_text" "Events" "rss" true) }}{{ end }}

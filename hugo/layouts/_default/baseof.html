@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-base="{{ "" | relURL }}">
+{{- /* Base layout (P2-02): lang, skip link, landmarks (banner/main/contentinfo), consent banner, deferred JS. */}}
+<html lang="{{ site.Language.LanguageCode | default "en" | strings.TrimSuffix "-us" }}" data-base="{{ "" | relURL }}">
 <head>
   {{ partial "head.html" . }}
 </head>
 <body class="kind-{{ .Kind }}{{ with .Section }} section-{{ . }}{{ end }}">
   <a class="skip" href="#main">Skip to content</a>
   {{ partial "header.html" . }}
-  <main id="main" data-pagefind-body>
+  <main id="main" tabindex="-1" data-pagefind-body>
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
+  {{ partial "chrome/consent.html" . }}
   {{ partial "search-dialog.html" . }}
   {{ partial "scripts.html" . }}
 </body>

@@ -1,0 +1,18 @@
+{{- /* chrome/consent.html — cookie consent banner (P2-02), markup and copy of src/components/CookieConsent.
+       Shown by assets/js/chrome/consent.js when localStorage "cookie_consent" is empty or on "open-cookie-settings". */ -}}
+<div class="consent" role="dialog" aria-live="polite" aria-label="Cookie consent" data-consent data-gtm="{{ site.Params.gtm }}" data-pagefind-ignore hidden>
+  <div class="consent__paper">
+    <div class="consent__row">
+      <p class="consent__text">
+        We use cookies to enhance your browsing experience. By clicking &quot;Accept&quot;, you consent to our use of
+        cookies. Read more in our <a href="{{ partial "chrome/href.html" "/company/legal/cookie-notice" }}">Cookie Notice</a>,
+        <a href="{{ partial "chrome/href.html" "/company/legal/privacy" }}">Privacy Policy</a> or visit our
+        <a href="{{ partial "chrome/href.html" "/company/legal" }}">Trust Center</a>.
+      </p>
+      <div class="consent__actions">
+        <button class="btn btn-sm btn-outline" type="button" data-consent-choice="declined">Decline</button>
+        <button class="btn btn-sm btn-primary" type="button" data-consent-choice="accepted">Accept</button>
+      </div>
+    </div>
+  </div>
+</div>

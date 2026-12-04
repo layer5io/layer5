@@ -5,14 +5,25 @@
   const base = document.documentElement.dataset.base || '/';
   const html = document.documentElement;
 
-  /* Theme toggle (initial theme is set by the inline <head> script) */
+  /* Theme toggle (initial theme is set by the inline <head> script). Same contract as Gatsby's ThemeManager:
+     localStorage "theme" = light | dark | system; while unset or "system" the page follows the OS setting. */
   const toggle = $('[data-theme-toggle]');
-  const syncToggle = () => toggle && toggle.setAttribute('aria-pressed', String(html.dataset.theme === 'dark'));
-  syncToggle();
+  const applyTheme = (mode) => {
+    html.dataset.theme = mode;
+    html.style.setProperty('--initial-color-mode', mode);
+    window.__theme = mode;
+    toggle?.setAttribute('aria-pressed', String(mode === 'dark'));
+  };
+  applyTheme(html.dataset.theme || 'dark');
   toggle?.addEventListener('click', () => {
-    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('theme', html.dataset.theme); } catch (_) {}
-    syncToggle();
+    const mode = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(mode);
+    try { localStorage.setItem('theme', mode); } catch (_) {}
+  });
+  matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', (e) => {
+    let stored = null;
+    try { stored = localStorage.getItem('theme'); } catch (_) {}
+    if (!stored || stored === 'system') applyTheme(e.matches ? 'light' : 'dark');
   });
 
   /* {{< terminal >}} copy-to-clipboard */
@@ -67,19 +78,37 @@
     if ((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); openSearch(); }
   });
 
-  /* Newsletter / lead capture: HTML5 validation + fetch to the configured endpoint */
+  /* Newsletter (footer). Same request as the live footer (Gatsby master MarketingForm, form "footer-subscribe"):
+     POST JSON {email, company_website, interests} to data-endpoint, credentials omitted; messages match the live ones.
+     Empty endpoint = demo mode. P4-02 replaces this with the shared form module. */
   $$('[data-newsletter]').forEach((form) => {
     const status = $('.form-status', form);
+    const say = (text, error) => { status.textContent = text; status.setAttribute('role', error ? 'alert' : 'status'); };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!form.checkValidity()) { status.textContent = 'Enter a valid email address.'; return; }
+      const email = form.elements.EMAIL || form.elements.email;
+      if (!form.checkValidity()) { say('Please fill-in this field', true); email?.focus(); return; }
       const endpoint = form.dataset.endpoint;
-      if (!endpoint) { status.textContent = 'Demo mode: no endpoint configured, nothing was sent.'; return; }
-      status.textContent = 'Subscribing…';
+      if (!endpoint) { say('Demo mode: no endpoint configured, nothing was sent.'); return; }
+      const body = { email: email.value.trim(), company_website: form.elements.company_website?.value || '' };
+      if (form.dataset.interests) body.interests = form.dataset.interests.split(',');
+      const submit = $('[type="submit"]', form);
+      submit && (submit.disabled = true);
+      say('Sending…');
       try {
-        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.email.value }) });
-        status.textContent = res.ok ? 'Thanks! Check your inbox to confirm.' : 'Something went wrong. Try again in a minute.';
-      } catch (_) { status.textContent = 'Network error. Try again in a minute.'; }
+        const res = await fetch(endpoint, {
+          method: 'POST', credentials: 'omit', body: JSON.stringify(body),
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        });
+        if (res.ok) { say('Thanks for subscribing.'); form.reset(); return; }
+        let detail = '';
+        if (res.status === 400 || res.status === 500) try { const d = await res.json(); detail = d.long_description || d.longDescription || d.short_description || d.shortDescription || ''; } catch (_) {}
+        const wait = Number.parseInt(res.headers.get('Retry-After'), 10);
+        say(res.status === 429 ? (wait > 0 ? `Too many submissions. Please wait ${wait} seconds and try again.` : 'Too many submissions. Please wait and try again.')
+          : (typeof detail === 'string' && detail && detail.length <= 300 && !/[<>]/.test(detail)) ? detail.replace(/[\r\n]+/g, ' ').trim()
+          : res.status === 400 ? 'Please check the form and try again.' : 'We could not submit this form. Please try again.', true);
+      } catch (_) { say('We could not reach the server. Please try again.', true); }
+      finally { submit && (submit.disabled = false); }
     });
   });
 

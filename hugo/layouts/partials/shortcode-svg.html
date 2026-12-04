@@ -1,0 +1,23 @@
+{{- /*
+  shortcode-svg.html — inline an SVG resource with its classes and ids prefixed "<file name>_svg__" (what @svgr/SVGO prefixIds
+  does in Gatsby), so several inlined SVGs can share a page without their <style> rules or ids colliding, and CSS can recolor
+  them per theme (e.g. .lfx-white_svg__b). XML prolog, doctype and comments are dropped.
+  {{ partial "shortcode-svg.html" (dict "res" $svgResource "alt" "LFX") }}  (alt "" → aria-hidden)
+*/ -}}
+{{- $p := printf "%s_svg__" (path.BaseName .res.Name) -}}
+{{- $s := .res.Content -}}
+{{- $s = replaceRE `(?s)<!--.*?-->` "" $s -}}
+{{- $s = replaceRE `(?s)^.*?(<svg[\s>])` "$1" $s 1 -}}
+{{- range findRE `(?s)<style[^>]*>.*?</style>` $s -}}
+  {{- $s = replace $s . (replaceRE `\.([A-Za-z_][\w-]*)` (printf ".%s${1}" $p) .) -}}
+{{- end -}}
+{{- range uniq (findRE `\sclass="[^"]*"` $s) -}}
+  {{- $toks := slice }}{{ range split (index (findRESubmatch `class="([^"]*)"` . 1) 0 1) " " }}{{ with . }}{{ $toks = $toks | append (print $p .) }}{{ end }}{{ end -}}
+  {{- $s = replace $s . (printf ` class="%s"` (delimit $toks " ")) -}}
+{{- end -}}
+{{- $s = replaceRE `(\s)id="([^"]+)"` (printf `${1}id="%s${2}"` $p) $s -}}
+{{- $s = replaceRE `url\(\s*#([^)\s]+)\s*\)` (printf `url(#%s${1})` $p) $s -}}
+{{- $s = replaceRE `(href=")#([^"]+)"` (printf `${1}#%s${2}"` $p) $s -}}
+{{- $alt := .alt | default "" -}}
+{{- $a := cond (ne $alt "") (printf `<svg role="img" aria-label="%s"` (htmlEscape $alt)) `<svg aria-hidden="true" focusable="false"` -}}
+{{- replaceRE `^<svg` $a $s 1 | safeHTML -}}

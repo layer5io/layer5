@@ -1,0 +1,45 @@
+{{- /* chrome/nav-featured.html — right-hand side of a mega-menu panel (Gatsby ScrollspyMenu + Card + KanvasCard).
+       Called with partialCached per item: it renders the same for every page.
+       featured: "cards" (item.cards) | {section, limit, param} (latest pages) | "kanvas". Fewer than 2 cards → Kanvas promo. */ -}}
+{{- $item := . -}}
+{{- $f := $item.featured -}}
+{{- $cards := slice -}}
+{{- if eq $f "cards" -}}
+  {{- range $item.cards }}{{ $cards = $cards | append (dict "title" .title "url" (partial "chrome/href.html" .url) "image" (.image | relURL) "image_dark" (cond (isset . "image_dark") (.image_dark | relURL) "")) }}{{ end -}}
+{{- else if reflect.IsMap $f -}}
+  {{- $pages := where site.RegularPages "Section" $f.section -}}
+  {{- with $f.param }}{{ $pages = where $pages (printf "Params.%s" .) true }}{{ end -}}
+  {{- range first ($f.limit | default 2) $pages.ByDate.Reverse -}}
+    {{- $img := "" -}}
+    {{- $src := .Params.thumbnail | default .Params.thumbnail_svg -}}
+    {{- if and $src (templates.Exists "partials/image-resolve.html") -}}
+      {{- $r := partial "image-resolve.html" (dict "page" . "src" $src) -}}
+      {{- with $r.res }}{{ if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") }}{{ $img = (.Fill "480x320 Center webp q80").RelPermalink }}{{ else }}{{ $img = .RelPermalink }}{{ end }}{{ else }}{{ $img = $r.url }}{{ end -}}
+    {{- end -}}
+    {{- $cards = $cards | append (dict "title" .Title "url" .RelPermalink "image" $img "image_dark" "") -}}
+  {{- end -}}
+{{- end -}}
+{{- if ge (len $cards) 2 -}}
+<div class="mm-featured">
+  {{- range first 2 $cards }}
+  <a class="mm-card" href="{{ .url }}">
+    <span class="mm-card__thumb">
+      {{- $dark := .image_dark }}{{ with .image }}<img{{ if $dark }} class="only-light"{{ end }} src="{{ . }}" alt="" width="240" height="160" loading="lazy" decoding="async">{{ end -}}
+      {{- with .image_dark }}<img class="only-dark" src="{{ . }}" alt="" width="240" height="160" loading="lazy" decoding="async">{{ end -}}
+    </span>
+    <span class="mm-card__title">{{ .title }}</span>
+    <span class="readmore">see more {{ partial "chrome/icon.html" "arrow" }}</span>
+  </a>
+  {{- end }}
+</div>
+{{- else -}}
+<a class="mm-kanvas" href="{{ partial "chrome/href.html" "/cloud-native-management/kanvas" }}">
+  <span class="mm-kanvas__art" aria-hidden="true">
+    <img class="only-light" src="{{ "images/chrome/empty-light.svg" | relURL }}" alt="" width="300" height="200" loading="lazy">
+    <img class="only-dark" src="{{ "images/chrome/empty-dark.svg" | relURL }}" alt="" width="300" height="200" loading="lazy">
+    <img class="mm-kanvas__k8s only-light" src="{{ "images/chrome/kubernetes-navbar-light.svg" | relURL }}" alt="" loading="lazy">
+    <img class="mm-kanvas__k8s only-dark" src="{{ "images/chrome/kubernetes-navbar.svg" | relURL }}" alt="" loading="lazy">
+  </span>
+  <span class="mm-kanvas__text"><span class="mm-kanvas__title">Kanvas</span><span>Stop finger-pointing.</span><span>Start collaborating.</span></span>
+</a>
+{{- end -}}

@@ -1,2 +1,6 @@
-{{ $js := resources.Get "js/main.js" | resources.Minify | resources.Fingerprint }}
+{{- /* Site-wide JS: chrome behaviors (main.js + chrome/*: consent+GTM, mega-menu/drawer, signed-in island)
+       + content behaviors (content.js). Feature islands load separately (P4-00). */ -}}
+{{ $js := slice }}
+{{ range slice "main" "chrome/consent" "chrome/nav" "chrome/user" "content" }}{{ with resources.Get (printf "js/%s.js" .) }}{{ $js = $js | append . }}{{ end }}{{ end }}
+{{ $js = $js | resources.Concat "js/site.js" | resources.Minify | resources.Fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

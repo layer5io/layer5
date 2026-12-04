@@ -1,0 +1,11 @@
+{{- /*
+  shells/hook.html — section override point for the page shells (P2-07).
+  Returns true after rendering partials/hooks/<section>/<name>.html when it exists, else false so the shell renders its default.
+  Hugo's template inheritance is one level (baseof → layout), so a section layout cannot override a `block` inside another
+  layout; hooks are partial lookups instead. Usage in a shell:
+    {{ $done := partial "shells/hook.html" (dict "name" "card" "page" $page "ctx" .) }}{{ if not $done }}…default…{{ end }}
+  Note: partials that `return` cannot also print, so the override is printed via its own partial call by the shell:
+*/ -}}
+{{- $section := .section | default .page.Section | default "_default" -}}
+{{- $p := printf "hooks/%s/%s.html" $section .name -}}
+{{- return (cond (templates.Exists (printf "partials/%s" $p)) $p "") -}}

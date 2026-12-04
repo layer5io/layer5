@@ -12,6 +12,15 @@ on:
       - 'hugo/**'
       - '.github/workflows/hugo-migration.yml'
   workflow_dispatch:
+    inputs:
+      gatsby_baseline:
+        description: "Also build the Gatsby site and measure it (wall time, peak RSS, pages; 20+ min)"
+        type: boolean
+        default: false
+      gatsby_ref:
+        description: "Git ref of the Gatsby site to measure"
+        type: string
+        default: master
 
 concurrency:
   group: "hugo-migration-${{ github.ref }}"
@@ -21,43 +30,216 @@ defaults:
   run:
     working-directory: hugo
 
+env:
+  HUGO_VERSION: "0.162.1"     # the one pinned Hugo version; README.md and docs/FIRST_RUN_REPORT.md say the same
+
 jobs:
   build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10        # the Gatsby job needed far more; this is a tripwire for regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15        # the Gatsby job needs far more; this is a tripwire for regressions
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22     # only for migration tooling + Pagefind; not used to build the site
+          node-version: 22     # migration tooling, Pagefind and the js.Build islands' npm packages
+          cache: npm
+          cache-dependency-path: hugo/package-lock.json
 
-      # Hugo version pin: 0.162.1 (verified locally and on Linux in WSL)
       - uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: "0.162.1"
+          hugo-version: ${{ env.HUGO_VERSION }}
           extended: true
 
       - name: Tooling tests
         run: node --test "scripts/test/*.test.mjs"
 
-      - name: Build site
-        run: hugo --minify --gc --logLevel warn --printPathWarnings
+      # P2-01: no color literals outside tokens.css, text contrast >= 4.5:1. (`make check` also verifies tokens.css is
+      # in sync with Sistent; that needs the Gatsby root node_modules, which this job doesn't install.)
+      - name: Design-token gates
+        run: node scripts/check-css-colors.mjs && node scripts/check-contrast.mjs
+
+      # P1-06: regenerate the converter report from this branch's sources (report only; docs/CONVERTER_REPORT.md is
+      # committed from a run against master's source_sha).
+      - name: Converter dry run
+        run: |
+          node scripts/migrate-mdx.mjs --src ../src/collections --src ../content-learn --dest content --dry-run \
+            --report .bench/migration-report.json --report-md "$RUNNER_TEMP/CONVERTER_REPORT.md"
+          cat "$RUNNER_TEMP/CONVERTER_REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+
+      # P1-11: js.Build bundles the Sistent docs islands from hugo/node_modules (~4 s warm, ~11 s cold; 177 packages).
+      - name: Install island dependencies
+        run: npm ci --no-audit --no-fund
+
+      # Processed images, keyed on the image sources, so a warm build does not redo image processing.
+      - name: Restore resources/_gen
+        id: gen-cache
+        uses: actions/cache@v4
+        with:
+          path: hugo/resources/_gen
+          key: hugo-gen-${{ env.HUGO_VERSION }}-${{ hashFiles('hugo/hugo.yaml', 'hugo/**/*.png', 'hugo/**/*.jpg', 'hugo/**/*.jpeg', 'hugo/**/*.webp', 'hugo/**/*.gif', 'hugo/**/*.svg') }}
+          restore-keys: hugo-gen-${{ env.HUGO_VERSION }}-
+
+      # Cold: empty resource dir and module cache, separate output dir. Warm: the cached resources/_gen.
+      - name: Build site (cold, timed)
+        run: |
+          [ -x /usr/bin/time ] || sudo apt-get install -y time
+          mkdir -p .bench
+          HUGO_RESOURCEDIR="$RUNNER_TEMP/cold-resources" /usr/bin/time -v -o .bench/time-hugo-cold.txt \
+            hugo --minify --gc --logLevel warn --printPathWarnings --cacheDir "$RUNNER_TEMP/cold-cache" -d "$RUNNER_TEMP/public-cold"
+          node scripts/ci-summary.mjs collect --name hugo-cold --time .bench/time-hugo-cold.txt --public "$RUNNER_TEMP/public-cold" --version "$HUGO_VERSION" --out .bench/metrics-hugo-cold.json
+
+      - name: Seed resources/_gen from the cold build (cache miss only)
+        if: steps.gen-cache.outputs.cache-hit != 'true'
+        run: mkdir -p resources && rm -rf resources/_gen && cp -r "$RUNNER_TEMP/cold-resources/_gen" resources/_gen || true
+
+      - name: Build site (warm, timed)
+        run: |
+          /usr/bin/time -v -o .bench/time-hugo-warm.txt hugo --minify --gc --logLevel warn
+          node scripts/ci-summary.mjs collect --name hugo-warm --time .bench/time-hugo-warm.txt --public public --version "$HUGO_VERSION" --out .bench/metrics-hugo-warm.json
+
+      - name: Hugo build metrics
+        run: node scripts/ci-summary.mjs report .bench/metrics-hugo-*.json
+
+      # P1-02: every live URL must be a page or an alias stub, unless allow-listed. The allow-list only shrinks.
+      - name: URL inventory
+        run: node scripts/url-inventory.mjs
+
+      - name: URL parity (verify-urls)
+        run: node scripts/verify-urls.mjs --inventory .bench/url-inventory.json --public public --report .bench/verify-urls.json
+
+      - name: Allow-list only shrinks
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          f=hugo/scripts/verify-urls.allow.txt
+          git cat-file -e "FETCH_HEAD:$f" 2>/dev/null || { echo "No allow-list on ${{ github.base_ref }} yet."; exit 0; }
+          clean() { sed 's/#.*//; s/[[:space:]]*$//; /^$/d' | sort -u; }
+          git show "FETCH_HEAD:$f" | clean > "$RUNNER_TEMP/allow-base"
+          clean < scripts/verify-urls.allow.txt > "$RUNNER_TEMP/allow-head"
+          added=$(comm -13 "$RUNNER_TEMP/allow-base" "$RUNNER_TEMP/allow-head")
+          if [ -n "$added" ]; then
+            echo "::error::verify-urls.allow.txt may only shrink. New entries (rebase if ${{ github.base_ref }} removed them):"
+            echo "$added"
+            exit 1
+          fi
 
       - name: Search index (Pagefind)
         run: npx -y pagefind --site public
 
+      # Replaces lychee --offline: links to live URLs that Phase 3 hasn't built yet (inventory + allow-list) are
+      # "pending"; every other unresolved internal link fails.
       - name: Link check (internal)
-        uses: lycheeverse/lychee-action@v2
-        with:
-          args: --offline --no-progress --root-dir "${{ github.workspace }}/hugo/public" 'hugo/public/**/*.html'
-          fail: true
+        run: node scripts/check-links.mjs --public public --inventory .bench/url-inventory.json
 
       - name: Benchmark (1,210 synthetic pages)
         run: ./scripts/bench.sh
 
       - uses: actions/upload-artifact@v4
         with:
+          name: metrics-hugo
+          path: |
+            hugo/.bench/metrics-hugo-*.json
+            hugo/.bench/time-hugo-*.txt
+            hugo/.bench/result.json
+            hugo/.bench/url-inventory.json
+            hugo/.bench/verify-urls.json
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        with:
           name: site
           path: hugo/public
           retention-days: 7
+
+  # P1-01 Gatsby baseline: manual only (workflow_dispatch with gatsby_baseline: true), same runner and Node setup as
+  # build-and-deploy-site.yml. Measures the production `npm run build` of gatsby_ref and uploads its URL list for P1-02.
+  gatsby-baseline:
+    if: github.event_name == 'workflow_dispatch' && inputs.gatsby_baseline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: gatsby
+    steps:
+      - name: Checkout migration tooling
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: hugo/scripts
+          path: tools
+
+      - name: Checkout Gatsby site (${{ inputs.gatsby_ref }})
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        with:
+          ref: ${{ inputs.gatsby_ref }}
+          path: gatsby
+
+      - name: Setup Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 #v7.0.0
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Gatsby site (timed)
+        run: |
+          [ -x /usr/bin/time ] || sudo apt-get install -y time
+          /usr/bin/time -v -o "$RUNNER_TEMP/time-gatsby.txt" npm run build
+
+      - name: Gatsby build metrics
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/gatsby-baseline"
+          cp "$RUNNER_TEMP/time-gatsby.txt" "$RUNNER_TEMP/gatsby-baseline/"
+          node ../tools/hugo/scripts/ci-summary.mjs collect --name gatsby --time "$RUNNER_TEMP/time-gatsby.txt" --public public \
+            --version "$(git rev-parse --short HEAD)" --out "$RUNNER_TEMP/gatsby-baseline/metrics-gatsby.json"
+          node ../tools/hugo/scripts/ci-summary.mjs report "$RUNNER_TEMP/gatsby-baseline/metrics-gatsby.json"
+          (cd public && find . -name index.html | sed 's#^\.##; s#index\.html$##' | sort) > "$RUNNER_TEMP/gatsby-baseline/gatsby-urls.txt"
+          wc -l < "$RUNNER_TEMP/gatsby-baseline/gatsby-urls.txt"
+
+      - name: URL inventory with the Gatsby public/ source
+        run: |
+          cd ../tools/hugo
+          node scripts/url-inventory.mjs --redirects ../../gatsby/src/utils/redirects.yaml \
+            --collections ../../gatsby/src/collections,../../gatsby/content-learn \
+            --gatsby-public ../../gatsby/public --out "$RUNNER_TEMP/gatsby-baseline/url-inventory.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gatsby-baseline
+          path: ${{ runner.temp }}/gatsby-baseline
+          retention-days: 90
+
+      # The HTML only (no images/JS), for later parity checks without rebuilding Gatsby.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gatsby-public-html
+          path: |
+            gatsby/public/**/*.html
+            gatsby/public/**/*.xml
+          retention-days: 30
+
+  # Gatsby and Hugo numbers side by side, in one table.
+  summary:
+    needs: [build, gatsby-baseline]
+    if: always() && needs.build.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: hugo/scripts
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: metrics-hugo
+          path: ${{ runner.temp }}/metrics
+
+      - uses: actions/download-artifact@v4
+        if: needs.gatsby-baseline.result == 'success'
+        with:
+          name: gatsby-baseline
+          path: ${{ runner.temp }}/metrics
+
+      - name: Build metrics (Gatsby vs Hugo)
+        run: node scripts/ci-summary.mjs report "$RUNNER_TEMP"/metrics/metrics-*.json

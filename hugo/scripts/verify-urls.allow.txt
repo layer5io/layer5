@@ -1,0 +1,163 @@
+# verify-urls allow-list (P1-02). URLs here may be missing from the Hugo build without failing CI.
+# This file ONLY SHRINKS: CI rejects a pull request that adds lines. When a Phase 3 issue lands, delete its
+# lines; `make verify-urls` lists entries that no longer cover anything as "stale".
+# Syntax: one path per line, or a prefix ending in *. More specific prefixes must come first.
+
+# Collections (one line each; delete when the collection issue closes)
+/cloud-native-management/meshery/integrations/*   # integrations
+/learn/service-mesh-books/*                       # books
+/learn/learning-paths/*                           # learning-paths
+/community/handbook/*                             # handbook
+/learn/kanvas-labs/*                              # kanvas-labs
+/community/events/*                               # events
+/projects/sistent/*                               # sistent
+/learn/workshops/*                                # workshops
+/blog/category/*                                  # blog-categories
+/company/news/*                                   # news
+/resources/*                                      # resources
+/blog/tag/*                                       # blog-tags
+/programs/*                                       # programs
+/careers/*                                        # careers
+/blog/*                                           # blog
+
+# Hand-written pages (P3-10 … P3-13; see data/pages-inventory.yaml)
+/cloud-native-management/catalog/
+/cloud-native-management/generate-aws-architecture-diagram/
+/cloud-native-management/generate-gcp-architecture-diagram/
+/cloud-native-management/generate-kubernetes-architecture-diagram/
+/cloud-native-management/kanvas-vs-lucidchart-diagrams-net/
+/cloud-native-management/kanvas/
+/cloud-native-management/kanvas/collaborate/
+/cloud-native-management/kanvas/collaborate/peer-reviews/
+/cloud-native-management/kanvas/design/
+/cloud-native-management/kanvas/operate/
+/cloud-native-management/meshery/
+/cloud-native-management/meshery/getting-started/
+/cloud-native-management/meshery/meshery-operator/
+/cloud-native-management/meshery/operating-cloud-native-infra/
+/cloud-native-management/playground/
+/cloud-native-management/solutions/
+/community/
+/community/adventures-of-five-and-friends/
+/community/calendar/
+/community/community-managers/
+/community/meshmates/
+/community/newcomers/
+/community/open-source-program/
+/company/about/
+/company/brand/
+/company/contact/
+/company/faq/
+/company/legal/
+/company/legal/code-of-conduct/
+/company/legal/cookie-notice/
+/company/legal/privacy/
+/company/legal/sub-processors/
+/company/legal/terms-of-service/
+/deploy-service-mesh/
+/docker-extension-meshery/
+/embed/
+/learn/
+/learn/academy/
+/newcomers/
+/news/cncf-adopts-service-mesh-performance-standard/
+/partners/
+/pricing/
+/pricing/open-source-program/
+/products/
+/products/academy/
+/projects/
+/projects/cloud-native-performance/
+/projects/image-hub/
+/projects/nighthawk/
+/projects/service-mesh-interface-conformance/
+/service-mesh-landscape/
+/solutions/architecture-diagram/
+/solutions/cloud-native-deployments-by-diagram/
+/solutions/developer-defined-infrastructure/
+/solutions/devrel-platform-for-kubernetes-and-cloud-native-content/
+/solutions/gitops/
+/solutions/gitops/performance-management/
+/solutions/gitops/snapshot/
+/solutions/kubernetes-multi-cluster-operation/
+/solutions/orchestration-management/
+/solutions/platform-engineering/
+/subscribe/
+/thank-you/
+/unsubscribe/
+/unsubscribed/
+
+# Redirect sources: redirects.yaml and redirect_from (P5 redirect parity; Hugo aliases)
+/about/
+/articles/kubernetes/management-of-kubernetes/
+/books/
+/books/istio-up-and-running/
+/books/service-mesh-patterns/
+/books/the-enterprise-path-to-service-mesh-architectures-2nd-Edition/
+/books/the-enterprise-path-to-service-mesh-architectures-2nd-edition/
+/books/the-enterprise-path-to-service-mesh-architectures/
+/brand/
+/calendar/
+/catalog/
+/cloud-native-management/gitops/
+/cloud-native-management/gitops/performance-management/
+/cloud-native-management/gitops/snapshot/
+/cloud-native-management/kanvas/visualize/
+/cloud-native-management/meshery/operating-service-meshes/
+/cloud-native-management/meshmap/
+/cloud-native-management/meshmap/collaborate/
+/cloud-native-management/meshmap/collaborate/peer-reviews/
+/cloud-native-management/meshmap/design/
+/cloud-native-management/playground.html
+/communitybridge/2020/
+/contact/
+/go/meshmap/
+/gsoc/2020/
+/gsoc/2021/
+/gsoc/2022/
+/gsoc/2023/
+/gsoc/2025/
+/gsoc/2026/
+/gsod/2020/
+/gsod/2024/
+/internships/
+/kanvas/
+/kanvas/operate/
+/kanvas/visualize/
+/labs/
+/landscape/
+/learn/service-mesh-labs/
+/learn/service-mesh-workshops/
+/meshery/
+/meshmap/
+/newcomer/
+/news/analyzing-service-mesh-performance/
+/news/cncf-adopts-meshery-to-advance-service-mesh-management/
+/news/cncf-projects-bring-service-mesh-interoperability-benchmarks/
+/news/kubecon+cloudnativecon-service-mesh-battle-stories-and-fixes/
+/news/layer5-joins-the-cncf/
+/news/layer5-meshery-forrester/
+/news/managing-service-meshes-with-meshery/
+/news/meshery-accepted-into-cncf-landscape/
+/news/meshery-in-top3-service-mesh-developments-in-2020/
+/news/service-mesh-offers-promising-solution-for-cloud-native-networking/
+/news/vendors-make-a-splash-in-2019-service-mesh-implementation-rush/
+/orchestration-management/
+/products/nighthawk/
+/products/service-mesh-performance-specification/
+/products/service-mesh-performance/
+/projects/getnighthawk/
+/projects/service-mesh-performance/
+/service-mesh-management/meshery/
+/service-mesh-management/meshery/getting-started/
+/service-mesh-management/meshery/operating-service-meshes/
+/service-meshes/
+/smi/
+/workshops/
+
+# Live files outside the sitemap (P5-01 SEO parity: feeds, sitemap-index, llms.txt)
+/sitemap-index.xml
+/llms.txt
+/news/feed.xml
+/events/feed.xml
+/meshery-community-feed.xml

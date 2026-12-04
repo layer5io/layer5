@@ -1,0 +1,41 @@
+{{- /*
+  {{< blockquote quote="…" person="…" title="…" />}}            — <Blockquote> (src/reusecore/Blockquote)
+  {{< blockquote variant="alt" quote="…" person="…" title="…" />}} — <BlockquoteAlt>
+  {{< blockquote variant="inline" quote="…" person="…" title="…" image="avatar.webp" />}} — <InlineQuotes>
+  The quote may be given as the body instead: {{< blockquote person="…" >}}Quote{{< /blockquote >}}.
+  Must be closed or self-closed (/>) because it reads .Inner. class="pull-left|pull-right" floats it like the live site.
+*/ -}}
+{{- $quote := .Get "quote" | default (.Inner | strings.TrimSpace) -}}
+{{- $person := .Get "person" -}}
+{{- $title := .Get "title" -}}
+{{- $variant := .Get "variant" | default "default" -}}
+{{- $class := .Get "class" | default "" -}}
+{{- $q := $quote | .Page.RenderString -}}
+{{- if eq $variant "alt" -}}
+<figure class="l5-bq l5-bq--alt {{ $class }}">
+  <blockquote class="l5-bq__quote">{{ $q }}</blockquote>
+  {{- if or $person $title }}
+  <figcaption>{{ with $person }}<span class="l5-bq__person">&mdash;{{ . }}</span>{{ end }}{{ with $title }}<span class="l5-bq__title">{{ . }}</span>{{ end }}</figcaption>
+  {{- end }}
+</figure>
+{{- else if eq $variant "inline" -}}
+{{- $image := .Get "image" -}}
+<figure class="l5-bq l5-bq--inline{{ if not (or $image $person $title) }} l5-bq--only-quote{{ end }} {{ $class }}" data-inview>
+  <blockquote class="l5-bq__quote">❝ {{ $q }} ❞</blockquote>
+  {{- if or $image $person $title }}
+  <hr aria-hidden="true">
+  <figcaption class="l5-bq__author">
+    {{- with $image }}{{ partial "image.html" (dict "page" $.Page "src" . "alt" ($person | default "Quote author") "class" "l5-bq__avatar" "sizes" "96px") }}{{ end }}
+    <span class="l5-bq__source">{{ with $person }}<span class="l5-bq__person">{{ . }}</span>{{ end }}{{ with $title }}<span class="l5-bq__title">{{ . }}</span>{{ end }}</span>
+  </figcaption>
+  {{- end }}
+</figure>
+{{- else -}}
+{{- if ne $variant "default" }}{{ warnf "blockquote: unknown variant %q (default, alt, inline) on %s" $variant .Position }}{{ end -}}
+<figure class="l5-bq l5-bq--default {{ $class }}">
+  <blockquote class="l5-bq__quote">{{ $q }}</blockquote>
+  {{- if or $person $title }}
+  <figcaption>{{ with $person }}<span class="l5-bq__person">{{ . }}</span>{{ end }}{{ with $title }}<span class="l5-bq__title">{{ . }}</span>{{ end }}</figcaption>
+  {{- end }}
+</figure>
+{{- end -}}

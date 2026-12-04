@@ -1,0 +1,9 @@
+{{- /* breadcrumbs.html — Home › ancestors › current page, from .Ancestors (sections that render no page are skipped). {{ partial "breadcrumbs.html" . }} */ -}}
+{{- if not .IsHome -}}
+<nav class="l5-breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore>
+  <ol class="plain">
+    {{- range .Ancestors.Reverse }}{{ if .RelPermalink }}<li><a href="{{ .RelPermalink }}">{{ if .IsHome }}Home{{ else }}{{ .LinkTitle }}{{ end }}</a></li>{{ end }}{{ end -}}
+    <li><a href="{{ .RelPermalink }}" aria-current="page">{{ .LinkTitle }}</a></li>
+  </ol>
+</nav>
+{{- end -}}

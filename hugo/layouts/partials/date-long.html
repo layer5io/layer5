@@ -1,0 +1,5 @@
+{{- /* date-long.html — Gatsby's "MMM Do, YYYY" (e.g. "Nov 18th, 2026"). {{ partial "date-long.html" .Date }} */ -}}
+{{- $d := .Day -}}
+{{- $sfx := "th" -}}
+{{- if not (in (slice 11 12 13) (mod $d 100)) }}{{ $sfx = index (dict "1" "st" "2" "nd" "3" "rd") (string (mod $d 10)) | default "th" }}{{ end -}}
+{{- return (printf "%s %d%s, %d" (.Format "Jan") $d $sfx .Year) -}}

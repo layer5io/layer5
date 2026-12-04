@@ -1,9 +1,29 @@
-<div class="cta">
-  <div>
-    <h2>{{ .title }}</h2>
-    {{ with .description }}<p>{{ . }}</p>{{ end }}
-  </div>
-  <div class="cta__actions">
-    {{ with .button_url }}{{ partial "shortcode-button.html" (dict "url" . "text" ($.button_text | default "Learn more") "style" "invert") }}{{ end }}
+{{- /*
+  shortcode-cta.html — <CTA_FullWidth> markup (src/components/Call-To-Actions/CTA_FullWidth). Used by {{< cta-fullwidth >}} and layouts.
+  dict: page, heading (or title), content (or description), button_text, url (or button_url), external_link,
+        image (bundle / assets/images / static path; default callout/callout.webp), alt,
+        secondary_button_text, secondary_button_url, secondary_external_link, category ("Community").
+*/ -}}
+{{- $cats := dict "Community" (dict "heading" "Layer5 Community" "content" "This callout is specific for community categorised blogs" "button_text" "Join Us" "url" "https://slack.layer5.io" "external_link" true "alt" "Layer5 community") -}}
+{{- $d := . -}}
+{{- with .category }}{{ with index $cats . }}{{ $d = merge $d . }}{{ else }}{{ warnf "cta-fullwidth: unknown category %q" $d.category }}{{ end }}{{ end -}}
+{{- $heading := $d.heading | default $d.title | default "Layer5 Community" -}}
+{{- $content := $d.content | default $d.description | default "Join the Layer5 community and explore the world of cloud native!" -}}
+{{- $url := $d.url | default $d.button_url | default "https://slack.layer5.io" -}}
+{{- $image := $d.image | default "callout/callout.webp" -}}
+{{- $ext := cond (isset $d "external_link") (in (slice true "true") $d.external_link) (hasPrefix $url "http") -}}
+<div class="l5-cta">
+  {{ partial "image.html" (dict "page" $d.page "src" $image "alt" ($d.alt | default $heading) "class" "l5-cta__img" "sizes" "(min-width: 700px) 16rem, 18rem") }}
+  <div class="l5-cta__content">
+    <div>
+      <h3>{{ $heading }}</h3>
+      <p>{{ $content }}</p>
+    </div>
+    <div class="l5-cta__actions">
+      {{ partial "shortcode-button.html" (dict "page" $d.page "url" $url "text" ($d.button_text | default "Join Us") "variant" "primary" "external" $ext) }}
+      {{- with $d.secondary_button_url }}
+      {{ partial "shortcode-button.html" (dict "page" $d.page "url" . "text" ($d.secondary_button_text | default "Learn more") "variant" "outlined" "external" (cond (isset $d "secondary_external_link") (in (slice true "true") $d.secondary_external_link) (hasPrefix . "http"))) }}
+      {{- end }}
+    </div>
   </div>
 </div>

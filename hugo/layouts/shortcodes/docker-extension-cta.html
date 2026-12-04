@@ -1,0 +1,9 @@
+{{- /* {{< docker-extension-cta >}} — replaces <DockerExtensionCTA> (src/sections/Docker-Meshery/docker-extension-CTA.js). No params. */ -}}
+<div class="l5-docker-cta">
+  {{ partial "image.html" (dict "src" "docker-extension/Docker_animated.svg" "alt" "Docker and Meshery" "class" "l5-docker-cta__img") }}
+  <div class="l5-docker-cta__body">
+    <p class="l5-docker-cta__heading">Docker Extension for Meshery<br>is now available!</p>
+    <p>Managing cloud native infrastructure has never been easier.</p>
+    {{ partial "shortcode-button.html" (dict "url" "/docker-extension-meshery" "text" "Use the Meshery Docker Extension" "variant" "primary") }}
+  </div>
+</div>
