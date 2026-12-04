@@ -39,7 +39,7 @@ We have communities spread across the month of October to introduce you to the {
 | Nov. 4th, 2020 | *Functional Testing with Cypress in Meshery UI* | [slides](https://layer5.io/blog/meshery/functional-testing-with-cypress-in-meshery-ui), [recording](https://youtu.be/pIFSI7xtwFs) | [Rodolfo Martinez Vega](/community/members/rodolfo-martinez-vega) |
 | Jan. 28th, 2021 | *Beginner's guide to contributing to Meshery and mesheryctl* | [slides](https://docs.google.com/presentation/d/1oUzWQpFeFbpIs_sejtOPbF9J4nigj9ziEAzoWxmm6ig/edit), [recording](https://youtu.be/hh_kFLZx3G4) | Layer5 Contributor |
 | Jul. 27th, 2021 | *Contributing to Meshery API Swagger Documentation* | [recording](https://www.youtube.com/watch?v=NAvt6B5kNIQ) | [Piyush Singariya](/community/members/piyush-singariya) |
-| Sept. 30th, 2022 | *Hacktoberfest Prep: Easing into CNCF Open Source Projects* | [slides]({hacktoberfest2022prepslides}), [recording](https://www.youtube.com/watch?v=3dqFF_0FsTE) | any Community Members |
+| Sept. 30th, 2022 | *Hacktoberfest Prep: Easing into CNCF Open Source Projects* | [slides](/events/2022/hacktoberfest-2022/hacktoberfest-prep-easing-into-cncf-open-source-projects.pdf), [recording](https://www.youtube.com/watch?v=3dqFF_0FsTE) | any Community Members |
 
 Interested? Checkout the [Layer5 community](/community) and join us on [Slack](http://slack.layer5.io).
 

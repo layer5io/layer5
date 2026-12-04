@@ -2267,3 +2267,15 @@ test('migrate(): React/styled-components source files next to MDX are not copied
   assert.ok(!fs.existsSync(path.join(dest, 'blog/js-neighbors/Blog.style.js')));
   assert.ok(!fs.existsSync(path.join(dest, 'blog/js-neighbors/tableData.jsx')));
 });
+
+test('imported asset used as a Markdown link destination resolves to its URL', () => {
+  const src = [
+    '---', 'title: Prep', '---', '',
+    'import slides from "/static/events/2022/prep.pdf";', '',
+    '| Talk | [slides]({slides}), [recording](https://example.com/v) |',
+    '[left alone]({notImported})', '',
+  ].join('\n');
+  const { output } = convertFile(src, { slug: 'prep', file: 'programs/prep/index.mdx', collection: 'programs', checkAsset: () => true });
+  assert.match(output, /\[slides\]\(\/events\/2022\/prep\.pdf\)/);
+  assert.match(output, /\[left alone\]\(\{notImported\}\)/);
+});

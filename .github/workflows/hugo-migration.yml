@@ -111,6 +111,9 @@ jobs:
             hugo/.bench/metrics-hugo-*.json
             hugo/.bench/time-hugo-*.txt
             hugo/.bench/result.json
+          # .bench/ is a hidden folder, which upload-artifact v4.4+ skips in wildcard matches unless told otherwise.
+          include-hidden-files: true
+          if-no-files-found: error
           retention-days: 30
 
       - uses: actions/upload-artifact@v4

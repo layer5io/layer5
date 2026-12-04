@@ -200,9 +200,9 @@ Integrating designs with Workspaces enables effective collaboration and sharing 
 
 Now, the environment and design are associated with the workspace. You get standardized resource deployment and cross-team collaboration. This enables efficient resource management and tracking, and makes team members more productive.
 
-    <a href="confirm-associated-workspace.png">
-      <img src="confirm-associated-workspace.png" width="100%" align="center" />
-    </a>
+<a href="confirm-associated-workspace.png">
+  <img src="confirm-associated-workspace.png" width="100%" align="center" />
+</a>
 
 <h2 class="true">Conclusion</h2>
 

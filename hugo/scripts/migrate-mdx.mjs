@@ -897,6 +897,14 @@ export function convertBody(body, ctx) {
   t = t.replace(/\{\s*`(?:\\.|[^`\\])*`\s*\}|`[^`\n]+`/g, (s) => (s[0] === '{' ? s : `\u0000${masked.push(s) - 1}\u0000`));
   t = t.replace(/^import\s+(?:[\w$]+\s*,?\s*)?(?:\{[^}]*\}|\*\s+as\s+[\w$]+)?\s*from\s+['"][^'"]+['"][ \t]*;?[ \t]*\r?\n?/gm, () => { ctx.count('importsRemoved'); return ''; });
   t = t.replace(/^import\s+['"][^'"]+['"][ \t]*;?[ \t]*\r?\n?/gm, () => { ctx.count('importsRemoved'); return ''; });
+  // [slides]({importedPdf}): an imported asset used as a Markdown link destination. MDX doesn't evaluate it (live
+  // renders a literal %7B…%7D href), so resolve it like an imported JSX attribute.
+  t = t.replace(/\]\(\{\s*([A-Za-z_$][\w$]*)\s*\}\)/g, (s, v) => {
+    const a = { key: 'href', value: v, literal: false };
+    if (!resolveImportedAssetAttr(a, ctx, 'Markdown link')) return s;
+    ctx.count('linkImportsResolved');
+    return `](${a.value})`;
+  });
   t = stripExportConst(t, ctx);
   if (/^export\s/m.test(t)) ctx.warn('contains `export` statements (MDX exports are not supported in Hugo)');
   t = t.replace(/\{\/\*([\s\S]*?)\*\/\}/g, '<!--$1-->');
