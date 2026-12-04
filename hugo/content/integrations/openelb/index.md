@@ -33,11 +33,12 @@ featureList: [
   "High availability and scalability"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with OpenELB configurations"
 howItWorksDetails: "Simplified load balancing configuration and management within Kubernetes"
+slug: openelb
 url: /cloud-native-management/meshery/integrations/openelb/
 ---
 

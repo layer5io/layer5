@@ -1,7 +1,7 @@
 ---
 name: Suruchi Kumari
 position: Contributor
-image_path: Suruchi-Kumari.webp
+image_path: ./Suruchi-Kumari.webp
 github: coder12git
 twitter: Suruchi18591098
 linkedin: suruchi-kumari-5b3445230
@@ -11,6 +11,7 @@ bio: Hello, I'm Suruchi Kumari, a full-stack Web Developer based in India. I enj
 badges: 
   - meshery 
 status: Inactive
+slug: suruchi-kumari-lw
 title: "Suruchi Kumari"
 url: /community/members/suruchi-kumari/
 ---

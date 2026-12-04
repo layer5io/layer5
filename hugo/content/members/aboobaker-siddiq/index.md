@@ -1,7 +1,7 @@
 ---
 name: Aboobaker Siddiq R
 position: Contributor
-image_path: Aboobaker-Siddiq-R.webp
+image_path: ./Aboobaker-Siddiq-R.webp
 github: aboobakersiddiqr63
 linkedin: aboobakersiddiqr
 layer5: 846d0933-57da-44ff-9ae8-098007e03cb3
@@ -11,6 +11,7 @@ badges:
   - meshery
   - docs
 status: Inactive
+slug: aboobaker-siddiq
 title: "Aboobaker Siddiq R"
 url: /community/members/aboobaker-siddiq-r/
 ---

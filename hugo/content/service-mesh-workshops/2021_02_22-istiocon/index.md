@@ -1,7 +1,7 @@
 ---
 title: "IstioCon: Using Istio"
 abstract: "Understanding and using Istio - presented the inaugural IstioCon 2021"
-thumbnail_svg: "istiocon-logo.svg"
+thumbnail_svg: istiocon-logo.svg
 eurl: https://events.istio.io/istiocon-2021/workshops/using-istio/
 labs: https://github.com/layer5io/advanced-istio-service-mesh-workshop
 slides: https://calcotestudios.com/talks/decks/slides-istiocon-2021-using-istio.html
@@ -10,6 +10,7 @@ slack: http://slack.layer5.io
 #rurl: https://docs.google.com/spreadsheets/d/10IvvNBiRUimFy2IDpLGzGwuiiVl3vFstN7Bx8fJDB0c/edit?usp=sharing
 date: 2021-02-22 12:15:05 +0000
 status: "delivered"
+slug: 2021_02_22-istiocon
 build:
   render: never
   publishResources: false
@@ -44,6 +45,6 @@ See link for self-paced study.
 <br />
 <h4 style="margin-bottom: 1.25rem">Workshop Recording</h4>
 
-<iframe width="50%" src="https://www.youtube.com/embed/T1Kwh3SRAXQ" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowfullscreen></iframe>
+<iframe width="50%" src="https://www.youtube.com/embed/T1Kwh3SRAXQ" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowfullscreen="true"></iframe>
 <br />
 <br />

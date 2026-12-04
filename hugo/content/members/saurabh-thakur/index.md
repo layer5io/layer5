@@ -1,7 +1,7 @@
 ---
 name: Saurabh Thakur
 position: Contributor
-image_path: saurabh-thakur.webp
+image_path: ./saurabh-thakur.webp
 github: thakursaurabh1998
 twitter: thakursaurabh98
 linkedin: thakursaurabh1998
@@ -11,6 +11,7 @@ bio: My passion is solving problems with Computer Science concepts, my main tool
  it provides to develop robust applications.I'm also an avid OSS supporter and I appreciate the hard work of the people contributing to it.
 blurb: Mesh Head
 status: Inactive
+slug: saurabh-thakur
 title: "Saurabh Thakur"
 url: /community/members/saurabh-thakur/
 ---

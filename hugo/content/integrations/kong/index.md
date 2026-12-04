@@ -87,11 +87,12 @@ featureList: [
   "Sophisticated deployment models like Declarative Databaseless Deployment and Hybrid Deployment (control plane/data plane separation) without any vendor lock-in."
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Collaborative Infrastructure as Design"
 howItWorksDetails: "Collaboratively manage infrastructure with your coworkers synchronously sharing the same designs."
+slug: kong
 url: /cloud-native-management/meshery/integrations/kong-api-gateway/
 ---
 

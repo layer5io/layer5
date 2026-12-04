@@ -1,5 +1,6 @@
 ---
 title: "Working with Meshery and Open Service Mesh"
+slug: working_with_meshery_and_open_service_mesh
 url: /learn/kanvas-labs/working-with-meshery-and-open-service-mesh/
 ---
 

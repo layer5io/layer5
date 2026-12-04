@@ -1,7 +1,7 @@
 ---
 name: Maanvi Chetwani
 position: Contributor
-image_path: maanvi-chetwani.jpg
+image_path: ./maanvi-chetwani.jpg
 github: Maanvi212006
 twitter: MaanviChetwani
 linkedin: maanvi-chetwani
@@ -11,6 +11,7 @@ bio: "I'm Maanvi, a CS student who builds things, breaks them, fixes them, and l
 badges:
   - community
 status: Active
+slug: maanvi-chetwani
 title: "Maanvi Chetwani"
 url: /community/members/maanvi-chetwani/
 ---

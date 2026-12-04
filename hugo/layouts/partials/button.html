@@ -1,0 +1,39 @@
+{{- /* Native Hugo Button Partial (DESIGN.md §9.1)
+     Usage:
+       {{ partial "button.html" (dict "url" "/learn" "text" "Explore" "style" "primary") }}
+       {{ partial "button.html" (dict "text" "Submit" "type" "submit" "style" "primary") }}
+     Optional: class, id, target, rel, type, disabled, aria_label (accessible name when the text alone is ambiguous).
+*/ -}}
+{{- $url := .url | default "" -}}
+{{- $text := .text | default (.title | default "Learn more") -}}
+{{- $style := .style | default "primary" -}}
+{{- $class := .class | default "" -}}
+{{- $id := .id | default "" -}}
+{{- $target := .target | default "" -}}
+{{- $rel := .rel | default "" -}}
+{{- $type := .type | default "button" -}}
+{{- $disabled := .disabled | default false -}}
+{{- $aria := .aria_label | default "" -}}
+
+{{- $btnClass := printf "btn btn-%s" $style -}}
+{{- with $class -}}
+  {{- $btnClass = printf "%s %s" $btnClass . -}}
+{{- end -}}
+
+{{- if $url -}}
+  {{- $isHttp := or (hasPrefix $url "http://") (hasPrefix $url "https://") -}}
+  {{- $ext := or $isHttp (hasPrefix $url "#") (hasPrefix $url "mailto:") (hasPrefix $url "tel:") -}}
+  {{- $href := $url -}}
+  {{- if not $ext -}}
+    {{- $href = $url | strings.TrimPrefix "/" | relURL -}}
+  {{- end -}}
+  {{- if and $isHttp (not $target) -}}
+    {{- $target = "_blank" -}}
+  {{- end -}}
+  {{- if and (eq $target "_blank") (not $rel) -}}
+    {{- $rel = "noopener noreferrer" -}}
+  {{- end -}}
+  <a class="{{ $btnClass }}" href="{{ $href }}"{{ with $id }} id="{{ . }}"{{ end }}{{ with $target }} target="{{ . }}"{{ end }}{{ with $rel }} rel="{{ . }}"{{ end }}{{ with $aria }} aria-label="{{ . }}"{{ end }}>{{ $text }}</a>
+{{- else -}}
+  <button class="{{ $btnClass }}" type="{{ $type }}"{{ with $id }} id="{{ . }}"{{ end }}{{ if $disabled }} disabled{{ end }}{{ with $aria }} aria-label="{{ . }}"{{ end }}>{{ $text }}</button>
+{{- end -}}

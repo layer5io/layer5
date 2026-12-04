@@ -39,11 +39,12 @@ featureList: [
   "Detect and debug using Live Tail – You can use Live Tail to quickly troubleshoot incidents by viewing a streaming list of new log events as they are ingested. "
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Collaborative Infrastructure as Design"
 howItWorksDetails: "Collaboratively manage infrastructure with your coworkers synchronously sharing the same designs."
+slug: aws-cloudwatchlogs-controller
 url: /cloud-native-management/meshery/integrations/aws-cloudwatch-logs/
 ---
 

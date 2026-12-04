@@ -1,7 +1,7 @@
 ---
 name: Freedisch Thibaut Batale
 position: Contributor
-image_path: freedisch.webp
+image_path: ./freedisch.webp
 github: Freedisch
 twitter: freedisch
 linkedin: thibaut-freedisch-batale-905843208
@@ -12,6 +12,7 @@ status: Inactive
 badges:
  - meshery
  - patterns
+slug: freedisch-thibaut-batale
 title: "Freedisch Thibaut Batale"
 url: /community/members/freedisch-thibaut-batale/
 ---

@@ -1,5 +1,6 @@
 ---
 title: "Working with Meshery and Traefik"
+slug: working_with_meshery_and_traefik
 url: /learn/kanvas-labs/working-with-meshery-and-traefik/
 ---
 

@@ -39,11 +39,12 @@ featureList: [
   "Customize pod templates"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages ClickHouse"
 howItWorksDetails: "Managed ClickHouse service for Kubernetes with enhanced features"
+slug: altinity-clickhouse-operator
 url: /cloud-native-management/meshery/integrations/altinity-clickhouse/
 ---
 

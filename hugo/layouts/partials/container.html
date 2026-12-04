@@ -1,0 +1,21 @@
+{{- /* Native Hugo Container Partial (DESIGN.md §7.2)
+     Usage:
+       {{ partial "container.html" (dict "content" "<h1>Hello</h1>" "class" "my-section") }}
+       {{ partial "container.html" (dict "fluid" true "content" "Full width") }}
+*/ -}}
+{{- $fluid := .fluid | default false -}}
+{{- $class := .class | default "" -}}
+{{- $id := .id | default "" -}}
+{{- $content := .content | default "" -}}
+
+{{- $containerClass := "container" -}}
+{{- if $fluid -}}
+  {{- $containerClass = "container--fluid" -}}
+{{- end -}}
+{{- with $class -}}
+  {{- $containerClass = printf "%s %s" $containerClass . -}}
+{{- end -}}
+
+<div{{ with $id }} id="{{ . }}"{{ end }} class="{{ $containerClass }}">
+  {{ $content | safeHTML }}
+</div>

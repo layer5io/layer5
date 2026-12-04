@@ -15,11 +15,12 @@ featureList: [
   "Integrates with various build tools and platforms"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates in-toto attestations"
 howItWorksDetails: "Enhanced security and trust in software supply chains in Kubernetes"
+slug: in-toto
 url: /cloud-native-management/meshery/integrations/in-toto/
 ---
 

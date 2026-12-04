@@ -27,11 +27,12 @@ featureList: [
   "Manage Projects - Manage customer and organization for projects."
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Configure and customize Jira Projects and Issues"
 howItWorksDetails: "Automate the process of setting up the Jira Service Desk (JSD) operator configuration of alertmanager in a Kubernetes native way. "
+slug: jira-service-desk-operator
 url: /cloud-native-management/meshery/integrations/jira-service-desk-operator/
 ---
 

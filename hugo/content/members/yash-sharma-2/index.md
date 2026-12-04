@@ -1,7 +1,7 @@
 ---
 name: Yash Sharma
 position: Contributor
-image_path: yash.webp
+image_path: ./yash.webp
 github: yash37158
 twitter: YashSha49433608
 linkedin: yash-sharma-7b688a19b
@@ -14,6 +14,7 @@ meshmate: yes
 emeritus: yes
 status: Inactive
 permalink: yash-sharma-2
+slug: yash-sharma-2
 title: "Yash Sharma"
 url: /members/yash-sharma-2/
 ---

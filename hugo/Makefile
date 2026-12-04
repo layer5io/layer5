@@ -1,14 +1,16 @@
-.PHONY: serve build index test check bench url-inventory verify-urls links pages-inventory migrate-dry help
+.PHONY: serve build index test bench url-inventory check-urls verify-urls links migrate-dry help
 HUGO ?= hugo
-PUBLIC ?= public
-GATSBY_PUBLIC ?=
 SRC ?= ../src/collections
-LEARN ?= ../content-learn
+# The live site is the Gatsby build deployed to this branch.
+LIVE_REPO ?= https://github.com/layer5io/layer5.git
+LIVE_BRANCH ?= gh-pages
 
 help:            ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/'
 
-node_modules: package-lock.json   # js.Build islands (Sistent docs) need these; production builds fail without them
+# npm packages js.Build bundles into the page-scoped Sistent island (P1-11, docs/decisions/sistent.md).
+# A production build fails without them; other builds warn and render static fallbacks.
+node_modules: package-lock.json
 	npm ci --no-audit --no-fund
 	@touch node_modules
 
@@ -24,25 +26,28 @@ index: build     ## build + Pagefind search index
 test:            ## unit tests for the migration tooling (Node >= 18, no install needed)
 	node --test "scripts/test/*.test.mjs"
 
-check:           ## design-token gates: no color literals outside tokens.css, tokens in sync, contrast
-	node scripts/check-css-colors.mjs && node scripts/extract-tokens.mjs --check && node scripts/check-contrast.mjs
-
 bench:           ## 1,210-page synthetic build: wall time + peak RAM
 	node scripts/bench.mjs
 
-url-inventory:   ## every URL that must keep working → .bench/url-inventory.json (needs network; [GATSBY_PUBLIC=../public])
-	node scripts/url-inventory.mjs $(if $(GATSBY_PUBLIC),--gatsby-public $(GATSBY_PUBLIC))
+url-inventory:   ## list every live Gatsby URL into .bench/url-inventory.json (file list of gh-pages, no Gatsby build)
+	rm -rf .bench/live && mkdir -p .bench
+	git clone -q --depth 1 --filter=blob:none --no-checkout --single-branch -b $(LIVE_BRANCH) $(LIVE_REPO) .bench/live
+	git -C .bench/live -c core.quotePath=false ls-tree -r --name-only HEAD > .bench/gatsby-files.txt
+	for f in $$(git -C .bench/live ls-tree --name-only HEAD | grep -E '^sitemap-[0-9]+\.xml$$'); do git -C .bench/live show HEAD:$$f; done > .bench/gatsby-sitemap.xml
+	node scripts/url-inventory.mjs --gatsby-files .bench/gatsby-files.txt --sitemap .bench/gatsby-sitemap.xml \
+	  --redirects ../src/utils/redirects.yaml --collections ../src/collections --out .bench/url-inventory.json
 
-verify-urls: node_modules ## build, then check every inventory URL is a page or alias stub; prints MISSING per collection
+check-urls:      ## compare ./public with the inventory, MISSING per collection (no build)
 	@test -f .bench/url-inventory.json || $(MAKE) url-inventory
-	$(HUGO) --minify --gc -d $(PUBLIC) && node scripts/verify-urls.mjs --inventory .bench/url-inventory.json --public $(PUBLIC) --report .bench/verify-urls.json
+	node scripts/verify-urls.mjs --inventory .bench/url-inventory.json --public public --new public/sitemap.xml \
+	  --allow scripts/verify-urls.allow --report .bench/verify-urls.json
 
-links:           ## internal link check of the last build ($(PUBLIC)); links to live, not-yet-migrated URLs are "pending"
+verify-urls: build ## build, then fail if a live URL outside the allow-list would 404
+	@$(MAKE) --no-print-directory check-urls
+
+links:           ## internal link check of ./public; links to live URLs not built yet (inventory + allow-list) are "pending"
 	@test -f .bench/url-inventory.json || $(MAKE) url-inventory
-	node scripts/check-links.mjs --public $(PUBLIC) --inventory .bench/url-inventory.json
+	node scripts/check-links.mjs --public public --inventory .bench/url-inventory.json
 
-pages-inventory: ## regenerate data/pages-inventory.yaml from ../src/pages (shown on /migration/)
-	node scripts/pages-inventory.mjs
-
-migrate-dry:     ## dry-run the converter on collections + learning paths; rewrites docs/CONVERTER_REPORT.md [SRC=… LEARN=…]
-	node scripts/migrate-mdx.mjs --src $(SRC) --src $(LEARN) --dest content --dry-run --report .bench/migration-report.json --report-md docs/CONVERTER_REPORT.md
+migrate-dry:     ## dry-run the MDX converter against layer5 collections: make migrate-dry [SRC=../src/collections]
+	node scripts/migrate-mdx.mjs --src $(SRC) --dest content --dry-run --report .bench/migration-report.json

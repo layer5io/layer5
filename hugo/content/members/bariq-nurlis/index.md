@@ -1,7 +1,7 @@
 ---
 name: Bariq Nurlis
 position: Contributor
-image_path: bariq-nurlis.jpeg
+image_path: ./bariq-nurlis.jpeg
 github: bariqhibat
 linkedin: bariqhibat
 layer5: 862b94d4-e210-4a1c-b58e-32f93be806f6
@@ -11,6 +11,7 @@ badges:
   - meshery
 blurb: Mesh Head
 status: Active
+slug: bariq-nurlis
 title: "Bariq Nurlis"
 url: /community/members/bariq-nurlis/
 ---

@@ -21,11 +21,12 @@ featureList: [
   "Simplifies Jaeger setup and maintenance"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages Jaeger"
 howItWorksDetails: "Streamlined Jaeger management within Kubernetes"
+slug: jaeger-operator
 url: /cloud-native-management/meshery/integrations/jaeger-operator/
 ---
 

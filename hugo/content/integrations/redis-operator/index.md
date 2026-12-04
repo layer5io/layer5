@@ -57,11 +57,12 @@ featureList: [
   "High availability and failover"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages Redis clusters"
 howItWorksDetails: "Simplified Redis cluster management within Kubernetes"
+slug: redis-operator
 url: /cloud-native-management/meshery/integrations/redis-operator/
 ---
 

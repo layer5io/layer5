@@ -99,11 +99,12 @@ featureList: [
   "Integrates with Kubeflow"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Orchestrates Kubedl jobs"
 howItWorksDetails: "Streamlined deep learning job management and scaling on Kubernetes"
+slug: kubedl
 url: /cloud-native-management/meshery/integrations/kubedl/
 ---
 

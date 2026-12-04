@@ -69,11 +69,12 @@ featureList: [
   "Integrates with Grafana for visualization"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys Loki Simple Scalable with Helm"
 howItWorksDetails: "Simplified Loki deployment and management in Kubernetes"
+slug: loki-simple-scalable
 url: /cloud-native-management/meshery/integrations/loki-simple-scalable/
 ---
 

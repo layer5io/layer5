@@ -1,7 +1,7 @@
 ---
 name: Vihas Makwana
 position: Contributor
-image_path: vihas-makwana.webp
+image_path: ./vihas-makwana.webp
 github: VihasMakwana
 twitter: VihasM
 linkedin: makvihas
@@ -11,6 +11,7 @@ bio: I love to work on cloud-native software. I can basically work with anything
 badges:
 - community
 status: Inactive
+slug: vihas-makwana
 title: "Vihas Makwana"
 url: /community/members/vihas-makwana/
 ---

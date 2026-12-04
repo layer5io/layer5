@@ -4,4 +4,7 @@ title: "kanvas-labs"
 build:
   render: never
   list: always
+slug: kanvas-labs
 ---
+
+

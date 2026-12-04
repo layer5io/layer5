@@ -15,11 +15,12 @@ featureList: [
   "Simplify access from identified services to secret stores, databases, services meshes and cloud provider services."
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Wrangle the Workload API"
 howItWorksDetails: "Expertly use the Workload API specification to issue and retrieve SVIDs."
+slug: spiffe
 url: /cloud-native-management/meshery/integrations/spiffe/
 ---
 

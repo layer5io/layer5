@@ -45,11 +45,12 @@ featureList: [
   "Integrates with various CNI plugins"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages IP addresses with Whereabouts"
 howItWorksDetails: "Simplified IP address management in Kubernetes"
+slug: whereabouts
 url: /cloud-native-management/meshery/integrations/whereabouts/
 ---
 

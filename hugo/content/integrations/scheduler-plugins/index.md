@@ -33,11 +33,12 @@ featureList: [
   "Affinity and anti-affinity rules"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with scheduler plugins"
 howItWorksDetails: "Flexible and customizable scheduling within Kubernetes"
+slug: scheduler-plugins
 url: /cloud-native-management/meshery/integrations/scheduler-plugins/
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: Utkarsh Srivastava
 position: Maintainer, Community Member
-image_path: utkarsh-pro.webp
+image_path: ./utkarsh-pro.webp
 github: utkarsh-pro
 linkedin: utkarsh-srivastava-2310
 layer5: f76b761f-2adb-406a-b291-4ddbbd44f0c1
@@ -14,6 +14,7 @@ badges:
 blurb: Mesh Head
 status: Inactive
 maintainer: yes
+slug: utkarsh-srivastava
 title: "Utkarsh Srivastava"
 url: /community/members/utkarsh-srivastava/
 ---

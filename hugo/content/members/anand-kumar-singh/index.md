@@ -1,7 +1,7 @@
 ---
 name: Anand Kumar Singh
 position: Contributor
-image_path: anand-kumar-singh.webp
+image_path: ./anand-kumar-singh.webp
 github: anandrkskd
 twitter: anandrkskd
 linkedin: anand-singhq
@@ -12,6 +12,7 @@ badges:
  - meshery
 blurb: Mesh Head
 status: Inactive
+slug: anand-kumar-singh
 title: "Anand Kumar Singh"
 url: /community/members/anand-kumar-singh/
 ---

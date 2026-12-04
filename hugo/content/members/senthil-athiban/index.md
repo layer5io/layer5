@@ -1,7 +1,7 @@
 ---
 name: Senthil Athiban
 position: Contributor
-image_path: senthil-athiban.webp
+image_path: ./senthil-athiban.webp
 github: senthil-athiban
 twitter: senthilAthi_Ban
 linkedin: senthil-athiban-m
@@ -11,6 +11,7 @@ bio: "Senthil Athiban is passionate about software development, with a keen inte
 badges: 
   - meshery
 status: Inactive
+slug: senthil-athiban
 title: "Senthil Athiban"
 url: /community/members/senthil-athiban/
 ---

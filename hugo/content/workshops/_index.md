@@ -4,4 +4,7 @@ title: "workshops"
 build:
   render: never
   list: always
+slug: workshops
 ---
+
+

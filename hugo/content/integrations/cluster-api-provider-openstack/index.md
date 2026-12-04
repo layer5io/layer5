@@ -63,11 +63,12 @@ featureList: [
   "Integrates with Cluster API"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Provisions Kubernetes clusters on OpenStack"
 howItWorksDetails: "Streamlined Kubernetes cluster provisioning on OpenStack"
+slug: cluster-api-provider-openstack
 url: /cloud-native-management/meshery/integrations/openstack-cluster-api-provider/
 ---
 

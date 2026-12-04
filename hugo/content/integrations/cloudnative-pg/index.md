@@ -75,11 +75,12 @@ featureList: [
   "Advanced PostgreSQL features (e.g., logical replication)"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages PostgreSQL"
 howItWorksDetails: "Streamlined PostgreSQL management within Kubernetes"
+slug: cloudnative-pg
 url: /cloud-native-management/meshery/integrations/cloudnativepg/
 ---
 

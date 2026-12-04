@@ -27,11 +27,12 @@ featureList: [
   "Ensures high availability and fault tolerance"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages KubeVault Operator"
 howItWorksDetails: "Streamlined Vault operation and management in Kubernetes"
+slug: kubevault-operator
 url: /cloud-native-management/meshery/integrations/kubevault-operator/
 ---
 

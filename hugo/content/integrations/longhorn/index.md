@@ -15,11 +15,12 @@ featureList: [
   "High availability and disaster recovery"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Longhorn storage"
 howItWorksDetails: "Reliable and scalable storage solution for Kubernetes"
+slug: longhorn
 url: /cloud-native-management/meshery/integrations/longhorn/
 ---
 

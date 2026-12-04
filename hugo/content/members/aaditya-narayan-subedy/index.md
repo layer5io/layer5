@@ -1,7 +1,7 @@
 ---
 name: Aaditya Narayan Subedy
 position: Contributor
-image_path: aaditya-narayan-subedy.webp
+image_path: ./aaditya-narayan-subedy.webp
 github: asubedy
 twitter: a_subedy
 linkedin: asubedy
@@ -15,6 +15,7 @@ badges:
   - smp
   - meshery-catalog
 status: Inactive
+slug: aaditya-narayan-subedy
 title: "Aaditya Narayan Subedy"
 url: /community/members/aaditya-narayan-subedy/
 ---

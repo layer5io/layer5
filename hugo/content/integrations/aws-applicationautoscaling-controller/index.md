@@ -51,11 +51,12 @@ featureList: [
   "Integrates with various AWS services"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with Application Autoscaling"
 howItWorksDetails: "Automated scaling of resources for Kubernetes applications on AWS"
+slug: aws-applicationautoscaling-controller
 url: /cloud-native-management/meshery/integrations/aws-applilcation-autoscaling/
 ---
 

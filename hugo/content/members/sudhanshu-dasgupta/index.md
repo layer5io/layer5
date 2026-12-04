@@ -1,7 +1,7 @@
 ---
 name: Sudhanshu Dasgupta
 position: Maintainer
-image_path: sudhanshu-dasgupta.webp
+image_path: ./sudhanshu-dasgupta.webp
 github: sudhanshutech
 twitter: SudhanshuDasgu3
 linkedin: sudhanshu-dasgupta
@@ -15,6 +15,7 @@ badges:
  - meshery-catalog
  - community
 maintainer: yes
+slug: sudhanshu-dasgupta
 title: "Sudhanshu Dasgupta"
 url: /community/members/sudhanshu-dasgupta/
 ---

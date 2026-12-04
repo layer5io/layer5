@@ -51,11 +51,12 @@ featureList: [
   "Get a unified view of operational health and gain complete visibility of your AWS resources, applications, and services running on AWS and on-premises."
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Collaborative Infrastructure as Design"
 howItWorksDetails: "Collaboratively manage infrastructure with your coworkers synchronously sharing the same designs."
+slug: aws-cloudwatch-controller
 url: /cloud-native-management/meshery/integrations/aws-cloudwatch/
 ---
 

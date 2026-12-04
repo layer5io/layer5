@@ -57,11 +57,12 @@ featureList: [
   "Simplifies code review workflows"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages Gerrit"
 howItWorksDetails: "Streamlined code review management within Kubernetes"
+slug: gerrit-operator
 url: /cloud-native-management/meshery/integrations/gerrit-operator/
 ---
 

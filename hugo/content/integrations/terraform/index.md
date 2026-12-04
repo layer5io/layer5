@@ -21,11 +21,12 @@ featureList: [
   "Infrastructure automation"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Terraform configurations"
 howItWorksDetails: "Infrastructure as code management within Kubernetes"
+slug: terraform
 url: /cloud-native-management/meshery/integrations/terraform/
 ---
 

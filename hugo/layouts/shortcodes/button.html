@@ -1,8 +1,8 @@
 {{- /*
-  {{< button url="/join" text="Join" variant="secondary" >}} — replaces the non-Sistent <Button> (src/reusecore/Button).
-  Params (snake_case of the React props): url, text | title, variant (default|primary|secondary|outlined) or the booleans
-  primary/secondary/outlined (a leading "$" is ignored), external (true|false), icon, id, class, aria_label. Not paired.
+  {{< button url="/join" text="Join" style="secondary" >}} — replaces the non-Sistent <Button> (src/reusecore/Button).
+  Every named param is passed to partials/button.html: url, text (or title), style (primary | secondary | default |
+  ghost | outline | invert; default primary), id, class, target, rel, aria_label. The converter maps $primary/$secondary to style.
 */ -}}
-{{- $d := dict "page" .Page -}}
-{{- if .IsNamedParams }}{{ range $k, $v := .Params }}{{ $d = merge $d (dict (strings.TrimPrefix "$" $k) $v) }}{{ end }}{{ end -}}
+{{- $d := dict -}}
+{{- if .IsNamedParams }}{{ range $k, $v := .Params }}{{ $d = merge $d (dict $k $v) }}{{ end }}{{ end -}}
 {{- partial "shortcode-button.html" $d -}}

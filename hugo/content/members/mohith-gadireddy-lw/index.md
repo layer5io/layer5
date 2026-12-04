@@ -1,7 +1,7 @@
 ---
 name: Mohith Gadireddy
 position: Contributor
-image_path: Mohith-Gadireddy.webp
+image_path: ./Mohith-Gadireddy.webp
 github: Mohith234
 twitter: mohith_twt
 linkedin: mohith-gadireddy
@@ -11,6 +11,7 @@ bio: Hello there! I am a Full Stack Developer and a tech enthusiast, always eage
 badges: 
   - meshery
 status: Inactive
+slug: mohith-gadireddy-lw
 title: "Mohith Gadireddy"
 url: /community/members/mohith-gadireddy/
 ---

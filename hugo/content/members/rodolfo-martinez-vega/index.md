@@ -1,7 +1,7 @@
 ---
 name: Rodolfo Martinez Vega
 position: Maintainer
-image_path: rodolfo.webp
+image_path: ./rodolfo.webp
 github: ramrodo
 twitter: ramrodo
 linkedin: rodomar
@@ -14,6 +14,7 @@ badges:
 maintainer: yes
 blurb: Mesh Head
 status: Inactive
+slug: rodolfo-martinez-vega
 title: "Rodolfo Martinez Vega"
 url: /community/members/rodolfo-martinez-vega/
 ---

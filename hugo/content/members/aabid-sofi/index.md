@@ -1,7 +1,7 @@
 ---
 name: Aabid Sofi
 position: Maintainer
-image_path: aabid-sofi.webp
+image_path: ./aabid-sofi.webp
 github: aabidsofi19
 twitter: codingaabid
 linkedin: aabid-sofi
@@ -12,6 +12,7 @@ badges:
    - kanvas
 status: Active
 maintainer: yes
+slug: aabid-sofi
 title: "Aabid Sofi"
 url: /community/members/aabid-sofi/
 ---

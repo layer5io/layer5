@@ -33,11 +33,12 @@ featureList: [
   "Integrates with Kubernetes resources"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages Sidekick configurations"
 howItWorksDetails: "Simplified sidecar container management within Kubernetes"
+slug: sidekick
 url: /cloud-native-management/meshery/integrations/sidekick/
 ---
 

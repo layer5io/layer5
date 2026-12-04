@@ -129,11 +129,12 @@ featureList: [
   "Enables policy-driven automation"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with Azure Orkestra"
 howItWorksDetails: "Streamlined hybrid and multi-cloud orchestration within Kubernetes"
+slug: azureorkestra
 url: /cloud-native-management/meshery/integrations/azure-orkestra/
 ---
 

@@ -57,11 +57,12 @@ featureList: [
   "Observability and analytics"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates APISIX configurations"
 howItWorksDetails: "Streamlined API gateway management and enhanced traffic routing in Kubernetes"
+slug: apisix
 url: /cloud-native-management/meshery/integrations/apisix/
 ---
 

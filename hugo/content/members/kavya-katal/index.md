@@ -9,8 +9,9 @@ location: Faridabad, Haryana, India
 bio: Hi, I am Kavya Katal, a passionate Full Stack Developer and AI enthusiast exploring the intersection of Open Source, Cloud Native, and Web Technologies. I enjoy contributing to developer communities, building scalable solutions, and continuously learning to create impactful, innovative systems.
 badges:
   - Community
-image_path: KatalKavya96.png
+image_path: ./KatalKavya96.png
 status: Active
+slug: kavya-katal
 title: "Kavya Katal"
 url: /community/members/kavya-katal/
 ---

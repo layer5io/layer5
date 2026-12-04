@@ -1,7 +1,7 @@
 ---
 name: Muhammad Moinuddin 
 position: Contributor
-image_path: Muhammad-Moinuddin.webp
+image_path: ./Muhammad-Moinuddin.webp
 github: Muhammed-Moinuddin
 twitter: ""
 linkedin: muhammad-moinuddin-software-developer
@@ -11,6 +11,7 @@ bio: |
   Software Engineer - Computer Science - UoK.
   Passionate about web apps, cloud native and open source, eager to learn and innovate.
 status: Inactive
+slug: Muhammad-Moinuddin
 title: "Muhammad Moinuddin"
 url: /community/members/muhammad-moinuddin/
 ---

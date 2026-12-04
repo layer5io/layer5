@@ -21,11 +21,12 @@ featureList: [
   "Supports various HTTP metrics"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Scales deployments with KEDA HTTP Scaler"
 howItWorksDetails: "Automated scaling of Kubernetes applications based on HTTP traffic"
+slug: keda-http-scaler
 url: /cloud-native-management/meshery/integrations/keda-http-scaler/
 ---
 

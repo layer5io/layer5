@@ -21,11 +21,12 @@ featureList: [
   "Integrates with Prometheus and Grafana"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates KubeVault metrics"
 howItWorksDetails: "Enhanced monitoring and observability of Vault in Kubernetes"
+slug: kubevault-metrics
 url: /cloud-native-management/meshery/integrations/kubevault-metrics/
 ---
 

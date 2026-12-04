@@ -4,7 +4,7 @@
   "collections": [
     {"name": "blog", "estimate": 200, "converted": 3, "owner": ""},
     {"name": "integrations", "estimate": 382, "converted": 382, "owner": ""},
-    {"name": "members", "estimate": 289, "converted": 289, "owner": ""},
+    {"name": "members", "estimate": 289, "converted": 288, "owner": ""},
     {"name": "handbook", "estimate": 60, "converted": 2, "owner": ""},
     {"name": "events", "estimate": 40, "converted": 2, "owner": ""},
     {"name": "news", "estimate": 40, "converted": 1, "owner": ""},
@@ -24,22 +24,23 @@
     {"metric": "Lighthouse (perf / SEO / a11y)", "gatsby": "not recorded", "target": "95 / 100 / 100", "measured": ""}
   ],
   "shortcodes": [
-    {"name": "button", "jsx": "Button", "status": "done: variants default/primary/secondary/outlined (P2-05)"},
-    {"name": "blockquote", "jsx": "Blockquote", "status": "done: default (P2-05)"},
-    {"name": "blockquote variant=alt", "jsx": "BlockquoteAlt", "status": "done (P2-05)"},
-    {"name": "blockquote variant=inline", "jsx": "InlineQuotes", "status": "done (P2-05)"},
-    {"name": "callout", "jsx": "Callout", "status": "done: note/tip/warning/caution/important (P2-05)"},
+    {"name": "button", "jsx": "Button", "status": "done: style primary/secondary/default/ghost/outline/invert (partials/button.html)"},
+    {"name": "blockquote", "jsx": "Blockquote", "status": "done"},
+    {"name": "blockquote-alt", "jsx": "BlockquoteAlt", "status": "done"},
+    {"name": "inline-quotes", "jsx": "InlineQuotes", "status": "done"},
+    {"name": "callout", "jsx": "Callout", "status": "done: note/tip"},
     {"name": "cta-fullwidth", "jsx": "CTA_FullWidth", "status": "done: image, secondary button, category (P2-05)"},
-    {"name": "playground-cta", "jsx": "PlaygroundCTA", "status": "done (P2-05)"},
-    {"name": "docker-extension-cta", "jsx": "DockerExtensionCTA", "status": "done (P2-05)"},
-    {"name": "meet-the-maintainer", "jsx": "MeetTheMaintainer", "status": "done (P2-05)"},
+    {"name": "playground-cta", "jsx": "PlaygroundCTA", "status": "done"},
+    {"name": "docker-extension-cta", "jsx": "DockerExtensionCTA", "status": "done"},
+    {"name": "meet-the-maintainer", "jsx": "MeetTheMaintainer", "status": "done"},
     {"name": "fenced code", "jsx": "CodeBlock / Code", "status": "done: Night Owl highlighting + copy (P2-05)"},
     {"name": "terminal", "jsx": "Terminal", "status": "done in POC"},
     {"name": "accordion", "jsx": "Accordion", "status": "done in POC"},
     {"name": "card", "jsx": "Card", "status": "done in POC"},
     {"name": "topology", "jsx": "Cytoscape graph", "status": "done in POC"},
     {"name": "calendar", "jsx": "FullCalendar", "status": "done in POC"},
-    {"name": "meshery-embed", "jsx": "meshery-design-embed", "status": "static fallback; island in P4-07"}
+    {"name": "meshery-embed", "jsx": "meshery-design-embed", "status": "static fallback; island in P4-07"},
+    {"name": "sistent-demo", "jsx": "Sistent docs demos", "status": "spike: page-scoped React island (P1-11, docs/decisions/sistent.md)"}
   ],
   "source_sha": "322851b4f05c6e2ab26ad0a5fc780bf58e960b41"
 }

@@ -57,11 +57,12 @@ featureList: [
   "Simplifies scaling beyond CPU and memory"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with KEDA scalers"
 howItWorksDetails: "Event-driven autoscaling of Kubernetes applications"
+slug: keda
 url: /cloud-native-management/meshery/integrations/keda/
 ---
 

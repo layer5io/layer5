@@ -15,11 +15,12 @@ featureList: [
   "Provides authentication for Kubernetes services"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Dex with Kubernetes"
 howItWorksDetails: "Centralized authentication for Kubernetes applications"
+slug: dex
 url: /cloud-native-management/meshery/integrations/dex/
 ---
 

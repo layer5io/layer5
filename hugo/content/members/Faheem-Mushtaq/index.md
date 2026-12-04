@@ -1,7 +1,7 @@
 ---
 name: Faheem Mushtaq
 position: Contributor
-image_path: Faheem_Mushtaq.webp
+image_path: ./Faheem_Mushtaq.webp
 github: FaheemOnHub
 linkedin: faheem89
 layer5: 1bf5e15f-0c87-4452-b8f0-9053bc6d66e8
@@ -11,6 +11,7 @@ badges:
  - ui-ux
  - meshery
 status: Inactive
+slug: Faheem-Mushtaq
 title: "Faheem Mushtaq"
 url: /community/members/faheem-mushtaq/
 ---

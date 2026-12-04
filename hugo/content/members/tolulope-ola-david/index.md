@@ -1,7 +1,7 @@
 ---
 name: Tolulope Ola-David
 position: Contributor
-image_path: tolulope-ola-david.webp
+image_path: ./tolulope-ola-david.webp
 github: TolulopeMO
 twitter: tolulope_ola
 linkedin: tolulopeoladavid
@@ -10,6 +10,7 @@ bio: Tolulope Ola-David is a highly skilled technical and content writer with ov
 badges: 
     - writer
 status: Inactive
+slug: tolulope-ola-david
 title: "Tolulope Ola-David"
 url: /community/members/tolulope-ola-david/
 ---

@@ -15,11 +15,12 @@ featureList: [
   "Customizable rules and alerts"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Falco alerts"
 howItWorksDetails: "Enhanced security and threat detection for Kubernetes environments"
+slug: falco
 url: /cloud-native-management/meshery/integrations/falco/
 ---
 

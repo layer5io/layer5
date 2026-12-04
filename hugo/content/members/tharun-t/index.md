@@ -1,7 +1,7 @@
 ---
 name: Tharun T
 position: Contributor
-image_path: tharun-t.webp
+image_path: ./tharun-t.webp
 github: dottharun
 twitter: dottharun
 linkedin: tharuntchn
@@ -11,6 +11,7 @@ bio: "Hello there, I am an undergraduate student from Indian Institute of Techno
 badges: 
   - meshery
 status: Inactive 
+slug: tharun-t
 title: "Tharun T"
 url: /community/members/tharun-t/
 ---

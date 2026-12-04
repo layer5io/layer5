@@ -1,7 +1,7 @@
 ---
 name: Vidit Kushwaha
 position: Contributor
-image_path: vidit-kushwaha.webp
+image_path: ./vidit-kushwaha.webp
 github: Vidit-Kushwaha
 twitter: helloVidit
 linkedin: viditkushwaha
@@ -12,6 +12,7 @@ I'm a self-taught developer and always looking for new ways to improve my skills
 badges: 
   - meshery
 status: Active
+slug: vidit-kushwaha
 title: "Vidit Kushwaha"
 url: /community/members/vidit-kushwaha/
 ---

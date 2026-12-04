@@ -1,12 +1,13 @@
 ---
 title: "Infrastructure & Ops 2020"
 abstract: "Using Service Meshes Workshop - Infrastructure & Ops 2020"
-thumbnail: "infra-ops.webp"
+thumbnail: infra-ops.webp
 eurl: https://conferences.oreilly.com/infrastructure-ops/io-ca
 date: 2020-06-21 12:15:05 +0000
 slack: http://slack.layer5.io
 #rurl: https://docs.google.com/spreadsheets/d/10IvvNBiRUimFy2IDpLGzGwuiiVl3vFstN7Bx8fJDB0c/edit?usp=sharing
 status: "delivered"
+slug: 2020_06_20_infra-ops
 build:
   render: never
   publishResources: false

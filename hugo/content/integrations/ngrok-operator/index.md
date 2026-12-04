@@ -21,11 +21,12 @@ featureList: [
   "Integrates with AWS services"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Extends Meshery's capabilities to AWS"
 howItWorksDetails: "Cloud-native management of Kubernetes on AWS"
+slug: ngrok-operator
 url: /cloud-native-management/meshery/integrations/ngrok-operator/
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: Mario Arriaga
 position: Adopter, F5
-image_path: mario-arriaga.webp
+image_path: ./mario-arriaga.webp
 github: MarioArriaga92
 twitter: ""
 linkedin: mario-arriaga-29a600b5
@@ -12,6 +12,7 @@ status: Active
 badges:
  - meshery
 maintainer: no
+slug: mario-arriaga
 title: "Mario Arriaga"
 url: /community/members/mario-arriaga/
 ---

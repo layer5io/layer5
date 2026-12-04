@@ -51,11 +51,12 @@ featureList: [
   "Supports various Git providers"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Flux configurations"
 howItWorksDetails: "Streamlined GitOps continuous delivery in Kubernetes"
+slug: flux
 url: /cloud-native-management/meshery/integrations/flux/
 ---
 

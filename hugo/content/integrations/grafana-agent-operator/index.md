@@ -63,11 +63,12 @@ featureList: [
   "Integrate your boards and panels and new insights and metrics"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Collaborative Infrastructure as Design"
 howItWorksDetails: "Collaboratively manage infrastructure with your coworkers synchronously sharing the same designs."
+slug: grafana-agent-operator
 url: /cloud-native-management/meshery/integrations/grafana-agent-operator/
 ---
 

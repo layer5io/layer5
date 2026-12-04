@@ -1,0 +1,115 @@
+# Primary header navigation (desktop mega-menu). Rendered by layouts/partials/header.html.
+#
+# Source of truth for parity: src/sections/General/Navigation/utility/menu-items.js on master.
+#
+# Link resolution, per item:
+#   local: true      -> page is built by this Hugo site; rendered with relURL (subpath-safe).
+#   external: true   -> a different site entirely (absolute URL in `path`); opens in a new tab.
+#   (neither)        -> page is not migrated yet; rendered as legacy_origin + path so the link
+#                       keeps working and lychee has nothing local to check.
+# When a collection lands in Hugo, set `local: true` on its entries (path must be the Hugo URL).
+#
+# Structure:
+#   menus[].items[]      a link; `children` renders indented beneath it as one group.
+#   menus[].actions[]    secondary links shown in the footer row of the dropdown.
+#   A menu with no `items` is a plain top-level link.
+legacy_origin: https://layer5.io
+
+menus:
+  - name: Solutions
+    path: /cloud-native-management/solutions
+    items:
+      - { name: Developer-defined Infrastructure, path: /solutions/developer-defined-infrastructure }
+      - { name: Cloud Native Deployments by Diagram, path: /solutions/cloud-native-deployments-by-diagram }
+      - { name: Kubernetes Multi-cluster Operation, path: /solutions/kubernetes-multi-cluster-operation }
+      - { name: Collaborative GitOps, path: /cloud-native-management/kanvas/collaborate }
+      - { name: GitOps with Cloud Native Insights, path: /solutions/gitops }
+      - { name: Kubernetes & Cloud Native DevRel, path: /solutions/devrel-platform-for-kubernetes-and-cloud-native-content }
+      - { name: Platform Engineering, path: /solutions/platform-engineering }
+    actions:
+      - { name: Pricing, path: /pricing }
+
+  - name: Products
+    path: /products
+    items:
+      - name: Kanvas
+        path: /cloud-native-management/kanvas
+        children:
+          - { name: Designer, path: /cloud-native-management/kanvas/design }
+          - { name: Operator, path: /cloud-native-management/kanvas/operate }
+      - name: Cloud
+        path: /cloud-native-management/catalog
+        children:
+          - { name: Academy, path: /learn/academy }
+          - { name: Catalog, path: /cloud-native-management/catalog }
+      - name: Open source projects
+        path: /projects
+        children:
+          - { name: Meshery, path: /cloud-native-management/meshery }
+          - { name: NightHawk, path: /projects/nighthawk }
+    actions:
+      - { name: Pricing, path: /pricing }
+
+  - name: Integrations
+    path: /cloud-native-management/meshery/integrations/
+    local: true
+
+  - name: Community
+    path: /community
+    items:
+      - { name: Open Source Projects, path: /projects }
+      - { name: Handbook, path: /community/handbook, local: true }
+      - name: Members
+        path: /community/members
+        children:
+          - { name: Newcomers, path: /community/newcomers }
+          - { name: MeshMates, path: /community/meshmates }
+      - name: Events
+        path: /community/events/
+        local: true
+        children:
+          - { name: Calendar, path: /community/calendar }
+    actions:
+      - { name: Recognition Program, path: "https://badges.layer5.io", external: true }
+      - { name: Discussion forum, path: "https://discuss.meshery.io", external: true }
+      - { name: Open source internships, path: /careers/programs/, local: true }
+
+  - name: Resources
+    path: /resources
+    items:
+      - { name: Blog, path: /blog/, local: true }
+      - { name: Docs, path: "https://docs.layer5.io", external: true }
+      - { name: Videos, path: "https://docs.layer5.io/videos", external: true }
+      - { name: Case Studies, path: "/resources?filter=Case%20Study" }
+      - name: Learn
+        path: /learn
+        children:
+          - { name: Academy, path: /learn/academy }
+          - { name: Books, path: /learn/service-mesh-books }
+          - { name: Workshops, path: /learn/workshops }
+          - { name: Learning Paths, path: /learn/learning-paths }
+          - { name: Interactive Labs, path: /learn/kanvas-labs }
+    actions:
+      - { name: Layer5 in the news, path: /company/news/, local: true }
+      - { name: Recent announcements, path: /blog/category/announcements }
+
+# Right-hand header buttons while signed out (src/sections/General/Navigation/index.js). The signed-in island
+# (assets/js/account.js) hides them and shows the avatar menu below.
+cta:
+  - { name: Get Started, path: "https://cloud.layer5.io/login", id: get-started-2, style: primary }
+  - { name: Playground, path: "https://playground.meshery.io", id: book-a-demo, style: ghost }
+
+# Signed-in avatar menu. assets/js/account.js reads the session cookie, fetches `api`, and replaces `{id}` with the
+# profile id. Any failure (no cookie, 401, CORS) leaves the visitor signed out.
+account:
+  api: "https://cloud.layer5.io/api/identity/users/profile"
+  token_cookie: provider_token
+  logout: "https://cloud.layer5.io/logout"
+  links:
+    - { name: Cloud, path: "https://cloud.layer5.io/user/{id}", icon: cloud-icon.svg }
+    - { name: Kanvas, path: "https://playground.meshery.io/extension/meshmap?mode=visualize&view=default", icon: kanvas-icon-color.svg }
+    - { name: Playground, path: "https://playground.meshery.io", icon: meshery-icon.svg }
+
+# Top-level links shown only when hugo.Environment is not "production" (the migration dashboard).
+dev_only:
+  - { name: Migration, path: /migration/, local: true }

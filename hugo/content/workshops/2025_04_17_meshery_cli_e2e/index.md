@@ -3,11 +3,12 @@ title: "Contributing Training Series: End-to-End Testing in Meshery CLI"
 technology: "BATS, Shell, Meshery CLI"
 trainer: "Riya Garg"
 profile: "https://layer5.io/community/members/riya-garg"
-thumbnail: "meshery_cli_e2e.webp"
+thumbnail: meshery_cli_e2e.webp
 video: https://www.youtube.com/watch?v=mRQAvR9-P1o
 slack: http://slack.layer5.io
 date: 2025-04-17 02:08:05 +0000
 status: "delivered"
+slug: 2025_04_17_meshery_cli_e2e
 url: /learn/workshops/contributing-training-series-end-to-end-testing-in-meshery-cli/
 ---
 
@@ -35,6 +36,6 @@ You will learn to:
 <br />
 <h4 style="margin-bottom: 1.25rem">Workshop Recording</h4>
 
-<iframe width="50%" src="https://www.youtube.com/embed/mRQAvR9-P1o" loading="lazy" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowFullScreen></iframe>
+<iframe width="50%" src="https://www.youtube.com/embed/mRQAvR9-P1o" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowFullScreen="true"></iframe>
 <br />
 <br />

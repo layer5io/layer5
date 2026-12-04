@@ -57,11 +57,12 @@ featureList: [
   "Simplifies tenant management"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with Tenant Operator"
 howItWorksDetails: "Improved isolation and management of tenants within Kubernetes"
+slug: tenant-operator
 url: /cloud-native-management/meshery/integrations/tenant-operator/
 ---
 

@@ -45,11 +45,12 @@ featureList: [
   "Supports various browsers and devices"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with Aerokube tests"
 howItWorksDetails: "Streamlined web application testing within Kubernetes environments"
+slug: aerokube
 url: /cloud-native-management/meshery/integrations/aerokube/
 ---
 

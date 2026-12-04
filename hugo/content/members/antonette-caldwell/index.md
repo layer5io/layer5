@@ -1,7 +1,7 @@
 ---
 name: Antonette Caldwell
 position: Maintainer
-image_path: antonette-caldwell.jpeg
+image_path: ./antonette-caldwell.jpeg
 github: acald-creator
 layer5: 66738663-5a53-445d-b873-91a9be9c6533
 linkedin: antonettecaldwell
@@ -15,6 +15,7 @@ badges:
   - meshery-operator
 status: Active
 maintainer: yes
+slug: antonette-caldwell
 title: "Antonette Caldwell"
 url: /community/members/antonette-caldwell/
 ---

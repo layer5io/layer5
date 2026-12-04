@@ -75,11 +75,12 @@ featureList: [
   "Real-time data analysis"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Elastic Search"
 howItWorksDetails: "Powerful search and analytics capabilities for Kubernetes data"
+slug: elasticsearch-operator
 url: /cloud-native-management/meshery/integrations/elastic-search/
 ---
 

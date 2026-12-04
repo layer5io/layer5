@@ -1,7 +1,7 @@
 ---
 name: Chandravijay Rai
 position: Contributor
-image_path: chandravijay-rai.webp
+image_path: ./chandravijay-rai.webp
 github: Cvr421
 twitter: chandra34103732
 linkedin: cvrai/
@@ -13,6 +13,7 @@ badges:
  - Hacktoberfest
  - continuous Contributor
  - Design Pioneer
+slug: chandravijay-rai
 title: "Chandravijay Rai"
 url: /community/members/chandravijay-rai/
 ---

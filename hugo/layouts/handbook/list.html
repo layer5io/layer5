@@ -1,2 +1,18 @@
-{{- /* Handbook index: sidebar-doc shell (P2-07). */ -}}
-{{ define "main" }}{{ partial "shells/sidebar-doc.html" . }}{{ end }}
+{{ define "main" }}
+<section class="wrap">
+  {{ partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <div class="grid grid--3">
+    {{ range site.Data.handbook.tree }}
+    <a class="card card--link" href="{{ printf "%s%s/" $.RelPermalink .id }}">
+      <div class="card__body">
+        <h2 class="card__title">{{ .title }}</h2>
+        {{ with .summary }}<p class="card__text">{{ . }}</p>{{ end }}
+        <span class="card__link">Open</span>
+      </div>
+    </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

@@ -15,11 +15,12 @@ featureList: [
   "Minimizes downtime"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with Kured"
 howItWorksDetails: "Improved node reliability and security in Kubernetes"
+slug: kured
 url: /cloud-native-management/meshery/integrations/kured/
 ---
 

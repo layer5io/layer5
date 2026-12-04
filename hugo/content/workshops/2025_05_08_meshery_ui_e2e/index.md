@@ -3,11 +3,12 @@ title: "Contributing Training Series: Meshery UI End-to-End Tests"
 technology: "Playwright"
 trainer: "Ian Whitney"
 profile: "https://layer5.io/community/members/ian-whitney"
-thumbnail: "meshery_ui_e2e.webp"
+thumbnail: meshery_ui_e2e.webp
 video: https://www.youtube.com/watch?v=9d0n37eTSkI
 slack: http://slack.layer5.io
 date: 2025-05-08 02:08:05 +0000
 status: "delivered"
+slug: 2025_05_08_meshery_ui_e2e
 url: /learn/workshops/contributing-training-series-meshery-ui-end-to-end-tests/
 ---
 
@@ -37,6 +38,6 @@ You will learn to:
 <br />
 <h4 style="margin-bottom: 1.25rem">Workshop Recording</h4>
 
-<iframe width="50%" src="https://www.youtube.com/embed/9d0n37eTSkI" loading="lazy" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowFullScreen></iframe>
+<iframe width="50%" src="https://www.youtube.com/embed/9d0n37eTSkI" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowFullScreen="true"></iframe>
 <br />
 <br />

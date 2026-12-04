@@ -39,11 +39,12 @@ featureList: [
   "Pod-managed identities are available on Linux node pools only."
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Federate with any external identity provider"
 howItWorksDetails: "Azure AD workload identity authentication method replaces pod-managed identity, which integrates with the Kubernetes native capabilities to federate with any external identity providers on behalf of the application."
+slug: aad-pod-identity
 url: /cloud-native-management/meshery/integrations/azure-active-directory-aad/
 ---
 

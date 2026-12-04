@@ -39,11 +39,12 @@ featureList: [
   "Dry run your AKS configuration changes"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages AKS clusters"
 howItWorksDetails: "Easy and scalable Kubernetes management on Azure"
+slug: azure-kubernetes-service
 url: /cloud-native-management/meshery/integrations/azure-kubernetes-service/
 ---
 

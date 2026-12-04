@@ -1,7 +1,7 @@
 ---
 name: Tanuj Agarwal
 position: Maintainer, MeshMate
-image_path: tanuj-agarwal.webp
+image_path: ./tanuj-agarwal.webp
 twitter: tanuj_agarwal22
 github: Tanuj22
 linkedin: tanujagarwal22
@@ -16,6 +16,7 @@ meshmate: yes
 badges:
   - smp
 emeritus: yes
+slug: tanuj-agarwal
 title: "Tanuj Agarwal"
 url: /community/members/tanuj-agarwal/
 ---

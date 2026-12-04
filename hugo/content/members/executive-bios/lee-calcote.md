@@ -5,4 +5,7 @@ layout: executive-bio
 source_page: /members/lee-calcote
 build:
   list: never
+slug: lee-calcote
 ---
+
+

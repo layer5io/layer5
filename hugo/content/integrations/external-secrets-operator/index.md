@@ -33,11 +33,12 @@ featureList: [
   "Simplifies secret management in Kubernetes"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages external secrets"
 howItWorksDetails: "Secure and centralized secret management for Kubernetes applications"
+slug: external-secrets-operator
 url: /cloud-native-management/meshery/integrations/external-secrets-operator/
 ---
 

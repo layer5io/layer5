@@ -1,7 +1,7 @@
 ---
 name: Meyazhagan
 position: Contributor
-image_path: meyazhagan.jpg
+image_path: ./meyazhagan.jpg
 github: Meyazhagan
 twitter: meyazhaganstwt
 linkedin: meyazhagan-c-n-7162901b0
@@ -10,6 +10,7 @@ location: Tamil Nadu, India
 bio: "Hi! I’m Meyazhagan, an Experienced Full Stack Developer with expertise in React, TypeScript, and Golang. Passionate about creating responsive web apps with a focus on design, security, and performance. Interested in Cloud Native projects, open-source tech, and improving software practices. Contributing to the Layer5 organization aligns with my values, allowing me to build impactful work for the community."
 badges:
 status: Inactive
+slug: meyazhagan
 title: "Meyazhagan"
 url: /community/members/meyazhagan/
 ---

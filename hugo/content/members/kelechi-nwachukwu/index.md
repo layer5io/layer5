@@ -1,7 +1,7 @@
 ---
 name: Kelechi Nwachukwu
 position: Contributor, MeshMate Emeritus
-image_path: kelechi-nwachukwu.webp
+image_path: ./kelechi-nwachukwu.webp
 github: PluckyPrecious
 twitter: PluckyPrecious
 linkedin: kelechi-precious-nwachukwu-16969b139
@@ -13,6 +13,7 @@ emeritus: yes
 blurb: Mesh Head
 meshmate: yes
 status: Inactive
+slug: kelechi-nwachukwu
 title: "Kelechi Nwachukwu"
 url: /community/members/kelechi-nwachukwu/
 ---

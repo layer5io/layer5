@@ -1,7 +1,7 @@
 ---
 name: Aditi Ahuja
 position: Contributor
-image_path: aditi-ahuja.jpeg
+image_path: ./aditi-ahuja.jpeg
 github: metonymic-smokey
 twitter: Aditi09039216
 linkedin: aditi-ahuja-334394193
@@ -13,6 +13,7 @@ badges:
  - meshery
 blurb: Mesh Head 
 status: Inactive
+slug: aditi-ahuja
 title: "Aditi Ahuja"
 url: /community/members/aditi-ahuja/
 ---

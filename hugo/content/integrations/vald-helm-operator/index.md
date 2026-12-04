@@ -27,11 +27,12 @@ featureList: [
   "Integrates with Kubernetes resources"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages Vald"
 howItWorksDetails: "Simplified Vald management within Kubernetes"
+slug: vald-helm-operator
 url: /cloud-native-management/meshery/integrations/vald-helm-operator/
 ---
 

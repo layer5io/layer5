@@ -1,7 +1,7 @@
 ---
 name: Naureen Imran
 position: Contributor
-image_path: naureen-imran.webp
+image_path: ./naureen-imran.webp
 github: goldfishdolphin
 linkedin: naureen-imran-744932227
 layer5: f346de5d-f506-438c-a957-c9e7542620f1
@@ -12,6 +12,7 @@ badges:
   - docs
 meshmate: no
 status: Active
+slug: naureen-imran
 title: "Naureen Imran"
 url: /community/members/naureen-imran/
 ---

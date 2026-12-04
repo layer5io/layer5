@@ -1,48 +1,38 @@
 ---
 title: Shortcode gallery
-description: Every content shortcode that replaces a React component in the Gatsby MDX, with every variant used on live pages (P2-05).
+description: Every content shortcode that replaces a React component in the Gatsby MDX, with the params the converter emits.
 ---
 Each section names the React component it replaces. Compare against the live page listed under it, in light and dark mode, on desktop and mobile.
 
 ## Blockquote
 
-Replaces `<Blockquote>` (66 uses). Live example: any "Meet the Maintainer" blog post.
+Replaces `<Blockquote>`. Params: `quote`, `person`, `title`, `style` (inline CSS). Live example: any "Meet the Maintainer" blog post.
 
-{{< blockquote quote="Meshery gave our platform teams a shared surface for infrastructure." person="Pontus Ringblom" title="User Champion, Infor" />}}
-
-The quote can also be the body, with Markdown:
-
-{{< blockquote person="Lee Calcote" title="Founder, Layer5" >}}Expect **more** from your infrastructure.{{< /blockquote >}}
-
-### Floated (`class="pull-right"`)
-
-{{< blockquote class="pull-right" quote="Open source is a team sport." person="Layer5 community" />}}
-
-Blog posts float short quotes beside the text with `className="pull-left"` or `"pull-right"`. The quote sits to the right of this paragraph on wide screens and stacks above it on phones. This paragraph is long enough to show text wrapping around the floated quote, the way it does in long-form posts on the live site.
-
-## Blockquote, variant="alt"
-
-Replaces `<BlockquoteAlt>` (23 uses).
-
-{{< blockquote variant="alt" quote="The Layer5 team has been amazing." person="Yogi Porla" title="Engineering Manager, HPE" />}}
-
-## Blockquote, variant="inline"
-
-Replaces `<InlineQuotes>`. With image, person and title:
-
-{{< blockquote variant="inline" quote="Our project wouldn’t have been successful without Meshery." person="Yogi Porla" title="Engineering Manager, HPE" image="meshery/icon-only/meshery-logo.webp" />}}
-
-Person and title only:
-
-{{< blockquote variant="inline" quote="We didn't wait on a vendor roadmap. We built it upstream." person="Pontus Ringblom" title="User Champion, Infor — Meshery Extensions Maintainer" />}}
+{{< blockquote quote="Meshery gave our platform teams a shared surface for infrastructure." person="Pontus Ringblom" title="User Champion, Infor" >}}
 
 Quote only:
 
-{{< blockquote variant="inline" quote="Collaboration is the heart of cloud native." />}}
+{{< blockquote quote="Open source is a team sport." >}}
+
+## Blockquote alt
+
+Replaces `<BlockquoteAlt>`. Same params as `blockquote`.
+
+{{< blockquote-alt quote="The Layer5 team has been amazing." person="Yogi Porla" title="Engineering Manager, HPE" >}}
+
+## Inline quotes
+
+Replaces `<InlineQuotes>`. Params: `quote`, `person`, `title`, `image` (a page resource, or a site path). With image, person and title:
+
+{{< inline-quotes quote="Our project wouldn’t have been successful without Meshery." person="Yogi Porla" title="Engineering Manager, HPE" image="/images/chrome/meshery-icon.svg" >}}
+
+Quote only:
+
+{{< inline-quotes quote="Collaboration is the heart of cloud native." >}}
 
 ## Callout
 
-Replaces `<Callout>` (14 uses). One per `type`, with and without `title`:
+Replaces `<Callout>`. `type` is `note` (default) or `tip`; `title` is optional; the body is Markdown.
 
 {{< callout type="note" >}}A non-interactive, non-login shell sources only `~/.zshenv`.{{< /callout >}}
 
@@ -55,32 +45,26 @@ The [Meshery Playground](https://play.meshery.io/) runs entirely in your browser
 - Drag components onto a design
 {{< /callout >}}
 
-{{< callout type="warning" >}}Back up your kubeconfig before switching contexts.{{< /callout >}}
-
-{{< callout type="caution" title="Breaking change" >}}The `v1alpha1` API is removed in this release.{{< /callout >}}
-
-{{< callout type="important" >}}Rotate credentials that were committed by mistake.{{< /callout >}}
-
 ## Button
 
-Replaces the non-Sistent `<Button>` (22 files). Variants: default, `primary` (`$primary`), `secondary` (`$secondary`), `outlined` (`$outlined`).
+Replaces the non-Sistent `<Button>`. `style` is one of `primary` (default), `secondary`, `default`, `ghost`, `outline`, `invert`; the converter maps `$primary` / `$secondary` to it.
 
-{{< button url="/community/" text="Default" >}}
-{{< button url="/cloud-native-management/meshery/" text="Primary" variant="primary" >}}
-{{< button url="https://meshery.io" text="Learn More About Meshery" secondary="true" external="true" >}}
-{{< button url="/projects/" text="Outlined" variant="outlined" >}}
+{{< button url="/community/" text="Primary" >}}
+{{< button url="https://meshery.io" text="Learn More About Meshery" style="secondary" >}}
+{{< button url="/projects/" text="Default" style="default" >}}
+{{< button url="/projects/" text="Outline" style="outline" >}}
 
-Internal links open in the same tab; `https://` links (or `external="true"`) open in a new tab.
+Internal links open in the same tab; `https://` links open in a new tab.
 
 ## CTA full width
 
-Replaces `<CTA_FullWidth>` (10 uses). Default image and texts:
+Replaces `<CTA_FullWidth>`. Default image and texts:
 
 {{< cta-fullwidth >}}
 
 With every live prop:
 
-{{< cta-fullwidth image="meshery/icon-only/meshery-logo.webp" heading="Where DevOps Collaborates" alt="Meshery is a self-service engineering platform." content="As a self-service engineering platform, Meshery enables collaborative design and operation of cloud and cloud native infrastructure." button_text="See Meshery" url="/cloud-native-management/meshery" external_link="false" >}}
+{{< cta-fullwidth image="callout/callout.webp" heading="Where DevOps Collaborates" alt="Meshery is a self-service engineering platform." content="As a self-service engineering platform, Meshery enables collaborative design and operation of cloud and cloud native infrastructure." button_text="See Meshery" url="/cloud-native-management/meshery" external_link="false" >}}
 
 With a secondary button:
 

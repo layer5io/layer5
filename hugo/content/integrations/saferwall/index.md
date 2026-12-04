@@ -111,11 +111,12 @@ featureList: [
   "Compliance checks"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Saferwall scans"
 howItWorksDetails: "Enhanced security of container images within Kubernetes"
+slug: saferwall
 url: /cloud-native-management/meshery/integrations/saferwall/
 ---
 

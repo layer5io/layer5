@@ -1,0 +1,13 @@
+{{- $target := .Params.target -}}
+{{- $isExternal := or (hasPrefix $target "http://") (hasPrefix $target "https://") -}}
+{{- $abs := cond $isExternal $target (absURL (strings.TrimPrefix "/" $target)) -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ $abs }}</title>
+  <link rel="canonical" href="{{ $abs }}">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={{ $abs }}">
+</head>
+</html>

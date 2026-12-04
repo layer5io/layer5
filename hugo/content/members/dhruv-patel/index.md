@@ -1,7 +1,7 @@
 ---
 name: Dhruv Patel
 position: Maintainer
-image_path: dhruv-patel.jpeg
+image_path: ./dhruv-patel.jpeg
 github: dhruv0000
 twitter: realDhruvPatel 
 linkedin: dhruv-patel-iitj
@@ -14,6 +14,7 @@ badges:
 - community
 location: Vadodara, India
 bio: Hey there. I am Dhruv, a computer science major from Indian Institute of Technology, Jodhpur. I am passionate about software development, computer-science and opensource development. I look forward on continuing discovering new technologies and learn from every opportunity I get.
+slug: dhruv-patel
 title: "Dhruv Patel"
 url: /community/members/dhruv-patel/
 ---

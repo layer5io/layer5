@@ -27,11 +27,12 @@ featureList: [
   "Integrates with Kubernetes RBAC"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages security roles and permissions"
 howItWorksDetails: "Simplified RBAC management and enhanced security in Kubernetes"
+slug: security-role-perm-operator-svc
 url: /cloud-native-management/meshery/integrations/security-role-perm-operator-svc/
 ---
 

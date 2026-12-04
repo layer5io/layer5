@@ -1,7 +1,7 @@
 ---
 name: Daniel Kiptoon
 position: Contributor
-image_path: daniel-kiptoon.jpg
+image_path: ./daniel-kiptoon.jpg
 github: kiptoonkipkurui
 twitter: danchi101
 linkedin: daniel-kipkurui-kiptoon-56b8a1177
@@ -14,6 +14,7 @@ blurb: Distributed and Parallel
 status: Inactive
 emeritus: no
 community_manager: no
+slug: daniel-kiptoon
 title: "Daniel Kiptoon"
 url: /community/members/daniel-kiptoon/
 ---

@@ -153,11 +153,12 @@ featureList: [
   "Supports Kubernetes and other platforms"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates ChaosBlade experiments"
 howItWorksDetails: "Improves system resilience and fault tolerance through chaos testing"
+slug: chaos-mesh
 url: /cloud-native-management/meshery/integrations/chaos-mesh/
 ---
 

@@ -111,11 +111,12 @@ featureList: [
   "Multi-cluster networking"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Hybridnet configurations"
 howItWorksDetails: "Streamlined network management and flexibility in Kubernetes"
+slug: hybridnet
 url: /cloud-native-management/meshery/integrations/hybridnet/
 ---
 

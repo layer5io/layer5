@@ -1,7 +1,7 @@
 ---
 name: Xin Huang
 position: Adopter, Intel
-image_path: xin-huang.jpeg
+image_path: ./xin-huang.jpeg
 github: gyohuangxin
 twitter: gyohuang
 linkedin: xin-huang-2a477814a
@@ -14,6 +14,7 @@ badges:
  - nighthawk
  - meshery
 maintainer: no
+slug: xin-huang
 title: "Xin Huang"
 url: /community/members/xin-huang/
 ---

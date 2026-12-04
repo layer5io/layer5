@@ -4,4 +4,7 @@ title: "use-cases"
 build:
   render: never
   list: always
+slug: use-cases
 ---
+
+

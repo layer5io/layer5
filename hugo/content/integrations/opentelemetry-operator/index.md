@@ -21,11 +21,12 @@ featureList: [
   "Integrates with Kubernetes resources"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages OpenTelemetry"
 howItWorksDetails: "Streamlined observability setup and management in Kubernetes"
+slug: opentelemetry-operator
 url: /cloud-native-management/meshery/integrations/opentelemetry-operator/
 ---
 

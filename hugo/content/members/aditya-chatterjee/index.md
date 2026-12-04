@@ -1,7 +1,7 @@
 ---
 name: Aditya Chatterjee
 position: Maintainer, MeshMate
-image_path: aditya-chatterjee.webp
+image_path: ./aditya-chatterjee.webp
 github: warunicorn19
 linkedin: aditya-chatterjee-737729159
 layer5 : 3205bedc-b7e7-488c-b539-716ec5223a00
@@ -15,6 +15,7 @@ status: Inactive
 meshmate: yes
 emeritus: yes
 maintainer: yes
+slug: aditya-chatterjee
 title: "Aditya Chatterjee"
 url: /community/members/aditya-chatterjee/
 ---

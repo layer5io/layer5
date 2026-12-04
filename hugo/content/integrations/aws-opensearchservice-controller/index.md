@@ -39,11 +39,12 @@ featureList: [
   "Integrates with other AWS services"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages OpenSearch"
 howItWorksDetails: "Simplified OpenSearch management and integration with AWS"
+slug: aws-opensearchservice-controller
 url: /cloud-native-management/meshery/integrations/aws-opensearch-service/
 ---
 

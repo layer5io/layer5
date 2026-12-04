@@ -1,7 +1,7 @@
 ---
 name: Ekene Leonard Nwobodo 
 position: Contributor, MeshMate
-image_path: ekene-leonard.webp
+image_path: ./ekene-leonard.webp
 github: kayceedev
 twitter: coderholic_
 linkedin: nwobodoekene
@@ -13,6 +13,7 @@ badges:
 status: Inactive
 meshmate: yes
 emeritus: yes
+slug: ekene-leonard
 title: "Ekene Leonard Nwobodo"
 url: /community/members/ekene-leonard-nwobodo/
 ---

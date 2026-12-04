@@ -15,11 +15,12 @@ featureList: [
   "Enhances container security"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Inclavare Containers"
 howItWorksDetails: "Confidential computing for sensitive applications in Kubernetes"
+slug: inclavare-containers
 url: /cloud-native-management/meshery/integrations/inclavare-containers/
 ---
 

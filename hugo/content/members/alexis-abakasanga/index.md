@@ -1,7 +1,7 @@
 ---
 name: Alexis Abakasanga
 position: Contributor
-image_path: alexis-abakasanga.jpeg
+image_path: ./alexis-abakasanga.jpeg
 github: alexisdsgns
 twitter: sanchezways
 linkedin: alexisabakasanga
@@ -12,6 +12,7 @@ bio: I am a Product Designer using Figma to create clean and usable designs back
 status: Inactive
 badges:
  - ui-ux 
+slug: alexis-abakasanga
 title: "Alexis Abakasanga"
 url: /community/members/alexis-abakasanga/
 ---

@@ -69,11 +69,12 @@ featureList: [
   "Enhances security and reliability"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages NGINX Service Mesh"
 howItWorksDetails: "Streamlined service mesh management with enhanced features in Kubernetes"
+slug: nginx-service-mesh
 url: /cloud-native-management/meshery/integrations/nginx-service-mesh/
 ---
 

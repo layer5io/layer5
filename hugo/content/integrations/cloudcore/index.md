@@ -63,11 +63,12 @@ featureList: [
   "Integrates with various cloud providers"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates CloudCore"
 howItWorksDetails: "Accelerated cloud-native application development"
+slug: cloudcore
 url: /cloud-native-management/meshery/integrations/cloudcore/
 ---
 

@@ -1,12 +1,13 @@
 ---
 title: "OSCON 2020"
 abstract: "Using Service Meshes Workshop - OSCON 2020"
-thumbnail: "oscon.webp"
+thumbnail: oscon.webp
 eurl: https://conferences.oreilly.com/oscon/oscon-or
 date: 2020-07-14 12:15:05 +0000
 slack: http://slack.layer5.io
 #rurl: https://docs.google.com/spreadsheets/d/10IvvNBiRUimFy2IDpLGzGwuiiVl3vFstN7Bx8fJDB0c/edit?usp=sharing
 status: "delivered"
+slug: 2020_07_14-oscon
 build:
   render: never
   publishResources: false

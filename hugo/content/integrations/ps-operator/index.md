@@ -33,11 +33,12 @@ featureList: [
   "Provides high availability and failover"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages PXC"
 howItWorksDetails: "Streamlined PXC management within Kubernetes"
+slug: ps-operator
 url: /cloud-native-management/meshery/integrations/percona-operator-for-mysql/
 ---
 

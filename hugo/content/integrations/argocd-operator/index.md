@@ -45,11 +45,12 @@ featureList: [
   "Application deployment and lifecycle management can be automated, auditable, and easy to understand."
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages Argo CD"
 howItWorksDetails: "Simplified Argo CD management within Kubernetes"
+slug: argocd-operator
 url: /cloud-native-management/meshery/integrations/argo-cd-operator/
 ---
 

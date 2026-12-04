@@ -21,11 +21,12 @@ featureList: [
   "Role-based access control (RBAC)"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with Identity Manager"
 howItWorksDetails: "Centralized identity and access management for Kubernetes clusters"
+slug: identity-manager
 url: /cloud-native-management/meshery/integrations/identity-manager/
 ---
 

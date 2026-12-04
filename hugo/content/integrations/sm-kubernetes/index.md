@@ -15,11 +15,12 @@ featureList: [
   "Synchronizes Bitwarden secrets into Kubernetes secrets."
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Streamlined Bitwarden secrets management in Kubernetes"
 howItWorksDetails: "The sm-operator uses a controller to synchronize Bitwarden secrets into Kubernetes secrets. "
+slug: sm-kubernetes
 url: /cloud-native-management/meshery/integrations/bitwarden/
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: Nikhil Ladha
 position: Maintainer, MeshMate
-image_path: nikhil-ladha.webp
+image_path: ./nikhil-ladha.webp
 github: Nikhil-Ladha
 twitter: NikhilLadha3
 linkedin: nikhil-ladha
@@ -18,6 +18,7 @@ meshmate: yes
 maintainer: yes
 blurb: Mesh Head
 status: Active
+slug: nikhil-ladha
 title: "Nikhil Ladha"
 url: /community/members/nikhil-ladha/
 ---

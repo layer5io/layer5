@@ -3,11 +3,12 @@ title: "Contributing Training Series: Meshery Models"
 technology: "All cloud native tech"
 trainer: "Aabid Sofi"
 profile: "https://layer5.io/community/members/aabid-sofi"
-thumbnail: "meshery_models.webp"
+thumbnail: meshery_models.webp
 video: https://www.youtube.com/watch?v=K2gmdIlGXNo
 slack: http://slack.layer5.io
 date: 2025-07-19 02:08:05 +0000
 status: "delivered"
+slug: 2025_07_19_meshery_models
 url: /learn/workshops/contributing-training-series-meshery-models/
 ---
 
@@ -38,6 +39,6 @@ You will learn to:
 <br />
 <h4 style="margin-bottom: 1.25rem">Workshop Recording</h4>
 
-<iframe width="50%" src="https://www.youtube.com/embed/K2gmdIlGXNo" loading="lazy" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowFullScreen></iframe>
+<iframe width="50%" src="https://www.youtube.com/embed/K2gmdIlGXNo" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowFullScreen="true"></iframe>
 <br />
 <br />

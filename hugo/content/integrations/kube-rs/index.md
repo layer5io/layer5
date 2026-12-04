@@ -21,11 +21,12 @@ featureList: [
   "Offers type-safe and idiomatic Rust APIs"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates kube-rs client library"
 howItWorksDetails: "Streamlined development of Kubernetes tools in Rust"
+slug: kube-rs
 url: /cloud-native-management/meshery/integrations/kube-rs/
 ---
 

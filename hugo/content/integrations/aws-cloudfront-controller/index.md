@@ -81,11 +81,12 @@ featureList: [
   "Provides security features like DDoS protection"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with CloudFront"
 howItWorksDetails: "Improved content delivery and security for Kubernetes applications"
+slug: aws-cloudfront-controller
 url: /cloud-native-management/meshery/integrations/aws-cloudfront/
 ---
 

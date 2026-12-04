@@ -1,12 +1,13 @@
-{{- /*
-  {{< callout type="tip" title="No cluster required" >}}Markdown body{{< /callout >}} — replaces <Callout> (src/reusecore/Callout).
-  type: note (default) | tip | warning | caution | important. title defaults to the type's label.
-*/ -}}
-{{- $types := dict "note" (slice "Note" "ℹ") "tip" (slice "Tip" "💡") "warning" (slice "Warning" "⚠") "caution" (slice "Caution" "⚠") "important" (slice "Important" "❗") -}}
-{{- $type := .Get "type" | default "note" -}}
-{{- if not (index $types $type) }}{{ warnf "callout: unknown type %q on %s; using note" $type .Position }}{{ $type = "note" }}{{ end -}}
-{{- $cfg := index $types $type -}}
-<aside class="l5-callout l5-callout--{{ $type }}">
-  <div class="l5-callout__header"><span class="l5-callout__icon" aria-hidden="true">{{ index $cfg 1 }}</span><span class="l5-callout__title">{{ .Get "title" | default (index $cfg 0) }}</span></div>
-  <div class="l5-callout__body">{{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}</div>
+{{- /* {{< callout type="note|tip" title="…" >}}body{{< /callout >}} */ -}}
+{{- $rawType := .Get "type" | default "note" | lower -}}
+{{- if not (in (slice "note" "tip") $rawType) -}}
+  {{- warnf "callout shortcode on %s: unknown type %q, expected \"note\" or \"tip\" (defaulting to note)" .Page.Path $rawType -}}
+{{- end -}}
+{{- $type := cond (eq $rawType "tip") "tip" "note" -}}
+{{- $title := .Get "title" | default "" -}}
+<aside class="callout callout--{{ $type }}" role="note">
+  {{- with $title }}
+  <p class="callout__title">{{ . }}</p>
+  {{- end }}
+  <div class="callout__body">{{ .Inner | markdownify }}</div>
 </aside>

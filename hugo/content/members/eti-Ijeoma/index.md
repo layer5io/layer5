@@ -1,7 +1,7 @@
 ---
 name: Eti Ijeoma
 position: Contributor
-image_path: eti-ijeoma.jpg
+image_path: ./eti-ijeoma.jpg
 github: Aijeyomah
 twitter: EtiIjeoma
 linkedin: ijeoma-eti
@@ -10,6 +10,7 @@ bio: I’m a Software Engineer, who loves contributing to open source projects a
 badges: 
   - meshery
 status: Active
+slug: eti-Ijeoma
 title: "Eti Ijeoma"
 url: /community/members/eti-ijeoma/
 ---

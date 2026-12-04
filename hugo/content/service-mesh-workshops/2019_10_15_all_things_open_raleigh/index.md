@@ -1,7 +1,7 @@
 ---
 title: "All Things Open 2019"
 abstract: "Using Service Meshes Workshop - All Things Open 2019"
-thumbnail_svg: "allthingsopen-raleigh.svg"
+thumbnail_svg: allthingsopen-raleigh.svg
 eurl: https://2019.allthingsopen.org/talk/using-service-meshes-workshop-extended-session/
 labs: https://github.com/layer5io/istio-service-mesh-workshop
 slides: https://calcotestudios.com/talks/decks/slides-all-things-open-2019-using-service-meshes-workshop.html
@@ -9,6 +9,7 @@ slack: http://slack.layer5.io
 #rurl: https://docs.google.com/spreadsheets/d/10IvvNBiRUimFy2IDpLGzGwuiiVl3vFstN7Bx8fJDB0c/edit?usp=sharing
 date: 2019-10-15 12:15:05 +0000
 status: "delivered"
+slug: 2019_10_15_all_things_open_raleigh
 build:
   render: never
   publishResources: false

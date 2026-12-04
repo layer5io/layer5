@@ -1,5 +1,6 @@
 ---
 title: "Working with Meshery and NSM"
+slug: working_with_meshery_and_nsm
 url: /learn/kanvas-labs/working-with-meshery-and-nsm/
 ---
 

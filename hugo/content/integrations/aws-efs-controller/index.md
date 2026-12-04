@@ -51,11 +51,12 @@ featureList: [
   "Highly available and durable"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates EFS storage"
 howItWorksDetails: "Provides scalable and reliable file storage for Kubernetes applications"
+slug: aws-efs-controller
 url: /cloud-native-management/meshery/integrations/aws-elastic-file-system/
 ---
 

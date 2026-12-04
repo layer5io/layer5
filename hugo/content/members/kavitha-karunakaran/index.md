@@ -1,7 +1,7 @@
 ---
 name: Kavitha Karunakaran
 position: Contributor
-image_path: kavitha-karunakaran.webp
+image_path: ./kavitha-karunakaran.webp
 github: matrixkavi
 twitter: ""
 linkedin: kavitha-karunakaran-9aa20829
@@ -11,6 +11,7 @@ bio: "Software engineer with 15+ years of experience designing resilient, high-s
 status: Active
 badges:
  - community
+slug: kavitha-karunakaran
 title: "Kavitha Karunakaran"
 url: /community/members/kavitha-karunakaran/
 ---

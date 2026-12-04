@@ -1,7 +1,7 @@
 ---
 name: Ashish Tiwari
 position: Maintainer
-image_path: ashish-tiwari.webp
+image_path: ./ashish-tiwari.webp
 github: revolyssup
 linkedin: at1511
 layer5: a85c882a-0e92-411a-abb2-2e4b58426a9c
@@ -13,6 +13,7 @@ badges:
 maintainer: yes
 blurb: Mesh Head
 status: Inactive
+slug: ashish-tiwari
 title: "Ashish Tiwari"
 url: /community/members/ashish-tiwari/
 ---

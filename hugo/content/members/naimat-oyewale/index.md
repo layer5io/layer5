@@ -1,7 +1,7 @@
 ---
 name: Naimat Oyewale
 position: Contributor
-image_path: naimat-oyewale.jpeg
+image_path: ./naimat-oyewale.jpeg
 github: Naimaoye
 twitter: Naimatoyewale
 linkedin: naimot-oyewale-828a88154
@@ -11,6 +11,7 @@ web applications. In the last two years, I have focused on API development, USSD
 with various technologies."
 status: Active
 maintainer: no
+slug: naimat-oyewale
 title: "Naimat Oyewale"
 url: /community/members/naimat-oyewale/
 ---

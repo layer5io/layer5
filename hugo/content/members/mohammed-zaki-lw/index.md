@@ -1,7 +1,7 @@
 ---
 name: Mohammed Zaki
 position: Contributor
-image_path: zakisk.webp
+image_path: ./zakisk.webp
 github: zakisk
 twitter: dev_zaki
 linkedin: mohammed-zaki-shaikh-907242125
@@ -11,6 +11,7 @@ bio: Enthusiastic Golang developer passionate about cloud-native solutions, skil
 badges: 
   - meshery
 status: Inactive
+slug: mohammed-zaki-lw
 title: "Mohammed Zaki"
 url: /community/members/mohammed-zaki/
 ---

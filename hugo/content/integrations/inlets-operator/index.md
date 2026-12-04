@@ -21,11 +21,12 @@ featureList: [
   "Simplifies remote access to Kubernetes services"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages inlets tunnels"
 howItWorksDetails: "Easy and secure remote access to Kubernetes services"
+slug: inlets-operator
 url: /cloud-native-management/meshery/integrations/inlets-operator/
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: Senali Dilumika
 position: Contributor
-image_path: senali-dilumika.jpeg
+image_path: ./senali-dilumika.jpeg
 github: senali-d
 twitter: senali_d
 linkedin: senali-d
@@ -13,6 +13,7 @@ badges:
   - kanvas
   - meshery-catalog
 status: Inactive
+slug: senali-dilumika
 title: "Senali Dilumika"
 url: /community/members/senali-dilumika/
 ---

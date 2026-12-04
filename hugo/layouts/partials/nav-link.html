@@ -1,0 +1,17 @@
+{{- /*
+  nav-link: one header navigation link.
+  Context: dict "item" (an entry from data/nav.yaml) "origin" (nav.legacy_origin) "page" (current page) "class" (optional).
+  - external: true -> absolute URL on another site, opens in a new tab.
+  - local: true    -> built by this site; relURL keeps it correct under any baseURL subpath.
+  - otherwise      -> not migrated yet; points at the legacy origin until `local: true` is set in data/nav.yaml.
+*/ -}}
+{{- $item := .item -}}
+{{- $href := "" -}}
+{{- if $item.external -}}
+  {{- $href = $item.path -}}
+{{- else if $item.local -}}
+  {{- $href = strings.TrimPrefix "/" $item.path | relURL -}}
+{{- else -}}
+  {{- $href = printf "%s%s" (strings.TrimSuffix "/" .origin) $item.path -}}
+{{- end -}}
+<a{{ with .class }} class="{{ . }}"{{ end }} href="{{ $href }}"{{ if $item.external }} target="_blank" rel="noopener noreferrer"{{ end }}{{ if and $item.local (eq $href .page.RelPermalink) }} aria-current="page"{{ end }}>{{ $item.name }}{{ if $item.external }}<span class="sr-only"> (opens in a new tab)</span>{{ end }}</a>

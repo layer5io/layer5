@@ -1,7 +1,7 @@
 ---
 name: Jerens Lensun
 position: Software Engineer
-image_path: JerensProfilePic.jpg
+image_path: ./JerensProfilePic.jpg
 github: jerensl
 twitter: jerensl22
 linkedin: jerensl
@@ -12,6 +12,7 @@ bio: |
   Feel free to connect with me on various social platforms like LinkedIn, Twitter, and Instagram."
 blurb: "Bring impact through code."
 status: Active
+slug: jeres-lensun
 title: "Jerens Lensun"
 url: /community/members/jerens-lensun/
 ---

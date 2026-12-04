@@ -1,7 +1,7 @@
 ---
 name: Yash Sharma
 position: Maintainer
-image_path: yash-sharma.webp
+image_path: ./yash-sharma.webp
 github: Yashsharma1911
 twitter: yashsharma_f
 linkedin: yash-sharma-4276b61b5
@@ -15,6 +15,7 @@ badges:
 status: Active
 meshmate: yes
 maintainer: yes
+slug: yash-sharma
 title: "Yash Sharma"
 url: /community/members/yash-sharma/
 ---

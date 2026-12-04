@@ -117,11 +117,12 @@ featureList: [
   "Quickly search, filter, and analyze your logs for troubleshooting and open-ended exploration of your data."
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with Kubernetes resources"
 howItWorksDetails: "Deploys and manages Datadog agents"
+slug: datadog-operator
 url: /cloud-native-management/meshery/integrations/datadog-operator/
 ---
 

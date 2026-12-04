@@ -33,11 +33,12 @@ featureList: [
   "Simplifies certificate distribution"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages certificates with cert-manager"
 howItWorksDetails: "Streamlined certificate management and enhanced security in Kubernetes"
+slug: cert-manager-csi-driver-cacerts
 url: /cloud-native-management/meshery/integrations/cert-manager-ca-certificates-csi-driver/
 ---
 

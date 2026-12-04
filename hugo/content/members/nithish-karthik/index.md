@@ -1,7 +1,7 @@
 ---
 name: Nithish Karthik
 position: Meshery UI, Maintainer
-image_path: nithish-karthik.webp
+image_path: ./nithish-karthik.webp
 github: sudo-NithishKarthik
 twitter: NithishKarthi11
 linkedin: nithish-karthik-5389b920a
@@ -12,6 +12,7 @@ status: Inactive
 badges:
   - meshery
 maintainer: yes
+slug: nithish-karthik
 title: "Nithish Karthik"
 url: /community/members/nithish-karthik/
 ---

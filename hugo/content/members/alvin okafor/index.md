@@ -1,7 +1,7 @@
 ---
 name: Alvin Okafor
 position: Contributor
-image_path: alvin-okafor.jpeg
+image_path: ./alvin-okafor.jpeg
 github: alvinokafor 
 twitter: retrosearth
 linkedin: alvin-okafor-05a4a91a1
@@ -11,6 +11,7 @@ blurb: Mesh Head
 status: Inactive
 badges:
  - ui-ux 
+slug: alvin okafor
 title: "Alvin Okafor"
 url: /community/members/alvin-okafor/
 ---

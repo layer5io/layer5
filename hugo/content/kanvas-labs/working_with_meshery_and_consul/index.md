@@ -1,5 +1,6 @@
 ---
 title: "Working with Meshery and Consul"
+slug: working_with_meshery_and_consul
 url: /learn/kanvas-labs/working-with-meshery-and-consul/
 ---
 

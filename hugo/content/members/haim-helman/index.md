@@ -1,7 +1,7 @@
 ---
 name: Haim Helman
 position: Maintainer - Octarine Adapter
-image_path: haim-helman.webp
+image_path: ./haim-helman.webp
 github: thehh1974
 twitter: thehh1974
 linkedin: haimhelman
@@ -11,6 +11,7 @@ bio: "Haim was the CTO and co-founder of Octarine, now part of the Security BU i
 blurb: Mesh Head
 status: Inactive
 maintainer: yes
+slug: haim-helman
 title: "Haim Helman"
 url: /community/members/haim-helman/
 ---

@@ -33,11 +33,12 @@ featureList: [
   "Extensible with custom configurations"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Configures HAProxy Ingress"
 howItWorksDetails: "Scalable and reliable ingress management with HAProxy in Kubernetes"
+slug: kubernetes-ingress
 url: /cloud-native-management/meshery/integrations/haproxy-kubernetes-ingress/
 ---
 

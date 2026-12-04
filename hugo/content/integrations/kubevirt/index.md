@@ -21,11 +21,12 @@ featureList: [
   "Supports various guest OSs and VM images"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages KubeVirt virtual machines"
 howItWorksDetails: "Unified management of VMs and containers in Kubernetes"
+slug: kubevirt
 url: /cloud-native-management/meshery/integrations/kubevirt/
 ---
 

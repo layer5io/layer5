@@ -21,11 +21,12 @@ featureList: [
   "Large-scale data processing"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with Vald"
 howItWorksDetails: "Enhanced search capabilities within Kubernetes"
+slug: vald
 url: /cloud-native-management/meshery/integrations/vald/
 ---
 

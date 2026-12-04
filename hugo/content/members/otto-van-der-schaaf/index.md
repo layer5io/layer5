@@ -1,7 +1,7 @@
 ---
 name: Otto Van Der Schaaf
 position: Contributor, Maintainer
-image_path: otto-van-der-schaaf.webp
+image_path: ./otto-van-der-schaaf.webp
 github: oschaaf
 twitter: oschaaf
 linkedin: oschaaf
@@ -11,6 +11,7 @@ badges:
   - smp
 status: Active
 maintainer: yes
+slug: otto-van-der-schaaf
 title: "Otto Van Der Schaaf"
 url: /community/members/otto-van-der-schaaf/
 ---

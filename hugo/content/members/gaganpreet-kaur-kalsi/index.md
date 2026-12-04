@@ -1,7 +1,7 @@
 ---
 name: Gaganpreet Kaur Kalsi
 position: Contributor
-image_path: gaganpreetkaurkalsi.webp
+image_path: ./gaganpreetkaurkalsi.webp
 github: GaganpreetKaurKalsi
 twitter: GaganpreetKalsi
 linkedin: gaganpreetkaurkalsi
@@ -13,6 +13,7 @@ badges:
   - landscape
   - docs
 status: Active
+slug: gaganpreet-kaur-kalsi
 title: "Gaganpreet Kaur Kalsi"
 url: /community/members/gaganpreet-kaur-kalsi/
 ---

@@ -39,11 +39,12 @@ featureList: [
   "Scalable distributed architecture"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates ClickHouse"
 howItWorksDetails: "High-performance analytics database for Kubernetes data"
+slug: clickhouse
 url: /cloud-native-management/meshery/integrations/clickhouse/
 ---
 

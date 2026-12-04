@@ -1,7 +1,7 @@
 ---
 name: Victoria Nduka
 position: Contributor
-image_path: victoria.webp
+image_path: ./victoria.webp
 github: nwanduka
 twitter: nwa_nduka
 linkedin: victorianduka
@@ -11,6 +11,7 @@ bio: "I’m an evolving creative. I go where my interests lead me: engineering, 
 badges:
     - ui-ux
 status: Inactive
+slug: victoria-nduka
 title: "Victoria Nduka"
 url: /community/members/victoria-nduka/
 ---

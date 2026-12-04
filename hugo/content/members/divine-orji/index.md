@@ -1,7 +1,7 @@
 ---
 name: Divine Orji
 position: Contributor
-image_path: divine-orji.webp
+image_path: ./divine-orji.webp
 github: DivineOrji
 twitter: Dhee_graphics
 linkedin: divine-orji-b99b00170
@@ -12,6 +12,7 @@ bio:
 status: Inactive
 badges:
  - ui-ux 
+slug: divine-orji
 title: "Divine Orji"
 url: /community/members/divine-orji/
 ---

@@ -15,11 +15,12 @@ featureList: [
   "Extensible with modules"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates NGINX"
 howItWorksDetails: "Powerful and flexible web serving and load balancing in Kubernetes"
+slug: nginx
 url: /cloud-native-management/meshery/integrations/nginx/
 ---
 

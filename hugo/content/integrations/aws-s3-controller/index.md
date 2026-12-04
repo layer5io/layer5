@@ -39,11 +39,12 @@ featureList: [
   "Integrates with various AWS services"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates S3 storage"
 howItWorksDetails: "Provides scalable and reliable storage for Kubernetes applications"
+slug: aws-s3-controller
 url: /cloud-native-management/meshery/integrations/aws-simple-storage-service-s3/
 ---
 

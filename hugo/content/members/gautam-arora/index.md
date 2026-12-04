@@ -1,7 +1,7 @@
 ---
 name: Gautam Arora
 position: Contributor
-image_path: gautam-arora.webp
+image_path: ./gautam-arora.webp
 github: Gautam-Arora24
 twitter: Gautamarora24
 layer5: 5ae29fe3-748b-4d34-b4d9-dfe0e40de4a3
@@ -14,6 +14,7 @@ badges:
  - landscape
 blurb: Mesh Head
 status: Inactive
+slug: gautam-arora
 title: "Gautam Arora"
 url: /community/members/gautam-arora/
 ---

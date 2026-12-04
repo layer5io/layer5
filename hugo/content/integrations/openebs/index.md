@@ -231,11 +231,12 @@ featureList: [
   "Supports various storage backends"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates OpenEBS storage"
 howItWorksDetails: "Simplified and scalable storage management in Kubernetes"
+slug: openebs
 url: /cloud-native-management/meshery/integrations/openebs/
 ---
 

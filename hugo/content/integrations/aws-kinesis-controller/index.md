@@ -39,11 +39,12 @@ featureList: [
   "Integrates with various AWS services"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with Kinesis Data Streams"
 howItWorksDetails: "Real-time data processing and analytics in AWS"
+slug: aws-kinesis-controller
 url: /cloud-native-management/meshery/integrations/aws-kinesis/
 ---
 

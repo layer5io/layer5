@@ -15,11 +15,12 @@ featureList: [
   "Integrates with various security tools"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with AIGIS UK"
 howItWorksDetails: "Enhanced data security and compliance in Kubernetes"
+slug: aigisuk
 url: /cloud-native-management/meshery/integrations/aigis-uk/
 ---
 

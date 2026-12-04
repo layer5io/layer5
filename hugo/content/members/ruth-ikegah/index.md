@@ -1,7 +1,7 @@
 ---
 name: Ruth Ikegah
 position: Contributor, MeshMate
-image_path: ruth-ikegah.jpeg
+image_path: ./ruth-ikegah.jpeg
 github: Ruth-ikegah
 twitter: ikegahruth
 location: Port Harcourt, Nigeria
@@ -14,6 +14,7 @@ meshmate: yes
 blurb: Mesh Head
 status: Inactive
 emeritus: yes
+slug: ruth-ikegah
 title: "Ruth Ikegah"
 url: /community/members/ruth-ikegah/
 ---

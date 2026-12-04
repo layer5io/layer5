@@ -87,11 +87,12 @@ featureList: [
   "Provides authentication and authorization"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with API Gateway"
 howItWorksDetails: "Simplified API management and governance in AWS"
+slug: aws-apigatewayv2-controller
 url: /cloud-native-management/meshery/integrations/aws-api-gateway-v2/
 ---
 

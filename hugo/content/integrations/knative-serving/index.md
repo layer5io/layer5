@@ -81,11 +81,12 @@ featureList: [
   "Supports various traffic patterns"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages Knative Serving"
 howItWorksDetails: "Simplified serverless application deployment and scaling in Kubernetes"
+slug: knative-serving
 url: /cloud-native-management/meshery/integrations/knative-serving/
 ---
 

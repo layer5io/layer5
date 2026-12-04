@@ -1,7 +1,7 @@
 ---
 name: Adithya Krishna
 position: Contributor
-image_path: adithya-krishna.webp
+image_path: ./adithya-krishna.webp
 github: adithyaakrishna
 twitter: adii_kris
 linkedin: adiiikris
@@ -12,6 +12,7 @@ badges:
   - landscape
 blurb: Mesh Head
 status: Inactive
+slug: adithya-krishna
 title: "Adithya Krishna"
 url: /community/members/adithya-krishna/
 ---

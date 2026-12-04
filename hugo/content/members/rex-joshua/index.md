@@ -1,7 +1,7 @@
 ---
 name: Rex Joshua Ibegbu
 position: Contributor
-image_path: rex.webp
+image_path: ./rex.webp
 github: Rexford74
 twitter: rexford__
 linkedin: rex-joshua-designer
@@ -11,6 +11,7 @@ bio: I am a digital product designer passionate about the interaction between hu
 badges:
  - ui-ux
 status : Inactive
+slug: rex-joshua
 title: "Rex Joshua Ibegbu"
 url: /community/members/rex-joshua-ibegbu/
 ---

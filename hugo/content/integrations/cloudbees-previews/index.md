@@ -45,11 +45,12 @@ featureList: [
   "Integrates with GitOps workflows"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates CloudBees Previews"
 howItWorksDetails: "Streamlined preview environment management for Kubernetes applications"
+slug: cloudbees-previews
 url: /cloud-native-management/meshery/integrations/cloudbees-previews/
 ---
 

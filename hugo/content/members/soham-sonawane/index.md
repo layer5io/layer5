@@ -1,7 +1,7 @@
 ---
 name: Soham Sonawane
 position: Contributor
-image_path: soham-sonawane.webp
+image_path: ./soham-sonawane.webp
 github: killbotXD
 twitter: killbot_XD
 linkedin: soham-sonawane-66b606178
@@ -10,6 +10,7 @@ location: Pune, India
 bio: An Otaku who is also a developer ;) , loves to design beautiful stuff, is also an awesome photographer and can 
      debug 99.9% of the bugs out there.
 status: Inactive
+slug: soham-sonawane
 title: "Soham Sonawane"
 url: /community/members/soham-sonawane/
 ---

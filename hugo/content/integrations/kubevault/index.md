@@ -201,11 +201,12 @@ featureList: [
   "Simplifies secret management in Kubernetes"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates KubeVault deployments"
 howItWorksDetails: "Streamlined and secure Vault management within Kubernetes"
+slug: kubevault
 url: /cloud-native-management/meshery/integrations/kubevault/
 ---
 

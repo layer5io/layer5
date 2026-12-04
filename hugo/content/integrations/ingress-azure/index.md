@@ -27,11 +27,12 @@ featureList: [
   "Integration with Azure services"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages Ingress Azure configuration"
 howItWorksDetails: "Simplified ingress management for Kubernetes on Azure"
+slug: ingress-azure
 url: /cloud-native-management/meshery/integrations/ingress-azure/
 ---
 

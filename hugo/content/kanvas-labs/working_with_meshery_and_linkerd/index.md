@@ -1,5 +1,6 @@
 ---
 title: "Working with Meshery and Linkerd"
+slug: working_with_meshery_and_linkerd
 url: /learn/kanvas-labs/working-with-meshery-and-linkerd/
 ---
 

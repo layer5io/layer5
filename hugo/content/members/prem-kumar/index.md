@@ -1,7 +1,7 @@
 ---
 name: Prem Kumar
 position: Contributor
-image_path: prem-kumar.webp
+image_path: ./prem-kumar.webp
 github: Modern-artist
 twitter: Modern_a_r_t
 linkedin: modernartist
@@ -11,6 +11,7 @@ bio: Hello, I'm Prem Kumar, a versatile UI/UX designer and full-stack web develo
 badges:
   - ui-ux
 status: Inactive
+slug: prem-kumar
 title: "Prem Kumar"
 url: /community/members/prem-kumar/
 ---

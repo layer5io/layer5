@@ -33,11 +33,12 @@ featureList: [
   "Provides a chaos hub with pre-defined experiments"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates chaos experiments"
 howItWorksDetails: "Enhanced resilience testing and validation of Kubernetes applications"
+slug: litmus-core
 url: /cloud-native-management/meshery/integrations/litmus-chaos/
 ---
 

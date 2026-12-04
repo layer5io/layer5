@@ -21,11 +21,12 @@ featureList: [
   "Provides backup and restore functionality"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages PostgreSQL"
 howItWorksDetails: "Simplified PostgreSQL management within Kubernetes"
+slug: postgres-controller
 url: /cloud-native-management/meshery/integrations/postgres-controller/
 ---
 

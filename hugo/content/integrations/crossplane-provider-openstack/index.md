@@ -567,11 +567,12 @@ featureList: [
   "Integrates with Kubernetes ecosystem"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages OpenStack resources with Crossplane"
 howItWorksDetails: "Unified management of OpenStack and Kubernetes resources"
+slug: crossplane-provider-openstack
 url: /cloud-native-management/meshery/integrations/openstack-crossplane/
 ---
 

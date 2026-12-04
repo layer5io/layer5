@@ -21,11 +21,12 @@ featureList: [
   "Integrates with various EDP components"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages EDP components"
 howItWorksDetails: "Simplified management and orchestration of EDP components in Kubernetes"
+slug: edp-component-operator
 url: /cloud-native-management/meshery/integrations/edp-component-operator/
 ---
 

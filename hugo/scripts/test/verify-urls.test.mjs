@@ -1,14 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { compare, norm } from '../verify-urls.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { compare, norm, isAliasStub, scanPublic, collectionOf, perCollection, readAllowList } from '../verify-urls.mjs';
 
 const xml = (...u) => `<urlset>${u.map((x) => `<url><loc>${x}</loc></url>`).join('')}</urlset>`;
 
 test('norm: strips origin/query, adds trailing slash, keeps file URLs', () => {
   assert.equal(norm('https://layer5.io/blog/a?x=1#y'), '/blog/a/');
   assert.equal(norm('/feed.xml'), '/feed.xml');
-  assert.equal(norm('/manifest.webmanifest'), '/manifest.webmanifest');
-  assert.equal(norm('/docs/v1.2'), '/docs/v1.2/');
+  assert.equal(norm('/site.webmanifest'), '/site.webmanifest');
+  assert.equal(norm('/blog/meshery-v0.7'), '/blog/meshery-v0.7/');
+  assert.equal(norm('/bad%E0%A4%A'), '/bad%E0%A4%A/');
+  assert.equal(collectionOf('/site.webmanifest'), 'files');
 });
 
 test('missing vs redirected vs added', () => {
@@ -27,64 +34,75 @@ test('ignore pattern skips matching URLs', () => {
   assert.equal(r.missing.length, 0);
 });
 
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { isAliasStub, lookup, parseAllow, allowedBy, verifyInventory, collectionOf } from '../verify-urls.mjs';
-
-const gatsbyStub = `<meta http-equiv="refresh" content="0; URL='/learn/service-mesh-books'" /><link rel="canonical" href="https://layer5.io/learn/service-mesh-books" />`;
-
-test('isAliasStub: Gatsby meta-redirect and Hugo alias stubs, not normal pages', () => {
-  assert.ok(isAliasStub(gatsbyStub));
-  assert.ok(isAliasStub('<!doctype html><html><head><meta http-equiv=refresh content="0; url=/a/"></head></html>'));
-  assert.ok(isAliasStub("<META HTTP-EQUIV='Refresh' CONTENT='0; URL=/a/'>"));
-  assert.ok(!isAliasStub('<!doctype html><html><head><meta charset="utf-8"><title>Refresh your browser</title></head></html>'));
+test('isAliasStub: Hugo alias (minified and not) and Gatsby meta redirect, not a normal page', () => {
+  assert.ok(isAliasStub('<!doctype html><html><head><meta charset=utf-8><meta http-equiv=refresh content="0; url=https://layer5.io/a/"></head></html>'));
+  assert.ok(isAliasStub('<meta http-equiv="refresh" content="0; url=https://layer5.io/a/">'));
+  assert.ok(isAliasStub(`<meta http-equiv="refresh" content="0; URL='/learn/service-mesh-books'" />`));
+  assert.ok(!isAliasStub('<html><head><meta charset="utf-8"><title>Blog</title></head><body>refresh</body></html>'));
 });
 
-test('lookup: page, alias stub, file URL and missing in a built dir', () => {
+test('scanPublic: pages, alias stubs and file URLs in a built site', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'verify-urls-'));
-  const put = (rel, body) => { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), body); };
-  put('index.html', '<html><body>home</body></html>');
-  put('company/about/index.html', '<html><body>about</body></html>');
-  put('books/index.html', gatsbyStub);
-  put('blog/feed.xml', '<rss/>');
-  assert.equal(lookup(dir, '/'), 'page');
-  assert.equal(lookup(dir, '/company/about/'), 'page');
-  assert.equal(lookup(dir, '/books/'), 'alias');
-  assert.equal(lookup(dir, '/blog/feed.xml'), 'page');
-  assert.equal(lookup(dir, '/company/'), null);
-  fs.rmSync(dir, { recursive: true, force: true });
+  const put = (p, s) => { fs.mkdirSync(path.dirname(path.join(dir, p)), { recursive: true }); fs.writeFileSync(path.join(dir, p), s); };
+  put('index.html', '<title>Home</title>');
+  put('blog/a/index.html', '<title>A</title>');
+  put('old/index.html', '<meta http-equiv=refresh content="0; url=/blog/a/">');
+  put('playground.html', '<meta http-equiv=refresh content="0; url=/">');
+  put('sitemap.xml', '<urlset></urlset>');
+  const { pages, aliases } = scanPublic(dir, ['/', '/blog/a/', '/old/', '/playground.html', '/sitemap.xml', '/lost/']);
+  assert.deepEqual([...pages].sort(), ['/', '/blog/a/', '/sitemap.xml']);
+  assert.deepEqual([...aliases].sort(), ['/old/', '/playground.html']);
+  fs.rmSync(dir, { recursive: true });
 });
 
-test('allow-list: exact paths and prefixes; catch-all is rejected', () => {
-  const allow = parseAllow('# comment\n/company/about\n/community/members/*   # P3 members\n\n');
-  assert.equal(allowedBy(allow, '/company/about/').raw, '/company/about');
-  assert.equal(allowedBy(allow, '/community/members/lee/').raw, '/community/members/*');
-  assert.equal(allowedBy(allow, '/company/brand/'), undefined);
-  assert.throws(() => parseAllow('/*\n'), /catch-all/);
+test('compare: inventory URLs pass as a page or an alias stub, not only via sitemap or _redirects', () => {
+  const r = compare({
+    oldUrls: ['/', '/blog/a', '/old/', '/lost/'],
+    pages: new Set(['/', '/blog/a/']),
+    aliases: new Set(['/old/']),
+  });
+  assert.deepEqual(r.present, ['/', '/blog/a/']);
+  assert.deepEqual(r.redirected, ['/old/']);
+  assert.deepEqual(r.missing, ['/lost/']);
 });
 
-test('verifyInventory: fails only on missing URLs outside the allow-list, reports stale entries', () => {
-  const urls = [
-    { url: '/', sources: ['sitemap'] },
-    { url: '/books/', sources: ['redirects.yaml'] },
-    { url: '/community/members/lee/', sources: ['sitemap'] },
-    { url: '/company/brand/', sources: ['sitemap'] },
-  ];
-  const has = (u) => ({ '/': 'page', '/books/': 'alias' })[u] || null;
-  const r = verifyInventory({ urls, has, allow: parseAllow('/community/members/*\n/company/about/\n') });
-  assert.deepEqual(r.missing, ['/company/brand/']);
-  assert.deepEqual(r.allowed, ['/community/members/lee/']);
-  assert.deepEqual(r.stale, ['/company/about/']);
-  assert.equal(r.groups.members.allowed, 1);
-  assert.equal(r.groups.redirects.alias, 1);
-  assert.equal(r.groups.pages.missing, 1);
+test('collectionOf: Phase 3 collections, with hand-written pages as the fallback', () => {
+  assert.equal(collectionOf('/blog/category/meshery/'), 'blog');
+  assert.equal(collectionOf('/company/news/x/'), 'news');
+  assert.equal(collectionOf('/community/members/lee-calcote/'), 'members');
+  assert.equal(collectionOf('/cloud-native-management/meshery/integrations/istio/'), 'integrations');
+  assert.equal(collectionOf('/careers/'), 'programs');
+  assert.equal(collectionOf('/mail/2026/lfx-2026.html'), 'files');
+  assert.equal(collectionOf('/company/about/'), 'pages');
 });
 
-test('collectionOf: longest prefix wins', () => {
-  assert.equal(collectionOf('/blog/tag/kanvas/'), 'blog-tags');
-  assert.equal(collectionOf('/blog/meshery/x/'), 'blog');
-  assert.equal(collectionOf('/cloud-native-management/meshery/integrations/aws/'), 'integrations');
-  assert.equal(collectionOf('/cloud-native-management/meshery/'), 'pages');
-  assert.equal(collectionOf('/books/', ['redirects.yaml']), 'redirects');
+test('perCollection: missing URLs fail only outside the allow-list', () => {
+  const r = { present: ['/blog/a/'], redirected: [], missing: ['/blog/b/', '/community/members/x/'] };
+  const rows = perCollection(r, readAllowList('# comment\nmembers\n'));
+  assert.deepEqual(rows.map((x) => [x.collection, x.urls, x.missing, x.fails]), [['blog', 2, 1, true], ['members', 1, 1, false]]);
+});
+
+test('CLI: --public reads the built sitemap for the Hugo URL count when --new is not given', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'verify-urls-'));
+  const put = (p, s) => { fs.mkdirSync(path.dirname(path.join(dir, p)), { recursive: true }); fs.writeFileSync(path.join(dir, p), s); };
+  put('public/index.html', '<title>Home</title>');
+  put('public/blog/a/index.html', '<title>A</title>');
+  put('public/sitemap.xml', xml('https://layer5.io/', 'https://layer5.io/blog/a/', 'https://layer5.io/new/'));
+  put('inventory.json', JSON.stringify({ urls: [{ url: '/' }, { url: '/blog/a/' }] }));
+  const script = fileURLToPath(new URL('../verify-urls.mjs', import.meta.url));
+  const out = execFileSync(process.execPath, [script, '--inventory', path.join(dir, 'inventory.json'), '--public', path.join(dir, 'public')], { encoding: 'utf8' });
+  assert.match(out, /Gatsby URLs: 2 {2}Hugo URLs: 3 {2}same-or-redirected: 2 {2}MISSING: 0 {2}new in Hugo: 1/);
+  fs.rmSync(dir, { recursive: true });
+});
+
+test('CLI: without a Hugo sitemap the Hugo counts say n/a instead of 0', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'verify-urls-'));
+  const put = (p, s) => { fs.mkdirSync(path.dirname(path.join(dir, p)), { recursive: true }); fs.writeFileSync(path.join(dir, p), s); };
+  put('public/index.html', '<title>Home</title>');
+  put('public/blog/a/index.html', '<title>A</title>');
+  put('inventory.json', JSON.stringify({ urls: [{ url: '/' }, { url: '/blog/a/' }] }));
+  const script = fileURLToPath(new URL('../verify-urls.mjs', import.meta.url));
+  const out = execFileSync(process.execPath, [script, '--inventory', path.join(dir, 'inventory.json'), '--public', path.join(dir, 'public')], { encoding: 'utf8' });
+  assert.match(out, /Gatsby URLs: 2 {2}Hugo URLs: n\/a {2}same-or-redirected: 2 {2}MISSING: 0 {2}new in Hugo: n\/a/);
+  fs.rmSync(dir, { recursive: true });
 });

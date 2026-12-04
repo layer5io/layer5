@@ -1,7 +1,7 @@
 ---
 name: Debopriya Bhattacharjee
 position: Contributor
-image_path: debopriya-bhattacharjee.webp
+image_path: ./debopriya-bhattacharjee.webp
 github: debo19
 twitter: debopriyabh19
 linkedin: debopriya-bhattacharjee-660861211
@@ -11,6 +11,7 @@ bio: I am a student at Bits Pilani-Hyderabad, passionate about learning and expl
 badges: 
     - community
 status: Inactive
+slug: debopriya-bhattacharjee
 title: "Debopriya Bhattacharjee"
 url: /community/members/debopriya-bhattacharjee/
 ---

@@ -1,7 +1,7 @@
 ---
 name: Rhoda Michael
 position: Contributor
-image_path: Rhoda-Michael.webp
+image_path: ./Rhoda-Michael.webp
 github: the-techgurl
 twitter: _RhodaMichael
 linkedin: rhodamichael
@@ -11,6 +11,7 @@ bio: " I'm Rhoda Michael, a User Experience Designer/Researcher based in Nigeria
 badges:
   - ui-ux
 status: Inactive
+slug: rhoda-michael
 title: "Rhoda Michael"
 url: /community/members/rhoda-michael/
 ---

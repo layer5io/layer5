@@ -1,7 +1,7 @@
 ---
 title: "O'Reilly Live Online Training"
 abstract: "Introduction to Istio - O'Reilly Live Online Training"
-thumbnail: "introduction-to-istio-dark-small.webp"
+thumbnail: introduction-to-istio-dark-small.webp
 eurl: https://learning.oreilly.com/live-training/courses/introduction-to-istio/0636920282938/
 labs: https://github.com/leecalcote/istio-service-mesh-workshop
 slides: https://calcotestudios.com/talks/decks/slides-oreilly-live-online-training-introduction-to-istio-february-2020.html
@@ -9,6 +9,7 @@ slack: http://slack.layer5.io
 #rurl: https://docs.google.com/spreadsheets/d/10IvvNBiRUimFy2IDpLGzGwuiiVl3vFstN7Bx8fJDB0c/edit?usp=sharing
 date: 2019-08-01 12:15:05 +0000
 status: "delivered"
+slug: 2019_08_01-introduction_to_istio
 build:
   render: never
   publishResources: false

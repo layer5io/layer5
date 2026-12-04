@@ -15,11 +15,12 @@ featureList: [
   "Provides root cause analysis"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Jaeger traces"
 howItWorksDetails: "Enhanced observability and troubleshooting of distributed systems in Kubernetes"
+slug: jaeger
 url: /cloud-native-management/meshery/integrations/jaeger/
 ---
 

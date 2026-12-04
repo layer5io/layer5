@@ -1,6 +1,11 @@
-# Site footer (P2-04). Rendered by partials/footer.html; no link text lives in the template.
-# Source of truth on the Gatsby site: src/sections/General/Footer/index.js and
-# src/components/SocialLinks-Color/index.js.
+# Site footer (P2-04). Rendered by layouts/partials/footer.html; no link text lives in the template.
+# Source of truth: src/sections/General/Footer/index.js and src/components/SocialLinks-Color/index.js on master.
+#
+# Links use the data/nav.yaml schema and are rendered by partials/nav-link.html:
+#   local: true      -> page is built by this Hugo site (relURL)
+#   external: true   -> another site (absolute URL in `path`), opens in a new tab
+#   (neither)        -> not migrated yet; rendered as nav.yaml legacy_origin + path
+# When a page lands in Hugo, set `local: true` on its entry, as in data/nav.yaml.
 description: >-
   Layer5 is the steward of Meshery and creator of Kanvas, the collaborative canvas for cloud-native
   infrastructure. We bridge the gap between design and operation, allowing engineers to create,
@@ -8,56 +13,56 @@ description: >-
   multi-cloud environments, Layer5 provides the tooling needed to oversee modern infrastructure
   with confidence.
 
-# Icons live in static/images/chrome/social/ (copied from src/assets/images/socialIcons);
-# `inline: twitter` uses the inline currentColor SVG instead (as the Gatsby footer does).
+# Icons live in static/images/chrome/social/ (copied from src/assets/images/socialIcons).
 social:
-  - { title: Layer5 Discussion Forum, url: "https://discuss.meshery.io", icon: forum.svg, alt: forum }
-  - { title: Email Layer5 Community, url: "mailto:community@layer5.io", icon: mail_keppel.svg, alt: mail, class: mail_icon }
-  - { title: Join Layer5 on Slack, url: "https://slack.layer5.io/", icon: slack-light.svg, alt: slack }
-  - { title: Follow Layer5 on X (Twitter), url: "https://x.com/layer5", inline: twitter, class: footer_twitter }
-  - { title: Follow Layer5 on Bluesky, url: "https://bsky.app/profile/layer5.bsky.social", icon: bluesky.svg, alt: bluesky }
-  - { title: Layer5 on GitHub, url: "https://github.com/layer5io", icon: github.svg, alt: github, class: github }
-  - { title: Layer5 on LinkedIn, url: "https://www.linkedin.com/company/layer5", icon: linkedin-light.svg, alt: linkedin }
-  - { title: Layer5 on YouTube, url: "https://youtube.com/Layer5io?sub_confirmation=1", icon: youtube.svg, alt: youtube }
-  - { title: Layer5 on Docker Hub, url: "https://hub.docker.com/u/layer5/", icon: docker.svg, alt: docker }
+  - { name: Layer5 Discussion Forum, path: "https://discuss.meshery.io", icon: forum.svg }
+  - { name: Email Layer5 Community, path: "mailto:community@layer5.io", icon: mail_keppel.svg }
+  - { name: Join Layer5 on Slack, path: "https://slack.layer5.io/", icon: slack-light.svg }
+  - { name: Follow Layer5 on X (Twitter), path: "https://x.com/layer5", icon: twitter.svg }
+  - { name: Follow Layer5 on Bluesky, path: "https://bsky.app/profile/layer5.bsky.social", icon: bluesky.svg }
+  - { name: Layer5 on GitHub, path: "https://github.com/layer5io", icon: github.svg }
+  - { name: Layer5 on LinkedIn, path: "https://www.linkedin.com/company/layer5", icon: linkedin-light.svg }
+  - { name: Layer5 on YouTube, path: "https://youtube.com/Layer5io?sub_confirmation=1", icon: youtube.svg }
+  - { name: Layer5 on Docker Hub, path: "https://hub.docker.com/u/layer5/", icon: docker.svg }
 
 columns:
-  - title: RESOURCES
-    url: /resources
-    links:
-      - { name: Docs, url: "https://docs.layer5.io" }
-      - { name: Academy, url: /learn/academy }
-      - { name: Blog, url: /blog }
-      - { name: Videos, url: "https://docs.layer5.io/videos" }
-      - { name: Learning Paths, url: /learn/learning-paths }
-      - { name: Cloud Native Workshops, url: /learn/workshops }
-  - title: COMMUNITY
-    url: /community
-    links:
-      - { name: Events, url: /community/events }
-      - { name: Forum, url: "https://discuss.meshery.io" }
-      - { name: FAQs, url: /company/faq }
-      - { name: Internship Programs, url: /careers/programs }
-      - { name: Handbook, url: /community/handbook }
-      - { name: Recognition Program, url: "https://badges.layer5.io/" }
-  - title: SOLUTIONS
-    url: /cloud-native-management/solutions
-    links:
-      - { name: Developer-defined Infrastructure, url: /solutions/developer-defined-infrastructure }
-      - { name: Cloud Native Deployments by Diagram, url: /solutions/cloud-native-deployments-by-diagram }
-      - { name: Kubernetes Multi-cluster Operation, url: /solutions/kubernetes-multi-cluster-operation }
-      - { name: Collaborative GitOps, url: /cloud-native-management/kanvas/collaborate }
-      - { name: GitOps with Cloud Native Insights, url: /solutions/gitops }
-      - { name: "Kubernetes & Cloud Native DevRel", url: /solutions/devrel-platform-for-kubernetes-and-cloud-native-content }
-  - title: COMPANY
-    url: /company/about
-    links:
-      - { name: News, url: /company/news }
-      - { name: Brand, url: /company/brand }
-      - { name: Pricing, url: /pricing }
-      - { name: Careers, url: /careers }
-      - { name: Partners, url: /partners }
-      - { name: Contact, url: /company/contact }
+  - name: Resources
+    path: /resources
+    items:
+      - { name: Docs, path: "https://docs.layer5.io", external: true }
+      - { name: Academy, path: /learn/academy }
+      - { name: Blog, path: /blog/, local: true }
+      - { name: Videos, path: "https://docs.layer5.io/videos", external: true }
+      - { name: Learning Paths, path: /learn/learning-paths }
+      - { name: Cloud Native Workshops, path: /learn/workshops }
+  - name: Community
+    path: /community
+    items:
+      - { name: Events, path: /community/events/, local: true }
+      - { name: Forum, path: "https://discuss.meshery.io", external: true }
+      - { name: FAQs, path: /company/faq }
+      - { name: Internship Programs, path: /careers/programs/, local: true }
+      - { name: Handbook, path: /community/handbook/, local: true }
+      - { name: Recognition Program, path: "https://badges.layer5.io/", external: true }
+  - name: Solutions
+    path: /cloud-native-management/solutions
+    items:
+      - { name: Developer-defined Infrastructure, path: /solutions/developer-defined-infrastructure }
+      - { name: Cloud Native Deployments by Diagram, path: /solutions/cloud-native-deployments-by-diagram }
+      - { name: Kubernetes Multi-cluster Operation, path: /solutions/kubernetes-multi-cluster-operation }
+      - { name: Collaborative GitOps, path: /cloud-native-management/kanvas/collaborate }
+      - { name: GitOps with Cloud Native Insights, path: /solutions/gitops }
+      - { name: "Kubernetes & Cloud Native DevRel", path: /solutions/devrel-platform-for-kubernetes-and-cloud-native-content }
+  - name: Company
+    path: /company/about/
+    local: true
+    items:
+      - { name: News, path: /company/news/, local: true }
+      - { name: Brand, path: /company/brand/, local: true }
+      - { name: Pricing, path: /pricing }
+      - { name: Careers, path: /careers }
+      - { name: Partners, path: /partners/, local: true }
+      - { name: Contact, path: /company/contact }
 
 newsletter:
   label: Subscribe to our Newsletter
@@ -67,9 +72,8 @@ newsletter:
 copyright: "Copyright ©Layer5, Inc | All Rights Reserved"   # prefixed with the build year
 
 misc:
-  - { name: Layer5 Cloud Status, url: "https://layer5.statuspage.io", status: true }
+  - { name: Layer5 Cloud Status, path: "https://layer5.statuspage.io", external: true }
 
 policies:
-  - { name: Privacy, url: /company/legal/privacy }
-  - { name: Terms, url: /company/legal/terms-of-service }
-  - { name: Cookie Settings, action: open-cookie-settings }
+  - { name: Privacy, path: /company/legal/privacy }
+  - { name: Terms, path: /company/legal/terms-of-service }

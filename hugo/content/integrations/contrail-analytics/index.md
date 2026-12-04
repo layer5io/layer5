@@ -254,11 +254,12 @@ featureList: [
   "Supports various network protocols"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages network connections with Connect"
 howItWorksDetails: "Simplified network connectivity management in Kubernetes"
+slug: contrail-analytics
 url: /cloud-native-management/meshery/integrations/contrail-analytics/
 ---
 

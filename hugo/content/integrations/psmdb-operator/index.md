@@ -33,11 +33,12 @@ featureList: [
   "Simplifies MongoDB operations"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages Percona Server for MongoDB"
 howItWorksDetails: "Collaboratively manage infrastructure with your coworkers synchronously sharing the same designs."
+slug: psmdb-operator
 url: /cloud-native-management/meshery/integrations/percona-operator-for-mongodb/
 ---
 

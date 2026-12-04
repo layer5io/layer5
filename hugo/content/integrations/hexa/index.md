@@ -15,11 +15,12 @@ featureList: [
   "Provides self-service capabilities for developers"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Hexa platforms"
 howItWorksDetails: "Faster and easier development and deployment of applications in Kubernetes"
+slug: hexa
 url: /cloud-native-management/meshery/integrations/hexa/
 ---
 

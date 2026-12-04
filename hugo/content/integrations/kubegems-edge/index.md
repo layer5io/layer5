@@ -33,11 +33,12 @@ featureList: [
   "Remote management of edge Kubernetes clusters"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Collaborative Infrastructure as Design"
 howItWorksDetails: "Collaboratively manage infrastructure with your coworkers synchronously sharing the same designs."
+slug: kubegems-edge
 url: /cloud-native-management/meshery/integrations/kubegems-edge/
 ---
 

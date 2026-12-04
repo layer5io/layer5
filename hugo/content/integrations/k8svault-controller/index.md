@@ -27,11 +27,12 @@ featureList: [
   "Simplified management of secrets for applications running on Kubernetes"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Collaborative Infrastructure as Design"
 howItWorksDetails: "Collaboratively manage infrastructure with your coworkers synchronously sharing the same designs."
+slug: k8svault-controller
 url: /cloud-native-management/meshery/integrations/k8s-vault-controller/
 ---
 

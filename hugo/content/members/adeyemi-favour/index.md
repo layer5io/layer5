@@ -1,7 +1,7 @@
 ---
 name: Adeyemi Favour
 position: Contributor
-image_path: adeyemi-favour.png
+image_path: ./adeyemi-favour.png
 github: FavourTy
 twitter: favvyhn
 linkedin: adeyemi-favour-adetayo
@@ -13,6 +13,7 @@ badges:
  - community
 community_manager: yes
 maintainer: yes
+slug: adeyemi-favour
 title: "Adeyemi Favour"
 url: /community/members/adeyemi-favour/
 ---

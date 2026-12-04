@@ -47,15 +47,12 @@ Measured from running `make bench` against the synthetic 1,210-page test suite:
 ---
 
 ## 4. Redirects Verification
-> **Superseded (P1-09).** Production is GitHub Pages, which ignores `_redirects`. The `Redirects` output format and `layouts/index.redirects` were removed; aliases are now HTML stubs from `layouts/alias.html` (see [DECISIONS.md](DECISIONS.md)). The notes below describe the original POC.
-
-- **Status**: **Verified and working** (at the time).
-- `public/_redirects` is generated at the root of `public/` (without any `.txt` extension).
-- Contents verified:
-  ```
-  /blog/meshery/getting-started /blog/2026/getting-started-with-meshery/ 301
-  ```
-  This matches the alias configured in `content/blog/getting-started-with-meshery/index.md`.
+- **Superseded (#8307)**: production is GitHub Pages, which ignores `_redirects`.
+  The `Redirects` output format and `layouts/index.redirects` were removed; §2.A is
+  kept for history only.
+- Redirects are Hugo `aliases` HTML stubs (meta refresh + canonical). Verify with:
+  `public/blog/meshery/getting-started/index.html` exists and its refresh/canonical
+  point to `/blog/2026/getting-started-with-meshery/`.
 
 ---
 
@@ -77,7 +74,7 @@ Measured from running `make bench` against the synthetic 1,210-page test suite:
 1. **Hugo Deprecation Warnings on v0.162.1**:
    - `WARN deprecated: .Site.Data was deprecated in Hugo v0.156.0 and will be removed in a future release. Use hugo.Data instead.`
    - `WARN deprecated: .Site.AllPages was deprecated in Hugo v0.156.0 and will be removed in a future release. See https://discourse.gohugo.io/t/56732.`
-   *Resolved*: CI now pins `0.162.1`, so the templates use `hugo.Data`, and the only `.Site.AllPages` user (`layouts/index.redirects`) was removed with the `_redirects` output. `hugo --logLevel info` prints no deprecation warnings.
+   *Resolved*: the minimum is now Hugo `0.157.0` and CI pins `0.162.1`, so the templates use `hugo.Data` and `site.Pages` (#8534). `hugo --logLevel warn` prints no deprecation warnings.
 2. **Tooling Unit Tests Pass**:
    - `make test` executed 23 unit tests at the time, all passing. The suite has grown since; `make test` runs all of them.
 3. **Core Site Pages Generated**:
@@ -91,11 +88,13 @@ The 106.72 s Windows figure in §3 did not reproduce on Linux. `make bench` on a
 (Fedora, Hugo `v0.158.0+extended`, 2026-12-04) built the same 1,210 synthetic pages into 1,403 HTML pages in
 **0.54 s** with **150 MB peak RSS** (`gnu-time-max-rss`). The cause of the Windows slowdown was not investigated
 further; per-file antivirus scanning of the output directory is the usual suspect. These local numbers are **not**
-official and are not in `data/migration.json`: the official ones come from the CI job summary (`ubuntu-24.04`,
-Hugo `0.162.1`).
+official and are not in `data/migration.json`: the official ones come from the CI job summary of
+`.github/workflows/hugo-migration.yml` (cold and warm site builds timed with `/usr/bin/time -v`, Hugo `0.162.1`).
 
-`scripts/bench.mjs` now uses its own resource dir (`.bench/resources`), so a cold benchmark no longer deletes the
+`scripts/bench.mjs` uses its own resource dir (`.bench/resources`), so a cold benchmark no longer deletes the
 site's `resources/_gen`.
+
+---
 
 ## 7. Benchmark Method
 

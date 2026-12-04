@@ -33,11 +33,12 @@ featureList: [
   "Integrates with Prometheus for alerting"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Runs Kuberhealthy checks"
 howItWorksDetails: "Proactive health monitoring and alerting for Kubernetes clusters"
+slug: kuberhealthy
 url: /cloud-native-management/meshery/integrations/kuberhealthy/
 ---
 

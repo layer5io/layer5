@@ -1,40 +1,924 @@
 #!/usr/bin/env node
 /**
- * migrate-mdx.mjs — Gatsby MDX → Hugo Markdown converter.
+ * migrate-mdx.mjs — Gatsby MDX → Hugo Markdown converter (Workstream 1).
  *
  * Zero dependencies (Node >= 18). Safe by default: use --dry-run first.
+ * Optional dependencies: ImageMagick (`magick` or non-Windows `convert`) or Python 3
+ * with Pillow (`PIL`) for AVIF -> WebP raster asset transcoding.
  *
- *   node scripts/migrate-mdx.mjs --src ../src/collections --src ../content-learn --dest content --dry-run \
- *        --report report.json --report-md docs/CONVERTER_REPORT.md
- *   node scripts/migrate-mdx.mjs --src ../src/collections --dest content --only integrations,members \
- *        --progress data/migration.json --source-sha "$(git rev-parse master)"
+ *   node scripts/migrate-mdx.mjs --src ../src/collections --dest content --dry-run --report report.json
+ *   node scripts/migrate-mdx.mjs --src ../src/collections --dest content --progress data/migration.json
  *
  * What it does
- *   1. URLs: every page gets an explicit `url:` computed from gatsby-node.js (onCreateNode + createPages),
- *      so Hugo never guesses. Documents Gatsby builds no page for get `draft: true` (unpublished) or
- *      `build: { render: never }` (collection has no pages). Duplicate URLs abort the run.
- *   2. Layout: `index.mdx` → `index.md` (leaf bundle), or `_index.md` (branch bundle) when the folder holds
- *      more pages. A lone document in a folder becomes that folder's `index.md`; other documents that need
- *      images become `<name>/index.md`.
- *   3. Images: relative paths in front matter and body resolve to the page bundle. Files outside the bundle
- *      are copied into it; a front-matter file used by >= SHARED_MIN documents goes once to assets/images/.
- *   4. Body: strips imports, unwraps layout wrappers, turns <Link> into links, <Code> into fenced code and the
- *      components in COMPONENTS into shortcodes (see docs/CONVERTER_REPORT.md for the rules).
- *   5. Anything it cannot convert is flagged with a <!-- TODO(mdx) --> marker AND a report entry.
- * Running it twice on the same source gives byte-identical output.
+ *   1. Strips `import … from …` lines.
+ *   2. Converts known JSX components to Hugo shortcodes (see COMPONENTS).
+ *   3. Leaves code fences and inline code untouched.
+ *   4. Rewrites front matter: redirect_from → aliases, published:false → draft:true,
+ *      ./thumbnail → bundle-relative, copies ../ front-matter images into the page bundle,
+ *      type/layout → content_type/gatsby_layout (Hugo reserves both), and guarantees a `slug`.
+ *   4a. URLs: every page gets an explicit `url:` (trailing slash) computed like gatsby-node.js (see gatsbyRoute).
+ *      Documents Gatsby builds no page for get `draft: true` (not published) or `build: {render: never}`.
+ *      Members with `executive_bio` and the newest program per `programSlug` get an extra stub page.
+ *      Duplicate URLs abort the run before anything is written.
+ *   5. Flags anything it cannot convert with a <!-- TODO(mdx) --> marker AND a report entry,
+ *      instead of silently dropping it.
+ *
+ * ASSUMPTION: the COMPONENTS table is based on the names listed in the migration plan.
+ * Run with --dry-run against the real repo and extend the table from the "unknown" section of the report.
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
-const posix = path.posix;
-export const SHARED_MIN = 10;
-const ASSET_EXT = /\.(png|jpe?g|gif|svg|webp|avif|ico|pdf|mp4|webm|mov|mp3)$/i;
-const SKIP_EXT = /\.(jsx?|tsx?|mjs|cjs)$/i;
+/* ---------------------------------------------------------------- component map */
+export const COMPONENTS = {
+  Button: {
+    shortcode: 'button',
+    text: true,
+    alias: { to: 'url', href: 'url', link: 'url', title: 'text' },
+    flagValues: { primary: ['style', 'primary'], secondary: ['style', 'secondary'] },
+    drop: new Set(['external']),
+  },
+  CTA_FullWidth: { shortcode: 'cta-fullwidth' },
+  Terminal: { shortcode: 'terminal', paired: true, bodyAttr: 'code' },
+  Accordion: { shortcode: 'accordion', paired: true },
+  AccordionItem: { shortcode: 'accordion-item', paired: true },
+  Card: { shortcode: 'card', paired: true },
+  ChapterStyle: { shortcode: 'chapter-style', paired: true },
+  Link: { custom: 'link' },
+  BlogWrapper: { custom: 'unwrap' },
+  CareerWrapper: { custom: 'unwrap' },
+  EventWrapper: { custom: 'unwrap' },
+  NewsWrapper: { custom: 'unwrap' },
+  ProgramsWrapper: { custom: 'unwrap' },
+  ProjectWrapper: { custom: 'unwrap' },
+  ResourcesWrapper: { custom: 'unwrap' },
+  BookWrapper: { custom: 'unwrap' },
+  Code: { custom: 'code' },
+  CodeBlock: { custom: 'code' },
+  LfxLogoImage: { shortcode: 'lfx-logo' },
+  ThemedScaLogo: { shortcode: 'themed-sca-logo' },
+  JourneySection: { shortcode: 'journey-section' },
+  Blockquote: { shortcode: 'blockquote' },
+  BlockquoteAlt: { shortcode: 'blockquote-alt' },
+  Blog: { shortcode: 'blog', paired: true },
+  BufProtocol: { shortcode: 'buf-protocol', paired: true },
+  Callout: { shortcode: 'callout', paired: true },
+  Col: { shortcode: 'col', paired: true, keepClass: true, alias: { className: 'class' } },
+  DockerExtensionCTA: { shortcode: 'docker-extension-cta' },
+  FAQ: { shortcode: 'faq' },
+  HPEbenefits: { shortcode: 'case-study-benefits', paired: true },
+  HPEfacts: { shortcode: 'case-study-facts', paired: true },
+  HPEintro: { shortcode: 'case-study-intro', paired: true },
+  INFORbenefits: { shortcode: 'case-study-benefits', paired: true },
+  INFORfacts: { shortcode: 'case-study-facts', paired: true },
+  INFORintro: { shortcode: 'case-study-intro', paired: true },
+  InlineQuotes: { shortcode: 'inline-quotes' },
+  // exprAttrs: JSX expression props the custom converter reads or drops itself, so they neither warn nor block conversion
+  Grid2: { custom: 'grid', exprAttrs: new Set(['size', 'spacing', 'style']) },
+  CommonForm: { custom: 'common-form', exprAttrs: new Set(['submit_body']) },
+  ContentForm: { shortcode: 'content-form' },
+  LfxPageNav: { custom: 'lfx-page-nav' },
+  MeetTheMaintainer: { shortcode: 'meet-the-maintainer', paired: true },
+  MeetTheMeshMate: { shortcode: 'meet-the-meshmate', paired: true },
+  MeshkitMesheryAdapterLib: { shortcode: 'meshkit-meshery-adapter-lib', paired: true },
+  // @layer5/meshery-design-embed: embedId/embedScriptSrc → embed_id/embed_script_src (static fallback until the P4-07 island)
+  MesheryDesignEmbed: { shortcode: 'meshery-embed' },
+  PerfbytesPodcast: { shortcode: 'perfbytes-podcast', paired: true },
+  PlaygroundCTA: { shortcode: 'playground-cta' },
+  PositionApply: { shortcode: 'position-apply' },
+  Row: { shortcode: 'row', paired: true, keepClass: true, alias: { className: 'class' } },
+  Table: { shortcode: 'patterns-table' },
+  TCSbenefits: { shortcode: 'case-study-benefits', paired: true },
+  TCSfacts: { shortcode: 'case-study-facts', paired: true },
+  TCSintro: { shortcode: 'case-study-intro', paired: true },
+};
+const COLLECTION_EXCLUDED_COMPONENTS = {
+  sistent: new Set([
+    'Button', 'CTA_FullWidth', 'Terminal', 'Accordion', 'AccordionItem', 'Card', 'Link', 'Code',
+    'BlogWrapper', 'CareerWrapper', 'EventWrapper', 'NewsWrapper',
+    'ProgramsWrapper', 'ProjectWrapper', 'ResourcesWrapper', 'BookWrapper',
+    'Blockquote', 'BlockquoteAlt', 'Callout', 'InlineQuotes',
+    'Col', 'LfxPageNav', 'PositionApply', 'Row',
+    'LfxLogoImage', 'ThemedScaLogo', 'JourneySection',
+    'Grid2', 'CommonForm', 'ContentForm',
+    'Blog', 'BufProtocol', 'DockerExtensionCTA', 'FAQ', 'HPEbenefits', 'HPEfacts', 'HPEintro',
+    'INFORbenefits', 'INFORfacts', 'INFORintro', 'MeetTheMaintainer', 'MeetTheMeshMate',
+    'MeshkitMesheryAdapterLib', 'MesheryDesignEmbed', 'PerfbytesPodcast', 'PlaygroundCTA', 'Table',
+    'TCSbenefits', 'TCSfacts', 'TCSintro',
+  ]),
+};
+const HTML_ATTR_RENAMES = {
+  className: 'class',
+  frameBorder: 'frameborder',
+  htmlFor: 'for',
+  marginHeight: 'marginheight',
+  marginWidth: 'marginwidth',
+  colSpan: 'colspan',
+};
+const DROP_ATTRS = new Set(['className', 'class', 'style', 'key', 'ref']);
 
-/* ---------------------------------------------------------------- slugify (port of src/utils/slugify.js) */
+/** Resolve a component mapping for the active collection. */
+export function resolveComponentSpec(name, collection = '') {
+  if (collection && COLLECTION_EXCLUDED_COMPONENTS[collection]?.has(name)) return null;
+  return COMPONENTS[name] || null;
+}
+
+/* ---------------------------------------------------------------- tag scanner */
+const isWs = (c) => c === ' ' || c === '\n' || c === '\t' || c === '\r';
+const isTagWs = (c) => isWs(c) || c === '\u200B';
+const cleanAttrVal = (v) => v.replace(/\u200B/g, '');
+
+/** Parse an opening tag starting at text[start] === '<'. Returns null if malformed. */
+export function parseOpenTag(text, start) {
+  let i = start + 1;
+  const nm = /^[A-Za-z_][\w.-]*/.exec(text.slice(i));
+  if (!nm) return null;
+  const name = nm[0];
+  i += name.length;
+  const attrs = [];
+  const problems = [];
+  while (i < text.length) {
+    while (isTagWs(text[i])) i++;
+    if (text.startsWith('/>', i)) return { name, attrs, problems, end: i + 2, selfClosing: true };
+    if (text[i] === '>') return { name, attrs, problems, end: i + 1, selfClosing: false };
+    if (text[i] === '{') { // {...spread}
+      const [raw, next] = readBraces(text, i);
+      problems.push(`spread/expression attribute ${raw.slice(0, 40)}`);
+      i = next; continue;
+    }
+    const an = /^[\w$:.-]+/.exec(text.slice(i));
+    if (!an) return null;
+    const key = an[0]; i += key.length;
+    while (isTagWs(text[i])) i++;
+    if (text[i] !== '=') { attrs.push({ key, value: 'true', literal: true }); continue; }
+    i++; while (isTagWs(text[i])) i++;
+    if (text[i] === '"' || text[i] === "'") {
+      const q = text[i]; const j = text.indexOf(q, i + 1);
+      if (j === -1) return null;
+      attrs.push({ key, value: cleanAttrVal(text.slice(i + 1, j)), literal: true }); i = j + 1;
+    } else if (text[i] === '{') {
+      const [raw, next] = readBraces(text, i);
+      const inner = raw.slice(1, -1).trim();
+      const str = /^(["'`])([\s\S]*)\1$/.exec(inner);
+      const arr = /^\[\s*(["'])([^"']*)\1\s*\]$/.exec(inner);
+      if (str && !(str[1] === '`' && str[2].includes('${'))) attrs.push({ key, value: cleanAttrVal(str[2]), literal: true });
+      else if (arr) attrs.push({ key, value: cleanAttrVal(arr[2]), literal: true });
+      else if (/^(-?\d+(\.\d+)?|true|false)$/.test(inner)) attrs.push({ key, value: inner, literal: true });
+      else {
+        const stripped = inner
+          .replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '')
+          .replace(/\b(true|false|null)\b/g, '')
+          .replace(/-?\d+(\.\d+)?/g, '')
+          .replace(/\b[a-zA-Z_$][\w$]*\s*:/g, '')
+          .replace(/\s+/g, '');
+        if (!/^\[\s*["'`]/.test(inner) && /^[{}[\],]*$/.test(stripped)) {
+          attrs.push({ key, value: inner, literal: true });
+        } else {
+          attrs.push({ key, value: inner, literal: false });
+          if (key !== 'key' && key !== 'ref') problems.push(`non-literal expression for "${key}"`);
+        }
+      }
+      i = next;
+    } else return null;
+  }
+  return null;
+}
+
+/** Read a balanced {...} block (string-aware). Returns [rawIncludingBraces, indexAfter]. */
+function readBraces(text, i) {
+  let depth = 0, q = null;
+  for (let j = i; j < text.length; j++) {
+    const c = text[j];
+    if (q) { if (c === '\\') j++; else if (c === q) q = null; continue; }
+    if (c === '"' || c === "'" || c === '`') q = c;
+    else if (c === '{') depth++;
+    else if (c === '}' && --depth === 0) return [text.slice(i, j + 1), j + 1];
+  }
+  return [text.slice(i), text.length];
+}
+
+/** Find the matching </Name> for an open tag whose body starts at `from`. */
+function findClose(text, from, name) {
+  let depth = 1, i = from;
+  const open = new RegExp(`<${name}(?![\\w.])`, 'g');
+  const close = `</${name}>`;
+  while (i < text.length) {
+    open.lastIndex = i;
+    const o = open.exec(text);
+    const c = text.indexOf(close, i);
+    if (c === -1) return null;
+    if (o && o.index < c) {
+      const t = parseOpenTag(text, o.index);
+      if (!t) return null;
+      if (!t.selfClosing) depth++;
+      i = t.end;
+    } else {
+      if (--depth === 0) return { start: c, end: c + close.length };
+      i = c + close.length;
+    }
+  }
+  return null;
+}
+
+/* ---------------------------------------------------------------- shortcode formatting */
+const snake = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1_$2').replace(/-/g, '_').toLowerCase();
+
+function fmtValue(v) {
+  const flat = v.replace(/\s*\n\s*/g, ' ').trim();
+  if (!flat.includes('"')) return `"${flat}"`;
+  if (!flat.includes('`')) return `\`${flat}\``;
+  return `"${flat.replace(/"/g, '&quot;')}"`;
+}
+
+function buildShortcode(spec, tag, children, ctx, rawTag = '') {
+  const attrs = new Map();
+  let externalTrue = false;
+  for (const a of tag.attrs) {
+    const baseKey = a.key.startsWith('$') ? a.key.slice(1) : a.key;
+    if (baseKey === 'external' && a.value === 'true') externalTrue = true;
+    const isClassAttr = a.key === 'className' || a.key === 'class';
+    if ((!spec.keepClass || !isClassAttr) && (DROP_ATTRS.has(a.key) || DROP_ATTRS.has(baseKey) || spec.drop?.has(a.key) || spec.drop?.has(baseKey))) {
+      ctx.count('droppedAttrs');
+      continue;
+    }
+    const flagEntry = spec.flagValues?.[baseKey];
+    if (flagEntry) {
+      if (a.value !== 'false') attrs.set(flagEntry[0], flagEntry[1]);
+      continue;
+    }
+    const key = spec.alias?.[a.key] ?? spec.alias?.[baseKey] ?? snake(baseKey);
+    if (baseKey === 'title' && key === 'text' && attrs.has('text')) continue;
+    attrs.set(key, a.value);
+  }
+  if (externalTrue) {
+    const resolvedUrl = (attrs.get('url') ?? '').trim();
+    if (resolvedUrl && !/^https?:\/\//i.test(resolvedUrl)) {
+      const loc = ctx.file ? `${ctx.file}: ` : '';
+      const tagSnippet = rawTag.replace(/\s+/g, ' ').trim() || `<${tag.name}>`;
+      ctx.warn(`${loc}<${tag.name}> has external="true" on non-http(s) URL "${resolvedUrl}" (${tagSnippet}); review manually`);
+    }
+  }
+  let body = children?.trim() ?? '';
+  if (spec.bodyAttr && attrs.has(spec.bodyAttr)) { body = attrs.get(spec.bodyAttr); attrs.delete(spec.bodyAttr); }
+  if (spec.text && body && !attrs.has('text')) { attrs.set('text', body.replace(/\s+/g, ' ')); body = ''; }
+  const attrStr = [...attrs].map(([k, v]) => `${k}=${fmtValue(v)}`).join(' ');
+  const open = `{{< ${spec.shortcode}${attrStr ? ' ' + attrStr : ''} >}}`;
+  if (spec.paired || body) {
+    if (!spec.paired && body) ctx.warn(`<${tag.name}> had children; emitted paired shortcode — make sure layouts/shortcodes/${spec.shortcode}.html uses .Inner`);
+    return `${open}\n${body}\n{{< /${spec.shortcode} >}}`;
+  }
+  return open;
+}
+
+/** Normalize a <Link to="..."> URL or return null if bare-relative. */
+function normalizeLinkUrl(raw) {
+  const u = raw.trim();
+  if (/^https?:\/\/layer5\.io(?=[/?#]|$)/i.test(u)) {
+    const rest = u.replace(/^https?:\/\/layer5\.io/i, '');
+    if (!rest) return '/';
+    return rest.startsWith('/') ? rest : `/${rest}`;
+  }
+  if (
+    u.startsWith('/') ||
+    u.startsWith('#') ||
+    u.startsWith('./') ||
+    ((u.startsWith('../') || !u.includes('/')) && /\.(pdf|png|jpe?g|webp|avif|svg|gif|ico|zip|gz|tar|mp4|webm)$/i.test(u)) ||
+    /^(?:https?:|mailto:|tel:)/i.test(u)
+  ) {
+    return u;
+  }
+  return null;
+}
+
+function convertLink(tag, children, ctx, rawTag, rawFull) {
+  const loc = ctx.file ? `${ctx.file}: ` : '';
+  const tagSnippet = rawTag.replace(/\s+/g, ' ').trim() || '<Link>';
+  const toAttr = tag.attrs.find((a) => a.key === 'to');
+  if (!toAttr) {
+    ctx.warn(`${loc}<Link> missing "to" attribute (${tagSnippet}); left as-is`);
+    return rawFull;
+  }
+  if (!toAttr.literal) {
+    return rawFull;
+  }
+  const url = normalizeLinkUrl(toAttr.value);
+  if (url === null) {
+    ctx.warn(`${loc}<Link> has bare-relative "to" value "${toAttr.value}" (${tagSnippet}); review manually`);
+    return rawFull;
+  }
+  const classAttr = tag.attrs.find((a) => a.key === 'className' || a.key === 'class');
+  const targetAttr = tag.attrs.find((a) => a.key === 'target');
+  const relAttr = tag.attrs.find((a) => a.key === 'rel');
+  const hasRichChild = /<[A-Za-z!/]|{{[<%]/.test(children);
+  if (!classAttr && !targetAttr && !relAttr && !hasRichChild) {
+    const label = children.replace(/\s+/g, ' ').trim();
+    const mdUrl = /[\s()]/.test(url) ? `<${url}>` : url;
+    return `[${label}](${mdUrl})`;
+  }
+  const parts = [`to=${fmtValue(url)}`];
+  if (classAttr && classAttr.value.trim()) parts.push(`class=${fmtValue(classAttr.value)}`);
+  if (targetAttr && targetAttr.value.trim()) parts.push(`target=${fmtValue(targetAttr.value)}`);
+  if (relAttr && relAttr.value.trim()) parts.push(`rel=${fmtValue(relAttr.value)}`);
+  return `{{< link ${parts.join(' ')} >}}${children.trim()}{{< /link >}}`;
+}
+
+function convertCode(tag, ctx, rawTag, rawFull) {
+  const loc = ctx.file ? `${ctx.file}: ` : '';
+  const tagSnippet = rawTag.replace(/\s+/g, ' ').trim() || `<${tag.name}>`;
+  const codeAttr = tag.attrs.find((a) => a.key === 'codeString' || a.key === 'code');
+  if (!codeAttr) {
+    ctx.warn(`${loc}<${tag.name}> missing "codeString" attribute (${tagSnippet}); left as-is`);
+    return rawFull;
+  }
+  if (!codeAttr.literal) {
+    return rawFull;
+  }
+  const langAttr = tag.attrs.find((a) => a.key === 'language');
+  const lang = (langAttr?.literal ? langAttr.value.trim() : '') || (tag.name === 'CodeBlock' ? 'jsx' : 'text');
+  const codeBody = codeAttr.value.replace(/\\`/g, '`').replace(/\r\n/g, '\n').replace(/^\n/, '').replace(/\n$/, '');
+  const backtickRuns = codeBody.match(/`+/g) || [];
+  const maxRun = backtickRuns.reduce((m, s) => Math.max(m, s.length), 0);
+  const fence = '`'.repeat(Math.max(3, maxRun + 1));
+  return `${fence}${lang}\n${codeBody}\n${fence}`;
+}
+
+export function recordImports(text) {
+  const imports = new Map();
+  const importRe = /^import\s+([\s\S]*?)\s+from\s+['"]([^'"]+)['"][ \t]*;?[ \t]*$/gm;
+  let m;
+  while ((m = importRe.exec(text)) !== null) {
+    const clause = m[1].trim();
+    const importPath = m[2].trim();
+    const defaultMatch = /^([\w$]+)(?:\s*,\s*[\s\S]+)?$/.exec(clause);
+    if (defaultMatch && !clause.startsWith('{') && !clause.startsWith('*')) {
+      imports.set(defaultMatch[1], importPath);
+    }
+    const nsMatch = /\*\s+as\s+([\w$]+)/.exec(clause);
+    if (nsMatch) {
+      imports.set(nsMatch[1], importPath);
+    }
+    const namedMatch = /\{([\s\S]*?)\}/.exec(clause);
+    if (namedMatch) {
+      const parts = namedMatch[1].split(',');
+      for (const p of parts) {
+        const item = p.trim();
+        if (!item) continue;
+        const aliasMatch = /^([\w$]+)\s+as\s+([\w$]+)$/.exec(item);
+        if (aliasMatch) {
+          imports.set(aliasMatch[2], importPath);
+        } else if (/^[\w$]+$/.test(item)) {
+          imports.set(item, importPath);
+        }
+      }
+    }
+  }
+  return imports;
+}
+
+// /static/... paths live in the repository-root static/ directory. Resolve them
+// against the repo root (derived from this file's location), never against
+// process.cwd(): the tooling runs from hugo/ in CI and in the documented
+// invocation (node scripts/migrate-mdx.mjs ...), where a bare path.resolve
+// would look for hugo/static/... and wrongly report the asset unresolvable.
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+
+export function checkAssetResolvable(importPath, ctx = {}) {
+  if (ctx.dir) {
+    if (ctx.renames) {
+      for (const [oldRel, newRel] of Object.entries(ctx.renames)) {
+        if (newRel === importPath || `./${newRel}` === importPath) {
+          if (fs.existsSync(path.resolve(ctx.dir, oldRel))) return true;
+        }
+      }
+    }
+    const target = importPath.startsWith('/static/')
+      ? path.resolve(REPO_ROOT, importPath.slice(1))
+      : importPath.startsWith('/')
+        ? path.resolve(REPO_ROOT, 'static', importPath.slice(1))
+        : path.resolve(ctx.dir, importPath);
+    return fs.existsSync(target);
+  }
+  if (ctx.file) {
+    const docDir = path.dirname(ctx.file);
+    const target = importPath.startsWith('/static/')
+      ? path.resolve(REPO_ROOT, importPath.slice(1))
+      : importPath.startsWith('/')
+        ? path.resolve(REPO_ROOT, 'static', importPath.slice(1))
+        : path.resolve('src/collections', docDir, importPath);
+    if (fs.existsSync(target)) return true;
+  }
+  return /\.(png|jpe?g|webp|avif|svg|gif|pdf|ico|mp4|webm)$/i.test(importPath);
+}
+
+function resolveImportedAssetAttr(a, ctx, tagName) {
+  if (a.literal) return false;
+  const varName = a.value;
+  const impPath = ctx.imports?.get(varName);
+  if (impPath && checkAssetResolvable(impPath, ctx)) {
+    if (ctx.collection !== 'sistent' && impPath.startsWith('/static/')) {
+      a.value = impPath.slice('/static'.length);
+      a.literal = true;
+      return true;
+    }
+    const bundledName = (ctx.bundle && ctx.collection !== 'sistent' && (impPath.startsWith('../') || (ctx.collection === 'content-learn' && impPath.startsWith('/'))))
+      ? ctx.bundle(impPath)
+      : null;
+    if (bundledName) {
+      a.value = ctx.collection === 'content-learn' ? bundledName : `./${bundledName}`;
+      a.literal = true;
+      return true;
+    } else {
+      a.value = impPath;
+      a.literal = true;
+      if (impPath.startsWith('../') || impPath.startsWith('/')) {
+        ctx.warn(`<${tagName}>: "${impPath}" is outside the page bundle — move it next to index.md`);
+      }
+      return true;
+    }
+  }
+  return false;
+}
+
+const UNITLESS_CSS_PROPS = new Set([
+  'animation-iteration-count',
+  'border-image-outset',
+  'border-image-slice',
+  'border-image-width',
+  'box-flex',
+  'box-flex-group',
+  'box-ordinal-group',
+  'column-count',
+  'columns',
+  'flex',
+  'flex-grow',
+  'flex-positive',
+  'flex-shrink',
+  'flex-negative',
+  'flex-order',
+  'grid-row',
+  'grid-row-end',
+  'grid-row-span',
+  'grid-row-start',
+  'grid-column',
+  'grid-column-end',
+  'grid-column-span',
+  'grid-column-start',
+  'font-weight',
+  'line-clamp',
+  'line-height',
+  'opacity',
+  'order',
+  'orphans',
+  'tab-size',
+  'widows',
+  'z-index',
+  'zoom',
+  'fill-opacity',
+  'flood-opacity',
+  'stop-opacity',
+  'stroke-dasharray',
+  'stroke-dashoffset',
+  'stroke-miterlimit',
+  'stroke-opacity',
+  'stroke-width',
+]);
+
+function jsxStyleToCss(val) {
+  const trimmed = val.replace(/^\{|\}$/g, '').trim();
+  if (!trimmed) return null;
+  const propRe = /([\w-]+)\s*:\s*(?:["']([^"']*)["']|(-?\d+(?:\.\d+)?))/g;
+  const props = [];
+  let m;
+  let lastIndex = 0;
+  while ((m = propRe.exec(trimmed)) !== null) {
+    if (trimmed.slice(lastIndex, m.index).replace(/[\s,]/g, '')) return null;
+    const k = m[1].replace(/([A-Z])/g, '-$1').toLowerCase();
+    const v = m[2] !== undefined ? m[2] : (UNITLESS_CSS_PROPS.has(k) || m[3] === '0' ? m[3] : `${m[3]}px`);
+    props.push(`${k}: ${v}`);
+    lastIndex = propRe.lastIndex;
+  }
+  if (trimmed.slice(lastIndex).replace(/[\s,]/g, '') || !props.length) return null;
+  return props.join('; ');
+}
+
+const GRID_BREAKPOINTS = new Set(['xs', 'sm', 'md', 'lg', 'xl']);
+
+/** Parse a Grid2 size expression such as `{ xs: 12, md: 6 }` into [breakpoint, columns] pairs, or null. */
+function parseGridSize(expr) {
+  const obj = /^\{([\s\S]*)\}$/.exec(expr.trim());
+  if (!obj) return null;
+  const pairs = obj[1].split(',').map((s) => s.trim()).filter(Boolean).map((s) => /^(\w+)\s*:\s*(\d+)$/.exec(s));
+  if (!pairs.length || pairs.some((m) => !m || !GRID_BREAKPOINTS.has(m[1]))) return null;
+  return pairs.map(([, bp, n]) => [bp, n]);
+}
+
+/** <Grid2 container spacing={2}> becomes {{< grid >}}, <Grid2 size={…}> becomes {{< grid-item >}}. */
+function convertGrid(tag, children, ctx, rawFull) {
+  const container = tag.attrs.some((a) => a.key === 'container' && a.value !== 'false');
+  const params = [];
+  for (const a of tag.attrs) {
+    if (a.key === 'container' || DROP_ATTRS.has(a.key)) continue;
+    const sizes = !container && a.key === 'size' && (/^\d+$/.test(a.value) ? [['xs', a.value]] : parseGridSize(a.value));
+    if (sizes) params.push(...sizes);
+    else if (container && a.key === 'spacing' && a.literal && /^\d+(\.\d+)?$/.test(a.value)) params.push(['spacing', a.value]);
+    else {
+      const braced = !a.literal || a.value.startsWith('{');
+      ctx.warn(`<Grid2>: unsupported ${a.key}=${braced ? `{${a.value}}` : `"${a.value}"`}; left as-is`);
+      return rawFull;
+    }
+  }
+  const { text } = dedentWrapperBody(children);
+  const shortcode = container ? 'grid' : 'grid-item';
+  const attrStr = params.map(([k, v]) => ` ${k}=${fmtValue(v)}`).join('');
+  return `{{< ${shortcode}${attrStr} >}}\n${text}\n{{< /${shortcode} >}}`;
+}
+
+/** Text of a JSX fragment like <>Take a{" "}<a href="…">path</a>.</>, or null if it holds other expressions. */
+function jsxFragmentText(expr) {
+  const m = /^<>([\s\S]*)<\/>$/.exec(expr.trim());
+  if (!m) return null;
+  const text = m[1].replace(/\{\s*(["'])\s*\1\s*\}/g, ' ');
+  return /[{}]/.test(text) ? null : text.replace(/\s+/g, ' ').trim();
+}
+
+/** <CommonForm …> becomes a paired {{< common-form >}} whose body is the submit_body shown after submitting. */
+function convertCommonForm(tag, ctx, rawTag, rawFull) {
+  const bodyAttr = tag.attrs.find((a) => a.key === 'submit_body');
+  const body = !bodyAttr ? '' : bodyAttr.literal ? bodyAttr.value : jsxFragmentText(bodyAttr.value);
+  if (body === null) {
+    ctx.warn('<CommonForm>: submit_body is not text or a <>…</> fragment; left as-is');
+    return rawFull;
+  }
+  const rest = { ...tag, attrs: tag.attrs.filter((a) => a !== bodyAttr) };
+  return buildShortcode({ shortcode: 'common-form', paired: true }, rest, body, ctx, rawTag);
+}
+
+function convertLfxPageNav(tag, ctx, rawTag, rawFull) {
+  const loc = ctx.file ? `${ctx.file}: ` : '';
+  const tagSnippet = rawTag.replace(/\s+/g, ' ').trim() || '<LfxPageNav>';
+  const itemsAttr = tag.attrs.find((a) => a.key === 'items');
+  if (!itemsAttr) {
+    ctx.warn(`${loc}<LfxPageNav> missing "items" attribute (${tagSnippet}); left as-is`);
+    return rawFull;
+  }
+  const itemRegex = /\{\s*href:\s*["']([^"']+)["'],\s*label:\s*["']([^"']+)["']\s*\}/g;
+  const items = [];
+  let m;
+  while ((m = itemRegex.exec(itemsAttr.value)) !== null) {
+    items.push({ href: m[1], label: m[2] });
+  }
+  if (!items.length) {
+    ctx.warn(`${loc}<LfxPageNav> unparseable "items" attribute (${tagSnippet}); left as-is`);
+    return rawFull;
+  }
+  const lines = items.map((it) => `- [${it.label}](${it.href})`).join('\n');
+  return `{{< lfx-page-nav >}}\n${lines}\n{{< /lfx-page-nav >}}`;
+}
+
+/* ---------------------------------------------------------------- body conversion */
+function convertSegment(text, ctx) {
+  let out = '', i = 0;
+  const re = /<([A-Za-z][\w.-]*)(?![\w.-])/g;
+  while (true) {
+    re.lastIndex = i;
+    const m = re.exec(text);
+    if (!m) { out += text.slice(i); break; }
+    out += text.slice(i, m.index);
+    const name = m[1];
+    const tag = parseOpenTag(text, m.index);
+    if (!tag) {
+      if (name[0] === name[0].toUpperCase()) ctx.warn(`could not parse <${name}> tag; left as-is`);
+      out += '<';
+      i = m.index + 1;
+      continue;
+    }
+
+    const isHtml = name[0] === name[0].toLowerCase();
+    if (isHtml) {
+      let tagChanged = false;
+      let hasUnresolved = false;
+      for (const a of tag.attrs) {
+        if (ctx.collection !== 'sistent' && Object.hasOwn(HTML_ATTR_RENAMES, a.key)) {
+          a.key = HTML_ATTR_RENAMES[a.key];
+          tagChanged = true;
+        }
+        if (a.key === 'style' && a.value.startsWith('{')) {
+          const css = jsxStyleToCss(a.value);
+          if (css) {
+            a.value = css;
+            a.literal = true;
+            tagChanged = true;
+            continue;
+          } else {
+            hasUnresolved = true;
+            ctx.warn(`non-literal expression for "style" on <${name}>`);
+            continue;
+          }
+        }
+        if (!a.literal) {
+          if (resolveImportedAssetAttr(a, ctx, name)) {
+            tagChanged = true;
+          } else {
+            hasUnresolved = true;
+            ctx.warn(`non-literal expression for "${a.key}" on <${name}>`);
+          }
+        } else if (ctx.collection !== 'sistent' && (a.key === 'src' || a.key === 'href')) {
+          if (a.value.startsWith('../')) {
+            const bundled = ctx.bundle?.(a.value);
+            if (bundled) {
+              a.value = `./${bundled}`;
+              tagChanged = true;
+            } else {
+              ctx.warn(`<${name}>: "${a.value}" is outside the page bundle — move it next to index.md`);
+            }
+          } else if (a.value.startsWith('/static/')) {
+            a.value = a.value.slice('/static'.length);
+            tagChanged = true;
+          } else if (a.value.startsWith('/assets/') || a.value.startsWith('/src/')) {
+            ctx.warn(`<${name}>: "${a.value}" is outside the page bundle — move it next to index.md`);
+          } else if (name === 'img' && a.key === 'src' && a.value.startsWith('/') && ctx.dir && ctx.file) {
+            const relDir = `/${path.dirname(ctx.file).replace(/\\/g, '/')}/`;
+            if (a.value.startsWith(relDir)) {
+              const localName = a.value.slice(relDir.length);
+              if (localName && !localName.includes('/')) {
+                if (fs.existsSync(path.join(ctx.dir, localName))) {
+                  a.value = `./${localName}`;
+                  tagChanged = true;
+                } else {
+                  ctx.warn(`<${name}>: "${a.value}" is missing from the page bundle`);
+                }
+              }
+            }
+          }
+        }
+      }
+
+      const spreadProblems = tag.problems.filter((p) => p.startsWith('spread/expression attribute'));
+      if (spreadProblems.length) spreadProblems.forEach((p) => ctx.warn(`<${name}>: ${p}`));
+      if (tagChanged && !hasUnresolved && !spreadProblems.length) {
+        const attrParts = [];
+        for (const a of tag.attrs) {
+          attrParts.push(`${a.key}="${a.value.replace(/"/g, '&quot;')}"`);
+        }
+        const rendered = `<${name}${attrParts.length ? ' ' + attrParts.join(' ') : ''}${tag.selfClosing ? ' />' : '>'}`;
+        out += rendered;
+        i = tag.end;
+        continue;
+      }
+
+      out += text.slice(m.index, tag.end);
+      i = tag.end;
+      continue;
+    }
+
+    // Component tag (uppercase)
+    for (const a of tag.attrs) {
+      if (!a.literal) {
+        if (resolveImportedAssetAttr(a, ctx, name)) {
+          tag.problems = tag.problems.filter((p) => !p.includes(`non-literal expression for "${a.key}"`));
+        }
+      } else if (ctx.collection !== 'sistent' && /^(?:image|src|img|thumbnail|icon|to|url|\$url|href)$/i.test(a.key)) {
+        if (a.value.startsWith('/static/')) {
+          a.value = a.value.slice('/static'.length);
+        } else if (/^(?:image|src|img|thumbnail|icon)$/i.test(a.key)) {
+          if (a.value.startsWith('../')) {
+            const bundled = ctx.bundle?.(a.value);
+            if (bundled) {
+              a.value = `./${bundled}`;
+            } else {
+              ctx.warn(`<${name}>: "${a.value}" is outside the page bundle — move it next to index.md`);
+            }
+          } else if (a.value.startsWith('/assets/') || a.value.startsWith('/src/')) {
+            ctx.warn(`<${name}>: "${a.value}" is outside the page bundle — move it next to index.md`);
+          }
+        }
+      }
+    }
+
+    const spec = resolveComponentSpec(name, ctx.collection);
+    if (!spec) {
+      ctx.unknown(name);
+      const marker = `<!-- TODO(mdx): unconverted component <${name}> -->\n`;
+      const prev = /\u0000(\d+)\u0000\n$/.exec(out); // marker already there from an earlier run?
+      if (!(prev && ctx.masked?.[+prev[1]] === marker.trim())) out += marker;
+      out += text.slice(m.index, tag.end); i = tag.end; continue;
+    }
+    if (spec.custom === 'unwrap') { out += text.slice(m.index, tag.end); i = tag.end; continue; }
+
+    const isAttrDropped = (k) => (!spec.keepClass || (k !== 'className' && k !== 'class')) && (DROP_ATTRS.has(k) || spec.drop?.has(k));
+    const hasUnresolvedNonLiteral = tag.attrs.some(
+      (a) => !a.literal && !isAttrDropped(a.key) && a.key !== 'key' && a.key !== 'ref' && !spec.exprAttrs?.has(a.key)
+    );
+    if (hasUnresolvedNonLiteral) {
+      tag.problems.forEach((p) => ctx.warn(`<${name}>: ${p}`));
+      let end = tag.end;
+      if (!tag.selfClosing) {
+        const c = findClose(text, tag.end, name);
+        if (c) end = c.end;
+      }
+      out += text.slice(m.index, end);
+      i = end;
+      continue;
+    }
+    tag.problems
+      .filter((p) => !spec.exprAttrs?.has(/^non-literal expression for "(.+)"$/.exec(p)?.[1]))
+      .forEach((p) => ctx.warn(`<${name}>: ${p}`));
+    const countsBefore = ctx.snapshotComponents();
+    let children = '', end = tag.end;
+    if (!tag.selfClosing) {
+      const c = findClose(text, tag.end, name);
+      if (!c) { ctx.warn(`<${name}> has no closing tag; left as-is`); out += text.slice(m.index, tag.end); i = tag.end; continue; }
+      children = convertSegment(text.slice(tag.end, c.start), ctx);
+      end = c.end;
+    }
+    const rawFull = text.slice(m.index, end);
+    // a wrapper left as-is also discards the inner conversions, so their counts go too
+    const countIfConverted = (converted) => {
+      if (converted !== rawFull) ctx.component(name); else ctx.restoreComponents(countsBefore);
+      return converted;
+    };
+    if (spec.custom !== 'grid' && spec.custom !== 'common-form') ctx.component(name);
+    if (spec.custom === 'link') {
+      out += convertLink(tag, children, ctx, text.slice(m.index, tag.end), text.slice(m.index, end));
+    } else if (spec.custom === 'code') {
+      out += convertCode(tag, ctx, text.slice(m.index, tag.end), text.slice(m.index, end));
+    } else if (spec.custom === 'grid') {
+      out += countIfConverted(convertGrid(tag, children, ctx, rawFull));
+    } else if (spec.custom === 'common-form') {
+      out += countIfConverted(convertCommonForm(tag, ctx, text.slice(m.index, tag.end), rawFull));
+    } else if (spec.custom === 'lfx-page-nav') {
+      out += convertLfxPageNav(tag, ctx, text.slice(m.index, tag.end), text.slice(m.index, end));
+    } else {
+      out += buildShortcode(spec, tag, children, ctx, text.slice(m.index, tag.end));
+    }
+    i = end;
+  }
+  return out;
+}
+
+/** Dedent a wrapper body by its common non-empty indent, never modifying fenced code blocks. */
+function dedentWrapperBody(inner) {
+  const trimmed = inner.replace(/^(?:[ \t]*\n)+/, '').replace(/(?:\n[ \t]*)+$/, '');
+  if (!trimmed) return { text: '' };
+  const lines = trimmed.split('\n');
+  const inFenceFlags = new Array(lines.length).fill(false);
+  let fenceChar = null;
+  let fenceLen = 0;
+  for (let idx = 0; idx < lines.length; idx++) {
+    const f = /^\s*(```+|~~~+)/.exec(lines[idx]);
+    if (f && !fenceChar) { fenceChar = f[1][0]; fenceLen = f[1].length; inFenceFlags[idx] = true; }
+    else if (f && fenceChar && f[1][0] === fenceChar && f[1].length >= fenceLen) { inFenceFlags[idx] = true; fenceChar = null; }
+    else if (fenceChar) { inFenceFlags[idx] = true; }
+  }
+  let minIndent = Infinity;
+  for (let idx = 0; idx < lines.length; idx++) {
+    if (inFenceFlags[idx] || !lines[idx].trim()) continue;
+    const m = /^( +)/.exec(lines[idx]);
+    const indent = m ? m[1].length : 0;
+    if (indent < minIndent) minIndent = indent;
+  }
+  const dedentedLines = (!Number.isFinite(minIndent) || minIndent === 0)
+    ? lines
+    : lines.map((line, idx) => (inFenceFlags[idx] || !line.trim() ? line : line.slice(minIndent)));
+  // In MDX v3, 4+ space indentation inside JSX wrappers is JSX/HTML/list indentation, not an indented code block.
+  // Clamp non-fenced 4+ space lines (0 spaces for HTML/JSX tags, 2 spaces for list items and continuation prose) so unwrapping never creates <pre><code> blocks or splits list continuations.
+  const normalizedLines = dedentedLines.map((line, idx) => {
+    if (inFenceFlags[idx] || !/^ {4,}/.test(line)) return line;
+    if (/^ {4,}</.test(line)) return line.replace(/^ +/, '');
+    return '  ' + line.replace(/^ +/, '');
+  });
+  return { text: normalizedLines.join('\n') };
+}
+
+/** Unwrap collection wrapper tags (e.g. <BlogWrapper>...</BlogWrapper>) outside fenced code blocks. */
+function unwrapCollectionWrappers(body, ctx) {
+  const chunks = splitCodeFenceChunks(body);
+  const maskedFences = [];
+  const joined = chunks.map((c) => (c.code ? `\u0000WRAP_FENCE_${maskedFences.push(c.text) - 1}\u0000` : c.text)).join('\n');
+  let out = '', i = 0;
+  const re = /<([A-Z][\w.]*)(?![\w.])/g;
+  while (true) {
+    re.lastIndex = i;
+    const m = re.exec(joined);
+    if (!m) { out += joined.slice(i); break; }
+    const name = m[1];
+    const spec = resolveComponentSpec(name, ctx.collection);
+    if (spec?.custom !== 'unwrap') {
+      out += joined.slice(i, m.index + 1);
+      i = m.index + 1;
+      continue;
+    }
+    const tag = parseOpenTag(joined, m.index);
+    if (!tag || tag.selfClosing) {
+      out += joined.slice(i, m.index + 1);
+      i = m.index + 1;
+      continue;
+    }
+    const c = findClose(joined, tag.end, name);
+    if (!c) {
+      ctx.warn(`<${name}> has no closing tag; left as-is`);
+      out += joined.slice(i, tag.end);
+      i = tag.end;
+      continue;
+    }
+    const rawInner = joined.slice(tag.end, c.start).replace(/\u0000WRAP_FENCE_(\d+)\u0000/g, (_, n) => maskedFences[+n]);
+    const { text: dedentedText } = dedentWrapperBody(rawInner);
+    ctx.component(name);
+    out += joined.slice(i, m.index) + dedentedText;
+    i = c.end;
+  }
+  return out.replace(/\u0000WRAP_FENCE_(\d+)\u0000/g, (_, n) => maskedFences[+n]);
+}
+
+/** Strip `export const ...;` statements deterministically outside code fences. */
+export function stripExportConst(text, ctx) {
+  let out = '';
+  let i = 0;
+  const re = /^[ \t]*export\s+const\s+/gm;
+  while (true) {
+    re.lastIndex = i;
+    const m = re.exec(text);
+    if (!m) { out += text.slice(i); break; }
+    out += text.slice(i, m.index);
+    let j = m.index + m[0].length;
+    let depth = 0, q = null, inLineComment = false, inBlockComment = false;
+    let terminated = false;
+    while (j < text.length) {
+      const c = text[j], next = text[j + 1];
+      if (inLineComment) { if (c === '\n') inLineComment = false; j++; continue; }
+      if (inBlockComment) { if (c === '*' && next === '/') { inBlockComment = false; j += 2; continue; } j++; continue; }
+      if (q) {
+        if (c === '\n' && q !== '`') { q = null; }
+        else if (c === '\\') { j += 2; continue; }
+        else if (c === q) { q = null; j++; continue; }
+        else { j++; continue; }
+      }
+      if (c === '/' && next === '/') { inLineComment = true; j += 2; continue; }
+      if (c === '/' && next === '*') { inBlockComment = true; j += 2; continue; }
+      if (c === '"' || c === "'" || c === '`') { q = c; j++; continue; }
+      if (c === '{' || c === '[' || c === '(') { depth++; j++; continue; }
+      if (c === '}' || c === ']' || c === ')') { if (depth > 0) depth--; j++; continue; }
+      if (c === ';' && depth === 0) {
+        terminated = true;
+        j++;
+        while (j < text.length && (text[j] === ' ' || text[j] === '\t')) j++;
+        if (j < text.length && text[j] === '\r') j++;
+        if (j < text.length && text[j] === '\n') j++;
+        break;
+      }
+      j++;
+    }
+    if (!terminated) {
+      // No terminator found: leave the statement in place instead of
+      // dropping the rest of the file; convertBody already warns on
+      // leftover `export` statements.
+      out += text.slice(m.index);
+      break;
+    }
+    if (ctx?.count) ctx.count('exportsRemoved');
+    i = j;
+  }
+  return out;
+}
+
+/** Convert an MDX body. Code fences and inline code are protected. */
+export function convertBody(body, ctx) {
+  if (!ctx.imports) {
+    ctx.imports = recordImports(body);
+  }
+  const unwrapped = unwrapCollectionWrappers(body, ctx);
+  const chunks = splitCodeFenceChunks(unwrapped);
+  const maskedFences = [];
+  let t = chunks.map((c) => (c.code ? `\u0000FENCE_${maskedFences.push(c.text) - 1}\u0000` : c.text)).join('\n');
+  const masked = []; // protect inline code
+  // `{`template literal`}` attribute values are left alone so the tag parser can read them
+  t = t.replace(/\{\s*`(?:\\.|[^`\\])*`\s*\}|`[^`\n]+`/g, (s) => (s[0] === '{' ? s : `\u0000${masked.push(s) - 1}\u0000`));
+  t = t.replace(/^import\s+(?:[\w$]+\s*,?\s*)?(?:\{[^}]*\}|\*\s+as\s+[\w$]+)?\s*from\s+['"][^'"]+['"][ \t]*;?[ \t]*\r?\n?/gm, () => { ctx.count('importsRemoved'); return ''; });
+  t = t.replace(/^import\s+['"][^'"]+['"][ \t]*;?[ \t]*\r?\n?/gm, () => { ctx.count('importsRemoved'); return ''; });
+  t = stripExportConst(t, ctx);
+  if (/^export\s/m.test(t)) ctx.warn('contains `export` statements (MDX exports are not supported in Hugo)');
+  t = t.replace(/\{\/\*([\s\S]*?)\*\/\}/g, '<!--$1-->');
+  t = t.replace(/<!--[\s\S]*?-->/g, (s) => `\u0000${masked.push(s) - 1}\u0000`); // never scan inside comments
+  ctx.masked = masked;
+  t = convertSegment(t, ctx);
+  if (ctx.collection !== 'sistent') {
+    t = t.replace(/!\[([^\]]*)\]\((\.\.\/[^)\s]+)(\s+"[^"]*"|\s+'[^']*')?\)/g, (full, alt, url, title = '') => {
+      const bundled = ctx.bundle?.(url);
+      if (bundled) return `![${alt}](./${bundled}${title})`;
+      ctx.warn(`![${alt}]: "${url}" is outside the page bundle — move it next to index.md`);
+      return full;
+    });
+    t = t.replace(/(\[[^\]]*\]\()\/static\//g, '$1/');
+  }
+  while (/\u0000\d+\u0000/.test(t)) t = t.replace(/\u0000(\d+)\u0000/g, (_, n) => masked[+n]);
+  t = t.replace(/\u0000FENCE_(\d+)\u0000/g, (_, n) => maskedFences[+n]);
+  return t.replace(/\n{3,}/g, '\n\n');
+}
+
+/* ---------------------------------------------------------------- URL rules (port of gatsby-node.js) */
+/** Port of src/utils/slugify.js. Hugo's urlize differs, so every page gets an explicit `url:` built with this. */
 export const slugify = (text) => String(text).toLowerCase()
   .replace(/\s+/g, '-')
   .replace(/[^\w-]+/g, '')
@@ -42,81 +926,6 @@ export const slugify = (text) => String(text).toLowerCase()
   .replace(/^-+/, '')
   .replace(/-+$/, '');
 
-/* ---------------------------------------------------------------- component map */
-// React children become .Inner of a paired shortcode; props become snake_case params.
-export const COMPONENTS = {
-  Button:             { shortcode: 'button', text: true, alias: { to: 'url', href: 'url', link: 'url' } },
-  CTA_FullWidth:      { shortcode: 'cta-fullwidth' },
-  Terminal:           { shortcode: 'terminal', paired: true, bodyAttr: 'code' },
-  Accordion:          { shortcode: 'accordion', paired: true },
-  AccordionItem:      { shortcode: 'accordion-item', paired: true },
-  Card:               { shortcode: 'card', paired: true },
-  Blockquote:         { shortcode: 'blockquote', selfClose: true },
-  BlockquoteAlt:      { shortcode: 'blockquote', selfClose: true, params: { variant: 'alt' } },
-  InlineQuotes:       { shortcode: 'blockquote', selfClose: true, params: { variant: 'inline' } },
-  Callout:            { shortcode: 'callout', selfClose: true },
-  MeetTheMaintainer:  { shortcode: 'meet-the-maintainer', paired: true },
-  PlaygroundCTA:      { shortcode: 'playground-cta' },
-  DockerExtensionCTA: { shortcode: 'docker-extension-cta' },
-  MesheryDesignEmbed: { shortcode: 'meshery-embed' }, // Phase 4 · meshery-embed implements it
-  Code:               { fence: true },
-  CodeBlock:          { fence: true },
-  Link:               { link: true },
-};
-// Layout wrappers: the Hugo layout supplies their styling, so only the children are kept.
-export const UNWRAP = new Set(['BlogWrapper', 'ResourcesWrapper', 'NewsWrapper', 'ProgramsWrapper', 'CareerWrapper',
-  'BookWrapper', 'EventWrapper', 'ProjectWrapper', 'ChapterStyle', 'Container', 'Row', 'Col', 'React.Fragment']);
-// Per-collection rules. Sistent pages are live MUI demos (P4-08): no component mapping there.
-export const COLLECTION_RULES = { sistent: { components: false } };
-// Where each source collection lands under --dest (default: same name).
-export const COLLECTION_DEST = { 'content-learn': 'learn/learning-paths' };
-// Who owns the remaining warnings (docs/CONVERTER_REPORT.md).
-export const OWNERS = {
-  blog: 'Phase 3 · Blog', news: 'Phase 3 · News', events: 'Phase 3 · Events', resources: 'Phase 3 · Resources',
-  handbook: 'Phase 3 · Community handbook', programs: 'Phase 3 · Programs and careers', careers: 'Phase 3 · Programs and careers',
-  members: 'P3-06 · Members', integrations: 'P3-05 · Meshery integrations', 'content-learn': 'P3-09 · Learn',
-  workshops: 'P3-09 · Learn', 'kanvas-labs': 'P3-09 · Learn', 'service-mesh-books': 'P3-09 · Learn',
-  'service-mesh-workshops': 'P3-09 · Learn', projects: 'Phase 3 · Hand-written pages: Learn, projects and landscape',
-  'use-cases': 'Phase 3 · Hand-written pages: home, Meshery, Kanvas', sistent: 'P4-08 · Sistent component docs',
-};
-const COMPONENT_OWNERS = { MesheryDesignEmbed: 'Phase 4 · meshery-embed', CommonForm: 'P4-02 · Forms', PositionApply: 'P4-02 · Forms',
-  ContentForm: 'P4-02 · Forms' };
-const DROP_ATTRS = new Set(['className', 'class', 'style', 'key', 'ref']);
-
-/* ---------------------------------------------------------------- hand-ported files (P1-06)
- * These MDX files define components or data with `export`. Their data lives in hugo/data/…, their
- * components became shortcodes; `replace` turns the JSX into shortcode calls, `assets` are copied into the bundle.
- */
-export const HAND_PORTS = {
-  'handbook/about/index.mdx': {
-    replace: [[/<JourneySection\s*\/>/, '{{< newcomers-journey >}}']],
-    assets: ['../../../sections/Community/Newcomers-guide/long-arrow.svg'],
-  },
-  'handbook/faq/index.mdx': {
-    replace: [[/<HandbookFaqAccordion[^>]*\/>/, '{{< handbook-faq >}}']],
-  },
-  'handbook/mentorship-programs/index.mdx': {
-    replace: [[/\{data\.map\([\s\S]*\}\)\}/, '{{< mentorship-programs >}}']],
-    assets: 'from-data:handbook/mentorship_programs.yaml',
-  },
-  'handbook/repository-overview/index.mdx': {
-    replace: [[/\{frontendProjects\.map\([\s\S]*?\n\}\)\}/, '{{< repository-overview category="frontend" >}}'],
-      [/\{backendProjects\.map\([\s\S]*?\n\}\)\}/, '{{< repository-overview category="backend" >}}']],
-    assets: 'from-data:handbook/repositories.yaml',
-  },
-  'handbook/recognition/index.mdx': {
-    replace: [[/<div style=\{tableWrap\}>\n[\s\S]*?\n<\/div>/, (m) => [...m.matchAll(/<h4>([^<]+)<\/h4>[\s\S]*?\{(activity|projects|specials)\.map/g)]
-      .map(([, h, g]) => `#### ${h}\n\n{{< recognition-badges group="${{ activity: 'activity', projects: 'project', specials: 'special-recognition' }[g]}" >}}`).join('\n\n')],
-    [/ style=\{recognitionsstyle\}/, '']],
-    assets: 'from-data:handbook/badges.yaml',
-  },
-  'programs/lfx-2021/lfx-2021.mdx': { replace: [[/<LfxLogoImage\s*\/>/, '{{< themed-image light="Linux_Foundation_logo.svg" dark="lfx-white.svg" alt="LFX logo" >}}']] },
-  'programs/lfx-2022/lfx-2022.mdx': { replace: [[/<LfxLogoImage\s*\/>/, '{{< themed-image light="Linux_Foundation_logo.svg" dark="lfx-white.svg" alt="LFX logo" >}}']] },
-  'programs/lfx-2026/lfx-2026.mdx': { replace: [[/<LfxLogoImage\s*\/>/, '{{< themed-image light="Linux_Foundation_logo.svg" dark="lfx-white.svg" alt="LFX logo" class="lfx_logo" >}}']] },
-  'programs/sca-contributhon/index.mdx': { replace: [[/<ThemedScaLogo\s*\/>/, '{{< themed-image light="sca.svg" dark="sca-dark.svg" alt="She Code Africa logo" class="sca_logo" >}}']] },
-};
-
-/* ---------------------------------------------------------------- front matter (minimal YAML reader) */
 /** Read a top-level scalar from YAML front matter text. Returns undefined when absent, null when empty. */
 export function fmGet(fm, key) {
   const lines = fm.split('\n');
@@ -141,27 +950,31 @@ export function fmGet(fm, key) {
 }
 const isTrue = (v) => v === 'true' || v === 'True' || v === 'TRUE'; // js-yaml 3 (gray-matter) booleans
 const yamlStr = (s) => (/^[\w/.-]+$/.test(s) && !/^(true|false|null|yes|no|~|\d[\d.]*)$/i.test(s) ? s : JSON.stringify(s));
+/** Front matter the converter already wrote (`url:` or `build:`): its URL fields are left alone, so reruns are no-ops. */
+const isConvertedFm = (fm) => /^(url|build)\s*:/m.test(fm);
 
-/* ---------------------------------------------------------------- URL rules (port of gatsby-node.js) */
+// createPages builds these collections only for `published: true`; the second set always gets pages.
 const PUBLISHED_ONLY = new Set(['blog', 'resources', 'news', 'service-mesh-books', 'events', 'programs', 'careers', 'members', 'integrations']);
 const ALWAYS_PAGES = new Set(['handbook', 'workshops', 'kanvas-labs', 'sistent', 'content-learn']);
-
-const normUrl = (p) => { const n = posix.normalize('/' + p).replace(/\/+$/, ''); return `${n}/`; };
+const normUrl = (p) => `${path.posix.normalize('/' + p).replace(/\/+$/, '')}/`;
 
 /**
- * Compute the live URL of a document, exactly as gatsby-node.js does.
- * @param collection  first folder under src/collections (or "content-learn")
- * @param rel         path relative to the collection folder, POSIX separators
+ * The live URL of a document, computed exactly like gatsby-node.js (onCreateNode slug + createPages path).
+ * @param collection  first folder under src/collections, or "content-learn"
+ * @param rel         path inside the collection folder, POSIX separators
  * @param fm          front matter text
- * @returns {{url: string|null, reason?: string, fields: object, derived: Array<{url, kind}>, slug: string}}
+ * @returns {{url: string|null, reason?: 'unpublished'|'no-page'|'no-slug', fields: object, derived: Array<{url, kind}>, slug: string}}
+ *   url is null when Gatsby builds no page: `unpublished` becomes `draft: true`, the rest `build: {render: never}`.
+ *   derived lists the extra pages Gatsby builds from the document (`/bio`, `/programs/<programSlug>`).
+ * Throws when Gatsby's slugify would crash on a missing title/category/name.
  */
 export function gatsbyRoute(collection, rel, fm) {
   const get = (k) => fmGet(fm, k);
   const fields = {};
   const derived = [];
-  if (collection === 'content-learn') {
-    const { dir, name } = posix.parse(rel);
-    const p = name === 'index' ? dir : posix.join(dir, name);
+  if (collection === 'content-learn') { // createFilePath + onCreate{Path,Course,Section,Chapter}Node
+    const { dir, name } = path.posix.parse(rel);
+    const p = name === 'index' || name === '_index' ? dir : path.posix.join(dir, name);
     const parts = p.split('/').filter(Boolean);
     const type = ['learnpath', 'course', 'section', 'chapter'][parts.length - 1];
     if (!type) return { url: null, reason: 'no-page', fields, derived, slug: '' };
@@ -187,7 +1000,7 @@ export function gatsbyRoute(collection, rel, fm) {
       case 'sistent': {
         const parts = rel.split('/');
         const component = parts[parts.length - 2];
-        const file = posix.parse(rel).name;
+        const file = path.posix.parse(rel).name;
         slug = `/projects/sistent/components/${component}${file === 'index' ? '' : `/${file}`}`;
         Object.assign(fields, { componentName: component, pageType: file === 'index' ? 'overview' : file });
         break;
@@ -200,682 +1013,814 @@ export function gatsbyRoute(collection, rel, fm) {
   if (!slug) return { url: null, reason: 'no-slug', fields, derived, slug };
   const pagePath = collection === 'integrations' ? `/cloud-native-management/meshery${slug}` : slug;
   if (collection === 'members' && isTrue(get('executive_bio'))) derived.push({ url: normUrl(`${slug}/bio`), kind: 'executive-bio' });
-  if (collection === 'integrations') fields.screenshots = `_images/${slug.split('/')[2]}`;
   return { url: normUrl(pagePath), fields, derived, slug };
 }
 
-/* ---------------------------------------------------------------- tag scanner */
-const isWs = (c) => c === ' ' || c === '\n' || c === '\t' || c === '\r';
+/* ---------------------------------------------------------------- front matter */
+// Every front-matter key that holds an image path. Blog posts also carry dark-mode and SVG variants.
+const IMAGE_KEY = /^(thumbnail|darkthumbnail|thumbnail_svg|darkthumbnail_svg|image|cover|cardImage)\s*:\s*(.*)$/;
+// Keys Hugo reserves for itself: `type`/`layout` would pick templates (`type: Blog` → layouts/Blog/), so they are renamed.
+const FM_RENAME = { type: 'content_type', layout: 'gatsby_layout' };
 
-/** Unescape a JS string literal body (template literals and "…"/'…' inside {}). */
-const unescapeJs = (s) => s.replace(/\\(u\{[0-9a-fA-F]+\}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|[\s\S])/g, (_, e) => {
-  if (e[0] === 'u') return String.fromCodePoint(parseInt(e.replace(/[u{}]/g, ''), 16));
-  if (e[0] === 'x' && e.length === 3) return String.fromCharCode(parseInt(e.slice(1), 16));
-  return { n: '\n', t: '\t', r: '\r', '\n': '' }[e] ?? e;
-});
-
-/** Parse an opening tag starting at text[start] === '<'. Returns null if malformed. */
-export function parseOpenTag(text, start) {
-  let i = start + 1;
-  const nm = /^[A-Za-z_][\w.]*/.exec(text.slice(i, i + 200));
-  if (!nm) return null;
-  const name = nm[0];
-  i += name.length;
-  const attrs = [];
-  const problems = [];
-  while (i < text.length) {
-    while (isWs(text[i])) i++;
-    if (text.startsWith('/>', i)) return { name, attrs, problems, end: i + 2, selfClosing: true };
-    if (text[i] === '>') return { name, attrs, problems, end: i + 1, selfClosing: false };
-    if (text[i] === '{') { // {...spread}
-      const [raw, next] = readBraces(text, i);
-      attrs.push({ key: '', value: raw, literal: false, spread: true });
-      problems.push(`spread/expression attribute ${raw.slice(0, 40)}`);
-      i = next; continue;
-    }
-    const an = /^[$@\w:.-]+/.exec(text.slice(i, i + 100));
-    if (!an) return null;
-    const key = an[0]; i += key.length;
-    while (isWs(text[i])) i++;
-    if (text[i] !== '=') { attrs.push({ key, value: 'true', literal: true, bare: true }); continue; }
-    i++; while (isWs(text[i])) i++;
-    if (text[i] === '"' || text[i] === "'") {
-      const q = text[i]; const j = text.indexOf(q, i + 1);
-      if (j === -1) return null;
-      attrs.push({ key, value: text.slice(i + 1, j), literal: true, raw: text.slice(i, j + 1) }); i = j + 1;
-    } else if (text[i] === '{') {
-      const [raw, next] = readBraces(text, i);
-      const inner = raw.slice(1, -1).trim();
-      const str = /^(["'`])([\s\S]*)\1$/.exec(inner);
-      if (str && !(str[1] === '`' && str[2].includes('${')) && !new RegExp(`(?<!\\\\)${str[1]}`).test(str[2])) attrs.push({ key, value: unescapeJs(str[2]), literal: true, raw });
-      else if (/^(-?\d+(\.\d+)?|true|false)$/.test(inner)) attrs.push({ key, value: inner, literal: true, raw });
-      else if (/^withPrefix\((["'])[^"'`]*\1\)$/.test(inner)) attrs.push({ key, value: inner.slice(12, -2), literal: true, raw });
-      else attrs.push({ key, value: inner, literal: false, raw });
-      i = next;
-    } else return null;
-  }
-  return null;
-}
-
-/** Read a balanced {...} block (string-aware). Returns [rawIncludingBraces, indexAfter]. */
-function readBraces(text, i) {
-  let depth = 0, q = null;
-  for (let j = i; j < text.length; j++) {
-    const c = text[j];
-    if (q) { if (c === '\\') j++; else if (c === q) q = null; continue; }
-    if (c === '"' || c === "'" || c === '`') q = c;
-    else if (c === '{') depth++;
-    else if (c === '}' && --depth === 0) return [text.slice(i, j + 1), j + 1];
-  }
-  return [text.slice(i), text.length];
-}
-
-/** Find the matching </Name> for an open tag whose body starts at `from`. */
-function findClose(text, from, name) {
-  let depth = 1, i = from;
-  const open = new RegExp(`<${name.replace(/\./g, '\\.')}(?![\\w.])`, 'g');
-  const close = `</${name}>`;
-  while (i < text.length) {
-    open.lastIndex = i;
-    const o = open.exec(text);
-    const c = text.indexOf(close, i);
-    if (c === -1) return null;
-    if (o && o.index < c) {
-      const t = parseOpenTag(text, o.index);
-      if (!t) { i = o.index + 1; continue; }
-      if (!t.selfClosing) depth++;
-      i = t.end;
-    } else {
-      if (--depth === 0) return { start: c, end: c + close.length };
-      i = c + close.length;
-    }
-  }
-  return null;
-}
-
-/* ---------------------------------------------------------------- formatting helpers */
-export const snake = (s) => s.replace(/^\$/, '').replace(/([a-z0-9])([A-Z])/g, '$1_$2').replace(/-/g, '_').toLowerCase();
-
-function fmtValue(v) {
-  const flat = String(v).replace(/\s*\n\s*/g, ' ').trim();
-  if (!flat.includes('"')) return `"${flat}"`;
-  if (!flat.includes('`')) return `\`${flat}\``;
-  return `"${flat.replace(/"/g, '&quot;')}"`;
-}
-
-/** Remove the common indentation of a block (MDX ignores it; Markdown would turn it into code). */
-export function dedent(text) {
-  const lines = text.replace(/^\s*\n/, '').replace(/\n\s*$/, '').split('\n');
-  const ind = Math.min(...lines.filter((l) => l.trim()).map((l) => /^[ \t]*/.exec(l)[0].length));
-  return Number.isFinite(ind) ? lines.map((l) => l.slice(Math.min(ind, /^[ \t]*/.exec(l)[0].length))).join('\n') : '';
-}
-
-const lineStart = (text, i) => text.lastIndexOf('\n', i - 1) + 1;
-/** True when position i sits in a block Goldmark treats as raw HTML (Markdown inside would not render). */
-function inHtmlBlock(text, i) {
-  const para = text.lastIndexOf('\n\n', i);
-  const first = text.slice(para === -1 ? 0 : para + 2, i).replace(/^\s*\n/, '');
-  return /^\s{0,3}<\/?[a-z]/.test(first);
-}
-
-const CSS_UNITLESS = new Set(['opacity', 'z-index', 'font-weight', 'line-height', 'flex', 'flex-grow', 'flex-shrink', 'order', 'zoom']);
-/** JSX style object → CSS text, or null when it holds expressions. */
-function styleToCss(expr) {
-  const body = expr.trim().replace(/^\{|\}$/g, '').trim();
-  if (!body) return '';
+/**
+ * `route` (from gatsbyRoute) adds the explicit `url:` with a trailing slash, `draft: true` for unpublished documents,
+ * `build: {render: never}` when Gatsby builds no page, and the route fields (learn path parts, Sistent component).
+ */
+export function convertFrontMatter(fm, slug, ctx, route) {
+  const lines = fm.split('\n').map((l) => l.replace(/\r$/, ''));
   const out = [];
-  for (const part of body.split(/,(?=(?:[^"'`]*["'`][^"'`]*["'`])*[^"'`]*$)/)) {
-    if (!part.trim()) continue;
-    const m = /^\s*["']?([\w-]+)["']?\s*:\s*(?:(["'`])([^"'`]*)\2|(-?\d+(?:\.\d+)?))\s*$/.exec(part);
-    if (!m) return null;
-    const prop = m[1].replace(/([A-Z])/g, '-$1').toLowerCase();
-    const val = m[3] ?? (Number(m[4]) === 0 || CSS_UNITLESS.has(prop) ? m[4] : `${m[4]}px`);
-    out.push(`${prop}: ${val}`);
-  }
-  return out.join('; ');
-}
+  const converted = isConvertedFm(fm);
+  let hasSlug = false;
+  const hasDraft = lines.some((l) => /^\s*draft\s*:/i.test(l));
+  const hasDraftFalse = lines.some((l) => /^\s*draft\s*:\s*false\b/i.test(l));
 
-/* ---------------------------------------------------------------- body conversion */
-/** Rewrite JSX-only attributes on lowercase HTML tags (className, style objects, {imported image}). */
-function fixHtmlTags(text, ctx) {
-  let out = '', i = 0;
-  const re = /<([a-z][\w-]*)(?=[\s/>])/g;
-  while (true) {
-    re.lastIndex = i;
-    const m = re.exec(text);
-    if (!m) { out += text.slice(i); break; }
-    const tag = parseOpenTag(text, m.index);
-    if (!tag) { out += text.slice(i, m.index + 1); i = m.index + 1; continue; }
-    const needs = tag.attrs.some((a) => a.key === 'className' || a.key === 'htmlFor' || a.spread || (a.raw && a.raw[0] === '{'));
-    const refs = tag.attrs.some((a) => (a.key === 'src' || a.key === 'href' || a.key === 'poster') && a.literal && ctx.isRef(a.value));
-    if (!needs && !refs) { out += text.slice(i, tag.end); i = tag.end; continue; }
-    const parts = [];
-    for (const a of tag.attrs) {
-      if (a.spread) { ctx.warn(`<${tag.name}>: dropped spread attribute ${a.value.slice(0, 40)}`); continue; }
-      const key = { className: 'class', htmlFor: 'for' }[a.key] ?? a.key;
-      if (a.bare) { parts.push(key); continue; }
-      let v = a.value;
-      if (!a.literal) {
-        if (a.key === 'style') { const css = styleToCss(v); if (css === null) { ctx.warn(`<${tag.name}>: dropped non-literal style ${v.slice(0, 40)}`); continue; } v = css; }
-        else if (ctx.imports.has(v)) v = ctx.asset(ctx.imports.get(v));
-        else if (/^on[A-Z]/.test(a.key)) { ctx.warn(`<${tag.name}>: dropped event handler "${a.key}"`); continue; }
-        else { ctx.warn(`<${tag.name}>: non-literal expression for "${a.key}"`); parts.push(`${key}=${a.raw}`); continue; }
-      } else if ((key === 'src' || key === 'href' || key === 'poster') && ctx.isRef(v)) v = ctx.ref(v);
-      parts.push(`${key}="${String(v).replace(/"/g, '&quot;')}"`);
-    }
-    out += text.slice(i, m.index) + `<${tag.name}${parts.length ? ' ' + parts.join(' ') : ''}${tag.selfClosing ? ' />' : '>'}`;
-    i = tag.end;
-  }
-  return out;
-}
-
-function buildShortcode(spec, tag, children, ctx) {
-  const attrs = new Map(Object.entries(spec.params || {}));
-  for (const a of tag.attrs) {
-    if (a.spread) continue;
-    if (DROP_ATTRS.has(a.key)) { ctx.count('droppedAttrs'); continue; }
-    const key = spec.alias?.[a.key.replace(/^\$/, '')] ?? snake(a.key);
-    let v = a.value;
-    if (!a.literal) {
-      if (ctx.imports.has(v)) v = ctx.asset(ctx.imports.get(v));
-      else { ctx.warn(`<${tag.name}>: non-literal expression for "${a.key}"`); }
-    } else if (/(^|_)(image|icon|src|thumbnail)$/.test(key) && ctx.isRef(v)) v = ctx.ref(v);
-    attrs.set(key, v);
-  }
-  let body = children ? dedent(children) : '';
-  if (spec.bodyAttr && attrs.has(spec.bodyAttr)) { body = attrs.get(spec.bodyAttr); attrs.delete(spec.bodyAttr); }
-  if (spec.text && body && !attrs.has('text')) { attrs.set('text', body.replace(/\s+/g, ' ')); body = ''; }
-  const attrStr = [...attrs].map(([k, v]) => `${k}=${fmtValue(v)}`).join(' ');
-  const head = `${spec.shortcode}${attrStr ? ' ' + attrStr : ''}`;
-  if (spec.paired || body.trim()) {
-    if (!spec.paired && !spec.selfClose && body.trim()) ctx.warn(`<${tag.name}> had children; emitted paired shortcode — make sure layouts/shortcodes/${spec.shortcode}.html uses .Inner`);
-    return `{{< ${head} >}}\n${body}\n{{< /${spec.shortcode} >}}`;
-  }
-  return spec.selfClose ? `{{< ${head} />}}` : `{{< ${head} >}}`;
-}
-
-function buildFence(tag, ctx, out) {
-  const a = Object.fromEntries(tag.attrs.filter((x) => !x.spread).map((x) => [x.key, x]));
-  const src = a.codeString ?? a.code;
-  if (!src || !src.literal) { ctx.warn(`<${tag.name}>: code is not a literal; left as-is`); return null; }
-  const lang = a.language?.literal ? a.language.value : 'jsx';
-  const code = src.value.replace(/(?:\r?\n[^\S\r\n]*)+$/, '');
-  const indent = /[ \t]*$/.exec(out)[0];
-  const ticks = '`'.repeat(Math.max(3, ...(code.match(/`+/g) || []).map((t) => t.length + 1)));
-  const lines = [`${ticks}${lang}`, ...code.split('\n'), ticks].map((l, n) => (n ? indent : '') + l);
-  return { text: `\n\n${indent}${lines.join('\n')}\n\n`, trimOut: true };
-}
-
-function buildLink(tag, children, ctx, text, at) {
-  const attrs = tag.attrs.filter((x) => !x.spread && !DROP_ATTRS.has(x.key));
-  let to = attrs.find((x) => x.key === 'to' || x.key === 'href');
-  if (to && !to.literal && ctx.imports.has(to.value)) to = { ...to, value: ctx.asset(ctx.imports.get(to.value)), literal: true };
-  if (!to || !to.literal) { ctx.warn(`<Link>: non-literal "to"; left as-is`); return null; }
-  const rest = attrs.filter((x) => x !== to && x.literal);
-  const inner = children.trim();
-  const href = to.value;
-  const plain = !/[<{\n]/.test(inner) && !/\n\s*\n/.test(children);
-  if (plain && inner && !rest.length && !/[\s()<>]/.test(href) && !inHtmlBlock(text, at)) {
-    return `[${inner.replace(/\s+/g, ' ').replace(/([[\]])/g, '\\$1')}](${href})`;
-  }
-  const extra = rest.map((x) => ` ${x.key}="${x.value.replace(/"/g, '&quot;')}"`).join('');
-  return `<a href="${href.replace(/"/g, '&quot;')}"${extra}>${children.replace(/^\s+|\s+$/g, (s) => (s.includes('\n') ? '\n' : s))}</a>`;
-}
-
-function convertSegment(text, ctx) {
-  let out = '', i = 0;
-  const re = /<([A-Z][\w.]*)(?![\w.])/g;
-  while (true) {
-    re.lastIndex = i;
-    const m = re.exec(text);
-    if (!m) { out += text.slice(i); break; }
-    out += text.slice(i, m.index);
-    const name = m[1];
-    const tag = parseOpenTag(text, m.index);
-    if (!tag) { ctx.warn(`could not parse <${name}> tag; left as-is`); out += '<'; i = m.index + 1; continue; }
-    const spec = ctx.mapComponents ? COMPONENTS[name] : undefined;
-    const unwrap = ctx.mapComponents && UNWRAP.has(name);
-    if (!spec && !unwrap && ctx.imports.has(name)) { // import Logo from "./logo.svg" … <Logo />
-      const alt = tag.attrs.find((x) => x.key === 'alt' && x.literal)?.value ?? '';
-      ctx.component('img');
-      out += `<img src="${ctx.asset(ctx.imports.get(name))}" alt="${alt.replace(/"/g, '&quot;')}" />`;
-      i = tag.selfClosing ? tag.end : (findClose(text, tag.end, name)?.end ?? tag.end);
+  for (let idx = 0; idx < lines.length; idx++) {
+    const line = lines[idx];
+    let m;
+    if ((m = /^(?:redirect_from|aliases)\s*:(.*)$/.exec(line))) {
+      const rest = m[1].trim();
+      const canonAlias = (raw) => {
+        const unquoted = raw.trim().replace(/^['"]|['"]$/g, '');
+        return unquoted.startsWith('/') && !/\.[a-z0-9]+$/i.test(unquoted)
+          ? (unquoted === '/' ? '/' : `${unquoted.replace(/\/+$/, '')}/`)
+          : unquoted;
+      };
+      const seen = new Set();
+      const items = [];
+      const addAlias = (raw) => {
+        const canon = canonAlias(raw);
+        if (!canon) return;
+        const key = canon.toLowerCase();
+        if (!seen.has(key)) { seen.add(key); items.push(canon); }
+      };
+      if (!rest) {
+        while (idx + 1 < lines.length && /^\s*-\s+/.test(lines[idx + 1])) {
+          idx++;
+          addAlias(lines[idx].replace(/^\s*-\s+/, ''));
+        }
+      } else if (rest.startsWith('[') && rest.endsWith(']')) {
+        for (const part of rest.slice(1, -1).split(',')) addAlias(part);
+      } else {
+        addAlias(rest);
+      }
+      out.push('aliases:');
+      for (const item of items) out.push(`  - ${item}`);
+      if (/^redirect_from\s*:/.test(line)) ctx.count('redirectFrom');
       continue;
     }
-    if (!spec && !unwrap) {
-      ctx.unknown(name);
-      const marker = `<!-- TODO(mdx): unconverted component <${name}> -->\n`;
-      const prev = /\u0000(\d+)\u0000\n$/.exec(out); // marker already there from an earlier run?
-      if (!(prev && ctx.masked?.[+prev[1]] === marker.trim())) out += marker;
-      out += text.slice(m.index, tag.end); i = tag.end; continue;
-    }
-    let children = '', end = tag.end;
-    if (!tag.selfClosing) {
-      const c = findClose(text, tag.end, name);
-      if (!c) { ctx.warn(`<${name}> has no closing tag; left as-is`); out += text.slice(m.index, tag.end); i = tag.end; continue; }
-      children = convertSegment(text.slice(tag.end, c.start), ctx);
-      end = c.end;
-    }
-    let rep;
-    if (unwrap) rep = { text: dedent(children) };
-    else if (spec.fence) rep = buildFence(tag, ctx, out);
-    else if (spec.link) { const s = buildLink(tag, children, ctx, text, m.index); rep = s === null ? null : { text: s }; }
-    else {
-      tag.attrs.filter((a) => a.spread).forEach((a) => ctx.warn(`<${name}>: spread/expression attribute ${a.value.slice(0, 40)}`));
-      rep = { text: buildShortcode(spec, tag, children, ctx) };
-    }
-    if (!rep) { out += text.slice(m.index, tag.end); i = tag.end; continue; }
-    ctx.component(unwrap ? `${name} (unwrapped)` : name);
-    if (rep.trimOut) out = out.replace(/[ \t]+$/, '');
-    out += rep.text;
-    i = end;
-  }
-  return out;
-}
 
-const IMPORT_RE = /^import\s+((?:(?!\nimport\s)[\s\S])*?)\s+from\s+['"]([^'"]+)['"]\s*;?[ \t]*(?:\r?\n|$)/gm;
-const BLOCK_TAGS = 'div|section|article|aside|details|blockquote|center|header|footer|main|figure|nav';
+    if ((m = /^published\s*:\s*(.*)$/.exec(line))) {
+      const rawVal = m[1].trim();
+      const valWithoutComment = rawVal.replace(/\s*#.*$/, '').trim();
+      const lower = valWithoutComment.toLowerCase();
 
-/** Strip `export …` statements (hand-ported files only): a one-liner, or up to the closing bracket in column 0. */
-function stripExports(t) {
-  const out = [];
-  let skipping = false;
-  for (const line of t.split('\n')) {
-    if (skipping) { if (/^[\]})]/.test(line)) skipping = false; continue; }
-    if (/^export\s/.test(line)) { const open = (line.match(/[[({]/g) || []).length - (line.match(/[\])}]/g) || []).length; skipping = open > 0; continue; }
+      // 1. Only act on boolean values (case-insensitive)
+      if (lower === 'true' || lower === 'false') {
+        if (lower === 'false') {
+          if (hasDraftFalse) {
+            ctx.warn('published: false ignored because draft: false is already present');
+          } else if (!hasDraft) {
+            out.push('draft: true');
+          }
+        }
+        continue;
+      }
+
+      // 2. Placeholder comment template line (e.g. published: # comment)
+      if (rawVal.startsWith('#') || rawVal === '') {
+        continue;
+      }
+
+      // 3. Restrict date branch strictly to ISO dates (YYYY-MM-DD...)
+      if (/^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?)?$/.test(valWithoutComment)) {
+        out.push(`publishDate: ${valWithoutComment}`);
+        continue;
+      }
+
+      // 4. Neither boolean nor ISO date: warn and preserve
+      ctx.warn(`published: invalid value "${rawVal}" (expected boolean or ISO date)`);
+      out.push(line);
+      continue;
+    }
+
+    if ((m = IMAGE_KEY.exec(line))) {
+      const v = m[2].trim().replace(/^['"]|['"]$/g, '');
+      const name = /^\.\.\//.test(v) && ctx.bundle?.(v);
+      if (name) {
+        out.push(`${m[1]}: ${name}`);
+      } else if (/^\.\.\//.test(v) || /^\/?(static|assets|src)\//.test(v)) {
+        ctx.warn(`${m[1]}: "${v}" is outside the page bundle — move it next to index.md`);
+        out.push(line);
+      } else {
+        out.push(`${m[1]}: ${v.replace(/^\.\//, '')}`);
+      }
+      continue;
+    }
+
+    if (!converted && (m = /^(type|layout)(\s*:.*)$/.exec(line))) {
+      out.push(FM_RENAME[m[1]] + m[2]);
+      ctx.count(`${m[1]}Renamed`);
+      continue;
+    }
+
+    if (/^slug\s*:/.test(line)) hasSlug = true;
     out.push(line);
+  }
+  if (!hasSlug && slug) {
+    out.push(`slug: ${slug}`);
+    ctx.count('slugAdded');
+  }
+  if (route && !converted) {
+    const text = out.join('\n');
+    if (fmGet(text, 'title') === undefined) {
+      const t = fmGet(text, 'name') ?? fmGet(text, 'chapterTitle') ?? fmGet(text, 'courseTitle');
+      if (t) out.push(`title: ${JSON.stringify(t)}`);
+    }
+    if (route.url) out.push(`url: ${yamlStr(route.url)}`);
+    else if (route.reason === 'unpublished') { if (fmGet(text, 'draft') === undefined) out.push('draft: true'); }
+    else out.push('build:', '  render: never', '  publishResources: false');
+    for (const [k, v] of Object.entries(route.fields || {})) if (fmGet(text, k) === undefined) out.push(`${k}: ${yamlStr(v)}`);
   }
   return out.join('\n');
 }
 
-/** Convert an MDX body. Code fences and inline code are protected. */
-export function convertBody(body, ctx) {
-  const masked = []; // fenced code, inline code and comments are never scanned
-  const mask = (s) => `\u0000${masked.push(s) - 1}\u0000`;
-  const lines = body.split('\n');
-  const kept = []; let block = null, fence = null;
-  for (const line of lines) {
-    const f = /^\s*(```+|~~~+)/.exec(line);
-    if (!fence && f) { fence = f[1]; block = [line]; continue; }
-    if (fence) {
-      block.push(line);
-      if (f && f[1][0] === fence[0] && f[1].length >= fence.length && !/\S/.test(line.slice(line.indexOf(f[1]) + f[1].length))) { kept.push(mask(block.join('\n'))); fence = null; }
-      continue;
-    }
-    kept.push(line);
-  }
-  if (fence) kept.push(mask(block.join('\n')));
-  // `{`template literal`}` attribute values are left alone so the tag parser can read them
-  let t = kept.join('\n').replace(/\{\s*`(?:[^`\\]|\\.)*`\s*\}|`[^`\n]+`/g, (s) => (s[0] === '{' ? s : mask(s)));
-
-  for (const m of t.matchAll(IMPORT_RE)) { // asset imports → ident map
-    if (!ASSET_EXT.test(m[2])) continue;
-    const target = m[2].startsWith('/static/') ? `url:${m[2].slice(7)}` : ctx.dir ? path.resolve(ctx.dir, m[2]) : null;
-    if (!target) continue;
-    const clause = m[1].trim();
-    const def = /^([\w$]+)/.exec(clause);
-    if (def) ctx.imports.set(def[1], target);
-    for (const n of (/\{([^}]*)\}/.exec(clause)?.[1] ?? '').split(',')) { const p = n.trim().split(/\s+as\s+/); if (p[0]) ctx.imports.set(p[1] ?? p[0], target); }
-  }
-  t = t.replace(IMPORT_RE, () => { ctx.count('importsRemoved'); return ''; });
-  t = t.replace(/^import\s+['"][^'"]+['"]\s*;?[ \t]*\r?\n?/gm, () => { ctx.count('importsRemoved'); return ''; });
-  if (ctx.handPort) t = stripExports(t);
-  if (/^export\s/m.test(t)) ctx.warn('contains `export` statements (MDX exports are not supported in Hugo)');
-  t = t.replace(/\{\/\*([\s\S]*?)\*\/\}/g, '<!--$1-->');
-  t = t.replace(/<!--[\s\S]*?-->/g, mask);
-  t = t.replace(/(?<!=\s*)\{\s*(["'])((?:(?!\1)[^\\\n]|\\.)*)\1\s*\}/g, (_, q, s) => { ctx.count('stringExpressions'); return unescapeJs(s); });
-  ctx.masked = masked;
-  t = fixHtmlTags(t, ctx);
-  t = t.replace(/(!?\[[^\]\n]*\]\()([^)\s]+)((?:\s+"[^"\n]*")?\))/g, (s, a, p, b) => {
-    const id = /^\{([\w$]+)\}$/.exec(p)?.[1];
-    if (id && ctx.imports.has(id)) return a + ctx.asset(ctx.imports.get(id)) + b;
-    return ctx.isRef(p) ? a + ctx.ref(p) + b : s;
-  });
-  t = convertSegment(t, ctx);
-  const expr = t.match(/(?<![{\\])\{(?![{%<])\s*[A-Za-z_$(!.[][^\n]{0,30}/g);
-  if (expr) ctx.warn(`JavaScript expression left in body: ${expr[0].trim()}`);
-  while (/\u0000\d+\u0000/.test(t)) t = t.replace(/\u0000(\d+)\u0000/g, (_, n) => masked[+n]);
-  return fixIndentation(spaceHtmlBlocks(t, ctx), ctx).replace(/\n{3,}/g, '\n\n');
-}
-
-/** Blank lines inside block-level HTML that wraps Markdown, so Goldmark renders the Markdown (MDX does). */
-function spaceHtmlBlocks(text, ctx) {
-  const lines = text.split('\n');
-  const openRe = new RegExp(`^\\s*<(${BLOCK_TAGS})(\\s[^>]*)?>\\s*$`);
-  let fence = null;
-  const md = /\[[^\]\n]+\]\([^)\s]+\)|\*\*\S|__\S|^\s*#{1,6}\s|^\s*[-*+]\s|^\s*\d+\.\s|^\s*```|\{\{</m;
-  for (let i = 0; i < lines.length; i++) {
-    const f = /^\s*(```+|~~~+)/.exec(lines[i]);
-    if (f) { fence = fence ? null : f[1]; continue; }
-    if (fence) continue;
-    const o = openRe.exec(lines[i]);
-    if (!o) continue;
-    let depth = 1, j = i + 1;
-    const openTag = new RegExp(`^\\s*<${o[1]}(\\s[^>]*)?>\\s*$`), closeTag = new RegExp(`^\\s*</${o[1]}>\\s*$`);
-    for (; j < lines.length; j++) { if (openTag.test(lines[j])) depth++; else if (closeTag.test(lines[j]) && --depth === 0) break; }
-    if (j >= lines.length) continue;
-    const inner = lines.slice(i + 1, j).join('\n');
-    if (!md.test(inner)) continue;
-    if (lines[j - 1].trim() !== '') { lines.splice(j, 0, ''); }
-    if (lines[i + 1].trim() !== '') { lines.splice(i + 1, 0, ''); }
-    ctx.count('htmlBlockSpacing');
-  }
-  return lines.join('\n');
-}
-
-/** MDX has no indented code blocks; Markdown does. Pull lines back so indentation stays cosmetic. */
-function fixIndentation(text, ctx) {
-  const lines = text.split('\n');
-  const stack = [];
-  let prevBlank = true, fence = null, shift = 0, pre = false;
-  const width = (s) => s.replace(/\t/g, '    ').length;
-  for (let n = 0; n < lines.length; n++) {
-    const line = lines[n];
-    const lead = /^[ \t]*/.exec(line)[0];
-    const f = /^[ \t]*(```+|~~~+)/.exec(line);
-    if (fence) {
-      if (shift) lines[n] = line.slice(Math.min(shift, lead.length));
-      if (f && f[1][0] === fence[0] && f[1].length >= fence.length) { fence = null; shift = 0; }
-      continue;
-    }
-    if (pre) { if (/<\/pre>/i.test(line)) pre = false; continue; }
-    if (!line.trim()) { prevBlank = true; continue; }
-    let ind = width(lead);
-    if (prevBlank) {
-      while (stack.length && stack[stack.length - 1] > ind) stack.pop();
-      const base = stack.length ? stack[stack.length - 1] : 0;
-      if (ind > base + 3) { lines[n] = ' '.repeat(base) + line.slice(lead.length); if (f) shift = ind - base; ind = base; ctx.count('indentFixed'); }
-    }
-    if (f) { fence = f[1]; prevBlank = false; continue; }
-    if (/<pre[\s>]/i.test(line) && !/<\/pre>/i.test(line)) pre = true;
-    const li = /^([ \t]*)([-*+]|\d{1,9}[.)])( +|$)/.exec(lines[n]);
-    if (li) {
-      const mi = width(li[1]);
-      while (stack.length && stack[stack.length - 1] > mi) stack.pop();
-      stack.push(mi + li[2].length + (li[3].length > 4 || !li[3].length ? 1 : li[3].length));
-    }
-    prevBlank = false;
-  }
-  return lines.join('\n');
-}
-
-/* ---------------------------------------------------------------- front matter conversion */
-const FM_RENAME = { redirect_from: 'aliases', type: 'content_type', layout: 'gatsby_layout' };
-const FM_PATH_QUOTED = /(["'])(\.{1,2}\/[^"'\n]+?\.(?:png|jpe?g|gif|svg|webp|avif|ico|pdf|mp4|webm))\1/gi;
-const FM_PATH_LINE = /^(\s*(?:-\s+)?["\w-]+["]?\s*:\s*|\s*-\s+)(\.{1,2}\/[^\n"'#]*?\.(?:png|jpe?g|gif|svg|webp|avif|ico|pdf|mp4|webm))[ \t]*$/gim;
-const FM_PATH_FLOW = /(?<=[[,]\s*)(\.{1,2}\/[^\s,\]"']+\.(?:png|jpe?g|gif|svg|webp|avif|ico|pdf|mp4|webm))(?=\s*[,\]])/gi;
-
-/** List the relative file paths a front matter references (for shared-image counting). */
-export function fmRefs(fm) {
-  const out = new Set();
-  for (const re of [FM_PATH_QUOTED, FM_PATH_LINE, FM_PATH_FLOW]) for (const m of fm.matchAll(re)) out.add(m[2] ?? m[1]);
-  for (const m of fm.matchAll(FM_PATH_QUOTED)) out.add(m[2]);
-  return [...out].filter((p) => !/^["']/.test(p));
-}
-
-export function convertFrontMatter(fm, route, ctx) {
-  const out = [];
-  for (const line of fm.split('\n')) {
-    let m;
-    if (/^published\s*:/.test(line)) continue; // Hugo reads `published` as a publish date
-    if ((m = /^(redirect_from|type|layout)(\s*:.*)$/.exec(line))) { out.push(FM_RENAME[m[1]] + m[2]); ctx.count(`fm:${m[1]}→${FM_RENAME[m[1]]}`); continue; }
-    out.push(line);
-  }
-  let text = out.join('\n');
-  const rw = (p) => (ctx.ref ? ctx.ref(p, true) : p.replace(/^\.\//, ''));
-  text = text.replace(FM_PATH_QUOTED, (s, q, p) => `${q}${rw(p)}${q}`);
-  text = text.replace(FM_PATH_LINE, (s, k, p) => `${k}${rw(p)}`);
-  text = text.replace(FM_PATH_FLOW, (p) => rw(p));
-  if (!route || /^(url|draft|build)\s*:/m.test(text)) return text; // already converted
-  const add = [];
-  if (fmGet(text, 'title') === undefined) {
-    const t = fmGet(text, 'name') ?? fmGet(text, 'chapterTitle') ?? fmGet(text, 'courseTitle');
-    if (t) add.push(`title: ${JSON.stringify(t)}`);
-  }
-  if (route.url) add.push(`url: ${yamlStr(route.url)}`);
-  else if (route.reason === 'unpublished') add.push('draft: true');
-  else add.push('build:\n  render: never\n  publishResources: false');
-  for (const [k, v] of Object.entries(route.fields || {})) if (fmGet(text, k) === undefined && k !== 'screenshots') add.push(`${k}: ${yamlStr(v)}`);
-  return [text, ...add].filter((s) => s !== '').join('\n');
-}
-
-export function convertFile(source, opts = {}) {
-  const { file = '', collection = file.split('/')[0], rel, dir, route: givenRoute, mapComponents = COLLECTION_RULES[collection]?.components !== false } = opts;
-  const stats = { components: {}, unknown: {}, counters: {}, warnings: [] };
+/**
+ * `dir` is the source document's folder. When given, `../` front-matter images are resolved against it,
+ * listed in stats.assets for the caller to copy into the bundle, and the value is rewritten to the file name.
+ */
+export function convertFile(source, { slug, file = '', collection, dir, renames, taken = () => false, isIndex = false, route } = {}) {
+  const normFile = file ? file.replace(/\\/g, '/').replace(/^\/+/, '') : '';
+  const resolvedCollection = collection ?? (normFile.includes('/') ? normFile.split('/')[0] : '');
+  const stats = { components: {}, unknown: {}, counters: {}, warnings: [], assets: [] };
   const ctx = {
-    dir, imports: new Map(), mapComponents, handPort: !!HAND_PORTS[file],
+    file: normFile,
+    collection: resolvedCollection,
+    dir,
+    renames,
+    isIndex,
+    imports: recordImports(source),
     warn: (m) => stats.warnings.push(m),
     unknown: (n) => { stats.unknown[n] = (stats.unknown[n] || 0) + 1; },
     component: (n) => { stats.components[n] = (stats.components[n] || 0) + 1; },
+    snapshotComponents: () => ({ ...stats.components }),
+    restoreComponents: (s) => { Object.keys(stats.components).forEach((k) => delete stats.components[k]); Object.assign(stats.components, s); },
     count: (k) => { stats.counters[k] = (stats.counters[k] || 0) + 1; },
-    isRef: (v) => /^\.{0,2}\/?[^:?#\s]+\.\w+$/.test(v) && !/^\//.test(v) && ASSET_EXT.test(v),
-    ref: opts.resolve ? (p, inFm) => opts.resolve(p, inFm, ctx) : (p, inFm) => (inFm ? p.replace(/^\.\//, '') : p),
-    asset: (abs) => (abs.startsWith('url:') ? abs.slice(4)
-      : opts.resolveAbs ? opts.resolveAbs(abs, ctx) : posix.relative(toPosix(dir || '.'), toPosix(abs))),
+    bundle: dir && ((v) => {
+      const from = path.resolve(dir, v); const name = path.basename(from);
+      // missing file, or a different file already owns this name in the bundle: leave it for the outside-bundle warning
+      const local = path.join(dir, name);
+      if (!fs.existsSync(from) || (fs.existsSync(local) && local !== from) || taken(name, from)
+        || stats.assets.some((a) => a.name === name && a.from !== from)) return null;
+      const format = sniffImageFormat(fs.readFileSync(from));
+      if (format === 'empty' || format === 'avif' || normalizeAssetFilename(name, format) !== name) return null;
+      if (!stats.assets.some((a) => a.from === from)) stats.assets.push({ from, name });
+      ctx.count('assetsBundled');
+      return name;
+    }),
   };
-  source = source.replace(/\r\n/g, '\n');
   const fmMatch = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(source);
   let fm = '', body = source;
-  if (fmMatch) { fm = fmMatch[1].replace(/\r\n/g, '\n'); body = source.slice(fmMatch[0].length); }
+  if (fmMatch) { fm = fmMatch[1]; body = source.slice(fmMatch[0].length); }
   else ctx.warn('no front matter found; generated a minimal one');
-  let route = givenRoute;
-  if (route === undefined && collection && rel) {
-    try { route = gatsbyRoute(collection, rel, fm); } catch (e) { ctx.warn(`url: ${e.message}`); route = { url: null, reason: 'error', fields: {} }; }
+  if (route?.error) ctx.warn(`url: ${route.error}`);
+  const newFm = convertFrontMatter(fmMatch ? fm : `title: ${slug ?? path.basename(file)}`, slug, ctx, route);
+  const newBody = convertBody(body.replace(/\r\n/g, '\n'), ctx).replace(/^\n+/, '');
+  if (stats.unknown && Object.keys(stats.unknown).length) ctx.warn(`unknown components: ${Object.keys(stats.unknown).join(', ')}`);
+  return { output: `---\n${newFm}\n---\n\n${newBody.trimEnd()}\n`, stats };
+}
+
+/* ---------------------------------------------------------------- template filter */
+export const TEMPLATE_ALLOWLIST = [
+  'blog/blog-template',
+  'blog/meetTheMaintainer-template',
+  'events/Z_event-template',
+  'members/_member-profile-template',
+  'news/news-template',
+  'resources/resources-template',
+];
+
+export function isTemplatePath(rel) {
+  const norm = rel.replace(/\\/g, '/').replace(/^\/+/, '');
+  return TEMPLATE_ALLOWLIST.some((prefix) => norm === prefix || norm.startsWith(prefix + '/'));
+}
+
+/* ---------------------------------------------------------------- asset format detection & normalization */
+export function sniffImageFormat(buf) {
+  if (!buf || buf.length === 0) return 'empty';
+  if (buf.length >= 3 && buf[0] === 0xFF && buf[1] === 0xD8 && buf[2] === 0xFF) return 'jpeg';
+  if (buf.length >= 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4E && buf[3] === 0x47 &&
+    buf[4] === 0x0D && buf[5] === 0x0A && buf[6] === 0x1A && buf[7] === 0x0A) return 'png';
+  if (buf.length >= 12 && buf.subarray(0, 4).toString('ascii') === 'RIFF' &&
+    buf.subarray(8, 12).toString('ascii') === 'WEBP') return 'webp';
+  if (buf.length >= 12 && (buf.subarray(4, 12).toString('ascii') === 'ftypavif' ||
+    (buf.subarray(4, 8).toString('ascii') === 'ftyp' && buf.subarray(8, 12).toString('ascii') === 'mif1'))) return 'avif';
+  if (buf.length >= 4 && buf.subarray(0, 4).toString('ascii') === 'GIF8') return 'gif';
+  const head = buf.subarray(0, Math.min(buf.length, 500)).toString('utf8');
+  if (/<svg[\s>]/i.test(head) || /<\?xml[\s\S]*?<svg/i.test(head)) return 'svg';
+  return 'unknown';
+}
+
+export function normalizeAssetFilename(filename, format) {
+  const ext = path.extname(filename).toLowerCase();
+  if (format === 'empty' || format === 'unknown' || format === 'svg' || format === 'gif') return filename;
+  const base = path.basename(filename, ext);
+  if (format === 'jpeg' && ext !== '.jpg' && ext !== '.jpeg') return `${base}.jpg`;
+  if (format === 'png' && ext !== '.png') return `${base}.png`;
+  if (format === 'webp' && ext !== '.webp') return `${base}.webp`;
+  return filename;
+}
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function assetRefRegExp(relPath) {
+  return new RegExp(`(?<![\\w.-]|/)(\\./)?${escapeRegExp(relPath)}(?![\\w/-]|\\.[a-zA-Z0-9_-])`, 'g');
+}
+
+function splitCodeFenceChunks(text) {
+  const lines = text.split('\n');
+  const chunks = [];
+  let buf = [], inFence = null, fenceLen = 0;
+  for (const line of lines) {
+    const f = /^\s*(```+|~~~+)/.exec(line);
+    if (f && !inFence) {
+      chunks.push({ code: false, text: buf.join('\n') });
+      buf = [line];
+      inFence = f[1][0];
+      fenceLen = f[1].length;
+    } else if (f && inFence && f[1][0] === inFence && f[1].length >= fenceLen) {
+      buf.push(line);
+      chunks.push({ code: true, text: buf.join('\n') });
+      buf = [];
+      inFence = null;
+    } else {
+      buf.push(line);
+    }
   }
-  const newFm = convertFrontMatter(fmMatch ? fm : `title: ${JSON.stringify(path.basename(file || 'untitled', path.extname(file)))}`, route, ctx);
-  body = body.replace(/\r\n/g, '\n');
-  for (const [re, rep] of HAND_PORTS[file]?.replace ?? []) { if (!re.test(body)) ctx.warn(`hand-port: pattern ${re} not found`); body = body.replace(re, rep); }
-  const newBody = convertBody(body, ctx).replace(/^(?:[ \t]*\n)+/, '');
-  if (Object.keys(stats.unknown).length) ctx.warn(`unknown components: ${Object.keys(stats.unknown).join(', ')}`);
-  return { output: `---\n${newFm}\n---\n\n${newBody.trimEnd()}\n`, stats, route };
+  chunks.push({ code: !!inFence, text: buf.join('\n') });
+  return chunks;
+}
+
+function withMaskedNonCodeChunks(text, fn) {
+  return splitCodeFenceChunks(text).map((c) => {
+    if (c.code) return c.text;
+    const urls = [];
+    let t = c.text.replace(/https?:\/\/[^\s)'"]+/g, (u) => `\u0000URL_${urls.push(u) - 1}\u0000`);
+    t = fn(t);
+    return t.replace(/\u0000URL_(\d+)\u0000/g, (_, i) => urls[+i]);
+  }).join('\n');
+}
+
+export function rewriteAssetReferences(text, renames) {
+  if (!renames || Object.keys(renames).length === 0 || !text) return text;
+
+  // Filter and sort renames by old path length descending so longer subpaths match first
+  const entries = Object.entries(renames)
+    .filter(([oldPath, newPath]) => oldPath !== newPath)
+    .sort((a, b) => b[0].length - a[0].length);
+
+  if (entries.length === 0) return text;
+
+  return withMaskedNonCodeChunks(text, (t) => {
+    for (const [oldPath, newPath] of entries) {
+      t = t.replace(assetRefRegExp(oldPath), (_, prefix) => (prefix ? './' : '') + newPath);
+    }
+    return t;
+  });
+}
+
+export function findAssetReferences(text, assetPaths) {
+  if (!assetPaths?.length || !text) return [];
+  const found = new Set();
+  withMaskedNonCodeChunks(text, (t) => {
+    for (const p of assetPaths) {
+      if (!found.has(p) && assetRefRegExp(p).test(t)) found.add(p);
+    }
+    return t;
+  });
+  return [...found];
+}
+
+export function transcodeAvifToWebp(srcFile, destFile, { execFileFn = execFileSync } = {}) {
+  // 1. Try ImageMagick 7 (magick)
+  try {
+    execFileFn('magick', [srcFile, destFile], { stdio: 'ignore' });
+    return true;
+  } catch { }
+
+  // 2. Fall back to ImageMagick 6 (convert) on non-Windows only
+  if (process.platform !== 'win32') {
+    try {
+      execFileFn('convert', [srcFile, destFile], { stdio: 'ignore' });
+      return true;
+    } catch { }
+  }
+
+  // 3. Try Python with Pillow (PIL) via argv
+  const pyCode = 'import sys; from PIL import Image; Image.open(sys.argv[1]).save(sys.argv[2], "WEBP")';
+  try {
+    execFileFn('python3', ['-c', pyCode, srcFile, destFile], { stdio: 'ignore' });
+    return true;
+  } catch { }
+  try {
+    execFileFn('python', ['-c', pyCode, srcFile, destFile], { stdio: 'ignore' });
+    return true;
+  } catch { }
+
+  return false;
 }
 
 /* ---------------------------------------------------------------- filesystem driver */
 function* walk(dir) {
-  const ents = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-  for (const e of ents) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (e.name.startsWith('.') || e.name === 'node_modules') continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) yield* walk(p); else yield p;
   }
 }
-const isDoc = (f) => /\.mdx?$/.test(f);
-const toPosix = (p) => p.split(path.sep).join('/');
-const hash8 = (s) => crypto.createHash('sha1').update(s).digest('hex').slice(0, 8);
 
-/** Scan the source roots into { docs, assetsByDir, docsByDir }. */
-function scan(srcs, { only, exclude }) {
-  const docs = [], assets = [];
-  for (const src of srcs) {
-    const root = path.resolve(src);
-    const single = path.basename(root) === 'content-learn';
-    for (const file of walk(root)) {
-      const r = toPosix(path.relative(root, file));
-      const collection = single ? 'content-learn' : r.split('/')[0];
-      if (!single && !r.includes('/')) continue; // loose files at the collections root
-      if (only && !only.has(collection)) continue;
-      if (exclude?.has(collection)) continue;
-      const rel = single ? r : r.slice(collection.length + 1);
-      const item = { abs: file, collection, rel, srcRoot: single ? root : path.join(root, collection), key: `${collection}/${rel}` };
-      if (isDoc(file)) docs.push(item); else if (!SKIP_EXT.test(file)) assets.push(item);
-    }
-  }
-  return { docs, assets };
-}
-
-/** Decide where each document goes and what its bundle covers. */
-function plan(docs) {
-  const byDir = new Map();
-  for (const d of docs) { const k = path.dirname(d.abs); (byDir.get(k) || byDir.set(k, []).get(k)).push(d); }
-  const dirsWithDocs = [...byDir.keys()];
-  const hasDocsBelow = (dir) => dirsWithDocs.some((d) => d !== dir && d.startsWith(dir + path.sep));
-  const hasAssets = (dir) => fs.readdirSync(dir, { withFileTypes: true }).some((e) => !e.name.startsWith('.') && (e.isDirectory() || (!isDoc(e.name) && !SKIP_EXT.test(e.name))));
-  for (const d of docs) {
-    const dir = path.dirname(d.abs);
-    const relDir = posix.dirname(d.rel);
-    const name = path.basename(d.abs).replace(/\.mdx?$/, '');
-    const siblings = byDir.get(dir);
-    const atRoot = dir === d.srcRoot;
-    if (name === 'index' && !atRoot) {
-      const branch = siblings.length > 1 || hasDocsBelow(dir);
-      Object.assign(d, { kind: branch ? 'branch' : 'leaf', outRel: posix.join(relDir, branch ? '_index.md' : 'index.md'), bundleDir: dir, deep: !branch });
-    } else if (!atRoot && siblings.length === 1 && !hasDocsBelow(dir) && hasAssets(dir)) {
-      Object.assign(d, { kind: 'leaf', outRel: posix.join(relDir, 'index.md'), bundleDir: dir, deep: true });
-    } else {
-      Object.assign(d, { kind: 'page', outRel: posix.join(relDir, `${name}.md`), bundleDir: null, deep: false });
-    }
-  }
-}
-
-export function migrate({ src, dest, dryRun = false, only, exclude, assetsDest, sourceSha } = {}) {
-  const srcs = Array.isArray(src) ? src : [src];
-  assetsDest ??= path.join(dest, '..', 'assets', 'images');
-  const report = { generated: new Date().toISOString(), dryRun, sourceSha: sourceSha ?? null, files: 0, pages: 0, rendered: 0, drafts: 0, headless: 0,
-    derived: 0, assetsCopied: 0, assetsReferenced: 0, assetsShared: 0, assetsSkipped: 0,
-    components: {}, unknown: {}, counters: {}, byCollection: {}, warnings: [], duplicates: [], urls: [] };
-  const bump = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
-  const { docs, assets } = scan(srcs, { only: only && new Set(only), exclude: exclude && new Set(exclude) });
-  plan(docs);
-  const destOf = (d, rel) => posix.join(COLLECTION_DEST[d.collection] ?? d.collection, rel);
-
-  // Pass 1: routes, shared front-matter images, duplicate URLs.
-  const sharedCount = new Map();
-  for (const d of docs) {
-    d.source = fs.readFileSync(d.abs, 'utf8').replace(/\r\n/g, '\n');
-    const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(d.source)?.[1] ?? '';
-    d.fm = fm;
-    try { d.route = gatsbyRoute(d.collection, d.rel, fm); } catch (e) { d.route = { url: null, reason: 'error', fields: {}, derived: [], error: e.message }; }
-    for (const p of fmRefs(fm)) if (p.startsWith('../')) { const abs = path.resolve(path.dirname(d.abs), p); (sharedCount.get(abs) || sharedCount.set(abs, new Set()).get(abs)).add(d.key); }
-  }
-  const progs = new Map(); // gatsby-node.js latestProgramsBySlug: /programs/<programSlug> re-renders the newest program
-  for (const d of docs) if (d.collection === 'programs' && d.route.url) {
-    const k = fmGet(d.fm, 'programSlug') ?? 'null';
-    const cur = progs.get(k);
-    if (!cur || d.route.slug > cur.route.slug) progs.set(k, d);
-  }
-  for (const [k, d] of progs) d.route.derived.push({ url: normUrl(`programs/${k}`), kind: 'program-latest' });
-  const seen = new Map();
-  const claim = (url, who) => { if (seen.has(url)) report.duplicates.push({ url, files: [seen.get(url), who] }); else seen.set(url, who); };
-  for (const d of docs) {
-    if (d.route.url) claim(d.route.url, d.key);
-    for (const x of d.route.derived) claim(x.url, `${d.key} (${x.kind})`);
-  }
-  report.urls = [...seen].map(([url, from]) => ({ url, from })).sort((a, b) => (a.url < b.url ? -1 : 1));
-
-  // Pass 2: convert, copy, write.
-  const writes = new Map(); // dest rel → { data | from }
-  const put = (rel, v) => { writes.set(rel, v); };
-  const coveredDirs = new Map(); // bundle source dir → { deep, outDir }
-  for (const d of docs) if (d.bundleDir) coveredDirs.set(d.bundleDir, { deep: d.deep, outDir: posix.dirname(destOf(d, d.outRel)) });
-
-  for (const d of docs) {
-    const col = (report.byCollection[d.collection] ||= { documents: 0, written: 0, rendered: 0, drafts: 0, headless: 0, derived: 0, withWarnings: 0 });
-    report.files++; col.documents++;
-    const copies = new Map(); // bundle-relative name → abs source
-    const bundleDir = d.bundleDir;
-    const inBundle = (abs) => bundleDir && (d.deep ? abs.startsWith(bundleDir + path.sep) : path.dirname(abs) === bundleDir);
-    const copyIn = (abs) => {
-      let name = path.basename(abs);
-      if ((copies.has(name) && copies.get(name) !== abs) || (bundleDir && fs.existsSync(path.join(bundleDir, name)) && path.join(bundleDir, name) !== abs)) name = `${hash8(toPosix(path.relative(d.srcRoot, abs)))}-${name}`;
-      copies.set(name, abs);
-      return name;
-    };
-    const resolveAbs = (abs, ctx, raw, inFm) => {
-      if (!fs.existsSync(abs)) { ctx.warn(`missing file ${raw ?? toPosix(path.relative(path.dirname(d.abs), abs))}`); return raw ?? abs; }
-      report.assetsReferenced++;
-      if (inBundle(abs)) { const r = toPosix(path.relative(bundleDir, abs)); return inFm || !raw ? r : raw; }
-      if (inFm && (sharedCount.get(abs)?.size ?? 0) >= SHARED_MIN) {
-        const srcTop = path.resolve(d.srcRoot, d.collection === 'content-learn' ? '../src' : '../..');
-        const rel = toPosix(path.relative(srcTop, abs)).replace(/^assets\/images\//, '');
-        put(`@assets/${rel}`, { from: abs });
-        ctx.count('sharedImages');
-        return `/images/${rel}`;
+/** Parse --exclude CLI arguments (comma-separated and/or repeated flags). */
+export function parseExcludeArg(args) {
+  const out = new Set();
+  for (let i = 0; i < args.length; i++) {
+    let raw;
+    if (args[i] === '--exclude' && i + 1 < args.length) raw = args[++i];
+    else if (args[i].startsWith('--exclude=')) raw = args[i].slice('--exclude='.length);
+    if (raw) {
+      for (const item of raw.split(',')) {
+        const norm = item.trim().replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+        if (norm) out.add(norm);
       }
-      ctx.count('copiedIntoBundle');
-      return copyIn(abs);
-    };
-    const resolve = (raw, inFm, ctx) => resolveAbs(path.resolve(path.dirname(d.abs), decodeURI(raw)), ctx, raw, inFm);
-    const handPort = HAND_PORTS[d.key];
-    const { output, stats } = convertFile(d.source, { file: d.key, collection: d.collection, rel: d.rel, dir: path.dirname(d.abs), route: d.route,
-      resolve, resolveAbs: (abs, ctx) => resolveAbs(abs, ctx) });
-    if (d.route.error) stats.warnings.push(`url: ${d.route.error}`);
-    let extra = [];
-    if (handPort?.assets) extra = typeof handPort.assets === 'string' ? dataAssets(handPort.assets, d) : handPort.assets;
-    for (const a of extra) { const abs = path.resolve(path.dirname(d.abs), a); if (fs.existsSync(abs)) copies.set(path.basename(abs), abs); else stats.warnings.push(`hand-port: missing asset ${a}`); }
-    if (d.collection === 'integrations' && d.route.fields.screenshots) { // integrations.js reads _images/<slug> as screenshots
-      const sdir = path.join(d.srcRoot, d.route.fields.screenshots);
-      if (fs.existsSync(sdir)) for (const f of fs.readdirSync(sdir).sort()) if (!f.startsWith('.')) copies.set(`screenshots/${f}`, path.join(sdir, f));
     }
-    let outRel = d.outRel;
-    if (d.kind === 'page' && copies.size) outRel = posix.join(posix.dirname(d.outRel), posix.basename(d.outRel, '.md'), 'index.md'); // needs a bundle
-    const outDir = posix.dirname(destOf(d, outRel));
-    for (const [name, abs] of copies) put(posix.join(outDir, name), { from: abs });
-    put(destOf(d, outRel), { data: output });
-    for (const x of d.route.derived) {
-      const target = posix.join(COLLECTION_DEST[d.collection] ?? d.collection, x.kind === 'executive-bio' ? 'executive-bios' : 'latest', `${x.kind === 'executive-bio' ? posix.basename(posix.dirname(d.rel)) : x.url.split('/')[2]}.md`);
-      const page = `/${posix.dirname(destOf(d, outRel))}`.replace(/\/$/, '') + (outRel.endsWith('_index.md') || outRel.endsWith('/index.md') ? '' : `/${posix.basename(outRel, '.md')}`);
-      const title = fmGet(d.fm, 'title') ?? fmGet(d.fm, 'name') ?? '';
-      put(target, { data: `---\ntitle: ${JSON.stringify(title)}\nurl: ${yamlStr(x.url)}\nlayout: ${x.kind}\nsource_page: ${yamlStr(page)}\nbuild:\n  list: never\n---\n` });
-      report.derived++; col.derived++;
+  }
+  return [...out];
+}
+
+const DOC_RE = /\.mdx?$/;
+const INDEX_RE = /^_?index\.mdx?$/;
+
+/**
+ * Folders that must become Hugo branch bundles (_index.md). A folder qualifies when it has
+ * an index.md(x) AND either (a) holds another .md(x) page beside it (code.mdx, guidance.mdx), or
+ * (b) has any .md(x) anywhere below it (course -> chapter -> section). Everything else stays a
+ * leaf bundle (index.md).
+ */
+export function findBranchDirs(files, root) {
+  const docs = files.filter((f) => DOC_RE.test(f));
+  const indexDirs = new Set(docs.filter((f) => INDEX_RE.test(path.basename(f))).map((f) => path.dirname(f)));
+  const branch = new Set();
+  for (const f of docs) {
+    const dir = path.dirname(f);
+    if (!INDEX_RE.test(path.basename(f))) branch.add(dir); // (a)
+    for (let a = path.dirname(dir); a !== root && a.startsWith(root); a = path.dirname(a)) branch.add(a); // (b)
+  }
+  return new Set([...branch].filter((d) => indexDirs.has(d)));
+}
+
+/**
+ * Pass 0 of migrate(): the Gatsby URL of every document (see gatsbyRoute), the `/programs/<programSlug>` page that
+ * re-renders the newest program (gatsby-node.js latestProgramsBySlug), and every URL claimed twice.
+ * Documents the converter already wrote (`url:`/`build:`) keep their URL and add no extra pages.
+ */
+export function planRoutes(docs, claimed = new Map()) {
+  const routes = new Map(), duplicates = [];
+  const progs = new Map();
+  for (const d of docs) {
+    const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(d.source)?.[1]?.replace(/\r\n/g, '\n') ?? '';
+    if (isConvertedFm(fm)) { const url = fmGet(fm, 'url'); if (url) routes.set(d.file, { url, derived: [], existing: true }); continue; }
+    let r;
+    try { r = gatsbyRoute(d.collection, d.rel, fm); } catch (e) { r = { url: null, reason: 'error', error: e.message, fields: {}, derived: [] }; }
+    routes.set(d.file, r);
+    if (d.collection === 'programs' && r.url) {
+      const k = fmGet(fm, 'programSlug') ?? 'null';
+      const cur = progs.get(k);
+      if (!cur || r.slug > cur.slug) progs.set(k, r);
+    }
+  }
+  for (const [k, r] of progs) r.derived.push({ url: normUrl(`programs/${k}`), kind: 'program-latest' });
+  const claim = (url, who) => {
+    const key = url.toLowerCase();
+    if (claimed.has(key)) duplicates.push({ url, files: [claimed.get(key), who] }); else claimed.set(key, who);
+  };
+  for (const d of docs) {
+    const r = routes.get(d.file);
+    if (r?.url) claim(r.url, d.key);
+    for (const x of r?.derived ?? []) claim(x.url, `${d.key} (${x.kind})`);
+  }
+  return { routes, duplicates };
+}
+
+/** Run front matter + body through convertFile so generated pages are already in converted form (reruns are no-ops). */
+function generatedPage(fmLines, { slug, file, collection }) {
+  return convertFile(`---\n${fmLines.join('\n')}\n---\n`, { slug, file, collection }).output;
+}
+
+export function migrate({ src, dest, dryRun = false, exclude = [], only, execFileFn = execFileSync, collection: collectionName, report: sharedReport, written: sharedWritten, writtenAssets: sharedWrittenAssets, writtenTargets: sharedWrittenTargets, bundledOwners: sharedBundledOwners, urls: sharedUrls, sourceSha }) {
+  const excludeList = Array.isArray(exclude) ? exclude : String(exclude).split(',');
+  const excludeSet = new Set(
+    excludeList.map((s) => String(s).trim().replace(/\\/g, '/').replace(/^\/+|\/+$/g, '')).filter(Boolean)
+  );
+  const onlySet = only && new Set((Array.isArray(only) ? only : String(only).split(',')).map((s) => String(s).trim()).filter(Boolean));
+  const report = sharedReport || {
+    generated: new Date().toISOString(), dryRun, sourceSha: sourceSha ?? null, excluded: [...excludeSet], only: onlySet ? [...onlySet] : null, excludedFiles: 0,
+    files: 0, converted: 0, withWarnings: 0, assetsCopied: 0, assetsBundled: 0,
+    templatesSkipped: 0, skippedTemplates: [], assetsRenamed: 0, assetRenames: [],
+    emptyAssets: [], transcodeFailures: [], renameCollisions: [], assetsTranscoded: [],
+    pagesOut: 0, branchBundles: 0, collisions: [],
+    rendered: 0, drafts: 0, headless: 0, derived: 0, duplicates: [],
+    components: {}, unknown: {}, byCollection: {}, warnings: []
+  };
+  report.duplicates ||= [];
+  const bump = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
+  const root = path.resolve(src);
+  const allFiles = [...walk(root)].sort();
+  // --only <a,b> keeps just those collections (content-learn counts as one collection)
+  const skipCollection = (top) => excludeSet.has(top) || (collectionName && excludeSet.has(collectionName))
+    || (onlySet && !onlySet.has(collectionName || top));
+
+  // Pass 0: URLs. Duplicates abort the run before anything is written (Gatsby's createPagePathGuard would panic).
+  const routeDocs = [];
+  for (const file of allFiles) {
+    const rel = path.relative(src, file).replace(/\\/g, '/');
+    const top = rel.split('/')[0];
+    if (!DOC_RE.test(file) || isTemplatePath(rel) || skipCollection(top)) continue;
+    if (!collectionName && !rel.includes('/')) continue; // loose files beside the collections have no Gatsby route
+    const collection = collectionName || top;
+    routeDocs.push({ file, key: rel, collection, rel: collectionName ? rel : rel.slice(top.length + 1), source: fs.readFileSync(file, 'utf8') });
+  }
+  const { routes, duplicates } = planRoutes(routeDocs, sharedUrls);
+  if (duplicates.length) {
+    report.duplicates.push(...duplicates);
+    return report;
+  }
+  // templates are skipped, so they must not turn a folder into a branch bundle
+  const branchDirs = findBranchDirs(allFiles.filter((f) => !isTemplatePath(path.relative(src, f))), root);
+  // Folders with non-index docs and sibling assets must become leaf bundles (<dir>/<docBase>/index.md)
+  // so Hugo publishes sibling assets next to each page while preserving every page URL.
+  const dirInventory = new Map();
+  for (const file of allFiles) {
+    const relNorm = path.relative(src, file).replace(/\\/g, '/');
+    const topCollection = relNorm.split('/')[0];
+    if (skipCollection(topCollection) || isTemplatePath(path.relative(src, file))) continue;
+    const d = path.dirname(file);
+    let entry = dirInventory.get(d);
+    if (!entry) { entry = { docs: [], assets: 0 }; dirInventory.set(d, entry); }
+    if (DOC_RE.test(file)) entry.docs.push(file);
+    else entry.assets++;
+  }
+  const isLearnSrc = collectionName === 'content-learn' || path.basename(path.resolve(src)) === 'content-learn';
+  const promoteDocsByDir = new Map();
+  for (const [d, entry] of dirInventory.entries()) {
+    const isLearnDir = isLearnSrc || d.replace(/\\/g, '/').split('/').includes('content-learn');
+    const hasIndex = entry.docs.some((f) => INDEX_RE.test(path.basename(f)));
+    if (entry.docs.length > 0 && (entry.assets > 0 || isLearnDir) && (!hasIndex || isLearnDir)) {
+      const docsToPromote = isLearnDir
+        ? entry.docs.filter((f) => !INDEX_RE.test(path.basename(f)))
+        : entry.docs;
+      if (docsToPromote.length > 0) {
+        promoteDocsByDir.set(d, docsToPromote.map((f) => path.basename(f, path.extname(f))));
+      }
+    }
+  }
+  const docFiles = [];
+  const renamesByDir = new Map();
+  const failedTranscodesByDir = new Map();
+  const writtenTargets = sharedWrittenTargets || new Set();
+  const bundledOwners = sharedBundledOwners || new Map();
+  const written = sharedWritten || new Map(); // lower-cased output path -> source path, so two sources never write one file
+  const writtenAssets = sharedWrittenAssets || new Map();
+  const seenAliases = new Map(); // lower-cased canonical alias -> first source rel
+
+  function forEachAncestorDir(fileDir, fn) {
+    let curDir = fileDir;
+    while (true) {
+      fn(curDir);
+      if (curDir === src || path.relative(src, curDir) === '') break;
+      const parent = path.dirname(curDir);
+      if (parent === curDir || path.relative(src, parent).startsWith('..')) break;
+      curDir = parent;
+    }
+  }
+
+  function registerRename(fileDir, oldBaseName, newBaseName) {
+    forEachAncestorDir(fileDir, (curDir) => {
+      const oldRel = path.relative(curDir, path.join(fileDir, oldBaseName)).replace(/\\/g, '/');
+      const newRel = path.relative(curDir, path.join(fileDir, newBaseName)).replace(/\\/g, '/');
+      const map = renamesByDir.get(curDir) || {};
+      map[oldRel] = newRel;
+      renamesByDir.set(curDir, map);
+    });
+  }
+
+  function recordTranscodeFailure(fileDir, baseName, relNorm) {
+    const entry = { file: relNorm, referencedBy: [] };
+    report.transcodeFailures.push(entry);
+    report.warnings.push({ file: relNorm, message: 'AVIF transcoding to WebP failed' });
+    forEachAncestorDir(fileDir, (curDir) => {
+      const relToDocDir = path.relative(curDir, path.join(fileDir, baseName)).replace(/\\/g, '/');
+      const map = failedTranscodesByDir.get(curDir) || new Map();
+      map.set(relToDocDir, entry);
+      failedTranscodesByDir.set(curDir, map);
+    });
+  }
+
+  // Pass 1: assets
+  for (const file of allFiles) {
+    const rel = path.relative(src, file);
+    const relNorm = rel.replace(/\\/g, '/');
+    const topCollection = relNorm.split('/')[0];
+    if (skipCollection(topCollection)) {
+      report.excludedFiles++;
+      continue;
+    }
+    if (isTemplatePath(rel)) {
+      report.templatesSkipped++;
+      report.skippedTemplates.push(relNorm);
+      continue;
+    }
+    const ext = path.extname(file);
+    const isDoc = ext === '.mdx' || ext === '.md';
+    if (isDoc) {
+      docFiles.push(file);
+      continue;
+    }
+
+    // two assets whose paths differ only by case would overwrite each other on a case-insensitive filesystem
+    const fileBuf = fs.readFileSync(file);
+    const format = sniffImageFormat(fileBuf);
+    const dir = path.dirname(file);
+    const oldName = path.basename(file);
+    const targetDir = path.dirname(path.join(dest, rel));
+
+    if (format === 'empty') {
+      const target = path.join(targetDir, oldName);
+      const targetKey = target.toLowerCase();
+      if (writtenAssets.has(targetKey)) {
+        report.collisions.push({ output: relNorm, sources: [writtenAssets.get(targetKey), rel] });
+        continue;
+      }
+      writtenAssets.set(targetKey, rel);
+      writtenTargets.add(target);
+      report.emptyAssets.push(relNorm);
+      report.warnings.push({ file: relNorm, message: 'zero-byte asset' });
+      if (!dryRun) {
+        fs.mkdirSync(targetDir, { recursive: true });
+        fs.copyFileSync(file, target);
+      }
+      report.assetsCopied++;
+      continue;
+    }
+
+    if (format === 'avif') {
+      const lowerExt = ext.toLowerCase();
+      let newName = lowerExt === '.avif' ? `${path.basename(file, ext)}.webp` : oldName;
+      let target = path.join(targetDir, newName);
+      let isRenamed = newName !== oldName;
+
+      if (isRenamed) {
+        if (fs.existsSync(path.join(dir, newName)) || writtenTargets.has(target) || writtenAssets.has(target.toLowerCase())) {
+          report.renameCollisions.push({ from: relNorm, target: newName });
+          report.warnings.push({ file: relNorm, message: `rename collision: ${newName} already exists, skipping rename` });
+          newName = oldName;
+          target = path.join(targetDir, oldName);
+          isRenamed = false;
+        }
+      }
+
+      const targetKey = target.toLowerCase();
+      const outRel = path.join(path.dirname(rel), newName).replace(/\\/g, '/');
+      if (writtenAssets.has(targetKey)) {
+        report.collisions.push({ output: outRel, sources: [writtenAssets.get(targetKey), rel] });
+        continue;
+      }
+      writtenAssets.set(targetKey, rel);
+      writtenTargets.add(target);
+
+      if (!dryRun) {
+        fs.mkdirSync(targetDir, { recursive: true });
+        const ok = transcodeAvifToWebp(file, target, { execFileFn });
+        if (!ok) {
+          recordTranscodeFailure(dir, oldName, relNorm);
+          continue;
+        }
+      }
+      report.assetsTranscoded.push(relNorm);
+      report.assetsCopied++;
+
+      if (isRenamed) {
+        report.assetsRenamed++;
+        report.assetRenames.push({ from: relNorm, to: newName });
+        registerRename(dir, oldName, newName);
+      }
+      continue;
+    }
+
+    let newName = normalizeAssetFilename(oldName, format);
+    const promotedBases = promoteDocsByDir.get(dir);
+    const targetDirs = promotedBases
+      ? promotedBases.map((b) => path.join(path.dirname(path.join(dest, rel)), b))
+      : [path.dirname(path.join(dest, rel))];
+    let target = path.join(targetDirs[0], newName);
+    let isRenamed = newName !== oldName;
+
+    if (isRenamed) {
+      if (fs.existsSync(path.join(dir, newName)) || targetDirs.some((td) => writtenTargets.has(path.join(td, newName))) || writtenAssets.has(target.toLowerCase())) {
+        report.renameCollisions.push({ from: relNorm, target: newName });
+        report.warnings.push({ file: relNorm, message: `rename collision: ${newName} already exists, skipping rename` });
+        newName = oldName;
+        target = path.join(targetDirs[0], oldName);
+        isRenamed = false;
+      } else {
+        report.assetsRenamed++;
+        report.assetRenames.push({ from: relNorm, to: newName });
+        registerRename(dir, oldName, newName);
+      }
+    }
+
+    const targetKey = target.toLowerCase();
+    const outRel = path.join(path.dirname(rel), newName).replace(/\\/g, '/');
+    if (writtenAssets.has(targetKey)) {
+      report.collisions.push({ output: outRel, sources: [writtenAssets.get(targetKey), rel] });
+      continue;
+    }
+    writtenAssets.set(targetKey, rel);
+
+    for (const td of targetDirs) {
+      const t = path.join(td, newName);
+      if (!dryRun) {
+        fs.mkdirSync(td, { recursive: true });
+        fs.copyFileSync(file, t);
+      }
+      writtenTargets.add(t);
+      report.assetsCopied++;
+    }
+  }
+
+  // Pass 2: docs
+  for (const file of docFiles) {
+    const rel = path.relative(src, file);
+    const collection = collectionName || rel.split(path.sep)[0];
+    const ext = path.extname(file);
+    // An index file in a folder that also holds other pages must be _index.md. As index.md it would
+    // make a leaf bundle and Hugo would turn its sibling pages into unrendered resources.
+    const isIndexName = INDEX_RE.test(path.basename(file));
+    const isBranchIndex = (isIndexName && branchDirs.has(path.dirname(file))) || path.basename(file, ext) === '_index';
+    const base = path.basename(file, ext);
+    const isPromotedLeaf = promoteDocsByDir.get(path.dirname(file))?.includes(base);
+    const canPromoteBundle = !isBranchIndex && !isIndexName && !isPromotedLeaf && collection !== 'sistent';
+    let outRel = isBranchIndex
+      ? path.join(path.dirname(rel), '_index.md')
+      : isPromotedLeaf
+        ? path.join(path.dirname(rel), base, 'index.md')
+        : rel.replace(DOC_RE, '.md');
+    let target = path.join(dest, outRel);
+    const bundleDir = canPromoteBundle ? path.join(dest, path.dirname(rel), base) : path.dirname(target);
+    const col = (report.byCollection[collection] ||= { files: 0, converted: 0, pagesOut: 0, branchBundles: 0, withWarnings: 0 });
+
+    report.files++; col.files++;
+    if (!canPromoteBundle) {
+      const key = path.join(dest, outRel).toLowerCase();
+      if (written.has(key)) { report.collisions.push({ output: outRel, sources: [written.get(key), rel] }); continue; }
+      written.set(key, rel);
+    }
+    const slug = isIndexName ? path.basename(path.dirname(file)) : base;
+
+    let sourceText = fs.readFileSync(file, 'utf8');
+    const dirFailures = failedTranscodesByDir.get(path.dirname(file));
+    if (dirFailures) {
+      const docRel = rel.replace(/\\/g, '/');
+      for (const ref of findAssetReferences(sourceText, [...dirFailures.keys()])) {
+        dirFailures.get(ref).referencedBy.push(docRel);
+      }
+    }
+    const dirRenames = renamesByDir.get(path.dirname(file));
+    if (dirRenames) {
+      sourceText = rewriteAssetReferences(sourceText, dirRenames);
+    }
+
+    const isLeaf = (isIndexName && !isBranchIndex) || isPromotedLeaf;
+    const route = routes.get(file);
+    const { output, stats } = convertFile(sourceText, {
+      slug, file: rel, collection, route: route?.existing ? undefined : route,
+      dir: ((!isBranchIndex || collection === 'content-learn') && collection !== 'sistent') ? path.dirname(file) : undefined,
+      isIndex: isIndexName || isPromotedLeaf,
+      renames: dirRenames,
+      taken: (name, from) => {
+        if (canPromoteBundle && name.toLowerCase() === 'index.md') return true;
+        const destPath = path.join(bundleDir, name);
+        const lowerKey = destPath.toLowerCase();
+        if (written.has(lowerKey)) return true;
+        if (writtenTargets.has(destPath)) {
+          const owner = bundledOwners.get(destPath);
+          return owner && from ? owner !== from : true;
+        }
+        if (writtenAssets.has(lowerKey)) {
+          const owner = writtenAssets.get(lowerKey);
+          return owner && from ? owner !== from : true;
+        }
+        return false;
+      },
+    });
+    if (canPromoteBundle) {
+      if (stats.assets.length > 0) {
+        outRel = path.join(path.dirname(rel), base, 'index.md');
+        target = path.join(dest, outRel);
+      }
+      const key = path.join(dest, outRel).toLowerCase();
+      if (written.has(key)) { report.collisions.push({ output: outRel, sources: [written.get(key), rel] }); continue; }
+      written.set(key, rel);
+    }
+    for (const a of stats.assets) {
+      const destPath = path.join(path.dirname(target), a.name);
+      writtenTargets.add(destPath);
+      bundledOwners.set(destPath, a.from);
+      writtenAssets.set(destPath.toLowerCase(), a.from);
+    }
+    const fmAliasMatch = output.match(/^---\n([\s\S]*?)\n---/);
+    if (fmAliasMatch) {
+      const aliasBlock = fmAliasMatch[1].match(/^aliases:\s*\n((?:\s+-\s+[^\n]+\n?)*)/m);
+      if (aliasBlock) {
+        for (const itemLine of aliasBlock[1].split('\n')) {
+          const am = /^\s+-\s+(.+)$/.exec(itemLine);
+          if (!am) continue;
+          const aliasVal = am[1].trim().replace(/^['"]|['"]$/g, '');
+          const aliasKey = aliasVal.toLowerCase();
+          if (seenAliases.has(aliasKey)) {
+            stats.warnings.push(`duplicate alias "${aliasVal}" also claimed by ${seenAliases.get(aliasKey)}`);
+          } else {
+            seenAliases.set(aliasKey, rel.replace(/\\/g, '/'));
+          }
+        }
+      }
     }
     for (const [k, v] of Object.entries(stats.components)) bump(report.components, k, v);
     for (const [k, v] of Object.entries(stats.unknown)) bump(report.unknown, k, v);
-    for (const [k, v] of Object.entries(stats.counters)) bump(report.counters, k, v);
-    if (stats.warnings.length) { col.withWarnings++; [...new Set(stats.warnings)].forEach((w) => report.warnings.push({ file: d.key, message: w })); }
-    report.pages++; col.written++;
-    if (d.route.url) { report.rendered++; col.rendered++; } else if (d.route.reason === 'unpublished') { report.drafts++; col.drafts++; } else { report.headless++; col.headless++; }
-  }
-  for (const a of assets) { // files that live inside a bundle
-    const dir = path.dirname(a.abs);
-    let cover = coveredDirs.get(dir), base = dir;
-    if (!cover) for (let p = path.dirname(dir); p.startsWith(a.srcRoot) && p !== path.dirname(p); p = path.dirname(p)) { const c = coveredDirs.get(p); if (c) { if (c.deep) { cover = c; base = p; } break; } }
-    if (!cover || (cover !== coveredDirs.get(dir) && !cover.deep)) { report.assetsSkipped++; continue; }
-    put(posix.join(cover.outDir, toPosix(path.relative(base, a.abs))), { from: a.abs });
-  }
-  for (const col of Object.keys(report.byCollection)) { // a section page Gatsby never built must not appear at /<collection>/
-    const parts = (COLLECTION_DEST[col] ?? col).split('/');
-    for (let n = 1; n <= parts.length; n++) {
-      const rel = posix.join(...parts.slice(0, n), '_index.md');
-      if (writes.has(rel) || fs.existsSync(path.join(dest, rel))) continue;
-      put(rel, { data: `---\ntitle: ${JSON.stringify(parts[n - 1])}\n# No Gatsby page at this path: the section exists for its children only.\nbuild:\n  render: never\n  list: always\n---\n` });
+    if (stats.warnings.length) {
+      report.withWarnings++; col.withWarnings++;
+      stats.warnings.forEach((w) => report.warnings.push({ file: rel, message: w }));
+    }
+    if (!dryRun) {
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, output);
+      stats.assets.forEach((a) => fs.copyFileSync(a.from, path.join(path.dirname(target), a.name)));
+    }
+    report.assetsBundled += stats.assets.length;
+    report.converted++; col.converted++;
+    report.pagesOut++; col.pagesOut++;
+    if (isBranchIndex) { report.branchBundles++; col.branchBundles++; }
+    if (route && !route.existing) {
+      const kind = route.url ? 'rendered' : route.reason === 'unpublished' ? 'drafts' : 'headless';
+      report[kind]++; bump(col, kind);
+    }
+    // Extra pages Gatsby builds from this document: a stub with the URL that renders the source page (layouts/_default/<kind>.html).
+    for (const x of route?.existing ? [] : route?.derived ?? []) {
+      const relPosix = outRel.replace(/\\/g, '/');
+      const sourcePage = `/${/(^|\/)_?index\.md$/.test(relPosix) ? path.posix.dirname(relPosix) : relPosix.replace(/\.md$/, '')}`.replace(/\/\.$/, '');
+      const name = x.kind === 'executive-bio' ? path.basename(path.dirname(file)) : x.url.split('/')[2];
+      const stubRel = path.join(collection, x.kind === 'executive-bio' ? 'executive-bios' : 'latest', `${name}.md`);
+      const key = path.join(dest, stubRel).toLowerCase();
+      if (written.has(key)) { report.collisions.push({ output: stubRel, sources: [written.get(key), `${rel} (${x.kind})`] }); continue; }
+      written.set(key, `${rel} (${x.kind})`);
+      const title = fmGet(sourceText, 'title') ?? fmGet(sourceText, 'name') ?? name;
+      const stub = generatedPage([`title: ${JSON.stringify(title)}`, `url: ${yamlStr(x.url)}`, `layout: ${x.kind}`,
+        `source_page: ${yamlStr(sourcePage)}`, 'build:', '  list: never'], { slug: name, file: stubRel, collection });
+      if (!dryRun) {
+        fs.mkdirSync(path.dirname(path.join(dest, stubRel)), { recursive: true });
+        fs.writeFileSync(path.join(dest, stubRel), stub);
+      }
+      report.derived++; bump(col, 'derived');
     }
   }
-  report.withWarnings = Object.values(report.byCollection).reduce((n, c) => n + c.withWarnings, 0);
-  report.warningsOutsideSistent = Object.entries(report.byCollection).filter(([k]) => k !== 'sistent').reduce((n, [, c]) => n + c.withWarnings, 0);
-  for (const [rel, v] of writes) {
-    if (v.from) { if (rel.startsWith('@assets/')) report.assetsShared++; else report.assetsCopied++; }
-  }
-  if (report.duplicates.length) return report; // never write a site with colliding URLs
-  if (!dryRun) {
-    for (const [rel, v] of [...writes].sort(([a], [b]) => (a < b ? -1 : 1))) {
-      const target = rel.startsWith('@assets/') ? path.join(assetsDest, rel.slice(8)) : path.join(dest, rel);
-      const data = v.data !== undefined ? Buffer.from(v.data) : fs.readFileSync(v.from);
-      if (fs.existsSync(target) && fs.readFileSync(target).equals(data)) continue;
+  // A section Gatsby never built a page for must not appear at /<collection>/: give it a non-rendering _index.md.
+  for (const collection of new Set(docFiles.map((f) => collectionName || path.relative(src, f).split(path.sep)[0]))) {
+    const dir = collectionName ? '' : collection;
+    const rel = path.join(dir, '_index.md');
+    const target = path.join(dest, rel);
+    if (['_index.md', 'index.md'].some((n) => written.has(path.join(dest, dir, n).toLowerCase()) || fs.existsSync(path.join(dest, dir, n)))) continue;
+    written.set(target.toLowerCase(), `${collection} (section)`);
+    const page = generatedPage([`title: ${JSON.stringify(collection)}`, '# No Gatsby page at this path: the section exists for its children only.',
+      'build:', '  render: never', '  list: always'], { slug: path.basename(path.join(dest, dir)), file: rel, collection });
+    if (!dryRun) {
       fs.mkdirSync(path.dirname(target), { recursive: true });
-      fs.writeFileSync(target, data);
+      fs.writeFileSync(target, page);
     }
   }
   return report;
 }
 
-/** Image paths listed in a hand-ported data file (field `image` / `icon`, bundle-relative names). */
-function dataAssets(spec, d) {
-  const file = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../data', spec.slice('from-data:'.length));
-  if (!fs.existsSync(file)) return [];
-  const src = fs.readFileSync(file, 'utf8');
-  return [...src.matchAll(/^\s*#\s*source:\s*(.+?)\s*$/gm)].map((m) => path.relative(path.dirname(d.abs), path.resolve(path.dirname(d.abs), m[1])));
-}
-
-/* ---------------------------------------------------------------- reports */
-/** Update only `collections` and `source_sha` in data/migration.json; other keys belong to other tools and keep their text. */
+/**
+ * Update `collections` and `source_sha` in data/migration.json. The other keys belong to other tools, so the rest of
+ * the file keeps its text and formatting (one row per line).
+ */
 export function updateProgress(file, report) {
   let text = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '{\n  "collections": []\n}\n';
   const cur = JSON.parse(text);
   const cols = cur.collections || [];
   for (const [name, c] of Object.entries(report.byCollection)) {
     const e = cols.find((x) => x.name === name);
-    if (e) { e.converted = c.written; e.estimate = c.documents; }
-    else cols.push({ name, estimate: c.documents, converted: c.written, owner: '' });
+    if (e) { e.converted = c.converted; e.estimate = Math.max(e.estimate || 0, c.files); }
+    else cols.push({ name, estimate: c.files, converted: c.converted, owner: '' });
   }
   const row = (o) => `{${Object.entries(o).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(', ')}}`;
   const arr = `"collections": [\n${cols.map((o) => `    ${row(o)}`).join(',\n')}\n  ]`;
@@ -898,103 +1843,96 @@ export function updateProgress(file, report) {
   if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) fs.writeFileSync(file, text);
 }
 
-export function renderReportMd(r) {
-  const L = [];
-  const cols = Object.entries(r.byCollection).sort(([a], [b]) => (a < b ? -1 : 1));
-  L.push('# Converter report', '');
-  L.push('Generated by `scripts/migrate-mdx.mjs --report-md` from a dry run over `src/collections` and `content-learn`.',
-    'Regenerate it with the same command; do not edit by hand.', '');
-  if (r.sourceSha) L.push(`Source commit: \`${r.sourceSha}\``, '');
-  L.push('## Summary', '', '| | Count |', '|---|---:|');
-  L.push(`| Documents in | ${r.files} |`, `| Pages out | ${r.pages} |`, `| Rendered (have \`url:\`) | ${r.rendered} |`,
-    `| Drafts (\`published: false\`) | ${r.drafts} |`, `| Headless (Gatsby builds no page) | ${r.headless} |`,
-    `| Extra pages (\`/bio\`, \`/programs/<slug>\`) | ${r.derived} |`, `| Duplicate URLs | ${r.duplicates.length} |`,
-    `| Files with warnings | ${r.withWarnings} |`, `| Files with warnings outside Sistent | ${r.warningsOutsideSistent} |`,
-    `| Assets copied into bundles | ${r.assetsCopied} |`, `| Shared images (assets/images) | ${r.assetsShared} |`, '');
-  L.push('## Per collection', '', '| Collection | In | Out | Rendered | Drafts | Headless | Extra | With warnings |', '|---|---:|---:|---:|---:|---:|---:|---:|');
-  for (const [k, c] of cols) L.push(`| ${k} | ${c.documents} | ${c.written} | ${c.rendered} | ${c.drafts} | ${c.headless} | ${c.derived} | ${c.withWarnings} |`);
-  L.push('');
-  const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
-  L.push('## Conversions', '', '| Component | Count |', '|---|---:|');
-  for (const [k, v] of top(r.components)) L.push(`| ${k} | ${v} |`);
-  L.push('');
-  if (r.duplicates.length) { L.push('## Duplicate URLs', ''); for (const x of r.duplicates) L.push(`- \`${x.url}\`: ${x.files.join(', ')}`); L.push(''); }
-  const byOwner = new Map();
-  for (const w of r.warnings) {
-    const col = w.file.split('/')[0];
-    if (col === 'sistent') continue;
-    const comp = /unknown components: (.*)/.exec(w.message)?.[1].split(', ').find((n) => COMPONENT_OWNERS[n]);
-    const owner = (comp && COMPONENT_OWNERS[comp]) || OWNERS[col] || 'unassigned';
-    const files = byOwner.get(owner) || byOwner.set(owner, new Map()).get(owner);
-    (files.get(w.file) || files.set(w.file, []).get(w.file)).push(w.message);
-  }
-  L.push('## Remaining warnings outside Sistent', '');
-  if (!byOwner.size) L.push('None.', '');
-  for (const [owner, files] of [...byOwner].sort(([a], [b]) => (a < b ? -1 : 1))) {
-    L.push(`### ${owner}`, '');
-    for (const [f, ms] of [...files].sort(([a], [b]) => (a < b ? -1 : 1))) L.push(`- \`${f}\`: ${[...new Set(ms)].map((m) => m.replace(/\|/g, '\\|')).join('; ')}`);
-    L.push('');
-  }
-  L.push('## Conversion rules', '',
-    '| Source | Hugo output |', '|---|---|',
-    '| URL (`onCreateNode` + `createPages`) | explicit `url:` with a trailing slash; `permalink:` wins; integrations get the `/cloud-native-management/meshery` prefix |',
-    '| `published` not `true` (blog, resources, news, events, books, programs, careers, members, integrations) | `draft: true` |',
-    '| collection with no Gatsby page (use-cases, service-mesh-workshops, projects) | `build: { render: never, publishResources: false }` |',
-    '| `executive_bio: true` member / newest program per `programSlug` | extra page in `members/executive-bios/` / `programs/latest/` (`layout: executive-bio` / `program-latest`) |',
-    '| `index.mdx` with sibling or nested pages | `_index.md` (branch bundle); otherwise `index.md` |',
-    '| lone document in a folder / document that needs images | `index.md` of that folder / `<name>/index.md` |',
-    '| `type:`, `layout:`, `redirect_from:`, `published:` | `content_type:`, `gatsby_layout:`, `aliases:`, removed |',
-    '| image path outside the bundle (front matter, `import`, Markdown) | copied into the bundle; a front-matter file used by ' + SHARED_MIN + '+ documents goes once to `assets/images/` as `/images/…` |',
-    '| `<Link to>` | Markdown link; `<a href>` inside raw HTML or with non-text children |',
-    '| `BlogWrapper` … `ProjectWrapper`, `ChapterStyle`, `Row`/`Col`/`Container` | unwrapped (children kept) |',
-    '| `CodeBlock` / `Code` | fenced code block (`language`, default `jsx`) |',
-    '| `Blockquote` / `BlockquoteAlt` / `InlineQuotes` | `{{< blockquote … />}}` with `variant="alt"` / `"inline"` |',
-    '| `Callout`, `MeetTheMaintainer` | paired `callout` / `meet-the-maintainer` |',
-    '| `Button`, `CTA_FullWidth`, `PlaygroundCTA`, `DockerExtensionCTA`, `MesheryDesignEmbed` | `button`, `cta-fullwidth`, `playground-cta`, `docker-extension-cta`, `meshery-embed` |',
-    '| `className`, `style={{…}}`, `{"literal"}`, `{importedImage}` | `class`, CSS text, the literal, the bundle file |',
-    '| Sistent | no component mapping (live MUI demos, P4-08) |', '',
-    'Hand-ported `export` files (data in `data/handbook/`, shortcodes in `layouts/shortcodes/`): `handbook/about` → `newcomers-journey`, ' +
-    '`handbook/faq` → `handbook-faq`, `handbook/mentorship-programs` → `mentorship-programs`, `handbook/repository-overview` → ' +
-    '`repository-overview category="frontend|backend"`, `handbook/recognition` → `recognition-badges`, `programs/lfx-2021|2022|2026` and ' +
-    '`programs/sca-contributhon` → `themed-image light=… dark=…`.', '');
-  const sis = r.byCollection.sistent;
-  if (sis) L.push('## Sistent', '', `${sis.withWarnings} of ${sis.documents} Sistent documents have warnings. They are live MUI demos, so the converter does not map their components; P4-08 owns them.`, '');
-  L.push('## Unknown components (all collections)', '', top(r.unknown).map(([k, v]) => `${k}×${v}`).join(', ') || 'None.', '');
-  return L.join('\n');
-}
-
 /* ---------------------------------------------------------------- CLI */
 function main() {
   const args = process.argv.slice(2);
   const get = (f) => { const i = args.indexOf(f); return i === -1 ? undefined : args[i + 1]; };
-  const all = (f) => args.flatMap((a, i) => (a === f ? [args[i + 1]] : []));
-  const list = (f) => get(f)?.split(',').map((s) => s.trim()).filter(Boolean);
   const defaultSrc = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../src/collections');
-  const src = all('--src').length ? all('--src') : (fs.existsSync(defaultSrc) ? [defaultSrc] : []);
-  if (args.includes('--help') || !src.length) {
-    console.log(`Usage: migrate-mdx.mjs [--src <dir>]... [--dest content] [--dry-run] [--only a,b] [--exclude a,b]
-       [--report report.json] [--report-md docs/CONVERTER_REPORT.md] [--progress data/migration.json]
-       [--source-sha <sha>] [--assets-dest assets/images] [--strict]
-  --src may be repeated (src/collections and content-learn). Duplicate URLs always exit 1.`);
+  const src = get('--src') || (fs.existsSync(defaultSrc) ? defaultSrc : undefined);
+  if (args.includes('--help') || !src) {
+    console.log('Usage: migrate-mdx.mjs [--src <collections dir>]... [--dest content] [--only <col1,col2>] [--exclude <col1,col2>] [--dry-run] [--report report.json] [--progress data/migration.json] [--source-sha <sha>] [--strict]');
+    console.log('  --src may be repeated (src/collections and content-learn). Duplicate URLs always exit 1 and write nothing.');
     process.exit(args.includes('--help') ? 0 : 1);
   }
   const dryRun = args.includes('--dry-run');
-  let sourceSha = get('--source-sha');
-  if (!sourceSha) try { sourceSha = execFileSync('git', ['-C', src[0], 'rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { /* not a git checkout */ }
-  const report = migrate({ src, dest: get('--dest') || 'content', dryRun, only: list('--only'), exclude: list('--exclude'), assetsDest: get('--assets-dest'), sourceSha });
-  if (get('--report')) fs.writeFileSync(get('--report'), JSON.stringify(report, null, 2));
-  if (get('--report-md')) fs.writeFileSync(get('--report-md'), renderReportMd(report));
-  if (get('--progress') && !dryRun && !report.duplicates.length) updateProgress(get('--progress'), report);
-  const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}×${v}`).join(', ') || '—';
-  console.log(`${dryRun ? '[dry-run] ' : ''}${report.pages}/${report.files} documents → ${report.rendered} pages with url:, ${report.drafts} drafts, ${report.headless} headless, ${report.derived} extra pages`);
-  console.log(`${report.assetsCopied} assets into bundles, ${report.assetsShared} shared images, ${report.withWarnings} files with warnings (${report.warningsOutsideSistent} outside sistent)`);
-  console.log(`components: ${top(report.components)}`);
-  console.log(`unknown:    ${top(report.unknown)}`);
+  const exclude = parseExcludeArg(args);
+  const only = get('--only')?.split(',').map((x) => x.trim()).filter(Boolean);
+  const destRoot = get('--dest') || 'content';
+  const srcs = args.flatMap((a, i) => (a === '--src' ? [args[i + 1]] : []));
+  const written = new Map();
+  const writtenAssets = new Map();
+  const writtenTargets = new Set();
+  const bundledOwners = new Map();
+  const urls = new Map();
+  let report;
+  for (const s of srcs.length ? srcs : [src]) {
+    const learn = path.basename(path.resolve(s)) === 'content-learn';
+    report = migrate({
+      src: s,
+      dest: learn ? path.join(destRoot, 'learn', 'learning-paths') : destRoot,
+      dryRun,
+      exclude,
+      only,
+      collection: learn ? 'content-learn' : undefined,
+      report,
+      written,
+      writtenAssets,
+      writtenTargets,
+      bundledOwners,
+      urls,
+      sourceSha: get('--source-sha'),
+    });
+    if (report.duplicates.length) break;
+  }
   if (report.duplicates.length) {
-    console.error(`\n${report.duplicates.length} duplicate URL(s) — Gatsby would panic (createPagePathGuard). Nothing written.`);
+    console.error(`${report.duplicates.length} duplicate URL(s): Gatsby would panic (createPagePathGuard). Nothing written.`);
     report.duplicates.forEach((x) => console.error(`  ${x.url}: ${x.files.join(' and ')}`));
     process.exit(1);
   }
-  if (args.includes('--strict') && report.withWarnings) process.exit(1);
+  if (get('--report')) fs.writeFileSync(get('--report'), JSON.stringify(report, null, 2));
+  if (get('--progress') && !dryRun) updateProgress(get('--progress'), report);
+  const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}×${v}`).join(', ') || '—';
+  console.log(`${dryRun ? '[dry-run] ' : ''}${report.converted}/${report.files} documents converted, ${report.assetsCopied} assets (+${report.assetsBundled} pulled into bundles), ${report.templatesSkipped} templates skipped, ${report.withWarnings} with warnings`);
+  console.log(`URLs: ${report.rendered} pages with url:, ${report.drafts} drafts (unpublished), ${report.headless} headless (no Gatsby page), ${report.derived} extra pages (/bio, /programs/<slug>)`);
+  if (report.excluded?.length) {
+    console.log(`Excluded collections (${report.excluded.join(', ')}): ${report.excludedFiles} files skipped`);
+  }
+  if (report.skippedTemplates?.length) {
+    console.log(`Skipped template items (${report.skippedTemplates.length}):`);
+    report.skippedTemplates.forEach((t) => console.log(`  - ${t}`));
+  }
+  if (report.emptyAssets?.length) {
+    console.log(`Zero-byte SVGs warning list (${report.emptyAssets.length}):`);
+    report.emptyAssets.forEach((s) => console.log(`  - ${s}`));
+  }
+  if (report.assetRenames?.length) {
+    console.log(`Normalized mismatched assets (${report.assetRenames.length}):`);
+    report.assetRenames.forEach((r) => console.log(`  - ${r.from} -> ${r.to}`));
+  }
+  if (report.renameCollisions?.length) {
+    console.log(`Rename collisions skipped (${report.renameCollisions.length}):`);
+    report.renameCollisions.forEach((c) => console.log(`  - ${c.from} -> ${c.target} (target already exists)`));
+  }
+  if (report.transcodeFailures?.length) {
+    console.log(`AVIF transcode failures (${report.transcodeFailures.length}):`);
+    report.transcodeFailures.forEach((f) => {
+      const refs = f.referencedBy?.length ? ` (referenced by: ${f.referencedBy.join(', ')})` : '';
+      console.log(`  - ${f.file}${refs}`);
+    });
+  }
+  console.log(`components → shortcodes: ${top(report.components)}`);
+  console.log(`unknown components:      ${top(report.unknown)}`);
+  for (const [name, c] of Object.entries(report.byCollection).sort(([a], [b]) => a.localeCompare(b))) {
+    const flag = c.files === c.pagesOut ? 'ok      ' : 'MISMATCH';
+    console.log(`  ${flag} ${name}: ${c.files} documents in -> ${c.pagesOut} pages out (${c.branchBundles} branch bundles)`);
+  }
+  for (const c of report.collisions) console.error(`COLLISION: ${c.sources.join(' + ')} both write ${c.output}`);
+  if (report.collisions.length) process.exit(1);
+  if (report.transcodeFailures?.length) {
+    process.exit(1);
+  }
+  if (args.includes('--strict') && (report.withWarnings || report.transcodeFailures?.length)) {
+    process.exit(1);
+  }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

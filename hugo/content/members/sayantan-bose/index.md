@@ -1,7 +1,7 @@
 ---
 name: Sayantan Bose
 position: Contributor
-image_path: sayantan-bose.jpeg
+image_path: ./sayantan-bose.jpeg
 github: sayantan1413
 linkedin: sayantan-bose-14134a1a6
 layer5: 4ea5c578-1cd4-4078-a08d-fbe1ca553663
@@ -15,6 +15,7 @@ badges:
   - patterns
 blurb: Mesh Head
 status: Inactive
+slug: sayantan-bose
 title: "Sayantan Bose"
 url: /community/members/sayantan-bose/
 ---

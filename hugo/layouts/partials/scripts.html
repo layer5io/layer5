@@ -1,6 +1,10 @@
-{{- /* Site-wide JS: chrome behaviors (main.js + chrome/*: consent+GTM, mega-menu/drawer, signed-in island)
-       + content behaviors (content.js). Feature islands load separately (P4-00). */ -}}
-{{ $js := slice }}
-{{ range slice "main" "chrome/consent" "chrome/nav" "chrome/user" "content" }}{{ with resources.Get (printf "js/%s.js" .) }}{{ $js = $js | append . }}{{ end }}{{ end }}
-{{ $js = $js | resources.Concat "js/site.js" | resources.Minify | resources.Fingerprint }}
+{{ $consentOptions := dict "targetPath" "js/cookie-consent.js" "minify" true }}
+{{ $consentJS := resources.Get "js/cookie-consent.mjs" | js.Build $consentOptions | resources.Fingerprint }}
+<script src="{{ $consentJS.RelPermalink }}" integrity="{{ $consentJS.Data.Integrity }}" defer></script>
+{{ $js := resources.Get "js/main.js" | resources.Minify | resources.Fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- /* Signed-in header island (P2-03) and content behaviors (code-block copy, P2-05). */}}
+{{ $accountJS := resources.Get "js/account.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ $accountJS.RelPermalink }}" integrity="{{ $accountJS.Data.Integrity }}" defer></script>
+{{ $contentJS := resources.Get "js/content.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ $contentJS.RelPermalink }}" integrity="{{ $contentJS.Data.Integrity }}" defer></script>

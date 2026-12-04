@@ -1,7 +1,7 @@
 ---
 name: Shreyas Mishra
 position: Contributor
-image_path: shreyas-mishra.jpeg
+image_path: ./shreyas-mishra.jpeg
 github: Shreyas220
 twitter: Shreyas51789996
 linkedin: shreyasmishra1
@@ -11,6 +11,7 @@ bio: I'm an undergrad from India studying Computer Science and Engineering. I am
 badges:
   - patterns
 status: Inactive
+slug: shreyas-mishra-lw
 title: "Shreyas Mishra"
 url: /community/members/shreyas-mishra/
 ---

@@ -39,11 +39,12 @@ featureList: [
   "Integrates with other AWS services"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with AWS MQ"
 howItWorksDetails: "Simplified message brokering for Kubernetes applications on AWS"
+slug: aws-mq-controller
 url: /cloud-native-management/meshery/integrations/aws-mq/
 ---
 

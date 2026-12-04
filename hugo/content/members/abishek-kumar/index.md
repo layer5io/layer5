@@ -1,7 +1,7 @@
 ---
 name: Abishek Kumar
 position: Maintainer
-image_path: abishek-kumar.webp
+image_path: ./abishek-kumar.webp
 github: kumarabd
 linkedin: abishek-kumar-51a1761b
 twitter: abd_abishek
@@ -18,6 +18,7 @@ badges:
 maintainer: yes
 blurb: Mesh Head
 status: Inactive
+slug: abishek-kumar
 title: "Abishek Kumar"
 url: /community/members/abishek-kumar/
 ---

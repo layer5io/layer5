@@ -63,11 +63,12 @@ featureList: [
   "Provides monitoring and alerting"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages MySQL"
 howItWorksDetails: "Streamlined MySQL management within Kubernetes"
+slug: mysql-operator
 url: /cloud-native-management/meshery/integrations/mysql-operator/
 ---
 

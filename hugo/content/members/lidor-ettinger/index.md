@@ -1,7 +1,7 @@
 ---
 name: Lidor Ettinger
 position: Contributor
-image_path: lidor-ettinger.jpeg
+image_path: ./lidor-ettinger.jpeg
 github: naturalett
 twitter: EttingerLidor
 linkedin: lidor-ettinger-a4725b134
@@ -12,6 +12,7 @@ badges:
  - image-hub
 blurb: DevOps
 status: Inactive
+slug: lidor-ettinger
 title: "Lidor Ettinger"
 url: /community/members/lidor-ettinger/
 ---

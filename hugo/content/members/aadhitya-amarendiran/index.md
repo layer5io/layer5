@@ -1,7 +1,7 @@
 ---
 name: Aadhitya Amarendiran
 position: Maintainer
-image_path: aadhitya-amarendiran.jpeg
+image_path: ./aadhitya-amarendiran.jpeg
 github: alphaX86
 twitter: KryoX64
 linkedin: alphaX86
@@ -14,6 +14,7 @@ badges:
 - docs
 status: Inactive
 maintainer: yes
+slug: aadhitya-amarendiran
 title: "Aadhitya Amarendiran"
 url: /community/members/aadhitya-amarendiran/
 ---

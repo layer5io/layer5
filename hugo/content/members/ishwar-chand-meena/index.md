@@ -1,7 +1,7 @@
 ---
 name: Ishwar Chand Meena
 position: Contributor
-image_path: ishwar-chand-meena.jpg
+image_path: ./ishwar-chand-meena.jpg
 github: ishwar170695
 twitter: Ishwarinfra
 linkedin: ishwar-chand-meena-a81a87321
@@ -15,6 +15,7 @@ maintainer: no
 meshmate: no
 emeritus: no
 community_manager: no
+slug: ishwar-chand-meena
 title: "Ishwar Chand Meena"
 url: /community/members/ishwar-chand-meena/
 ---

@@ -1,7 +1,7 @@
 ---
 name: Cesar Roman
 position: Contributor
-image_path: cesar-roman.webp
+image_path: ./cesar-roman.webp
 github: cesartheroman
 twitter: cesartheroman
 linkedin: cesartheroman
@@ -11,6 +11,7 @@ bio: I'm a Chicago-based, "Boogie Down Bronx" raised, full stack software engine
 badges:
   - ui-ux
 status: Active
+slug: cesar-roman
 title: "Cesar Roman"
 url: /community/members/cesar-roman/
 ---

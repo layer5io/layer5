@@ -1,5 +1,6 @@
 ---
 title: "Traffic Splitting with Meshery"
+slug: traffic_splitting_with_meshery
 url: /learn/kanvas-labs/traffic-splitting-with-meshery/
 ---
 

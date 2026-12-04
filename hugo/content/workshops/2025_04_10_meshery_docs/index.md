@@ -3,12 +3,13 @@ title: "Contributing Training Series: Meshery Docs"
 technology: "Hugo, Jekyll, Markdown, HTML, CSS"
 trainer: "Zihan Kuang"
 profile: "https://layer5.io/community/members/zihan-kuang"
-thumbnail: "meshery_docs.webp"
+thumbnail: meshery_docs.webp
 video: https://www.youtube.com/watch?v=7wRbbOSwrtI
 slack: http://slack.layer5.io
 #rurl: https://docs.google.com/presentation/d/1kQIzSa4f-pOH8cM4SwEdbFZGI_SXVyyhc9zUZPB7bsI/edit?slide=id.g34811bf5022_0_3#slide=id.g34811bf5022_0_3
 date: 2025-04-10 02:08:05 +0000
 status: "delivered"
+slug: 2025_04_10_meshery_docs
 url: /learn/workshops/contributing-training-series-meshery-docs/
 ---
 
@@ -35,6 +36,6 @@ You will learn to:
 <br />
 <h4 style="margin-bottom: 1.25rem">Workshop Recording</h4>
 
-<iframe width="50%" src="https://www.youtube.com/embed/7wRbbOSwrtI" loading="lazy" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowFullScreen></iframe>
+<iframe width="50%" src="https://www.youtube.com/embed/7wRbbOSwrtI" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowFullScreen="true"></iframe>
 <br />
 <br />

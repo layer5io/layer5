@@ -1,7 +1,7 @@
 ---
 name: Vinayak Sharma
 position: Maintainer
-image_path: vinayak-sharma.webp
+image_path: ./vinayak-sharma.webp
 github: vinayaksh42
 twitter: Vinayak47427793
 linkedin: vinayak-sharma-141096193
@@ -16,6 +16,7 @@ badges:
   - nighthawk
 blurb: Mesh Head
 status: Inactive
+slug: vinayak-sharma
 title: "Vinayak Sharma"
 url: /community/members/vinayak-sharma/
 ---

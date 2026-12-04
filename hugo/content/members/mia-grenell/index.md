@@ -1,7 +1,7 @@
 ---
 name: Mia Grenell
 position: Meshery Maintainer, Docs
-image_path: mia-grenell.jpeg
+image_path: ./mia-grenell.jpeg
 github: miacycle
 linkedin: mia-grenell
 location: Sydney, Australia
@@ -11,6 +11,7 @@ badges:
    - docs
 status: Active
 maintainer: yes
+slug: mia-grenell
 title: "Mia Grenell"
 url: /community/members/mia-grenell/
 ---

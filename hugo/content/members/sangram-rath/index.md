@@ -1,7 +1,7 @@
 ---
 name: Sangram Rath
 position: Maintainer
-image_path: sangram-rath.webp
+image_path: ./sangram-rath.webp
 github: sangramrath
 twitter: mr_sangramrath
 linkedin: sangramrath
@@ -11,6 +11,7 @@ bio: Sangram Rath is a seasoned technology professional working as a Cloud Archi
 badges:
   - meshery
 status: Active
+slug: sangram-rath
 title: "Sangram Rath"
 url: /community/members/sangram-rath/
 ---

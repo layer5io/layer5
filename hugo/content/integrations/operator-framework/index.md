@@ -21,11 +21,12 @@ featureList: [
   "Extends Kubernetes API"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with operator CRDs"
 howItWorksDetails: "Facilitates the use of custom resources within Meshery"
+slug: operator-framework
 url: /cloud-native-management/meshery/integrations/operator-framework/
 ---
 

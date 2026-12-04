@@ -51,11 +51,12 @@ featureList: [
   "Integrates with other AWS services"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with KMS"
 howItWorksDetails: "Enhanced security for Kubernetes applications and data on AWS"
+slug: aws-kms-controller
 url: /cloud-native-management/meshery/integrations/aws-kms/
 ---
 

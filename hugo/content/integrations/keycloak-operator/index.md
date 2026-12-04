@@ -111,11 +111,12 @@ featureList: [
   "Integrates with Kubernetes resources"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages Keycloak"
 howItWorksDetails: "Streamlined Keycloak management within Kubernetes"
+slug: keycloak-operator
 url: /cloud-native-management/meshery/integrations/keycloak-operator/
 ---
 

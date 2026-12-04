@@ -1,7 +1,7 @@
 ---
 name: Nishant Mittal
 position: Contributor
-image_path: nishant.jpeg
+image_path: ./nishant.jpeg
 github: nishantwrp 
 twitter: nishantwrp
 linkedin: nishantwrp
@@ -15,6 +15,7 @@ Apart from programming, he likes to travel, party, and watch sitcoms."
 badges:
   - meshery
 status: Inactive
+slug: nishant-miittal
 title: "Nishant Mittal"
 url: /community/members/nishant-mittal/
 ---

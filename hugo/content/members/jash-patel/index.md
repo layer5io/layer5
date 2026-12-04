@@ -1,7 +1,7 @@
 ---
 name: Jash Patel
 position: Maintainer, MeshMate
-image_path: jash-patel.jpeg
+image_path: ./jash-patel.jpeg
 github: Jashpatel1
 twitter: ""
 linkedin: jash-patel-78a998173
@@ -14,6 +14,7 @@ badges:
   - landscape
   - smp
 emeritus: yes
+slug: jash-patel
 title: "Jash Patel"
 url: /community/members/jash-patel/
 ---

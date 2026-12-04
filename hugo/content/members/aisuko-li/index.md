@@ -1,7 +1,7 @@
 ---
 name: Aisuko Li
 position: Maintainer
-image_path: aisuko-li.webp
+image_path: ./aisuko-li.webp
 github: aisuko
 twitter: AisukoLi
 linkedin: bowen-li-10101197
@@ -14,6 +14,7 @@ badges:
 maintainer: yes
 blurb: Mesh Head
 status: Active
+slug: aisuko-li
 title: "Aisuko Li"
 url: /community/members/aisuko-li/
 ---

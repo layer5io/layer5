@@ -45,11 +45,12 @@ featureList: [
   "Cost-effective big data processing"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Runs containers on EMR"
 howItWorksDetails: "Easier big data processing on Kubernetes with EMR"
+slug: aws-emrcontainers-controller
 url: /cloud-native-management/meshery/integrations/aws-emr-containers/
 ---
 

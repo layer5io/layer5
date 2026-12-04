@@ -39,11 +39,12 @@ featureList: [
   "Easy integration with other AWS services"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with AWS SQS"
 howItWorksDetails: "Simplified message queuing and decoupling of microservices on AWS"
+slug: aws-sqs-controller
 url: /cloud-native-management/meshery/integrations/aws-simple-queuing-service/
 ---
 

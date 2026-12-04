@@ -1,7 +1,7 @@
 ---
 name: Atinuke Oluwabamikemi Kayode
 position: Contributor
-image_path: atinuke-oluwabamikemi-kayode.webp
+image_path: ./atinuke-oluwabamikemi-kayode.webp
 github: iambami
 twitter: oluwabamikemi
 linkedin: atinuke-kayode-5b838b1b7
@@ -10,6 +10,7 @@ bio: Atinuke Kayode is a Python developer,  a technical writer and an open-sourc
 badges: 
     - community
 status: Active
+slug: atinuke-oluwabamikemi-kayode
 title: "Atinuke Oluwabamikemi Kayode"
 url: /community/members/atinuke-oluwabamikemi-kayode/
 ---

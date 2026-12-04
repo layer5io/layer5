@@ -1,7 +1,7 @@
 ---
 name: Udit Takkar
 position: Contributor
-image_path: udit-takkar.png
+image_path: ./udit-takkar.png
 github: Udit-takkar
 twitter: UditCodes
 linkedin: udit-takkar-5457a1187
@@ -11,6 +11,7 @@ badges:
 location: Delhi, India 
 bio: I'm a Self-taught Web Developer based in New delhi, India with a love and passion for building products using the latest web technologies. Skilled in HTML, CSS, Javascript, GraphQL, Next JS, React, React Native, Node, Express and Typescript, I create and design tools and Apps for companies and individuals. I try to bring ideas to Life with code.
 status: Inactive
+slug: udit-takkar
 title: "Udit Takkar"
 url: /community/members/udit-takkar/
 ---

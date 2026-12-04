@@ -1,7 +1,7 @@
 ---
 name: Hersh Dhillon
 position: Contributor
-image_path: hersh-dhillion.webp
+image_path: ./hersh-dhillion.webp
 github: hershd23
 twitter: DhillonHersh 
 linkedin: hersh-dhillon
@@ -13,6 +13,7 @@ badges:
   - meshery
   - smp
   - docker-extension
+slug: hersh-dhillion
 title: "Hersh Dhillon"
 url: /community/members/hersh-dhillon/
 ---

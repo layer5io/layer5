@@ -45,11 +45,12 @@ featureList: [
   "Ensures high availability and scalability"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages etcd clusters"
 howItWorksDetails: "Simplified etcd cluster management within Kubernetes"
+slug: etcd-cluster-operator
 url: /cloud-native-management/meshery/integrations/etcd-cluster-operator/
 ---
 

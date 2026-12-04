@@ -1,7 +1,7 @@
 ---
 name: Nikhil Sharma 
 position: Contributor
-image_path: nikhil-sharma.jpeg
+image_path: ./nikhil-sharma.jpeg
 github: NikhilSharma03
 twitter: its_nikhil_03
 linkedin: nikhil-sharma-7538961b2
@@ -12,6 +12,7 @@ development and enjoy exploring new technologies and apply the knowledge in
 making innovative and interesting projects. I'm passionate about open source,
 and have learnt a lot through working on a variety of open source projects."
 status: Inactive
+slug: nikhil-sharma
 title: "Nikhil Sharma"
 url: /community/members/nikhil-sharma/
 ---

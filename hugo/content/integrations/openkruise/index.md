@@ -123,11 +123,12 @@ featureList: [
   "Integrates with Kubernetes resources"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates OpenKruise controllers"
 howItWorksDetails: "Enhanced workload management and deployment in Kubernetes"
+slug: openkruise
 url: /cloud-native-management/meshery/integrations/openkruise/
 ---
 

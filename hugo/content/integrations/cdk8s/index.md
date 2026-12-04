@@ -15,11 +15,12 @@ featureList: [
   "Compose and share reusable components through code libraries."
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploy through GitOps"
 howItWorksDetails: "cdk8s is an open-source software development framework for defining Kubernetes applications and reusable abstractions using familiar programming languages and rich object-oriented APIs. cdk8s apps synthesize into standard Kubernetes manifests which can be applied to any Kubernetes cluster."
+slug: cdk8s
 url: /cloud-native-management/meshery/integrations/cdk8s-for-kubernetes/
 ---
 

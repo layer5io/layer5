@@ -1,7 +1,7 @@
 ---
 name: Harkirat Singh
 position: Contributor
-image_path: harkirat.webp
+image_path: ./harkirat.webp
 github: harkiratsm 
 twitter: harkiratsm
 linkedin: harkiratsm
@@ -14,6 +14,7 @@ badges:
 - meshery
 - kanvas
 status: Inactive
+slug: harkirat
 title: "Harkirat Singh"
 url: /community/members/harkirat-singh/
 ---

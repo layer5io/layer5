@@ -21,11 +21,12 @@ featureList: [
   "Supports GitOps workflows"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages ArgoCD in EDP"
 howItWorksDetails: "Streamlined ArgoCD setup and integration with EDP"
+slug: edp-argocd-operator
 url: /cloud-native-management/meshery/integrations/edp-argocd-operator/
 ---
 

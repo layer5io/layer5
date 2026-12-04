@@ -1,7 +1,7 @@
 ---
 name: Zainuddeen Abdul Muiz
 position: Contributor
-image_path: zainuddeen-abdul-muiz.webp
+image_path: ./zainuddeen-abdul-muiz.webp
 github: Zain-Muiz
 twitter: Zain_A_Muiz
 linkedin: zainuddeen-abdul-muiz-36969b196
@@ -15,6 +15,7 @@ bio: I am an undergrad student at TKMCE majoring in Electronics.
   Curiosity and Passion are my drive of motivation.
   Other than development, I enjoy playing outdoor sports that keep me lively. Love Meshing around with this great team.
 status: Inactive
+slug: zainuddeen-abdul-muiz
 title: "Zainuddeen Abdul Muiz"
 url: /community/members/zainuddeen-abdul-muiz/
 ---

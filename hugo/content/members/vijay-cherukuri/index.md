@@ -1,7 +1,7 @@
 ---
 name: Vijay Cherukuri
 position: Contributor, MeshMate
-image_path: vijay-cherukuri.webp
+image_path: ./vijay-cherukuri.webp
 github: vijcheru
 twitter: Vijay
 linkedin: vijay-cherukuri-169a082
@@ -16,6 +16,7 @@ meshmate: yes
 blurb: Mesh Head
 status: Inactive
 emeritus: yes
+slug: vijay-cherukuri
 title: "Vijay Cherukuri"
 url: /community/members/vijay-cherukuri/
 ---

@@ -33,11 +33,12 @@ featureList: [
   "Integrates with Kubernetes device plugin framework"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages AMD GPU resources"
 howItWorksDetails: "Improved performance for GPU-accelerated workloads in Kubernetes"
+slug: amd-gpu
 url: /cloud-native-management/meshery/integrations/amd-gpu/
 ---
 

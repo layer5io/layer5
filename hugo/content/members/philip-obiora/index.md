@@ -1,7 +1,7 @@
 ---
 name: Philip Obiora
 position: Contributor
-image_path: philip-obiora.webp
+image_path: ./philip-obiora.webp
 github: Philip-21
 twitter: Philip_obiora21
 linkedin: philip-obiora-aa09401a9
@@ -11,6 +11,7 @@ bio: I am a backend developer passionate in developing server side software. An 
 badges:
  - meshery
 status: Active
+slug: philip-obiora
 title: "Philip Obiora"
 url: /community/members/philip-obiora/
 ---

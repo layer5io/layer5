@@ -51,11 +51,12 @@ featureList: [
   "Supports various container technologies"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys containers on ECS"
 howItWorksDetails: "Easy and scalable container management on AWS"
+slug: aws-ecs-controller
 url: /cloud-native-management/meshery/integrations/aws-elastic-container-service/
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: Avishkar Gunjal
 position: Contributor
-image_path: avishkar.webp
+image_path: ./avishkar.webp
 github: Avi-88
 twitter: _4vii_
 linkedin: https://www.linkedin.com/in/avishkargunjal/
@@ -12,6 +12,7 @@ badges:
 - meshery-catalog
 - landscape
 status: Inactive
+slug: avishkar-gunjal
 title: "Avishkar Gunjal"
 url: /community/members/avishkar-gunjal/
 ---

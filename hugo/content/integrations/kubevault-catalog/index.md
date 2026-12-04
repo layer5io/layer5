@@ -21,11 +21,12 @@ featureList: [
   "Reduces manual configuration effort"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with KubeVault Catalog"
 howItWorksDetails: "Easier and faster Vault setup with pre-defined configurations"
+slug: kubevault-catalog
 url: /cloud-native-management/meshery/integrations/kubevault-catalog/
 ---
 

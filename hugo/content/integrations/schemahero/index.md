@@ -33,11 +33,12 @@ featureList: [
   "Integration with various logging backends"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Scribe configurations"
 howItWorksDetails: "Streamlined log management and aggregation within Kubernetes"
+slug: schemahero
 url: /cloud-native-management/meshery/integrations/schemahero/
 ---
 

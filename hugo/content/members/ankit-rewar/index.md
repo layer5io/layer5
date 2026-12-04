@@ -1,7 +1,7 @@
 ---
 name: Ankit Rewar
 position: Contributor
-image_path: ankit-rewar.png
+image_path: ./ankit-rewar.png
 twitter: Ankit_Rewar11
 github: AnkitRewar11
 linkedin: ankitrewar11
@@ -9,6 +9,7 @@ layer5: b8bf3050-14a6-45ab-a7e8-963975882165
 status: Active
 location: Jaipur, Rajasthan, India
 bio: "Software Engineer and open-source contributor interested in distributed systems, cloud-native technologies, and software architecture."
+slug: ankit-rewar
 title: "Ankit Rewar"
 url: /community/members/ankit-rewar/
 ---

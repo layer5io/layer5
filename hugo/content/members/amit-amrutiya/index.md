@@ -1,7 +1,7 @@
 ---
 name: Amit Amrutiya
 position: Maintainer
-image_path: amit-amrutiya.webp
+image_path: ./amit-amrutiya.webp
 github: amitamrutiya
 twitter: AmitAmrutiya2
 linkedin: amit-amrutiya-109b19241
@@ -13,6 +13,7 @@ badges:
   - kanvas
 status: Inactive
 maintainer: yes
+slug: amit-amrutiya
 title: "Amit Amrutiya"
 url: /community/members/amit-amrutiya/
 ---

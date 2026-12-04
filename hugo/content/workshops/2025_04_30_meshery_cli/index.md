@@ -2,11 +2,12 @@
 title: "Contributing Training Series: Meshery CLI"
 technology: "Golang, Cobra"
 trainer: "Matthieu EVRIN, Aadhitya Amarendiran"
-thumbnail: "meshery_cli.webp"
+thumbnail: meshery_cli.webp
 video: https://www.youtube.com/watch?v=ijunTqSqSbg
 slack: http://slack.layer5.io
 date: 2025-04-30 02:08:05 +0000
 status: "delivered"
+slug: 2025_04_30_meshery_cli
 url: /learn/workshops/contributing-training-series-meshery-cli/
 ---
 
@@ -36,6 +37,6 @@ You will learn to:
 <br />
 <h4 style="margin-bottom: 1.25rem">Workshop Recording</h4>
 
-<iframe width="50%" src="https://www.youtube.com/embed/ijunTqSqSbg" loading="lazy" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowFullScreen></iframe>
+<iframe width="50%" src="https://www.youtube.com/embed/ijunTqSqSbg" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowFullScreen="true"></iframe>
 <br />
 <br />

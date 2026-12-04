@@ -33,11 +33,12 @@ featureList: [
   "Supports various cloud native environments"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Porter bundles"
 howItWorksDetails: "Streamlined application packaging and deployment in Kubernetes"
+slug: porter
 url: /cloud-native-management/meshery/integrations/porter/
 ---
 

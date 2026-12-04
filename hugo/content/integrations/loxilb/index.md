@@ -57,11 +57,12 @@ featureList: [
   "Easily export  your cloud-native k8s micro- services with  goBGP"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Provides a distributed architecture, highly available and scalable load balancer in bare metal servers. Reduce fail over time with fast sync-up mechanism."
 howItWorksDetails: "Service load-balancer for Kubernetes to power Edge, 5G, IoT, XaaS Apps ​"
+slug: loxilb
 url: /cloud-native-management/meshery/integrations/loxilb/
 ---
 

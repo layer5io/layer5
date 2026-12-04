@@ -39,11 +39,12 @@ featureList: [
   "Enterprise-grade support"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Percona Server for MongoDB"
 howItWorksDetails: "Streamlined MongoDB management within Kubernetes"
+slug: psmdb-db
 url: /cloud-native-management/meshery/integrations/percona-server-for-mongodb/
 ---
 

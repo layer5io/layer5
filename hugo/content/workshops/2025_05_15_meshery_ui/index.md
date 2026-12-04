@@ -3,11 +3,12 @@ title: "Contributing Training Series: Meshery UI"
 technology: "React, Sistent, CASL"
 trainer: "Amit Amrutiya"
 profile: "https://layer5.io/community/members/amit-amrutiya"
-thumbnail: "meshery_ui.webp"
+thumbnail: meshery_ui.webp
 video: https://www.youtube.com/watch?v=ia7kvnHCurs
 slack: http://slack.layer5.io
 date: 2025-05-15 02:08:05 +0000
 status: "delivered"
+slug: 2025_05_15_meshery_ui
 url: /learn/workshops/contributing-training-series-meshery-ui/
 ---
 
@@ -36,6 +37,6 @@ You will learn to:
 <br />
 <h4 style="margin-bottom: 1.25rem">Workshop Recording</h4>
 
-<iframe width="50%" src="https://www.youtube.com/embed/ia7kvnHCurs" loading="lazy" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowFullScreen></iframe>
+<iframe width="50%" src="https://www.youtube.com/embed/ia7kvnHCurs" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowFullScreen="true"></iframe>
 <br />
 <br />

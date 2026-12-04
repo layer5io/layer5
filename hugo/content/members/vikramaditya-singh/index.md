@@ -1,7 +1,7 @@
 ---
 name: Vikramaditya Singh
 position: Contributor
-image_path: vikramaditya-singh.webp
+image_path: ./vikramaditya-singh.webp
 github: Ghat0tkach
 twitter: sarcasvik
 linkedin: vikram1612
@@ -14,6 +14,7 @@ But beyond technical skills, my greatest asset is my unwavering determination. I
 Being part of this amazing community fills my heart with so much gratitude I'm genuinely excited about embracing every opportunity that comes my way. If you're a fellow newcomer driven by enthusiasm and zeal to contribute and learn, I'd be more than happy to help kickstart your journey!
 🚀 Let's soar together into the wondrous and meshy world of Meshery!"
 status: Inactive
+slug: vikramaditya-singh
 title: "Vikramaditya Singh"
 url: /community/members/vikramaditya-singh/
 ---

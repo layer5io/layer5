@@ -129,11 +129,12 @@ featureList: [
   "Extensible with filters and plugins"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages Ambassador configurations"
 howItWorksDetails: "Simplified API gateway management and enhanced traffic routing in Kubernetes"
+slug: ambassador
 url: /cloud-native-management/meshery/integrations/ambassador/
 ---
 

@@ -93,11 +93,12 @@ featureList: [
   "Customizable dashboards and alerting"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys Kube Prometheus Stack with Helm"
 howItWorksDetails: "Comprehensive monitoring and observability for Kubernetes"
+slug: kube-prometheus-stack
 url: /cloud-native-management/meshery/integrations/kube-prometheus-stack/
 ---
 

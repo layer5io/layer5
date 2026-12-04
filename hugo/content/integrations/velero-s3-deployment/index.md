@@ -81,11 +81,12 @@ featureList: [
   "Supports object versioning and encryption"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with Velero S3 backups"
 howItWorksDetails: "Reliable and secure backups of Kubernetes resources to Amazon S3"
+slug: velero-s3-deployment
 url: /cloud-native-management/meshery/integrations/velero-s3-deployment/
 ---
 

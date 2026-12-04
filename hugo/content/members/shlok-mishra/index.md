@@ -1,7 +1,7 @@
 ---
 name: Shlok Mishra
 position: Contributor
-image_path: shlok-mishra.webp
+image_path: ./shlok-mishra.webp
 github: Jougan-0
 twitter: Jougan0
 linkedin: shlok08
@@ -13,6 +13,7 @@ Proficient in Java, Python, C#, Docker, Kubernetes, Unity, Unreal, Blender, and 
 badges: 
   - meshery
 status: Inactive 
+slug: shlok-mishra
 title: "Shlok Mishra"
 url: /community/members/shlok-mishra/
 ---

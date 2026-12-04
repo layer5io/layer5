@@ -1,7 +1,7 @@
 ---
 name: Alonso Lopez
 position: Contributor
-image_path: alonso-lopez.webp
+image_path: ./alonso-lopez.webp
 github: alonsolopezr
 layer5 : 5ca34bc6-8207-49c5-93f6-23eee1ab1cba
 location: Hermosillo, Mexico
@@ -9,6 +9,7 @@ bio: I have been a faculty member in IT Engineer programs, since I joined Hermos
 badges: 
   - meshery
 status: Inactive
+slug: alonso-lopez
 title: "Alonso Lopez"
 url: /community/members/alonso-lopez/
 ---

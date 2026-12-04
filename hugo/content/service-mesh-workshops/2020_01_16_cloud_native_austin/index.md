@@ -1,7 +1,7 @@
 ---
 title: "Cloud Native Austin 2020"
 abstract: "Introduction to Istio Workshop - Cloud Native Austin 2020"
-thumbnail: "cloud-native-austin-meetup.webp"
+thumbnail: cloud-native-austin-meetup.webp
 eurl: https://2019.allthingsopen.org/talk/using-service-meshes-workshop-extended-session/
 labs: https://github.com/layer5io/istio-service-mesh-workshop
 slides: https://calcotestudios.com/talks/decks/slides-cloud-native-austin-2020-introduction-to-istio.html
@@ -9,6 +9,7 @@ slack: http://slack.layer5.io
 #rurl: https://docs.google.com/spreadsheets/d/10IvvNBiRUimFy2IDpLGzGwuiiVl3vFstN7Bx8fJDB0c/edit?usp=sharing
 status: "delivered"
 date: 2020-01-16 12:15:05 +0000
+slug: 2020_01_16_cloud_native_austin
 build:
   render: never
   publishResources: false

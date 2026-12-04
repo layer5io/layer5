@@ -21,11 +21,12 @@ featureList: [
   "Provides APIs for frontend communication"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates backend services"
 howItWorksDetails: "Seamless integration of backend services with Kubernetes applications"
+slug: backend
 url: /cloud-native-management/meshery/integrations/backend/
 ---
 

@@ -33,11 +33,12 @@ featureList: [
   "Advanced PostgreSQL features (e.g., backups)"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages PostgreSQL"
 howItWorksDetails: "Collaboratively manage infrastructure with your coworkers synchronously sharing the same designs."
+slug: pgo
 url: /cloud-native-management/meshery/integrations/pgo-crunchydata/
 ---
 

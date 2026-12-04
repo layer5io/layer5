@@ -63,11 +63,12 @@ featureList: [
   "Customizable dashboards and alerts"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates monitoring stack"
 howItWorksDetails: "Enhanced observability of Couchbase clusters in Kubernetes"
+slug: couchbase-monitor-stack
 url: /cloud-native-management/meshery/integrations/couchbase-monitor-stack/
 ---
 

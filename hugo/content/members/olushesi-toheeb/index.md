@@ -2,7 +2,7 @@
 gatsby_layout: person
 name: Olushesi Toheeb
 position: Contributor
-image_path: olushesi-toheeb.webp
+image_path: ./olushesi-toheeb.webp
 github: OlushesiToheeb
 twitter: toheebolushesi
 linkedin: olushesi-toheeb
@@ -13,6 +13,7 @@ badges:
  - landscape
 blurb: Mesh Head
 status: Inactive
+slug: olushesi-toheeb
 title: "Olushesi Toheeb"
 url: /community/members/olushesi-toheeb/
 ---

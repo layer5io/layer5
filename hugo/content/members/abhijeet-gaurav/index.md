@@ -1,7 +1,7 @@
 ---
 name: Abhijeet Gaurav
 position: Contributor
-image_path: Abhijeet_Gaurav.webp
+image_path: ./Abhijeet_Gaurav.webp
 github: abhijeetgauravm
 twitter: abhijeetgauravm
 linkedin: abhijeet-gaurav-971b01a4
@@ -11,6 +11,7 @@ bio: "Hello! I'm Abhijeet, a tech enthusiast on a journey of discovery. I'm cons
 badges:
  - community
 status: Inactive
+slug: abhijeet-gaurav
 title: "Abhijeet Gaurav"
 url: /community/members/abhijeet-gaurav/
 ---

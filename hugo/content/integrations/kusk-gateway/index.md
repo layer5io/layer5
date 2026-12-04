@@ -33,11 +33,12 @@ featureList: [
   "Configure critical policies like request timeouts and CORS with no coding required."
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages Kusk Gateway configurations"
 howItWorksDetails: "Simplified API gateway management and enhanced customization in Kubernetes"
+slug: kusk-gateway
 url: /cloud-native-management/meshery/integrations/kusk-gateway/
 ---
 

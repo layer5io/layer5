@@ -1,7 +1,7 @@
 ---
 name: Neil Alvares
 position: Contributor
-image_path: neil-alvares.webp
+image_path: ./neil-alvares.webp
 github: Neil-140301
 linkedin: neil-alvares-2986561a0
 location: Pune, India
@@ -12,6 +12,7 @@ badges:
     -
 blurb: Mesh blurb
 status: Inactive
+slug: neil-alvares
 title: "Neil Alvares"
 url: /community/members/neil-alvares/
 ---

@@ -21,11 +21,12 @@ featureList: [
   "Information for supporting applications to help them query and understand the objects supporting an application."
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with AppsCode applications"
 howItWorksDetails: "Streamlined deployment and management of AppsCode applications in Kubernetes"
+slug: application-crds
 url: /cloud-native-management/meshery/integrations/appscode-application/
 ---
 

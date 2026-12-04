@@ -81,11 +81,12 @@ featureList: [
   "Integrates with various CNI plugins"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Configures MetalLB"
 howItWorksDetails: "Load balancing for bare-metal Kubernetes clusters"
+slug: metallb
 url: /cloud-native-management/meshery/integrations/metallb/
 ---
 

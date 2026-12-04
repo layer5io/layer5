@@ -15,11 +15,12 @@ featureList: [
   "Continuous deployment and reconciliation"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates OpenGitOps workflows"
 howItWorksDetails: "Streamlined and auditable infrastructure management in Kubernetes"
+slug: opengitops
 url: /cloud-native-management/meshery/integrations/opengitops/
 ---
 

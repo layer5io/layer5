@@ -1,7 +1,7 @@
 ---
 name: Hussaina Begum
 position: Maintainer, Mesheryctl
-image_path: hussaina-begum.webp
+image_path: ./hussaina-begum.webp
 github: hexxdump
 twitter: hexxdump
 linkedin: nhussaina
@@ -14,6 +14,7 @@ badges:
 blurb: Mesh Head
 status: Active
 maintainer: yes
+slug: hussaina-begum
 title: "Hussaina Begum"
 url: /community/members/hussaina-begum/
 ---

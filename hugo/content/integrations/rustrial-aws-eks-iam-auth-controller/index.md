@@ -21,11 +21,12 @@ featureList: [
   "Supports IAM roles and users"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with IAM Auth Controller"
 howItWorksDetails: "Streamlined IAM authentication and authorization management for EKS clusters"
+slug: rustrial-aws-eks-iam-auth-controller
 url: /cloud-native-management/meshery/integrations/rustrial-aws-eks-iam-auth-controller/
 ---
 

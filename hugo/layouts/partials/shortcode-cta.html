@@ -20,9 +20,9 @@
       <p>{{ $content }}</p>
     </div>
     <div class="l5-cta__actions">
-      {{ partial "shortcode-button.html" (dict "page" $d.page "url" $url "text" ($d.button_text | default "Join Us") "variant" "primary" "external" $ext) }}
+      {{ partial "button.html" (dict "url" $url "text" ($d.button_text | default "Join Us") "style" "primary" "target" (cond $ext "_blank" "")) }}
       {{- with $d.secondary_button_url }}
-      {{ partial "shortcode-button.html" (dict "page" $d.page "url" . "text" ($d.secondary_button_text | default "Learn more") "variant" "outlined" "external" (cond (isset $d "secondary_external_link") (in (slice true "true") $d.secondary_external_link) (hasPrefix . "http"))) }}
+      {{ partial "button.html" (dict "url" . "text" ($d.secondary_button_text | default "Learn more") "style" "outline" "target" (cond (cond (isset $d "secondary_external_link") (in (slice true "true") $d.secondary_external_link) (hasPrefix . "http")) "_blank" "")) }}
       {{- end }}
     </div>
   </div>

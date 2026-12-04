@@ -33,11 +33,12 @@ featureList: [
   "Integrates with Kubeflow Pipelines"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Katib experiments"
 howItWorksDetails: "Efficient hyperparameter optimization for machine learning in Kubernetes"
+slug: katib
 url: /cloud-native-management/meshery/integrations/kubeflow-katib/
 ---
 

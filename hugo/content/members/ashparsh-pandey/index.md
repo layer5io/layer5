@@ -1,7 +1,7 @@
 ---
 name: Ashparsh Pandey
 position: Contributor
-image_path: ashparsh-pandey.webp
+image_path: ./ashparsh-pandey.webp
 github: Ashparshp
 twitter: ashparsh_
 linkedin: ashparsh
@@ -10,6 +10,7 @@ bio: Hello! CS student here, passionate about coding and creating. Exploring the
 badges: 
     - community
 status: Inactive
+slug: ashparsh-pandey
 title: "Ashparsh Pandey"
 url: /community/members/ashparsh-pandey/
 ---

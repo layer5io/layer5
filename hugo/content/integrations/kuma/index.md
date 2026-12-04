@@ -333,11 +333,12 @@ featureList: [
   "Multi-zone and multi-mesh support"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages Kuma configurations"
 howItWorksDetails: "Simplified service mesh management and enhanced observability in Kubernetes"
+slug: kuma
 url: /cloud-native-management/meshery/integrations/kuma/
 ---
 

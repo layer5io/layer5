@@ -1,5 +1,6 @@
 ---
 title: "Working with Meshery and Istio"
+slug: working_with_meshery_and_istio
 url: /learn/kanvas-labs/working-with-meshery-and-istio/
 ---
 

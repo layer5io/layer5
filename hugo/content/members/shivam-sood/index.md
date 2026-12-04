@@ -1,7 +1,7 @@
 ---
 name: Shivam Sood
 position: Contributor
-image_path: shivam-sood.webp
+image_path: ./shivam-sood.webp
 github: Shivam-AfA
 twitter: SoodX21
 linkedin: shivam-sood-66005a1a0
@@ -12,6 +12,7 @@ status: Inactive
 badges: 
   - kanvas
   - landscape
+slug: shivam-sood
 title: "Shivam Sood"
 url: /community/members/shivam-sood/
 ---

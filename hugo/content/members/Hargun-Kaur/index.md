@@ -1,7 +1,7 @@
 ---
 name: Hargun Kaur
 position: Contributor
-image_path: hargun-kaur.webp
+image_path: ./hargun-kaur.webp
 github: hargunkaur286
 twitter: hargunkaur286
 linkedin: hargun-kaur-0b5b8a242
@@ -13,6 +13,7 @@ badges:
  - docs
 community_manager: yes
 status: Inactive
+slug: Hargun-Kaur
 title: "Hargun Kaur"
 url: /community/members/hargun-kaur/
 ---

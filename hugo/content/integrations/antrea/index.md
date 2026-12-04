@@ -129,11 +129,12 @@ featureList: [
   "Multi-cluster networking"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Antrea configurations"
 howItWorksDetails: "Simplified network policy management and enhanced networking in Kubernetes"
+slug: antrea
 url: /cloud-native-management/meshery/integrations/antrea/
 ---
 

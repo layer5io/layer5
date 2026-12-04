@@ -1,7 +1,7 @@
 ---
 name: Ian Whitney
 position: Contributor
-image_path: ian-whitney.webp
+image_path: ./ian-whitney.webp
 github: ianrwhitney
 linkedin: ian-whit
 layer5: 3e31adc3-6062-41f5-83f3-21aa2cbedd24
@@ -12,6 +12,7 @@ badges:
   - community
   - docs
 status: Active
+slug: ian-whitney
 title: "Ian Whitney"
 url: /community/members/ian-whitney/
 ---

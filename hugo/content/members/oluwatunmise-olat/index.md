@@ -1,7 +1,7 @@
 ---
 name: Oluwatunmise Olatunbosun
 position: Contributor
-image_path: Oluwatunmise-olat.jpg
+image_path: ./Oluwatunmise-olat.jpg
 github: Oluwatunmise-olat
 twitter: _theolatb
 linkedin: oluwatunmise-olatunbosun
@@ -11,6 +11,7 @@ bio: "A software engineer with a passion for cloud native technologies and open 
 badges:
   - community
 status: Active
+slug: oluwatunmise-olat
 title: "Oluwatunmise Olatunbosun"
 url: /community/members/oluwatunmise-olatunbosun/
 ---

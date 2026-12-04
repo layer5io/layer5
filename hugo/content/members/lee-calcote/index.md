@@ -1,7 +1,7 @@
 ---
 name: Lee Calcote
 position: Maintainer
-image_path: lee-calcote.webp
+image_path: ./lee-calcote.webp
 twitter: lcalcote
 github: leecalcote
 linkedin: leecalcote
@@ -22,11 +22,12 @@ badges:
 location: Austin, Texas, USA
 bio: "Lee Calcote is an innovative product and technology leader, passionate about empowering engineers and enabling organizations. As Founder of Layer5, he is at the forefront of the cloud native movement. Open source, advanced and emerging technologies have been a consistent focus through Calcote’s time at SolarWinds, Seagate, Cisco and Schneider Electric. An advisor, author, and speaker, Calcote is active in the community as a Docker Captain, Cloud Native Ambassador and GSoC, GSoD, and LFX Mentor."
 executive_bio: true
-executive_image: lee-calcote.webp
+executive_image: ./lee-calcote.webp
 profile: "/executive-profiles/Lee-Calcote.zip"
 executive_position: Founder and CEO
 company: Layer5
 email: lee.calcote@layer5.io
+slug: lee-calcote
 title: "Lee Calcote"
 url: /community/members/lee-calcote/
 ---

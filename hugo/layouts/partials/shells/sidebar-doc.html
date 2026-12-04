@@ -24,8 +24,8 @@
       {{- if not .IsSection }}
       {{- $i := 0 }}{{ range $k, $p := $list }}{{ if eq $p $page }}{{ $i = $k }}{{ end }}{{ end }}
       <div class="l5-doc__pager">
-        {{- if gt $i 0 }}{{ partial "shortcode-button.html" (dict "url" (index $list (sub $i 1)).RelPermalink "text" "← Previous" "variant" "secondary" "aria_label" (printf "Previous: %s" (index $list (sub $i 1)).LinkTitle)) }}{{ end -}}
-        {{- if lt $i (sub (len $list) 1) }}{{ partial "shortcode-button.html" (dict "url" (index $list (add $i 1)).RelPermalink "text" "Next →" "variant" "primary" "class" "l5-doc__next" "aria_label" (printf "Next: %s" (index $list (add $i 1)).LinkTitle)) }}{{ end -}}
+        {{- if gt $i 0 }}{{ partial "button.html" (dict "url" (index $list (sub $i 1)).RelPermalink "text" "← Previous" "style" "secondary" "aria_label" (printf "Previous: %s" (index $list (sub $i 1)).LinkTitle)) }}{{ end -}}
+        {{- if lt $i (sub (len $list) 1) }}{{ partial "button.html" (dict "url" (index $list (add $i 1)).RelPermalink "text" "Next →" "style" "primary" "class" "l5-doc__next" "aria_label" (printf "Next: %s" (index $list (add $i 1)).LinkTitle)) }}{{ end -}}
       </div>
       {{- end }}
       <p class="l5-article__edit">{{ partial "edit-link.html" . }}</p>

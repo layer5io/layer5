@@ -87,11 +87,12 @@ featureList: [
   "Provides SSL termination and load balancing"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Configures NGINX Ingress Controller"
 howItWorksDetails: "Simplified ingress management and enhanced traffic routing in Kubernetes"
+slug: nginx-ingress
 url: /cloud-native-management/meshery/integrations/nginx-ingress-controller/
 ---
 

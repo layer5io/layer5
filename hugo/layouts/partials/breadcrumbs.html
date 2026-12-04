@@ -1,9 +1,18 @@
-{{- /* breadcrumbs.html — Home › ancestors › current page, from .Ancestors (sections that render no page are skipped). {{ partial "breadcrumbs.html" . }} */ -}}
-{{- if not .IsHome -}}
-<nav class="l5-breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore>
-  <ol class="plain">
-    {{- range .Ancestors.Reverse }}{{ if .RelPermalink }}<li><a href="{{ .RelPermalink }}">{{ if .IsHome }}Home{{ else }}{{ .LinkTitle }}{{ end }}</a></li>{{ end }}{{ end -}}
-    <li><a href="{{ .RelPermalink }}" aria-current="page">{{ .LinkTitle }}</a></li>
+{{- /* Shared breadcrumb trail (DESIGN.md / #8568).
+     Renders ancestor chain using .Ancestors.Reverse with aria-label="Breadcrumb".
+     Skipped on the home page and 404 page. */ -}}
+{{- if and (not .IsHome) (ne .Kind "404") .Ancestors -}}
+<nav class="breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore>
+  <ol class="breadcrumbs__list plain">
+    {{- range .Ancestors.Reverse -}}
+      <li class="breadcrumbs__item">
+        <a class="breadcrumbs__link" href="{{ .RelPermalink }}">{{- if .IsHome -}}Home{{- else -}}{{ .Title }}{{- end -}}</a>
+        <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+      </li>
+    {{- end -}}
+    <li class="breadcrumbs__item breadcrumbs__item--current">
+      <span aria-current="page">{{ .Title }}</span>
+    </li>
   </ol>
 </nav>
 {{- end -}}

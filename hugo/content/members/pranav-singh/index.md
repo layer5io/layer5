@@ -1,7 +1,7 @@
 ---
 name: Pranav Singh
 position: Contributor
-image_path: pranav-singh.webp
+image_path: ./pranav-singh.webp
 github: theBeginner86
 twitter: theBeginner86
 linkedin: pranav-singh-00904b1bb
@@ -17,6 +17,7 @@ badges:
   - nighthawk
   - kanvas
 status: Inactive
+slug: pranav-singh
 title: "Pranav Singh"
 url: /community/members/pranav-singh/
 ---

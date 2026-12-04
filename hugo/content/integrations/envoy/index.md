@@ -15,11 +15,12 @@ featureList: [
   "Supports various protocols"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Envoy configurations"
 howItWorksDetails: "Enhanced traffic management and observability in Kubernetes"
+slug: envoy
 url: /cloud-native-management/meshery/integrations/envoy/
 ---
 

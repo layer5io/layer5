@@ -1,8 +1,0 @@
-{{- /*
-  {{< themed-image light="logo.svg" dark="logo-white.svg" alt="…" class="…" >}} — a logo with a light and a dark variant
-  (the `isDark ? dark : light` components of the programs pages: LfxLogoImage, ThemedScaLogo). Both images are emitted and
-  [data-theme] shows one (partials/image.html), so the theme toggle needs no reload. light and alt are required.
-*/ -}}
-{{- $light := .Get "light" -}}
-{{- if not $light }}{{ errorf "themed-image: missing light= (%s)" .Position }}{{ end -}}
-{{- partial "image.html" (dict "page" .Page "src" $light "dark" (.Get "dark" | default "") "alt" (.Get "alt") "class" (trim (printf "l5-themed-image %s" (.Get "class" | default "")) " ")) -}}

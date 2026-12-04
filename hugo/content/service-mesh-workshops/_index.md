@@ -4,4 +4,7 @@ title: "service-mesh-workshops"
 build:
   render: never
   list: always
+slug: service-mesh-workshops
 ---
+
+

@@ -33,11 +33,12 @@ featureList: [
   "Design workloads to establish trust between each other by establishing an mTLS connection or by signing and verifying a JWT token."
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Configure your signing framework"
 howItWorksDetails: "Simplify access from identified services to secret stores, databases, services meshes and cloud provider services."
+slug: spire
 url: /cloud-native-management/meshery/integrations/spire/
 ---
 

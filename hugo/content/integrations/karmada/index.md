@@ -21,11 +21,12 @@ featureList: [
   "Centralized policy and configuration management"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Karmada clusters"
 howItWorksDetails: "Streamlined multi-cluster management and governance"
+slug: karmada
 url: /cloud-native-management/meshery/integrations/karmada/
 ---
 

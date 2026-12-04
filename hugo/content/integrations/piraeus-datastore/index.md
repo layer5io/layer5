@@ -87,11 +87,12 @@ featureList: [
   "Supports 1/2/3 replica numbers for persistent volumes. Piraeus place the replicas intelligently across the nodes to balance the workload."
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Piraeus can run on all kinds of storage medium: RAID, SAN, NAS or EBS"
 howItWorksDetails: "It deploys and scales out automatically within Kubernetes nodes. With Piraeus, Kubernetes workloads can now consume high performance local storage using the same volume APIs that app developers have become accustomed to."
+slug: piraeus-datastore
 url: /cloud-native-management/meshery/integrations/piraeus-datastore/
 ---
 

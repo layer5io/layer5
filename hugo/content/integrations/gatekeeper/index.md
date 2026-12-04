@@ -123,11 +123,12 @@ featureList: [
   "Policy-based control for Kubernetes"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Unifies policy enforcement across the stack"
 howItWorksDetails: "Supports various policy languages"
+slug: gatekeeper
 url: /cloud-native-management/meshery/integrations/open-policy-agent-gatekeeper/
 ---
 

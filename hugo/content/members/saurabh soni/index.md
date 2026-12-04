@@ -1,7 +1,7 @@
 ---
 name: Saurabh Soni
 position: Contributor
-image_path: saurabh.webp
+image_path: ./saurabh.webp
 github: saurabh100ni
 twitter: Saurabh100nitwt
 linkedin: saurabh100ni
@@ -11,6 +11,7 @@ bio: "I'm a former Google Developer Students Club Lead and founded a community o
 badges:
   - community
 status: Inactive
+slug: saurabh soni
 title: "Saurabh Soni"
 url: /community/members/saurabh-soni/
 ---

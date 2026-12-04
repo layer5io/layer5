@@ -1,7 +1,7 @@
 ---
 name: Ahmed Hendawy 
 position: Contributor
-image_path: ahmed-hendawy.webp
+image_path: ./ahmed-hendawy.webp
 github: devhindo
 linkedin: devhindo
 layer5: c667a565-930a-4f7f-a29e-0a11ba392111
@@ -10,6 +10,7 @@ bio: "Ahmed Hendawy is a Software Engineer with a specialized focus on Backend a
 badges: 
   - meshery
 status: Inactive
+slug: ahmed-hendawy
 title: "Ahmed Hendawy"
 url: /community/members/ahmed-hendawy/
 ---

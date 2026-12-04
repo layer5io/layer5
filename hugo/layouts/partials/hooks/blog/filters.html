@@ -1,6 +1,0 @@
-{{- /* card-grid "filters" hook for /blog/: category chips. */ -}}
-{{- with site.Taxonomies.categories -}}
-<ul class="chips plain" aria-label="Categories" data-pagefind-ignore>
-  {{- range .Alphabetical }}<li><a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="muted">{{ .Count }}</span></a></li>{{ end -}}
-</ul>
-{{- end -}}

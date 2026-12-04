@@ -27,11 +27,12 @@ featureList: [
   "Includes example workflows and tasks"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with Flyte Sandbox"
 howItWorksDetails: "Facilitates learning and experimentation with Flyte"
+slug: flyte-sandbox
 url: /cloud-native-management/meshery/integrations/flyte-sandbox/
 ---
 

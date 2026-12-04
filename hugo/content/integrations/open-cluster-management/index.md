@@ -69,11 +69,12 @@ featureList: [
   "Centralized policy and configuration management"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Open Cluster Management clusters"
 howItWorksDetails: "Streamlined multi-cluster management and governance"
+slug: open-cluster-management
 url: /cloud-native-management/meshery/integrations/open-cluster-management/
 ---
 

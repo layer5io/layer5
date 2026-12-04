@@ -21,11 +21,12 @@ featureList: [
   "Improves container startup time"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Dragonfly"
 howItWorksDetails: "Faster and more reliable image distribution in Kubernetes"
+slug: dragonfly
 url: /cloud-native-management/meshery/integrations/dragonfly/
 ---
 

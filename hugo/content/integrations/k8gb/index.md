@@ -39,11 +39,12 @@ featureList: [
   "Generates reports and recommendations"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates K8GB audits"
 howItWorksDetails: "Enhanced security and compliance for Kubernetes clusters"
+slug: k8gb
 url: /cloud-native-management/meshery/integrations/k8gb/
 ---
 

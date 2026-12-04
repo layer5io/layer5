@@ -1,2 +1,12 @@
-{{- /* Default list = the card-grid shell (P2-07). Sections override with their own list.html or `layout:` front matter. */ -}}
-{{ define "main" }}{{ partial "shells/card-grid.html" . }}{{ end }}
+{{ define "main" }}
+<section class="wrap">
+  {{ partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <ul class="plain list-rows">
+    {{ range .Pages.ByTitle }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Summary }}<span class="muted"> — {{ . | plainify | truncate 120 }}</span>{{ end }}</li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

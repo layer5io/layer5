@@ -2692,11 +2692,12 @@ featureList: [
   "Offers various Kubernetes solutions"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates GCP services"
 howItWorksDetails: "Seamless integration of Kubernetes with GCP services"
+slug: k8s-config-connector
 url: /cloud-native-management/meshery/integrations/k8s-config-connector/
 ---
 

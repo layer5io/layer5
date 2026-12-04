@@ -15,11 +15,12 @@ featureList: [
   "Easy to install and manage"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with K3s clusters"
 howItWorksDetails: "Simplified K3s management and integration with other Kubernetes tools"
+slug: k3s
 url: /cloud-native-management/meshery/integrations/k3s/
 ---
 

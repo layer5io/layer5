@@ -1,7 +1,7 @@
 ---
 name: Bhumika Garg
 position: Contributor
-image_path: bhumika-garg.jpeg
+image_path: ./bhumika-garg.jpeg
 github: Bhumikagarggg
 linkedin: bhumikagarg09
 layer5: f457b1bd-cc89-4709-9127-0afbcfbdd972
@@ -12,6 +12,7 @@ bio: |
     Through open-source collaboration, I continue to learn, grow, and contribute toward building impactful, community-driven solutions.
 badges:
 status: Inactive
+slug: bhumika-garg
 title: "Bhumika Garg"
 url: /community/members/bhumika-garg/
 ---

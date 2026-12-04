@@ -1,7 +1,7 @@
 ---
 name: Subham Rai
 position: Contributor
-image_path: subham-rai.webp
+image_path: ./subham-rai.webp
 github: subhamkrai
 twitter: subhamkumarrai3
 linkedin: subham-kumar-rai-76a58412b
@@ -14,6 +14,7 @@ badges:
  - meshery
 blurb: Mesh Head
 status: Inactive
+slug: subham-rai
 title: "Subham Rai"
 url: /community/members/subham-rai/
 ---

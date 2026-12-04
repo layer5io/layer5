@@ -33,11 +33,12 @@ featureList: [
   "Integrates with GitOps workflows"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages Helm releases"
 howItWorksDetails: "Streamlined Helm chart management and automation in Kubernetes"
+slug: helm-controller
 url: /cloud-native-management/meshery/integrations/helm-controller/
 ---
 

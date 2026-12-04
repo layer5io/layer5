@@ -1,7 +1,7 @@
 ---
 name: Ritesh Karankal
 position: Contributor, Meshmate
-image_path: ritesh-karankal.webp
+image_path: ./ritesh-karankal.webp
 github: ritesh-karankal
 twitter: riteshk_twt
 linkedin: riteshkarankal
@@ -11,6 +11,7 @@ bio: Hi, I’m Ritesh Karankal I’m a CSE graduate, always curious and always l
 status: Inactive
 emeritus: yes
 maintainer: no
+slug: ritesh-karankal
 title: "Ritesh Karankal"
 url: /community/members/ritesh-karankal/
 ---

@@ -1,7 +1,7 @@
 ---
 name: Omkar Phansopkar
 position: Contributor, Community Member
-image_path: omkarph.webp
+image_path: ./omkarph.webp
 github: OmkarPh
 twitter: omkarphansopkar
 linkedin: omkarphansopkar
@@ -12,6 +12,7 @@ badges:
  - landscape
 blurb: Mesh Head
 status: Inactive
+slug: omkar-phansopkar
 title: "Omkar Phansopkar"
 url: /community/members/omkar-phansopkar/
 ---

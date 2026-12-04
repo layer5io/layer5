@@ -1,7 +1,7 @@
 ---
 name: Matthieu EVRIN
 position: Maintainer
-image_path: Matthieu-Evrin.webp
+image_path: ./Matthieu-Evrin.webp
 github: lekaf974
 twitter: mevrin
 linkedin: matthieu-evrin
@@ -12,6 +12,7 @@ badges:
   - meshery
 status: Active
 maintainer: yes
+slug: matthieu-ervin
 title: "Matthieu EVRIN"
 url: /community/members/matthieu-evrin/
 ---

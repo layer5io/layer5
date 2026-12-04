@@ -13,7 +13,7 @@
     <h2 class="l5-card__title">{{ .Title }}</h2>
     <div class="l5-card__meta">
       {{- if not .Date.IsZero }}<p><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date-long.html" .Date }}</time></p>{{ end -}}
-      {{- with .Params.author }}<p class="l5-card__author">{{ . }}</p>{{ else }}{{ with $p.Params.type }}<p class="l5-card__type">{{ . }}</p>{{ end }}{{ end -}}
+      {{- with .Params.author }}<p class="l5-card__author">{{ . }}</p>{{ else }}{{ with $p.Params.content_type | default $p.Params.type }}<p class="l5-card__type">{{ . }}</p>{{ end }}{{ end -}}
     </div>
     <div class="l5-card__more">
       <a class="l5-card__readmore" href="{{ .RelPermalink }}" aria-label="See more about {{ .Title }}">see more <span aria-hidden="true">&rarr;</span></a>

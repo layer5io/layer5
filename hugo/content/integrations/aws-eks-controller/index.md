@@ -87,11 +87,12 @@ featureList: [
   "High availability and scalability"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Deploys and manages EKS clusters"
 howItWorksDetails: "Easy and scalable Kubernetes management on AWS"
+slug: aws-eks-controller
 url: /cloud-native-management/meshery/integrations/aws-elastic-kubernetes-service/
 ---
 

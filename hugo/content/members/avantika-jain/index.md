@@ -1,7 +1,7 @@
 ---
 name: Avantika Jain
 position: Contributor
-image_path: avantika-jain.png
+image_path: ./avantika-jain.png
 github: avantikajain289
 linkedin: avantikaj
 layer5: 8f3a745b-3081-4ff2-9c96-937c398c948c
@@ -10,6 +10,7 @@ bio: I’m a New Delhi-based designer with a passion for problem-solving through
 status: Inactive
 badges:
  - ui-ux
+slug: avantika-jain
 title: "Avantika Jain"
 url: /community/members/avantika-jain/
 ---

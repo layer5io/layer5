@@ -1,0 +1,40 @@
+{{/*
+Handbook sidebar: recursive multi-level tree.
+Traversal pattern adapted from Docsy v0.14.3 (https://github.com/google/docsy)
+Copyright Google LLC. Licensed under the Apache License, Version 2.0
+(http://www.apache.org/licenses/LICENSE-2.0).
+Modifications: data-driven (YAML), Sistent tokens, no Bootstrap/jQuery.
+Input: dict "nodes" <list> "current" <page> "base"
+        <section URL ending in />
+        */}}
+        {{- $current := .current -}}
+        {{- $base := .base -}}
+        {{- $here := $current.Params.node_id | default "" -}}
+        {{- $ancestors := $current.Params.ancestors | default (slice) -}}
+        <ul class="hb-tree">
+            {{- range .nodes }}
+            {{- $node := . -}}
+            {{- $isHere := eq $here $node.id -}}
+            {{- $isOpen := or $isHere (in $ancestors $node.id) }}
+            <li class="hb-tree__item">
+                <div class="hb-tree__row">
+                    <a class="hb-tree__link" href="{{ printf "%s%s/" $base $node.id }}"{{ if $isHere }}
+                        aria-current="page" {{ end }}>{{ $node.title }}</a>
+                    {{- if $node.children }}
+                    <button class="hb-tree__toggle" type="button" hidden aria-expanded="{{ $isOpen }}"
+                        aria-controls="hb-sub-{{ $node.id }}" aria-label="Toggle {{ $node.title }} section">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    {{- end }}
+                </div>
+                {{- with $node.children }}
+                <div class="hb-tree__sub" id="hb-sub-{{ $node.id }}">
+                    {{ partial "handbook-sidebar.html" (dict "nodes" . "current" $current "base" $base) }}
+                </div>
+                {{- end }}
+            </li>
+            {{- end }}
+            </ul>

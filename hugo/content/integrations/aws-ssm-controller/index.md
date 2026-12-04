@@ -63,11 +63,12 @@ featureList: [
   "Secure remote access to instances"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates with AWS SSM"
 howItWorksDetails: "Streamlined AWS resource management and automation within Kubernetes"
+slug: aws-ssm-controller
 url: /cloud-native-management/meshery/integrations/aws-systems-manager/
 ---
 

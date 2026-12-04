@@ -1,8 +1,0 @@
-{{- /* article "after-content" hook for blog posts: tags, then related posts (P3 blog issue refines these). */ -}}
-{{- with .Params.tags }}<ul class="chips plain l5-article__tags">{{ range . }}<li><a class="chip" href="{{ printf "/tags/%s/" (. | urlize) | relURL }}">#{{ . }}</a></li>{{ end }}</ul>{{ end -}}
-{{- with first 3 (site.RegularPages.Related .) }}
-<section class="l5-related" data-pagefind-ignore>
-  <h2>Related posts</h2>
-  <div class="l5-card-grid">{{ range . }}{{ partial "post-card.html" . }}{{ end }}</div>
-</section>
-{{- end -}}

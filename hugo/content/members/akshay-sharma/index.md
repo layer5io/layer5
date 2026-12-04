@@ -1,7 +1,7 @@
 ---
 name: Akshay Sharma
 position: Contributor
-image_path: akshay-sharma.webp
+image_path: ./akshay-sharma.webp
 github: captain-Akshay
 twitter: akshay_0503
 linkedin: akshay-sharma-76a267203
@@ -11,6 +11,7 @@ bio: "Hi,I like to code!"
 badges: 
   - kanvas
 status: Inactive
+slug: akshay-sharma
 title: "Akshay Sharma"
 url: /community/members/akshay-sharma/
 ---

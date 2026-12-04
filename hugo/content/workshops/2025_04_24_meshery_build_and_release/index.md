@@ -3,11 +3,12 @@ title: "Contributing Training Series: Meshery Build and Release"
 technology: "GitHub Actions, Docker, Kubernetes, CI/CD"
 trainer: "Sangram Rath"
 profile: "https://layer5.io/community/members/sangram-rath"
-thumbnail: "meshery_build_release.webp"
+thumbnail: meshery_build_release.webp
 video: https://www.youtube.com/watch?v=dlr_nzJV16Q
 slack: http://slack.layer5.io
 date: 2025-04-24 02:08:05 +0000
 status: "delivered"
+slug: 2025_04_24_meshery_build_and_release
 url: /learn/workshops/contributing-training-series-meshery-build-and-release/
 ---
 
@@ -38,6 +39,6 @@ You will learn to:
 <br />
 <h4 style="margin-bottom: 1.25rem">Workshop Recording</h4>
 
-<iframe width="50%" src="https://www.youtube.com/embed/dlr_nzJV16Q" loading="lazy" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowFullScreen></iframe>
+<iframe width="50%" src="https://www.youtube.com/embed/dlr_nzJV16Q" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowFullScreen="true"></iframe>
 <br />
 <br />

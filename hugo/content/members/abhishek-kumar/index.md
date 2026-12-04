@@ -1,7 +1,7 @@
 ---
 name: Abhishek Kumar
 position: Maintainer
-image_path: display-picture.webp
+image_path: ./display-picture.webp
 github: Abhishek-kumar09
 twitter: Abhi_dev_dude
 linkedin: abhishek-kr09
@@ -16,6 +16,7 @@ bio: I am an undergrad student from Delhi who loves to work on different open-so
      Starting with Web development technologies like React, Node, Express and Nest, I have been growing interest towards Linux, containers and Kubernetes. Hit me hard on socials to connect and mesh together.
 status: Inactive
 maintainer: yes
+slug: abhishek-kumar
 title: "Abhishek Kumar"
 url: /community/members/abhishek-kumar/
 ---

@@ -21,11 +21,12 @@ featureList: [
   "Integrates with various observability tools"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Aperture Agent"
 howItWorksDetails: "Enhanced observability and security for Kubernetes applications"
+slug: aperture-agent
 url: /cloud-native-management/meshery/integrations/aperture-agent/
 ---
 

@@ -33,11 +33,12 @@ featureList: [
   "Optimizes network performance for edge workloads"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates FabEdge configurations"
 howItWorksDetails: "Streamlined network management and improved performance for edge workloads"
+slug: fabedge
 url: /cloud-native-management/meshery/integrations/fabedge/
 ---
 

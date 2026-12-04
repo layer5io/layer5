@@ -1,7 +1,7 @@
 {{- /*
   program-latest.html — /programs/<programSlug>/ (gatsby-node.js: the newest program per programSlug, src/templates/program-multiple.js).
   The converter writes a stub (`layout: program-latest`, `source_page: /programs/<newest>`); this renders that program page
-  exactly like its own URL does (layouts/programs/single.html, header from partials/hooks/programs/header.html).
+  on the article shell. The program pages themselves (and a programs header hook) arrive with P3-08.
 */ -}}
 {{ define "main" }}
 {{- with site.GetPage .Params.source_page }}{{ partial "shells/article.html" . }}

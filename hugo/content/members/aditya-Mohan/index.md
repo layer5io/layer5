@@ -1,7 +1,7 @@
 ---
 name: Aditya Mohan
 position: Contributor
-image_path: aditya-mohan.webp
+image_path: ./aditya-mohan.webp
 github: TraXIcoN
 twitter: chifladoadiii16
 linkedin: adityamohan16
@@ -12,6 +12,7 @@ badges:
    - meshery
 status: Inactive
 maintainer: no
+slug: aditya-Mohan
 title: "Aditya Mohan"
 url: /community/members/aditya-mohan/
 ---

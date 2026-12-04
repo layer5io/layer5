@@ -1,5 +1,6 @@
 ---
 title: "Running Performance Tests"
+slug: meshery_performance_testing
 url: /learn/kanvas-labs/running-performance-tests/
 ---
 

@@ -51,11 +51,12 @@ featureList: [
   "Supports various distributed file systems"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Fluid datasets"
 howItWorksDetails: "Improved performance and efficiency of data-intensive applications in Kubernetes"
+slug: fluid
 url: /cloud-native-management/meshery/integrations/fluid/
 ---
 

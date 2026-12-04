@@ -147,11 +147,12 @@ featureList: [
   "Provides reliability and security features like Role Based Access Control (RBAC) to orchestrate everything - not just containers."
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Collaborative Infrastructure as Design"
 howItWorksDetails: "Collaboratively manage infrastructure with your coworkers synchronously sharing the same designs."
+slug: crossplane
 url: /cloud-native-management/meshery/integrations/crossplane/
 ---
 

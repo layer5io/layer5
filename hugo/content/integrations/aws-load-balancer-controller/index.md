@@ -21,11 +21,12 @@ featureList: [
   "Supports IP address targeting mode for Network Load Balancers."
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Collaborative Infrastructure as Design"
 howItWorksDetails: "Elastic Load Balancing (ELB) automatically distributes incoming application traffic across multiple targets and virtual appliances in one or more Availability Zones (AZs)."
+slug: aws-load-balancer-controller
 url: /cloud-native-management/meshery/integrations/aws-load-balancer/
 ---
 

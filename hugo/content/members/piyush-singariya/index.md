@@ -1,7 +1,7 @@
 ---
 name: Piyush Singariya
 position: Maintainer, Meshery CLI
-image_path: picture.webp
+image_path: ./picture.webp
 github: piyushsingariya
 twitter: piyushsingariya
 linkedin: piyushsingariya
@@ -13,6 +13,7 @@ blurb: Mesh Head
 status: Inactive
 maintainer: yes
 bio: "A Software Engineer from Bikaner, India. Passionate about Anime and solving impactful problems. I am a former LFX Intern with Layer5, CNCF, and Meshery and now a Meshery CLI Maintainer. I took Meshery CLI test coverage from 0% to 40%. I am responsible for the creation of Meshery's REST API documentation."
+slug: piyush-singariya
 title: "Piyush Singariya"
 url: /community/members/piyush-singariya/
 ---

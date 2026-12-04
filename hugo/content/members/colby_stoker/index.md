@@ -1,7 +1,7 @@
 ---
 name: Colby Stoker
 position: Contributor
-image_path: Colby_Stoker.webp
+image_path: ./Colby_Stoker.webp
 github: b0id
 twitter: devB0id
 linkedin: colby-stoker
@@ -11,6 +11,7 @@ bio: "Colby Stoker brings expertise, passion for understanding, and innovation t
 
 He is passionate about the human/community element of open source development. His languages of choice are Rust, Go, and Lua. He holds a Bachelor of Science from Texas Tech University."
 status: Inactive
+slug: colby_stoker
 title: "Colby Stoker"
 url: /community/members/colby-stoker/
 ---

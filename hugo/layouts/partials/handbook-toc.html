@@ -1,0 +1,7 @@
+{{/*
+Handbook TOC. Heading-tree markup from Hugo's .TableOfContents; structure
+adapted from Docsy v0.14.3 (Apache-2.0, Copyright Google LLC). No Bootstrap ScrollSpy.
+*/}}
+{{ if .Fragments.Headings }}
+<div class="hb-toc">{{ .TableOfContents }}</div>
+{{ end }}

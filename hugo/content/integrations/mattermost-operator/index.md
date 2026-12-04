@@ -33,12 +33,13 @@ featureList: [
   "Integrates with Kubernetes resources"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Connect Mattermost with any of your favorite cloud native apps in just a few clicks. Design, build, and automate anything for your work by integrating apps like Mattermost to create visual automated workflows. Choose from thousands of ready-made apps or use our no-code toolkit to connect to apps not yet in our library."
 howItWorksDetails: "Configuring your own Mattermost environment
 See the Mattermost documentation - https://docs.mattermost.com."
+slug: mattermost-operator
 url: /cloud-native-management/meshery/integrations/mattermost-operator/
 ---
 

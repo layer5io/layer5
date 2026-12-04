@@ -87,11 +87,12 @@ featureList: [
   "Integrates with Kubernetes secrets"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages Vault secrets"
 howItWorksDetails: "Improved secret management and security within Kubernetes"
+slug: vault-secrets
 url: /cloud-native-management/meshery/integrations/vault-secrets/
 ---
 

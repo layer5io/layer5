@@ -1,7 +1,7 @@
 ---
 name: Sunku Ranganath
 position: Maintainer
-image_path: sunku-ranganath.webp
+image_path: ./sunku-ranganath.webp
 github: sunkuranganath
 twitter: sunkuranganath
 linkedin: sunkuranganath
@@ -19,6 +19,7 @@ badges:
   - smp
 blurb: Mesh Head
 status: Inactive
+slug: sunku-ranganath
 title: "Sunku Ranganath"
 url: /community/members/sunku-ranganath/
 ---

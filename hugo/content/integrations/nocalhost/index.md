@@ -15,11 +15,12 @@ featureList: [
   "Enables debugging and hot reloading"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Integrates Nocalhost environments"
 howItWorksDetails: "Faster and more efficient development of Kubernetes applications"
+slug: nocalhost
 url: /cloud-native-management/meshery/integrations/nocalhost/
 ---
 

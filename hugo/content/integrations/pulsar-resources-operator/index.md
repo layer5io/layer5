@@ -159,11 +159,12 @@ featureList: [
   "Integrates with Kubernetes resources"
 ]
 workingSlides: [
-  /images/collections/integrations/_images/kanvas-visualizer.png,
-  /images/collections/integrations/_images/kanvas-designer.png
+  ../_images/kanvas-visualizer.png,
+  ../_images/kanvas-designer.png
 ]
 howItWorks: "Manages Pulsar resources"
 howItWorksDetails: "Streamlined Pulsar resource management within Kubernetes"
+slug: pulsar-resources-operator
 url: /cloud-native-management/meshery/integrations/pulsar-resources-operator/
 ---
 
