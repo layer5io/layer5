@@ -2,7 +2,7 @@
      Tutorials-table). Text: data/community/newcomers.yaml; tutorials: data/community/tutorials.yaml (newest first).
      A tutorial from the current year gets the "new" badge, as on live. */ -}}
 {{ define "main" }}
-{{- $d := site.Data.community.newcomers -}}
+{{- $d := hugo.Data.community.newcomers -}}
 <div class="cm-page cm-nc">
   <header class="l5-page-header cm-nc__header"><h1>{{ .Params.heading | default .Title }}</h1></header>
   <div class="container">
@@ -82,7 +82,7 @@
         <table>
           <thead><tr><th>Date</th><th>Topic</th><th>Resources</th><th>Presenters</th></tr></thead>
           <tbody>
-            {{- range site.Data.community.tutorials }}
+            {{- range hugo.Data.community.tutorials }}
             {{- $date := time.AsTime .date }}
             <tr>
               <td><span>{{ $date.Format "Jan 2, 2006" }}</span></td>

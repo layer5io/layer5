@@ -1,7 +1,7 @@
 {{- /* /partners/ — Gatsby: src/pages/partners.js → sections/Partners (index.js, partners.js, partner.style.js).
      Content: data/company/partners.yaml. Styles: css/sections/partners.css. */ -}}
 {{ define "main" }}
-{{- $d := site.Data.company.partners -}}
+{{- $d := hugo.Data.company.partners -}}
 {{- $p := . -}}
 <div class="partners-page">
   {{ partial "sections/partners/hero.html" (dict "page" $p "d" $d.hero) }}

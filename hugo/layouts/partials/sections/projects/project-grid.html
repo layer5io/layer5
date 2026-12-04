@@ -6,7 +6,7 @@
   <p class="projects-page__tagline">for the {{ partial "image.html" (dict "src" "images/layer5/5 icon/svg/gray/5-gray-60.svg" "alt" "Layer 5 icon") }}th layer of distributed systems</p>
   <div class="container">
     <div class="project__grid">
-      {{- range site.Data.projects.grid }}
+      {{- range hugo.Data.projects.grid }}
       <a href="{{ .url }}/" class="project__card {{ .class }}">
         {{- $cc := "project__card-container" }}{{ with .container }}{{ $cc = cond (eq . "seven") "project__card-container_seven" (printf "project__card-container project__card-container_%s" .) }}{{ end }}
         <div class="{{ $cc }}">

@@ -8,7 +8,7 @@
 {{ define "main" }}
 {{- $members := sort .Pages "Params.name" -}}
 {{- $default := slice -}}
-{{- range site.Data.members.filters.groups }}{{ range .options }}{{ if .default }}{{ $default = $default | append . }}{{ end }}{{ end }}{{ end -}}
+{{- range hugo.Data.members.filters.groups }}{{ range .options }}{{ if .default }}{{ $default = $default | append . }}{{ end }}{{ end }}{{ end -}}
 {{- $shown := 0 -}}
 <div class="members-page" data-filter-root="members">
   <header class="l5-page-header members-page__header">

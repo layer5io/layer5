@@ -2,7 +2,7 @@
      Text: data/community/meshmates.yaml. Cards: content/members with meshmate: yes (members agent's profile-card partial,
      styles: [members]), split into active / inactive / emeritus like the Gatsby filters. */ -}}
 {{ define "main" }}
-{{- $d := site.Data.community.meshmates -}}
+{{- $d := hugo.Data.community.meshmates -}}
 {{- $yes := slice "yes" "true" -}}
 {{- $active := slice }}{{ $inactive := slice }}{{ $emeritus := slice -}}
 {{- range (where site.RegularPages "Section" "members").ByParam "name" -}}

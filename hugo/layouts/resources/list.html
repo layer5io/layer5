@@ -7,7 +7,7 @@
 {{ define "main" }}
 {{- $items := where (where site.RegularPages "Section" "in" (slice "blog" "resources" "news" "events")) "Params.resource" true -}}
 {{- $items = $items.ByDate.Reverse -}}
-{{- $groups := site.Data.resources.filters -}}
+{{- $groups := hugo.Data.resources.filters -}}
 <div class="rn-hub" data-resources-hub>
   <header class="l5-page-header rn-hub__header">
     <h1>{{ .Title }}</h1>

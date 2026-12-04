@@ -1,7 +1,7 @@
 {{- /* Nighthawk (Gatsby: src/sections/Projects/Nighthawk). Styles: assets/css/sections/projects-nighthawk.css.
        Live data: the "Meshery Tests" counter (Gatsby fetches sections/Counters URL and animates it) renders its static first
        state; data-island="nighthawk" + data-endpoint let Phase 4 fill it in. */ -}}
-{{- $d := site.Data.projects.nighthawk -}}
+{{- $d := hugo.Data.projects.nighthawk -}}
 {{- $check := `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M28 14L17 25L12 20"/></svg>` | safeHTML -}}
 <section class="nighthawk-page" id="projects">
   <div class="container">

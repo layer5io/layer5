@@ -1,7 +1,7 @@
 {{- /* Service Mesh Interface conformance (Gatsby: src/sections/Projects/SMI; data.js + testsTable.js → data/projects/smi.yaml).
        Styles: assets/css/sections/projects-service-mesh-interface-conformance.css. Gatsby's react-table column sorting is
        not reproduced (one spec tab, static order). */ -}}
-{{- $d := site.Data.projects.smi -}}
+{{- $d := hugo.Data.projects.smi -}}
 <section class="smi-page">
   <div class="container smi-page__container">
     {{ partial "image.html" (dict "src" "images/service-mesh-icons/service-mesh-interface/icon/black/grey-logo.svg" "decorative" true "class" "logo") }}

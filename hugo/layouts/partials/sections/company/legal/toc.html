@@ -13,7 +13,7 @@
     </button>
   </div>
   <ul class="legal-toc__list" id="legal-toc-list">
-    {{- range site.Data.company.legal.nav }}
+    {{- range hugo.Data.company.legal.nav }}
     <li><a href="{{ .url | relURL }}"{{ if eq .url $here }} class="active" aria-current="page"{{ end }}>{{ .text }}</a></li>
     {{- end }}
   </ul>

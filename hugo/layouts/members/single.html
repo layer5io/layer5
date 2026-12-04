@@ -41,7 +41,7 @@
         {{ with .Params.location }}<p class="member-single__text member-single__location"><strong>{{ . }}</strong></p>{{ end }}
         {{- if .Params.badges }}
         <ul class="plain member-links" aria-label="Project badges">
-          {{- range site.Data.members.badges }}{{ if in $b .key }}
+          {{- range hugo.Data.members.badges }}{{ if in $b .key }}
           <li class="member-links__item">
             <a href="{{ cond (hasPrefix .url "http") .url (relURL .url) }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noreferrer"{{ end }}><img src="{{ partial "sections/members/asset.html" .icon }}" alt="{{ .alt }}" width="32" height="32"></a>
             <span class="member-links__tip" aria-hidden="true">{{ .tip }}</span>

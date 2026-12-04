@@ -1,7 +1,7 @@
 {{- /* /company/brand/ — Layer5 brand kits (Gatsby: src/pages/company/brand.js → src/sections/Company/Brand).
      Content: data/company/brand.yaml. Styles: BRAND block in assets/css/sections/company.css. */ -}}
 {{ define "main" }}
-{{- $d := site.Data.company.brand -}}
+{{- $d := hugo.Data.company.brand -}}
 <section class="company-page brand-page">
   {{ partial "sections/company/brand/header.html" $d.header }}
   <div class="b-row brand-row">

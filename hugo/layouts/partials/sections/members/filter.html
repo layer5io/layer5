@@ -16,7 +16,7 @@
     </button>
   </div>
   <div class="members-filter__menu" id="members-filter-menu" data-filter-menu hidden>
-    {{- range $gi, $g := site.Data.members.filters.groups }}
+    {{- range $gi, $g := hugo.Data.members.filters.groups }}
     <div class="members-filter__group" role="group" aria-labelledby="members-filter-g{{ $gi }}">
       <p class="members-filter__heading" id="members-filter-g{{ $gi }}">{{ $g.label }}</p>
       {{- range $g.options }}

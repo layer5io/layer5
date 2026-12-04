@@ -1,7 +1,7 @@
 {{- /* /community/community-managers/ — port of src/sections/Community/CommunityManagers (index.js + styles.js).
      Text: data/community/managers.yaml. Cards: members with badge "community" and status Active (profile-card partial). */ -}}
 {{ define "main" }}
-{{- $d := site.Data.community.managers -}}
+{{- $d := hugo.Data.community.managers -}}
 {{- $list := slice -}}
 {{- range (where site.RegularPages "Section" "members").ByParam "name" -}}
   {{- if and (eq (printf "%v" .Params.status) "Active") (in (.Params.badges | default slice) "community") }}{{ $list = $list | append . }}{{ end -}}

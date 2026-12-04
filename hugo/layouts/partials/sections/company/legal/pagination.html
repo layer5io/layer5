@@ -1,5 +1,5 @@
 {{- /* Previous / Next buttons between legal pages (Gatsby src/components/legal-navigation/TocPagination.js). */ -}}
-{{- $nav := site.Data.company.legal.nav -}}
+{{- $nav := hugo.Data.company.legal.nav -}}
 {{- $here := strings.TrimSuffix "/" .RelPermalink -}}
 {{- $i := -1 -}}
 {{- range $k, $v := $nav }}{{ if eq $v.url $here }}{{ $i = $k }}{{ end }}{{ end -}}

@@ -4,7 +4,7 @@
   {{ partial "sections/company/page-header.html" (.Params.heading | default .Title) }}
   <div class="community-home-subtitle"><h2>{{ .Params.subtitle }}</h2></div>
   <div class="community-home-container">
-    {{- range site.Data.company.legal.cards }}
+    {{- range hugo.Data.company.legal.cards }}
     <a class="handbook-card" href="{{ .url | relURL }}">
       <h3 class="handbook-card__head">{{ .title }}</h3>
       <div class="handbook-card__line"></div>

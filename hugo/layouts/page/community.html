@@ -2,7 +2,7 @@
      Styles: assets/css/sections/community.css. The member photo slider is a Phase 4 island (data-island="community-slider");
      without JS the first slide shows. Section headings are h2 (the live page repeats h1), sized like live. */ -}}
 {{ define "main" }}
-{{- $d := site.Data.community.landing -}}
+{{- $d := hugo.Data.community.landing -}}
 {{- $p := . -}}
 {{- $hero := "" }}{{ with resources.Get $d.hero.image }}{{ $hero = (.Process "resize 1920x webp q80").RelPermalink }}{{ end }}
 <div class="cm-page cm-landing">

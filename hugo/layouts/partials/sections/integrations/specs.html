@@ -1,6 +1,6 @@
 {{- /* sections/integrations/specs.html — the orchestration band (src/components/specs: HowMesheryWorksSpecs + DataCard).
      Variant by title from data/integrations/specs.yaml (AWS, GCP, otherwise Kubernetes). */ -}}
-{{- $d := site.Data.integrations.specs -}}
+{{- $d := hugo.Data.integrations.specs -}}
 {{- $s := $d.default -}}
 {{- if in $d.aws.titles .Title }}{{ $s = $d.aws }}{{ else if in $d.gcp.titles .Title }}{{ $s = $d.gcp }}{{ end -}}
 {{- $tick := (resources.Get "images/app/tick.svg").RelPermalink -}}

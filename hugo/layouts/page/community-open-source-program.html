@@ -2,7 +2,7 @@
      signup-form.js). Text: data/community/open-source-program.yaml. The "Apply Today" form is the page content
      ({{< common-form form="open-source-pricing" >}}), rendered in the right column. */ -}}
 {{ define "main" }}
-{{- $d := index site.Data.community "open-source-program" -}}
+{{- $d := index hugo.Data.community "open-source-program" -}}
 <div class="cm-page cm-osp">
   <div class="container cm-osp__container">
     {{ partial "image.html" (dict "src" "images/community/open-source-program/background-dots-pattern.svg" "decorative" true "class" "cm-osp__dots") }}

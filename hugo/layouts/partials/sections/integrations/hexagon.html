@@ -4,7 +4,7 @@
 {{- $slug := path.Base (strings.TrimSuffix "/" .RelPermalink) -}}
 {{- $light := partial "sections/integrations/icon.html" (dict "page" . "src" .Params.integrationIcon) -}}
 {{- $dark := "" -}}
-{{- if in site.Data.integrations.dark_logos $slug }}{{ $dark = partial "sections/integrations/icon.html" (dict "page" . "src" .Params.darkModeIntegrationIcon) }}{{ end -}}
+{{- if in hugo.Data.integrations.dark_logos $slug }}{{ $dark = partial "sections/integrations/icon.html" (dict "page" . "src" .Params.darkModeIntegrationIcon) }}{{ end -}}
 {{- $inactive := eq (printf "%v" .Params.status) "InProgress" -}}
 <li data-ig-item data-ig-category="{{ .Params.category }}" data-ig-title="{{ lower .Title }}">
   {{- if $inactive }}<div class="ig-hex ig-hex--inactive">{{ else }}<a class="ig-hex" href="{{ .RelPermalink }}">{{ end }}

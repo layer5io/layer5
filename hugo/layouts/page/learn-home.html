@@ -1,6 +1,6 @@
 {{- /* /learn/ landing page. Gatsby: src/pages/learn/index.js → src/sections/Learn/index.js. Copy: data/learn/home.yaml. */ -}}
 {{ define "main" }}
-{{- $d := site.Data.learn.home -}}
+{{- $d := hugo.Data.learn.home -}}
 <div class="learn-home">
   <div class="page-header-section">
     <h1>{{ $d.hero.title }}</h1>

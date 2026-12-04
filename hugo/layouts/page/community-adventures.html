@@ -2,7 +2,7 @@
      volume cards (components/AdventuresVol, styled by handbook.css .hb-card) and the subscribe band (sections/subscribe).
      Text: data/community/adventures.yaml. */ -}}
 {{ define "main" }}
-{{- $d := site.Data.community.adventures -}}
+{{- $d := hugo.Data.community.adventures -}}
 <div class="hb-page hb-home cm-adventures">
   <header class="hb-band cm-adventures__band"><h1>{{ .Title }}</h1></header>
   <div class="hb-home__subtitle"><h2>{{ $d.subtitle }}</h2></div>

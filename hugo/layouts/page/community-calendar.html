@@ -2,7 +2,7 @@
      the {{< calendar >}} shortcode in the page content, wrapped in data-island="calendar" (FullCalendar + the Google
      calendar feed are Phase 4, P4-03). Meetings: data/community/calendar.yaml. */ -}}
 {{ define "main" }}
-{{- $d := site.Data.community.calendar -}}
+{{- $d := hugo.Data.community.calendar -}}
 <div class="cm-page cm-cal">
   <header class="l5-page-header cm-cal__header">
     <h1>{{ $d.heading }}</h1>

@@ -2,7 +2,7 @@
        Data: data/landscape/*.json (scripts/convert-landscape.mjs). Styles: assets/css/sections/landscape.css;
        tabs, table search/sort and "load more" timeline: assets/js/sections/landscape.js. */ -}}
 {{ define "main" }}
-{{- $d := site.Data.landscape -}}
+{{- $d := hugo.Data.landscape -}}
 <div class="landscape-page">
   <div class="page-header">
     <h1 class="page-title">The Service Mesh Landscape</h1>

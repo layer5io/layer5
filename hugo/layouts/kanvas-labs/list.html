@@ -7,11 +7,11 @@
     <div class="l5-container">
       <div class="l5-labs__tabs" data-learn-tabs>
         <div class="l5-labs__tablist" role="tablist" aria-orientation="vertical">
-          {{- range $i, $c := (index site.Data.learn "kanvas-labs") }}
+          {{- range $i, $c := (index hugo.Data.learn "kanvas-labs") }}
           <button type="button" role="tab" class="l5-labs__tab" id="lab-tab-{{ $c.id }}" aria-controls="lab-panel-{{ $c.id }}" aria-selected="{{ cond (eq $i 0) "true" "false" }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}><span>{{ $c.title }}</span></button>
           {{- end }}
         </div>
-        {{- range $i, $c := (index site.Data.learn "kanvas-labs") }}
+        {{- range $i, $c := (index hugo.Data.learn "kanvas-labs") }}
         <div class="l5-labs__panel" role="tabpanel" id="lab-panel-{{ $c.id }}" aria-labelledby="lab-tab-{{ $c.id }}"{{ if ne $i 0 }} hidden{{ end }}>
           <ul class="l5-labs__cards plain">
             {{- range $c.scenarios }}
