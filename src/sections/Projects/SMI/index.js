@@ -19,7 +19,7 @@ const SMIPage = () => {
     <>
       <SMIWrapper>
         <Container>
-          <img className="logo" src={logo} />
+          <img alt="Service Mesh Interface logo" className="logo" src={logo} />
           <Row className="description">
             <Col $lg={8} $md={12} $sm={12}>
               <h4> Conformance and Diagnostics</h4>
@@ -55,7 +55,7 @@ const SMIPage = () => {
                       {feature.services.map((service, index) => (
                         <table className="table" key={index}>
                           <tr>
-                            <td className="icon"><img src={c_icon} /></td>
+                            <td className="icon"><img alt="" src={c_icon} /></td>
                             <td><p>{service.content}</p></td>
                           </tr>
                         </table>

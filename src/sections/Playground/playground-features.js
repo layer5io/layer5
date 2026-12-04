@@ -92,7 +92,7 @@ const PlaygroundFeatures = () => {
           </Button>
         </div>
         <div className="feature-image" style={{ scale: "1" }}>
-          <img src={whiteboard_svg} />
+          <img alt="Architecture diagram drawn on the Playground whiteboard" src={whiteboard_svg} />
         </div>
       </div>
 
@@ -105,7 +105,7 @@ const PlaygroundFeatures = () => {
           </Button>
         </div>
         <div className="feature-image" style={{ scale: "1" }}>
-          <img src={comments_svg} />
+          <img alt="Comment threads on a Playground design" src={comments_svg} />
         </div>
       </div>
 

@@ -89,7 +89,7 @@ const KanvasCTA = () => {
       <Container>
         <div className="CTAbody">
           <div>
-            <img className="rotate" src={Locator} />
+            <img alt="" className="rotate" src={Locator} />
           </div>
           <div className="text">
             <h2><span>Kanvas</span> is here!</h2>

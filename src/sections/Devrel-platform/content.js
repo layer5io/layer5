@@ -260,7 +260,7 @@ const DevrelContent = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <img src={IntegrationDesigner} />
+                  <img alt="Open Kanvas Designer" src={IntegrationDesigner} />
                 </a>
               </div>
             </Col>
@@ -335,7 +335,7 @@ const DevrelContent = () => {
           <Row className="devrel">
             <Col $md={6} className="devrel-image">
               <div className="image-wrapper">
-                <img src={ProfileImg} />
+                <img alt="Developer profile showing published designs" src={ProfileImg} />
               </div>
             </Col>
             <Col $md={6} className="devrel-detail">

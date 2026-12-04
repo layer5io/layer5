@@ -26,7 +26,7 @@ const SnapshotPage = () => {
           </TextColumn>
           <ColumnContainer>
             <KanvasStack className="stack-logo" />
-            <img src={Cone} className="kanvas-stack-cone" />
+            <img alt="" src={Cone} className="kanvas-stack-cone" />
           </ColumnContainer>
         </ContentRow>
       </HeroContentContainerWrapper>
@@ -53,7 +53,7 @@ const SnapshotPage = () => {
 
           <ColumnContainer>
             <KanvasStack className="stack-logo" />
-            <img src={Cone} className="kanvas-stack-cone" />
+            <img alt="" src={Cone} className="kanvas-stack-cone" />
           </ColumnContainer>
         </ContentRow>
       </ContentContainerWrapper>

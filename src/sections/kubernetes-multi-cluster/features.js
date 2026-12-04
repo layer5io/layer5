@@ -157,14 +157,14 @@ const Feature = () => {
           </Col>
           <Col md={6} className="catalog-image">
             <div className="image-wrapper">
-              <img src={meshery_operator} className="calalog-image" />
+              <img alt="Meshery Operator managing multiple clusters" src={meshery_operator} className="calalog-image" />
             </div>
           </Col>
         </Row>
         <Row className="catalog">
           <Col md={6} className="catalog-image">
             <div className="image-wrapper">
-              <img src={meshsync} className="calalog-image" />
+              <img alt="MeshSync discovering cluster resources" src={meshsync} className="calalog-image" />
             </div>
           </Col>
           <Col md={6} className="catalog-detail">

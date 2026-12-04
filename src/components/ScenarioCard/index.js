@@ -36,7 +36,7 @@ const Card = ({ title, info, link, cover, content, subId, ID, toggleActive }) =>
         <Row>
           <Col $xs={12} $sm={4}>
             <div className="scenario-cover">
-              <img src={cover} className="scenario-image" />
+              <img alt="" src={cover} className="scenario-image" />
             </div>
           </Col>
           <Col $xs={12} $sm={8}>

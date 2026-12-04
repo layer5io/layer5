@@ -151,7 +151,7 @@ export default function KanvasDesignFeatureCarousel() {
               <p>{content.description}</p>
             </div>
             <div className="img">
-              <img
+              <img alt=""
                 // width="85%"
                 // // height="90%"
                 style={{ border: "1px solid #444444", marginTop: "8px", borderRadius: "20px" }}

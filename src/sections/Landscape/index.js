@@ -44,7 +44,7 @@ const LandscapeGrid = () => {
               <div className="strength-comparison-section">
                 <div className="comparison-mesh">
                   <div className="mesh-img">
-                    <img src={Linkerd_Img} className="pad-top" />
+                    <img alt="" src={Linkerd_Img} className="pad-top" />
                     <h3>Linkerd</h3>
                   </div>
                   <div className="mesh-data">
@@ -53,7 +53,7 @@ const LandscapeGrid = () => {
                 </div>
                 <div className="comparison-mesh">
                   <div className="mesh-img">
-                    <img src={Istio_Img} className="pad-top" />
+                    <img alt="" src={Istio_Img} className="pad-top" />
                     <h3>Istio</h3>
                   </div>
                   <div className="mesh-data">
@@ -62,7 +62,7 @@ const LandscapeGrid = () => {
                 </div>
                 <div className="comparison-mesh">
                   <div className="mesh-img">
-                    <img src={Consul_Img} className="pad-top" />
+                    <img alt="" src={Consul_Img} className="pad-top" />
                     <h3>Consul</h3>
                   </div>
                   <div className="mesh-data">
@@ -71,7 +71,7 @@ const LandscapeGrid = () => {
                 </div>
                 <div className="comparison-mesh">
                   <div className="mesh-img">
-                    <img src={Nginx_Img} />
+                    <img alt="" src={Nginx_Img} />
                     <h3>NGINX Service Mesh</h3>
                   </div>
                   <div className="mesh-data">
@@ -79,7 +79,7 @@ const LandscapeGrid = () => {
                   </div>
                 </div><div className="comparison-mesh">
                   <div className="mesh-img">
-                    <img src={NSM_Img} />
+                    <img alt="" src={NSM_Img} />
                     <h3>Network Service Mesh</h3>
                   </div>
                   <div className="mesh-data">

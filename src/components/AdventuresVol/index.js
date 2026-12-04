@@ -17,7 +17,7 @@ const AdventuresVol = ({ title, description, to, image }) => {
     <div className="handbook__card">
       <h1 className="handbook__card--head">{title}</h1>
       <div className="handbook__card--line"></div>
-      <img src={image} />
+      <img alt="" src={image} />
       <p className="handbook__card--para">{description}</p>
       {to && (
         <div className="handbook__card--lm__container">

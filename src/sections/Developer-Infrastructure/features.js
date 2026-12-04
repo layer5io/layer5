@@ -155,7 +155,7 @@ const Feature = () => {
           </Col>
           <Col md={6} className="catalog-image">
             <div className="image-wrapper">
-              <img src={orchestration_svg} className="calalog-image" />
+              <img alt="Orchestration management in Meshery" src={orchestration_svg} className="calalog-image" />
             </div>
           </Col>
         </Row>

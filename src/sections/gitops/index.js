@@ -30,11 +30,11 @@ const GitOpsPage = () => {
           <Col $lg={6} $md={6} className="hero-images">
             <div className="hero-image-container" >
               <KanvasStack className="kanvas-stack-hero" />
-              <img src={Cone} />
+              <img alt="" src={Cone} />
             </div>
             <div className="hero-image-container">
-              <img src={isDark ? SmpLogo_light : SmpLogo_dark} style={{ position: "absolute", height: "235px", width: "235px" }} />
-              <img src={Cone} />
+              <img alt="Service Mesh Performance logo" src={isDark ? SmpLogo_light : SmpLogo_dark} style={{ position: "absolute", height: "235px", width: "235px" }} />
+              <img alt="" src={Cone} />
             </div>
           </Col>
         </Row>
@@ -66,7 +66,7 @@ const GitOpsPage = () => {
           </Col>
           <Col className="hero-image" $lg={6} $md={6} $xs={12} $sm={10}>
             <div className="image-container">
-              <img src={isDark ? Github_Dark : Github_Light} className="logo" />
+              <img alt="GitHub logo" src={isDark ? Github_Dark : Github_Light} className="logo" />
             </div>
           </Col>
         </Row>
@@ -87,7 +87,7 @@ const GitOpsPage = () => {
           <Col className="hero-image" $lg={6} $md={6} $xs={12} $sm={10} >
             <div className="image-container" >
               <KanvasStack className="logo" />
-              <img src={Cone} className="cone-image" />
+              <img alt="" src={Cone} className="cone-image" />
             </div>
           </Col>
         </Row>
@@ -107,8 +107,8 @@ const GitOpsPage = () => {
           </Col>
           <Col $lg={6} $md={6} className="hero-image" style={{ display: "flex", justifyContent: "flex-end" }} >
             <div className="image-container" >
-              <img src={isDark ? SmpLogo_light : SmpLogo_dark} className="logo" />
-              <img src={Cone} className="cone-image" />
+              <img alt="Service Mesh Performance logo" src={isDark ? SmpLogo_light : SmpLogo_dark} className="logo" />
+              <img alt="" src={Cone} className="cone-image" />
             </div>
           </Col>
         </Row>

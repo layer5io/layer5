@@ -11,7 +11,7 @@ const OpenSourcePricing = () => {
   return (
     <OpenSourcePricingWrapper style={{ position: "relative" }}>
       <Container className="open-source-container">
-        <img className="dotsimage" src="https://layer5.io/static/background-dots-pattern.e9f0ea60.svg" />
+        <img alt="" className="dotsimage" src="https://layer5.io/static/background-dots-pattern.e9f0ea60.svg" />
         <Row className="hero">
           <Col $sm={12} $lg={6}>
             <h1>Layer5-Sponsored Open Source Program</h1>

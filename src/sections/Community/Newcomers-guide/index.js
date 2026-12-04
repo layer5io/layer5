@@ -56,7 +56,7 @@ const NewcomersGuide = () => {
               <h2>Contributor's Journey</h2>
               <div className="heading-start">
                 <h4>Start Here</h4>
-                <img className="heading-start__arrow" src={longArrow} />
+                <img alt="" className="heading-start__arrow" src={longArrow} />
               </div>
             </Col>
             <Col $sm={12} $lg={6}>
