@@ -125,11 +125,10 @@ export const ThemeManagerProvider = (props) => {
       if (event.storageArea !== window.localStorage) return;
       if (event.key !== DarkThemeKey && event.key !== null) return;
 
-      // event.newValue is null when the theme key is removed.
-      // event.key is null when localStorage.clear() is called.
-      const newPreference = event.key === null ? null : event.newValue;
+      // Read the latest value instead of relying on a potentially stale event.
+      const currentPreference = localStorage.getItem(DarkThemeKey);
 
-      applyThemePreference(newPreference);
+      applyThemePreference(currentPreference);
     };
 
     window.addEventListener("storage", handleStorageChange);
