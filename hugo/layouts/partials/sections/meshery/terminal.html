@@ -1,0 +1,16 @@
+{{- /* sections/meshery/terminal.html — Gatsby src/components/Terminal: a static terminal window.
+       Context: (dict "lines" <list of {code, color, indent, short}> "id" "…" "hidden" bool) */ -}}
+<div class="mshr-terminal"{{ with .id }} id="{{ . }}"{{ end }}{{ if .hidden }} hidden{{ end }}>
+  <div class="mshr-terminal__bar"><ul class="mshr-terminal__controls" aria-hidden="true"><li></li><li></li><li></li></ul></div>
+  <div class="mshr-terminal__content">
+    <div class="mshr-terminal__overflow">
+      <div class="mshr-terminal__code">
+        {{- range .lines }}
+        {{- $code := .code | default "" -}}
+        {{- $lead := hasPrefix $code "\n" -}}
+        <pre class="{{ if .short }}short {{ end }}{{ .color | default "blue" }}">{{ if $lead }}<br>{{ end }}{{ with .indent }}{{ strings.Repeat (mul . 2) " " }}{{ end }}{{ strings.TrimPrefix "\n" $code }}</pre>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</div>

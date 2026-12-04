@@ -1,0 +1,57 @@
+{{- /* sections/integrations/how-it-works.html — "How it Works / See It in Action" (Individual-Integrations/howItWork.js).
+     Slides: the images in content/integrations/_images/<slug>/ (rasters, then SVGs), else front matter workingSlides
+     (bundle-relative, usually ../_images/kanvas-*.png). The react-slick carousel becomes a small prev/next/dots slider
+     in assets/js/sections/integrations.js; without JS the first slide shows. */ -}}
+{{- $slug := path.Base (strings.TrimSuffix "/" .RelPermalink) -}}
+{{- $sec := .CurrentSection -}}
+{{- $slides := slice -}}
+{{- $raster := slice }}{{ $svg := slice -}}
+{{- range $sec.Resources.Match (printf "_images/%s/*" $slug) }}
+  {{- if eq .MediaType.SubType "svg" }}{{ $svg = $svg | append . }}{{ else if eq .ResourceType "image" }}{{ $raster = $raster | append . }}{{ end -}}
+{{- end -}}
+{{- $slides = $raster | append $svg -}}
+{{- if not $slides }}
+  {{- range .Params.workingSlides }}
+    {{- $src := printf "%v" . -}}
+    {{- with $.Resources.GetMatch (strings.TrimPrefix "./" $src) }}{{ $slides = $slides | append . }}
+    {{- else }}{{ with $sec.Resources.GetMatch (strings.TrimPrefix "../" $src) }}{{ $slides = $slides | append . }}{{ else }}{{ warnf "integrations: slide %q not found for %s" $src $.RelPermalink }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+<section class="ig-how" aria-labelledby="ig-how-title">
+  <div class="ig-how__header">
+    <p class="ig-how__eyebrow">How it Works</p>
+    <h2 class="ig-how__title" id="ig-how-title">See It in Action</h2>
+    <p class="ig-how__lede">Better together - {{ .Title }} with <span>Meshery</span></p>
+  </div>
+  <div class="ig-how__row">
+    <div class="ig-how__data">
+      <h3>{{ .Params.howItWorks | default "Docker with Meshery" }}</h3>
+      <p>{{ .Params.howItWorksDetails | default "The Docker Extension for Meshery extends Docker Desktop's position as the cloud native developer's go-to Kubernetes environment with easy access to the next layer of cloud native infrastructure: service meshes." }}</p>
+    </div>
+    {{- with $slides }}
+    <div class="ig-slider" data-ig-slider role="region" aria-roledescription="carousel" aria-label="{{ $.Title }} screenshots">
+      <div class="ig-slider__viewport">
+        {{- range $i, $s := . }}
+        <div class="ig-slider__slide" data-ig-slide{{ if $i }} hidden{{ end }} role="group" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ len $slides }}">
+          {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") (ne .MediaType.SubType "gif") .Width }}
+          {{- $img := .Process (printf "resize %dx webp q85" (int (math.Min .Width 1200))) }}
+          <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="Slide {{ add $i 1 }}" loading="lazy" decoding="async">
+          {{- else }}
+          <img src="{{ .RelPermalink }}" alt="Slide {{ add $i 1 }}" loading="lazy" decoding="async">
+          {{- end }}
+        </div>
+        {{- end }}
+      </div>
+      {{- if gt (len .) 1 }}
+      <button type="button" class="ig-slider__arrow ig-slider__arrow--prev" data-ig-slide-prev aria-label="Previous slide"><svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M256 48C141.1 48 48 141.1 48 256s93.1 208 208 208 208-93.1 208-208S370.9 48 256 48zm43.4 289.1c7.5 7.5 7.5 19.8 0 27.3-3.8 3.8-8.7 5.6-13.6 5.6s-9.9-1.9-13.7-5.7l-94-94.3c-6.9-7.6-6.7-19.3.6-26.6l95.4-95.7c7.5-7.5 19.7-7.6 27.3 0 7.5 7.5 7.6 19.7 0 27.3l-81.9 81 79.9 81.1z"/></svg></button>
+      <button type="button" class="ig-slider__arrow ig-slider__arrow--next" data-ig-slide-next aria-label="Next slide"><svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M256 48C141.1 48 48 141.1 48 256s93.1 208 208 208 208-93.1 208-208S370.9 48 256 48zm-43.4 289.1l79.9-81.1-81.9-81c-7.6-7.6-7.5-19.8 0-27.3 7.6-7.6 19.8-7.5 27.3 0l95.4 95.7c7.3 7.3 7.5 19 .6 26.6l-94 94.3c-3.8 3.8-8.7 5.7-13.7 5.7s-9.8-1.8-13.6-5.6c-7.5-7.5-7.5-19.8 0-27.3z"/></svg></button>
+      <div class="ig-slider__dots" role="group" aria-label="Choose slide">
+        {{- range $i, $s := . }}
+        <button type="button" data-ig-dot="{{ $i }}" aria-label="Show slide {{ add $i 1 }}" aria-current="{{ cond (eq $i 0) "true" "false" }}"></button>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>

@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{- /* /cloud-native-management/catalog/ — Gatsby src/pages/cloud-native-management/catalog.js → sections/Cloud-Native-Catalog.
+     The Gatsby page renders no live catalog data (all static), so there is no data island here. */ -}}
+<div class="cnm cnm--cnm-catalog cnm-base">
+  {{ partial "sections/cnm/Cloud-Native-Catalog/header.html" . }}
+  {{ partial "sections/cnm/Cloud-Native-Catalog/catalog.html" . }}
+  {{ partial "sections/cnm/Cloud-Native-Catalog/patterns.html" . }}
+  {{ partial "sections/cnm/review-slider.html" . }}
+  {{ partial "sections/cnm/Cloud-Native-Catalog/new-catalog.html" . }}
+</div>
+{{ end }}

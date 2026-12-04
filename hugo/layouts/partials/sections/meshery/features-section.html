@@ -1,0 +1,60 @@
+{{- /* sections/meshery/features-section.html — black "Cloud native infrastructure is complex." band
+       (Gatsby: src/sections/Meshery/Features-section). The react-slick vertical slider is a small tab set here:
+       slide 1 shows, the thumbnails switch slides (assets/js/sections/meshery.js; Phase 4 island "kanvas-slider"). */ -}}
+{{- $slides := slice
+  (dict "src" "meshery/features-section/start-from-scratch.gif" "alt" "Kanvas: starting a design from scratch")
+  (dict "src" "meshery/features-section/catalog.gif" "alt" "Kanvas: importing a design from the catalog")
+  (dict "src" "meshery/features-section/rendered-design.webp" "alt" "Kanvas: a rendered design") -}}
+<section class="mshr-fsection">
+  <div class="mshr-fsection__skw" aria-hidden="true">
+    <div class="rect-1-left"></div>
+    <div class="rect-2-left"></div>
+    <div class="rect-3-right"></div>
+    <div class="rect-4-right"></div>
+  </div>
+  <div class="mshr-fsection__data">
+    <div class="mshr-fsection__header">
+      <p class="mshr-fsection__kicker">Cloud native infrastructure is complex.</p>
+      <h2>Design it <span>visually and collaboratively</span></h2>
+      <p>No matter where you run your workloads, Meshery's Kanvas makes Kubernetes and cloud infrastructure design intuitive and collaborative.</p>
+    </div>
+    <div class="mshr-smp">
+      <div class="mshr-smp__row">
+        <div class="mshr-smp__data">
+          <h3>The Visual Designer: Kanvas</h3>
+          <p>Drag, drop, and deploy your infrastructure with ease. Kanvas, built on Meshery, simplifies Kubernetes and cloud management through intuitive visual designer and operator.</p>
+        </div>
+        <div class="mshr-smp__carousel" data-island="kanvas-slider" data-mshr-tabs>
+          <div class="mshr-smp__slides">
+            <button type="button" class="mshr-smp__arrow mshr-smp__arrow--prev" data-dir="-1" aria-label="Previous slide" disabled><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M11.5 6 7.5 10l4 4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="mshr-smp__arrow mshr-smp__arrow--next" data-dir="1" aria-label="Next slide"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M8.5 6l4 4-4 4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            {{- range $i, $s := $slides }}
+            <div class="mshr-smp__slide" id="mshr-kanvas-slide-{{ $i }}" role="tabpanel"{{ if $i }} hidden{{ end }}>
+              {{ partial "image.html" (dict "src" $s.src "alt" $s.alt "eager" (eq $i 0)) }}
+            </div>
+            {{- end }}
+          </div>
+          <div class="mshr-smp__dots" role="tablist" aria-label="Kanvas slides">
+            {{- range $i, $s := $slides }}
+            <button type="button" role="tab" class="mshr-smp__dot" aria-controls="mshr-kanvas-slide-{{ $i }}" aria-selected="{{ if $i }}false{{ else }}true{{ end }}" aria-label="Slide {{ add $i 1 }}">
+              {{ partial "image.html" (dict "src" $s.src "decorative" true) }}
+            </button>
+            {{- end }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mshr-mgmt">
+      <div>
+        <p class="mshr-mgmt__kicker">One step to managing your microservices</p>
+        <h2>Cloud Native Application Management</h2>
+        <p>Confidently take full advantage of all that your infrastructure offers.</p>
+      </div>
+      <div class="mshr-mgmt__btns">
+        <div class="cnm-col cnm-col--xs-12 cnm-col--sm-6 cnm-col--md-4"><a class="cnm-btn cnm-btn--secondary mshr-mgmt__btn" href="/cloud-native-management/meshery/getting-started">Install</a></div>
+        <div class="cnm-col cnm-col--xs-12 cnm-col--sm-6 cnm-col--md-4"><a class="cnm-btn cnm-btn--secondary mshr-mgmt__btn" href="/cloud-native-management/meshery/operating-cloud-native-infra">Manage</a></div>
+        <div class="cnm-col cnm-col--xs-12 cnm-col--sm-6 cnm-col--md-4"><a class="cnm-btn cnm-btn--secondary mshr-mgmt__btn" href="/cloud-native-management/catalog">Catalog</a></div>
+      </div>
+    </div>
+  </div>
+</section>

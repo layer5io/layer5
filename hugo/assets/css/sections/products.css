@@ -1,0 +1,101 @@
+/* products.css: /products/ (layouts/page/products.html, partials/sections/products/), ported from
+   src/sections/Products/products.style.js. Base: home-base.css; plan cards and reviews: pricing.css. */
+
+.products { --products-card-bg: #f0f0f0; } /* grey212121ToGreyF0F0F0 */
+[data-theme="dark"] .products { --products-card-bg: #212121; }
+
+.products__free-cont { width: 100%; overflow: hidden; }
+.products__headers {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 40px;
+  padding: 0 20px; transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.products .products__heading { font-size: 3.125rem; font-weight: 700; color: var(--g-white-black); text-align: center; }
+@media (max-width: 62rem) { .products .products__heading { font-size: 2.125rem; } }
+.products .products__heading .products__bolder { font-weight: bolder; }
+.products .products__headers p { color: var(--g-white-black); }
+.products .products__para-info { width: 80vw; }
+.products__paras { display: flex; flex-direction: column; align-items: center; }
+.products .products__comparison { margin: 75px 0 0; padding: 0 1.5rem 2rem; }
+.products .products__comparison .g-btn { font-size: 1.25rem; }
+.products .products__gap { padding: 5rem 20px; }
+.products .products__bot-gap { margin-bottom: 4rem; }
+
+/* Free tier band */
+.products__free-try {
+  position: relative; display: flex; justify-content: center; left: -10vw; width: 120vw; margin: 2.5rem 0;
+  transform: rotate(4deg); overflow: hidden;
+}
+.products__free-try .products__bg-left { position: absolute; bottom: 0; right: -240px; width: 860px; max-width: none; }
+.products__free-try .products__bg-right { position: absolute; top: 0; left: -240px; width: 860px; max-width: none; }
+.products .products__rotate { transform: rotate(-4deg); width: 100vw; }
+
+/* Hero */
+.products__hero {
+  display: flex; justify-content: center; align-items: center;
+  background: linear-gradient(180deg, rgba(0, 211, 169, 0.1) 0%, rgba(0, 179, 159, 0) 100%);
+}
+.products__hero-text { flex: 1; margin: 2rem 2rem 2rem 10vw; }
+.products .products__hero-text h1 { font-family: "Qanelas Soft", sans-serif; font-size: 48px; font-weight: 600; line-height: normal; color: var(--g-white-black); }
+.products .products__hero-text h1 span { color: var(--g-secondary); font-weight: bolder; }
+.products .products__hero-text p { font-size: 18px; line-height: 32px; color: var(--g-white-black); margin: 2rem 0; }
+.products__btns { display: flex; gap: 40px; flex-direction: row; }
+.products .products__btns .g-btn { font-size: 18px; }
+.products__hero-img { margin: 1rem; }
+.products .products__hero-image { width: 35rem; height: 35rem; position: relative; }
+
+/* Product cards */
+.products__cards-wrap { min-height: 100%; }
+.products__cards { display: flex; flex-wrap: wrap; justify-content: center; list-style: none; margin: 0; padding: 0; }
+.products__card { width: 540px; border-radius: 20px; background-color: var(--products-card-bg); padding: 2rem; margin: 2rem; }
+.products__card-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 20px; }
+.products .products__card-logo { flex-shrink: 0; height: 3rem; width: auto; }
+.products .products__card-title { font-size: 32px; font-weight: 700; margin: 0; line-height: 28px; }
+.products__card-icons { display: flex; gap: 1rem; margin-left: auto; }
+.products .products__card-text { padding-bottom: 2rem; margin: 0; font-size: 16px; font-weight: 400; color: var(--g-white-black); }
+.products__card-bottom { border-top: 2px solid #2c2c2c; display: flex; align-items: flex-end; justify-content: space-between; margin: 0; }
+.products .products__learn { font-size: 1rem; margin: 10px 0; cursor: pointer; color: var(--g-white-black); }
+.products .products__learn:hover { color: var(--g-white-black); text-decoration: underline; text-decoration-color: var(--g-secondary); text-underline-offset: 8px; }
+
+/* The reused pricing partials sit on the Gatsby body font here, not the /pricing page's. */
+.products .products__plans, .products .products__reviews { font-family: inherit; }
+.products .products__plans { padding: 0; }
+/* /pricing pulls the cards up under its hero (margin: -6rem auto); here only the bottom overlap applies. */
+.products .products__plans .pricing-wrapper { margin: 0 auto -6rem; padding: 0; }
+
+@media (max-width: 1141px) {
+  .products__hero-img { margin: 1rem; }
+  .products .products__hero-image { height: 420px; }
+}
+@media (max-width: 968px) {
+  .products__hero { flex-direction: column; justify-content: center; align-items: center; margin: auto; width: 100%; }
+  .products__hero-text { text-align: center; margin: 4rem 2rem 2rem; }
+  .products .products__hero-image { width: 400px; }
+  .products__cards { flex-direction: column; justify-content: center; margin: auto; align-items: center; }
+  .products__btns { justify-content: center; }
+  .products__cards-wrap { display: flex; flex-direction: column; justify-content: center; }
+}
+@media (max-width: 807px) {
+  .products .products__hero-text h1 { font-size: 34px; }
+  .products .products__hero-text p { font-size: 17px; }
+}
+@media (max-width: 600px) { .products__card { width: 440px; } }
+@media (max-width: 509px) { .products__card { width: 400px; margin: 14px; } }
+@media (max-width: 494px) {
+  .products .products__card-title { padding: 10px; font-size: 24px; }
+  .products .products__hero-image { width: 100%; }
+}
+@media (max-width: 418px) {
+  .products__hero { justify-content: center; margin: auto; width: 100%; }
+  .products .products__hero-text h1 { font-size: 28px; text-align: center; }
+  .products .products__hero-text p { font-size: 16px; text-align: center; padding: 10px; margin-top: 10px; }
+  .products__btns { flex-direction: column; justify-content: center; align-items: center; }
+  .products__hero-text { margin: 2rem 1rem 0; }
+  .products__card { width: 90%; }
+}
+@media (max-width: 354px) {
+  .products .products__hero-image { width: 100%; }
+  .products__card { width: 280px; padding: 16px; }
+  .products__card-head { margin: 0; padding: 0; }
+  .products .products__card-text { font-size: 14px; }
+  .products__card-icons img { width: 20px; }
+}

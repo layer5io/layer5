@@ -1,0 +1,15 @@
+# /community/adventures-of-five-and-friends/ (src/sections/Community/Adventures-of-Five/index.js).
+subtitle: Go on a cloud native journey with Five
+volumes:
+  - title: Meet Five
+    description: Join Five as he sets off in his trusty rocketship following the trail of stars to planet Meshery.
+    url: /five/vol1/mascot-five-adventure-github-stars.pdf
+    image: { src: images/community/adventures-of-five/meet-five.webp, alt: "Meet Five, our intergalactic Cloud Native Hero" }
+  - title: Planet Prometheus
+    description: "Sinking in the quicksands of planet Prometheus as he tries to write PromQL to retrieve a golden signal. ...coming soon..."
+    image: { src: images/community/adventures-of-five/the-adventures-of-five-cover-vol2.webp, alt: "The Adventures of Five, volume 2 cover" }
+  - title: Planet Jaeger
+    description: "Stumbling over a lunar rock on the third moon of planet Jaeger as his distributed traces stop propagating through incorrectly configured proxies. ...coming soon..."
+  - title: Planet Meshery
+    description: "Our hero parchutes into planet Meshery. ...coming soon..."
+subscribe: Follow Five's adventures

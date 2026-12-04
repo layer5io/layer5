@@ -1,0 +1,5 @@
+{{- /* Returns a dict: lowercased member name → member page URL (Gatsby links a speaker when a member has that name).
+     Call with partialCached "sections/events/member-urls.html" . "members". */ -}}
+{{- $members := dict -}}
+{{- range $m := where site.RegularPages "Section" "members" }}{{ with $m.Params.name }}{{ $members = merge $members (dict (lower .) $m.RelPermalink) }}{{ end }}{{ end -}}
+{{- return $members -}}

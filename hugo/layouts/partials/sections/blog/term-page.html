@@ -1,0 +1,19 @@
+{{- /* sections/blog/term-page.html — shared body of the category and tag pages (Blog-list header text:
+     `N posts categorized as "X"` / `N posts tagged with "X"`). {{ partial "sections/blog/term-page.html" (dict "page" . "kind" "tag|category") }}
+     The display name is the raw front-matter value Gatsby passes as page context: for tags that differ only by case,
+     the first in byte order (the capitalized one). */ -}}
+{{- $page := .page -}}
+{{- $pages := (where $page.Pages "Section" "blog").ByDate.Reverse -}}
+{{- $slug := path.Base $page.RelPermalink -}}
+{{- $t := partialCached "sections/blog/terms.html" . "blog-terms" -}}
+{{- $name := "" -}}
+{{- range index $t (cond (eq .kind "tag") "tags" "categories") -}}
+  {{- if eq .slug $slug -}}
+    {{- $upper := eq (substr .name 0 1) (upper (substr .name 0 1)) -}}
+    {{- if or (not $name) (and $upper (ne (substr $name 0 1) (upper (substr $name 0 1)))) }}{{ $name = .name }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $name = $name | default $page.Title -}}
+{{- $n := len $pages -}}
+{{- $heading := printf `%d post%s %s "%s"` $n (cond (eq $n 1) "" "s") (cond (eq .kind "tag") "tagged with" "categorized as") $name -}}
+{{ partial "sections/blog/list-page.html" (dict "page" $page "pages" $pages "heading" $heading "view" "list" "toggle" false (.kind) $slug) }}

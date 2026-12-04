@@ -1,0 +1,76 @@
+{{- /* Chapters (src/sections/Learn-Layer5/Chapters) + TOC-Chapters + Pagination: a chapter page.
+     Sidebar: back link to the course, the chapters of the active section (technology) in TOC order, and the
+     technology switcher. After the body: NEXT CHAPTER (the next chapter of the same section; Gatsby shows no previous
+     link). Gatsby's quiz button is commented out on live, so the last chapter only carries the Phase 4 hook
+     data-island="quiz" (src/components/Learn-Components/QuizModal). Context: the chapter page. */ -}}
+{{- $page := . -}}
+{{- $course := site.GetPage (printf "/learn/learning-paths/%s/%s" .Params.learnpath .Params.course) -}}
+{{- $toc := partial "sections/learn/learn-layer5/toc-data.html" $course -}}
+{{- $section := .Params.section -}}
+{{- $available := where $toc "Params.section" $section -}}
+{{- $next := false }}{{ $seen := false -}}
+{{- range $available }}{{ if and $seen (not $next) }}{{ $next = . }}{{ end }}{{ if eq . $page }}{{ $seen = true }}{{ end }}{{ end -}}
+{{- $base := printf "/learn/learning-paths/%s/%s" .Params.learnpath .Params.course -}}
+{{- $firstChapter := "" }}{{ with index $toc 0 }}{{ $firstChapter = .Params.chapter }}{{ end -}}
+{{- $switch := slice }}{{ $done := slice -}}
+{{- range $toc -}}
+  {{- $s := .Params.section -}}
+  {{- if not (in $done $s) -}}
+    {{- $done = $done | append $s -}}
+    {{- with partial "sections/learn/learn-layer5/tech-image.html" (dict "course" $course "section" $s) -}}
+      {{- $target := $firstChapter }}{{ range where $toc "Params.section" $s }}{{ if eq .Params.chapter $page.Params.chapter }}{{ $target = .Params.chapter }}{{ end }}{{ end -}}
+      {{- $switch = $switch | append (merge . (dict "section" $s "url" (printf "%s/%s/%s/" $base $s $target))) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<div class="l5-learn l5-chapter" data-learn-chapter="{{ .Params.course }}">
+  <div class="l5-chapter__container">
+    <aside class="l5-chapter__side">
+      <div class="l5-chapter__sticky">
+        <nav class="l5-chapter-toc" aria-label="Chapters">
+          <div class="l5-chapter-toc__back">
+            <a href="{{ $course.RelPermalink }}">{{ partial "sections/learn/learn-layer5/icon.html" "chevron-left" }}<span>{{ $course.Params.courseTitle | default $course.Title }}</span></a>
+            <button type="button" class="l5-chapter-toc__toggle" data-learn-toc-toggle aria-expanded="false" aria-controls="learn-toc-list" aria-label="Show chapters">
+              <span class="l5-chapter-toc__open">{{ partial "sections/learn/learn-layer5/icon.html" "dropdown" }}</span>
+              <span class="l5-chapter-toc__close">{{ partial "sections/learn/learn-layer5/icon.html" "close" }}</span>
+            </button>
+          </div>
+          <ul class="l5-chapter-toc__list" id="learn-toc-list">
+            {{- range $available }}{{ $label := replace .Params.chapter "-" " " }}
+            <li{{ if eq . $page }} class="is-active"{{ end }}><p><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ printf "%s%s" (upper (substr $label 0 1)) (substr $label 1) }}</a></p></li>
+            {{- end }}
+          </ul>
+        </nav>
+        {{- if $switch }}
+        <div class="l5-chapter__techs">
+          <h2>Technologies Available</h2>
+          <div class="l5-chapter__switcher">
+            {{- range $switch }}
+            <div class="l5-chapter__tech{{ if eq .section $section }} is-active{{ end }}">
+              <a href="{{ .url | relURL }}" title="{{ printf "%s%s" (upper (substr .section 0 1)) (substr .section 1) }}">{{ partial "image.html" (dict "src" .src "alt" .section) }}</a>
+            </div>
+            {{- end }}
+          </div>
+        </div>
+        {{- end }}
+      </div>
+    </aside>
+    <div class="l5-chapter__main">
+      <div class="l5-chapter__data">
+        <h1 class="l5-chapter__heading">{{ .Params.chapterTitle | default .Title }}</h1>
+        {{ .Content }}
+      </div>
+      {{- with $next }}
+      <div class="l5-chapter-next">
+        <p class="l5-chapter-next__label">NEXT CHAPTER</p>
+        <div class="l5-chapter-next__row">
+          <p class="l5-chapter-next__title">{{ .Params.chapterTitle | default .Title }}</p>
+          <div class="l5-chapter-next__link">{{ partial "button.html" (dict "url" .RelPermalink "text" "Next Chapter" "style" "secondary" "class" "l5-chapter-next__btn") }}</div>
+        </div>
+      </div>
+      {{- else }}
+      <div data-island="quiz" data-course="{{ .Params.course }}" data-section="{{ $section }}" hidden></div>
+      {{- end }}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+{{- /* sections/solutions/common/see-you.html — Gatsby src/sections/SeeYou: "See you in Meshery" with floating
+       whiteboard shapes and the Try Playground button. Data: data/solutions/common.yaml (see_you). No params. */ -}}
+{{- $d := hugo.Data.solutions.common.see_you -}}
+<section class="g-container sol-see-you">
+  <div class="sol-see-you__headings">
+    <h2>{{ $d.title }} <span class="sol-see-you__highlight">{{ $d.highlight }}</span></h2>
+    {{ $d.text }}
+  </div>
+  {{- range $d.shapes }}
+  <div>{{ partial "image.html" (dict "src" .src "decorative" true "class" (printf "sol-see-you__shape sol-see-you__shape--%s" .class)) }}</div>
+  {{- end }}
+  <div>
+    <a class="g-btn g-btn--primary sol-see-you__btn" href="{{ $d.button.url }}" target="_blank" rel="noreferrer">{{ $d.button.title }}</a>
+  </div>
+</section>

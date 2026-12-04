@@ -1,0 +1,8 @@
+{{- /* /embed/ — Gatsby src/pages/embed.js: a bare <main> with one MesheryDesignEmbed (30rem tall, 1px #eee border,
+       Meshery logo link bottom-right). The design itself is the Phase 4 island (meshery-embed shortcode). */ -}}
+{{ define "main" }}
+<div class="landscape-embed">
+  <h1 class="sr-only">{{ .Title }}</h1>
+  {{ .Content }}
+</div>
+{{ end }}

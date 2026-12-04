@@ -1,0 +1,24 @@
+{{- /* Gatsby src/sections/Kanvas/Kanvas-visualize/kanvas-visualize-features.js. The overlay image of a card shows on
+     hover/focus (desktop) and when the card scrolls into view (≤992px, touch: assets/js/sections/kanvas-operate.js);
+     hovering one card dims the others (CSS :has). Data: data/kanvas/operate.yaml features. */ -}}
+<div class="op-features">
+  <div class="cnm-row">
+    <div class="op-features__wrap">
+      {{- range $i, $f := . }}
+      <div class="cnm-col cnm-col--sm-12 cnm-col--md-6 cnm-col--lg-4">
+        <a class="op-card__link" href="{{ $f.url }}">
+          <div class="op-card{{ with $f.variant }} op-card--{{ . }}{{ end }}" data-feature-id="Feature{{ add $i 1 }}">
+            <div class="op-card__docs">{{ partial "sections/kanvas/operate/docs-icon.html" }}</div>
+            <div class="op-card__image">
+              {{ partial "image.html" (dict "src" $f.image "dark" ($f.image_dark | default "") "alt" $f.alt "class" "op-card__base") }}
+              {{ partial "image.html" (dict "src" $f.overlay "dark" ($f.overlay_dark | default "") "decorative" true "class" "op-card__overlay") }}
+            </div>
+            <h3>{{ $f.title }}</h3>
+            <p>{{ $f.description }}</p>
+          </div>
+        </a>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</div>

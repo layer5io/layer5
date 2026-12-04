@@ -1,0 +1,24 @@
+{{- /* Academy hero (Gatsby: components/Academy/Hero-Section/HeroSection.js). Context: data/products/academy.yaml hero. */ -}}
+<div class="academy__hero">
+  <div class="g-container">
+    <div class="g-row g-row--vcenter">
+      <div class="g-col g-col--md-6 g-col--lg-7">
+        <div class="academy__hero-content">
+          <h1 class="academy__hero-title">{{ .title }}</h1>
+          <p class="academy__hero-desc">{{ .description }}</p>
+          <div class="academy__hero-buttons">
+            <a class="g-btn g-btn--primary" href="{{ .button.url }}" target="_blank" rel="noopener noreferrer">{{ .button.text }}</a>
+          </div>
+        </div>
+      </div>
+      <div class="g-col g-col--md-6 g-col--lg-6">
+        <div class="academy__hero-visual">
+          {{- with resources.Get "images/products/academy/academy.svg" }}
+          {{ replace .Content "<svg " "<svg class=\"academy__hero-logo\" aria-hidden=\"true\" focusable=\"false\" " | safeHTML }}
+          {{- end }}
+          {{ partial "image.html" (dict "src" "products/academy/conelight.svg" "decorative" true "class" "academy__hero-cone" "eager" true) }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

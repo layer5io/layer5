@@ -1,2 +1,41 @@
-{{- /* Events list at /community/events/ with Gatsby pagers /community/events/2/, … (P2-07; pagination.path in hugo.yaml). */ -}}
-{{ define "main" }}{{ partial "shells/card-grid.html" (dict "page" . "pager_text" "Events" "rss" true) }}{{ end }}
+{{- /*
+  Events list at /community/events/ with Gatsby pagers /community/events/2/, … (src/templates/events.js →
+  src/sections/Events/index.js). 9 events per page, newest first (allMdx sort frontmatter.date DESC), the "upcoming"
+  slider (src/components/UpcomingEventCard), and the All / Events / Workshops / MeetUps tabs: "All" is the paginated
+  list, the other tabs list every event of that type (frontmatter `type`, here `content_type`), as on live.
+  The feed page (content/events/feed.md) has `build.list: never`, so it is not in .RegularPages.
+*/ -}}
+{{ define "main" }}
+{{- /* Newest first; events on the same day keep their source-path order (Gatsby's order for ties is its file crawl
+     order, which this matches for 2 of the 3 same-day pairs). */ -}}
+{{- $events := slice -}}
+{{- range .RegularPages.GroupByDate "2006-01-02" }}{{ range sort .Pages "File.Path" }}{{ $events = $events | append . }}{{ end }}{{ end -}}
+{{- $pager := .Paginate $events -}}
+<div class="events-page">
+  <header class="l5-page-header events-page__header">
+    <h1>{{ .Title }} <a class="l5-page-header__feed" href="{{ "/events/feed.xml" | relURL }}" target="_blank" rel="noreferrer" aria-label="RSS feed"><svg viewBox="2.5 2.5 19 19" width="32" height="32" aria-hidden="true" focusable="false"><circle cx="5" cy="19" r="2" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a></h1>
+  </header>
+  <h2 class="events-page__subhead">Join Layer5 at these events</h2>
+  {{ partial "sections/events/upcoming.html" (where $events "Params.upcoming" true) }}
+  <div class="container">
+    <div class="events-tabs" role="group" aria-label="Filter events by type" data-events-tabs>
+      {{- range slice (slice "all" "All") (slice "events" "Events") (slice "workshops" "Workshops") (slice "meetups" "MeetUps") }}
+      <button type="button" class="events-tabs__btn{{ if eq (index . 0) "all" }} active{{ end }}" data-tab="{{ index . 0 }}" aria-pressed="{{ eq (index . 0) "all" }}">{{ index . 1 }}</button>
+      {{- end }}
+    </div>
+    <div class="events-panel" data-panel="all">
+      <div class="l5-card-grid events-grid">
+        {{- range $pager.Pages }}{{ partial "post-card.html" . }}{{ end -}}
+      </div>
+      {{ partial "pagination.html" (dict "page" . "text" "Events") }}
+    </div>
+    {{- range slice (slice "events" "Event") (slice "workshops" "Workshop") (slice "meetups" "Meetups") }}
+    <div class="events-panel" data-panel="{{ index . 0 }}" hidden>
+      <div class="l5-card-grid events-grid">
+        {{- range where $events "Params.content_type" (index . 1) }}{{ partial "post-card.html" . }}{{ end -}}
+      </div>
+    </div>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

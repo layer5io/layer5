@@ -1,0 +1,30 @@
+{{- /* sections/home/subscribe.html — "Join the Layer5 community. Subscribe." (Gatsby: src/sections/subscribe/subscribe.js,
+       marketing form "footer-subscribe"). Submits through the shared [data-newsletter] handler in assets/js/main.js,
+       with the same fields as partials/newsletter.html. Context: (dict "msg" "Layer5"). */ -}}
+{{- $msg := .msg | default "Layer5" -}}
+<div class="home-subscribe">
+  <div class="home-subscribe__card">
+    <form name="contactform" method="post" data-newsletter data-endpoint="{{ site.Params.forms.newsletter }}" data-interests="community-newsletter" novalidate>
+      <div class="g-row g-row--vcenter">
+        <div class="g-col g-col--md-6">
+          <div class="g-title home-subscribe__title" style="width: 100%">
+            <h2>Join the <span>{{ $msg }}</span> community. Subscribe.</h2>
+          </div>
+        </div>
+        <div class="g-col g-col--md-6">
+          <div class="g-row home-subscribe__email-cont">
+            <div class="g-col g-col--md-6 g-col--xs-12">
+              <label class="sr-only" for="mce-EMAIL">Email Address</label>
+              <input class="subscribe-email" type="email" placeholder="Email Address" name="EMAIL" id="mce-EMAIL" autocomplete="email" required>
+            </div>
+            <div>
+              {{ partial "marketing-honeypot.html" "home-subscribe" }}
+              <button class="g-btn g-btn--secondary" type="submit" id="mc-embedded-subscribe">Subscribe</button>
+            </div>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

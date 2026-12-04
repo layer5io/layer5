@@ -1,0 +1,24 @@
+{{- /* Subscribe band (src/sections/subscribe/subscribe.js): "Join the Layer5 community. Subscribe." Posts like the
+       live form ("footer-subscribe") through the shared [data-newsletter] handler in assets/js/main.js. */ -}}
+<section class="landscape-subscribe" aria-labelledby="landscape-subscribe-title">
+  <form class="landscape-subscribe__form" name="contactform" method="post" data-newsletter data-endpoint="{{ site.Params.forms.newsletter }}" data-interests="community-newsletter" novalidate>
+    <div class="landscape-subscribe__row">
+      <div class="landscape-subscribe__col">
+        <h2 id="landscape-subscribe-title">Join the <span class="meshy">Layer5</span> community. Subscribe.</h2>
+      </div>
+      <div class="landscape-subscribe__col">
+        <div class="landscape-subscribe__fields">
+          <div class="landscape-subscribe__inputcol">
+            <label class="sr-only" for="landscape-subscribe-email">Email Address</label>
+            <input class="inputrow subscribe-email" id="landscape-subscribe-email" type="email" name="EMAIL" placeholder="Email Address" autocomplete="email" required>
+          </div>
+          <div>
+            <div class="hp" aria-hidden="true"><label for="landscape-company-website">Company website</label><input id="landscape-company-website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
+            <button class="btn btn-secondary landscape-subscribe__btn" type="submit">Subscribe</button>
+          </div>
+        </div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </form>
+</section>

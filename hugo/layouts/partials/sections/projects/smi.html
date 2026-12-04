@@ -1,0 +1,92 @@
+{{- /* Service Mesh Interface conformance (Gatsby: src/sections/Projects/SMI; data.js + testsTable.js → data/projects/smi.yaml).
+       Styles: assets/css/sections/projects-service-mesh-interface-conformance.css. Gatsby's react-table column sorting is
+       not reproduced (one spec tab, static order). */ -}}
+{{- $d := site.Data.projects.smi -}}
+<section class="smi-page">
+  <div class="container smi-page__container">
+    {{ partial "image.html" (dict "src" "images/service-mesh-icons/service-mesh-interface/icon/black/grey-logo.svg" "decorative" true "class" "logo") }}
+    <div class="row description">
+      <div class="col--12 col--lg-8">
+        <p class="smi-kicker">Conformance and Diagnostics</p>
+        <h1>Service Mesh Interface</h1>
+        <p class="desc-p">Integrate and wrap your operational processes around a service mesh without fear of lock-in. SMI provides a standard interface for service meshes on Kubernetes and a basic feature set for the most common service mesh use cases.</p>
+        <p>Meshery is <span>the official</span> SMI Conformance Validator. Use Meshery's diagnostic tool to verify that your service mesh's behavior in an accessible and non-destructive manner.</p>
+        {{ partial "button.html" (dict "url" "/blog/programs/starting-smi-conformance-testing-with-meshery" "text" "Run SMI Conformance" "style" "primary") }}
+      </div>
+      <div class="col--12 col--lg-4 hero_img_col">
+        <div class="hero-img">
+          {{ partial "image.html" (dict "src" "images/service-mesh-icons/service-mesh-interface/smi-table.svg" "alt" "SMI conformance results table") }}
+        </div>
+      </div>
+    </div>
+    <div class="row description feature">
+      <div class="section-title">
+        <h2>Purpose and Overview</h2>
+        <p>The scope of this initiative includes all service mesh projects participating in the Service Mesh Interface specification. It’s important to acknowledge that conformance consists of both capabilities and compliance status.</p>
+      </div>
+      <div class="bg"></div>
+      <div class="row feature-table">
+        {{- range $d.features }}
+        <div class="col--12 col--md-6">
+          <div class="feature-block">
+            <div class="feature-title"><h3>{{ .name }}</h3></div>
+            <div class="details-block">
+              {{- range .services }}
+              <div class="details-row">
+                {{ partial "image.html" (dict "src" "images/projects/smi/c-icon.svg" "decorative" true "class" "icon") }}
+                <p>{{ . }}</p>
+              </div>
+              {{- end }}
+            </div>
+          </div>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+  <div class="section-3">
+    <div class="card">
+      <h2>Validating Conformance</h2>
+      <div class="row">
+        <div class="col--12 col--lg-8">
+          <p>Conformance to SMI specifications will be done through use of a service mesh’s workload. A sample application is used as the workload to test. To facilitate a common set of tests, a sample application has been developed for purposes of providing a consistent workload to apply SMI specs against. A deployment of the Learn Layer5 sample application being fitted to each service mesh.</p>
+        </div>
+        <div class="col--12 col--lg-4">
+          {{ partial "button.html" (dict "url" "/blog/programs/starting-smi-conformance-testing-with-meshery" "text" "Run SMI Conformance" "style" "primary") }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="tests" class="test-block">
+    <h2>Conformance Tests</h2>
+    <p class="test-block__sub">for service mesh interoperability</p>
+    <div class="table">
+      <div class="conformance-table">
+        <div class="conformance-table__tabs" role="tablist">
+          {{- range $i, $s := $d.specs }}
+          <span class="conformance-table__tab{{ if eq $i 0 }} is-selected{{ end }}" role="tab" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" id="smi-tab-{{ $i }}" aria-controls="smi-panel-{{ $i }}">Spec v{{ $s.version }}</span>
+          {{- end }}
+        </div>
+        {{- range $i, $s := $d.specs }}
+        <div class="conformance-table__panel" role="tabpanel" id="smi-panel-{{ $i }}" aria-labelledby="smi-tab-{{ $i }}"{{ if ne $i 0 }} hidden{{ end }}>
+          <table>
+            <thead><tr>{{ range $d.columns }}<th scope="col">{{ . }}</th>{{ end }}</tr></thead>
+            <tbody>
+              {{- range $s.tests }}
+              <tr><td class="nowrap">{{ .test_no }}</td><td class="nowrap">{{ .spec }}</td><td class="nowrap">{{ .test_type }}</td><td class="desc"><i>{{ .desc }}</i></td></tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+    <div class="smiResults">
+      {{ partial "image.html" (dict "src" "images/service-mesh-icons/service-mesh-interface/icon/color/servicemeshinterface-icon-color.svg" "alt" "Service Mesh Interface logo") }}
+      <div>
+        <p>Checkout the current status of the support for SMI Conformance Tests of all service meshes in our landscape page.</p>
+        {{ partial "button.html" (dict "url" "/service-mesh-landscape#smi" "text" "Check it Out" "style" "primary") }}
+      </div>
+    </div>
+  </div>
+</section>

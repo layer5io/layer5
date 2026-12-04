@@ -1,0 +1,87 @@
+/* /projects/cloud-native-performance/ (P3-13). Gatsby: src/sections/Projects/SMP/smp.style.js.
+   Gatsby renders the section headings as <h1>/<h4>; here they are h2/h3 + p for a valid outline, sized like the originals. */
+.smp-page { margin-bottom: 3.25rem; --smp-check-bg: #fff7d8; }
+[data-theme="dark"] .smp-page { --smp-check-bg: #313131; }
+.pj .smp-big { font-size: 3.125rem; font-weight: 700; }
+.pj .smp-sub { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 400; line-height: normal; color: var(--pj-tertiary); margin: 0; }
+.smp-page .row { margin-inline: -15px; }
+@media (min-width: 992px) {
+  .smp-page .col--lg-5 { flex: 0 0 41.666667%; max-width: 41.666667%; }
+  .smp-page .col--lg-7 { flex: 0 0 58.333333%; max-width: 58.333333%; }
+}
+
+.smp-hero-background { background-position: center; background-repeat: no-repeat; background-size: cover; }
+.smp-hero { height: 34.4rem; }
+.smp-hero .hero-text { padding: 9.375rem 0 6.25rem; }
+.smp-hero__logo { display: flex; justify-content: center; }
+.smp-hero__text { text-align: center; }
+.pj .smp-hero h1 { color: #fff; margin-bottom: 1.875rem; }
+.smp-hero p { color: #fff; }
+.smp-hero .logo-img { height: 240px; width: auto; }
+
+.smp-details { vertical-align: middle; margin: 6.25rem auto; }
+.pj .smp-details h2 { margin: auto; text-align: center; width: 80%; margin-bottom: 1.25rem; }
+.pj .smp-details__lead { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 500; line-height: normal; color: var(--pj-tertiary); margin: 0 0 4.25rem; }
+.pj .smp-details .smp-big { margin-bottom: 1.875rem; }
+.smp-details .features { padding-left: 3.125rem; }
+.smp-details table { margin-bottom: 1.875rem; border-collapse: separate; border-spacing: 2px; }
+.smp-details .icon { padding: 0 1.25rem 10px 0; vertical-align: middle; }
+.smp-details .icon svg { display: block; }
+.smp-details .icon rect { fill: var(--smp-check-bg); transition: fill var(--ease-theme); }
+.smp-details .feature { font-size: 21px; padding: 0 1.875rem 1.25rem 0; line-height: 28px; }
+.smp-details .smp-example { width: 100%; }
+
+.use-cases { margin-top: 9.375rem; }
+.use-case-title { width: 90%; margin: 3.125rem auto 6.25rem; text-align: center; }
+.pj .use-case-title .smp-big { margin-bottom: 1.25rem; }
+.use-case-data { margin-bottom: 3.125rem; }
+.pj .use-case-data .smp-big { margin-bottom: 1.875rem; }
+.use-case-data img { max-height: 31.25rem; width: auto; }
+.use-case-data p { padding-right: 1.875rem; }
+.use-case-box { display: flex; justify-content: center; align-items: center; }
+
+.smp-effects {
+  background-image: var(--smp-cncf);
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: 435px;
+  padding-top: 3rem;
+}
+.effects-title { margin: 3.25rem auto; text-align: center; }
+.pj .effects-title .smp-big { margin-bottom: 1.25rem; }
+.smp-effects .iframes { padding: 0 3rem; font-size: 0; }
+.smp-effects .iframe { width: 33.3%; height: 20rem; border: 0; vertical-align: bottom; }
+
+.cncf-callout { margin: 8rem auto; text-align: center; }
+.pj .cncf-callout .smp-big, .pj .cncf-callout .smp-sub { margin-bottom: 1.875rem; }
+
+@media (max-width: 1024px) {
+  .smp-hero .hero-text { padding: 4rem 0; }
+  .smp-hero .logo-img { height: 150px; }
+  .smp-effects { padding-top: 1rem; background-size: 325px; }
+  .smp-effects .iframes { padding: 0 1rem; }
+  .smp-effects .iframe { width: 50%; height: 18.75rem; }
+}
+@media (min-width: 993px) and (max-width: 1024px) { .smp-effects { background-size: 385px; } }
+@media (max-width: 62rem) {
+  .pj .smp-big { font-size: 2.125rem; }
+  .pj .smp-sub { font-size: 1.25rem; }
+  .pj .smp-details__lead { font-size: 1.5rem; }
+}
+@media (max-width: 768px) { .smp-effects { background-image: none; padding-top: 0; } }
+@media (max-width: 480px) {
+  .smp-hero .hero-text { padding: 3.125rem 0; }
+  .smp-hero .logo-img { height: 120px; }
+  .smp-details { margin: 3.125rem auto; }
+  .pj .smp-details h2 { width: 100%; margin-bottom: 1.875rem; }
+  .smp-details .features { padding: 1.25rem 0 0 1.875rem; }
+  .smp-details .icon { height: 3.75rem; width: 3.75rem; }
+  .smp-details .feature { padding-right: 0; }
+  .use-cases { margin-top: 3.75rem; }
+  .use-case-title { margin: 3.125rem auto; }
+  .use-case-data p { padding-right: 0; }
+  .use-case-data img { max-height: 18.75rem; }
+  .effects-title { margin: 3.125rem auto 1.875rem; }
+  .smp-effects .iframes { padding: 0 0.5rem; }
+  .smp-effects .iframe { width: 100%; }
+}

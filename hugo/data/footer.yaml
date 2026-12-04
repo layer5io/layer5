@@ -72,7 +72,7 @@ newsletter:
 copyright: "Copyright ©Layer5, Inc | All Rights Reserved"   # prefixed with the build year
 
 misc:
-  - { name: Layer5 Cloud Status, path: "https://layer5.statuspage.io", external: true }
+  - { name: Layer5 Cloud Status, path: "https://layer5.statuspage.io", external: true, status: true }   # status: rendered as the pill with the pulse dot
 
 policies:
   - { name: Privacy, path: /company/legal/privacy }

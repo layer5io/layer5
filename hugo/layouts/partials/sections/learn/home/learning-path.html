@@ -1,0 +1,21 @@
+{{- /* Gatsby: src/sections/Learn/LearnPage-Sections/learning-path.js — one card per learning path
+     (content/learn/learning-paths/<path>/_index.md), course count = number of courses in the path. */ -}}
+{{- $d := .data -}}
+{{- $paths := slice -}}
+{{- with site.GetPage "/learn/learning-paths" }}{{ $paths = .Sections }}{{ end -}}
+<section class="lh-paths">
+  <div class="lh-container">
+    <h2 class="lh-paths__heading">{{ $d.heading }}</h2>
+    <p class="lh-paths__subtitle">{{ $d.subtitle }}</p>
+    <div class="lh-paths__cards">
+      {{- range sort $paths "File.ContentBaseName" }}
+      <div class="lh-paths__col">
+        {{ partial "sections/learn/home/learning-path-card.html" . }}
+      </div>
+      {{- end }}
+    </div>
+    <div class="lh-center">
+      {{ partial "button.html" (dict "url" $d.button.url "text" $d.button.text "style" "primary") }}
+    </div>
+  </div>
+</section>

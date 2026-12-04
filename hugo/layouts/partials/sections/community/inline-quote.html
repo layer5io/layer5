@@ -1,0 +1,13 @@
+{{- /* Quote box (src/components/Inline-quotes). Input: dict "quote" "person" "title". */ -}}
+<figure class="cm-quote">
+  <blockquote class="cm-quote__box">
+    <p class="cm-quote__text">❝ {{ .quote }} ❞</p>
+    {{- if or .person .title }}
+    <hr aria-hidden="true">
+    <figcaption class="cm-quote__source">
+      {{- with .person }}<cite class="cm-quote__person">{{ . }}</cite>{{ end }}
+      {{- with .title }}<span class="cm-quote__title">{{ . }}</span>{{ end }}
+    </figcaption>
+    {{- end }}
+  </blockquote>
+</figure>

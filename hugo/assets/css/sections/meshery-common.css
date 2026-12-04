@@ -1,0 +1,66 @@
+/* Shared base for the Meshery pages (/cloud-native-management/meshery/*): layouts meshery, meshery-getting-started,
+   meshery-operator, meshery-operating-cloud-native-infra. Loaded via front matter `styles: [cnm, meshery-common]`.
+   Reproduces the Gatsby global styles (src/sections/app.style.js) that differ from the Hugo base: body text in
+   Qanelas Soft with a 28px line height, headings with no margin, normal line height and no letter spacing. */
+
+.mshr {
+  /* themeStyles.js pairs used by several Meshery sections (light values; dark below). */
+  --mshr-text: #000000;               /* text */
+  --mshr-tertiary: #1e2117;           /* tertiaryColor */
+  --mshr-primary: #3c494f;            /* primaryColor */
+  --mshr-secondary: #00b39f;          /* secondaryColor */
+  --mshr-highlight: #ebc017;          /* highlightColor */
+  --mshr-body: #ffffff;               /* body */
+  --mshr-black-white: #ffffff;        /* blackToWhite */
+  --mshr-white-black: #000000;        /* whiteToBlack */
+  --mshr-surface: #ffffff;            /* grey212121ToWhite */
+  --mshr-muted: #3c494f;              /* greyDEE3DEToGreen3C494F */
+  --mshr-check-bg: #c9fcf6;           /* grey313131ToGreenC9FCF6 */
+  --mshr-check-fg: #00b39f;           /* green00D3A9ToGreen00B39F */
+  --mshr-ease: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  font-size: 1.125rem;
+  line-height: 28px;
+  color: var(--mshr-text);
+}
+[data-theme="dark"] .mshr {
+  --mshr-text: #ffffff;
+  --mshr-tertiary: #ffffff;
+  --mshr-primary: #ffffff;
+  --mshr-body: #121212;
+  --mshr-black-white: #000000;
+  --mshr-white-black: #ffffff;
+  --mshr-surface: #212121;
+  --mshr-muted: #dee3de;
+  --mshr-check-bg: #313131;
+  --mshr-check-fg: #00d3a9;
+}
+@media (max-width: 62rem) {
+  .mshr { font-size: 1rem; }
+}
+
+.mshr h1, .mshr h2, .mshr h3, .mshr h4, .mshr h5, .mshr h6 {
+  font-family: "Qanelas Soft", sans-serif;
+  color: var(--mshr-tertiary);
+  margin: 0;
+  line-height: normal;
+  letter-spacing: normal;
+  transition: var(--mshr-ease);
+}
+.mshr p { margin: 0 0 1rem; font-size: 1.125rem; font-weight: 400; }
+@media (max-width: 62rem) {
+  .mshr p { font-size: 1rem; }
+}
+.mshr p a, .mshr li a { color: var(--color-link); }
+.mshr img, .mshr svg { display: inline-block; }
+.mshr .cnm-btn { font-family: "Qanelas Soft", sans-serif; line-height: normal; } /* Gatsby: a <button> (line-height normal) inside the link */
+.mshr .cnm-btn:hover { text-decoration: none; }
+
+/* The checkmark box used in feature lists (Features-Col, meshery-operator). */
+.mshr-check { display: block; width: 40px; height: 40px; max-width: none; }
+.mshr-check rect { fill: var(--mshr-check-bg); transition: fill var(--mshr-ease); }
+.mshr-check path { stroke: var(--mshr-check-fg); transition: stroke var(--mshr-ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mshr *, .mshr *::before, .mshr *::after { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,15 @@
+{{- /* Catalog logo cards (Gatsby: catalog.js + projectSection.style.js). Params: page, block. */ -}}
+<div class="b-row b-row--wrap">
+  <div class="b-col b-col-xs-12"><h3 class="layerH3 in">Logos</h3></div>
+</div>
+<section class="project-items" id="projects" aria-label="Catalog logos">
+  <div class="b-row b-row--wrap">
+    <div class="project__block__wrap">
+      {{- range .block.cards }}
+      <div class="b-col b-col-sm-12 b-col-md-6 b-col-lg-4">
+        <div class="project__block__inner">{{ partial "sections/company/brand/img.html" (dict "page" $.page "src" .src "alt" .alt) }}</div>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>

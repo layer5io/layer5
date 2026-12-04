@@ -1,0 +1,86 @@
+{{- /*
+  /resources hub (src/pages/resources/index.js + sections/Resources/Resources-grid).
+  Lists every published document with `resource: true` from the blog, resources, news and events sections, newest first.
+  Each card links to the document's own URL. Filters (data/resources/filters.yaml), sort, search (?q=) and the
+  12-per-page Previous/Next pager are assets/js/sections/resources.js; ?filter=<value> is read on load like live.
+*/ -}}
+{{ define "main" }}
+{{- $items := where (where site.RegularPages "Section" "in" (slice "blog" "resources" "news" "events")) "Params.resource" true -}}
+{{- $items = $items.ByDate.Reverse -}}
+{{- $groups := site.Data.resources.filters -}}
+<div class="rn-hub" data-resources-hub>
+  <header class="l5-page-header rn-hub__header">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<h3 class="rn-header__subtitle">{{ . }}</h3>{{ end }}
+  </header>
+  <div class="container">
+    <div class="rn-hub__row">
+      <div class="rn-hub__filters">
+        <div class="rn-filters" data-filters>
+          <div class="rn-filters__heading">
+            <div class="rn-filters__menu">
+              <button type="button" class="rn-filters__toggle" aria-expanded="false" aria-controls="rn-filter-boxes" data-filters-toggle>
+                <svg class="rn-filters__icon rn-filters__icon--open" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+                <svg class="rn-filters__icon rn-filters__icon--close" viewBox="0 0 512 512" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z"/></svg>
+                <span>Filters</span>
+              </button>
+            </div>
+            <p class="rn-filters__name">
+              <strong>Filters</strong>
+              <button type="button" class="rn-filters__clear" data-filters-clear hidden>Clear Filters</button>
+            </p>
+          </div>
+          <div class="rn-filters__boxes" id="rn-filter-boxes">
+            {{- range $groups }}
+            {{- $g := . }}
+            <button type="button" class="rn-filters__group" aria-expanded="true" aria-controls="filter-{{ .id }}-list" data-group-toggle>
+              <span><strong>{{ .category }}</strong></span>
+              <svg class="rn-filters__chevron" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+            </button>
+            <ul id="filter-{{ .id }}-list" class="rn-filters__list" data-group="{{ .field }}">
+              {{- range .options }}
+              {{- $n := len (where $items (printf "Params.%s" $g.field) .value) }}
+              <li>{{ if $n }}<label><input type="checkbox" value="{{ .value }}" data-field="{{ $g.field }}"><span> {{ .label | default .value }}</span><span class="rn-filters__total">({{ $n }})</span></label>{{ end }}</li>
+              {{- end }}
+            </ul>
+            {{- end }}
+          </div>
+        </div>
+      </div>
+      <div class="rn-hub__main">
+        <div class="rn-toolbar">
+          <div class="rn-toolbar__sort">
+            <label class="rn-sort">
+              <select id="resource-sort" aria-label="sort resources" data-sort>
+                <option value="recent">Recent</option>
+                <option value="az">A-Z</option>
+                <option value="za">Z-A</option>
+              </select>
+              <svg class="rn-sort__chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </label>
+          </div>
+          <div class="rn-toolbar__search">{{ partial "sections/resources/search.html" (dict "id" "resource-search" "label" "Search resources") }}</div>
+        </div>
+        <div class="rn-hub__grid" data-items>
+          {{- range $i, $p := $items }}
+          {{- $attrs := printf `data-item data-title=%q data-date="%d" data-content_type=%q data-product=%q data-technology=%q data-mesh=%q` (lower $p.Title) $p.Date.Unix (string ($p.Params.content_type | default "")) (string ($p.Params.product | default "")) (string ($p.Params.technology | default "")) (string ($p.Params.mesh | default "")) }}
+          {{ partial "sections/resources/card.html" (dict "page" $p "date" "" "author" false "fit" (in (slice "Article" "Comparison") $p.Params.content_type) "attrs" $attrs "hidden" (ge $i 12)) }}
+          {{- end }}
+        </div>
+        <div class="rn-empty" data-empty hidden>
+          {{ partial "image.html" (dict "src" "service-mesh-icons/service-mesh.svg" "alt" "service meshes" "class" "rn-empty__img") }}
+          <div class="rn-empty__text">
+            <h2 class="rn-empty__message">No matching resources</h2>
+            <p class="rn-empty__subtitle">Try removing one or more filters to broaden your results.</p>
+          </div>
+        </div>
+        <nav class="rn-pager" aria-label="Resources pages" data-pager>
+          {{ partial "button.html" (dict "text" "← Previous" "style" "secondary" "class" "rn-pager__btn" "id" "rn-prev" "disabled" true) }}
+          {{ partial "button.html" (dict "text" "Next →" "style" "primary" "class" "rn-pager__btn" "id" "rn-next" "disabled" (le (len $items) 12)) }}
+        </nav>
+      </div>
+    </div>
+    {{ partial "sections/resources/service-mesh-focused.html" . }}
+  </div>
+</div>
+{{ end }}

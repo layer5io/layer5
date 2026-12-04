@@ -101,12 +101,6 @@ jobs:
       - name: Search index (Pagefind)
         run: npx -y pagefind --site public
 
-      - name: Link check (internal)
-        uses: lycheeverse/lychee-action@v2
-        with:
-          args: --offline --no-progress --root-dir "${{ github.workspace }}/hugo/public" 'hugo/public/**/*.html'
-          fail: true
-
       - name: Benchmark (1,210 synthetic pages)
         run: ./scripts/bench.sh
 
@@ -149,11 +143,17 @@ jobs:
       - name: Verify URLs (MISSING per collection)
         run: make check-urls
 
-      # lychee (build job) fails on any unresolved internal link. This step needs the URL inventory, so it runs here:
-      # it lists links to live URLs that Phase 3 has not built yet as "pending" (lychee cannot tell them apart from
-      # broken links), and fails only on links that resolve to nothing on either site.
+      # check-links needs the URL inventory, so it runs here. It lists links to live URLs not built yet as "pending"
+      # and links that are 404 on live too (scripts/check-links.known) as "known", fails on anything else, and writes
+      # both sets to .lycheeignore so lychee stays a strict gate for every other link.
       - name: Internal links (pending vs broken)
-        run: node scripts/check-links.mjs --public public --inventory .bench/url-inventory.json
+        run: node scripts/check-links.mjs --public public --inventory .bench/url-inventory.json --lycheeignore ../.lycheeignore
+
+      - name: Link check (internal, lychee)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --root-dir "${{ github.workspace }}/hugo/public" 'hugo/public/**/*.html'
+          fail: true
 
       - uses: actions/upload-artifact@v4
         if: always()

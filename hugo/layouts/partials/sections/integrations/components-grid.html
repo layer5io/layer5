@@ -1,0 +1,33 @@
+{{- /* sections/integrations/components-grid.html — "<title> Components (n)" (Individual-Integrations/ComponentsGrid.js).
+     Each component shows colorIcon in the light theme and whiteIcon in the dark theme. Missing files fall back like Gatsby's
+     onError handlers: color → integrationIcon; white → darkModeIntegrationIcon → the color icon. */ -}}
+{{- $p := . -}}
+{{- $colorFallback := partial "sections/integrations/icon.html" (dict "page" $p "src" .Params.integrationIcon) -}}
+{{- $darkFallback := partial "sections/integrations/icon.html" (dict "page" $p "src" .Params.darkModeIntegrationIcon) -}}
+{{- $items := .Params.components -}}
+<div class="ig-components">
+  <h2 class="ig-section-title">{{ .Title }} Components ({{ len $items }})</h2>
+  <ul class="plain ig-components__grid">
+    {{- range $items }}
+    {{- $name := "" }}{{ $c := "" }}{{ $w := "" -}}
+    {{- if reflect.IsMap . }}
+      {{- $name = .name | default "" -}}
+      {{- $c = partial "sections/integrations/icon.html" (dict "page" $p "src" .colorIcon) -}}
+      {{- $w = partial "sections/integrations/icon.html" (dict "page" $p "src" .whiteIcon) -}}
+    {{- else }}{{ $name = printf "%v" . }}{{ end -}}
+    {{- $c = $c | default $colorFallback -}}
+    {{- $w = $w | default $darkFallback | default $c -}}
+    <li class="ig-components__item">
+      <span class="ig-components__img">
+        {{- if eq $w $c }}
+        <img src="{{ $c }}" alt="{{ $name }}" loading="lazy">
+        {{- else }}
+        <img class="ig-theme--dark" src="{{ $w }}" alt="{{ $name }}" loading="lazy">
+        <img class="ig-theme--light" src="{{ $c }}" alt="{{ $name }}" loading="lazy">
+        {{- end }}
+      </span>
+      <p class="ig-components__name">{{ replace $name "-" " " }}</p>
+    </li>
+    {{- end }}
+  </ul>
+</div>

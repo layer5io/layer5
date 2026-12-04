@@ -1,0 +1,13 @@
+{{- /* sections/members/flags.html — the filter facts for one member (Members-grid/MemberList.js):
+     status  "active" | "inactive" | "" (front matter `status`, matched case-sensitively like Gatsby)
+     tags    badges, plus "maintainers" / "meshmates" / "community_managers" when that flag is "yes". Returns a dict. */ -}}
+{{- $status := trim (printf "%v" (.Params.status | default "")) " " -}}
+{{- $s := cond (in (slice "Active" "Inactive") $status) (lower $status) "" -}}
+{{- $tags := slice -}}
+{{- $b := .Params.badges -}}
+{{- if reflect.IsSlice $b }}{{ range $b }}{{ with trim (printf "%v" .) " " }}{{ $tags = $tags | append . }}{{ end }}{{ end }}{{ end -}}
+{{- $yes := slice "yes" "true" -}}
+{{- if in $yes (lower (printf "%v" .Params.maintainer)) }}{{ $tags = $tags | append "maintainers" }}{{ end -}}
+{{- if in $yes (lower (printf "%v" .Params.meshmate)) }}{{ $tags = $tags | append "meshmates" }}{{ end -}}
+{{- if in $yes (lower (printf "%v" .Params.community_manager)) }}{{ $tags = $tags | append "community_managers" }}{{ end -}}
+{{- return (dict "status" $s "tags" $tags "meshmate" (in $yes (lower (printf "%v" .Params.meshmate)))) -}}

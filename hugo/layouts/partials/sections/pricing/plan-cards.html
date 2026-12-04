@@ -1,0 +1,52 @@
+{{- /* Gatsby components/Pricing/PlanCard + sections/Pricing/generatePlans.js.
+     Each plan lists the features.json rows whose subscription_tier (pipe-separated) includes the plan key,
+     sorted by categoryOrder then functionOrder, with "add-on" rows last under an "Add-on Features" rule. */ -}}
+{{- $features := hugo.Data.pricing.features -}}
+<div class="pricing-wrapper">
+  <div class="pricing-plans">
+    {{- range $pi, $plan := hugo.Data.pricing.plans }}
+    {{- $items := slice -}}
+    {{- range $f := $features -}}
+      {{- range split $f.subscription_tier "|" -}}
+        {{- if eq (trim . " ") $plan.key -}}
+          {{- $addon := eq $f.categoryOrder "add-on" -}}
+          {{- $cat := 0 }}{{ if $addon }}{{ $cat = 99999 }}{{ else if $f.categoryOrder }}{{ $cat = int $f.categoryOrder }}{{ end -}}
+          {{- $fn := 0 }}{{ with $f.functionOrder }}{{ $fn = int . }}{{ end -}}
+          {{- $items = $items | append (dict "key" (printf "%05d-%05d" $cat $fn) "addon" $addon "name" $f.function "desc" $f.feature) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end }}
+    <div class="pricing-plans__col">
+      <div class="pricing-table{{ if $plan.featured }} featured{{ end }}">
+        {{- with $plan.label }}
+        <div class="{{ if $plan.featured }}featured-label{{ else }}pricing-label{{ end }}">{{ . }}</div>
+        {{- end }}
+        <h2>{{ $plan.tier }}</h2>
+        <p class="byline">{{ $plan.byline }}</p>
+        <div class="price-container">
+          <div class="price">
+            <span class="price-amount"><sup><strong>$</strong></sup><span data-monthly="{{ $plan.monthly }}" data-yearly="{{ $plan.yearly }}">{{ $plan.monthly }}</span></span>
+            <span class="currency">USD</span>
+            <span class="price-per">per user /<span data-monthly="month" data-yearly="year">month</span></span>
+          </div>
+        </div>
+        {{- $ext := hasPrefix $plan.button.url "http" }}
+        <a class="price-button-link" href="{{ if $ext }}{{ $plan.button.url }}{{ else }}{{ $plan.button.url | relURL }}{{ end }}"{{ if $ext }} target="_blank" rel="noreferrer"{{ end }}>{{ $plan.button.text }}</a>
+        <p class="byline2">{{ $plan.byline2 }}</p>
+        <div class="pricing-features">
+          {{- $prevAddon := false -}}
+          {{- range $i, $t := sort $items "key" }}
+          {{- if and $t.addon (not $prevAddon) }}
+          <div class="add-on-separator"><span class="add-on-label">Add-on Features</span><hr class="add-on-line"></div>
+          {{- end }}
+          {{- $prevAddon = $t.addon }}
+          <div class="feature">
+            {{ partial "sections/pricing/feature-details.html" (dict "id" (printf "plan-%d-feature-%d" $pi $i) "name" $t.name "desc" $t.desc) }}
+          </div>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+    {{- end }}
+  </div>
+</div>

@@ -55,9 +55,32 @@ test('every stylesheet and script in assets/ is loaded by head.html, scripts.htm
   });
   walk('layouts');
   const all = layouts.join('\n');
-  for (const f of [...fs.readdirSync(path.join(root, 'assets/css')).map((n) => `css/${n}`),
+  for (const f of [...fs.readdirSync(path.join(root, 'assets/css')).filter((n) => n.endsWith('.css')).map((n) => `css/${n}`),
     ...fs.readdirSync(path.join(root, 'assets/js')).filter((n) => /\.m?js$/.test(n)).map((n) => `js/${n}`)]) {
     assert.ok(all.includes(`"${f}"`), `${f} is not loaded by any template`);
+  }
+});
+
+// Phase 3 per-area files load by name (head.html / scripts.html): the page's section, type or layout, or a front
+// matter `styles:` / `scripts:` entry. A file no page names is dead weight.
+test('every css/sections and js/sections file is named by some page', () => {
+  assert.match(read('layouts/partials/head.html'), /css\/sections\/%s\.css/);
+  assert.match(read('layouts/partials/scripts.html'), /js\/sections\/%s\.js/);
+  const names = new Set(['home']);
+  const walk = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true }).forEach((e) => {
+    const p = `${d}/${e.name}`;
+    if (e.isDirectory()) { names.add(e.name); walk(p); return; }
+    if (!p.endsWith('.md')) return;
+    const fm = /^---\n([\s\S]*?)\n---/.exec(read(p))?.[1] ?? '';
+    for (const m of fm.matchAll(/^\s*(?:layout|type):\s*["']?([\w-]+)/gm)) names.add(m[1]);
+    for (const m of fm.matchAll(/^\s*(?:styles|scripts):\s*\[([^\]]*)\]/gm)) m[1].split(',').forEach((n) => names.add(n.trim().replace(/["']/g, '')));
+  });
+  walk('content');
+  for (const [dir, ext] of [['assets/css/sections', '.css'], ['assets/js/sections', '.js']]) {
+    if (!fs.existsSync(path.join(root, dir))) continue;
+    for (const n of fs.readdirSync(path.join(root, dir)).filter((x) => x.endsWith(ext))) {
+      assert.ok(names.has(n.slice(0, -ext.length)), `${dir}/${n} is not named by any page (section, type, layout, styles or scripts)`);
+    }
   }
 });
 
@@ -69,7 +92,7 @@ test('image partial fails the build without alt unless decorative', () => {
 
 test('callout accepts the types the converter emits and warns on others', () => {
   const callout = shortcode('callout');
-  for (const t of ['note', 'tip']) assert.ok(callout.includes(`"${t}"`), `callout lacks type ${t}`);
+  for (const t of ['note', 'tip', 'warning', 'caution', 'important']) assert.ok(callout.includes(`"${t}"`), `callout lacks type ${t}`);
   assert.match(callout, /warnf "callout shortcode/);
 });
 

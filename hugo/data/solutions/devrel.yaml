@@ -1,0 +1,63 @@
+# /solutions/devrel-platform-for-kubernetes-and-cloud-native-content/ (Gatsby: src/sections/Devrel-platform).
+# Layout: layouts/page/solutions-devrel.html. Images: assets/images/solutions/devrel/. Item text is HTML (bold lead-ins, links).
+quotes:
+  nic:
+    person: Nic Jackson
+    title: Principal Developer Advocate at HashiCorp
+    quote: As someone who often presents complex cloud native architectures, Meshery's collaborative environment has become my go-to platform for interactive demonstrations and workshops.
+    image: solutions/devrel/quotes/nic-jackson.webp
+  dhruv:
+    person: Dhruv Sharma
+    title: Principal Platform Product Manager at GuideWire
+    quote: This wonderful product is a vendor-neutral self-service engineering platform that scales intent—not toil—by turning architecture into a consistent design-to-operate pipeline.
+    image: solutions/devrel/quotes/Dhruv-Sharma.png
+  ruth:
+    person: Ruth Ikegah
+    title: Open Source Program Manager and GitHub Star
+    quote: Layer5's platform helps me create engaging content for developers while building my professional brand. The analytics guide my content strategy and the public profile showcases my expertise to the cloud native community.
+    image: solutions/devrel/quotes/ruth-ikegah.jpg
+  yash:
+    person: Yash Sharma
+    title: Layer5 MeshMate & Developer Advocate at DigitalOcean
+    quote: The platform helped me gain recognition in Developer Relations by showcasing my popular designs to the community.
+    image: solutions/devrel/quotes/yash-sharma.webp
+teaching:
+  - "<b>Live Kubernetes Clusters:</b> Give your audience hands-on experience with a collaborative live Kubernetes environment through Meshery Playground."
+  - "<b>Demonstrate Complex Concepts:</b> Explain cloud native architectures visually and interactively."
+  - "<b>Multi-Player Teaching & Presentations:</b> Conduct live demos and training sessions where participants can follow along in real-time, whether you're presenting at a conference, or leading a workshop."
+content:
+  - "<b>Design Cloud Native Patterns:</b> Create and publish cloud native designs featuring any CNCF project."
+  - "<b>Curate Reference Architectures:</b> As a Solutions Engineer or Developer Relations professional, publish best practices and operational patterns for Kubernetes and cloud-native infrastructure."
+  - "<b>Develop Learning Paths:</b> Create structured educational journeys that combine theory with hands-on practice."
+  - "<b>Design Challenges/Tutorials:</b> Create interactive labs using Meshery Playground with step-by-step guides and live demonstrations on diverse cloud native concepts."
+brand:
+  - "<b>Public User Profile:</b> All your published designs and reference architectures are linked to your profile, with real-time stats to track their reach and impact."
+  - "<b>Showcase Your Metrics and Leaderboard Position: </b>Track your content's performance with analytics, leaderboard rankings, and engagement metrics. Assess what's resonating with your audience and refine your developer advocacy strategy accordingly."
+  - "<b>Themed Organization:</b> Create a personalized dashboard with your organization's colors and logo, and invite members."
+  - "<b>Dedicated Workspace:</b> Maintain a centralized environment for all your content and resources."
+credentials:
+  - "<b>Guided Learning Journeys:</b> Advance your cloud native skills through <a href=\"https://cloud.layer5.io/academy\" target=\"_blank\" rel=\"noopener noreferrer\">Layer5 Academy</a>, offering structured paths that combine theory with hands-on labs."
+  - "<b>Interactive Challenges:</b> Strengthen your understanding in real-world scenarios with Academy challenges, powered by <a href=\"https://meshery.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Meshery</a>."
+  - "<b>Earn Recognition:</b> Achieve Layer5 Academy certifications and badges, and showcase them directly on your DevRel profile and leaderboards."
+  - "<b>Community Contribution:</b> Contribute new tutorials, challenges, and courses to Academy, growing your professional influence in the cloud-native ecosystem."
+recognition:
+  - "<b>Achievement <a href=\"https://badges.layer5.io\">Badges</a>:</b> Earn badges for key milestones, like streaming logs from a Kubernetes Pod for the first time."
+  - "<b>Leaderboard Visibility:</b> Participate in challenges, compete on leaderboards, and stand out in the community."
+  - "<b>Featured Mentions:</b> Get recognized when your content becomes popular, with shoutouts from the project."
+badges:
+  - { image: docker-captain.png, alt: Docker Captain Badge }
+  - { image: cncf-ambassador.png, alt: CNCF Ambassador Badge }
+  - { image: meshmate.png, alt: Meshmate Badge }
+slides_content:
+  - { image: challange_mac.webp, alt: "Meshery Playground challenge on a laptop" }
+  - { image: tutorial_mac.webp, alt: "Interactive Kubernetes tutorial on a laptop" }
+  - { image: design_mac.webp, alt: "Cloud native design in Kanvas on a laptop" }
+slides_academy:
+  - { image: academy-1.webp, alt: "Layer5 Academy preview, slide 1 of 4" }
+  - { image: academy-2.webp, alt: "Layer5 Academy preview, slide 2 of 4" }
+  - { image: academy-3.webp, alt: "Layer5 Academy preview, slide 3 of 4" }
+  - { image: academy-4.webp, alt: "Layer5 Academy preview, slide 4 of 4" }
+journey:
+  - { number: "1", icon: pencil-ruler, title: Design and Publish, description: "Create your profile on Layer5 Cloud, share and discover best practices, reusable templates, and operational patterns for kubernetes." }
+  - { number: "2", icon: chart-line, title: Engage and Measure, description: "Monitor your content's performance, gather feedback, and refine your approach based on real-time user interaction metrics." }
+  - { number: "3", icon: trophy, title: Grow and Get Recognized, description: "Build your reputation through badges and leaderboard positions while expanding your network in the cloud native community." }

@@ -1,0 +1,16 @@
+{{- /* Gatsby src/sections/Cloud-Native-Catalog/patterns.js: a CSS-only rotating 3D carousel of design cards
+     (pauses on hover, stops under prefers-reduced-motion). */ -}}
+<div class="cat-patterns">
+  <a class="cat-patterns__link" href="https://meshery.io/catalog">
+    <div class="cat-patterns__wrapper">
+      <div class="cat-patterns__stage">
+        <div class="cat-patterns__carousel">
+          {{- range $i, $c := hugo.Data.cnm.catalog.cards }}
+          <div class="cat-patterns__slide" style="--i: {{ $i }}">{{ partial "image.html" (dict "src" (printf "cnm/catalog/cards/%s" $c.image) "alt" $c.alt) }}</div>
+          {{- end }}
+        </div>
+      </div>
+      <h2 class="cat-patterns__caption">Discover best practices. Publish design patterns.</h2>
+    </div>
+  </a>
+</div>

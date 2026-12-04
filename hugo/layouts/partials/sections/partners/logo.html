@@ -1,0 +1,19 @@
+{{- /* Partner logo. inline: true inlines the SVG and prefixes its classes and ids with pl-<key>- so several
+     logos can share one page (their <style> blocks and ids would collide otherwise) and partners.css can
+     recolor the colorMode classes per theme, as Gatsby's svgr did. */ -}}
+{{- $x := .partner -}}
+{{- if and $x.inline (resources.Get (printf "images/%s" $x.logo)) -}}
+  {{- $k := printf "pl-%s-" ($x.key | default (urlize $x.name)) -}}
+  {{- $svg := (resources.Get (printf "images/%s" $x.logo)).Content -}}
+  {{- $svg = replaceRE `<\?xml[^>]*\?>` "" $svg -}}
+  {{- $svg = replaceRE `(?s)<!--.*?-->` "" $svg -}}
+  {{- $svg = replaceRE `(?s)<title>.*?</title>` "" $svg -}}
+  {{- $svg = replaceRE `\b(colorMode\d+|st\d+|cls-\d+)\b` (printf "%s$1" $k) $svg -}}
+  {{- $svg = replaceRE `\bid="([^"]+)"` (printf `id="%s$1"` $k) $svg -}}
+  {{- $svg = replaceRE `url\(#` (printf "url(#%s" $k) $svg -}}
+  {{- $svg = replaceRE `href="#` (printf `href="#%s` $k) $svg -}}
+  {{- $svg = replaceRE `^(?s)\s*<svg` (printf `<svg role="img" aria-label="%s" class="partner-logo"` (htmlEscape $x.name)) $svg 1 -}}
+  {{- $svg | safeHTML -}}
+{{- else -}}
+  {{- partial "image.html" (dict "page" .page "src" $x.logo "alt" $x.name "sizes" "224px" "class" "partner-logo") -}}
+{{- end -}}

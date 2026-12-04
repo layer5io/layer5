@@ -1,0 +1,15 @@
+{{- /* /solutions/orchestration-management/ — Gatsby src/pages/solutions/orchestration-management →
+       sections/OrchestrationManagement (FeatureHero, FeatureUseCards, RelatedPicks, Partners-home, SeeYou)
+       + Home/Service-mesh-focussed (bookName "enterprise-path"). Data: data/solutions/orchestration-management.yaml;
+       shared partials in partials/sections/solutions/common/ (CSS: solutions.css). */ -}}
+{{ define "main" }}
+{{- $d := index hugo.Data.solutions "orchestration-management" -}}
+<div class="g-page sol-page sol-om">
+  {{ partial "sections/solutions/common/feature-hero.html" (dict "hero" $d.hero) }}
+  {{ partial "sections/solutions/common/feature-uses.html" (dict "uses" $d.uses) }}
+  {{ partial "sections/solutions/common/related-picks.html" (dict "heading" "self") }}
+  {{ partial "sections/home/partners.html" . }}
+  {{ partial "sections/solutions/common/see-you.html" . }}
+  {{ partial "sections/solutions/common/service-mesh-focused.html" (dict "book" "enterprise-path") }}
+</div>
+{{ end }}

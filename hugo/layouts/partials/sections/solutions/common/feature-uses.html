@@ -1,0 +1,21 @@
+{{- /* sections/solutions/common/feature-uses.html — the ".feature-use-container" block of the Gatsby solution
+       sections: a centered heading and a row of FeatureUseCards (feature-use-card.html).
+     Interface: (dict "uses" <map: title, text?, cards: [card maps]>).
+       Without text: a single h2.use-heading (2rem, OrchestrationManagement / CloudNativeDeployments / ...).
+       With text: heading block with an h2 and a grey paragraph (ArchitectureDiagram). */ -}}
+{{- $u := .uses -}}
+<section class="g-container sol-uses">
+  {{- if $u.text }}
+  <div class="sol-uses__head sol-uses__head--text">
+    <h2>{{ $u.title }}</h2>
+    <p>{{ $u.text }}</p>
+  </div>
+  {{- else }}
+  <div><h2 class="sol-uses__head">{{ $u.title }}</h2></div>
+  {{- end }}
+  <div class="sol-uses__cards">
+    {{- range $u.cards }}
+    {{ partial "sections/solutions/common/feature-use-card.html" (dict "card" .) }}
+    {{- end }}
+  </div>
+</section>

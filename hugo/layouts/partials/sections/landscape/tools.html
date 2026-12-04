@@ -1,0 +1,6 @@
+{{- /* Tools tab (src/sections/Landscape/tools.js). */ -}}
+{{- $cols := slice
+  (dict "header" "Tool" "key" "tool") (dict "header" "Written In" "key" "language") (dict "header" "Written For" "key" "written_for")
+  (dict "header" "Supported By" "key" "supported_by") (dict "header" "Description" "key" "desc")
+-}}
+{{ partial "sections/landscape/landscape-table.html" (dict "columns" $cols "rows" (index . "tools-data") "placeholder" "Find the tool...") }}

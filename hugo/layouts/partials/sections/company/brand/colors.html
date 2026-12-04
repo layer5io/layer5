@@ -1,0 +1,8 @@
+{{- /* "Colors" block. Params: block (heading_col, text_col, text, colors). */ -}}
+<div class="b-row b-row--wrap">
+  <div class="b-col{{ with .heading_col }} b-col-{{ . }}{{ end }}"><h3 class="layerH3 in">Colors</h3></div>
+  <div class="b-col{{ with .text_col }} b-col-{{ . }}{{ end }}"><p>{{ .text }}</p></div>
+  <div class="b-row b-row--wrap color-code-wrapper">
+    {{- range .colors }}{{ partial "sections/company/brand/color-box.html" . }}{{ end }}
+  </div>
+</div>

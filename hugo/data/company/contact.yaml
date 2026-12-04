@@ -1,0 +1,8 @@
+# /company/contact cards (Gatsby src/sections/Company/Contact/index.js). Icons: assets/images/contact/.
+heading: Get In Touch
+subtitle: Let us know how we can help you.
+cards:
+  - { url: /careers, icon: images/contact/job.svg, alt: Job, title: Careers, content: "I'm interested in career opportunities at Layer5" }
+  - { url: "mailto:support@layer5.io", icon: images/contact/support.svg, alt: Support, title: Support, content: I need assistance managing my cloud native systems }
+  - { url: /partners, icon: images/contact/partner.svg, alt: Partner, title: Partnership, content: I would like to establish a partnership with Layer5 }
+form_card: { icon: images/contact/contact.svg, alt: Contact, title: Contact, content: We are here to help }

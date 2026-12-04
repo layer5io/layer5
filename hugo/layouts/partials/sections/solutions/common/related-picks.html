@@ -1,0 +1,30 @@
+{{- /* sections/solutions/common/related-picks.html — Gatsby src/components/RelatedPicks: "Other Supported Platforms"
+       cards from the use-cases collection (category: supportedplatform; content/use-cases/<platform>/<slug>/index.md with
+       title, redirectLink, lightimgsrc, darkimgsrc as page resources).
+     Interface: (dict "heading" "<word>") — Gatsby drops the platform whose title's first word (lowercased) equals it
+     ("design" / "self" keep all three; "aws" would drop AWS). */ -}}
+{{- $skip := lower (.heading | default "") -}}
+{{- $items := slice -}}
+{{- with site.GetPage "/use-cases" -}}
+  {{- range .RegularPagesRecursive -}}
+    {{- if and (eq .Params.category "supportedplatform") (ne (lower (index (split .Title " ") 0)) $skip) -}}
+      {{- $items = $items | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<section class="sol-picks">
+  <h2>Other Supported Platforms</h2>
+  <div class="sol-picks__list">
+    {{- range sort $items "Title" }}
+    {{- $url := .Params.redirectLink }}
+    <a class="sol-picks__card" href="{{ cond (hasPrefix $url "/") ($url | strings.TrimPrefix "/" | relURL) $url }}">
+      <div class="sol-picks__inner">
+        <div class="sol-picks__img">
+          {{- partial "image.html" (dict "page" . "src" .Params.lightimgsrc "dark" .Params.darkimgsrc "alt" (printf "%s preview" .Title) "sizes" "350px") -}}
+        </div>
+        <h3 class="sol-picks__title">{{ .Title }}</h3>
+      </div>
+    </a>
+    {{- end }}
+  </div>
+</section>

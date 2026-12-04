@@ -1,0 +1,45 @@
+# /docker-extension-meshery/ (layouts/page/docker-extension-meshery.html). Gatsby: src/sections/Docker-Meshery/*.
+title: "Docker Extension for Meshery"
+hub_url: "https://hub.docker.com/extensions/meshery/docker-extension-meshery"
+intro:
+  title: "Wrangle cloud native apps using Docker Desktop and Meshery"
+  text: "From the convenience of your Docker Desktop interface, connect Meshery with your Kubernetes cluster. Watch as MeshSync discovers all of your Kuberentes clusters. Visually design your Docker-based infrastructure. Choose from hundreds of ready-made design patterns using Meshery Catalog. Use our no-code designer, Kanvas, to collaboratively design and operate your infra."
+# Feature rows alternate image-left / image-right (Gatsby .mobile-image-reverse on the image-right rows). text is HTML.
+features:
+  - title: "Kubernetes support for your Docker Compose apps"
+    text: "Import your Docker Compose apps. Configure and deploy them to Kubernetes and integrate into your GitOps pipeline."
+    img: "products/docker-extension/dockercompose-logo.webp"
+    alt: "Docker Compose Logo"
+    width: 250
+  - title: "Visual designer for cloud native applications and infrastructure"
+    text: 'Using <a href="/cloud-native-management/kanvas">Kanvas</a> as a visual topology for designing Docker Compose applications, operating Kubernetes and their workloads.'
+    img: "products/docker-extension/visual-topology.svg"
+    alt: "Visual Topology"
+    width: 150
+    reverse: true
+  - title: "Single-click deployment of all Kubernetes infrastructure and many AWS and GCP services."
+    text: "Support of 250+ different Kubernetes operators, thousands of custom resources at the fingertips of developers in connection with Docker Desktop’s ability to deliver Kubernetes locally."
+    img: "products/docker-extension/mesherywork-diagram.svg"
+    alt: "Single-click Istio deployment"
+    width: 150
+  - title: "Detection of Kubernetes environments"
+    text: "Scan your kubeconfigs and select your current Kubernetes environment. Switch from one environment to another or manage all clusters concurrently."
+    img: "products/docker-extension/kubernetes-logo.svg"
+    alt: "Kubernetes scan and MeshSync"
+    width: 150
+    reverse: true
+resources:
+  text: 'Layer5 presented two talks at DockerCon22 with HPE and HashiCorp, below are the links to the blog posts which covers the detailed overview of "Docker Extension for Meshery".'
+  links:
+    - { text: "Extending the Docker Compose Experience to Service Mesh", url: "https://layer5.io/blog/docker/extending-the-docker-compose-experience-to-service-mesh" }
+    - { text: "Extending Docker with Meshery, SPIRE, and Istio", url: "https://layer5.io/blog/docker/extending-docker-with-meshery-spire-and-istio" }
+form:
+  form: "docker-extension"
+  title: "Learn All Meshery Docker Extension Features"
+  submit_title: "Thank you for your interest in Meshery Docker Extension!"
+  submit_body: "You will soon receive detailed guidance on the all of the extension's features."
+kanvas_cta:
+  title_big: "Kanvas"
+  title_rest: "is here!"
+  subtext: "Discover a catalog of best practice cloud native patterns."
+  button: { text: "Try Kanvas Now!", url: "/cloud-native-management/kanvas" }

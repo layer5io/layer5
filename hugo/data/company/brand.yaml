@@ -1,0 +1,388 @@
+# /company/brand/ — Layer5 brand kits (Gatsby: src/sections/Company/Brand/Brand-components/*.js).
+# Rendered by layouts/company/brand.html → partials/sections/company/brand/*.html.
+#
+# Section fields:
+#   id, nav            anchor id and side-navigation label (nav omitted → not listed, e.g. the brand guide)
+#   title              section heading (rendered as an h2 styled like Gatsby's h1)
+#   title_size         "sub" → smaller heading (Kanvas, a sub-project)
+#   kicker             heading shown above the title row (Community → MeshMate)
+#   full_cols          true → title, button and intro stack full width (Gatsby passed xs/sm without "$")
+#   download           { url, label }
+#   intro              paragraph under the title
+#   blocks             list of: logos | colors | link-image | image | cards | gallery
+# Image paths resolve under assets/images/ (image.html rules).
+
+header:
+  title: Layer5 Brand Kits
+  text: >-
+    We’ve created some guidelines to help you use our brand and assets, including our logo, content and
+    trademarks, without having to negotiate legal agreements for each use. To make any use of our marks in a way
+    not covered by these guidelines, please contact us and include a visual mockup of intended use.
+  download:
+    url: /brand/brand-kit.zip
+    label: Download Brand Kit
+
+sections:
+  - id: brand-guide
+    title: Brand Guide
+    download: { url: /brand/brand-guide.pdf, label: Download Brand Guide }
+    intro: >-
+      A Layer5 brand guide is a comprehensive document that outlines the guidelines and standards for presenting
+      and representing the Layer5 brand consistently. It serves as a vital resource for employees, partners, and
+      external agencies to ensure that the Layer5 brand is presented consistently, accurately, and in line with
+      the brand's values and messaging.
+    blocks:
+      - type: link-image
+        url: /brand/brand-guide.pdf
+        src: company/brand/Brand-Guide/brand-guide.webp
+        alt: Layer5 Brand Guide
+
+  - id: layer5
+    nav: Layer5
+    title: Layer5
+    download: { url: /brand/layer5-brand-kit.zip, label: Download Logo Assets }
+    intro: >-
+      The Layer5 mark includes the Layer5 name & logo, and any word, phrase, image, or other designation that
+      identifies the source or origin of any Layer5 projects. Please don’t modify the marks or use them in a
+      confusing way, including suggesting sponsorship or endorsement by Layer5, or in a way that confuses Layer5
+      with another brand (including your own).
+    blocks:
+      - type: logos
+        row_class: Layer5Logos
+        heading_col: xs-12
+        rows:
+          - - { src: company/brand/layer5/layer5-white-bg.webp, alt: Layer5 Logo, col: xs-12 sm-6, caption: "Primary Logo: broadly, and majorly applicable" }
+            - { src: company/brand/layer5/5-light-no-trim.svg, alt: Layer5 Icon, col: xs-12 sm-6, img_class: Layer5Icon, caption: "Layer5 Icon: suited for square-shaped display" }
+      - type: colors
+        heading_col: xs-12
+        text_col: xs-12
+        text: >-
+          Our community color palette consists of gray and green colors representing each of our projects. The
+          Layer5 logo should be white when using project colors as the background.
+        colors:
+          - { name: Keppel, rgb: "0,179,159", hex: "#00B39F" }
+          - { name: Caribbean Green, rgb: "0,211,169", hex: "#00D3A9" }
+          - { name: Saffron, rgb: "235,192,23", hex: "#EBC017", dark: true, box: saffron-color-box }
+          - { name: Blond, rgb: "255,243,197", hex: "#FFF3C5", dark: true, box: blond-color-box }
+          - { name: Light Slate Gray, rgb: "122,132,142", hex: "#7A848E" }
+          - { name: Dark Jungle Green, rgb: "30,33,23", hex: "#1E2117" }
+          - { name: Teal Blue, rgb: "71,126,150", hex: "#477E96" }
+          - { name: Casper, rgb: "177,182,184", hex: "#B1B6B8" }
+          - { name: White, rgb: "255,255,255", hex: "#FFFFFF", dark: true, box: white-color-box }
+      - type: link-image
+        title: Bookmarks
+        text: Media available for print.
+        url: /brand/bookmarks.pdf
+        src: company/brand/layer5/bookmarks.webp
+        alt: Layer5 and Meshery Bookmarks
+
+  - id: social-backgrounds
+    nav: Layer5 Social Backgrounds
+    title: Layer5 Social Backgrounds
+    full_cols: true
+    download: { url: /brand/layer5-social-backgrounds.zip, label: Download Social Backgrounds }
+    intro: >-
+      The Social Background mark includes the Layer5 branding backgrounds that can be used as cover images or
+      background images on Zoom, Twitter, Youtube and Linkedin.
+    blocks:
+      - type: image
+        src: company/brand/social-backgrounds/layer5-charcoal-background.webp
+        alt: Layer5 Social backgrounds
+
+  - id: image-hub
+    nav: Image Hub
+    title: Image Hub
+    download: { url: /brand/image-hub-brand-kit.zip, label: Download Logo Assets }
+    intro: >-
+      The Image Hub mark includes the Image Hub name & logo, and any word, phrase, image, or other designation
+      that identifies the source or origin of any Layer5 projects. Please don’t modify the marks or use them in a
+      confusing way, including suggesting sponsorship or endorsement by Layer5, or in a way that confuses Layer5
+      with another brand (including your own).
+    blocks:
+      - type: logos
+        row_class: ImgDiv
+        rows:
+          - - { src: company/brand/image-hub/layer5-image-hub.webp, alt: Image Hub Logo, col: xs-12 sm-3 }
+            - { src: company/brand/image-hub/layer5-image-hub-white.webp, alt: Image Hub white Logo, col: xs-12 sm-3, col_class: logo }
+      - type: colors
+        heading_col: xs-12
+        text: >-
+          The Image Hub color palette consists of the primary Image Hub color and additional shades. The Image Hub
+          logo should be white or monochrome tonal when using a color background.
+        colors:
+          - { name: Charcoal, rgb: "60,73,79", hex: "#3C494F" }
+          - { name: Keppel, rgb: "0,179,159", hex: "#00B39F" }
+          - { name: Casper, rgb: "177,182,184", hex: "#B1B6B8" }
+
+  - id: smp
+    nav: Cloud Native Performance
+    title: Service Mesh Performance
+    download: { url: /brand/smp-brand-kit.zip, label: Download Logo Assets }
+    intro: >-
+      The Service Mesh Performance mark includes SMP name & logo and any word, phrase, image, or other designation
+      that identifies the source or origin of any Layer5 projects. Please don't modify the marks or use them in a
+      confusing way, including suggesting sponsorship or endorsement by Layer5 with another brand (including your
+      own).
+    blocks:
+      - type: logos
+        row_class: ImgDiv smp-logo
+        rows:
+          - - { src: company/brand/service-mesh-performance/icon/smp-dark.webp, alt: Service Mesh Performance dark icon, col: xs-12 sm-4 }
+            - { src: company/brand/service-mesh-performance/icon/smp-white.webp, alt: Service Mesh Performance white icon, col: xs-12 sm-4, box: logo }
+            - { src: company/brand/service-mesh-performance/icon/smp-light.webp, alt: Service Mesh Performance light icon, col: xs-12 sm-4, box: logo }
+          - - { src: company/brand/service-mesh-performance/horizontal/smp-dark-text-side.webp, alt: Service Mesh Performance dark logo with text, col: xs-12 sm-4 }
+            - { src: company/brand/service-mesh-performance/horizontal/smp-white-text-side.webp, alt: Service Mesh Performance white logo with text, col: xs-12 sm-4, box: logo }
+            - { src: company/brand/service-mesh-performance/horizontal/smp-light-text-side.webp, alt: Service Mesh Performance light logo with text, col: xs-12 sm-4, box: logo }
+      - type: colors
+        text: >-
+          The SMP color palette consists of gray, green and blue colors along with additional shades. The SMP logo
+          should be white or monochrome when using project colors as the background.
+        colors:
+          - { name: Charcoal, rgb: "60,73,79", hex: "#3C494F" }
+          - { name: Keppel, rgb: "0,179,159", hex: "#00B39F" }
+          - { name: Caribbean Green, rgb: "0,211,169", hex: "#00D3A9" }
+          - { name: Teal Blue, rgb: "71,126,150", hex: "#477E96" }
+
+  - id: meshmark
+    nav: MeshMark
+    title: MeshMark
+    download: { url: /brand/meshmark-brand-kit.zip, label: Download Logo Assets }
+    intro: >-
+      The MeshMark mark includes MeshMark name & logo and any word, phrase, image, or other designation that
+      identifies the source or origin of any Layer5 projects. Please don't modify the marks or use them in a
+      confusing way, including suggesting sponsorship or endorsement by Layer5 with another brand (including your
+      own).
+    blocks:
+      - type: logos
+        row_class: ImgDiv smp-logo
+        rows:
+          - - { src: company/brand/meshmark/icon/meshmark-dark.webp, alt: MeshMark dark icon, col: xs-12 sm-4 }
+            - { src: company/brand/meshmark/icon/meshmark-white.webp, alt: MeshMark white icon, col: xs-12 sm-4, box: logo }
+            - { src: company/brand/meshmark/icon/meshmark-light.webp, alt: MeshMark light icon, col: xs-12 sm-4, box: logo }
+          - class: ImgDiv MeshMark-logo
+            items:
+              - { src: company/brand/meshmark/horizontal/meshmark-dark-text-side.webp, alt: MeshMark dark logo with text, col: xs-12 sm-4 }
+              - { src: company/brand/meshmark/horizontal/meshmark-white-text-side.webp, alt: MeshMark white logo with text, col: xs-12 sm-4, box: logo }
+              - { src: company/brand/meshmark/horizontal/meshmark-light-text-side.webp, alt: MeshMark light logo with text, col: xs-12 sm-4, box: logo }
+          - - { src: company/brand/meshmark/text/meshmark-light-text-charcoal.webp, alt: MeshMark charcoal wordmark, col: xs-12 sm-4 }
+            - { src: company/brand/meshmark/text/meshmark-light-text-blue.webp, alt: MeshMark blue wordmark, col: xs-12 sm-4 }
+            - { src: company/brand/meshmark/text/meshmark-dark-text.webp, alt: MeshMark dark wordmark, col: xs-12 sm-4 }
+      - type: colors
+        text: >-
+          The MeshMark color palette consists of gray, green and blue colors along with additional shades. The
+          MeshMark logo should be white or monochrome when using project colors as the background.
+        colors:
+          - { name: Charcoal, rgb: "60,73,79", hex: "#3C494F" }
+          - { name: Keppel, rgb: "0,179,159", hex: "#00B39F" }
+          - { name: Caribbean Green, rgb: "0,211,169", hex: "#00D3A9" }
+          - { name: Teal Blue, rgb: "71,126,150", hex: "#477E96" }
+          - { name: Blue Bayoux, rgb: "100,120,129", hex: "#647881" }
+
+  - id: service-mesh-patterns
+    nav: Cloud Native Patterns
+    title: Cloud Native Patterns
+    download: { url: /brand/service-mesh-patterns-brand-kit.zip, label: Download Logo Assets }
+    intro: >-
+      The Cloud Native Pattern mark includes Cloud Native Pattern name & logo and any word, phrase, image, or other
+      designation that identifies the source or origin of any Layer5 projects. Please don't modify the marks or use
+      them in a confusing way, including suggesting sponsorship or endorsement by Layer5 with another brand
+      (including your own).
+    blocks:
+      - type: logos
+        row_class: ImgDiv smp-logo
+        rows:
+          - - { src: company/brand/service-mesh-patterns/service-mesh-patterns.webp, alt: Cloud Native Patterns logo, col: xs-12 sm-4 }
+            - { src: company/brand/service-mesh-patterns/service-mesh-patterns-side-white.webp, alt: Cloud Native Patterns white logo with text, col: xs-12 sm-4, box: logo }
+            - { src: company/brand/service-mesh-patterns/service-mesh-pattern-text_white.webp, alt: Cloud Native Patterns white wordmark, col: xs-12 sm-4, box: logo }
+      - type: colors
+        text: >-
+          The Cloud Native Pattern color palette consists of gray and green colors along with additional shades. The
+          SMP logo should be white or monochrome when using project colors as the background.
+        colors:
+          - { name: Charcoal, rgb: "60,73,79", hex: "#3C494F" }
+          - { name: Keppel, rgb: "0,179,159", hex: "#00B39F" }
+          - { name: Caribbean Green, rgb: "0,211,169", hex: "#00D3A9" }
+          - { name: White, rgb: "255,255,255", hex: "#FFFFFF", dark: true, box: white-color-box }
+
+  - id: nighthawk
+    nav: NightHawk
+    title: Nighthawk
+    download: { url: /brand/nighthawk-brand-kit.zip, label: Download Logo Assets }
+    intro: >-
+      The Nighthawk mark includes the Nighthawk name & logo and any word, phrase, image, or other designation that
+      identifies the source or origin of any Layer5 projects. Please don't modify the marks or use them in a
+      confusing way, including suggesting sponsorship or endorsement by Layer5 with another brand (including your
+      own).
+    blocks:
+      - type: logos
+        row_class: ImgDiv
+        lightbox: false
+        rows:
+          - - { src: company/brand/nighthawk/with-name/SVG/nighthawk-full.svg, alt: Nighthawk logo with name, col: xs-12 sm-4 }
+            - { src: nighthawk/icon-only/SVG/nighthawk-logo.svg, alt: Nighthawk logo, col: xs-12 sm-4 }
+            - { src: company/brand/nighthawk/name-only/SVG/nighthawk-text.svg, alt: Nighthawk wordmark, col: xs-12 sm-4 }
+
+  - id: meshmate
+    nav: MeshMate
+    kicker: Community
+    title: MeshMate
+    download: { url: /brand/meshmate-brand-kit.zip, label: Download Logo Assets }
+    intro: >-
+      The MeshMate mark includes the MeshMate name & logo, and any word, phrase, image, or other designation that
+      identifies the source or origin of any Layer5 projects. Please don’t modify the marks or use them in a
+      confusing way, including suggesting sponsorship or endorsement by Layer5, or in a way that confuses Layer5
+      with another brand (including your own).
+    blocks:
+      - type: logos
+        row_class: ImgDiv
+        row_wrap: true
+        lightbox: false
+        rows:
+          - - { src: company/brand/meshmate/meshmate-icon.webp, alt: MeshMate Logo, col: xs-12 sm-3 }
+            - { src: company/brand/meshmate/meshmate-icon-white.webp, alt: MeshMate Logo Light, col: xs-12 sm-3, col_class: logo }
+      - type: colors
+        text: >-
+          The MeshMate color palette consists of the primary MeshMate color and additional shades. The MeshMate logo
+          should be white or monochrome tonal when using a color background.
+        colors:
+          - { name: Keppel, rgb: "0,179,159", hex: "#00B39F" }
+          - { name: Caribbean Green, rgb: "0,211,169", hex: "#00D3A9" }
+          - { name: Casper, rgb: "177,182,184", hex: "#B1B6B8" }
+          - { name: White, rgb: "255,255,255", hex: "#FFFFFF", dark: true, box: white-color-box }
+
+  - id: meshmaster
+    nav: MeshMaster
+    title: MeshMaster
+    download: { url: /brand/meshmasters-brand-kit.zip, label: Download Logo Assets }
+    intro: >-
+      The MeshMaster mark includes the Meshmaster name & logo, and any word, phrase, image, or other designation
+      that identifies the source or origin of any Layer5 projects. Please don’t modify the marks or use them in a
+      confusing way, including suggesting sponsorship or endorsement by Layer5, or in a way that confuses Layer5
+      with another brand (including your own).
+    blocks:
+      - type: logos
+        row_class: ImgDiv
+        rows:
+          - - { src: company/brand/meshmaster/meshmaster-full.webp, alt: MeshMaster full logo, col: xs-12 sm-4, label: mark and text }
+            - { src: company/brand/meshmaster/meshmaster-text.webp, alt: MeshMaster wordmark, col: xs-12 sm-4, label: text only }
+            - { src: company/brand/meshmaster/meshmaster-icon.webp, alt: MeshMaster icon, col: xs-12 sm-4, label: mark only, style: "min-width: 100px" }
+      - type: colors
+        heading_col: xs-12
+        text: >-
+          The MeshMaster color palette consists of the primary MeshMaster color and additional shades. The
+          MeshMaster logo should be white or monochrome tonal when using a color background.
+        colors:
+          - { name: Charcoal, rgb: "60,73,79", hex: "#3C494F" }
+          - { name: Keppel, rgb: "0,179,159", hex: "#00B39F" }
+          - { name: Caribbean Green, rgb: "0,211,169", hex: "#00D3A9" }
+
+  - id: kanvas
+    nav: Kanvas
+    title: Kanvas
+    title_size: sub
+    section_class: sub-project
+    download: { url: /brand/kanvas-brand-kit.zip, label: Download Logo Assets }
+    intro: >-
+      The Kanvas mark includes the Kanvas name & logo, and any word, phrase, image, or other designation that
+      identifies the source or origin of any Layer5 projects. Please don’t modify the marks or use them in a
+      confusing way, including suggesting sponsorship or endorsement by Layer5, or in a way that confuses Layer5
+      with another brand (including your own).
+    blocks:
+      - type: logos
+        row_class: ImgDiv
+        rows:
+          - - { src: company/brand/kanvas/horizontal/kanvas-horizontal-color.svg, alt: Kanvas logo, col: xs-12 sm-4, label: mark and text, style: "min-width: 200px" }
+            - { src: company/brand/kanvas/text-only/kanvas-text-color.svg, alt: Kanvas wordmark, col: xs-12 sm-4, label: text only, style: "min-width: 200px" }
+            - { src: kanvas/icon-only/kanvas-icon-color.svg, alt: Kanvas icon, col: xs-12 sm-4, label: mark only, style: "min-width: 100px" }
+      - type: colors
+        text: >-
+          The Kanvas color palette consists of the primary Kanvas color and additional shades. The Kanvas logo
+          should be white or monochrome tonal when using a color background.
+        colors:
+          - { name: Keppel, rgb: "0,179,159", hex: "#00B39F" }
+          - { name: Caribbean Green, rgb: "0,211,169", hex: "#00D3A9" }
+          - { name: Charcoal, rgb: "60,73,79", hex: "#3C494F" }
+
+  - id: catalog
+    nav: Catalog
+    title: Catalog
+    download: { url: /brand/catalog-brand-kit.zip, label: Download Logo Assets }
+    intro: >-
+      The Catalog mark includes the Catalog name & logo, and any word, phrase, image, or other designation that
+      identifies the source or origin of any Layer5 projects. Please don’t modify the marks or use them in a
+      confusing way, including suggesting sponsorship or endorsement by Layer5, or in a way that confuses Layer5
+      with another brand (including your own).
+    blocks:
+      - type: cards
+        cards:
+          - { src: company/brand/catalog-icon/catalog.svg, alt: Catalog logo }
+          - { src: company/brand/catalog-icon/catalog2.svg, alt: Catalog logo, variant 2 }
+          - { src: company/brand/catalog-icon/catalog3.svg, alt: Catalog logo, variant 3 }
+          - { src: company/brand/catalog-icon/catalog4.svg, alt: Catalog logo, variant 4 }
+          - { src: company/brand/catalog-icon/catalog5.svg, alt: Catalog logo, variant 5 }
+      - type: colors
+        heading_col: xs-12
+        text_col: xs-12
+        text: >-
+          Our community color palette consists of gray and green colors representing each of our projects. The
+          Catalog logo should be white when using project colors as the background.
+        colors:
+          - { name: Keppel, rgb: "0,179,159", hex: "#00B39F" }
+          - { name: Caribbean Green, rgb: "0,211,169", hex: "#00D3A9" }
+          - { name: Light Slate Gray, rgb: "122,132,142", hex: "#7A848E" }
+          - { name: Dark Green, rgb: "41,73,87", hex: "#294957" }
+          - { name: Light Grey, rgb: "240,240,240", hex: "#F0F0F0", box: white-color-box }
+          - { name: Charcoal, rgb: "60,73,79", hex: "#3C494F" }
+
+  - id: academy
+    nav: Academy
+    title: Academy
+    download: { url: /brand/academy-brand-kit.zip, label: Download Logo Assets }
+    intro: >-
+      The Academy mark includes the Academy name & logo, and any word, phrase, image, or other designation that
+      identifies the source or origin of any Layer5 projects. Please don't modify the marks or use them in a
+      confusing way, including suggesting sponsorship or endorsement by Layer5, or in a way that confuses Layer5
+      with another brand (including your own).
+    blocks:
+      - type: logos
+        row_class: ImgDiv
+        row_hcenter: true
+        wrap_col: xs-12
+        rows:
+          - - { src: company/brand/academy/academy-layer5.svg, alt: Academy Logo, col: xs-12 sm-4, style: "width: 100%; max-width: 200px; display: block; margin: auto" }
+            - { src: company/brand/academy/academy-layer5-light.svg, alt: Academy light Logo, col: xs-12 sm-4, box: academy-logo-light, style: "width: 100%; max-width: 200px; display: block; margin: auto" }
+      - type: colors
+        heading_col: xs-12
+        text_col: xs-12
+        text: >-
+          The Academy color palette consists of the primary Academy color and additional shades. The Academy logo
+          should be white or monochrome tonal when using a color background.
+        colors:
+          - { name: Keppel, rgb: "0,179,159", hex: "#00B39F" }
+          - { name: Caribbean Green, rgb: "0,211,169", hex: "#00D3A9" }
+          - { name: White, rgb: "255,255,255", hex: "#FFFFFF", dark: true, box: white-color-box }
+
+  - id: five
+    nav: Five, our mascot
+    title: Five, our mascot
+    download: { url: /brand/five-mascot-kit.zip, label: Download Logo Assets }
+    intro: >-
+      Introducing Five, a playful and dynamic visual language that captures the essence of Layer5. These charming
+      and minimalist illustrations serve as the perfect embodiment of our brand's values and offerings.
+    blocks:
+      - type: logos
+        title: Images
+        lightbox: false
+        rows:
+          - class: fiveDiv
+            style: "min-width: 200px"
+            items:
+              - { src: company/brand/five/SVG/stick-figures.svg, alt: "Layer5 mascot, Five, in a row of stick figures", col: xs-12, img_class: five-image }
+          - class: fiveDiv
+            style: "min-width: 200px"
+            items:
+              - { src: company/brand/five/meshery-worship.webp, alt: "Layer5 mascot, Five, with the Meshery logo", col: xs-12 }
+          - class: fiveDiv
+            items:
+              - { src: company/brand/five/SVG/team-of-fives.svg, alt: "Layer5 mascot, Five, as a team", col: xs-12 sm-6, img_class: five-image }
+              - { src: company/brand/five/SVG/resources-sign.svg, alt: "Layer5 mascot, Five, holding a resources sign", col: xs-12 sm-6, img_class: five-image }

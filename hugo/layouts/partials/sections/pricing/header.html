@@ -1,0 +1,14 @@
+{{- /* Gatsby Pricing/index.js .headers: title, CurrencySelect and the Monthly/Yearly toggle.
+     The currency picker renders its default (USD) state; switching currencies is the Phase 4 island "pricing-currency". */ -}}
+<div class="pricing-headers">
+  <h1 class="pricing-headers__title">{{ .Params.hero_title }}</h1>
+  <div class="pricing-headers__controls">
+    <fieldset class="pricing-currency" data-island="pricing-currency">
+      <legend id="pricing-currency-label">Currency</legend>
+      <select aria-labelledby="pricing-currency-label" name="currency">
+        <option value="USD" selected>$&nbsp;&nbsp;USD</option>
+      </select>
+    </fieldset>
+    {{ partial "sections/pricing/period-toggle.html" (dict "class" "period-toggle--hero") }}
+  </div>
+</div>

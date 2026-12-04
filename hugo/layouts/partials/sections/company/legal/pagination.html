@@ -1,0 +1,13 @@
+{{- /* Previous / Next buttons between legal pages (Gatsby src/components/legal-navigation/TocPagination.js). */ -}}
+{{- $nav := site.Data.company.legal.nav -}}
+{{- $here := strings.TrimSuffix "/" .RelPermalink -}}
+{{- $i := -1 -}}
+{{- range $k, $v := $nav }}{{ if eq $v.url $here }}{{ $i = $k }}{{ end }}{{ end -}}
+<div class="legal-pager">
+  {{- if gt $i 0 }}
+  {{ partial "button.html" (dict "url" (index $nav (sub $i 1)).url "text" "← Previous" "style" "default") }}
+  {{- end }}
+  {{- if lt $i (sub (len $nav) 1) }}
+  {{ partial "button.html" (dict "url" (index $nav (add $i 1)).url "text" "Next →" "style" "primary") }}
+  {{- end }}
+</div>

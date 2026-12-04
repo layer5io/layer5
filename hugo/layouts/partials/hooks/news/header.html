@@ -1,0 +1,23 @@
+{{- /* News header hook, shared by the list (card-grid shell) and the single (article shell). */ -}}
+{{- if .IsSection -}}
+<header class="l5-page-header rn-news-header">
+  <h1>{{ .Params.heading | default .Title }} <a class="rn-news-header__feed" href="{{ "news/feed.xml" | relURL }}" target="_blank" rel="noreferrer">{{ partial "image.html" (dict "src" "socialIcons/rss-sign.svg" "alt" "RSS Feed" "class" "rn-news-header__rss") }}</a></h1>
+</header>
+{{- else -}}
+{{- /* src/reusecore/PageHeader as News-single calls it: theme-aware thumbnail, title, subtitle, "By: … On: …"
+     (the news query selects no category). The author links to their member page when one exists. */ -}}
+<header class="l5-page-header rn-header">
+  {{- if or .Params.thumbnail .Params.thumbnail_svg }}
+  <div class="l5-page-header__image rn-header__image">{{ partial "image-thumbnail.html" (dict "page" . "alt" .Title "eager" true "sizes" "(min-width: 44rem) 700px, 90vw") }}</div>
+  {{- end }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.subtitle }}<h3 class="rn-header__subtitle">{{ . }}</h3>{{ end }}
+  {{- with .Params.author }}
+  {{- $m := index (where (where site.RegularPages "Section" "members") "Params.name" .) 0 }}
+  <div class="rn-header__byline">
+    <span class="rn-header__label">By:</span> <span>{{ with $m }}<a href="{{ .RelPermalink }}">{{ $.Params.author }}</a>{{ else }}{{ . }}{{ end }}</span>
+    {{- if not $.Date.IsZero }} <span class="rn-header__label">On:</span> <span><time datetime="{{ $.Date.Format "2006-01-02" }}">{{ partial "sections/resources/date.html" (dict "date" $.Date "style" "long") }}</time></span>{{ end }}
+  </div>
+  {{- end }}
+</header>
+{{- end -}}

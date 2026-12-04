@@ -1,0 +1,22 @@
+# /projects/nighthawk/ (Gatsby: src/sections/Projects/Nighthawk/index.js).
+# stats: `live: true` marks the counter Gatsby fetches at runtime (Meshery performance test total); the value here is
+# the static first state, refreshed by the Phase 4 island (data-island="nighthawk").
+stats:
+  - value: "12"
+    label: Histogram Statistics
+  - value: "0"
+    label: Meshery Tests
+    live: true
+  - value: "2 modes"
+    label: Closed and Open-loop
+  - value: "9"
+    label: Percentiles calculated
+goals:
+  - title: "Further the state of distributed <br>performance management."
+    text: Enable standards-based, distributed performance management through compatibility with the Service Mesh Performance (SMP) specification.
+  - title: Facilitate Nighthawk adoption.
+    text: "Deliver trusted, certified builds, distributed via the most popular package managers: apt, yum, Homebrew, and platforms: Docker and Meshery. Bridge Nighthawk’s C++ with the lingua franca of Cloud Native: Golang."
+  - title: "Deliver easy-to-use, repeatable <br>tooling."
+    text: To leverage Nighthawk as the performance characterization tool as used in the 30 patterns in the Service Mesh Patterns book.
+  - title: Educate the ecosystem
+    text: Educate the ecosystem through the CNCF Service Mesh Working Group.

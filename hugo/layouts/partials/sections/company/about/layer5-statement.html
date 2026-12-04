@@ -1,0 +1,22 @@
+{{- /* "We make cloud native manageable by…" banner (Gatsby: sections/Company/Layer5-statement). */ -}}
+{{- $p := .page }}{{ $s := .d -}}
+<div class="l5-statement">
+  <div class="l5-statement__row">
+    <div class="l5-statement__left">
+      <div class="l5-statement__text">
+        <div class="svg-background">
+          {{ partial "image.html" (dict "page" $p "src" $s.background "decorative" true) }}
+        </div>
+        <p class="statement">{{ $s.eyebrow }}</p>
+        <h2 class="statement">{{ $s.heading }}</h2>
+        <h3 class="statement">{{ $s.tagline }}</h3>
+        <div class="join-community">
+          {{ partial "button.html" (dict "url" $s.button_url "text" $s.button_text "style" "primary") }}
+        </div>
+      </div>
+    </div>
+    <div class="l5-statement__right">
+      {{ partial "image.html" (dict "page" $p "src" $s.image "alt" $s.alt "class" "statement-hero" "sizes" "(min-width: 768px) 50vw, 100vw") }}
+    </div>
+  </div>
+</div>

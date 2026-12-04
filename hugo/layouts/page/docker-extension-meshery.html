@@ -1,0 +1,11 @@
+{{- /* /docker-extension-meshery/ — Gatsby src/pages/docker-extension-meshery.js → sections/Docker-Meshery (index.js header,
+       docker-extension-meshery.js body + components/CommonForm, sections/Kanvas/kanvas-cta). Sections are
+       partials/sections/docker-extension/; copy in data/products/docker-extension-meshery.yaml. */ -}}
+{{ define "main" }}
+{{- $d := index hugo.Data.products "docker-extension-meshery" -}}
+<div class="g-page docker-ext">
+  {{ partial "sections/docker-extension/header.html" $d }}
+  {{ partial "sections/docker-extension/body.html" $d }}
+  {{ partial "sections/docker-extension/kanvas-cta.html" $d.kanvas_cta }}
+</div>
+{{ end }}

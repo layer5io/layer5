@@ -1,0 +1,23 @@
+{{- /*
+  seo-title.html: the page's SEO title, used for <title>, og:title and twitter:title (partials/head.html, seo.html).
+  Gatsby (src/components/seo.js) prints the title prop as-is, with no " | Layer5" suffix. Order:
+    404 page         -> params.not_found_title ("Merge conflict!", src/pages/404.js)
+    seo_title        -> front matter override (cascades: blog category/tag term pages set "Blog")
+    home             -> site.Title ("Layer5")
+    programs section -> the program name, not the edition title (src/templates/program-multiple.js:
+                        <SEO title={programs[0].frontmatter.program} />); /programs/<slug>/ "latest" stubs read it
+                        from their source_page
+    otherwise        -> .Title
+  Usage: {{ partial "seo-title.html" . }} (returns a string)
+*/ -}}
+{{- $t := "" -}}
+{{- if and (eq .Kind "404") site.Params.not_found_title -}}
+  {{- $t = site.Params.not_found_title -}}
+{{- else if .Params.seo_title -}}
+  {{- $t = .Params.seo_title -}}
+{{- else if .IsHome -}}
+  {{- $t = site.Title -}}
+{{- else if eq .Section "programs" -}}
+  {{- with .Params.program }}{{ $t = . }}{{ else }}{{ with .Params.source_page }}{{ with site.GetPage . }}{{ $t = .Params.program }}{{ end }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return ($t | default .Title | default site.Title) -}}

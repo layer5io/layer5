@@ -1,1 +1,43 @@
-{{ define "main" }}{{ partial "shells/article.html" . }}{{ end }}
+{{- /*
+  Event page (src/templates/event-single.js → src/sections/Community/Event-single): PageHeader with the thumbnail, the
+  registration form (`register: true` and the event not over yet), the body, the speakers list (linked to member pages),
+  "Join us at …" (event not over and `eurl` set), CTA_Bottom (Kanvas), LearnServiceMeshCTA and Subscribe.
+  "Not over yet" is decided at build time, and assets/js/sections/events.js hides [data-event-until] blocks once the
+  event date has passed, like Gatsby's client-side check.
+*/ -}}
+{{ define "main" }}
+{{- $upcoming := gt .Date now -}}
+{{- $until := .Date.Format "2006-01-02T15:04:05Z07:00" -}}
+<div class="event-single">
+  <header class="l5-page-header event-single__header">
+    {{- if or .Params.thumbnail .Params.thumbnail_svg }}
+    <div class="l5-page-header__image">{{ partial "image-thumbnail.html" (dict "page" . "alt" .Title "eager" true "sizes" "(min-width: 44rem) 700px, 90vw") }}</div>
+    {{- end }}
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="container">
+    <div class="event-single__body">
+      {{- if and .Params.register $upcoming }}
+      <div class="event-single__register" data-event-until="{{ $until }}">{{ partial "sections/events/register-form.html" . }}</div>
+      {{- end }}
+      <div class="event-single__content">{{ .Content }}</div>
+      {{- if isset .Params "speakers" }}
+      {{- $members := partialCached "sections/events/member-urls.html" . "members" }}
+      <ul class="event-single__speakers">Speakers:
+        {{- range $name := .Params.speakers }}
+        <li>{{ with index $members (lower $name) }}<a href="{{ . }}"><span>{{ $name }}</span></a>{{ else }}<span>{{ $name }}</span>{{ end }}</li>
+        {{- end }}
+      </ul>
+      {{- end }}
+      {{- if and .Params.eurl $upcoming }}
+      <div class="event-single__join" data-event-until="{{ $until }}">
+        <a class="btn btn-primary" href="{{ .Params.eurl }}" target="_blank" rel="noopener noreferrer"><span class="event-single__join-text">Join us at {{ .Title }}</span></a>
+      </div>
+      {{- end }}
+    </div>
+    {{ partial "sections/events/cta-bottom.html" . }}
+  </div>
+</div>
+{{ partial "sections/events/learn-cta.html" . }}
+{{ partial "sections/events/subscribe.html" . }}
+{{ end }}

@@ -1,0 +1,80 @@
+{{- /* Gatsby sections/General/Faq (used on /pricing with every FAQ shown, grouped by category then subcategory in
+     first-appearance order; a missing subcategory counts as "General"). Data: data/faq.json (shared).
+     The "Show Filters" panel and filtering are small vanilla JS in assets/js/sections/pricing.js. */ -}}
+{{- $faqs := hugo.Data.faq -}}
+{{- $cats := slice }}{{ range $faqs }}{{ $cats = $cats | append .category }}{{ end }}{{ $cats = $cats | uniq -}}
+{{- $allSubs := slice }}{{ range $faqs }}{{ $allSubs = $allSubs | append (.subcategory | default "General") }}{{ end -}}
+<section class="pricing-faq" id="faq" aria-labelledby="pricing-faq-title">
+  <div class="container">
+    <h2 class="pricing-faq__title" id="pricing-faq-title">{{ .Params.faq.title }}</h2>
+    <div class="pricing-faq__filter-controls">
+      <button type="button" class="pricing-btn pricing-btn--primary" data-faq-toggle aria-expanded="false" aria-controls="pricing-faq-filters">Show Filters</button>
+      <button type="button" class="pricing-btn pricing-btn--secondary" data-faq-reset hidden>Reset Filters</button>
+    </div>
+    <div class="pricing-faq__filters" id="pricing-faq-filters" hidden>
+      <fieldset>
+        <legend class="filter-title">Filter by Category</legend>
+        <div class="filter-options">
+          {{- range $i, $c := sort $cats }}
+          <label class="filter-option"><input type="checkbox" value="{{ $c }}" data-faq-category> {{ $c }}</label>
+          {{- end }}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="filter-title">Filter by Subcategory</legend>
+        <p class="filter-message" data-faq-sub-empty>Please select a category first to see relevant subcategories.</p>
+        <div class="filter-options">
+          {{- range sort ($allSubs | uniq) }}
+          {{- $s := . }}
+          {{- $in := slice }}{{ range $faqs }}{{ if eq (.subcategory | default "General") $s }}{{ $in = $in | append .category }}{{ end }}{{ end }}
+          <label class="filter-option" data-faq-sub-for="{{ delimit ($in | uniq) "|" }}" hidden><input type="checkbox" value="{{ $s }}" data-faq-subcategory> {{ $s }}</label>
+          {{- end }}
+        </div>
+      </fieldset>
+    </div>
+    <div class="pricing-faq__count"><p role="status" data-faq-count data-total="{{ len $faqs }}">Showing {{ len $faqs }} FAQs</p></div>
+
+    {{- range $c := $cats }}
+    {{- $inCat := where $faqs "category" $c }}
+    {{- $subs := slice }}{{ range $inCat }}{{ $subs = $subs | append (.subcategory | default "General") }}{{ end }}{{ $subs = $subs | uniq }}
+    <div class="faq-category" data-category="{{ $c }}">
+      <h3 class="category_name">{{ $c }}</h3>
+      {{- range $s := $subs }}
+      <div class="faq-subcategory" data-subcategory="{{ $s }}">
+        {{- if gt (len $subs) 1 }}
+        <h4 class="subcategory_name">{{ $s }}</h4>
+        {{- end }}
+        {{- range $q := $inCat }}
+        {{- if eq ($q.subcategory | default "General") $s }}
+        <details class="pricing-faq__item" name="pricing-faq">
+          <summary>
+            <span class="pricing-faq__q">{{ .question }}</span>
+            <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 294.1L383 167c9.4-9.4 24.6-9.4 33.9 0s9.3 24.6 0 34L273 345c-9.1 9.1-23.7 9.3-33.1.7L95 201.1c-4.7-4.7-7-10.9-7-17s2.3-12.3 7-17c9.4-9.4 24.6-9.4 33.9 0l127.1 127z"/></svg>
+          </summary>
+          <div class="pricing-faq__answer">
+            {{- with .answer }}
+            <ul>
+              {{- range . }}
+              <li><p>{{ . }}</p></li>
+              {{- end }}
+            </ul>
+            {{- end }}
+            {{- with $q.link }}
+            {{- $ext := not (hasPrefix . "/") }}
+            <div class="faqbutton"><a class="pricing-btn pricing-btn--primary" href="{{ if $ext }}{{ . }}{{ else }}{{ . | relURL }}{{ end }}"{{ if $ext }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $q.linktext }}</a></div>
+            {{- end }}
+          </div>
+        </details>
+        {{- end }}
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+
+    <div class="askus_section">
+      <h2>{{ .Params.faq.ask_title }}</h2>
+      <a class="pricing-btn pricing-btn--secondary" href="{{ .Params.faq.ask_url | relURL }}">{{ .Params.faq.ask_button }}</a>
+    </div>
+  </div>
+</section>

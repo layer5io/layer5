@@ -1,0 +1,15 @@
+{{- /* /solutions/cloud-native-deployments-by-diagram/ — Gatsby src/pages/solutions/cloud-native-deployments-by-diagram → sections/CloudNativeDeployments
+       (SolutionHero, features rows, FeatureUseCards, Pricing/review-slider). Data: data/solutions/cloud-native-deployments-by-diagram.yaml;
+       shared partials in partials/sections/solutions/common/ (CSS: solutions.css); the review slider reuses
+       partials/sections/pricing/reviews.html (styles: [pricing], front matter reviews_title). */ -}}
+{{ define "main" }}
+{{- $d := index hugo.Data.solutions "cloud-native-deployments-by-diagram" -}}
+<div class="g-page sol-page sol-cnd">
+  {{ partial "sections/solutions/common/solution-hero.html" (dict "hero" $d.hero) }}
+  {{ partial "sections/solutions/common/feature-rows.html" (dict "rows" $d.features) }}
+  {{ partial "sections/solutions/common/feature-uses.html" (dict "uses" $d.uses) }}
+  <div class="pricing-page sol-reviews">
+    {{ partial "sections/pricing/reviews.html" . }}
+  </div>
+</div>
+{{ end }}

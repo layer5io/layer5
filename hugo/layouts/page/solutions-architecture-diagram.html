@@ -1,0 +1,21 @@
+{{- /* /solutions/architecture-diagram/ — Gatsby src/pages/solutions/architecture-diagram → sections/ArchitectureDiagram
+       (FeatureHero, question box, FeatureUseCards, RelatedPicks, SeeYou, Partners-home) + Home/Service-mesh-focussed
+       (bookName "enterprise-path"). Data: data/solutions/architecture-diagram.yaml; shared partials in
+       partials/sections/solutions/common/ (CSS: solutions.css), page CSS: solutions-architecture-diagram.css. */ -}}
+{{ define "main" }}
+{{- $d := index hugo.Data.solutions "architecture-diagram" -}}
+<div class="g-page sol-page sol-ad">
+  {{ partial "sections/solutions/common/feature-hero.html" (dict "hero" $d.hero) }}
+  <section class="sol-ad__question">
+    <div class="sol-ad__question-box">
+      <h2 class="sol-ad__question-title">{{ $d.question.title }}</h2>
+      <p>{{ $d.question.text }}</p>
+    </div>
+  </section>
+  {{ partial "sections/solutions/common/feature-uses.html" (dict "uses" $d.uses) }}
+  {{ partial "sections/solutions/common/related-picks.html" (dict "heading" "design") }}
+  {{ partial "sections/solutions/common/see-you.html" . }}
+  {{ partial "sections/home/partners.html" . }}
+  {{ partial "sections/solutions/common/service-mesh-focused.html" (dict "book" "enterprise-path") }}
+</div>
+{{ end }}

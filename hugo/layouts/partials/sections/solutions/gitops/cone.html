@@ -1,0 +1,6 @@
+{{- /* sections/solutions/gitops/cone.html — a logo floating above the green "cone" (images/gitops/conelight.svg), as used across
+       the Gatsby gitops pages. Params: logo (image.html dict for the logo), class (wrapper class), cone (class on the cone img). */ -}}
+<div class="{{ .class }}">
+  {{ partial "image.html" .logo }}
+  {{ partial "image.html" (dict "src" "solutions/gitops/conelight.svg" "decorative" true "class" (.cone | default "")) }}
+</div>

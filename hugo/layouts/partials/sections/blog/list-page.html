@@ -1,0 +1,44 @@
+{{- /* sections/blog/list-page.html — src/sections/Blog/Blog-grid (the /blog/ index) and Blog-list (category and tag pages).
+     {{ partial "sections/blog/list-page.html" (dict "page" . "pages" $posts "heading" "Blog" "view" "grid|list" "toggle" true "category" "<slug>" "tag" "<slug>") }}
+     Every post is in the HTML. assets/js/sections/blog.js adds what Gatsby does in the browser: 10 posts per page with
+     Previous/Next, the title search (js-search prefix match) and the grid/list switch. Without JS all posts show. */ -}}
+{{- $page := .page }}{{ $pages := .pages }}{{ $view := .view | default "grid" -}}
+{{- $date := cond (eq $view "list") "long" "short" -}}
+{{- $perPage := 10 -}}
+<div class="blog-page" data-blog-list data-per-page="{{ $perPage }}">
+  <header class="l5-page-header blog-page__header">
+    <h1>{{ .heading }} <a class="blog-page__feed" href="{{ "blog/feed.xml" | relURL }}" target="_blank" rel="noreferrer"><svg viewBox="4 4 16 16" width="48" height="32" role="img" aria-label="RSS Feed" focusable="false"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36ZM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44Zm0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1Z"/></svg></a></h1>
+  </header>
+  <div class="container blog-page__wrapper">
+    <div class="blog-page__row">
+      <div class="blog-page__main">
+        <div class="blog-toolbar{{ if not .toggle }} blog-toolbar--search-only{{ end }}">
+          {{- if .toggle }}
+          <div class="blog-view" role="group" aria-label="Post layout">
+            <button type="button" class="blog-view__btn" data-view="grid" aria-pressed="{{ eq $view "grid" }}" title="Grid View" aria-label="Grid View"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V2zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V2zM1 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V7zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V7zM1 12a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-2zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-2zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-2z"/></svg></button>
+            <button type="button" class="blog-view__btn" data-view="list" aria-pressed="{{ eq $view "list" }}" title="List View" aria-label="List View"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 6h11v3H9zM9 10.5h11v3H9zM9 15h11v3H9zM4 6h3v3H4zM4 10.5h3v3H4zM4 15h3v3H4z"/></svg></button>
+          </div>
+          {{- end }}
+          <div class="blog-search" role="search">
+            <label class="sr-only" for="blog-search">Search blog posts</label>
+            <input id="blog-search" name="blog-search" type="search" placeholder="Search..." autocomplete="off" aria-label="Search blog posts">
+            <span class="blog-search__icon" aria-hidden="true"><svg viewBox="0 0 512 512" width="24" height="24" focusable="false"><path fill="currentColor" d="M505 442.7 405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg></span>
+          </div>
+        </div>
+        <p class="blog-page__empty" data-blog-empty hidden>No blog post that matches the title "<span data-blog-query></span>" found.</p>
+        <div class="blog-cards blog-cards--{{ $view }}" data-blog-cards>
+          {{- range $i, $p := $pages }}
+          {{- $attrs := printf `data-title="%s"%s` (lower $p.Title | htmlEscape) (cond (ge $i $perPage) " data-blog-later" "") }}
+          {{ partial "post-card.html" (dict "page" $p "date" $date "eager" (eq $i 0) "attrs" $attrs) }}
+          {{- end }}
+        </div>
+        <noscript><style>.blog-cards [data-blog-later] { display: flex; }</style></noscript>
+        <nav class="blog-pager" aria-label="Blog pages" data-blog-pager hidden>
+          <button type="button" class="btn btn-secondary blog-pager__btn" data-blog-prev>&larr; Previous</button>
+          <button type="button" class="btn btn-primary blog-pager__btn" data-blog-next>Next &rarr;</button>
+        </nav>
+      </div>
+      <div class="blog-page__side">{{ partial "sections/blog/sidebar.html" (dict "category" .category "tag" .tag) }}</div>
+    </div>
+  </div>
+</div>

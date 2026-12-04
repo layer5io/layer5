@@ -1,0 +1,23 @@
+{{- /* sections/integrations/specs.html — the orchestration band (src/components/specs: HowMesheryWorksSpecs + DataCard).
+     Variant by title from data/integrations/specs.yaml (AWS, GCP, otherwise Kubernetes). */ -}}
+{{- $d := site.Data.integrations.specs -}}
+{{- $s := $d.default -}}
+{{- if in $d.aws.titles .Title }}{{ $s = $d.aws }}{{ else if in $d.gcp.titles .Title }}{{ $s = $d.gcp }}{{ end -}}
+{{- $tick := (resources.Get "images/app/tick.svg").RelPermalink -}}
+{{- $logo := (resources.Get "images/meshery/icon-only/meshery-logo.svg").RelPermalink -}}
+<section class="ig-specs">
+  <div class="ig-specs__inner">
+    <div class="ig-specs__text" style="--ig-specs-logo: url('{{ $logo }}')">
+      <h2>{{ $s.title }}</h2>
+      <p>{{ $s.desc }}</p>
+      {{ partial "button.html" (dict "url" $s.url "text" "Learn More" "style" "primary" "class" "ig-btn") }}
+    </div>
+    <div class="ig-specs__card">
+      <ul class="plain ig-specs__list">
+        {{- range $d.features }}
+        <li><img src="{{ $tick }}" alt="" width="32" height="33" loading="lazy"><span>{{ . }}</span></li>
+        {{- end }}
+      </ul>
+    </div>
+  </div>
+</section>

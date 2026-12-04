@@ -1,0 +1,7 @@
+{{- /* /careers/programs (src/pages/careers/programs.js → Careers-Programs-grid + the FAQ). Content: content/careers/programs.md. */ -}}
+{{ define "main" }}
+<div class="careers-page careers-page--programs">
+  {{ partial "sections/careers/programs-grid.html" (dict "sub_section" false) }}
+  <div class="faq-page">{{ partial "sections/company/faq/faq.html" . }}</div>
+</div>
+{{ end }}

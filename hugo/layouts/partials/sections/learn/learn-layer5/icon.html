@@ -1,0 +1,12 @@
+{{- /* icon.html — the react-icons the Learn-Layer5 components use, as inline SVG (currentColor, decorative).
+     Context: the icon name. */ -}}
+{{- $icons := dict
+  "chevron-left" `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg>`
+  "chevron-back" `<svg viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48"><path d="M328 112L184 256l144 144"/></svg>`
+  "document" `<svg viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="32"><path d="M416 221.25V416a48 48 0 01-48 48H144a48 48 0 01-48-48V96a48 48 0 0148-48h98.75a32 32 0 0122.62 9.37l141.26 141.26a32 32 0 019.37 22.62z"/><path d="M256 56v120a32 32 0 0032 32h120M176 288h160M176 368h160" stroke-linecap="round"/></svg>`
+  "terminal" `<svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 3a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H2a2 2 0 01-2-2V3zm9.5 5.5h-3a.5.5 0 000 1h3a.5.5 0 000-1zm-6.354-.354a.5.5 0 10.708.708l2-2a.5.5 0 000-.708l-2-2a.5.5 0 10-.708.708L4.793 6.5 3.146 8.146z"/></svg>`
+  "dropdown" `<svg viewBox="0 0 512 512" fill="currentColor"><path d="M256 48C141.1 48 48 141.1 48 256s93.1 208 208 208 208-93.1 208-208S370.9 48 256 48zm107.4 173.4l-98.9 98.6c-2.4 2.4-5.5 3.5-8.6 3.5s-6.2-1.2-8.6-3.5l-98.9-98.6c-4.7-4.7-4.7-12.4 0-17.1 4.7-4.7 12.4-4.7 17.1 0L256 293.5l90.4-89.2c4.7-4.7 12.4-4.7 17.1 0 4.7 4.7 4.7 12.4-.1 17.1z"/></svg>`
+  "close" `<svg viewBox="0 0 512 512" fill="currentColor"><path d="M405 136.798L375.202 107 256 226.202 136.798 107 107 136.798 226.202 256 107 375.202 136.798 405 256 285.798 375.202 405 405 375.202 285.798 256z"/></svg>`
+  "cancel" `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></svg>`
+-}}
+<span class="l5-learn-icon l5-learn-icon--{{ . }}" aria-hidden="true">{{ index $icons . | safeHTML }}</span>

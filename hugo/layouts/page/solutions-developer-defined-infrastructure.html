@@ -1,0 +1,15 @@
+{{- /* /solutions/developer-defined-infrastructure/ — Gatsby src/pages/solutions/developer-defined-infrastructure → sections/Developer-Infrastructure
+       (SolutionHero, features rows, FeatureUseCards, Pricing/review-slider). Data: data/solutions/developer-defined-infrastructure.yaml;
+       shared partials in partials/sections/solutions/common/ (CSS: solutions.css); the review slider reuses
+       partials/sections/pricing/reviews.html (styles: [pricing], front matter reviews_title). */ -}}
+{{ define "main" }}
+{{- $d := index hugo.Data.solutions "developer-defined-infrastructure" -}}
+<div class="g-page sol-page sol-ddi">
+  {{ partial "sections/solutions/common/solution-hero.html" (dict "hero" $d.hero) }}
+  {{ partial "sections/solutions/common/feature-rows.html" (dict "rows" $d.features) }}
+  {{ partial "sections/solutions/common/feature-uses.html" (dict "uses" $d.uses) }}
+  <div class="pricing-page sol-reviews">
+    {{ partial "sections/pricing/reviews.html" . }}
+  </div>
+</div>
+{{ end }}

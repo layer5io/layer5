@@ -1,0 +1,36 @@
+{{- /* /community/open-source-program/ — port of src/sections/Community/Open-Source-Program (index.js, index.style.js,
+     signup-form.js). Text: data/community/open-source-program.yaml. The "Apply Today" form is the page content
+     ({{< common-form form="open-source-pricing" >}}), rendered in the right column. */ -}}
+{{ define "main" }}
+{{- $d := index site.Data.community "open-source-program" -}}
+<div class="cm-page cm-osp">
+  <div class="container cm-osp__container">
+    {{ partial "image.html" (dict "src" "images/community/open-source-program/background-dots-pattern.svg" "decorative" true "class" "cm-osp__dots") }}
+    <div class="row cm-osp__hero">
+      <div class="col cm-half">
+        <h1>{{ $d.hero.heading }}</h1>
+        <p>{{ $d.hero.body }}</p>
+      </div>
+      <div class="col cm-half cm-osp__logo">
+        {{ partial "image.html" (dict "src" $d.hero.image "dark" $d.hero.image_dark "alt" "Layer5 products") }}
+      </div>
+    </div>
+    <div class="cm-osp__signup">
+      <div class="row cm-osp__description">
+        <div class="col cm-osp__text">
+          <h2 class="cm-osp__h4 cm-osp__who">{{ $d.who.heading }}</h2>
+          <p class="cm-osp__strong">{{ $d.who.body }}</p>
+          <h2 class="cm-osp__h4 cm-osp__why">{{ $d.why.heading }}</h2>
+          {{- range $d.why.items }}<p><strong>{{ .title }}</strong><br>{{ .body }}</p>{{ end }}
+          <h2 class="cm-osp__h4 cm-osp__crit">{{ $d.criteria.heading }}</h2>
+          <p class="cm-osp__intro">{{ $d.criteria.intro }}</p>
+          <ul>{{ range $d.criteria.items }}<li>{{ . | safeHTML }}</li>{{ end }}</ul>
+          <h2 class="cm-osp__h4 cm-osp__terms">{{ $d.terms.heading }}</h2>
+          <ul>{{ range $d.terms.items }}<li>{{ . }}</li>{{ end }}</ul>
+        </div>
+        <div class="col cm-osp__form">{{ .Content }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+{{ end }}

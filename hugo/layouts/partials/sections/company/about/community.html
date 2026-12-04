@@ -1,0 +1,25 @@
+{{- /* "Community First" (Gatsby: sections/Company/About/index.js, second Container). */ -}}
+{{- $p := .page }}{{ $c := .d -}}
+<div class="container">
+  <div class="ab-row ab-row--center aboutus-title">
+    <div class="ab-col">
+      <div class="ab-row ab-row--center row-img-cont-1">
+        <div class="ab-col ab-col--half">
+          <figure class="head-images-meet">
+            {{ partial "image.html" (dict "page" $p "src" $c.image "alt" $c.alt "sizes" "365px") }}
+            <figcaption class="caption">{{ $c.caption }}</figcaption>
+          </figure>
+        </div>
+        <div class="ab-col ab-col--half">
+          <div class="about-text text-one">
+            <h2 class="about-h">{{ $c.heading }}</h2>
+            <p class="indent">{{ $c.lead }}</p>
+            <p class="section-title">{{ $c.subheading }}</p>
+            <p>{{ $c.body }}</p>
+            <a class="mute" href="{{ $c.link_url | relURL }}">{{ $c.link_text }}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

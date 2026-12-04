@@ -1,49 +1,67 @@
-{{- /* footer.html (P2-04): src/sections/General/Footer parity. Links, social icons and copy come from data/footer.yaml;
-       links render through partials/nav-link.html like the header. "Cookie Settings" reopens the consent banner
+{{- /* footer.html: src/sections/General/Footer parity (index.js + footer.style.js on master). The markup keeps
+       Gatsby's Row/Col nesting (footer-head, desc + sections + subscribe, footer-bottom) so the flex layout and
+       breakpoints in main.css line up with live. Links, social icons and copy come from data/footer.yaml and render
+       through partials/nav-link.html like the header. "Cookie Settings" reopens the consent banner
        (assets/js/cookie-consent.mjs, [data-cookie-settings]). The newsletter form is partials/newsletter.html. */ -}}
 {{- $f := hugo.Data.footer -}}
 {{- $origin := hugo.Data.nav.legacy_origin -}}
 {{- $page := . -}}
+{{- $repo := site.Params.repo | default "https://github.com/layer5io/layer5" -}}
 <footer class="site-footer" data-pagefind-ignore>
-  <div class="wrap">
-    <div class="footer-head">
-      <a href="{{ site.Home.RelPermalink }}" class="footer-logo-link" aria-label="Layer5 home"><img src="{{ "images/chrome/layer5-footer-logo.svg" | relURL }}" class="footer-logo" alt="Layer5" width="200" height="54" loading="lazy"></a>
-      <ul class="footer-social plain" aria-label="Layer5 elsewhere">
-        {{- range $f.social }}
-        <li><a href="{{ .path }}"{{ if not (hasPrefix .path "mailto:") }} target="_blank" rel="noopener noreferrer"{{ end }} aria-label="{{ .name }}"><img src="{{ printf "images/chrome/social/%s" .icon | relURL }}" alt="" width="32" height="32" loading="lazy"></a></li>
-        {{- end }}
-      </ul>
-    </div>
-
-    <div class="footer-grid">
-      <p class="footer-desc muted">{{ $f.description }}</p>
-      <nav class="footer-sections" aria-label="Footer">
-        {{- range $f.columns }}
-        <div>
-          <p class="footer-title">{{ partial "nav-link.html" (dict "item" . "origin" $origin "page" $page) }}</p>
-          <ul class="plain">
-            {{- range .items }}
-            <li>{{ partial "nav-link.html" (dict "item" . "origin" $origin "page" $page) }}</li>
-            {{- end }}
-          </ul>
-        </div>
-        {{- end }}
-      </nav>
-      <div class="footer-subscribe">
-        {{ partial "newsletter.html" (dict "page" . "copy" $f.newsletter) }}
+  <div class="container">
+    <div class="footer-row footer-head">
+      <div class="footer-head__logo">
+        <a href="{{ site.Home.RelPermalink }}" class="footer-logo-link" aria-label="Layer5 home"><img src="{{ "images/chrome/layer5-footer-logo.svg" | relURL }}" class="footer-logo" alt="Layer5" width="200" height="54"></a>
+      </div>
+      <div class="footer-head__social">
+        <ul class="footer-social plain" aria-label="Layer5 elsewhere">
+          {{- range $f.social }}
+          <li><a class="footer-social__{{ strings.TrimSuffix ".svg" .icon }}" href="{{ .path }}"{{ if not (hasPrefix .path "mailto:") }} target="_blank" rel="noopener noreferrer"{{ end }} aria-label="{{ .name }}" title="{{ .name }}"><img src="{{ printf "images/chrome/social/%s" .icon | relURL }}" alt="" width="32" height="30"></a></li>
+          {{- end }}
+        </ul>
       </div>
     </div>
 
-    <div class="footer-bottom">
-      <p>{{ now.Year }} {{ $f.copyright }}</p>
-      <ul class="plain footer-inline">
-        {{- with partial "edit-link.html" (dict "page" . "text" "Edit This Page" "class" "footer-edit") }}<li>{{ . }}</li>{{ end }}
-        {{- range $f.misc }}<li>{{ partial "nav-link.html" (dict "item" . "origin" $origin "page" $page) }}</li>{{ end }}
-      </ul>
-      <ul class="plain footer-inline">
-        {{- range $f.policies }}<li>{{ partial "nav-link.html" (dict "item" . "origin" $origin "page" $page) }}</li>{{ end }}
-        <li><button class="footer-link-button" type="button" data-cookie-settings>Cookie Settings</button></li>
-      </ul>
+    <div class="footer-row footer-row--wrap">
+      <div class="footer-col-desc">
+        <p class="footer-desc">{{ $f.description }}</p>
+      </div>
+      <div class="footer-col-sections">
+        <nav class="footer-row footer-nav" aria-label="Footer">
+          {{- range $i, $col := $f.columns }}
+          <div class="footer-sections {{ if modBool $i 2 }}odd-col{{ else }}even-col{{ end }}">
+            <p class="footer-title">{{ partial "nav-link.html" (dict "item" $col "origin" $origin "page" $page) }}</p>
+            <ul class="plain footer-links">
+              {{- range .items }}
+              <li>{{ partial "nav-link.html" (dict "item" . "origin" $origin "page" $page) }}</li>
+              {{- end }}
+            </ul>
+          </div>
+          {{- end }}
+        </nav>
+        <div class="footer-row footer-subscribe">
+          {{ partial "newsletter.html" (dict "page" . "copy" $f.newsletter) }}
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-row">
+      <div class="footer-bottom">
+        <p class="footer-copyright">{{ now.Year }} {{ $f.copyright }}</p>
+        <ul class="plain footer-inline">
+          {{- /* Live links every page to its source. Pages without a source file (taxonomy terms, generated lists)
+                 fall back to the Hugo layouts that render them. */}}
+          {{- $edit := partial "edit-link.html" (dict "page" . "text" "Edit This Page" "class" "footer-edit") -}}
+          <li>{{ with $edit }}{{ . }}{{ else }}<a class="footer-edit" href="{{ $repo }}/tree/master/hugo/layouts" target="_blank" rel="noopener noreferrer">Edit This Page</a>{{ end }}</li>
+          {{- range $f.misc -}}
+          <li>{{ if .status }}<a class="status-link" href="{{ .path }}" target="_blank" rel="noopener noreferrer">{{ .name }} <span class="pulse-icon" aria-hidden="true"></span><span class="sr-only"> (opens in a new tab)</span></a>{{ else }}{{ partial "nav-link.html" (dict "item" . "origin" $origin "page" $page) }}{{ end }}</li>
+          {{- end }}
+        </ul>
+        <ul class="plain footer-inline footer-policies">
+          {{- range $f.policies }}<li>{{ partial "nav-link.html" (dict "item" . "origin" $origin "page" $page) }}</li>{{ end -}}
+          <li><button class="footer-link-button" type="button" data-cookie-settings>Cookie Settings</button></li>
+        </ul>
+      </div>
     </div>
   </div>
 </footer>

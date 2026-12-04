@@ -1,0 +1,55 @@
+# /community/ (src/sections/Community/index.js). Rendered by layouts/page/community.html.
+hero:
+  title: The Layer5 Community
+  subtitle: New members are always welcome
+  image: images/community/bookmarks.webp
+intro:
+  heading: Warm, welcoming, and encouraging. Embrace developer-defined infrastructure and help empower every engineer with us.
+  body: We build projects to provide learning environments and cloud native infrastructure and application management tooling. Share in our collective accolades as you build lifelong relationships, and world-stage software. Our shared commitment to the open source spirit pushes Layer5 projects forward.
+  image: images/community/pictures/five.webp
+  image_alt: Community Member
+open_source:
+  heading: Open Source and Cloud Native
+  body: Layer5 projects are open source software. Anyone can download, use, work on, and share it with others. It's built on principles like collaboration, globalism, and innovation. Layer5 projects are distributed under the terms of Apache v2.
+members:
+  kicker: Jump in. The community is warm!
+  heading: Our Community Members
+  paragraphs:
+    - With active members from around the globe, the Layer5 community is a collection of diverse open source contributors, each of whom espouse our cultural values of inclusivity and paying it forward for others. We welcome individuals at all stages of their development and of all walks of life. Every member is encouraged to embrace these values and support one another in meaningfully and consistently advancing the community's open source initiatives.
+    - We believe that every contributor deserves a safe and friendly environment, enabling them to effectively compare different ideas and find the best solutions for advancement, while building the size, diversity, and strength of the community.
+  button: { text: See our community member profiles, url: /community/members/ }
+  # react-slick slider over Community-pictures/*.{jpg,jpeg,png}, sorted by file name. Phase 4 island: community-slider.
+  slides:
+    # Live order: the jpg/jpeg/png files in Gatsby's Community-pictures folder, sorted by file name (D, F, H).
+    - { src: images/community/pictures/istio-contributor-workshop.jpeg, alt: "Istio contributor workshop poster featuring Rigs Caballero and Lee Calcote at CCOSS" }
+    - { src: images/community/pictures/istio-up-and-running-signed.jpeg, alt: "Copy of Istio: Up and Running signed by Lee Calcote for a Layer5 community contributor" }
+    - { src: images/community/pictures/lee-calcote-and-zack-butcher.jpeg, alt: "Lee Calcote and Zack Butcher signing Istio: Up and Running for the Layer5 community" }
+recognition:
+  kicker: Your Achievements, Recognized
+  heading: Layer5 Recognition Program
+  paragraphs:
+    - The <strong>Layer5 Recognition Program</strong> is more than a badge. It's a testament to your skills, dedication, and impact in the cloud-native ecosystem. Every contribution – big or small – is a step toward earning a badge that tells your unique story.
+    - Showcase your journey, connect with peers, and let the world see the milestones you've achieved. Whether you're solving challenges, sharing knowledge, or coding solutions, there's a badge waiting for you.
+  button: { text: Explore Badges Now, url: "https://badges.layer5.io" }
+  badges:
+    - { src: images/community/badges/docker-captain.png, alt: Docker Captain Badge }
+    - { src: images/community/badges/cncf-ambassador.png, alt: CNCF Ambassador Badge }
+    - { src: images/community/badges/meshmate.png, alt: Meshmate Badge }
+meshmates:
+  kicker: An onboarding and mentoring program
+  heading: Layer5 MeshMates
+  paragraphs:
+    - The Layer5 community is growing at a tremendous rate. We value our connections and that is what makes us unique. Whether it is your first Layer5 meeting or your tenth contribution, we want to make sure that you are supported and equipped to take advantage of all of that the Layer5 community has to offer.
+    - In the Layer5 mentor program, we will match you up with a MeshMate to support and guide you along the way, by enabling you to identify your area of interests within the projects, directing you towards working groups to join, growing your Cloud Native knowledge, and establishing a network of relationships.
+  link: { text: Open Source Mentorship Program, url: /community/meshmates/ }
+newcomers:
+  heading: Newcomers Welcome!
+  subheading: Are you new to the community?
+  body: Begin your journey by <a href="https://slack.layer5.io">joining the community Slack</a>. Then, use the resources linked in our <a href="/community/newcomers/">Contributor's Journey Map </a> and engage in the community and projects.
+  button: { text: See All Newcomers Resources, url: /community/newcomers/ }
+quote:
+  quote: Wow, you all are incredibly helpful. I wish every open source community was as friendly as Layer5's.
+  person: Priyanshu Sharma
+  title: Community Member
+join:
+  image: images/community/pictures/community.webp

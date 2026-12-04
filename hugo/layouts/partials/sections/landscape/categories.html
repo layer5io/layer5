@@ -1,0 +1,20 @@
+{{- /* Categories tab (src/sections/Landscape/categories.js): five rows of linked names, tooltip = desc. */ -}}
+{{- $rows := slice
+  (dict "title" "Service Mesh" "items" .meshes "cls" "odd-row")
+  (dict "title" "Client Library" "items" .clients "cls" "even-row")
+  (dict "title" "API Gateway" "items" .gateways "cls" "odd-row")
+  (dict "title" "Service Proxy" "items" .proxies "cls" "even-row")
+  (dict "title" "Load Balancer" "items" (index . "load-balancer") "cls" "odd-row")
+-}}
+<div>
+  {{- range $rows }}
+  <div class="{{ .cls }}">
+    <h3 class="category-row-heading">{{ .title }}</h3>
+    <ul class="category">
+      {{- range .items }}{{ if .name -}}
+      <li><div class="tooltip"><a href="{{ .link }}" rel="nofollow"{{ with .desc }} title="{{ . }}"{{ end }}>{{ .name }}</a></div></li>
+      {{- end }}{{ end }}
+    </ul>
+  </div>
+  {{- end }}
+</div>

@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{- /* Gatsby src/pages/cloud-native-management/kanvas/collaborate/index.js → sections/Kanvas/Kanvas-collaborate.
+     Data: data/kanvas/collaborate.yaml. */ -}}
+<div class="cnm cnm-base cnm--kanvas-collaborate">
+  {{ partial "sections/kanvas/collaborate/KanvasCollaborateBanner.html" . }}
+  {{ partial "sections/kanvas/collaborate/CollaborationFeatureTeam.html" (index hugo.Data.kanvas "collaborate").team }}
+  {{ partial "sections/kanvas/collaborate/CollaborationFeatureWork.html" . }}
+  {{ partial "sections/cnm/review-slider.html" . }}
+</div>
+{{ end }}

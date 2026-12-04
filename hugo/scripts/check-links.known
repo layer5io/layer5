@@ -1,0 +1,10 @@
+# Internal link targets that are 404 on the live Gatsby site too (checked with curl -L on 2026-12-04).
+# They come from the source content; check-links reports them without failing. ONLY SHRINKS: fix the link in the
+# Gatsby/Hugo content, then delete the line.
+/community/members/anita-ihuman/
+/community/members/uzair-shaikh/
+/community/members/rudraksh-pareek/
+/community/members/saraj-krishna-singh/
+/community/members/yash-vilas-mahakal/
+/blog/open-source/open-source-maintenance-ai-contributors/   # a draft post (published: false)
+/company/news/layer5-joins-docker-extension-program-bringing-kubernetes-and-service-mesh-management-to-docker-with-meshery/

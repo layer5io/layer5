@@ -663,12 +663,12 @@ function convertSegment(text, ctx) {
           attrParts.push(`${a.key}="${a.value.replace(/"/g, '&quot;')}"`);
         }
         const rendered = `<${name}${attrParts.length ? ' ' + attrParts.join(' ') : ''}${tag.selfClosing ? ' />' : '>'}`;
-        out += rendered;
+        out += closeNonVoid(rendered, name, tag);
         i = tag.end;
         continue;
       }
 
-      out += text.slice(m.index, tag.end);
+      out += closeNonVoid(text.slice(m.index, tag.end), name, tag);
       i = tag.end;
       continue;
     }
@@ -900,6 +900,8 @@ export function convertBody(body, ctx) {
   t = stripExportConst(t, ctx);
   if (/^export\s/m.test(t)) ctx.warn('contains `export` statements (MDX exports are not supported in Hugo)');
   t = t.replace(/\{\/\*([\s\S]*?)\*\/\}/g, '<!--$1-->');
+  // JSX whitespace expressions (`text{" "}` from Prettier-wrapped MDX) are a plain space; Markdown would print them.
+  t = t.replace(/(^|[^=])\{\s*(["'])\s\2\s*\}/g, (_, pre) => { ctx.count('jsxSpaces'); return `${pre} `; });
   t = t.replace(/<!--[\s\S]*?-->/g, (s) => `\u0000${masked.push(s) - 1}\u0000`); // never scan inside comments
   ctx.masked = masked;
   t = convertSegment(t, ctx);
@@ -947,6 +949,14 @@ export function fmGet(fm, key) {
     return v;
   }
   return undefined;
+}
+// JSX lets any element self-close (`<iframe … />`), HTML does not: the parser treats `<iframe />` as an open tag and
+// swallows the rest of the page. Non-void HTML elements written self-closing get an explicit end tag.
+const HTML_VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+const SVG_OR_MATH = /^(path|circle|rect|line|polyline|polygon|ellipse|use|stop|g|svg|image|text|tspan|defs|symbol|mask|clippath|lineargradient|radialgradient|filter|fe[a-z]+|animate[a-z]*|set|mpath|pattern|marker|desc|title|metadata|foreignobject|switch|view|math|mi|mo|mn|ms|mtext|mspace)$/i;
+function closeNonVoid(html, name, tag) {
+  if (!tag.selfClosing || HTML_VOID.has(name.toLowerCase()) || SVG_OR_MATH.test(name)) return html;
+  return html.replace(/\s*\/>$/, `></${name}>`);
 }
 const isTrue = (v) => v === 'true' || v === 'True' || v === 'TRUE'; // js-yaml 3 (gray-matter) booleans
 const yamlStr = (s) => (/^[\w/.-]+$/.test(s) && !/^(true|false|null|yes|no|~|\d[\d.]*)$/i.test(s) ? s : JSON.stringify(s));
@@ -1011,6 +1021,8 @@ export function gatsbyRoute(collection, rel, fm) {
   const hasPage = ALWAYS_PAGES.has(collection) || (PUBLISHED_ONLY.has(collection) && published);
   if (!hasPage) return { url: null, reason: PUBLISHED_ONLY.has(collection) ? 'unpublished' : 'no-page', fields, derived, slug };
   if (!slug) return { url: null, reason: 'no-slug', fields, derived, slug };
+  // Blog category pages (/blog/category/<slug>/) are a Hugo taxonomy, which reads the plural `categories` key.
+  if (collection === 'blog' && get('category')) fields.categories = [get('category')];
   const pagePath = collection === 'integrations' ? `/cloud-native-management/meshery${slug}` : slug;
   if (collection === 'members' && isTrue(get('executive_bio'))) derived.push({ url: normUrl(`${slug}/bio`), kind: 'executive-bio' });
   return { url: normUrl(pagePath), fields, derived, slug };
@@ -1126,6 +1138,12 @@ export function convertFrontMatter(fm, slug, ctx, route) {
     if (/^slug\s*:/.test(line)) hasSlug = true;
     out.push(line);
   }
+  // content-learn courses carry the placeholder `title: "Course"`; Gatsby's <title> and headings use courseTitle.
+  if (route?.fields?.pageType === 'course') {
+    const courseTitle = fmGet(out.join('\n'), 'courseTitle');
+    const ti = out.findIndex((l) => /^title\s*:/.test(l));
+    if (courseTitle && ti >= 0) out[ti] = `title: ${JSON.stringify(courseTitle)}`;
+  }
   if (!hasSlug && slug) {
     out.push(`slug: ${slug}`);
     ctx.count('slugAdded');
@@ -1139,7 +1157,7 @@ export function convertFrontMatter(fm, slug, ctx, route) {
     if (route.url) out.push(`url: ${yamlStr(route.url)}`);
     else if (route.reason === 'unpublished') { if (fmGet(text, 'draft') === undefined) out.push('draft: true'); }
     else out.push('build:', '  render: never', '  publishResources: false');
-    for (const [k, v] of Object.entries(route.fields || {})) if (fmGet(text, k) === undefined) out.push(`${k}: ${yamlStr(v)}`);
+    for (const [k, v] of Object.entries(route.fields || {})) if (fmGet(text, k) === undefined) out.push(`${k}: ${Array.isArray(v) ? `[${v.map((x) => JSON.stringify(x)).join(', ')}]` : yamlStr(v)}`);
   }
   return out.join('\n');
 }
@@ -1416,6 +1434,8 @@ function generatedPage(fmLines, { slug, file, collection }) {
   return convertFile(`---\n${fmLines.join('\n')}\n---\n`, { slug, file, collection }).output;
 }
 
+export const SOURCE_CODE_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
+
 export function migrate({ src, dest, dryRun = false, exclude = [], only, execFileFn = execFileSync, collection: collectionName, report: sharedReport, written: sharedWritten, writtenAssets: sharedWrittenAssets, writtenTargets: sharedWrittenTargets, bundledOwners: sharedBundledOwners, urls: sharedUrls, sourceSha }) {
   const excludeList = Array.isArray(exclude) ? exclude : String(exclude).split(',');
   const excludeSet = new Set(
@@ -1543,6 +1563,12 @@ export function migrate({ src, dest, dryRun = false, exclude = [], only, execFil
     const isDoc = ext === '.mdx' || ext === '.md';
     if (isDoc) {
       docFiles.push(file);
+      continue;
+    }
+    // React/styled-components source next to an MDX file (Blog.style.js, tableData.js, …) is code the converted page
+    // no longer uses; copying it would publish it as a page resource.
+    if (SOURCE_CODE_EXT.has(ext.toLowerCase())) {
+      report.sourceFilesSkipped = (report.sourceFilesSkipped || 0) + 1;
       continue;
     }
 

@@ -1,0 +1,29 @@
+{{- /* sections/members/profile-card.html — one directory card (src/components/Profile-card).
+     Context: (dict "page" <member> "flags" <flags.html result> "hidden" <bool>). The MeshMate badge links to /community/meshmates;
+     it sits next to the card link (not inside it) because links cannot nest. */ -}}
+{{- $p := .page }}{{ $f := .flags -}}
+{{- $name := $p.Params.name | default $p.Title -}}
+{{- $mm := "" -}}
+{{- if $f.meshmate }}{{ $mm = "meshmate/meshmate-icon.svg" }}{{ end -}}
+{{- /* Hard-coded in Profile-card/index.js: MeshMates of the year. */ -}}
+{{- if eq $name "Nikhil Ladha" }}{{ $mm = "meshmate-of-the-year/meshmate-of-the-year-2020.svg" }}{{ end -}}
+{{- if eq $name "Aditya Chatterjee" }}{{ $mm = "meshmate-of-the-year/meshmate-of-the-year-2021.svg" }}{{ end -}}
+<li class="member-card{{ if eq $f.status "inactive" }} member-card--inactive{{ else if ne $f.status "active" }} member-card--other{{ end }}" data-filter-item data-filter-status="{{ $f.status }}" data-filter-tags="{{ delimit $f.tags " " }}"{{ if .hidden }} hidden{{ end }}>
+  <a class="member-card__link" href="{{ $p.RelPermalink }}">
+    <span class="member-card__photo">
+      {{- with $p.Params.image_path }}{{ $r := partial "image-resolve.html" (dict "page" $p "src" .) }}
+        {{- with $r.res }}
+          {{- if and (in (slice "jpeg" "png" "webp") .MediaType.SubType) .Width }}{{ $i := .Process "resize 280x webp q80" }}
+        <img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="{{ $name }}" loading="lazy" decoding="async">
+          {{- else }}
+        <img src="{{ .RelPermalink }}" alt="{{ $name }}" loading="lazy" decoding="async">
+          {{- end }}
+        {{- end }}
+      {{- end }}
+    </span>
+    <span class="member-card__name">{{ $name }}</span>
+  </a>
+  {{- with $mm }}
+  <a class="member-card__meshmate" href="{{ "/community/meshmates" | relURL }}"><img src="{{ partial "sections/members/asset.html" . }}" alt="MeshMate" width="28" height="28"></a>
+  {{- end }}
+</li>

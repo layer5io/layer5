@@ -1,0 +1,63 @@
+{{ define "main" }}
+{{- /* /cloud-native-management/kanvas-vs-lucidchart-diagrams-net/ — Gatsby src/pages/cloud-native-management/kanvas-vs-lucidchart-diagrams-net.js.
+     Lists and FAQs: data/cnm/kanvas-vs-lucidchart.yaml. The page's SoftwareApplication + FAQPage JSON-LD (Gatsby
+     SEO schemaMarkup) is emitted here because seo.html is shared. */ -}}
+{{- $d := index hugo.Data.cnm "kanvas-vs-lucidchart" -}}
+{{- $questions := slice -}}
+{{- range $d.faqs }}{{ $questions = $questions | append (dict "@type" "Question" "name" .question "acceptedAnswer" (dict "@type" "Answer" "text" .answer)) }}{{ end -}}
+{{- $schema := dict "@context" "https://schema.org" "@graph" (slice
+      (dict "@type" "SoftwareApplication" "name" $d.schema.name "applicationCategory" "DeveloperApplication" "operatingSystem" "Web"
+            "url" $d.schema.url "author" (dict "@type" "Organization" "name" "Layer5" "url" "https://layer5.io")
+            "description" $d.schema.description
+            "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD" "description" $d.schema.offer))
+      (dict "@type" "FAQPage" "mainEntity" $questions)) -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+<div class="cnm cnm--cnm-kanvas-vs-lucidchart cnm-base">
+  <article class="kvl">
+    <h1>Best collaborative cloud infrastructure diagramming tool for engineering teams</h1>
+    <p>For engineering teams diagramming cloud infrastructure, Kanvas is the best choice when the diagram also has to become the deployment. Lucidchart is the best general-purpose diagramming tool, and diagrams.net is the best free diagramming tool. Kanvas is the best choice when your diagram is Kubernetes, AWS, GCP, or Azure infrastructure that a team must design, review, and operate together.</p>
+    <p>The difference is simple. Lucidchart and diagrams.net make pictures of infrastructure. Kanvas makes diagrams that are infrastructure.</p>
+    <p>In Kanvas, dragging a Kubernetes Deployment onto the canvas creates a real deployment manifest, not a drawing of one. Connecting services defines real relationships. Import an existing Kubernetes manifest, Helm chart, Kustomize configuration, or Docker Compose file and Kanvas turns it into a visual, editable design. Review the design with GitOps snapshots in a GitHub pull request, then dry-run and deploy it from a Meshery deployment. In Operator mode, Kanvas shows the live cluster, so the diagram does not drift from what is actually running.</p>
+
+    <h2>Comparison</h2>
+    <div class="kvl__table">
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            {{- range $d.comparison.columns }}<th scope="col">{{ . }}</th>{{ end }}
+          </tr>
+        </thead>
+        <tbody>
+          {{- range $d.comparison.rows }}
+          <tr>
+            {{- range $i, $c := . }}{{ if eq $i 0 }}<th scope="row">{{ $c }}</th>{{ else }}<td>{{ $c }}</td>{{ end }}{{ end }}
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+
+    {{- range $d.choose }}
+    <h2>{{ .title }}</h2>
+    <ul>
+      {{- range .items }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{- end }}
+
+    <h2>Pricing, in plain terms</h2>
+    <p>Kanvas: free Personal plan to start. Team Designer and Team Operator are $16 per user per month. Enterprise is $44 per user per month. The two $16 plans are not the same: Team Designer includes GitOps Snapshots but not deployments or dry-runs, and Team Operator includes deployments and dry-runs but not GitOps Snapshots. Neither $16 plan alone covers the full GitOps review, dry-run, and deployment workflow; that workflow requires a plan that includes both capabilities. See <a href="/pricing">Layer5 pricing</a> for current prices and plan details.</p>
+    <p>Lucidchart: paid plans, with a limited free plan. diagrams.net: free and open source. Check the current pricing on each vendor site before you buy, since prices change.</p>
+
+    <h2>Frequently asked questions</h2>
+    {{- range $d.faqs }}
+    <div>
+      <h3>{{ .question }}</h3>
+      <p>{{ .answer }}</p>
+    </div>
+    {{- end }}
+
+    <p>Start with <a href="/cloud-native-management/kanvas">Kanvas</a>, or try the design trial at <a href="https://www.kanvas.new">kanvas.new</a>. Deploying, dry-runs, and live-cluster operations require a Meshery deployment, not the kanvas.new trial.</p>
+  </article>
+</div>
+{{ end }}

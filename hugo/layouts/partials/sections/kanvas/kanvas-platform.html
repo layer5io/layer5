@@ -1,0 +1,23 @@
+{{- /* Gatsby src/sections/Kanvas/kanvas-platform.js (Platform): "Choose Your Deployment Model".
+     Desktop: the two slanted blocks; ≤768px: the Features-carousel (first slide static). Data: data/kanvas/platform.yaml. */ -}}
+{{- $items := hugo.Data.kanvas.platform -}}
+<section class="kanvas-platform" aria-labelledby="kanvas-platform-title">
+  <h2 class="kanvas-platform__heading" id="kanvas-platform-title">Choose Your Deployment Model</h2>
+  <p class="kanvas-platform__caption">Get Kanvas where you need it.</p>
+  <div class="kanvas-platform__mobile">
+    {{- $slides := slice }}
+    {{- range $items }}{{ $slides = $slides | append (dict "title" .carousel_title "description" .description "image" .image "alt" .alt "url" (.carousel_url | default .url)) }}{{ end }}
+    {{ partial "sections/kanvas/features-carousel.html" (dict "heading" "" "features" $slides) }}
+  </div>
+  <div class="kanvas-platform__blocks">
+    {{- range $i, $p := $items }}
+    <div class="kanvas-platform__block kanvas-platform__block--{{ cond (eq $i 0) "left" "right" }}">
+      <a class="kanvas-platform__item" href="{{ $p.url }}" target="_blank" rel="noopener noreferrer">
+        <h3>{{ $p.title }}</h3>
+        {{ partial "image.html" (dict "src" $p.image "alt" $p.alt) }}
+        <p>{{ $p.description }}</p>
+      </a>
+    </div>
+    {{- end }}
+  </div>
+</section>

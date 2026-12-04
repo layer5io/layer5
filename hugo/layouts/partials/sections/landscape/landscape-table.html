@@ -1,0 +1,51 @@
+{{- /* Landscape-Table (src/components/Landscape-Table): react-table with sortable headers and a global search row.
+       Context: dict "id" "columns" (slice of dict header/key) "rows" "placeholder".
+       Cells: name → link (+ desc tooltip), tool → link, "Yes"/"Full" → passing mark, "No"/"None" → failing mark,
+       "?" → help icon, "Project shutdown" → tmp_link. Sorting/search: assets/js/sections/landscape.js. */ -}}
+{{- $cols := .columns -}}
+{{- $passing := partial "image.html" (dict "src" "landscape/passing.svg" "alt" "Passing Mark" "class" "Mark") -}}
+{{- $failing := partial "image.html" (dict "src" "landscape/failing.svg" "alt" "Failing Mark" "class" "Mark") -}}
+<div class="TableWrapper">
+  <table data-landscape-table>
+    <thead>
+      <tr>
+        {{- range $cols }}
+        <th scope="col" aria-sort="none"><button type="button" class="landscape-sort" data-sort>{{ .header }}<span class="landscape-sort__icon" aria-hidden="true"></span></button></th>
+        {{- end }}
+      </tr>
+      <tr>
+        <th colspan="{{ len $cols }}" class="landscape-search">
+          <label>Search: <input type="search" placeholder="{{ .placeholder }}" data-landscape-search></label>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $row := .rows }}
+      <tr>
+        {{- range $cols }}
+        {{- $v := index $row .key }}
+        {{- $s := "" }}{{ with $v }}{{ $s = printf "%v" . }}{{ end }}
+        <td>
+          {{- if eq .key "name" -}}
+            <a href="{{ $row.link }}" rel="nofollow"{{ with $row.desc }} title="{{ . }}"{{ end }}>{{ $s }}</a>
+          {{- else if eq .key "tool" -}}
+            <a href="{{ $row.link }}" rel="nofollow">{{ $s }}</a>
+          {{- else if eq $s "Project shutdown" -}}
+            <a href="{{ $row.tmp_link }}" rel="nofollow">{{ $s }}</a>
+          {{- else if in (slice "Yes" "Full") $s -}}
+            {{ $passing }}
+          {{- else if in (slice "No" "None") $s -}}
+            {{ $failing }}
+          {{- else if eq $s "?" -}}
+            <svg class="Mark Mark--unknown" viewBox="0 0 512 512" role="img" aria-label="Unknown"><path fill="currentColor" d="M256 48C141.2 48 48 141.2 48 256s93.2 208 208 208 208-93.2 208-208S370.8 48 256 48zm21 333h-42v-42h42v42zm-.2-63h-41.6c0-67 62.4-62.2 62.4-103.8 0-22.9-18.7-41.7-41.6-41.7S214.4 192 214.4 214h-41.6c0-46 37.2-83 83.2-83s83.2 37.1 83.2 83.1c0 52-62.4 57.9-62.4 103.9z"/></svg>
+          {{- else -}}
+            {{ $s }}
+          {{- end -}}
+        </td>
+        {{- end }}
+      </tr>
+      {{- end }}
+      <tr class="landscape-empty" hidden><td colspan="{{ len $cols }}">No results found</td></tr>
+    </tbody>
+  </table>
+</div>

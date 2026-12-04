@@ -1,0 +1,11 @@
+{{- /* Learning paths (content/learn/learning-paths, converted from content-learn). One list template for the three
+     branch levels, dispatched on the pageType route field the converter writes (gatsby-node.js createPages):
+       (none)    /learn/learning-paths/            src/pages/learn/learning-paths.js -> sections/Learn-Layer5
+       learnpath /learn/learning-paths/<path>/     src/templates/courses-list.js     -> sections/Learn-Layer5/Courses-List
+       course    /learn/learning-paths/<p>/<c>/    src/templates/course-overview.js  -> sections/Learn-Layer5/Course-Overview */ -}}
+{{ define "main" }}
+{{- $pt := .Params.pageType -}}
+{{- if eq $pt "learnpath" }}{{ partial "sections/learn/learn-layer5/courses-list.html" . }}
+{{- else if eq $pt "course" }}{{ partial "sections/learn/learn-layer5/course-overview.html" . }}
+{{- else }}{{ partial "sections/learn/learn-layer5/index.html" . }}{{ end -}}
+{{ end }}

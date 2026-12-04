@@ -1,0 +1,21 @@
+{{- /* sections/integrations/hexagon.html — one honeycomb cell (IntegrationsGrid.js renderItem + Honeycomb Hexagon).
+     Light theme: integrationIcon. Dark theme: darkModeIntegrationIcon, only for slugs in data/integrations/dark-logos.yaml.
+     status InProgress renders a non-link cell, as Gatsby does. */ -}}
+{{- $slug := path.Base (strings.TrimSuffix "/" .RelPermalink) -}}
+{{- $light := partial "sections/integrations/icon.html" (dict "page" . "src" .Params.integrationIcon) -}}
+{{- $dark := "" -}}
+{{- if in site.Data.integrations.dark_logos $slug }}{{ $dark = partial "sections/integrations/icon.html" (dict "page" . "src" .Params.darkModeIntegrationIcon) }}{{ end -}}
+{{- $inactive := eq (printf "%v" .Params.status) "InProgress" -}}
+<li data-ig-item data-ig-category="{{ .Params.category }}" data-ig-title="{{ lower .Title }}">
+  {{- if $inactive }}<div class="ig-hex ig-hex--inactive">{{ else }}<a class="ig-hex" href="{{ .RelPermalink }}">{{ end }}
+    <span class="ig-hex__inner">
+      {{- if and $dark (ne $dark $light) }}
+      <img class="ig-hex__icon ig-theme--light" src="{{ $light }}" alt="{{ .Title }}" width="70" height="70" loading="lazy">
+      <img class="ig-hex__icon ig-theme--dark" src="{{ $dark }}" alt="{{ .Title }}" width="70" height="70" loading="lazy">
+      {{- else }}
+      <img class="ig-hex__icon" src="{{ $light }}" alt="{{ .Title }}" width="70" height="70" loading="lazy">
+      {{- end }}
+      <span class="ig-hex__title" aria-hidden="true">{{ .Title }}</span>
+    </span>
+  {{- if $inactive }}</div>{{ else }}</a>{{ end }}
+</li>

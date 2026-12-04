@@ -1,0 +1,53 @@
+{{- /* /newcomers/ — static port of src/sections/Community/Web-based-from (index.js, webform.style.js) and
+     components/SlackLinkNotif. Renders the first step of the five-step member form as on first load; the step flow and
+     submission to /api/marketing/forms/newcomers are Phase 4 (P4-02, data-island="community-member-form"). */ -}}
+{{ define "main" }}
+<div class="cm-page cm-webform">
+  <div class="cm-slack-notif">
+    <p><span class="cm-slack-notif__mark" aria-hidden="true">!</span> If you have not already joined us in Slack, jump in!
+      {{ partial "button.html" (dict "url" "https://slack.layer5.io/" "text" "Join Now" "style" "default") }}</p>
+  </div>
+  <div data-island="community-member-form">
+    <ol class="cm-timeline" aria-label="Form progress: step 1 of 5">
+      <li class="is-active"><span class="cm-timeline__status"></span><span class="sr-only">Step 1, current</span></li>
+      <li><span class="cm-timeline__status"></span><span class="sr-only">Step 2</span></li>
+      <li><span class="cm-timeline__status"></span><span class="sr-only">Step 3</span></li>
+      <li><span class="cm-timeline__status"></span><span class="sr-only">Step 4</span></li>
+      <li><span class="cm-timeline__status"></span><span class="sr-only">Step 5</span></li>
+    </ol>
+    <div class="container">
+      <h1 class="cm-webform__title">New Community Member</h1>
+      <p class="cm-webform__para">Hi! Welcome to the Layer5 community. As you get oriented with the community and its projects, will you consider filling in this form? It helps us get familiarized with you and you with the ongoing projects and community. There is much to learn around the technologies at-hand. We'll look to get you acclimated and engaged around your areas of interest and passion.</p>
+      <form class="cm-webform__form" method="post" data-step="1">
+        <label for="firstname" class="form-name">First Name <span class="required-sign" aria-hidden="true">*</span></label>
+        <input type="text" class="text-field" id="firstname" name="firstname" maxlength="32" pattern="[A-Za-z\s]{1,32}" required autocomplete="given-name">
+        <label for="lastname" class="form-name">Last Name <span class="required-sign" aria-hidden="true">*</span></label>
+        <input type="text" class="text-field" id="lastname" name="lastname" maxlength="32" pattern="[A-Za-z\s]{1,32}" required autocomplete="family-name">
+        <label for="email" class="form-name">Email Address <span class="required-sign" aria-hidden="true">*</span></label>
+        <input type="email" class="text-field" id="email" name="email" required autocomplete="email">
+        <label for="occupation" class="form-name">Occupation / Title</label>
+        <input type="text" class="text-field" id="occupation" name="occupation" autocomplete="organization-title">
+        <label for="org" class="form-name">Organization / Company / School</label>
+        <input type="text" class="text-field" id="org" name="org" autocomplete="organization">
+        <label for="github" class="form-name">GitHub</label>
+        <input type="url" placeholder="https://github.com/" class="text-field" id="github" name="github" pattern="http(s?)(:\/\/)((www.)?)github.com(\/)([a-zA-z0-9\-_]+)">
+        <label for="twitter" class="form-name">Twitter</label>
+        <input type="url" placeholder="https://twitter.com/" class="text-field" id="twitter" name="twitter" pattern="http(s?)(:\/\/)((www.)?)(twitter|x).com(\/)([a-zA-z0-9\-_]+)">
+        <label for="linkedin" class="form-name">Linkedin</label>
+        <input type="url" placeholder="https://www.linkedin.com/" class="text-field" id="linkedin" name="linkedin">
+        <fieldset class="cm-webform__group">
+          <legend class="form-name">T-shirt size</legend>
+          {{- range slice "XS" "S" "M" "L" "XL" "XXL" }}
+          <label><input type="radio" name="tshirtSize" value="{{ . }}">{{ . }}</label><br>
+          {{- end }}
+        </fieldset>
+        <label for="picture" class="form-name">Picture</label>
+        <input type="url" class="text-field" id="picture" name="picture" aria-describedby="picture-help">
+        {{- partial "marketing-honeypot.html" "member-form" }}
+        <p class="cm-webform__para cm-webform__label" id="picture-help">Please provide a link to your profile photo. Profile photos are used for <a href="{{ "community/members/" | relURL }}">community member profiles</a> of longstanding community members.</p>
+        {{ partial "button.html" (dict "text" "Next Step" "type" "submit" "style" "default" "class" "cm-webform__next") }}
+      </form>
+    </div>
+  </div>
+</div>
+{{ end }}

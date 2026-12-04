@@ -1,0 +1,14 @@
+{{- /* /learn/service-mesh-books/<slug>/ (src/templates/book-single.js -> src/sections/Learn/Book-single, then the
+     Docker Extension CTA). */ -}}
+{{ define "main" }}
+<div class="l5-learn l5-book-single">
+  <div class="l5-book-single__back">
+    <a href="{{ "/learn/service-mesh-books/" | relURL }}">{{ partial "sections/learn/collections/icon.html" "drop-left" }}<span>All Books</span></a>
+  </div>
+  <header class="l5-learn-header"><h1>{{ .Title }}</h1></header>
+  <div class="l5-book-single__wrap">
+    <div class="l5-container"><div class="l5-book-single__body prose">{{ .Content }}</div></div>
+  </div>
+  {{ partial "sections/learn/collections/docker-extension-cta.html" . }}
+</div>
+{{ end }}

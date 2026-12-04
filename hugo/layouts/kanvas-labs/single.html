@@ -1,0 +1,15 @@
+{{- /* /learn/kanvas-labs/<slug>/ (src/templates/lab-single.js -> src/sections/Learn/Lab-single). */ -}}
+{{ define "main" }}
+<div class="l5-learn l5-lab-single">
+  <div class="l5-lab-single__back">
+    <a href="{{ "/learn/kanvas-labs/" | relURL }}">{{ partial "sections/learn/collections/icon.html" "drop-left" }}<span> All Labs</span></a>
+  </div>
+  <header class="l5-learn-header"><h1>{{ .Title }}</h1></header>
+  <div class="l5-lab-single__content">{{ .Content }}</div>
+  <div class="l5-labs__community">
+    <h2>Use Cloud Native Patterns</h2>
+    <p>Service mesh patterns help you get the most out of any service mesh. Each pattern can be used as a template and is customizable.</p>
+    {{ partial "button.html" (dict "url" "https://service-mesh-patterns.github.io/service-mesh-patterns/" "text" "Visit Service Mesh Patterns website" "style" "primary") }}
+  </div>
+</div>
+{{ end }}

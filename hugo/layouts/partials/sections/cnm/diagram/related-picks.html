@@ -1,0 +1,14 @@
+{{- /* Gatsby src/components/RelatedPicks: "Other Supported Platforms" cards, minus the current platform. */ -}}
+<div class="rp">
+  <h2>Other Supported Platforms</h2>
+  <div class="rp__wrapper">
+    {{- range hugo.Data.cnm.diagrams.related }}
+    {{- if ne .key $.key }}
+    <a class="rp__card" href="{{ .url }}">
+      {{ partial "image.html" (dict "src" .image "dark" .dark "alt" (printf "%s architecture diagram" (upper .key))) }}
+      <h3 class="rp__title">{{ .title }}</h3>
+    </a>
+    {{- end }}
+    {{- end }}
+  </div>
+</div>

@@ -1,0 +1,21 @@
+{{- /* /community/adventures-of-five-and-friends/ — port of src/sections/Community/Adventures-of-Five/index.js: title band,
+     volume cards (components/AdventuresVol, styled by handbook.css .hb-card) and the subscribe band (sections/subscribe).
+     Text: data/community/adventures.yaml. */ -}}
+{{ define "main" }}
+{{- $d := site.Data.community.adventures -}}
+<div class="hb-page hb-home cm-adventures">
+  <header class="hb-band cm-adventures__band"><h1>{{ .Title }}</h1></header>
+  <div class="hb-home__subtitle"><h2>{{ $d.subtitle }}</h2></div>
+  <div class="hb-home__cards">
+    {{- range $d.volumes }}
+    {{- $body := partial "sections/community/adventure-card.html" . }}
+    {{- if .url }}
+    <a class="hb-card" href="{{ .url | relURL }}" target="_blank" rel="noreferrer">{{ $body }}</a>
+    {{- else }}
+    <div class="hb-card hb-card--static">{{ $body }}</div>
+    {{- end }}
+    {{- end }}
+  </div>
+  {{ partial "sections/community/subscribe.html" (dict "msg" $d.subscribe) }}
+</div>
+{{ end }}

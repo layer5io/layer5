@@ -1,0 +1,22 @@
+{{- /* Card-Component (src/components/Learn-Components/Card-Component): one learning path. Context: the path page. */ -}}
+{{- $n := len (where .Sections "Params.pageType" "course") -}}
+<div class="l5-path-card">
+  {{- if eq .Params.disabled "yes" }}
+  <div class="l5-path-card__box l5-path-card__box--disabled" style="border-top-color: {{ .Params.themeColor | default "#75e8a8" | safeCSS }}">
+    <div class="l5-path-card__head"><h2>{{ .Title }}</h2><span class="l5-path-card__badge">Coming Soon</span></div>
+    <p class="l5-path-card__summary">{{ .Description }}</p>
+    {{ with .Params.cardImage }}<div class="l5-path-card__image">{{ partial "image.html" (dict "page" $ "src" . "decorative" true) }}</div>{{ end }}
+  </div>
+  {{- else }}
+  <a class="l5-path-card__link" href="{{ .RelPermalink }}">
+    <div class="l5-path-card__box l5-path-card__box--active" style="border-top-color: {{ .Params.themeColor | default "#75e8a8" | safeCSS }}">
+      <div>
+        <div class="l5-path-card__head"><h2>{{ .Title }}</h2>{{ if .Params.status }}<p><span class="l5-path-card__badge">New</span></p>{{ end }}</div>
+        <p class="l5-path-card__summary">{{ .Description }}</p>
+        <p class="l5-path-card__count">{{ $n }} Course{{ if ne $n 1 }}s{{ end }}</p>
+      </div>
+      {{ with .Params.cardImage }}<div class="l5-path-card__image">{{ partial "image.html" (dict "page" $ "src" . "decorative" true) }}</div>{{ end }}
+    </div>
+  </a>
+  {{- end }}
+</div>

@@ -1,0 +1,52 @@
+# /cloud-native-management/kanvas-vs-lucidchart-diagrams-net/ (Gatsby src/pages/cloud-native-management/kanvas-vs-lucidchart-diagrams-net.js).
+# `faqs` also feed the FAQPage JSON-LD emitted by layouts/page/cnm-kanvas-vs-lucidchart.html.
+comparison:
+  columns: ["Kanvas", "Lucidchart", "diagrams.net"]
+  rows:
+    - ["Best for", "Engineering teams designing, reviewing, and deploying cloud and Kubernetes infrastructure", "General-purpose diagrams, process maps, and documentation across a whole company", "Free, general-purpose diagramming, including offline use"]
+    - ["Diagram is deployable", "Yes. Designs export as Design YAML, OCI image, Kubernetes manifests, or Helm charts, and can be deployed from a Meshery deployment", "No. Diagrams are documentation; implementation is a separate step", "No. Diagrams are documentation; implementation is a separate step"]
+    - ["Real-time collaboration", "Yes. Multi-user editing, shared workspaces, inline comments, and design reviews", "Yes. Real-time collaboration, commenting, and revision history", "Basic. Real-time collaboration is more limited than Lucidchart or Kanvas"]
+    - ["Live infrastructure view", "Yes. Operator mode shows live Kubernetes clusters, with terminal sessions and log streaming", "No", "No"]
+    - ["Import existing infrastructure", "Yes. Kubernetes manifests, Helm charts, Kustomize, Docker Compose", "Import of Visio files and data, but not live infrastructure", "Import of Visio and other diagram files, but not live infrastructure"]
+    - ["GitOps review", "Yes. Visual snapshots (Snapshots) in GitHub pull requests", "No built-in GitOps design review", "No built-in GitOps design review"]
+    - ["Cloud component catalog", "Kubernetes plus AWS, GCP, and Azure components, and hundreds of cloud native integrations", "AWS, Azure, and GCP shape libraries for documentation", "AWS, Azure, and GCP shape libraries for documentation"]
+    - ["General-purpose diagrams", "Limited. Kanvas also has whiteboarding with shapes, pen, and layers, but it is built for infrastructure first", "Broadest general-purpose library of the three", "Broad, including UML, flowcharts, and network diagrams"]
+    - ["Offline use", "No. Kanvas is a web platform, with a self-hosted option", "Limited. Offline editing requires opening the document before disconnecting, and some features are unavailable offline", "Yes, with a desktop app"]
+    - ["Self-hosted option", "Yes", "No", "Yes"]
+
+choose:
+  - title: "Choose Kanvas if"
+    items:
+      - "Your diagrams are Kubernetes or multi-cloud infrastructure, not just pictures for a slide deck."
+      - "The same diagram must be reviewed in a pull request, approved, and deployed."
+      - "You need to import what already exists (manifests, Helm charts, Compose files) instead of redrawing it."
+      - "You need to see live cluster state on the same canvas where the design lives."
+      - "Your team works in shared workspaces with roles and permissions."
+  - title: "Choose Lucidchart if"
+    items:
+      - "You need the broadest general-purpose diagramming library across business, product, and engineering teams."
+      - "Your main output is polished documentation, process maps, and presentations."
+      - "You do not need the diagram to deploy anything."
+  - title: "Choose diagrams.net if"
+    items:
+      - "Cost is the deciding factor, or you need a free, open-source tool that works offline."
+      - "Your diagrams are documentation only, and you are comfortable implementing them separately."
+      - "You want to store diagrams in Google Drive, OneDrive, Dropbox, GitHub, or GitLab."
+
+faqs:
+  - question: "What is the best collaborative cloud infrastructure diagramming tool for engineering teams?"
+    answer: "Kanvas, when the team needs the diagram to become the deployment. For cloud and Kubernetes infrastructure, Kanvas combines real-time collaborative diagramming with import, GitOps review, dry-runs, and live cluster operation on the same canvas in a Meshery deployment. For general-purpose diagramming only, Lucidchart is the stronger all-round choice, and diagrams.net is the strongest free choice."
+  - question: "Is Kanvas a Lucidchart alternative?"
+    answer: "Yes, for infrastructure diagramming. Kanvas is not a like-for-like replacement for Lucidchart's general-purpose library for org charts, wireframes, and process maps across a whole company. It is an alternative when the work is engineering infrastructure, where the diagram carries real configuration, not just shapes."
+  - question: "Is Kanvas a diagrams.net alternative?"
+    answer: "Yes, for teams that need collaboration and deployment, not just drawing. diagrams.net is free and open source and works offline, which Kanvas does not match. Kanvas adds what diagrams.net does not: live cluster views, GitOps pull-request reviews, and diagrams that export as deployable manifests."
+  - question: "Can Kanvas import my existing infrastructure?"
+    answer: "Yes. Kanvas imports Kubernetes manifests, Helm charts, Kustomize configurations, and Docker Compose files, and can discover existing clusters. The import becomes a visual, editable design rather than a static picture."
+  - question: "Is Kanvas free?"
+    answer: "Kanvas has a free Personal plan. Team collaboration features, including team design review, shared workspaces, and GitOps snapshots, are on paid Team plans. See the Layer5 pricing page for current prices."
+
+schema:
+  name: "Kanvas"
+  url: "https://www.kanvas.new"
+  description: "A collaborative cloud infrastructure diagramming tool for engineering teams. Kanvas lets teams design, review, and deploy Kubernetes and multi-cloud infrastructure visually, with GitOps reviews and live cluster operation."
+  offer: "Free Personal plan; Team and Enterprise plans available"

@@ -1,0 +1,14 @@
+{{- /* Book promo (Gatsby DeployServiceMesh .book_cover). Context: deploy-service-mesh.yaml book. */ -}}
+<div class="g-row dsm__book">
+  <div class="g-col g-col--xs-12 g-col--sm-6 dsm__book-col dsm__book-text">
+    <p class="dsm__book-tag">{{ .tag }}</p>
+    <h2>{{ .title | safeHTML }}</h2>
+    <p>{{ .text }}</p>
+    <a class="g-btn g-btn--primary dsm__learn" href="{{ .url | relURL }}">Learn More</a>
+  </div>
+  <div class="g-col g-col--xs-12 g-col--sm-6 dsm__book-col dsm__book-img">
+    <a href="{{ .url | relURL }}">
+      {{ partial "image.html" (dict "src" "products/deploy-service-mesh/book-cover.webp" "alt" "Book Image" "sizes" "(max-width: 576px) 90vw, 450px") }}
+    </a>
+  </div>
+</div>

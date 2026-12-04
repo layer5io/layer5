@@ -1,0 +1,73 @@
+# Home page integrations teaser (Gatsby: src/sections/Meshery/Meshery-integrations, IntegrationsGrid count=13).
+# Gatsby showed the first 13 integrations in GraphQL node order; these are the same 13 bundles in content/integrations/.
+# The chip order is the order categories first appear in that node list; the counts are computed at build time.
+heading_suffix: "+ Built-In Integrations"
+subheading: Support for your Cloud Native Infrastructure and Apps
+see_all_url: /cloud-native-management/meshery/integrations/
+featured:
+  - aad-pod-identity
+  - accurate
+  - ace
+  - actions-runner-controller
+  - admin-console-operator
+  - aerokube
+  - aigisuk
+  - akri
+  - aerospike-kubernetes-operator
+  - aks-appgw-fe
+  - ambassador
+  - amd-gpu
+  - altinity-clickhouse-operator
+categories:
+  - Provisioning
+  - Platform
+  - App Definition and Development
+  - Cloud Native Network
+  - Database
+  - Runtime
+  - Orchestration & Management
+  - Observability and Analysis
+  - Cloud Native Storage
+  - Analytics
+  - Security & Compliance
+  - Machine Learning
+  - Serverless
+  - Tools
+# Integrations (last URL segment) whose color logo is too dark for the dark theme: the grid shows their
+# darkModeIntegrationIcon there (Gatsby: DARK_MODE_LOGO_SLUGS in IntegrationsGrid.js).
+dark_logo_slugs:
+  - actions-runner-controller-arc
+  - aerospike-kubernetes-operator
+  - awx-operator
+  - chaosblade
+  - cloudnativepg
+  - contrail-analytics
+  - cortex
+  - dapr
+  - github-actions-runner-operator
+  - github-actions-runners
+  - helm-controller
+  - intel-device-plugins-operator
+  - kommander
+  - kong-api-gateway
+  - kong-mesh
+  - kubevela
+  - kuma
+  - skooner
+  - vela-workflow
+  - victoria-metrics-k8s-stack
+  - containerd
+  - tuf
+  - tikv-operator
+  - ngrok-operator
+  - kube-rs
+  - kubeform-provider-aws
+  - wordpress-operator
+  - scheduler-plugins
+  - aws-node-termination-handler
+  - aws-target-group-binding
+  - aws-vpc-cni
+  - rustrial-aws-eks-iam-auth-controller
+  - aws-opensearch-service
+  - aws-simple-queuing-service
+  - aws-systems-manager

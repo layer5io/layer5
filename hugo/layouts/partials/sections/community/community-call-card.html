@@ -1,0 +1,20 @@
+{{- /* "Community Meeting" sign-up card (src/components/CommunityCallCard). Posts {email, company_website} to
+     /api/marketing/forms/community-call through the shared [data-newsletter] handler in assets/js/main.js. */ -}}
+{{- $base := strings.TrimSuffix "/" (site.Params.forms.marketing | default "") -}}
+<div class="cm-callcard">
+  {{ partial "image.html" (dict "src" "images/community/meshmates/community-call-hero.webp" "decorative" true "class" "cm-callcard__img" "sizes" "570px") }}
+  <div class="cm-callcard__text">
+    <h3>Community Meeting</h3>
+    <p>Layer5 hosts weekly community calls where users and contributors discuss cloud native topics and demonstrate advancements of its open source projects.</p>
+    <h3 class="cm-callcard__highlight">Interested?</h3>
+    <p>You can register below for the next Layer5 community meeting.</p>
+    <form class="cm-callcard__form" name="registerform" method="post" data-newsletter data-endpoint="{{ with $base }}{{ . }}/api/marketing/forms/community-call{{ end }}" novalidate>
+      <label class="sr-only" for="cm-call-email">Email Address</label>
+      <input id="cm-call-email" class="cm-callcard__input" type="email" name="EMAIL" placeholder="Email Address" autocomplete="email" required>
+      <div class="sr-only" aria-hidden="true"><label for="cm-call-website">Company website</label><input id="cm-call-website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
+      {{ partial "button.html" (dict "text" "Subscribe" "type" "submit" "style" "default") }}
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="cm-callcard__unsubscribe">You can <a href="https://cloud.layer5.io/api/marketing/preferences">unsubscribe</a> any time. No spam.</p>
+  </div>
+</div>

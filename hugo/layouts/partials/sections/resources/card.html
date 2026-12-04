@@ -1,0 +1,38 @@
+{{- /*
+  sections/resources/card.html — src/components/Card as the resources hub, the news grid and the related carousels use it.
+  {{ partial "sections/resources/card.html" (dict "page" $p "date" "long|short|" "author" true "fit" false "attrs" "…" "hidden" false) }}
+    date    which date string the Gatsby query asked for ("" = the query had no date, so none is shown)
+    author  show the author (false where the Gatsby query did not select it)
+    fit     contain the thumbnail with padding (Gatsby fitContainer: Article and Comparison resources)
+    attrs   extra attributes for the card root (data-* hooks for the filter scripts)
+  Meta rules (Card/index.js): date + author → both; only one → that one; no author + type → the type as well.
+  The whole card is clickable through the "see more" link's ::after overlay; the external icon sits above it.
+*/ -}}
+{{- $p := .page -}}
+{{- $date := "" -}}
+{{- if and .date (not $p.Date.IsZero) }}{{ $date = partial "sections/resources/date.html" (dict "date" $p.Date "style" .date) }}{{ end -}}
+{{- $author := cond (eq .author false) "" ($p.Params.author | default "") -}}
+{{- $type := $p.Params.content_type | default "" -}}
+{{- $eurl := $p.Params.eurl | default "" -}}
+{{- if and $eurl (hasPrefix $eurl "/") (not (hasPrefix $eurl "//")) }}{{ $eurl = $eurl | strings.TrimPrefix "/" | relURL }}{{ end -}}
+<article class="rn-card{{ if .fit }} rn-card--fit{{ end }}"{{ with .attrs }} {{ . | safeHTMLAttr }}{{ end }}{{ if .hidden }} hidden{{ end }}>
+  <div class="rn-card__thumb">
+    {{- if or $p.Params.thumbnail $p.Params.thumbnail_svg }}
+    {{ partial "image-thumbnail.html" (dict "page" $p "alt" $p.Title "sizes" "(min-width: 75rem) 360px, (min-width: 36rem) 50vw, 100vw") }}
+    {{- end }}
+  </div>
+  <div class="rn-card__content">
+    <h2 class="rn-card__title">{{ $p.Title }}</h2>
+    <div class="rn-card__meta">
+      {{- with $date }}<p>{{ . }}</p>{{ end -}}
+      {{- with $author }}<p class="rn-card__author">{{ . }}</p>{{ end -}}
+      {{- if and (not $author) $type }}<p class="rn-card__type">{{ $type }}</p>{{ end -}}
+    </div>
+    <div class="rn-card__more">
+      <a class="rn-card__readmore" href="{{ $p.RelPermalink }}" aria-label="See more about {{ $p.Title }}">see more <svg viewBox="0 0 512 512" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M295.6 163.7c-5.1 5-5.1 13.3-.1 18.4l60.8 60.9H124.9c-7.1 0-12.9 5.8-12.9 13s5.8 13 12.9 13h231.3l-60.8 60.9c-5 5.1-4.9 13.3.1 18.4 5.1 5 13.2 5 18.3-.1l82.4-83c1.1-1.2 2-2.5 2.7-4.1.7-1.6 1-3.3 1-5 0-3.4-1.3-6.6-3.7-9.1l-82.4-83c-4.9-5.2-13.1-5.3-18.2-.3z"/></svg></a>
+      {{- with $eurl }}
+      <a class="rn-card__external" href="{{ . }}" target="_blank" rel="noreferrer noopener" aria-label="Visit external link for {{ $p.Title }}"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false"><path fill="currentColor" d="m13 3 3.293 3.293-7 7 1.414 1.414 7-7L21 11V3z"/><path fill="currentColor" d="M19 19H5V5h7l-2-2H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2v-5l-2-2v7z"/></svg></a>
+      {{- end }}
+    </div>
+  </div>
+</article>

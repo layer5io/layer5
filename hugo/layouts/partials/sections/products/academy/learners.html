@@ -1,0 +1,26 @@
+{{- /* "For Learners" (Gatsby: components/Academy/Learners-Section/LearnerSection.js). Context: academy.yaml learners. */ -}}
+<section class="academy__audience academy__learners">
+  <div class="academy__audience-content">
+    <div class="academy__audience-text">
+      <h2>{{ .title }}</h2>
+      <p>{{ .text }}</p>
+      <ul class="academy__checks">
+        {{- range .features }}
+        <li>{{ . | safeHTML }}</li>
+        {{- end }}
+      </ul>
+      <a class="g-btn g-btn--primary" href="{{ .button.url }}" target="_blank" rel="noopener noreferrer">{{ .button.text }}</a>
+    </div>
+    <div class="academy__stats">
+      <h3>{{ .stats_title }}</h3>
+      <div class="academy__stats-grid">
+        {{- range .stats }}
+        <div class="academy__stat">
+          <span class="academy__stat-number">{{ .number }}</span>
+          <span class="academy__stat-label">{{ .label }}</span>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>

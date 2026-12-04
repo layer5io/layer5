@@ -1,18 +1,25 @@
+{{- /* /community/handbook/ — port of src/sections/Community/Handbook/index.js: the "Meet Five" card
+     (components/AdventuresVol) then one card per handbook page sorted by title (components/HandbookCard). */ -}}
 {{ define "main" }}
-<section class="wrap">
-  {{ partial "breadcrumbs.html" . }}
-  <h1>{{ .Title }}</h1>
-  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-  <div class="grid grid--3">
-    {{ range site.Data.handbook.tree }}
-    <a class="card card--link" href="{{ printf "%s%s/" $.RelPermalink .id }}">
-      <div class="card__body">
-        <h2 class="card__title">{{ .title }}</h2>
-        {{ with .summary }}<p class="card__text">{{ . }}</p>{{ end }}
-        <span class="card__link">Open</span>
-      </div>
+<div class="hb-page hb-home">
+  <header class="hb-band"><h1>{{ .Title }}</h1></header>
+  <div class="hb-home__subtitle"><h2>Explore the Layer5 Community</h2></div>
+  <div class="hb-home__cards">
+    <a class="hb-card" href="{{ "community/adventures-of-five-and-friends/" | relURL }}">
+      <span class="hb-card__head">Meet Five</span>
+      <span class="hb-card__line"></span>
+      {{ partial "image.html" (dict "page" . "src" "images/community/adventures-of-five/meet-five.webp" "alt" "Meet Five, our intergalactic Cloud Native Hero" "sizes" "400px") }}
+      <span class="hb-card__para">Join Five as he sets off in his trusty rocketship following the trail of stars to planet Meshery.</span>
+      <span class="hb-card__more" aria-hidden="true">Read More <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
     </a>
-    {{ end }}
+    {{- range (where site.RegularPages "Type" "handbook").ByTitle }}
+    <a class="hb-card" href="{{ .RelPermalink }}">
+      <span class="hb-card__head">{{ .Title }}</span>
+      <span class="hb-card__line"></span>
+      <span class="hb-card__para">{{ .Description }}</span>
+      <span class="hb-card__more" aria-hidden="true">Read More <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    {{- end }}
   </div>
-</section>
+</div>
 {{ end }}

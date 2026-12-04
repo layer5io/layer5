@@ -1,0 +1,52 @@
+# Gatsby src/sections/Kanvas/index.js → FeaturesSection/{Design,Visualize,Collaborate} (the pinned GSAP feature panels).
+# Used by layouts/partials/sections/kanvas/features-section.html. Images live in
+# assets/images/kanvas/features-section/<key>/ as light/dark SVG pairs (Gatsby "-colorMode.svg" themes them via currentColor).
+designer:
+  heading: Design
+  url: /cloud-native-management/kanvas/design
+  features:
+    - title: Design your deployments the way you want
+      description: Drag-and-drop your cloud native infrastructure using a palette of thousands of versioned Kubernetes components and Cloud services. Say goodbye to YAML configurations.
+      image: role-binding-1
+      shift: true
+    - title: Manage your applications visually and intuitively
+      description: Play with powerful features including context-aware designs and namespace configurations to easily manage all services.
+      image: role-binding-2
+    - title: Build the bridge
+      description: Go from developer handoffs to ongoing conversations with a shared language between design and development.
+      image: role-binding-3
+      shift: true
+    - title: Stop finger-pointing
+      description: Make infrastructure and application management less about finger-pointing and more about collaborating.
+      image: role-binding-4
+      shift: true
+visualizer:
+  heading: Operate
+  url: /cloud-native-management/kanvas/operate
+  features:
+    - title: All your Kubernetes and Cloud infrastructure under a common management
+      description: Deploy designs, apply patterns, manage and operate your deployments and services in real-time.
+      image: visualize-1
+    - title: Continuous visibility across all of your clusters and workloads.
+      description: Import your existing Kubernetes, Kustomize, Helm, or Docker Compose applications. Interactively connect to terminal sessions or initiate and search log streams from your containers.
+      image: visualize-2
+collaborator:
+  heading: Collaborate
+  url: /cloud-native-management/kanvas/collaborate
+  features:
+    - title: Bring those ideas to life
+      description: Designer and Operator live side-by-side, so all design work, from ideation to operation, can be found in one place.
+      image: collab1
+      avatar: avatar1.webp
+    - title: Create. Iterate. Repeat.
+      description: Build an iterative design flow with live collaboration that keeps you in the loop whether you're working in the office or remotely.
+      image: collab2
+      avatar: avatar2.webp
+    - title: Where your teams share the same language
+      description: Build an iterative design flow with live collaboration that keeps you in the loop whether you're working in the office or remotely.
+      image: collab3
+      avatar: avatar3.webp
+    - title: Inclusive collaboration from start to finish
+      description: Kanvas is an end-to-end management platform, here to help teams understand problems, explore options, and build solutions—together.
+      image: collab4
+      avatar: avatar3.webp

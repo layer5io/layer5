@@ -1,0 +1,10 @@
+{{- /* One factor slider (Gatsby RangeSlider): label, range 0–100 step 2 (default 50), hover bubble, value. Context: a factor. */ -}}
+<div class="dsm__slider-row">
+  <label class="dsm__slider-label" id="{{ .id }}-label" for="{{ .id }}-slider">{{ .label }}</label>
+  <div class="dsm__slider-wrap">
+    <input type="range" class="dsm__slider" id="{{ .id }}-slider" min="0" max="100" step="2" value="50"
+      aria-describedby="{{ .id }}-tip" data-dsm-factor="{{ .message }}" style="--v: 50%">
+    <span class="dsm__bubble" id="{{ .id }}-tip">{{ .tip }}</span>
+  </div>
+  <output class="dsm__value" for="{{ .id }}-slider">50</output>
+</div>

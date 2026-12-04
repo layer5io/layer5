@@ -542,6 +542,32 @@ import img1 from "../../assets/academy-layer5.svg";
   assert.ok(fs.existsSync(path.join(dest, 'course/chapter/academy-layer5.svg')));
 });
 
+test('JSX whitespace expressions {" "} become a space, except in code', () => {
+  const src = '---\ntitle: "T"\n---\n\nYou completed the course on{" "}\n<b>Mesh</b> using{\' \'}\n  {" "}\n\n`x{" "}y`\n\n```js\nconst a = <p>{" "}</p>;\n```\n';
+  const { output } = convertFile(src, { slug: 't', file: 'blog/t.mdx', collection: 'blog' });
+  assert.match(output, /course on \n<b>Mesh<\/b> using \n/);
+  assert.doesNotMatch(output.replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, ''), /\{\s*["']\s["']\s*\}/);
+  assert.match(output, /`x\{" "\}y`/);
+  assert.match(output, /<p>\{" "\}<\/p>/);
+});
+
+test('content-learn course: title comes from courseTitle (Gatsby SEO title), idempotent', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-learn-title-'));
+  const course = path.join(tmp, 'content-learn/path-a/course-a');
+  fs.mkdirSync(course, { recursive: true });
+  fs.writeFileSync(path.join(tmp, 'content-learn/path-a/index.mdx'), '---\ntitle: "Path A"\n---\n');
+  fs.writeFileSync(path.join(course, 'index.mdx'), '---\ndocType: "Course"\ntitle: "Course"\ncourseTitle: "Intro to A"\n---\nOverview\n');
+  const dest = path.join(tmp, 'out');
+  migrate({ src: path.join(tmp, 'content-learn'), dest, collection: 'content-learn' });
+  const file = path.join(dest, 'path-a/course-a/index.md');
+  const once = fs.readFileSync(file, 'utf8');
+  assert.match(once, /^title: "Intro to A"$/m);
+  assert.doesNotMatch(once, /^title: "Course"$/m);
+  assert.match(fs.readFileSync(path.join(dest, 'path-a/_index.md'), 'utf8'), /^title: "Path A"$/m);
+  migrate({ src: path.join(tmp, 'content-learn'), dest, collection: 'content-learn' });
+  assert.equal(fs.readFileSync(file, 'utf8'), once);
+});
+
 test('asset collision is tracked for normalized extension across sources', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-norm-col-'));
   const srcA = path.join(tmp, 'srcA');
@@ -2087,6 +2113,8 @@ test('slugify matches src/utils/slugify.js (punctuation dropped, underscores kep
 test('gatsbyRoute: collection rules, permalink, published and trailing slashes', () => {
   const blog = 'title: "What\'s New: Meshery v0.7"\ncategory: "Meshery & Kanvas"\npublished: true';
   assert.equal(gatsbyRoute('blog', 'x/index.mdx', blog).url, '/blog/meshery-kanvas/whats-new-meshery-v07/');
+  assert.deepEqual(gatsbyRoute('blog', 'x/index.mdx', blog).fields, { categories: ['Meshery & Kanvas'] });
+  assert.match(convertFile(`---\n${blog}\n---\nHi`, { collection: 'blog', slug: 'x', route: gatsbyRoute('blog', 'x/index.mdx', blog) }).output, /^categories: \["Meshery & Kanvas"\]$/m);
   const draft = gatsbyRoute('blog', 'x/index.mdx', 'title: D\ncategory: C\npublished: false # not yet');
   assert.deepEqual([draft.url, draft.reason], [null, 'unpublished']);
   assert.equal(gatsbyRoute('integrations', 'f/index.mdx', 'title: Fluentd\npermalink: fluentd\npublished: TRUE').url, '/cloud-native-management/meshery/integrations/fluentd/');
@@ -2209,4 +2237,33 @@ test('MesheryDesignEmbed becomes {{< meshery-embed >}} with snake_case params; s
   assert.match(output, /\{\{< meshery-embed embed_id="embedded-design-abc" embed_script_src="\/embed-test\/x\.js" >\}\}/);
   assert.deepEqual(stats.unknown, {});
   assert.match(convertFile(src, { slug: 'e', file: 'sistent/e/index.mdx' }).output, /<MesheryDesignEmbed/);
+});
+
+test('self-closing non-void HTML elements get an end tag; void and SVG elements stay self-closing', () => {
+  const src = '---\ntitle: T\n---\n<div class="iframe-container">\n  <iframe src="https://example.com/embed" allowFullScreen="true" />\n</div>\n<div className="spacer" />\nText after.<br />\n<img src="https://example.com/a.png" alt="a" />\n<svg viewBox="0 0 1 1"><path d="M0 0" /></svg>\n';
+  const { output } = convertFile(src, { slug: 't' });
+  assert.match(output, /<iframe src="https:\/\/example.com\/embed" allowfullscreen="true"><\/iframe>|<iframe src="https:\/\/example.com\/embed" allowFullScreen="true"><\/iframe>/);
+  assert.match(output, /<div class="spacer"><\/div>/);
+  assert.match(output, /<br \/>/);
+  assert.match(output, /<img src="https:\/\/example.com\/a.png" alt="a" \/>/);
+  assert.match(output, /<path d="M0 0" \/>/);
+  assert.match(output, /Text after\./);
+  // idempotent: a second pass leaves the explicit end tags alone
+  assert.equal(convertFile(output, { slug: 't' }).output, output);
+});
+
+test('migrate(): React/styled-components source files next to MDX are not copied into bundles', () => {
+  const src = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-src-'));
+  const dest = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-dest-'));
+  const dir = path.join(src, 'blog/js-neighbors');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.mdx'), '---\ntitle: JS neighbors\ncategory: Meshery\n---\n\nHello.\n');
+  fs.writeFileSync(path.join(dir, 'Blog.style.js'), 'export default 1;\n');
+  fs.writeFileSync(path.join(dir, 'tableData.jsx'), 'export default [];\n');
+  fs.writeFileSync(path.join(dir, 'notes.txt'), 'kept\n');
+  const r = migrate({ src, dest });
+  assert.equal(r.sourceFilesSkipped, 2);
+  assert.ok(fs.existsSync(path.join(dest, 'blog/js-neighbors/notes.txt')));
+  assert.ok(!fs.existsSync(path.join(dest, 'blog/js-neighbors/Blog.style.js')));
+  assert.ok(!fs.existsSync(path.join(dest, 'blog/js-neighbors/tableData.jsx')));
 });

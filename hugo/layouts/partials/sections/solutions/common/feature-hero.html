@@ -1,0 +1,33 @@
+{{- /* sections/solutions/common/feature-hero.html — Gatsby src/sections/FeatureHero (and, with variant "solution",
+       src/sections/SolutionHero). Shared by every /solutions/* page; CSS: assets/css/sections/solutions.css (.sol-hero).
+     Interface (stable; other solution pages call it):
+       {{ partial "sections/solutions/common/feature-hero.html" (dict "hero" $d.hero "variant" "feature") }}
+       hero:     map with heading (h1), sub_heading, image (assets/images sub-path), dark (optional dark-theme image),
+                 alt (required), and optional cta_title / cta_url / cta_external (FeatureHero defaults:
+                 "Try Now!", https://cloud.layer5.io, external).
+       variant:  "feature" (default; FeatureHero) or "solution" (SolutionHero: fixed "See Meshery" button with the
+                 download-cloud icon, linking to /cloud-native-management/meshery).
+     The image tilts on scroll like Gatsby (assets/js/sections/solutions.js, [data-hero-tilt]); without JS it stays flat. */ -}}
+{{- $h := .hero -}}
+{{- $solution := eq .variant "solution" -}}
+<section class="sol-hero">
+  <div class="g-container sol-hero__container">
+    <div class="sol-hero__title">
+      <h1 class="sol-hero__heading">{{ $h.heading }}</h1>
+      <p class="sol-hero__text">{{ $h.sub_heading }}</p>
+      {{- if $solution }}
+      <a class="g-btn g-btn--primary sol-hero__btn" href="{{ "cloud-native-management/meshery" | relURL }}">
+        {{- (resources.Get "images/solutions/common/icons/download-cloud.svg").Content | safeHTML }}See Meshery</a>
+      {{- else }}
+      {{- $url := $h.cta_url | default "https://cloud.layer5.io" -}}
+      {{- $ext := cond (isset $h "cta_external") $h.cta_external true }}
+      <a class="g-btn g-btn--primary sol-hero__btn" href="{{ cond (hasPrefix $url "/") ($url | strings.TrimPrefix "/" | relURL) $url }}"{{ if $ext }} target="_blank" rel="noreferrer"{{ end }}>{{ $h.cta_title | default "Try Now!" }}</a>
+      {{- end }}
+    </div>
+    <div class="sol-hero__media">
+      <div class="sol-hero__img" data-hero-tilt>
+        {{- partial "image.html" (dict "src" $h.image "dark" ($h.dark | default "") "alt" $h.alt "eager" true "sizes" "(min-width: 1200px) 1140px, 100vw") -}}
+      </div>
+    </div>
+  </div>
+</section>

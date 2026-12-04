@@ -1,0 +1,57 @@
+# Meshery page feature list/carousel (Gatsby: src/sections/Meshery/Meshery-features/index.js → components/Features-carousel).
+# image: assets/images/<image>; full: true = "feature-expose-full" (no image padding); paragraphs: copy under the image.
+- title: Infrastructure as Design with Kanvas
+  description: Visually and collaboratively design your cloud native infrastructure using Meshery's drag-and-drop designer. Leverage 300+ integrations and context-aware relationships between components.
+  link: /cloud-native-management/kanvas
+  image: meshery/features/KanvasDesigner.webp
+  alt: Infrastructure as Design with Kanvas
+- title: "Workspaces: Team Collaboration Hub"
+  description: Your team's Google Drive for cloud native projects. Organize work, collaborate with teams, and control access to Environments and resources with shared workspaces.
+  link: https://docs.meshery.io/concepts/logical/workspaces
+  image: meshery/features/workspace.gif
+  alt: Workspaces Team Collaboration
+- title: Multi-Cluster Kubernetes Management
+  description: Manage multiple Kubernetes clusters across any infrastructure from a single console. Perform dry-run deployments and validate configurations before applying changes.
+  link: https://docs.meshery.io/guides/configuration-management/
+  image: meshery/features/multi-cluster-management.gif
+  alt: Multi-Cluster Kubernetes Management
+- title: Platform Engineering with Extension Points
+  description: Build your internal developer platform with Meshery's extensive extensibility. Includes REST/GraphQL APIs, gRPC adapters, hot-loadable ReactJS components, and Golang plugins.
+  link: https://meshery.io/extensions
+  image: meshery/features/extensions.webp
+  alt: Platform Engineering Extension Points
+  full: true
+  paragraphs:
+    - Meshery's numerous extension points make it ideal as the foundation of your internal developer platform. Create custom models, import/export as OCI images, and extend functionality through multiple integration patterns.
+- title: Performance Management and Load Testing
+  description: Comprehensive performance testing with multiple load generators (Fortio, Wrk2, Nighthawk). Create reusable performance profiles and track historical performance data.
+  link: https://playground.meshery.io/performance
+  image: meshery/features/meshery-performance.gif
+  alt: Performance Management
+  paragraphs:
+    - Built-in statistical analysis, performance profiles for consistent testing, and integration with Prometheus and Grafana for comprehensive metrics collection.
+    - Compare performance across infrastructure deployments, track application performance from version to version, and baseline your workload performance.
+- title: Cloud Native Catalog and Patterns
+  description: Access 400+ curated design patterns and templates. Share, clone, and customize designs with built -in best practices for common deployment scenarios.
+  link: /cloud-native-management/catalog
+  image: meshery/features/meshery-catalog.webp
+  alt: Cloud Native Catalog and Patterns
+  full: true
+  paragraphs:
+    - Design configurator with templates from the catalog, version control for infrastructure configurations, and export to multiple formats including Kubernetes Manifest, Helm Chart, and Docker Compose.
+- title: Environments and GitOps Integration
+  description: Manage resources as groups with Environments. Get infrastructure snapshots in pull requests and preview deployments before merging changes.
+  link: https://docs.meshery.io/concepts/logical/environments
+  image: meshery/features/meshery-snapshot.webp
+  alt: Environments and GitOps Integration
+  paragraphs:
+    - Environments make it easier to manage, share, and work with collections of resources as a group, instead of dealing with connections and credentials individually.
+    - Visual insights in GitHub pull requests help verify workload designs and Kubernetes configurations before accepting and merging changes.
+- title: Advanced Policy Management with OPA
+  description: Context-aware policies for applications using Open Policy Agent integration. Enforce configuration best practices without writing Rego query language.
+  link: https://docs.meshery.io/concepts/logical/relationships#types-of-relationships
+  image: meshery/features/edge_mount_relationship_pod_persistent_volume.svg
+  alt: Policy Management with OPA
+  full: true
+  paragraphs:
+    - "Meshery uses context-aware relationships to define how and when components interrelate with one another. Meshery supports a variety of relationships between components. These relationships are categorized into two types: semantic and non-semantic."

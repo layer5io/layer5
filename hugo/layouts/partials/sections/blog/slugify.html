@@ -1,0 +1,4 @@
+{{- /* sections/blog/slugify.html — src/utils/slugify.js (the /blog/category/ and /blog/tag/ URL segment).
+     {{ partial "sections/blog/slugify.html" "Open Source" }} → "open-source" */ -}}
+{{- $s := lower (string .) | replaceRE `\s+` "-" | replaceRE `[^\w-]+` "" | replaceRE `-{2,}` "-" | replaceRE `^-+|-+$` "" -}}
+{{- return $s -}}

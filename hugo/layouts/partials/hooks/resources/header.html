@@ -1,0 +1,9 @@
+{{- /* Resource single header (src/reusecore/PageHeader as Resource-single calls it): the light thumbnail only, the
+     title and the subtitle; no category/author/date row. */ -}}
+<header class="l5-page-header rn-header">
+  {{- if or .Params.thumbnail .Params.thumbnail_svg }}
+  <div class="l5-page-header__image rn-header__image">{{ partial "image.html" (dict "page" . "src" (.Params.thumbnail | default .Params.thumbnail_svg) "alt" .Title "eager" true "sizes" "(min-width: 44rem) 700px, 90vw") }}</div>
+  {{- end }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.subtitle }}<h3 class="rn-header__subtitle">{{ . }}</h3>{{ end }}
+</header>

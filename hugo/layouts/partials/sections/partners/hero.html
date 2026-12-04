@@ -1,0 +1,16 @@
+{{- /* "Layer5 Partner Program" banner (Gatsby: sections/Partners/index.js, .partner-container). */ -}}
+{{- $h := .d -}}
+<div class="partner-container">
+  <div class="partner-container-head">
+    <h1>{{ $h.heading }}</h1>
+  </div>
+  <div class="partner-container-body">
+    <div class="partner-text">{{ $h.body }}</div>
+    <div class="partner-button">
+      <a class="btn btn-primary partner-btn" href="{{ $h.button_url }}">
+        {{- partial "image.html" (dict "page" .page "src" $h.button_icon "decorative" true) -}}
+        <span>{{ $h.button_text }}</span>
+      </a>
+    </div>
+  </div>
+</div>

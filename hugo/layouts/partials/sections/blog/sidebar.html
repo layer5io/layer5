@@ -1,0 +1,38 @@
+{{- /* sections/blog/sidebar.html — src/sections/Blog/Blog-sidebar: Discuss card, Categories and Tags (collapsible), Five and Friends card.
+     {{ partial "sections/blog/sidebar.html" (dict "category" "<slug>" "tag" "<slug>") }}
+     On a category or tag page both lists start collapsed, and the current term is highlighted (Gatsby activeStyle).
+     The toggles are plain buttons; assets/js/sections/blog.js flips aria-expanded and the list's hidden attribute. */ -}}
+{{- $t := partialCached "sections/blog/terms.html" . "blog-terms" -}}
+{{- $open := not (or .category .tag) -}}
+{{- $chev := `<svg class="blog-side__chevron" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>` | safeHTML -}}
+<aside class="blog-side" aria-label="Blog sidebar">
+  <div class="blog-side__promo">
+    <a class="blog-side__card" href="https://discuss.meshery.io/">
+      <h2>Join the Conversation</h2>
+      <p>On our Discussion Forum</p>
+      <img class="blog-side__logo" src="{{ "images/layer5-discuss-white.webp" | relURL }}" alt="Discuss" width="300" height="43" loading="lazy" decoding="async">
+    </a>
+  </div>
+  <div class="blog-side__widget blog-side__widget--categories">
+    <h3 class="blog-side__title"><button type="button" aria-expanded="{{ $open }}" aria-controls="blog-side-categories">Categories {{ $chev }}</button></h3>
+    <ul id="blog-side-categories" class="blog-side__list"{{ if not $open }} hidden{{ end }}>
+      {{- range $t.categories }}
+      <li><a href="{{ printf "blog/category/%s/" .slug | relURL }}"{{ if eq .slug $.category }} class="is-active" aria-current="page"{{ end }}><span>{{ .name }}</span><em>({{ .count }})</em></a></li>
+      {{- end }}
+    </ul>
+  </div>
+  <div class="blog-side__widget blog-side__widget--tags">
+    <h3 class="blog-side__title"><button type="button" aria-expanded="{{ $open }}" aria-controls="blog-side-tags">Tags {{ $chev }}</button></h3>
+    <ul id="blog-side-tags" class="blog-side__list"{{ if not $open }} hidden{{ end }}>
+      {{- range $t.tags }}
+      <li><a href="{{ printf "blog/tag/%s/" .slug | relURL }}"{{ if eq .slug $.tag }} class="is-active" aria-current="page"{{ end }}>{{ .name }} ({{ .count }})</a></li>
+      {{- end }}
+    </ul>
+  </div>
+  <div class="blog-side__promo">
+    <a class="blog-side__card" href="{{ "community/adventures-of-five-and-friends/" | relURL }}">
+      <h2>See the Adventures of Five and Friends</h2>
+      <img src="{{ "images/five-and-friends.webp" | relURL }}" alt="layer5 five and friends adventures" width="400" height="245" loading="lazy" decoding="async">
+    </a>
+  </div>
+</aside>

@@ -1,0 +1,29 @@
+{{- /* sections/blog/post-header.html — src/reusecore/PageHeader as the blog post uses it: theme-aware hero
+     (thumbnail / darkthumbnail, P2-06), title, subtitle, then Category / By / On. "Layer5 Team" shows the Layer5 logo;
+     an author who is a published member links to the member page.
+     {{ partial "sections/blog/post-header.html" (dict "page" . "member" $memberPage) }} */ -}}
+{{- $p := .page }}{{ $member := .member -}}
+<header class="l5-page-header blog-post__header">
+  {{- if or $p.Params.thumbnail $p.Params.thumbnail_svg $p.Params.darkthumbnail $p.Params.darkthumbnail_svg }}
+  <div class="l5-page-header__image blog-post__hero">
+    {{- if or $p.Params.thumbnail $p.Params.thumbnail_svg }}
+    {{ partial "image-thumbnail.html" (dict "page" $p "alt" $p.Title "eager" true "sizes" "(min-width: 44rem) 700px, 90vw") }}
+    {{- else }}
+    {{ partial "image.html" (dict "page" $p "src" ($p.Params.darkthumbnail | default $p.Params.darkthumbnail_svg) "alt" $p.Title "eager" true "sizes" "(min-width: 44rem) 700px, 90vw") }}
+    {{- end }}
+  </div>
+  {{- end }}
+  <h1>{{ $p.Title }}</h1>
+  {{ with $p.Params.subtitle }}<p class="blog-post__subtitle">{{ . }}</p>{{ end }}
+  {{- with $p.Params.category }}
+  <dl class="blog-post__meta">
+    <div><dt>Category:</dt><dd><a href="{{ printf "blog/category/%s/" (partial "sections/blog/slugify.html" .) | relURL }}">{{ . }}</a></dd></div>
+    {{- with $p.Params.author }}
+    <div><dt>By:</dt><dd>{{ if eq . "Layer5 Team" }}{{ partial "sections/blog/layer5-team.html" . }}{{ else if $member }}<a href="{{ $member.RelPermalink }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}</dd></div>
+    {{- end }}
+    {{- if not $p.Date.IsZero }}
+    <div><dt>On:</dt><dd><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ partial "sections/blog/date.html" (dict "date" $p.Date "style" "long") }}</time></dd></div>
+    {{- end }}
+  </dl>
+  {{- end }}
+</header>

@@ -1,0 +1,5 @@
+{{- /* sections/blog/signoff.html — src/sections/Blog/BlogPostSignOff: "- <author>" in italics after the post.
+     {{ partial "sections/blog/signoff.html" (dict "author" "Name" "member" $memberPage) }} */ -}}
+{{- with .author }}
+<div class="blog-signoff">- {{ if eq . "Layer5 Team" }}<p class="blog-signoff__name">{{ partial "sections/blog/layer5-team.html" . }}</p>{{ else }}<p class="blog-signoff__name">{{ with $.member }}<a href="{{ .RelPermalink }}"><span>{{ $.author }}</span></a>{{ else }}<span>{{ . }}</span>{{ end }}</p>{{ end }}</div>
+{{- end }}

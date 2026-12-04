@@ -1,0 +1,13 @@
+{{- /* Gatsby src/sections/Kanvas/Kanvas-design/kanvas-design-hero.js (also used on /kanvas/operate/).
+     The locator drops onto the map when scrolled into view; rendered in that final state. */ -}}
+<div class="kd-hero" id="kanvas-hero" aria-labelledby="kanvas-hero-heading">
+  <div class="kd-hero__text">
+    <h1 id="kanvas-hero-heading">Kanvas Designer: Visual Cloud Native Infrastructure Tool</h1>
+    <h2>Design Your Kubernetes &amp; Cloud Native Infrastructure</h2>
+    <p>Kanvas is a visual designer for Kubernetes and cloud-native applications. It allows developers and platform engineers to design, deploy, and manage Kubernetes-based infrastructure through an intuitive graphical interface, simplifying cloud-native architecture and accelerating configuration. </p>
+  </div>
+  <div class="kd-hero__image">
+    {{ partial "image.html" (dict "src" "kanvas/design/kanvas-locator-light.svg" "dark" "kanvas/design/kanvas-locator-dark.svg" "alt" "Kanvas visual infrastructure design locator icon" "class" "kd-hero__locator") }}
+    {{ partial "image.html" (dict "src" "kanvas/design/kanvas-bottom-image-light.svg" "dark" "kanvas/design/kanvas-bottom-image-dark.svg" "alt" "Kanvas infrastructure visualization diagram showing cloud native components" "class" "kd-hero__map") }}
+  </div>
+</div>

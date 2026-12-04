@@ -1,0 +1,52 @@
+{{- /* sections/integrations/integrations-grid.html — IntegrationsGrid.js: heading, search box, category chips and the honeycomb.
+     Context: (dict "all" <all integrations> "items" <pages to render> "category" <preselected category or "">
+                    "related" <bool: on an integration page>).
+     Pages are in Gatsby's order (bundle directory name). Chips show total counts; behavior is assets/js/sections/integrations.js.
+     On an integration page only that category's integrations are rendered; the other chips link to the list page filtered by them. */ -}}
+{{- $all := .all -}}
+{{- $cats := slice }}{{ range $all }}{{ if not (in $cats .Params.category) }}{{ $cats = $cats | append .Params.category }}{{ end }}{{ end -}}
+{{- $list := site.GetPage "/integrations" -}}
+{{- $sel := .category | default "" -}}
+<div class="ig-grid" data-ig-grid{{ if .related }} data-ig-related{{ end }}>
+  <div class="ig-grid__heading">
+    {{- $count := mul (math.Ceil (div (float (len $all)) 10)) 10 | int }}
+    {{- if .related }}
+    <p class="ig-grid__title">{{ $count }}+ Built-In Integrations</p>
+    <p class="ig-grid__subtitle">Support for your Cloud Native Infrastructure and Apps</p>
+    {{- else }}
+    <h1 class="ig-grid__title">{{ $count }}+ Built-In Integrations</h1>
+    <h2 class="ig-grid__subtitle">Support for your Cloud Native Infrastructure and Apps</h2>
+    {{- end }}
+  </div>
+  <form class="ig-search" role="search" data-ig-search-form>
+    <label class="sr-only" for="{{ cond .related "ig-search-related" "integration-search" }}">Search integrations</label>
+    <input id="{{ cond .related "ig-search-related" "integration-search" }}" name="integration-search" type="search" placeholder="Search..." autocomplete="off" data-ig-search>
+    <button type="submit" aria-label="Search"><svg viewBox="0 0 512 512" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg></button>
+  </form>
+  <div class="ig-cats" data-ig-cats>
+    <button type="button" class="ig-cats__arrow ig-cats__arrow--prev" data-ig-prev aria-label="Previous categories">‹</button>
+    <div class="ig-cats__track" data-ig-track role="group" aria-label="Filter by category">
+      {{- if .related }}
+      <a class="ig-chip" href="{{ $list.RelPermalink }}">All ({{ len $all }})</a>
+      {{- else }}
+      <button type="button" class="ig-chip is-selected" data-ig-cat="" aria-pressed="true">All ({{ len $all }})</button>
+      {{- end }}
+      {{- range $cats }}
+      {{- $n := len (where $all "Params.category" .) }}
+      {{- if or (not $.related) (eq . $sel) }}
+      <button type="button" class="ig-chip{{ if eq . $sel }} is-selected{{ end }}" data-ig-cat="{{ . }}" aria-pressed="{{ eq . $sel }}">{{ . }} ({{ $n }})</button>
+      {{- else }}
+      <a class="ig-chip" href="{{ $list.RelPermalink }}?category={{ . | urlquery }}">{{ . }} ({{ $n }})</a>
+      {{- end }}
+      {{- end }}
+    </div>
+    <button type="button" class="ig-cats__arrow ig-cats__arrow--next" data-ig-next aria-label="More categories">›</button>
+  </div>
+  <ul class="plain ig-honeycomb" data-ig-honeycomb aria-label="Integrations">
+    {{- range .items }}{{ partial "sections/integrations/hexagon.html" . }}{{ end }}
+  </ul>
+  <div class="ig-empty" data-ig-empty hidden>
+    <p class="ig-empty__title">No matching integrations</p>
+    <p>Try searching again.</p>
+  </div>
+</div>

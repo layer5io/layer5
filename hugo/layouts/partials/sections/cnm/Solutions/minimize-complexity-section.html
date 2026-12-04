@@ -1,0 +1,27 @@
+{{- /* Gatsby src/sections/Solutions/minimize-complexity-section.js */ -}}
+{{- $d := hugo.Data.cnm.solutions.minimize -}}
+<section class="sol-section sol-minimize">
+  <div class="sol-inner">
+    <h2 class="sol-h2 sol-minimize__title">Minimize complexity and<br> automate workflows</h2>
+    <div class="sol-minimize__content">
+      <div class="sol-minimize__left">
+        {{- range $d.description }}<p class="sol-text">{{ . }}</p>{{ end }}
+        <h3 class="sol-minimize__products-title">Layer5 Products and Tools Deployed</h3>
+        <div class="sol-minimize__products">
+          {{- range $d.products }}
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer"{{ if .wide }} class="sol-minimize__wide"{{ end }}>{{ partial "image.html" (dict "src" (printf "cnm/solutions/%s" .image) "alt" .alt) }}</a>
+          {{- end }}
+        </div>
+      </div>
+      <div class="sol-minimize__right">
+        <h3 class="sol-minimize__lead">{{ $d.lead }}</h3>
+        {{- range $d.checklist }}
+        <div class="sol-check">
+          <div class="sol-check__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="#00B39F"/></svg></div>
+          <p class="sol-check__text">{{ . }}</p>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>

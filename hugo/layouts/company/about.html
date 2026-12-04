@@ -1,0 +1,15 @@
+{{- /* /company/about/ — Gatsby: src/pages/company/about.js → sections/Company/About (+ Layer5-statement, WhoWeAre)
+     and sections/Company/Stewards-of-industry. Content: data/company/about.yaml. Styles: ABOUT block in css/sections/company.css. */ -}}
+{{ define "main" }}
+{{- $d := site.Data.company.about -}}
+<div class="company-page about-page">
+  <section class="about" id="about">
+    {{ partial "sections/company/about/about.html" (dict "page" . "d" $d) }}
+    {{ partial "sections/company/about/layer5-statement.html" (dict "page" . "d" $d.statement) }}
+    {{ partial "sections/company/about/community.html" (dict "page" . "d" $d.community) }}
+    {{ partial "sections/company/about/who-we-are.html" (dict "page" . "d" $d.who_we_are) }}
+    {{ partial "sections/company/about/collaborate.html" (dict "page" . "d" $d) }}
+  </section>
+  {{ partial "sections/company/about/stewards-of-industry.html" (dict "page" . "d" $d.stewards) }}
+</div>
+{{ end }}

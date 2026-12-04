@@ -1,0 +1,20 @@
+{{- /* Comparison of Service Mesh Strengths — the five cards at the top of src/sections/Landscape/index.js. */ -}}
+{{- $meshes := slice
+  (dict "name" "Linkerd" "img" "linkerd-white.svg" "pad" true "data" "Time to Value, Performance")
+  (dict "name" "Istio" "img" "istio-white.svg" "pad" true "data" "Powerful Feature Set, Extensibility")
+  (dict "name" "Consul" "img" "consul-white.svg" "pad" true "data" "Support for Non-Kubernetes Workloads")
+  (dict "name" "NGINX Service Mesh" "img" "nginx-white.svg" "data" "Interoperability with Existing Ingresses")
+  (dict "name" "Network Service Mesh" "img" "nsm-white.svg" "data" "Layer2 and Layer3 Functions")
+-}}
+<h2 id="service-mesh-comparison-strength" class="sub-heading landscape-section-heading">Comparison of Service Mesh Strengths</h2>
+<div class="strength-comparison-section">
+  {{- range $meshes }}
+  <div class="comparison-mesh" tabindex="0">
+    <div class="mesh-img">
+      {{ partial "image.html" (dict "src" (printf "service-mesh-icons/%s" .img) "decorative" true "class" (cond (.pad | default false) "pad-top" "")) }}
+      <h3>{{ .name }}</h3>
+    </div>
+    <div class="mesh-data"><p>{{ .data }}</p></div>
+  </div>
+  {{- end }}
+</div>

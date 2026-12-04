@@ -1,0 +1,18 @@
+{{- /* sections/solutions/platform-engineering/inline-quote.html — Gatsby src/components/Inline-quotes (also used by the DevRel
+       page). Params: quote, person, title, image (assets/images sub-path). The border flips direction when the quote scrolls
+       into view (react-intersection-observer); that is the Phase 4 island "inline-quote". CSS: solutions-devrel-quotes.css. */ -}}
+<figure class="sq-quote" data-island="inline-quote">
+  <div class="sq-quote__box">
+    <blockquote class="sq-quote__text"><p>&#10077; {{ .quote }} &#10078;</p></blockquote>
+    {{- if or .image .person .title }}
+    <hr aria-hidden="true">
+    <figcaption class="sq-quote__author">
+      {{- with .image }}{{ partial "image.html" (dict "src" . "alt" ($.person | default "Quote author") "class" "sq-quote__img" "sizes" "96px") }}{{ end }}
+      <div class="sq-quote__source">
+        {{- with .person }}<cite class="sq-quote__person">{{ . }}</cite>{{ end }}
+        {{- with .title }}<p>{{ . }}</p>{{ end }}
+      </div>
+    </figcaption>
+    {{- end }}
+  </div>
+</figure>

@@ -1,0 +1,12 @@
+{{- /* /pricing/ — Gatsby src/sections/Pricing/index.js. One partial per Gatsby component in partials/sections/pricing/. */ -}}
+{{ define "main" }}
+<div class="pricing-page" data-period="monthly">
+  {{ partial "sections/pricing/header.html" . }}
+  {{ partial "sections/pricing/plan-cards.html" . }}
+  {{ partial "sections/pricing/addons.html" . }}
+  {{ partial "sections/pricing/comparison.html" . }}
+  {{ partial "sections/pricing/reviews.html" . }}
+  {{ partial "sections/pricing/open-source-banner.html" . }}
+  {{ partial "sections/pricing/faq.html" . }}
+</div>
+{{ end }}

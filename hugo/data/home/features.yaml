@@ -1,0 +1,56 @@
+# "Deploy faster together with confidence" (Gatsby: src/sections/Home/FeaturesContainer + components/Features).
+# image/image_dark: assets/images/home/features/<file>; cursors: show the two animated collaborator cursors.
+# perspective: the tilted (rotateY) image frame; otherwise the image slides in from the right.
+title_html: 'Deploy <i>faster </i>together with <span>Confidence</span>'
+subtitle: Give your team full application visibility at every layer so the team can ship, refactor and onboard faster.
+items:
+  - title: Build Systems Faster, Together
+    desc_html: Real-time collaboration for cloud native and Kubernetes designs with live-editing, instant feedback, deploy dry runs, and secure access controls.
+    url: /cloud-native-management/kanvas/collaborate/peer-reviews
+    image: home/features/commenting-white.svg
+    image_dark: home/features/commenting.svg
+    perspective: true
+    cursors: true
+  - title: Multi-Cloud by Design
+    desc_html: 'Incorporate AWS <i>and</i> GCP components into Kanvas designs for comprehensive <i>and</i> intuitive system mapping, documentation, <i>and</i> orchestration.'
+    image: home/features/aws-light.svg
+    image_dark: home/features/aws.svg
+    perspective: true
+    cards:
+      - text: Amazon Web Services
+        image: home/features/aws-logo-light.svg
+        image_dark: home/features/aws-logo-dark.svg
+        alt: Amazon Web Services Logo
+        url: /cloud-native-management/generate-aws-architecture-diagram
+      - text: Google Cloud Platform
+        image: home/features/gcp-logo.svg
+        alt: Logo Google Cloud Platform
+        url: /cloud-native-management/generate-gcp-architecture-diagram
+  - title: Be on the same page, literally
+    desc_html: "Crafting cloud-native symphonies: Our engineering diagramming tool is your conductor's baton, turning Kubernetes infrastructure into a canvas for freestyle orchestration."
+    url: /solutions/cloud-native-deployments-by-diagram
+    image: home/features/whiteboarding-light.svg
+    image_dark: home/features/whiteboarding.svg
+two_col:
+  - title: Simplify platform engineering
+    desc: Incorporate AWS, GCP and Kubernetes components into Kanvas designs for comprehensive and intuitive system mapping, documentation, and orchestration.
+    image_url: /solutions/architecture-diagram
+    image: home/features/aws-light.svg
+    image_dark: home/features/aws.svg
+    cards:
+      - label: aws
+        image: home/features/aws-logo-light.svg
+        image_dark: home/features/aws-logo-dark.svg
+        url: /cloud-native-management/generate-aws-architecture-diagram
+      - label: gcp
+        image: home/features/gcp-logo.svg
+        url: /cloud-native-management/generate-gcp-architecture-diagram
+      - label: kubernetes
+        image: home/features/kubernetes-icon.svg
+        url: /cloud-native-management/generate-kubernetes-architecture-diagram
+  - title: Conquer cognitive overload
+    desc: Unlock the power of visual orchestration. DevOps, platform engineers, and SRE teams collaborate seamlessly, reduce cognitive overload, and boost productivity. Experience operational harmony and achieve more.
+    url: /solutions/orchestration-management
+    image_url: /solutions/orchestration-management
+    image: home/features/orchestration-light.svg
+    image_dark: home/features/orchestration.svg

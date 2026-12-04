@@ -1,0 +1,8 @@
+{{- /* Inside of one AdventuresVol card (src/components/AdventuresVol). Context: a volume from data/community/adventures.yaml. */ -}}
+<span class="hb-card__head">{{ .title }}</span>
+<span class="hb-card__line"></span>
+{{- with .image }}{{ partial "image.html" (dict "src" .src "alt" .alt "sizes" "400px") }}{{ end }}
+<span class="hb-card__para">{{ .description }}</span>
+{{- if .url }}
+<span class="hb-card__more" aria-hidden="true">Read More <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
+{{- end }}

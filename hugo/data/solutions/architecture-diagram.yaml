@@ -1,0 +1,25 @@
+# /solutions/architecture-diagram/ (Gatsby: src/sections/ArchitectureDiagram). Images: assets/images/solutions/.
+hero:
+  heading: Design Architecture Diagrams Online
+  sub_heading: Effortlessly create software architectures, application architectures and system architectures in minutes.
+  image: solutions/common/whiteboard.svg
+  alt: Kanvas designer canvas with an architecture diagram
+question:
+  title: Why use an architecture diagramming software?
+  text: Cognitive overload is real. Trying to hold all elements of your  environment in your mind can be challenging, but a visual diagram of your cloud architecture will help you stay up to date with its status, understand the relationship between components, identify and solve problems. This complexity adds up when multiple team members are working on the same project. A collaborative cloud diagramming sofware could help to pinpoint information and ensure that everybody is on the same page.
+uses:
+  title: Visual Tool That Gets Things Done
+  text: Not just pretty pictures. Data-linked visual apps to streamline all your efforts.
+  cards:
+    - heading: Numerous Architecture Diagram Shapes & Templates
+      subtitle: Designing visually striking and logical architecture diagram is much easier than you imagine. Simply drag and drop the pre-made shapes or templates that can fit your needs to the canvas, the architecture diagram in your mind will abruptly appear in front of you.
+      image: solutions/architecture-diagram/shapes-and-templates.gif
+    - heading: Powerful Customizability
+      subtitle: Customize fonts, sizes, alignments, and styles easily according to your needs. In a word, you can customize everything to create the most engaging architecture diagram.
+      image: solutions/architecture-diagram/customization.gif
+    - heading: Cloud collaboration
+      subtitle: With cloud-based architecture diagram tool, you can efficiently collaborate with your team members at any time, anywhere.
+      image: solutions/architecture-diagram/collaboration.gif
+    - heading: AWS, GCP and K8s optimized
+      subtitle: Capture your key services with smart components for EC2, ELB, Lambda, RDS, DynamoDB, Kinesis, etc.
+      image: solutions/architecture-diagram/optimized.gif

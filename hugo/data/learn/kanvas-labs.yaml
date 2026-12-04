@@ -1,0 +1,19 @@
+# /learn/kanvas-labs/ tabs and scenario cards (src/sections/Learn/Kanvas-Labs/courseData.js).
+# cover: assets/images sub-path.
+- id: "1"
+  title: Getting Started
+  info: Learn how to run Meshery, install service meshes and deploy sample apps
+  scenarios:
+    - { subId: 1a, title: Working with Meshery and Istio, info: "Learn how to run Meshery, install Istio and deploy a sample app", link: /learn/kanvas-labs/working-with-meshery-and-istio/, cover: service-mesh-icons/istio-white.svg }
+    - { subId: 1b, title: Working with Meshery and Linkerd, info: "Learn how to run Meshery, install Linkerd and deploy a sample app", link: /learn/kanvas-labs/working-with-meshery-and-linkerd/, cover: service-mesh-icons/linkerd-white.svg }
+    - { subId: 1c, title: Working with Meshery and Consul, info: "Learn how to run Meshery, install Consul and deploy a sample app", link: /learn/kanvas-labs/working-with-meshery-and-consul/, cover: service-mesh-icons/consul-white.svg }
+    - { subId: 1d, title: Working with Meshery and Kuma, info: "Learn how to run Meshery, install Kuma and deploy a sample app", link: /learn/kanvas-labs/working-with-meshery-and-kuma/, cover: service-mesh-icons/kuma-white.svg }
+    - { subId: 1e, title: Working with Meshery and NSM, info: "Learn how to run Meshery, install NSM and deploy a sample app", link: /learn/kanvas-labs/working-with-meshery-and-nsm/, cover: service-mesh-icons/nsm-white.svg }
+    - { subId: 1f, title: Working with Meshery and Traefik, info: "Learn how to run Meshery, install Traefik and deploy a sample app", link: /learn/kanvas-labs/working-with-meshery-and-traefik/, cover: service-mesh-icons/traefik-white.svg }
+    - { subId: 1g, title: Working with Meshery and Open Service Mesh, info: "Learn how to run Meshery, install Open Service Mesh and deploy a sample app", link: /learn/kanvas-labs/working-with-meshery-and-open-service-mesh/, cover: service-mesh-icons/open-service-mesh/icon/white/openservicemesh-icon-white.svg }
+- id: "2"
+  title: Performance Management
+  info: Learn how to do Performance Testing with Meshery
+  scenarios:
+    - { subId: 2a, title: Running Performance Tests, info: Learn how to do performance testing with Meshery, link: /learn/kanvas-labs/running-performance-tests/, cover: learn/kanvas-labs/smp-light-text.svg }
+    - { subId: 2b, title: Traffic Splitting with Meshery, info: Traffic Management with Meshery, link: /learn/kanvas-labs/traffic-splitting-with-meshery/, cover: learn/kanvas-labs/servicemeshinterface-stackedsmi-white.svg }

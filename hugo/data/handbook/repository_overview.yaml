@@ -1,572 +1,656 @@
+# Repository overview (src/collections/handbook/repository-overview/repo-data.js).
+# `image` is a resource of content/handbook/repository-overview. The first category is the Frontend table.
 - category: Frontend
   subdata:
     - project: Layer5.io
-      image: /images/layer5/5 icon/svg/light/5-light-bg.svg
-      site: "https://layer5.io/"
+      image: icons/5-light-bg.svg
+      site: https://layer5.io/
       language: Gatsby
       maintainers_name:
-        - "Rajesh Nagarajan"
+        - Saurabh Raghuvanshi
+        - Rian Cteulp
       link:
-        - "https://layer5.io/community/members/rajesh-nagarajan"
-      repository: "https://github.com/layer5io/layer5"
+        - https://layer5.io/community/members/saurabh-raghuvanshi
+        - https://layer5.io/community/members/rian-cteulp
+      repository: https://github.com/layer5io/layer5
     - project: Meshery.io
-      image: /images/meshery/icon-only/meshery-logo-light.svg
-      site: "https://meshery.io"
+      image: icons/meshery-logo-light.svg
+      site: https://meshery.io
       language: Jekyll
       maintainers_name:
-        - "Vacant"
+        - Pontus Ringblom
       link:
-        - ""
-      repository: "https://github.com/meshery/meshery.io"
+        - https://layer5.io/community/members/pontus-ringblom
+      repository: https://github.com/meshery/meshery.io
     - project: Meshery Documentation
-      image: /images/meshery/icon-only/meshery-logo-light.svg
-      site: "http://docs.meshery.io"
+      image: icons/meshery-logo-light.svg
+      site: http://docs.meshery.io
       language: Hugo
       maintainers_name:
-        - "Vacant"
+        - Michelle Jameson
       link:
-        - ""
-      repository: "https://github.com/meshery/meshery/tree/master/docs"
+        - https://layer5.io/community/members/michelle-jameson
+      repository: https://github.com/meshery/meshery/tree/master/docs
     - project: Meshery UI
-      image: /images/meshery/icon-only/meshery-logo-light.svg
-      site: "https://github.com/meshery/meshery/tree/master/ui"
+      image: icons/meshery-logo-light.svg
+      site: https://github.com/meshery/meshery/tree/master/ui
       language: NextJS, React.js, MaterialUI and Billboard.js
       maintainers_name:
-        - "Antonette Caldwell"
-        - "Aabid Sofi"
-        - "Ian Whitney"
+        - Antonette Caldwell
+        - Aabid Sofi
+        - Ian Whitney
+        - Aisha Rahman
       link:
-        - "https://layer5.io/community/members/antonette-caldwell"
-        - "https://layer5.io/community/members/aabid-sofi"
-        - "https://layer5.io/community/members/ian-whitney"
-      repository: "https://github.com/meshery/meshery/tree/master/ui"
+        - https://layer5.io/community/members/antonette-caldwell
+        - https://layer5.io/community/members/aabid-sofi
+        - https://layer5.io/community/members/ian-whitney
+        - https://layer5.io/community/members/aisha-rahman
+      repository: https://github.com/meshery/meshery/tree/master/ui
     - project: Service Mesh Performance
-      image: /images/service-mesh-performance/icon/smp-dark.svg
-      site: "https://smp-spec.io"
+      image: icons/smp-dark.svg
+      site: https://smp-spec.io
       language: Jekyll
       maintainers_name:
-        - "Vacant"
+        - Carlos Silva
       link:
-        - ""
-      repository: "https://github.com/service-mesh-performance/service-mesh-performance"
+        - https://layer5.io/community/members/carlos-silva
+      repository: https://github.com/service-mesh-performance/service-mesh-performance
     - project: Nighthawk
-      image: /images/nighthawk/icon-only/SVG/nighthawk-logo.svg
-      site: "https://getnighthawk.dev"
+      image: icons/nighthawk-logo.svg
+      site: https://getnighthawk.dev
       language: Jekyll
       maintainers_name:
-        - "Vacant"
+        - James Horton
       link:
-        - ""
-      repository: "https://github.com/layer5io/getnighthawk"
+        - https://layer5.io/community/members/james-horton
+      repository: https://github.com/layer5io/getnighthawk
     - project: Kanvas
-      image: /images/kanvas/icon-only/kanvas-icon-color.svg
+      image: icons/kanvas-icon-color.svg
       site: /cloud-native-management/kanvas
       language: React.js, Cytoscape.js
       maintainers_name:
-        - "Aabid Sofi"
+        - Aabid Sofi
+        - Yi Nuo
       link:
-        - "https://layer5.io/community/members/aabid-sofi"
+        - https://layer5.io/community/members/aabid-sofi
+        - https://layer5.io/community/members/yi-nuo
       description: A collaborative, visual topology to design and operate cloud native infrastructure.
-      repository: "https://github.com/layer5labs/meshery-extensions"
-      accessRequired: "*program participation required"
+      repository: https://github.com/layer5labs/meshery-extensions
+      accessRequired: '*program participation required'
     - project: Discussion Forum
-      image: /images/layer5/5 icon/svg/light/5-light-bg.svg
-      site: "https://discuss.meshery.io"
+      image: icons/5-light-bg.svg
+      site: https://discuss.meshery.io
       language: Discourse
       maintainers_name:
-        - "Vacant"
+        - Aisha Rahman
       link:
-        - ""
-      repository: " https://discuss.meshery.io"
+        - https://layer5.io/community/members/aisha-rahman
+      repository: ' https://discuss.meshery.io'
     - project: Cloud Native Patterns
-      image: /images/service-mesh-patterns/service-mesh-pattern.svg
-      site: "https://service-mesh-patterns.github.io/service-mesh-patterns/"
+      image: icons/service-mesh-pattern.svg
+      site: https://service-mesh-patterns.github.io/service-mesh-patterns/
       language: Gatsby
       maintainers_name:
-        - "Nic Jackson"
+        - Nic Jackson
+        - Marcus Blom
       link:
-        - "https://layer5.io/community/members/nic-jackson"
-      repository: "https://github.com/service-mesh-patterns/service-mesh-patterns"
+        - https://layer5.io/community/members/nic-jackson
+        - https://layer5.io/community/members/marcus-blom
+      repository: https://github.com/service-mesh-patterns/service-mesh-patterns
     - project: Cloud Native Playground
-      image: /images/meshery/icon-only/meshery-logo-light.svg
-      site: "https://play.meshery.io"
+      image: icons/meshery-logo-light.svg
+      site: https://play.meshery.io
       language: React.js
       maintainers_name:
-        - "Sangram Rath"
+        - Sangram Rath
+        - Saraj Krishna Singh
       link:
-        - "#"
-      repository: "https://github.com/meshery/play"
+        - '#'
+        - https://layer5.io/community/members/saraj-krishna-singh
+      repository: https://github.com/meshery/play
     - project: Layer5 Cloud
-      image: /images/meshery/icon-only/meshery-logo-light.svg
-      site: "https://cloud.layer5.io/"
+      image: icons/meshery-logo-light.svg
+      site: https://cloud.layer5.io/
       language: React.js
       maintainers_name:
-        - "Vacant"
+        - Michael Vance
       link:
-        - "#"
-      repository: "https://github.com/layer5io/meshery-cloud"
-      accessRequired: "*program participation required"
+        - https://layer5.io/community/members/michael-vance
+      repository: https://github.com/layer5io/meshery-cloud
+      accessRequired: '*program participation required'
     - project: Recognition Program
-      image: /images/recognition-program/recognition-program.webp
-      site: "https://badges.layer5.io/"
+      image: icons/recognition-program.webp
+      site: https://badges.layer5.io/
       language: Gatsby
       maintainers_name:
-        - "Vacant"
+        - Kate Suttons
       link:
-        - ""
-      repository: "https://github.com/layer5io/recognition"
+        - https://layer5.io/community/members/kate-suttons
+      repository: https://github.com/layer5io/recognition
     - project: Sistent Design System
-      image: /images/sistent/icon-only/sistent-icon-color.svg
-      site: "https://github.com/layer5io/sistent"
+      image: icons/sistent-icon-color.svg
+      site: https://github.com/layer5io/sistent
       language: React.js, Typescript
       maintainers_name:
-        - "Antonette Caldwell"
-        - "Aabid Sofi"
+        - Antonette Caldwell
+        - Aabid Sofi
+        - Mericio Salazar
       link:
-        - "https://layer5.io/community/members/antonette-caldwell"
-        - "https://layer5.io/community/members/aabid-sofi"
-      repository: "https://github.com/layer5io/sistent"
+        - https://layer5.io/community/members/antonette-caldwell
+        - https://layer5.io/community/members/aabid-sofi
+        - https://layer5.io/community/members/mericio-salazar
+      repository: https://github.com/layer5io/sistent
     - project: Layer5 Documentation
-      image: /images/layer5/5 icon/svg/light/5-light-bg.svg
-      site: "https://docs.layer5.io/"
+      image: icons/5-light-bg.svg
+      site: https://docs.layer5.io/
       language: Hugo
       maintainers_name:
-        - "Vacant"
+        - Rian Cteulp
       link:
-        - "#"
-      repository: "https://github.com/layer5io/docs"
+        - https://layer5.io/community/members/rian-cteulp
+      repository: https://github.com/layer5io/docs
     - project: Academy Theme
-      image: /images/layer5/5 icon/svg/light/5-light-bg.svg
-      site: "https://github.com/layer5io/academy-theme"
+      image: icons/5-light-bg.svg
+      site: https://github.com/layer5io/academy-theme
       language: Hugo
       maintainers_name:
-        - "Aabid Sofi"
+        - Aabid Sofi
+        - Marcus Blom
       link:
-        - "#"
-        - "https://layer5.io/community/members/aabid-sofi"
-      repository: "https://github.com/layer5io/academy-theme"
+        - https://layer5.io/community/members/aabid-sofi
+        - https://layer5.io/community/members/marcus-blom
+      repository: https://github.com/layer5io/academy-theme
     - project: Academy Build
-      image: /images/layer5/5 icon/svg/light/5-light-bg.svg
-      site: "https://github.com/layer5io/academy-build"
+      image: icons/5-light-bg.svg
+      site: https://github.com/layer5io/academy-build
       language: Hugo build / GitHub Action
       maintainers_name:
-        - "Aabid Sofi"
+        - Aabid Sofi
+        - Mericio Salazar
       link:
-        - "https://layer5.io/community/members/aabid-sofi"
-      repository: "https://github.com/layer5io/academy-build"
+        - https://layer5.io/community/members/aabid-sofi
+        - https://layer5.io/community/members/mericio-salazar
+      repository: https://github.com/layer5io/academy-build
     - project: Academy Example
-      image: /images/layer5/5 icon/svg/light/5-light-bg.svg
-      site: "https://github.com/layer5io/academy-example"
+      image: icons/5-light-bg.svg
+      site: https://github.com/layer5io/academy-example
       language: Hugo
       maintainers_name:
-        - "Vacant"
+        - Carlos Silva
       link:
-        - "#"
-      repository: "https://github.com/layer5io/academy-example"
+        - https://layer5.io/community/members/carlos-silva
+      repository: https://github.com/layer5io/academy-example
     - project: Exoscale Academy
-      image: /images/layer5/5 icon/svg/light/5-light-bg.svg
-      site: "https://github.com/layer5io/exoscale-academy"
+      image: icons/5-light-bg.svg
+      site: https://github.com/layer5io/exoscale-academy
       language: Hugo
       maintainers_name:
-        - "Vacant"
+        - Kate Suttons
       link:
-        - "#"
-      repository: "https://github.com/layer5io/exoscale-academy"
+        - https://layer5.io/community/members/kate-suttons
+      repository: https://github.com/layer5io/exoscale-academy
     - project: Layer5 Academy
-      image: /images/layer5/5 icon/svg/light/5-light-bg.svg
-      site: "https://github.com/layer5io/layer5-academy"
+      image: icons/5-light-bg.svg
+      site: https://github.com/layer5io/layer5-academy
       language: Hugo
       maintainers_name:
-        - "Vacant"
+        - Marcus Blom
       link:
-        - "#"
-      repository: "https://github.com/layer5io/layer5-academy"
+        - https://layer5.io/community/members/marcus-blom
+      repository: https://github.com/layer5io/layer5-academy
     - project: kanvas.new
-      image: /images/kanvas/icon-only/kanvas-icon-color.svg
-      site: "https://www.kanvas.new/"
+      image: icons/kanvas-icon-color.svg
+      site: https://www.kanvas.new/
       language: Hugo
       maintainers_name:
-        - "Vacant"
+        - Sheikh Mohammad
       link:
-        - "#"
-      repository: "https://github.com/meshery-extensions/kanvas-site"
+        - https://layer5.io/community/members/sheikh-mohammad
+      repository: https://github.com/meshery-extensions/kanvas-site
+    - project: Blowhorn.ai
+      image: icons/blowhorn-icon.svg
+      site: https://blowhorn.ai/
+      language: Hugo and Docsy
+      maintainers_name:
+        - Lee Calcote
+        - Yi Nuo
+      link:
+        - https://layer5.io/community/members/lee-calcote
+        - https://layer5.io/community/members/yi-nuo
+      repository: https://github.com/blowhorn-ai/blowhorn-site
+    - project: Tells
+      image: icons/blowhorn-icon.svg
+      site: https://tells.blowhorn.ai/
+      language: JavaScript, Vite and Cloudflare Workers
+      maintainers_name:
+        - Lee Calcote
+        - Yi Nuo
+      link:
+        - https://layer5.io/community/members/lee-calcote
+        - https://layer5.io/community/members/yi-nuo
+      repository: https://github.com/blowhorn-ai/tells
 - category: Cloud Native Learning Paths
   subdata:
     - project: Cloud Native Labs
-      image: /images/layer5/5 icon/svg/light/5-light-bg.svg
+      image: icons/5-light-bg.svg
       language: yaml
       maintainers_name:
-        - "Vacant"
+        - Mia Grenell
       link:
-        - "#"
-      description: "A variety of interactive labs spanning different cloud native infrastructure. See https://layer5.io/learn/kanvas-labs."
-      repository: "https://github.com/layer5io/service-mesh-labs"
+        - https://layer5.io/community/members/mia-grenell
+      description: A variety of interactive labs spanning different cloud native infrastructure. See https://layer5.io/learn/kanvas-labs.
+      repository: https://github.com/layer5io/service-mesh-labs
     - project: Istio Service Mesh Workshop
-      image: /images/service-mesh-icons/istio.svg
+      image: icons/istio.svg
       language: Meshery
       maintainers_name:
-        - "Vacant"
+        - Sheikh Mohammad
       link:
-        - "#"
+        - https://layer5.io/community/members/sheikh-mohammad
       description: A workshop that teaches about modern infrastructure through the lens of Istio.
-      repository: "https://github.com/layer5io/istio-service-mesh-workshop"
+      repository: https://github.com/layer5io/istio-service-mesh-workshop
     - project: Advanced Istio Service Mesh Workshop
-      image: /images/service-mesh-icons/istio.svg
+      image: icons/istio.svg
       language: Meshery
       maintainers_name:
-        - "Vacant"
+        - Alex Quinn
       link:
-        - "#"
+        - https://layer5.io/community/members/alex-quinn
       description: An advanced workshop that teaches about modern infrastructure   through the lens of Istio.
-      repository: "https://github.com/layer5io/advanced-istio-service-mesh-workshop"
+      repository: https://github.com/layer5io/advanced-istio-service-mesh-workshop
     - project: Linkerd Service Mesh Workshop
-      image: /images/service-mesh-icons/linkerd.svg
+      image: icons/linkerd.svg
       language: Meshery
       maintainers_name:
-        - "Vacant"
+        - Yi Nuo
       link:
-        - "#"
+        - https://layer5.io/community/members/yi-nuo
       description: A workshop that teaches about modern infrastructure through the lens of Linkerd.
-      repository: "https://github.com/layer5io/linkerd-service-mesh-workshop"
+      repository: https://github.com/layer5io/linkerd-service-mesh-workshop
     - project: Containers 101 Workshop
-      image: /images/layer5/5 icon/svg/light/5-light-bg.svg
+      image: icons/5-light-bg.svg
       language: Docker
       maintainers_name:
-        - "Vacant"
+        - Cooper Fitzgerald
       link:
-        - "#"
+        - https://layer5.io/community/members/cooper-fitzgerald
       description: A workshop that introduces Linux containers through concepts in slides and hands-on labs.
-      repository: "https://github.com/layer5io/containers-101-workshop"
+      repository: https://github.com/layer5io/containers-101-workshop
     - project: Cloud Native Playground
-      image: /images/meshery/icon-only/meshery-logo-light.svg
+      image: icons/meshery-logo-light.svg
       language: Meshery
       maintainers_name:
-        - "Vacant"
+        - Saraj Krishna Singh
       link:
-        - "#"
+        - https://layer5.io/community/members/saraj-krishna-singh
       description: Cloud Native Playground for Kubernetes and CNCF projects
-      repository: "https://github.com/meshery/play"
+      repository: https://github.com/meshery/play
 - category: Cloud Native Management Repos
   subdata:
     - project: Meshery
-      image: /images/meshery/icon-only/meshery-logo-light.svg
+      image: icons/meshery-logo-light.svg
       language: Golang, gRPC
       maintainers_name:
-        - "Antonette Caldwell"
+        - Antonette Caldwell
+        - Mericio Salazar
       link:
-        - "https://layer5.io/community/members/antonette-caldwell"
+        - https://layer5.io/community/members/antonette-caldwell
+        - https://layer5.io/community/members/mericio-salazar
       description: the cloud native management plane to provide governance and backend system integration. Golang, gRPC, NATS, CloudEvents
-      repository: "https://github.com/meshery/meshery"
+      repository: https://github.com/meshery/meshery
     - project: SMI Conformance
-      image: /images/service-mesh-icons/service-mesh-interface/icon/color/servicemeshinterface-icon-color.svg
+      image: icons/servicemeshinterface-icon-color.svg
       language: GitHub Action
       maintainers_name:
-        - "Vacant"
+        - Michelle Jameson
       link:
-        - "#"
+        - https://layer5.io/community/members/michelle-jameson
       description: A utility for validating the conformance of service mesh implementations and their adherence to the Service Mesh Interface specifications.
-      repository: "https://github.com/layer5io/meshery-smi-conformance-action"
-      accessRequired: "*archived"
+      repository: https://github.com/layer5io/meshery-smi-conformance-action
+      accessRequired: '*archived'
     - project: Meshery Operator
-      image: /images/meshery-operator/meshery-operator.svg
+      image: icons/meshery-operator.svg
       language: Golang, Kubernetes Operator
       maintainers_name:
-        - "Aisuko Li"
+        - Aisuko Li
+        - Cooper Fitzgerald
       link:
-        - "https://layer5.io/community/members/aisuko-li"
+        - https://layer5.io/community/members/aisuko-li
+        - https://layer5.io/community/members/cooper-fitzgerald
       description: Meshery Operator is the multi-cloud native operator and implementation of MeshSync.
-      repository: "https://github.com/meshery/meshery-operator"
+      repository: https://github.com/meshery/meshery-operator
     - project: MeshSync
-      image: /images/meshsync/meshsync.svg
+      image: icons/meshsync.svg
       language: Golang and NATS
       maintainers_name:
-        - "Vacant"
+        - James Horton
       link:
-        - "#"
+        - https://layer5.io/community/members/james-horton
       description: MeshSync is a multi-cluster resource discovery application which is also a custom Kubernetes controller.
-      repository: "https://github.com/meshery/meshsync"
+      repository: https://github.com/meshery/meshsync
     - project: Learn-Layer5
-      image: /images/layer5/5 icon/svg/light/5-light-bg.svg
+      image: icons/5-light-bg.svg
       language: Golang, Kuttl
       maintainers_name:
-        - "Vacant"
+        - Arjun Mehta
       link:
-        - "#"
+        - https://layer5.io/community/members/arjun-mehta
       description: A utility for validating the conformance of cloud native implementations and their adherence to the Cloud Native Interface specifications.
-      repository: "https://github.com/layer5io/meshery-smi-conformance-action"
+      repository: https://github.com/layer5io/meshery-smi-conformance-action
     - project: Layer5 Cloud
-      image: /images/meshery/icon-only/meshery-logo-light.svg
+      image: icons/meshery-logo-light.svg
       language: Golang
       maintainers_name:
-        - "Vacant"
+        - Pontus Ringblom
       link:
-        - "#"
+        - https://layer5.io/community/members/pontus-ringblom
       description: A Meshery Remote Provider.
-      repository: "https://github.com/layer5io/meshery-cloud"
-      accessRequired: "*program participation required"
+      repository: https://github.com/layer5io/meshery-cloud
+      accessRequired: '*program participation required'
     - project: Kanvas Snapshot
-      image: /images/kanvas/icon-only/kanvas-icon-color.svg
-      site: "https://layer5.io/solutions/gitops/snapshot"
+      image: icons/kanvas-icon-color.svg
+      site: https://layer5.io/solutions/gitops/snapshot
       language: GitHub Actions
       maintainers_name:
-        - "Vacant"
+        - Michael Vance
       link:
-        - ""
+        - https://layer5.io/community/members/michael-vance
       description: Generates visual snapshots of infrastructure as code (e.g., Kubernetes manifests, Helm charts) and delivers them to pull requests for automated review.
-      repository: "https://github.com/layer5labs/kanvas-snapshot"
+      repository: https://github.com/layer5labs/kanvas-snapshot
     - project: Helm Kanvas Snapshot
-      image: /images/kanvas/icon-only/kanvas-icon-color.svg
+      image: icons/kanvas-icon-color.svg
       language: Golang
       maintainers_name:
-        - "Vacant"
+        - Carlos Silva
       link:
-        - ""
+        - https://layer5.io/community/members/carlos-silva
       description: The Kanvas Snapshot Helm Plugin allows users to generate a visual snapshot of their Helm charts directly from the command line.
-      repository: "https://github.com/meshery/helm-kanvas-snapshot"
+      repository: https://github.com/meshery/helm-kanvas-snapshot
     - project: Kubectl Kanvas Snapshot
-      image: /images/kanvas/icon-only/kanvas-icon-color.svg
+      image: icons/kanvas-icon-color.svg
       language: Golang
       maintainers_name:
-        - "Vacant"
+        - Carlos Silva
       link:
-        - ""
+        - https://layer5.io/community/members/carlos-silva
       description: A Kubectl Kanvas Snapshot is a native kubectl plugin designed to conveniently create a visual snapshot of the combination of multiple Kubernetes manifest files.
-      repository: "https://github.com/meshery/kubectl-kanvas-snapshot"
+      repository: https://github.com/meshery/kubectl-kanvas-snapshot
+    - project: mesheryctl-axi
+      image: icons/meshery-logo-light.svg
+      language: TypeScript
+      maintainers_name:
+        - Yi Nuo
+        - Shiekh Mohammad
+      link:
+        - ''
+        - ''
+      description: Agent-ergonomic AXI wrapper around mesheryctl with token-efficient TOON output.
+      repository: https://github.com/meshery-extensions/mesheryctl-axi
 - category: WebAssembly Repos
   subdata:
     - project: Image Hub
-      image: /images/image-hub/layer5-image-hub.svg
+      image: icons/layer5-image-hub.svg
       language: Vuejs
       maintainers_name:
-        - "Vacant"
+        - Rian Cteulp
       link:
-        - "#"
+        - https://layer5.io/community/members/rian-cteulp
       description: A sample application written to run on Istio or Consul for exploring WebAssembly modules used as Envoy filters.
-      repository: "https://github.com/layer5io/image-hub"
+      repository: https://github.com/layer5io/image-hub
     - project: WASM Filters
-      image: /images/webassembly/webssembly_icon.svg
+      image: icons/webssembly_icon.svg
       language: C, C++, Rust
       maintainers_name:
-        - "Vacant"
+        - Aisha Rahman
       link:
-        - "#"
+        - https://layer5.io/community/members/aisha-rahman
       description: A collection of WebAssemby filters for Envoy proxy written in C, C++, and Rust for exercising different features provided by envoy-wasm.
-      repository: "https://github.com/layer5io/wasm-filters"
-- category: Cloud Native Performance Repos 
+      repository: https://github.com/layer5io/wasm-filters
+- category: 'Cloud Native Performance Repos '
   subdata:
     - project: Cloud Native Performance
-      image: /images/service-mesh-performance/icon/smp-dark.svg
+      image: icons/smp-dark.svg
       language: Protobuf
       maintainers_name:
-        - "Lee Calcote"
-        - "Nic Jackson"
-        - "Otto Van Der Schaaf"
-        - "Xin Huang"
-        - "Aaditya Narayan Subedy"
+        - Lee Calcote
+        - Nic Jackson
+        - Otto Van Der Schaaf
+        - Xin Huang
+        - Aaditya Narayan Subedy
+        - Saraj Krishna Singh
       link:
-        - "https://layer5.io/community/members/lee-calcote"
-        - "https://layer5.io/community/members/nic-jackson"
-        - "https://layer5.io/community/members/otto-van-der-schaaf"
-        - "https://layer5.io/community/members/xin-huang"
-        - "https://layer5.io/community/members/aaditya-narayan-subedy"
+        - https://layer5.io/community/members/lee-calcote
+        - https://layer5.io/community/members/nic-jackson
+        - https://layer5.io/community/members/otto-van-der-schaaf
+        - https://layer5.io/community/members/xin-huang
+        - https://layer5.io/community/members/aaditya-narayan-subedy
+        - https://layer5.io/community/members/saraj-krishna-singh
       description: a common format for capturing and describing cloud native infrastucture performance and services.
-      repository: "https://github.com/layer5io/service-mesh-performance-specification"
+      repository: https://github.com/layer5io/service-mesh-performance-specification
     - project: Wrk2
-      image: /images/meshery/icon-only/meshery-logo-light.svg
+      image: icons/meshery-logo-light.svg
       language: C
       maintainers_name:
-        - "Otto Van Der Schaaf"
+        - Otto Van Der Schaaf
+        - Kate Suttons
       link:
-        - "https://layer5.io/community/members/otto-van-der-schaaf"
+        - https://layer5.io/community/members/otto-van-der-schaaf
+        - https://layer5.io/community/members/kate-suttons
       description: a C-based load generator. A fork of wrk2, which includes the concept of coordinated omission.
-      repository: "https://github.com/giltene/wrk2"
+      repository: https://github.com/giltene/wrk2
     - project: Gowrk2
-      image: /images/meshery/icon-only/meshery-logo-light.svg
+      image: icons/meshery-logo-light.svg
       language: Golang
       maintainers_name:
-        - "Vacant"
+        - Mia Grenell
       link:
-        - ""
+        - https://layer5.io/community/members/mia-grenell
       description: Augmentation of wrk2 to produce output compatible with Meshery’s visualization of performance test results.
-      repository: "https://github.com/layer5io/gowrk2"
+      repository: https://github.com/layer5io/gowrk2
     - project: Nighthawk
-      image: /images/nighthawk/icon-only/SVG/nighthawk-logo.svg
+      image: icons/nighthawk-logo.svg
       language: Golang, gRPC
       maintainers_name:
-        - "Vacant"
+        - James Horton
       link:
-        - ""
+        - https://layer5.io/community/members/james-horton
       description: Augmentation of Envoy Nighthawk to produce output compatible with Meshery’s visualization of performance test results
-      repository: "https://github.com/layer5io/nighthawk-go"
+      repository: https://github.com/layer5io/nighthawk-go
     - project: SMP Action
-      image: /images/socialIcons/github.svg
+      image: icons/github.svg
       language: shell
       maintainers_name:
-        - "Vacant"
+        - Sheikh Mohammad
       link:
-        - "#"
+        - https://layer5.io/community/members/sheikh-mohammad
       description: GitHub Action to run SMP Performance Benchmarks on CI/CD pipelines.
-      repository: "https://github.com/layer5io/meshery-smp-action"
+      repository: https://github.com/layer5io/meshery-smp-action
     - project: Meshery Nighthawk
-      image: /images/meshery/icon-only/meshery-logo-light.svg
+      image: icons/meshery-logo-light.svg
       language: Golang
       maintainers_name:
-        - "Xin Huang"
+        - Xin Huang
+        - Arjun Mehta
       link:
-        - "https://layer5.io/community/members/xin-huang"
+        - https://layer5.io/community/members/xin-huang
+        - https://layer5.io/community/members/arjun-mehta
       description: meshery-perf is a Meshery component used to run performance tests
-      repository: "https://github.com/meshery/meshery-perf"
+      repository: https://github.com/meshery/meshery-perf
 - category: Cloud Native Pattern Repos
   subdata:
     - project: Cloud Native Patterns
-      image: /images/service-mesh-patterns/service-mesh-pattern.svg
+      image: icons/service-mesh-pattern.svg
       language: Yaml
       maintainers_name:
-        - "Lee Calcote"
-        - "Nic Jackson"
+        - Lee Calcote
+        - Nic Jackson
+        - Alex Quinn
       link:
-        - "https://layer5.io/community/members/lee-calcote"
-        - "https://layer5.io/community/members/nic-jackson"
+        - https://layer5.io/community/members/lee-calcote
+        - https://layer5.io/community/members/nic-jackson
+        - https://layer5.io/community/members/alex-quinn
       description: A collection of functional examples to be used as patterns for operationalizing cloud native infrastruture and application deployments and applying best practices.
-      repository: "https://github.com/service-mesh-patterns/service-mesh-patterns"
+      repository: https://github.com/service-mesh-patterns/service-mesh-patterns
     - project: Cloud Native Patterns Action
-      image: /images/service-mesh-patterns/service-mesh-pattern.svg
+      image: icons/service-mesh-pattern.svg
       language: shell
       maintainers_name:
-        - "Vacant"
+        - Yi Nuo
       link:
-        - "#"
+        - https://layer5.io/community/members/yi-nuo
       description: GitHub Action to deploy Cloud Native Patterns on CI/CD pipelines.
-      repository: "https://github.com/layer5io/meshery-cloud-native-patterns-action"
+      repository: https://github.com/layer5io/meshery-cloud-native-patterns-action
 - category: Meshery Adapter Repos
   subdata:
     - project: Meshery Adapter for Istio
-      image: /images/service-mesh-icons/istio.svg
+      image: icons/istio.svg
       language: Golang, gRPC
       maintainers_name:
-        - "Aisuko Li"
+        - Aisuko Li
+        - Cooper Fitzgerald
       link:
-        - "https://layer5.io/community/members/aisuko-li"
+        - https://layer5.io/community/members/aisuko-li
+        - https://layer5.io/community/members/cooper-fitzgerald
       description: Meshery adapter for management of Istio.
-      repository: "https://github.com/layer5io/meshery-istio"
+      repository: https://github.com/layer5io/meshery-istio
     - project: Meshery Adapter for Linkerd
-      image: /images/service-mesh-icons/linkerd.svg
+      image: icons/linkerd.svg
       language: Golang, gRPC
       maintainers_name:
-        - "Hussaina Begum"
+        - Hussaina Begum
+        - James Horton
       link:
-        - "https://layer5.io/community/members/hussaina-begum"
+        - https://layer5.io/community/members/hussaina-begum
+        - https://layer5.io/community/members/james-horton
       description: Meshery adapter for management of Linkerd.
-      repository: "https://github.com/layer5io/meshery-linkerd"
+      repository: https://github.com/layer5io/meshery-linkerd
     - project: Meshery Adapter for NSM
-      image: /images/service-mesh-icons/nsm.svg
+      image: icons/nsm.svg
       language: Golang, gRPC
       maintainers_name:
-        - "Michael Gfeller"
+        - Michael Gfeller
+        - Michelle Jameson
       link:
-        - "https://layer5.io/community/members/michael-gfeller"
+        - https://layer5.io/community/members/michael-gfeller
+        - https://layer5.io/community/members/michelle-jameson
       description: Meshery adapter for management of Network Service Mesh.
-      repository: "https://github.com/layer5io/meshery-nsm"
+      repository: https://github.com/layer5io/meshery-nsm
     - project: Meshery Adapter for Traefik Mesh
-      image: /images/service-mesh-icons/traefik.svg
+      image: icons/traefik.svg
       language: Golang, gRPC
       maintainers_name:
-        - "Antonette Caldwell"
+        - Antonette Caldwell
+        - Arjun Mehta
       link:
-        - "https://layer5.io/community/members/antonette-caldwell"
+        - https://layer5.io/community/members/antonette-caldwell
+        - https://layer5.io/community/members/arjun-mehta
       description: Meshery adapter for management of Traefik Mesh.
-      repository: "https://github.com/layer5io/meshery-traefik-mesh"
+      repository: https://github.com/layer5io/meshery-traefik-mesh
     - project: Meshery Adapter for Kuma
-      image: /images/service-mesh-icons/kuma.svg
+      image: icons/kuma.svg
       language: Golang, gRPC
       maintainers_name:
-        - "Michael Gfeller"
+        - Michael Gfeller
+        - Michael Vance
       link:
-        - "https://layer5.io/community/members/michael-gfeller"
+        - https://layer5.io/community/members/michael-gfeller
+        - https://layer5.io/community/members/michael-vance
       description: Meshery adapter for management of Kuma.
-      repository: "https://github.com/layer5io/meshery-kuma"
+      repository: https://github.com/layer5io/meshery-kuma
     - project: Meshery Adapter for Consul
-      image: /images/service-mesh-icons/consul.svg
+      image: icons/consul.svg
       language: Golang, gRPC
       maintainers_name:
-        - "Hussaina Begum"
+        - Hussaina Begum
+        - Alex Quinn
       link:
-        - "https://layer5.io/community/members/hussaina-begum"
+        - https://layer5.io/community/members/hussaina-begum
+        - https://layer5.io/community/members/alex-quinn
       description: Meshery adapter for management of Consul
-      repository: "https://github.com/layer5io/meshery-consul"
+      repository: https://github.com/layer5io/meshery-consul
     - project: Meshery Adapter for CPX
-      image: /images/meshery/icon-only/meshery-logo-light.svg
+      image: icons/meshery-logo-light.svg
       language: Golang, gRPC
       maintainers_name:
-        - "Vacant"
+        - Saraj Krishna Singh
       link:
-        - "#"
+        - https://layer5.io/community/members/saraj-krishna-singh
       description: Meshery adapter for management of Citrix CPX
-      repository: "https://github.com/layer5io/meshery-cpx"
-      accessRequired: "*archived"
+      repository: https://github.com/layer5io/meshery-cpx
+      accessRequired: '*archived'
     - project: Meshery Adapter for App Mesh
-      image: /images/service-mesh-icons/aws-app-mesh.svg
+      image: icons/aws-app-mesh.svg
       language: Golang, gRPC
       maintainers_name:
-        - "Antonette Caldwell"
+        - Antonette Caldwell
+        - Rian Cteulp
       link:
-        - "https://layer5.io/community/members/antonette-caldwell"
+        - https://layer5.io/community/members/antonette-caldwell
+        - https://layer5.io/community/members/rian-cteulp
       description: Meshery adapter for management of AWS App Mesh
-      repository: "https://github.com/layer5io/meshery-app-mesh"
-      accessRequired: "*archived"
+      repository: https://github.com/layer5io/meshery-app-mesh
+      accessRequired: '*archived'
     - project: Meshery Adapter for Tanzu Service Mesh
-      image: /images/meshery/icon-only/meshery-logo-light.svg
+      image: icons/meshery-logo-light.svg
       language: Golang, gRPC
       maintainers_name:
-        - "Hussaina Begum"
+        - Hussaina Begum
+        - Aisha Rahman
       link:
-        - "https://layer5.io/community/members/hussaina-begum"
+        - https://layer5.io/community/members/hussaina-begum
+        - https://layer5.io/community/members/aisha-rahman
       description: Meshery adapter for management of VMware Tanzu Service Mesh
-      repository: "https://github.com/layer5io/meshery-tanzu-sm"
-      accessRequired: "*archived"
+      repository: https://github.com/layer5io/meshery-tanzu-sm
+      accessRequired: '*archived'
     - project: Meshery Adapter for NGINX Service Mesh
-      image: /images/service-mesh-icons/nginx-service-mesh.svg
+      image: icons/nginx-service-mesh.svg
       language: Golang, gRPC
       maintainers_name:
-        - "Hussaina Begum"
+        - Hussaina Begum
+        - Pontus Ringblom
       link:
-        - "https://layer5.io/community/members/hussaina-begum"
+        - https://layer5.io/community/members/hussaina-begum
+        - https://layer5.io/community/members/pontus-ringblom
       description: Meshery adapter for management of NGINX Service Mesh
-      repository: "https://github.com/layer5io/meshery-nginx-sm"
-      accessRequired: "*archived"
+      repository: https://github.com/layer5io/meshery-nginx-sm
+      accessRequired: '*archived'
     - project: Meshery Adapter for Cilium Service Mesh
-      image: /images/service-mesh-icons/cilium.svg
+      image: icons/cilium.svg
       language: Golang, gRPC
       maintainers_name:
-        - "Vacant"
+        - Marcus Blom
       link:
-        - ""
+        - https://layer5.io/community/members/marcus-blom
       description: Meshery adapter for management of Cilium Service Mesh.
-      repository: "https://github.com/meshery/meshery-cilium"
+      repository: https://github.com/meshery/meshery-cilium
     - project: MeshKit
-      image: /images/meshery/icon-only/meshery-logo-light.svg
+      image: icons/meshery-logo-light.svg
       language: Golang,Cuelang
       maintainers_name:
-        - "Aisuko Li"
+        - Aisuko Li
+        - Mia Grenell
       link:
-        - "https://layer5.io/community/members/aisuko-li"
+        - https://layer5.io/community/members/aisuko-li
+        - https://layer5.io/community/members/mia-grenell
       description: Toolkit for Layer5's microservices.
-      repository: "https://github.com/layer5io/meshkit"
+      repository: https://github.com/layer5io/meshkit
     - project: Meshery Adapter Library
-      image: /images/meshery/icon-only/meshery-logo-light.svg
+      image: icons/meshery-logo-light.svg
       language: Golang, gRPC
       maintainers_name:
-        - "Michael Gfeller"
+        - Michael Gfeller
+        - Mericio Salazar
       link:
-        - "https://layer5.io/community/members/michael-gfeller"
+        - https://layer5.io/community/members/michael-gfeller
+        - https://layer5.io/community/members/mericio-salazar
       description: A common and consistent set of functionality for Meshery Adapters.
-      repository: "https://github.com/layer5io/meshery-adapter-library"
+      repository: https://github.com/layer5io/meshery-adapter-library
     - project: Meshery Adapter Template
-      image: /images/meshery/icon-only/meshery-logo-light.svg
+      image: icons/meshery-logo-light.svg
       language: Golang, gRPC
       maintainers_name:
-        - "Vacant"
+        - Kate Suttons
       link:
-        - "#"
+        - https://layer5.io/community/members/kate-suttons
       description: A GitHub repo used as a template for new Meshery Adapters.
-      repository: "https://github.com/layer5io/meshery-adapter-template"
+      repository: https://github.com/layer5io/meshery-adapter-template

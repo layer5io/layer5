@@ -1,0 +1,32 @@
+{{- /* /community/community-managers/ — port of src/sections/Community/CommunityManagers (index.js + styles.js).
+     Text: data/community/managers.yaml. Cards: members with badge "community" and status Active (profile-card partial). */ -}}
+{{ define "main" }}
+{{- $d := site.Data.community.managers -}}
+{{- $list := slice -}}
+{{- range (where site.RegularPages "Section" "members").ByParam "name" -}}
+  {{- if and (eq (printf "%v" .Params.status) "Active") (in (.Params.badges | default slice) "community") }}{{ $list = $list | append . }}{{ end -}}
+{{- end -}}
+<div class="cm-page cm-managers">
+  <div class="container">
+    <section class="cm-grid-section">
+      <h1 class="cm-h1">{{ $d.heading }}</h1>
+      <p>{{ $d.intro }}</p>
+      <ul class="cm-cards">
+        {{- range $list }}
+        {{ partial "sections/members/profile-card.html" (dict "page" . "flags" (merge (partial "sections/members/flags.html" .) (dict "meshmate" false)) "hidden" false) }}
+        {{- end }}
+      </ul>
+    </section>
+    {{- range $d.quotes }}{{ partial "sections/community/inline-quote.html" . }}{{ end }}
+    <div class="cm-managers__expect">
+      <h2>{{ $d.expect.heading }}</h2>
+      {{- range $d.expect.paragraphs }}<p>{{ . }}</p>{{ end }}
+    </div>
+    <div class="cm-managers__meet">
+      <h2>{{ $d.more.heading }}</h2>
+      <p>{{ $d.more.body | safeHTML }}</p>
+    </div>
+    {{ partial "sections/community/code-of-conduct.html" . }}
+  </div>
+</div>
+{{ end }}

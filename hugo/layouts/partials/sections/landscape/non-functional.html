@@ -1,0 +1,9 @@
+{{- /* Non-Functional tab (src/sections/Landscape/non-functional.js). ServiceMeshTimeline.js reverses the shared
+       non_functional array in place at import time, so the live table lists it newest first; keep that order. */ -}}
+{{- $cols := slice
+  (dict "header" "Category" "key" "category") (dict "header" "Name" "key" "name") (dict "header" "Open source" "key" "opensource")
+  (dict "header" "Governance" "key" "governance") (dict "header" "Primary Language" "key" "primary_lang")
+  (dict "header" "Project Announce" "key" "announce_date") (dict "header" "GA/1.0" "key" "ga_1_date")
+  (dict "header" "Commercial Offerings" "key" "commercial")
+-}}
+{{ partial "sections/landscape/landscape-table.html" (dict "columns" $cols "rows" (collections.Reverse (index . "non-functional")) "placeholder" "Find your mesh...") }}

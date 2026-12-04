@@ -1,0 +1,10 @@
+{{- /* News grid filter bar: Coverage / Releases toggles (category contains "Coverage" / "Press Release") and title search. */ -}}
+{{- $cov := 0 }}{{ $rel := 0 -}}
+{{- range .Pages }}{{ $c := string (.Params.category | default "") }}{{ if strings.Contains $c "Coverage" }}{{ $cov = add $cov 1 }}{{ end }}{{ if strings.Contains $c "Press Release" }}{{ $rel = add $rel 1 }}{{ end }}{{ end -}}
+<div class="rn-news-filters" data-news-filters>
+  <div class="rn-news-filters__buttons">
+    <button type="button" class="btn rn-news-filters__btn" aria-pressed="false" data-news-filter="Coverage">Coverage ({{ $cov }})</button>
+    <button type="button" class="btn rn-news-filters__btn" aria-pressed="false" data-news-filter="Press Release">Releases ({{ $rel }})</button>
+  </div>
+  <div class="rn-news-filters__search">{{ partial "sections/resources/search.html" (dict "id" "news-search" "label" "Search news") }}</div>
+</div>

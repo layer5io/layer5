@@ -1,0 +1,20 @@
+{{- /* "Join the Layer5 community. Subscribe." band (Gatsby: src/sections/subscribe/subscribe.js, form "footer-subscribe").
+       Submits through the shared [data-newsletter] handler in assets/js/main.js (same fields as partials/newsletter.html).
+       Context: (dict "msg" "Layer5"). */ -}}
+{{- $msg := .msg | default "Layer5" -}}
+<section class="subscribe-band">
+  <form class="subscribe-band__form" name="contactform" method="post" data-newsletter data-endpoint="{{ site.Params.forms.newsletter }}" data-interests="community-newsletter" novalidate>
+    <div class="subscribe-band__row">
+      <div class="subscribe-band__title">
+        <h2>Join the <span>{{ $msg }}</span> community. Subscribe.</h2>
+      </div>
+      <div class="subscribe-band__fields">
+        <label class="sr-only" for="sub-EMAIL">Email Address</label>
+        <input id="sub-EMAIL" class="subscribe-email" type="email" name="EMAIL" placeholder="Email Address" autocomplete="email" required>
+        <div class="hp" aria-hidden="true"><label for="sub-company-website">Company website</label><input id="sub-company-website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-secondary subscribe-band__submit" type="submit">Subscribe</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,14 @@
+{{- /* Legal page (Gatsby src/sections/Company/Legal/*): gradient header, side navigation, Markdown body, Previous/Next.
+     The legal text lives in content/company/legal/*.md. */ -}}
+{{ define "main" }}
+<section class="company-page legal-page{{ with .Params.base_text }} legal-page--{{ . }}{{ end }}">
+  {{ partial "sections/company/page-header.html" (.Params.heading | default .Title) }}
+  <div class="legal-layout">
+    {{ partial "sections/company/legal/toc.html" . }}
+    <div class="terms-content">
+      {{ .Content }}
+    </div>
+  </div>
+  {{ partial "sections/company/legal/pagination.html" . }}
+</section>
+{{ end }}

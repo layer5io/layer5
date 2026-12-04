@@ -1,38 +1,56 @@
-<div class="repository-overview">
-  {{ range hugo.Data.handbook.repository_overview }}
-    <h3>{{ .category }} Projects</h3>
-    <div class="table-container">
-      <table class="repo-table">
-        <thead>
-          <tr>
-            <th>Site</th>
-            <th>Project</th>
-            <th>Framework</th>
-            <th>Maintainers</th>
-            <th>Repo</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{ range .subdata }}
-            <tr>
-              <td>
-                {{ if .site }}<a href="{{ .site }}" target="_blank" rel="noreferrer">{{ end }}
-                {{ if .image }}<img class="site-icon" src="{{ .image | relURL }}" alt="{{ .project }}">{{ end }}
-                {{ if .site }}</a>{{ end }}
-              </td>
-              <td>{{ .project }}</td>
-              <td>{{ .language }}</td>
-              <td>{{ delimit .maintainers_name ", " }}</td>
-              <td>
-                {{ if .repository }}
-                  <a href="{{ .repository }}" target="_blank" rel="noreferrer">GitHub</a>
-                {{ end }}
-              </td>
-            </tr>
-          {{ end }}
-        </tbody>
-      </table>
-    </div>
-  {{ end }}
+{{- /* Repository overview tables (src/collections/handbook/repository-overview/index.mdx).
+     Input: dict "page" (the repository-overview page; icons are its resources) "kind" ("frontend" | "backend").
+     Rows from data/handbook/repository_overview.yaml: the Frontend category is one table, every other category a table. */ -}}
+{{- $page := .page -}}
+{{- $kind := .kind -}}
+{{- $github := $page.Resources.Get "github.svg" -}}
+{{- define "partials/handbook/repo-icon.html" -}}
+  {{- with .page.Resources.Get .src }}<span class="hb-repo__img"><img class="{{ $.class }}" src="{{ .RelPermalink }}" alt="{{ $.alt }}" loading="lazy"></span>{{ end -}}
+{{- end -}}
+{{- define "partials/handbook/repo-maintainers.html" -}}
+  {{- $links := .link | default slice -}}
+  {{- range $i, $name := .maintainers_name -}}
+    {{- $sep := cond (gt $i 0) ", " "" -}}
+    {{- if eq $name "Vacant" }}<span>{{ $sep }}</span>{{ $name }}{{ else }}<a href="{{ index $links $i }}"><span>{{ $sep }}</span>{{ $name }}</a>{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- range hugo.Data.handbook.repository_overview }}
+{{- $front := eq .category "Frontend" }}
+{{- if eq $front (eq $kind "frontend") }}
+<div class="table-container">
+  <table class="hb-repo{{ if $front }} frontendTable{{ end }}">
+    <thead>
+      <tr>
+        {{- if $front }}
+        <th class="linkscol">Site</th><th>Project</th><th>Framework</th><th>Maintainers</th><th class="linkscol">Repo</th>
+        {{- else }}
+        <th>{{ .category }}</th><th>Language</th><th>Description</th><th>Maintainers</th><th class="linkscol">Repo</th>
+        {{- end }}
+      </tr>
+    </thead>
+    {{- range .subdata }}
+    <tbody>
+      {{- if $front }}
+      <tr>
+        <td><a href="{{ .site }}" target="_blank" rel="noreferrer">{{ partial "handbook/repo-icon.html" (dict "page" $page "src" .image "class" "site-icon" "alt" (printf "%s site" .project)) }}</a></td>
+        <td>{{ .project }}</td>
+        <td>{{ .language }}</td>
+        <td>{{ partial "handbook/repo-maintainers.html" . }}</td>
+      {{- else }}
+      <tr{{ if eq .accessRequired "*archived" }} class="archived-project"{{ end }}>
+        <td>{{ partial "handbook/repo-icon.html" (dict "page" $page "src" .image "class" (cond (eq .project "SMP Action") "site-icon inline smp-action" "site-icon inline") "alt" "") }} {{ .project }}</td>
+        <td>{{ .language }}</td>
+        <td>{{ .description }}</td>
+        <td>{{ partial "handbook/repo-maintainers.html" . }}</td>
+      {{- end }}
+        <td>
+          <a href="{{ .repository }}" target="_blank" rel="noreferrer" aria-label="{{ .project }} on GitHub">{{ with $github }}<span class="hb-repo__img"><img class="github-icon" src="{{ .RelPermalink }}" alt="" loading="lazy"></span>{{ end }}</a>
+          <div class="accessRequired">{{ .accessRequired }}</div>
+        </td>
+      </tr>
+    </tbody>
+    {{- end }}
+  </table>
 </div>
-
+{{- end }}
+{{- end }}

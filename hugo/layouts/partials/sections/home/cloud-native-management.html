@@ -1,0 +1,37 @@
+{{- /* sections/home/cloud-native-management.html — "Meshery is a self-service engineering platform"
+       (Gatsby: src/sections/Home/CloudNativeManagement). The YouTube player is a Phase 4 island (data-island="video");
+       this renders its poster linking to the video. */ -}}
+{{- $bg := resources.Get "images/home/cloud-native-management/background.svg" -}}
+{{- $play := resources.Get "images/home/play-button.webp" -}}
+<section class="home-cnm">
+  <div class="home-cnm__section">
+    <div class="g-row home-cnm__row">
+      <div class="g-col g-col--sm-12 g-col--md-6 g-col--lg-6 home-cnm__left-col">
+        <div class="home-cnm__left">
+          <div class="home-cnm__left-child">
+            <div class="home-cnm__svg-bg" aria-hidden="true"><img src="{{ $bg.RelPermalink }}" alt="" loading="lazy"></div>
+            <div class="g-title g-title--left home-cnm__title">
+              <p class="home-cnm__eyebrow">Meshery is</p>
+              <h2 class="home-cnm__demo"><span>a self-service engineering platform</span></h2>
+              <div class="home-cnm__statement">
+                <div class="home-cnm__description">
+                  <p>A cloud native manager that enables the design and management of all Kubernetes-based infrastructure and applications (multi-cloud).</p>
+                  <p>Among other features, As an extensible platform, Meshery offers visual and collaborative GitOps, freeing you from the chains of YAML while managing Kubernetes multi-cluster deployments.</p>
+                </div>
+              </div>
+              <div class="home-cnm__join">
+                <a class="g-btn g-btn--primary" href="{{ "cloud-native-management/meshery" | relURL }}">Extend your control</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="g-col g-col--sm-12 g-col--md-6 g-col--lg-6 home-cnm__right-col">
+        <a class="home-cnm__video g-video" href="https://youtu.be/qaoYRP3oLok" target="_blank" rel="noopener noreferrer" data-island="video" data-video-id="qaoYRP3oLok" aria-label="Play video: Meshery dashboard tour">
+          {{- partial "image.html" (dict "src" "home/cloud-native-management/meshery-dashboard-hero-image.webp" "alt" "Meshery dashboard" "class" "home-cnm__img" "sizes" "(min-width: 768px) 55vw, 100vw") -}}
+          <img class="g-video__play" src="{{ $play.RelPermalink }}" alt="" aria-hidden="true" width="64" height="64" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

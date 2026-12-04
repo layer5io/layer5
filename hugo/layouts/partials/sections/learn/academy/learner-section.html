@@ -1,0 +1,26 @@
+{{- /* Gatsby: src/components/Academy/Learners-Section/LearnerSection.js */ -}}
+<section class="ac-audience ac-learners">
+  <div class="ac-audience__content">
+    <div class="ac-audience__text">
+      <h2>{{ .heading }}</h2>
+      <p>{{ .text }}</p>
+      <ul class="ac-audience__features">
+        {{- range .features }}
+        <li>{{ . | safeHTML }}</li>
+        {{- end }}
+      </ul>
+      {{ partial "button.html" (dict "url" .button.url "text" .button.text "style" "primary") }}
+    </div>
+    <div class="ac-stats">
+      <h3>{{ .stats_heading }}</h3>
+      <div class="ac-stats__grid">
+        {{- range .stats }}
+        <div class="ac-stats__item">
+          <span class="ac-stats__number">{{ .number }}</span>
+          <span class="ac-stats__label">{{ .label }}</span>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>

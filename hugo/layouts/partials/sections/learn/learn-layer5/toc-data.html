@@ -1,0 +1,12 @@
+{{- /* toc-data.html — a course's chapters in Gatsby's TOC order (src/templates/learn-chapter.js sortedTOCData):
+     frontmatter.order ascending (missing = 100), ties in content-path order (allMdx order; the sort is stable).
+     Context: the course section page. Returns a slice of chapter pages. */ -}}
+{{- $rows := slice -}}
+{{- range .RegularPagesRecursive -}}
+  {{- if eq .Params.pageType "chapter" -}}
+    {{- $rows = $rows | append (dict "key" (printf "%05d|%s" (int (.Params.order | default 100)) .File.Path) "page" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- $out := slice -}}
+{{- range sort $rows "key" }}{{ $out = $out | append .page }}{{ end -}}
+{{- return $out -}}

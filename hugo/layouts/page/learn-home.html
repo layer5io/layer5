@@ -1,0 +1,15 @@
+{{- /* /learn/ landing page. Gatsby: src/pages/learn/index.js → src/sections/Learn/index.js. Copy: data/learn/home.yaml. */ -}}
+{{ define "main" }}
+{{- $d := site.Data.learn.home -}}
+<div class="learn-home">
+  <div class="page-header-section">
+    <h1>{{ $d.hero.title }}</h1>
+    <p class="page-header-section__subtitle">{{ $d.hero.subtitle }}</p>
+  </div>
+  {{ partial "sections/learn/home/books.html" (dict "page" . "data" $d.books) }}
+  {{ partial "sections/learn/home/workshops.html" (dict "page" . "data" $d.workshops "feedback" $d.feedback) }}
+  {{ partial "sections/learn/home/learn.html" (dict "page" . "data" $d.labs) }}
+  {{ partial "sections/learn/home/learning-path.html" (dict "page" . "data" $d.learning_paths) }}
+  {{ partial "sections/learn/home/join-community.html" (dict "page" . "data" $d.join) }}
+</div>
+{{ end }}

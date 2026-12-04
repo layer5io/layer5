@@ -1,0 +1,45 @@
+# Meshery page "Your full-service cloud native manager" columns (Gatsby: src/sections/Meshery/Features-Col/data/index.js).
+# count.value: Lifecycle = published integrations rounded up to the next 10 (382 → 390 at master 9073392);
+# Optimization = live total from https://cloud.layer5.io/api/performance/results/total (island "performance-count").
+- name: Lifecycle
+  description: Manage and operate your cloud native infra from discovery to deployment.
+  services:
+    - Multi-cluster operations from a central console
+    - Discover, deploy, and visualize Kubernetes clusters
+    - Dry-run capabilities and change previews in pull requests
+    - Meshery CLI (mesheryctl) for streamlined cluster ops
+    - Bulk import of infrastructure as code from GitHub
+    - Helm chart generation and environment configuration
+    - Workspaces for centralized team and project management
+    - Environments for grouped resource access and control
+    - GitOps snapshots and insights in pull requests
+    - Role-based access control and multi-tenant support
+  count: { value: "390", suffix: "+", description: cloud native integrations }
+- name: Configuration
+  description: Design, validate, and version your infra with visual tools and best practices.
+  services:
+    - Drag-and-drop infrastructure designer (Kanvas)
+    - 400+ reusable design templates and patterns
+    - Define semantic and non-semantic relationships visually
+    - "Export designs: Kubernetes, Helm, Docker Compose, OCI"
+    - Static validation and OPA-based policy enforcement
+    - Version control and inline design review tools
+    - Custom models with OCI registry support
+    - Web terminal for direct container/pod access
+    - "Extension points: gRPC adapters, hot-loadable React and Golang plugins"
+    - REST and GraphQL APIs for platform extensibility
+  count: { value: "1,500", suffix: "", description: standardized components }
+- name: Optimization
+  description: Assess, benchmark, and improve the performance of your infra.
+  services:
+    - Performance profiles for consistent benchmarking
+    - "Built-in load generators: Fortio, Wrk2, Nighthawk"
+    - Comparative testing with visual result analysis
+    - "Statistical reporting: latency histograms, buckets"
+    - Cloud Native Performance spec compliance
+    - Historical performance tracking across versions
+    - Prometheus and Grafana integration for metrics
+    - Support for soak, burst, and capacity tests
+    - HTTP, TCP, and gRPC load generation support
+    - Behavioral comparison of CNFs across deployments
+  count: { value: "161,598", suffix: "", description: performance tests run, island: performance-count }

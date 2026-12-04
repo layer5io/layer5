@@ -1,0 +1,8 @@
+{{- /* Extra fields of the "contact" marketing form (Gatsby components/CommonForm, form === "contact").
+     Called from shortcodes/common-form.html with the form's id prefix. */ -}}
+<input type="hidden" name="scope" value="Community">
+<label for="{{ . }}-subject">Subject <span class="req" aria-hidden="true">*</span></label>
+<input id="{{ . }}-subject" name="subject" required>
+<label for="{{ . }}-message">Message <span class="req" aria-hidden="true">*</span></label>
+<textarea id="{{ . }}-message" name="message" rows="8" required></textarea>
+<p class="lead-form__consent">By providing my contact information, I authorize Layer5 to contact me with communications about Layer5's products and services.</p>

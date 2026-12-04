@@ -1,0 +1,14 @@
+# Gatsby src/sections/Kanvas/kanvas-platform.js "Choose Your Deployment Model".
+- title: Self-Hosted
+  carousel_title: Self-hosted
+  description: Keep your Kanvas designs internal to your workplace. Get remote support from Layer5 when you need it.
+  url: https://docs.layer5.io/cloud/self-hosted
+  image: kanvas/platform/datacenter-crash.svg
+  alt: Kanvas Self-hosted
+- title: Cloud
+  carousel_title: Cloud
+  description: Connect to Layer5 Cloud and have your Kanvas designs versioned and available for team sharing and real-time collaboration.
+  url: https://docs.layer5.io/cloud
+  carousel_url: https://docs.layer5.io/cloud/
+  image: kanvas/platform/meshery-cloud.svg
+  alt: Kanvas Cloud

@@ -1,0 +1,10 @@
+{{- /* An internship / job card (OpportunityCard in Careers-Internship-grid). Context: the career page. */ -}}
+<div class="opportunity">
+  <a class="opportunity__card" href="{{ .RelPermalink }}">
+    <div class="opportunity__peek">{{ partial "image.html" (dict "src" "images/layer5/layer5-peek-card-edited.svg" "decorative" true) }}</div>
+    <div class="opportunity__text">
+      <h3>{{ .Title }}</h3>
+      <p>{{ .Params.abstract }}</p>
+    </div>
+  </a>
+</div>

@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{- /* /cloud-native-management/generate-kubernetes-architecture-diagram/ — Gatsby src/sections/Kubernetes-Diagram (FeatureHero, diagram, review slider).
+     Shared partials: partials/sections/cnm/diagram/; copy: data/cnm/diagrams.yaml (kubernetes). */ -}}
+{{- $d := hugo.Data.cnm.diagrams.kubernetes -}}
+<div class="cnm cnm--cnm-diagram cnm--cnm-kubernetes-diagram cnm-base">
+  {{ partial "sections/cnm/diagram/feature-hero.html" (dict "data" $d.hero) }}
+  {{ partial "sections/cnm/diagram/diagram.html" (dict "key" "kubernetes") }}
+  {{ partial "sections/cnm/review-slider.html" . }}
+</div>
+{{ end }}

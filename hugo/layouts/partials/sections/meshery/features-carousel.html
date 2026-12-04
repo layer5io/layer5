@@ -1,0 +1,60 @@
+{{- /* sections/meshery/features-carousel.html — Gatsby src/components/Features-carousel: a selectable feature list with
+       its image (>= 768px) and a one-slide carousel (< 768px). Both start on the first feature; assets/js/sections/meshery.js
+       switches them (Phase 4 island "features-carousel"). Context: (dict "features" <list> "id" "prefix" "heading" "Features") */ -}}
+{{- $id := .id | default "mshr-feat" -}}
+{{- define "partials/inline/mshr-fc-content.html" -}}
+  {{- $img := partial "image.html" (dict "src" .f.image "alt" .f.alt "sizes" "(min-width: 768px) 50vw, 100vw") -}}
+  {{- if .f.paragraphs -}}
+  <div class="{{ if .f.full }}feature-expose-full{{ else }}feature-expose{{ end }}">
+    {{ $img }}
+    {{- range .f.paragraphs }}
+    <p>{{ . }}</p>
+    {{- end }}
+  </div>
+  {{- else -}}
+  {{ $img }}
+  {{- end -}}
+{{- end -}}
+{{- define "partials/inline/mshr-fc-link.html" -}}
+  {{- with .link -}}
+  {{- $ext := not (hasPrefix . "/") -}}
+  <a class="learn-more-link" href="{{ . }}"{{ if $ext }} target="_blank" rel="noopener noreferrer"{{ end }}>Explore {{ partial "sections/meshery/icon.html" (dict "name" "arrow-forward") }}</a>
+  {{- end -}}
+{{- end -}}
+<div class="mshr-fc" data-island="features-carousel">
+  <div class="mshr-fc__carousel" data-mshr-carousel>
+    <h2 class="main-heading">{{ .heading | default "Features" }}</h2>
+    {{- range $i, $f := .features }}
+    <div class="mshr-fc__slide" id="{{ $id }}-slide-{{ $i }}"{{ if $i }} hidden{{ end }}>
+      <div class="feature active-feature">
+        <span class="heading">{{ $f.title }}</span>
+        <div class="body"><p>{{ $f.description }}</p></div>
+      </div>
+      <div class="terminal-wrapper">{{ partial "inline/mshr-fc-content.html" (dict "f" $f) }}</div>
+    </div>
+    {{- end }}
+    <ul class="mshr-fc__dots">
+      {{- range $i, $f := .features }}
+      <li><button type="button" aria-controls="{{ $id }}-slide-{{ $i }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}" aria-label="Show feature {{ add $i 1 }}: {{ $f.title }}"></button></li>
+      {{- end }}
+    </ul>
+  </div>
+  <div class="mshr-fc__features" data-mshr-features>
+    <ul class="options">
+      {{- range $i, $f := .features }}
+      <li class="feature{{ if not $i }} active-feature{{ end }}">
+        <button class="heading" type="button" aria-expanded="{{ if $i }}false{{ else }}true{{ end }}" aria-controls="{{ $id }}-body-{{ $i }} {{ $id }}-panel-{{ $i }}">{{ $f.title }}</button>
+        <div class="body" id="{{ $id }}-body-{{ $i }}">
+          <p>{{ $f.description }}</p>
+          {{ partial "inline/mshr-fc-link.html" $f }}
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+    <div class="terminal-wrapper">
+      {{- range $i, $f := .features }}
+      <div class="mshr-fc__panel" id="{{ $id }}-panel-{{ $i }}"{{ if $i }} hidden{{ end }}>{{ partial "inline/mshr-fc-content.html" (dict "f" $f) }}</div>
+      {{- end }}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,4 @@
+{{- /* {{< handbook-badge-table set="activity|projects|specials" labelledby="<heading id>" >}}
+     Recognition badge table (src/collections/handbook/recognition/BadgeRow.js). Rows from data/handbook/badges.yaml;
+     images are resources of the calling page bundle. */ -}}
+{{- partial "handbook/badge-table.html" (dict "page" .Page "set" (.Get "set") "labelledby" (.Get "labelledby")) -}}

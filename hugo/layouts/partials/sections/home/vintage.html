@@ -1,0 +1,6 @@
+{{- /* sections/home/vintage.html — reusecore/VintageBox: a button group with the dotted decoration behind it.
+       Context: (dict "content" <HTML>). */ -}}
+<span class="g-vintage">
+  {{- with resources.Get "images/home/vintage-1.svg" }}<img class="g-vintage__dots" src="{{ .RelPermalink }}" alt="" aria-hidden="true" width="140" height="56">{{ end -}}
+  {{ .content }}
+</span>

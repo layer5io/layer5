@@ -1,0 +1,79 @@
+{{- /* /solutions/gitops/ — Gatsby src/pages/solutions/gitops/index.js → src/sections/gitops/index.js (gitops.style.js).
+       Four rows (hero, What is GitOps, Kanvas GitHub Action, performance regressions) with logos floating above the green
+       cone, then the review slider reused from /pricing (partials/sections/pricing/reviews.html, styles: [pricing]).
+       Gatsby renders every row heading as h1; only the hero keeps h1 here, the rest are h2 styled the same. */ -}}
+{{ define "main" }}
+{{- $pt := "sections/solutions/gitops/square-point.html" -}}
+{{- $kanvas := dict "src" "solutions/gitops/kanvas-stacked-white.svg" "alt" "Kanvas" -}}
+{{- $smp := dict "src" "solutions/gitops/smp.svg" "dark" "solutions/gitops/smp-light.svg" "alt" "Service Mesh Performance" -}}
+<div class="g-page sgo">
+  <div class="sgo__gradient" aria-hidden="true"></div>
+
+  <div class="sgo__cont sgo__cont--first">
+    <div class="g-row sgo__row">
+      <div class="g-col g-col--xs-10 g-col--sm-10 g-col--md-6 g-col--lg-6 sgo__text">
+        <h1 class="sgo__h">GitOps with Cloud <br>Native Insights</h1>
+        <p class="sgo__desc">Give your pipelines super powers with Meshery's GitHub Actions</p>
+      </div>
+      <div class="g-col g-col--md-6 g-col--lg-6 sgo__hero-images">
+        {{ partial "sections/solutions/gitops/cone.html" (dict "class" "sgo__hero-cone" "logo" (merge $kanvas (dict "class" "sgo__hero-kanvas" "eager" true))) }}
+        {{ partial "sections/solutions/gitops/cone.html" (dict "class" "sgo__hero-cone" "logo" (merge $smp (dict "class" "sgo__hero-smp" "eager" true))) }}
+      </div>
+    </div>
+  </div>
+
+  <div class="sgo__cont sgo__cont--wide">
+    <div class="g-row sgo__row">
+      <div class="g-col g-col--md-6 g-col--lg-6 sgo__text">
+        <h2 class="sgo__h sgo__h--gap">What is GitOps?</h2>
+        {{ partial $pt "GitOps uses Git for defining and tracking infrastructure and app changes." }}
+        {{ partial $pt "It automates syncing actual state with Git's desired state." }}
+        {{ partial $pt "GitOps ensures consistent, auditable changes using code-defined configurations." }}
+        <div class="sgo__center"><a class="g-btn g-btn--primary sgo__btn" href="{{ "resources/cloud-native/what-is-gitops" | relURL }}">Read More</a></div>
+      </div>
+      <div class="g-col g-col--xs-12 g-col--sm-10 g-col--md-6 g-col--lg-6 sgo__image">
+        <div class="sgo__image-cont">{{ partial "image.html" (dict "src" "solutions/gitops/github-light.svg" "dark" "solutions/gitops/github-dark.svg" "alt" "GitHub" "class" "sgo__logo") }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sgo__cont sgo__cont--wide">
+    <div class="g-row sgo__row">
+      <div class="g-col g-col--md-6 g-col--lg-6 sgo__text">
+        <h2 class="sgo__h">Kanvas GitHub Action</h2>
+        {{ partial $pt "See your deployment before you merge" }}
+        {{ partial $pt "Connect Kanvas to your GitHub repo and see changes pull request-to-pull request" }}
+        {{ partial $pt "Get snapshots of your infrastructure directly in your PRs" }}
+        <div class="sgo__buttons">
+          <a class="g-btn g-btn--primary sgo__btn" href="https://cloud.layer5.io/connect/github/new" target="_blank" rel="noreferrer">Install</a>
+          <a class="g-btn g-btn--secondary sgo__btn" href="{{ "solutions/gitops/snapshot" | relURL }}">Learn More</a>
+        </div>
+      </div>
+      <div class="g-col g-col--xs-12 g-col--sm-10 g-col--md-6 g-col--lg-6 sgo__image">
+        {{ partial "sections/solutions/gitops/cone.html" (dict "class" "sgo__image-cont" "cone" "sgo__cone" "logo" (merge $kanvas (dict "class" "sgo__logo"))) }}
+      </div>
+    </div>
+  </div>
+
+  <div class="sgo__cont sgo__cont--wide">
+    <div class="g-row sgo__row">
+      <div class="g-col g-col--xs-12 g-col--sm-10 g-col--md-6 g-col--lg-6 sgo__text">
+        <h2 class="sgo__h">Red light performance regressions</h2>
+        {{- /* Spelling fixed from the live copy ("Baselin", "statistcal", "meausure"). */}}
+        {{ partial $pt "Baseline and track the performance of your services. Put your application service efficient to the test" }}
+        {{ partial $pt "Meshery is the canonical implementation of the Cloud Native Performance specification" }}
+        {{ partial $pt "Define your performance profiles upfront. See statistical analysis with microservice latency and throughput quartiles" }}
+        {{ partial $pt "Meshery includes your choice of load generator, so that you can measure your way" }}
+        <div class="sgo__center"><a class="g-btn g-btn--primary sgo__btn" href="https://github.com/marketplace/actions/performance-testing-with-meshery" target="_blank" rel="noreferrer">Install</a></div>
+      </div>
+      <div class="g-col g-col--md-6 g-col--lg-6 sgo__image sgo__image--end">
+        {{ partial "sections/solutions/gitops/cone.html" (dict "class" "sgo__image-cont" "cone" "sgo__cone" "logo" (merge $smp (dict "class" "sgo__logo"))) }}
+      </div>
+    </div>
+  </div>
+
+  <div class="pricing-page sgo__reviews">
+    {{ partial "sections/pricing/reviews.html" . }}
+  </div>
+</div>
+{{ end }}

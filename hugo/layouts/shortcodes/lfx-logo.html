@@ -2,7 +2,8 @@
 {{- $light := "images/programs/Linux_Foundation_logo.svg" | relURL -}}
 {{- with .Page.Resources.GetMatch "lfx-white.svg" }}{{ $dark = .RelPermalink }}{{ end -}}
 {{- with .Page.Resources.GetMatch "Linux_Foundation_logo.svg" }}{{ $light = .RelPermalink }}{{ end -}}
-<picture class="lfx-logo-picture">
-  <source srcset="{{ $dark }}" media="(prefers-color-scheme: dark)">
-  <img src="{{ $light }}" alt="LFX logo" class="lfx_logo">
-</picture>
+{{- /* Light and dark logos; [data-theme] shows one (themed-img__* in components.css), so the site toggle switches them. */ -}}
+<span class="lfx-logo-picture">
+  <img src="{{ $light }}" alt="LFX logo" class="lfx_logo themed-img__light">
+  <img src="{{ $dark }}" alt="LFX logo" class="lfx_logo themed-img__dark">
+</span>

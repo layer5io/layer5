@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{- /* Gatsby src/pages/cloud-native-management/kanvas/operate.js → sections/Kanvas/Kanvas-visualize/index.js.
+     Data: data/kanvas/operate.yaml. */ -}}
+<div class="cnm cnm-base cnm--kanvas-operate">
+  <div class="op-background" aria-hidden="true">{{ partial "image.html" (dict "src" "kanvas/operate/oval-blur-shape.svg" "decorative" true "eager" true) }}</div>
+  {{ partial "sections/kanvas/operate/KanvasVisualizeBanner.html" . }}
+  {{ partial "sections/kanvas/operate/KanvasVisualizerFeatures.html" (index hugo.Data.kanvas "operate").features }}
+  {{ partial "sections/kanvas/operate/KanvasVisualizerViews.html" . }}
+  {{ partial "sections/kanvas/design/KanvasHeroSection.html" . }}
+  {{ partial "sections/kanvas/operate/DesignDefault.html" . }}
+  {{ partial "sections/cnm/review-slider.html" . }}
+</div>
+{{ end }}

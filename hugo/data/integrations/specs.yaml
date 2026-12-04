@@ -1,0 +1,17 @@
+# "Orchestration and Diagramming" band on integration pages (components/specs via Individual-Integrations/index.js).
+# The AWS and GCP variants apply to the integration titles listed under them; every other integration gets `default`.
+default:
+  title: Kubernetes Orchestration and Diagramming software
+  desc: Orchestrate and design Kubernetes architecture diagrams easily with predefined templates and symbols designed for professionals.
+  url: /cloud-native-management/generate-kubernetes-architecture-diagram
+aws:
+  title: AWS Orchestration and Diagramming Software
+  desc: Orchestrate and Design Amazon Web Services architecture diagrams easily with predefined templates and symbols designed for professionals.
+  url: /cloud-native-management/generate-aws-architecture-diagram
+  titles: ["AWS API Gateway Operator", "AWS API Gateway v2", "AWS Applilcation Autoscaling", "AWS CloudFront", "AWS CloudTrail", "AWS CloudWatch", "AWS CloudWatch Logs", "AWS DynamoDB", "AWS EC2", "AWS Elastic Container Registry", "AWS Elastic Kubernetes Service", "AWS ElastiCache", "AWS ElasticSearch Service", "AWS EMR Containers", "AWS EventBridge", "AWS Identity and Access Management", "AWS Kinesis", "AWS Lambda", "AWS Load Balancer", "AWS MemoryDB for Redis", "AWS MQ", "AWS Node Termination Handler", "AWS Managed Service for Prometheus", "AWS Relational Database Service", "AWS Route 53", "AWS Route 53 Resolver", "AWS Simple Storage Service (S3)", "AWS SageMaker", "AWS Secrets Manager", "AWS Step Functions", "AWS Simple Notification Service", "AWS Target Group Binding", "AWS VPC CNI", "AWS App Mesh", "Kubeform Provider AWS"]
+gcp:
+  title: GCP Orchestration and Diagramming Software
+  desc: Orchestrate and design Google Cloud Platform architecture diagrams easily with predefined templates designed for professionals.
+  url: /cloud-native-management/generate-gcp-architecture-diagram
+  titles: ["Google Cloud Platform"]
+features: [Extensive library of integrations, Infrastructure orchestration, Multi-player editing, Ready-to-use templates, Visual drag & drop, Operate with No Code]

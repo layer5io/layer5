@@ -1,0 +1,44 @@
+{{- /* Gatsby src/sections/Kanvas/kanvas-catalog.js (Catalog). The 3D card ring spins with a pure CSS animation
+     (kept in kanvas.css; paused for prefers-reduced-motion). Data: data/kanvas/catalog.yaml. */ -}}
+{{- $d := hugo.Data.kanvas.catalog -}}
+{{- $n := len $d.cards -}}
+<section class="kanvas-catalog" aria-labelledby="kanvas-catalog-title">
+  <div class="kanvas-catalog__container">
+    <div class="kanvas-catalog__patterns">
+      <p class="kanvas-catalog__caption kanvas-catalog__caption--descr">
+        Kanvas is a sophisticated and delightfully intuitive tool for designing and operating cloud native infrastructure for Kubernetes and Clouds. Choose freestyle composition of your infrastructure by drawing shapes, lines, text, and icons to represent the components and relationships of your Kubernetes clusters or quickstart by selecting a pattern the catalog of predefined templates.
+      </p>
+    </div>
+  </div>
+  <div class="kanvas-catalog__container">
+    <div class="kanvas-catalog__patterns">
+      <div class="kanvas-catalog__text">
+        <h2 class="kanvas-catalog__heading" id="kanvas-catalog-title">Save time with design patterns</h2>
+        <p class="kanvas-catalog__caption">
+          Turbo-charge your infrastructure with power-ups from the <b><a class="kanvas-catalog__link" href="https://meshery.io/catalog">cloud native catalog</a></b>
+        </p>
+      </div>
+      <div class="kanvas-catalog__line" aria-hidden="true"></div>
+      <ul class="kanvas-catalog__services">
+        {{- range $d.services }}
+        <li>
+          {{ partial "image.html" (dict "src" .image "alt" .alt) }}
+          <p>{{ .title }}</p>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    <a class="kanvas-catalog__spin" href="https://meshery.io/catalog">
+      <div class="kanvas-catalog__stage">
+        <div class="kanvas-catalog__carousel">
+          {{- range $i, $c := $d.cards }}
+          <div class="kanvas-catalog__slide" style="--i: {{ $i }}">
+            {{ partial "image.html" (dict "src" (printf "kanvas/catalog-card-images/%s" $c.image) "alt" $c.alt) }}
+          </div>
+          {{- end }}
+        </div>
+      </div>
+      <h3 class="kanvas-catalog__container-caption">Discover best practices. Publish design patterns.</h3>
+    </a>
+  </div>
+</section>

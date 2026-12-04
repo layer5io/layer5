@@ -1,0 +1,35 @@
+{{- /* what-await-section (src/components/Learn-Components/what-await-section) with its Terminal (src/components/Terminal). */ -}}
+{{- $lines := slice
+  (dict "c" "white" "t" "$ mesheryctl pattern apply -f canary-v3.yaml")
+  (dict "c" "navy" "t" "» Deploying...")
+  (dict "c" "green" "t" "✓ Deployment successfully rolled out!")
+  (dict "c" "" "t" " ")
+  (dict "c" "navy" "t" "» Traffic splitting...")
+  (dict "c" "green" "t" "✓ 5% of user requests to v3.")
+  (dict "c" "green" "t" "✓ 30% of user requests to v3.")
+  (dict "c" "green" "t" "✓ 60% of user requests to v3.")
+  (dict "c" "green" "t" "✓ 90% of user requests to v3.")
+  (dict "c" "green" "t" "✓ 100% of user requests to v3.")
+  (dict "c" "" "t" " ")
+  (dict "c" "navy" "t" "Pattern successfully applied. Rollout of 'canary-v3' completed.")
+  (dict "c" "green" "t" "» Prerelease URL: https://payments-v3.meshery.run")
+  (dict "c" "green" "t" "» Release URL: https://payments.meshery.run")
+-}}
+<div class="l5-what-awaits">
+  <div class="l5-what-awaits__info">
+    <h2>Use Cloud Native Patterns</h2>
+    <p>Cloud Native patterns help you get the most out of any cloud native. Each pattern can be used as a template and is customizable.</p>
+    <p class="l5-what-awaits__buttons">
+      {{ partial "button.html" (dict "url" "https://cloud.layer5.io/catalog" "text" "Visit Cloud Native Patterns catalog" "style" "primary") }}
+      {{ partial "button.html" (dict "url" "https://service-mesh-patterns.github.io/service-mesh-patterns/" "text" "Visit Service Mesh Patterns website" "style" "secondary") }}
+    </p>
+  </div>
+  <div class="l5-what-awaits__image">
+    <div class="l5-terminal" role="img" aria-label="Terminal session: mesheryctl applies a canary pattern and shifts traffic to v3">
+      <div class="l5-terminal__bar"><ul class="l5-terminal__controls"><li></li><li></li><li></li></ul></div>
+      <div class="l5-terminal__content"><div class="l5-terminal__scroll">
+        {{- range $lines }}<pre class="{{ .c | default "blue" }}">{{ .t }}</pre>{{ end -}}
+      </div></div>
+    </div>
+  </div>
+</div>

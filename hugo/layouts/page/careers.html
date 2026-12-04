@@ -1,0 +1,29 @@
+{{- /* /careers (src/pages/careers/index.js → src/sections/Careers): intro, Layer5 Culture, the internship grid, join the
+     community and the closing paragraphs. Content: content/careers/_index.md. */ -}}
+{{ define "main" }}
+<div class="careers-page">
+  <header class="l5-page-header careers-page__header"><h1>Come Work with us</h1></header>
+  <div class="container">
+    <p class="careers-page__lead">If you’re a smart, curious person who can make contributions in and out of your areas of expertise, why not start now?</p>
+  </div>
+  <div class="container">
+    <div class="careers-culture">
+      <div class="careers-culture__text">
+        <h2>Layer5 Culture</h2>
+        <p>All team members <strong>are expected to... </strong>take initiative, execute briskly, debate in the discussion, then execute post-haste on the decision, irrespective of the specific decision.</p>
+        <p>All team members <strong>should expect to... </strong>be challenged, to work hard, to play hard, to be recognized, to grow and help others grow.</p>
+        <p><strong>You should... </strong>pay attention to detail and take pride in your work. Know when to prioritize and have the discipline to adhere to those priorities. Focus on the customer. Pay it forward and enable others. Bring solutions with the problems. Take out the trash (do grunt work) as needed.</p>
+      </div>
+      <div class="careers-culture__image">{{ partial "image.html" (dict "src" "images/careers/layer5-culture.webp" "alt" "Five holding Layer5 banner" "eager" true "sizes" "(min-width: 996px) 560px, 90vw") }}</div>
+    </div>
+  </div>
+  <div class="careers-page__opportunities">{{ partial "sections/careers/internship-grid.html" (dict "hide_heading" true) }}</div>
+  {{ partial "sections/careers/join-community.html" . }}
+  <div class="container">
+    <br>
+    <p class="careers-page__center">Open source contributors come in all shapes, sizes, colors and so on. All are welcome in the Layer5 projects and community!!</p>
+    <p class="careers-page__center">Layer5 goes out of its way to welcome and encourage new contributors. We often assign newcomers an onboarding buddy, a MeshMate, to ensure that newcomers get both introduced to the projects within the community and introduced around to other individuals. We strive to help them get a foothold on a crevice of one of our initiatives, instilling and nurturing a sense of ownership, so that they feel at-home as they become a regular contributor.</p>
+    <p class="careers-page__center">We also spend a great deal of time trying to recognize and uplift contributors on the Layer5 and Meshery Twitter accounts whether “contribution” means code or any of the other various forms of being involved int the projects and community. Likewise, we try to lift up contributors’ works on the Layer5 and Meshery LinkedIn pages, too. And, while it’s not a world stage, we openly and publicly share our community meetings on YouTube.</p>
+  </div>
+</div>
+{{ end }}

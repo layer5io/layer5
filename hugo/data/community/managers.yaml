@@ -1,0 +1,15 @@
+# /community/community-managers/ (src/sections/Community/CommunityManagers/index.js).
+# Cards: content/members with the "community" badge and status Active, sorted by name.
+heading: Our Community Managers
+intro: A Community Manager is a person who has an innate drive to contribute to the community's prosperity. A community manager serves as a link between the organisation and its community, overcoming obstacles as they arise—or even before they arise!—by collaborating with other departments and the community to find solutions that benefit the entire community.
+quotes:
+  - { quote: Thank you so much for your kind words. I absolutely love this community., person: Naureen Imran }
+  - { quote: "Thanks for your well wishes on my new job. I would not have landed my job were it not for Layer5's support. The hiring managers at Citi were so impressed based on my experience at Layer5 that I was immediately selected for my new position. I'm and will forever be grateful to the Layer5 community for the positive impact on my life and relationships.", person: Aadhitya Amarendiran }
+expect:
+  heading: What Does a Community Manager Do?
+  paragraphs:
+    - Layer5 Community Managers generally oversee community activities and support ongoing initiatives. They are responsible for the health and growth of the community. Community Managers cultivate an environment which attracts new community members by ensuring that timely and completed responses are provided to questions asked. Aspects of marketing including member and project promotion as well as aspects of project management by organizing meetings and triaging issues are under the purview of Community Managers.
+    - Community Managers work to ensure that existing community members are retained by helping those members stay engaged in projects on an ongoing basis.
+more:
+  heading: Want To Know More About Community Managers?
+  body: Take a look at the <a href="/community/handbook/">Community Handbook</a>

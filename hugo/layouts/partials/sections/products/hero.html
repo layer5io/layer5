@@ -1,0 +1,15 @@
+{{- /* sections/products/hero.html — /products hero (Gatsby: src/sections/Products, .product_hero). Context: (dict "data" data/products/products.yaml). */ -}}
+<div class="products__hero">
+  <div class="products__hero-text">
+    <h1>Effortless Configuration &amp; Complete Control of Your Cloud Native <span>Infrastructure</span>.</h1>
+    <p>Unlock your enterprise's capabilities with our innovative cloud native solutions. Crafted to tackle cloud challenges, our offerings enhance processes for effectiveness, scalability, and flexibility, elevating operations to new efficiencies.</p>
+    <div class="products__btns">
+      <a class="g-btn g-btn--secondary" href="https://cloud.layer5.io/" target="_blank" rel="noreferrer">Explore Now</a>
+      <a class="g-btn g-btn--primary" id="book-a-demo" href="{{ .data.demo_url }}" target="_blank" rel="noreferrer" aria-label="Book a demo">Book a demo</a>
+    </div>
+  </div>
+  <div class="products__hero-img">
+    {{- /* Gatsby shows layer5-products-overview.svg in the dark theme and the -dark variant in the light theme. */ -}}
+    {{ partial "image.html" (dict "src" "products/layer5-products-overview-dark.svg" "dark" "products/layer5-products-overview.svg" "alt" "Layer5 products overview: Kanvas, Meshery and Layer5 Cloud" "class" "products__hero-image" "eager" true) }}
+  </div>
+</div>

@@ -1,0 +1,18 @@
+{{- /* /company/brand/ — Layer5 brand kits (Gatsby: src/pages/company/brand.js → src/sections/Company/Brand).
+     Content: data/company/brand.yaml. Styles: BRAND block in assets/css/sections/company.css. */ -}}
+{{ define "main" }}
+{{- $d := site.Data.company.brand -}}
+<section class="company-page brand-page">
+  {{ partial "sections/company/brand/header.html" $d.header }}
+  <div class="b-row brand-row">
+    <div class="b-col b-col-xs-12 b-col-md-9 brand-col">
+      {{- range $d.sections }}
+      {{ partial "sections/company/brand/section.html" (dict "page" $ "s" .) }}
+      {{- end }}
+    </div>
+    <div class="b-col b-col-md-3 brand-nav-col">
+      {{ partial "sections/company/brand/nav.html" $d.sections }}
+    </div>
+  </div>
+</section>
+{{ end }}

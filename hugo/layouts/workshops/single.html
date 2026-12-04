@@ -1,0 +1,27 @@
+{{- /* /learn/workshops/<slug>/ (src/templates/workshop-single.js -> src/sections/Learn/Workshop-single). */ -}}
+{{ define "main" }}
+{{- $delivered := eq .Params.status "delivered" -}}
+<div class="l5-learn l5-workshop-single">
+  <div class="l5-workshop-single__back">
+    <a href="{{ "/learn/workshops/" | relURL }}">{{ partial "sections/learn/collections/icon.html" "drop-left" }}<span>All Workshops</span></a>
+  </div>
+  <header class="l5-learn-header l5-workshop-single__header">
+    {{ with .Params.thumbnail }}<div class="l5-workshop-single__image">{{ partial "image.html" (dict "page" $ "src" . "alt" $.Title "eager" true "sizes" "(min-width: 44rem) 700px, 90vw") }}</div>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.abstract }}<p class="l5-workshop-single__subtitle">{{ . }}</p>{{ end }}
+  </header>
+  <div class="l5-container">
+    <div class="l5-workshop-single__content">{{ .Content }}</div>
+    <div class="l5-workshop-single__links">
+      {{- $links := slice (dict "k" "slack" "img" "slack_color.webp" "alt" "Slack" "t" "Slack") (dict "k" "slides" "img" "slide_color.webp" "alt" "Slide" "t" "Slides") (dict "k" "eurl" "img" "link_color.webp" "alt" "Link" "t" "Link") (dict "k" "labs" "img" "lab_color.webp" "alt" "Lab" "t" "Labs") (dict "k" "video" "img" "youtube_color.webp" "alt" "Youtube video" "t" "Video") }}
+      {{- range $l := $links }}{{ with index $.Params $l.k }}{{ if $delivered }}
+      <a class="l5-learn-chip" href="{{ . }}" target="_blank" rel="noreferrer">{{ partial "image.html" (dict "src" (printf "socialIcons/%s" $l.img) "decorative" true) }}{{ $l.t }}</a>
+      {{- end }}{{ end }}{{ end }}
+    </div>
+    <div class="l5-workshop-single__bottom">
+      {{ partial "button.html" (dict "url" "mailto:training@layer5.io" "text" "Request a Workshop" "style" "secondary") }}
+      {{ partial "button.html" (dict "url" (.Params.eurl | default "") "text" "Join this Workshop" "style" "primary") }}
+    </div>
+  </div>
+</div>
+{{ end }}

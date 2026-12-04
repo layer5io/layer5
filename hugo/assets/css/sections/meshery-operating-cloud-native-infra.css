@@ -1,0 +1,113 @@
+/* /cloud-native-management/meshery/operating-cloud-native-infra/ (layout meshery-operating-cloud-native-infra).
+   Gatsby sources: src/sections/Meshery/How-meshery-works/{hero/index.js, howitworks.style.js, feature/feature.style.js,
+   specs/specs.style.js, specs/data-card.js}, reusecore/VintageBox. Base typography and theme pairs: meshery-common.css. */
+
+/* ---- Hero ---- */
+.mshr .mshr-hmw-hero { margin-bottom: 4rem; }
+.mshr .mshr-hmw-hero__text { margin: auto; align-self: center; }
+.mshr .mshr-hmw-hero__kicker { font-family: "Qanelas Soft", sans-serif; font-size: 1.25rem; line-height: normal; font-weight: 600; margin: 0; color: var(--mshr-tertiary); }
+.mshr .mshr-hmw-hero__sub { font-family: "Qanelas Soft", sans-serif; font-size: 2.125rem; line-height: normal; font-weight: 400; margin: 0; color: var(--mshr-tertiary); }
+.mshr .mshr-hmw-hero__img { border-radius: 0 0 4.375rem 4.375rem; margin-top: 0; padding-top: 0; }
+.mshr .mshr-hmw-hero__img img { display: block; padding: 2rem; margin: auto; width: 100%; }
+@media (max-width: 62rem) {
+  .mshr .mshr-hmw-hero__kicker { font-size: 1.1rem; }
+  .mshr .mshr-hmw-hero__sub { font-size: 1.75rem; }
+}
+@media (max-width: 992px) {
+  .mshr .mshr-hmw-hero__text { margin-top: 2rem; margin-bottom: 2rem; }
+  .mshr .mshr-hmw-hero__img { margin: auto; padding: 1rem 0 0; }
+}
+
+/* ---- How Meshery works ---- */
+.mshr .mshr-hmw__header h2 { text-align: center; margin: 0 0 32px; font-weight: 700; }
+.mshr .mshr-hmw__header p { max-width: 818px; text-align: center; margin-left: auto; margin-right: auto; }
+@media (max-width: 767px) { .mshr .mshr-hmw__header h2 { margin-bottom: 0; } }
+.mshr .mshr-hmw__content { display: flex; justify-content: space-between; position: relative; }
+@media (max-width: 767px) { .mshr .mshr-hmw__content { flex-direction: column; } }
+.mshr .mshr-hmw__diagram {
+  margin-bottom: 150px;
+  width: 591px;
+  max-width: 100%;
+  flex: none;
+  position: sticky;
+  top: calc(50vh - 249px); /* stretched to the row height as in Gatsby, so the diagram stays beside the first features */
+}
+.mshr .mshr-hmw__diagram-img { display: block; width: 100%; height: auto; }
+@media (max-width: 767px) { .mshr .mshr-hmw__diagram { display: none; } }
+.mshr .mshr-hmw__features { max-width: 470px; margin: 1em 0 1em 50px; padding: 0 0 50px 40px; list-style: none; }
+.mshr .mshr-hmw__features > li:first-child { padding-top: 60px; }
+@media (max-width: 1120px) { .mshr .mshr-hmw__features { margin-left: 64px; } }
+@media (max-width: 1024px) { .mshr .mshr-hmw__features { margin-left: 40px; } }
+@media (max-width: 767px) { .mshr .mshr-hmw__features { margin-left: 0; } }
+@media (max-width: 500px) { .mshr .mshr-hmw__features { padding-left: 0; } }
+.mshr .mshr-hmw__feature { display: flex; }
+.mshr .mshr-hmw__icon { flex-shrink: 0; margin: 7px 1.2rem 0 0; color: var(--mshr-white-black); }
+.mshr .mshr-hmw__icon img, .mshr .mshr-hmw__icon svg { width: 3rem; height: auto; }
+.mshr .mshr-hmw__text h3 { font-size: 1.5rem; font-weight: 600; margin: 0 0 1rem; }
+.mshr .mshr-hmw__text > p { padding-bottom: 80px; }
+@media (max-width: 62rem) { .mshr .mshr-hmw__text h3 { font-size: 1.25rem; } }
+
+/* ---- Specs ---- */
+.mshr .mshr-specs { overflow: hidden; }
+.mshr .mshr-specs__plane {
+  margin-top: 2rem;
+  color: #ffffff;
+  background: linear-gradient(to right, var(--mshr-secondary) 50%, var(--mshr-highlight) 50%);
+}
+@media (max-width: 759px) { .mshr .mshr-specs__plane { background: var(--mshr-highlight); } }
+@media (min-width: 760px) {
+  .mshr .mshr-specs__text, .mshr .mshr-specs__card { flex: 0 0 50%; max-width: 50%; }
+}
+.mshr .mshr-specs__text { position: relative; padding: 6rem; overflow: visible; }
+.mshr .mshr-specs__text h2 { position: relative; color: #ffffff; padding-bottom: 1rem; z-index: 2; }
+.mshr .mshr-specs__text p { position: relative; z-index: 2; color: #ffffff; }
+.mshr .mshr-specs__text::before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: -300px;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--mshr-specs-logo) no-repeat;
+  z-index: 1;
+  opacity: 0.2;
+}
+@media (max-width: 759px) { .mshr .mshr-specs__text { background: var(--mshr-secondary); } }
+@media (max-width: 62rem) { .mshr .mshr-specs__text { padding: 3rem 2rem; } }
+@media (max-width: 36rem) { .mshr .mshr-specs__text { padding-left: 2rem; padding-bottom: 12rem; } }
+@media (max-width: 759px) {
+  .mshr .mshr-specs__card { margin: 0 auto; padding-top: 2.5rem; padding-bottom: 3.5rem; max-width: 32rem; }
+}
+
+.mshr .mshr-data-card {
+  --mshr-card-bg: #ffffff; /* grey222222ToWhite */
+  background: var(--mshr-card-bg);
+  border-radius: 10px;
+  color: var(--mshr-text);
+  padding: 2rem;
+  transition: var(--mshr-ease);
+}
+[data-theme="dark"] .mshr .mshr-data-card { --mshr-card-bg: #222222; }
+.mshr .mshr-data-card ul { list-style: none; padding: 0; margin: 0 0 1em; }
+.mshr .mshr-data-card__col-1 li { display: flex; align-items: center; margin-bottom: 1.5rem; }
+.mshr .mshr-data-card__col-1 img { margin-right: 1rem; }
+.mshr .mshr-data-card__col-1 h3 { font-size: 1.25rem; font-weight: 600; }
+.mshr .mshr-data-card__num { font-family: "Qanelas Soft", sans-serif; font-size: 1.75rem; line-height: normal; font-weight: 700; color: var(--mshr-secondary); margin: 0; }
+.mshr .mshr-data-card__col-2 p:not(.mshr-data-card__num) { font-size: 16px; }
+@media (max-width: 62rem) {
+  .mshr .mshr-data-card__col-1 h3 { font-size: 1.1rem; }
+  .mshr .mshr-data-card__num { font-size: 1.5rem; }
+}
+
+.mshr .mshr-specs__find { position: relative; }
+.mshr .mshr-specs__content { text-align: center; margin: 10rem 0; }
+.mshr .mshr-specs__content h2 { font-size: 1.75rem; font-weight: 600; }
+.mshr .mshr-specs__content p { margin: 1rem 0; }
+@media (max-width: 62rem) { .mshr .mshr-specs__content h2 { font-size: 1.5rem; } }
+
+/* reusecore/VintageBox: dotted decoration under the button */
+.mshr .mshr-vintage { display: inline-block; position: relative; }
+.mshr .mshr-vintage::before { content: var(--mshr-vintage); position: absolute; bottom: -30px; }
+@media screen and (max-width: 450px) and (min-width: 402px) { .mshr .mshr-vintage::before { right: -10px; } }
+@media screen and (max-width: 402px) { .mshr .mshr-vintage::before { content: ""; } }

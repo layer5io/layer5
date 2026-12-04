@@ -1,0 +1,25 @@
+{{- /* Recognition badge table. Input: dict "page" "set" (activity|projects|specials) "labelledby". */ -}}
+{{- $page := .page -}}
+{{- $rows := index hugo.Data.handbook.badges .set | default slice -}}
+<div class="table-container hb-badges" tabindex="0" role="region" aria-labelledby="{{ .labelledby }}">
+  <table>
+    <thead>
+      <tr><th>Badge</th><th>Name</th><th>Badge Key</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      {{- range $b := $rows }}
+      <tr>
+        <td>
+          {{- with $page.Resources.Get .image }}
+          {{- $src := . }}{{ if ne .MediaType.SubType "svg" }}{{ $src = .Fit "100x100 webp" }}{{ end }}
+          <img src="{{ $src.RelPermalink }}" width="50" height="50" alt="{{ $b.name }}" loading="lazy">
+          {{- end }}
+        </td>
+        <td><b>{{ .name }}</b></td>
+        <td><code>{{ .key }}</code></td>
+        <td>{{ .description | safeHTML }}</td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>

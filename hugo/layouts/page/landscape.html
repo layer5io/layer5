@@ -1,0 +1,55 @@
+{{- /* /service-mesh-landscape/ — Gatsby src/pages/service-mesh-landscape.js → src/sections/Landscape/index.js.
+       Data: data/landscape/*.json (scripts/convert-landscape.mjs). Styles: assets/css/sections/landscape.css;
+       tabs, table search/sort and "load more" timeline: assets/js/sections/landscape.js. */ -}}
+{{ define "main" }}
+{{- $d := site.Data.landscape -}}
+<div class="landscape-page">
+  <div class="page-header">
+    <h1 class="page-title">The Service Mesh Landscape</h1>
+  </div>
+  <div class="landscape-page-wrapper">
+    <div class="landscape-container">
+      <div class="landscape-row">
+        {{ partial "sections/landscape/strengths.html" . }}
+
+        <h2 class="sub-heading landscape-section-heading">Service Mesh Timeline</h2>
+        {{ partial "sections/landscape/service-mesh-timeline.html" (dict "page" . "data" $d) }}
+
+        <h2 id="service-mesh-comaprison-matrix" class="sub-heading landscape-section-heading">Service Mesh Comparison Matrix</h2>
+        <div class="landscape-table landscape-tabs" data-landscape-tabs>
+          <div class="landscape-tabs__list" role="tablist" aria-label="Service Mesh Comparison Matrix">
+            {{- range $i, $t := slice "Categories" "Non-Functional" "Functional" "Tools" }}
+            {{- $sel := eq $i 2 }}
+            <button type="button" class="landscape-tabs__tab{{ if $sel }} is-selected{{ end }}" role="tab" id="matrix-tab-{{ $i }}" aria-controls="matrix-panel-{{ $i }}" aria-selected="{{ $sel }}"{{ if not $sel }} tabindex="-1"{{ end }}>{{ $t }}</button>
+            {{- end }}
+          </div>
+          <div class="landscape-tabs__panel" role="tabpanel" id="matrix-panel-0" aria-labelledby="matrix-tab-0" hidden>{{ partial "sections/landscape/categories.html" $d }}</div>
+          <div class="landscape-tabs__panel" role="tabpanel" id="matrix-panel-1" aria-labelledby="matrix-tab-1" hidden>{{ partial "sections/landscape/non-functional.html" $d }}</div>
+          <div class="landscape-tabs__panel" role="tabpanel" id="matrix-panel-2" aria-labelledby="matrix-tab-2">{{ partial "sections/landscape/functional.html" $d }}</div>
+          <div class="landscape-tabs__panel" role="tabpanel" id="matrix-panel-3" aria-labelledby="matrix-tab-3" hidden>{{ partial "sections/landscape/tools.html" $d }}</div>
+        </div>
+
+        <h2 id="smi" class="sub-heading landscape-section-heading">Service Mesh Interface Compliance</h2>
+        <p class="landscape-section-sub-heading">Is your service mesh compliant? <a href="/projects/service-mesh-interface-conformance/">Find out</a>.</p>
+        {{ partial "sections/landscape/smi.html" (dict "page" . "data" $d) }}
+        <div class="Legend">
+          <span>Legend:</span>
+          <div>{{ partial "image.html" (dict "src" "landscape/passing.svg" "alt" "Full") }}Fully Compatible</div>
+          <div>{{ partial "image.html" (dict "src" "landscape/half.svg" "alt" "Half") }}Partially Compatible</div>
+          <div>{{ partial "image.html" (dict "src" "landscape/failing.svg" "alt" "None") }}Incompatible</div>
+        </div>
+
+        <div class="AboutLandscape">
+          {{ partial "image.html" (dict "src" "landscape/layer5_landscape_green.svg" "alt" "Service Mesh Landscape") }}
+          <div>
+            <p>The Service Mesh Landscape is a community-curated collection of service mesh projects. We encourage project maintainers to directly update and represent their service mesh’s functional and non-functional details.</p>
+            <p class="text-gray">Found a discrepancy, missing or out-dated information?</p>
+            {{ partial "button.html" (dict "url" "https://github.com/layer5io/layer5/issues/new?assignees=&labels=area%2Flandscape&template=landscape.md&title=%5BLandscape%5D" "text" "Let Us Know" "style" "primary") }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {{ partial "sections/landscape/subscribe.html" . }}
+</div>
+{{ end }}

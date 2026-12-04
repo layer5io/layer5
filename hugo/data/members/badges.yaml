@@ -1,0 +1,16 @@
+# Badges shown on a member page, in this order (src/sections/Community/Member-single/index.js).
+# key = value in the member's `badges` front matter; tip = tooltip text; icon = assets/images/ sub-path.
+- { key: meshery, tip: Meshery, url: /cloud-native-management/meshery, icon: meshery/icon-only/meshery-logo-light.svg, alt: Meshery logo }
+- { key: smp, tip: SMP, url: /projects/cloud-native-performance, icon: service-mesh-performance/stacked/smp-dark-text.svg, alt: Service Mesh Performance logo }
+- { key: image-hub, tip: Image-hub, url: /projects/image-hub, icon: image-hub/layer5-image-hub.svg, alt: Image Hub logo }
+- { key: landscape, tip: Landscape, url: /service-mesh-landscape, icon: landscape/layer5_landscape_green.svg, alt: Service Mesh Landscape logo }
+- { key: community, tip: Community, url: /community/community-managers, icon: community/community-green.svg, alt: Community logo }
+- { key: docs, tip: Docs, url: "https://docs.meshery.io/", icon: docs/docs.svg, alt: Docs logo }
+- { key: meshery-catalog, tip: Meshery-catalog, url: "https://meshery.io/catalog", icon: meshery/meshery-catalog.svg, alt: Meshery Catalog logo }
+- { key: kanvas, tip: Kanvas, url: /cloud-native-management/kanvas, icon: kanvas/icon-only/kanvas-icon-color.svg, alt: Kanvas logo }
+- { key: docker-extension, tip: Docker-extension, url: /docker-extension-meshery, icon: docker-extension/docker-extension-meshery-logo.svg, alt: Docker Extension logo }
+- { key: nighthawk, tip: Nighthawk, url: /projects/nighthawk, icon: nighthawk/icon-only/SVG/nighthawk-logo.svg, alt: Nighthawk logo }
+- { key: meshery-operator, tip: Meshery-operator, url: /cloud-native-management/meshery/meshery-operator, icon: meshery-operator/meshery-operator-dark.svg, alt: Meshery Operator logo }
+- { key: patterns, tip: Patterns, url: /learn/service-mesh-books/service-mesh-patterns, icon: service-mesh-patterns/service-mesh-pattern.svg, alt: Patterns logo }
+- { key: ui-ux, tip: UI-UX, url: /community/handbook/design-with-layer5, icon: uiuxr/uiuxr.svg, alt: "UI/UX'er logo" }
+- { key: writer, tip: Writer, url: /community/handbook/writing-program, icon: writer-program/writer-program-badge.svg, alt: Writer Program logo }

@@ -1,6 +1,6 @@
 {{- /* shells/article.html — implementation of layouts/_default/article.html (documented there).
      Context: the page, or (dict "page" <page> "hooks" "<set>") to render a page with the hooks in partials/hooks/<set>/
-     instead of its section's (pages that show another page, e.g. layout executive-bio / program-latest). */ -}}
+     instead of its section's (pages that show another page, e.g. layout program-latest). */ -}}
 {{- $page := . }}{{ $set := "" -}}
 {{- if reflect.IsMap . }}{{ $page = .page }}{{ $set = .hooks | default "" }}{{ end -}}
 {{- with $page -}}

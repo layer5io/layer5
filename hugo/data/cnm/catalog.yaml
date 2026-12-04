@@ -1,0 +1,37 @@
+# /cloud-native-management/catalog/ (Gatsby src/sections/Cloud-Native-Catalog/*.js). Images: assets/images/cnm/catalog/.
+rows:
+  - heading: "Harness Well-Architected Kubernetes Patterns"
+    caption: "Discover and use top-quality patterns and conventions as templates for your cloud native infrastructure with Meshery Catalog. Publish your own best practices and share with team members and the world."
+    image: cnm/catalog/catalog-light.svg
+    dark: cnm/catalog/catalog-dark.svg
+    alt: "Kubernetes Patterns Catalog"
+  - heading: "Center of Excellence: Mutli-tentant Platform Engineering Patterns"
+    caption: "Disseminate your organizational best practices by encapsulating them into your own Meshery design patterns. Expose configurable templates for your developer teams for reuse and environment reconfiguration, while retaining the imbued operational practices within your shared designs."
+    image: cnm/catalog/service-mesh-pattern.svg
+    alt: "Service Mesh Patterns"
+  - heading: "Unlock the Power of WebAssembly Filters"
+    caption: "Meshery's management of WASM filters for Envoy offers seamless integration into cloud native infrastructure running Envoy-based data planes."
+    image: cnm/catalog/webssembly_icon.svg
+    alt: "WebAssembly Icon"
+  - heading: "Policy-driven Orchestration and Control Where You Need It"
+    caption: "Inherent standard policy for your organization or override it at your team or individual user-level. Reconfigure Meshery's and your infrastructure's behavior whether applying policy broadly or very specifically."
+    image: cnm/catalog/opa.svg
+    alt: "Open Policy Agent (OPA) Icon"
+
+# patterns.js: the 15 design cards of the rotating 3D carousel, in order.
+cards:
+  - { image: mutual-tls.svg, alt: "Mutual TLS design" }
+  - { image: retries.svg, alt: "Retries design" }
+  - { image: traces.svg, alt: "Traces design" }
+  - { image: denial.svg, alt: "Denial design" }
+  - { image: correlate-event.svg, alt: "Correlate events design" }
+  - { image: only-wagent.svg, alt: "WebAssembly agent design" }
+  - { image: node-agent.svg, alt: "Node agent design" }
+  - { image: single-tenant.svg, alt: "Single tenant design" }
+  - { image: pre-provision.svg, alt: "Pre-provisioning design" }
+  - { image: circuit-breaker.svg, alt: "Circuit breaker design" }
+  - { image: retry-deadline.svg, alt: "Retry deadline design" }
+  - { image: singleton.svg, alt: "Singleton design" }
+  - { image: jwt.svg, alt: "JWT transformer design" }
+  - { image: multicluster.svg, alt: "Multi-cluster design" }
+  - { image: http.svg, alt: "HTTP metrics design" }

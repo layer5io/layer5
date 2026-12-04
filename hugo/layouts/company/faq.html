@@ -1,0 +1,8 @@
+{{- /* FAQ page (Gatsby src/pages/company/faq.js → sections/General/Faq + sections/Discuss-Callout). Questions come
+     from data/faq.json; filtering by category/subcategory is assets/js/sections/company.js. */ -}}
+{{ define "main" }}
+<div class="company-page faq-page">
+  {{ partial "sections/company/faq/faq.html" . }}
+  {{ partial "sections/company/faq/discuss-callout.html" . }}
+</div>
+{{ end }}

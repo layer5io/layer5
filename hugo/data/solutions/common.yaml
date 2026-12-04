@@ -1,0 +1,28 @@
+# Shared solution-page blocks (partials/sections/solutions/common/). Images: assets/images/solutions/common/.
+# see_you: Gatsby src/sections/SeeYou. service_mesh_focused: Gatsby src/sections/Home/Service-mesh-focussed.
+see_you:
+  title: See you in
+  highlight: Meshery
+  text: Take the work out of teamwork.
+  button: { title: Try Playground, url: "https://playground.meshery.io" }
+  shapes:
+    - { src: solutions/common/square.svg, class: square }
+    - { src: solutions/common/pentagon.svg, class: pentagon }
+    - { src: solutions/common/hexagon.svg, class: hexagon }
+    - { src: solutions/common/octagon.svg, class: heptagon }
+    - { src: solutions/common/cursor-1.svg, class: cursor-1 }
+    - { src: solutions/common/cursor-2.svg, class: cursor-2 }
+service_mesh_focused:
+  enterprise-path:
+    kicker: Cloud neutral.
+    title: Cloud native focused
+    tagline: Dedicated to empowering you to expect more from your infrastructure.
+    image: solutions/common/enterprise-path-book.webp
+    alt: The Enterprise Path to Service Mesh Architectures, 2nd Edition
+    quote: "\"Diverse microservices patterns and technologies, together with the requirements of given microservice applications, provide myriad opportunities for service mesh differentiation and specialization - including meshes native to specific cloud platforms. This will lead to a world where many enterprises use multiple service mesh products, whether separately or together.\""
+    url: /learn/service-mesh-books/the-enterprise-path-to-service-mesh-architectures-2nd-edition
+  patterns:
+    image: homePage-images/service-mesh-patterns.webp
+    alt: Service Mesh Patterns
+    quote: "\"A service mesh is a layer in your infrastructure that facilitates communication between services… and so much more. Its value is enormous, and the value you derive from one is very much related to what role you play in the design, implementation, and operations of your cloud native applications and infrastructure.\""
+    url: /learn/service-mesh-books/service-mesh-patterns

@@ -1,0 +1,15 @@
+{{- /* Gatsby src/sections/SeeYou ("See you in Meshery", floating whiteboard shapes). */ -}}
+<div class="pr-seeyou">
+  <div class="cnm-container pr-seeyou__inner" id="see-you-canvas">
+    <div class="pr-seeyou__headings">
+      <span class="pr-use__heading pr-seeyou__heading"><h2>See you in <span class="pr-use__highlight">Meshery</span></h2></span>
+      Take the work out of teamwork.
+    </div>
+    {{- range slice "square" "pentagon" "hexagon" "octagon" "cursor-1" "cursor-2" }}
+    <div>{{ partial "image.html" (dict "src" (printf "kanvas/peer-reviews/%s.svg" .) "decorative" true "class" (printf "pr-seeyou__shape pr-seeyou__%s" .)) }}</div>
+    {{- end }}
+    <div>
+      <a class="cnm-btn cnm-btn--primary pr-seeyou__btn" href="https://playground.meshery.io" target="_blank" rel="noreferrer">Try Playground</a>
+    </div>
+  </div>
+</div>

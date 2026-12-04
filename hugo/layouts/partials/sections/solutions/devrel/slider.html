@@ -1,0 +1,10 @@
+{{- /* sections/solutions/devrel/slider.html — Gatsby src/sections/Devrel-platform/picture-slider.js (react-slick, one slide, autoplay
+       with arrows). Static first state: a scroll-snap track showing one slide at a time; autoplay and arrows are the Phase 4
+       island "devrel-slider". Param: list of {image, alt} under assets/images/solutions/devrel/. */ -}}
+<div class="sdr-slider" data-island="devrel-slider">
+  <div class="sdr-slider__track" tabindex="0" role="region" aria-label="Screenshots">
+    {{- range . }}
+    <div class="sdr-slider__slide">{{ partial "image.html" (dict "src" (printf "solutions/devrel/%s" .image) "alt" .alt "sizes" "(min-width: 768px) 555px, 100vw") }}</div>
+    {{- end }}
+  </div>
+</div>

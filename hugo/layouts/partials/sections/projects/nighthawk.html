@@ -1,0 +1,130 @@
+{{- /* Nighthawk (Gatsby: src/sections/Projects/Nighthawk). Styles: assets/css/sections/projects-nighthawk.css.
+       Live data: the "Meshery Tests" counter (Gatsby fetches sections/Counters URL and animates it) renders its static first
+       state; data-island="nighthawk" + data-endpoint let Phase 4 fill it in. */ -}}
+{{- $d := site.Data.projects.nighthawk -}}
+{{- $check := `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M28 14L17 25L12 20"/></svg>` | safeHTML -}}
+<section class="nighthawk-page" id="projects">
+  <div class="container">
+    <div class="hero-section">
+      <div class="row">
+        <div class="col--12 col--md-6">
+          {{ partial "image.html" (dict "src" "images/projects/nighthawk/nighthawk-colorMode-light.svg" "dark" "images/nighthawk/with-name/SVG/nighthawk-colorMode.svg" "alt" "Nighthawk logo" "class" "logo" "eager" true) }}
+        </div>
+        <div class="col--12 col--md-6">
+          <div class="hero-text">
+            <h1>Unlock distributed systems behavioral performance analysis</h1>
+            <p>Meshery is the easiest way to get started with Nighthawk on any cloud or platform.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats" data-island="nighthawk" data-endpoint="https://cloud.layer5.io/api/performance/results/total">
+      <div class="row">
+        {{- range $d.stats }}
+        <div class="col--12 col--sm-6 col--md-3">
+          <p class="stats__value"{{ if .live }} data-counter="totalRuns"{{ end }}>{{ .value }}</p>
+          <p>{{ .label }}</p>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+
+    <div class="explain-1">
+      <h2 class="nh-big">What is Nighthawk?</h2>
+      <p>Nighthawk is a versatile HTTP load testing tool built out of a need to drill HTTP services with a constant request rate or with an adaptive request rate. Layer5 offers a custom distribution of Nighthawk with intelligent adaptive load controllers to automatically identify optimal configurations for your service mesh deployment.
+        As a Layer 7 performance characterization tool supporting HTTP/HTTPS/HTTP2, Nighthawk is Meshery's (and Envoy's) load generator and is written in C++.</p>
+      {{ partial "image.html" (dict "src" "images/projects/nighthawk/rectangle-479.webp" "alt" "Nighthawk results compared in Meshery" "sizes" "(min-width: 1200px) 912px, 80vw") }}
+    </div>
+
+    <div class="explain-2">
+      <div class="row align">
+        <div class="col--12 col--md-6">
+          <div class="text">
+            <h2>Nighthawk and Meshery</h2>
+            <p>Meshery integrates Nighthawk as one of (currently) three choices of load generator for characterizing and managing the performance of service meshes and their workloads. </p>
+          </div>
+        </div>
+        <div class="col--12 col--md-6">
+          {{ partial "image.html" (dict "src" "images/projects/nighthawk/optimizing-your-average-response-time.webp" "alt" "Optimizing your average response time" "sizes" "(min-width: 768px) 50vw, 100vw") }}
+        </div>
+      </div>
+    </div>
+
+    <div class="explain-2">
+      <div class="row align">
+        <div class="col--12 col--md-6">
+          {{ partial "image.html" (dict "src" "images/projects/nighthawk/Comparison-of-different-modes-of-delivery-of-service-mesh-network-functions.webp" "alt" "Comparison of different modes of delivery of service mesh network functions" "sizes" "(min-width: 768px) 50vw, 100vw") }}
+        </div>
+        <div class="col--12 col--md-6">
+          <div class="text">
+            <h2>Easing Management of the Nighthawk Lifecycle</h2>
+            <p>As with a lot of open source projects, there is a lack of consistent tooling. This makes it difficult to have easily repeatable tests in that the building, deploying, and maintaining of Nighthawk instances (potentially a fleet of Nighthawk instances) is a burden without additional tooling. </p>
+            {{ partial "button.html" (dict "url" "https://getnighthawk.dev" "text" "Learn More" "style" "primary" "id" "learn") }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="explain-1">
+      <h2 class="nh-big">Distributed Performance Management</h2>
+      <p>Distributed load testing offers insight into system behaviors that arguably more accurately represent real world behaviors of services under load as that load comes from any number of sources.</p>
+      <p>Engineers need multi-variate load generation and analysis techniques offered through distributed performance analysis. Nighthawk is being improved so that it can be horizontally scalable - such that multiple instances will be cognizant of one another and able to coordinate amongst each other. Nighthawk is growing in popularity with Layer5, Google, Red Hat, and AWS investing into it.</p>
+      <div class="cards">
+        <div class="nh-cards">
+          <div class="nh-card">
+            <div class="circle">{{ partial "image.html" (dict "src" "images/projects/nighthawk/smp-colorMode.svg" "alt" "SMP logo") }}</div>
+            <h3>SERVICE MESH PERFORMANCE COMPATIBILITY</h3>
+            <p>Enabling Standards-based, Distributed Performance Management - Nighthawk integrates Meshery and Nighthawk. Through this integration Meshery facilitates <a href="/projects/cloud-native-performance/">Service Mesh Performance (SMP)</a> compatibility for Nighthawk.</p>
+          </div>
+          <div class="nh-card">
+            <div class="circle">{{ partial "image.html" (dict "src" "images/projects/nighthawk/cloud-network_green.svg" "alt" "Cloud network icon") }}</div>
+            <h3>Nighthawk Distribution</h3>
+            <p>Stable builds available for:</p>
+            <ul><li>Debian</li><li>CentOS</li><li>Ubuntu</li><li>macOS</li><li>Docker</li></ul>
+            <p>In these package managers:</p>
+            <ul><li>Homebrew</li><li>Scoop</li></ul>
+          </div>
+          <div class="nh-card">
+            <div class="circle">{{ partial "image.html" (dict "src" "images/projects/nighthawk/cpu_green.svg" "alt" "CPU icon") }}</div>
+            <h3>SCHEDULING AND ANALYSIS</h3>
+            <p>Nighthawk integrates with <a href="/cloud-native-management/meshery/">Meshery</a> and provides you with the ability to schedule performance tests or insert them into your CI pipeline.</p>
+            <p>Adaptive analysis in which you may run multi-stage performance tests and persist their results in a historical archive is also enabled through integration with Meshery.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="list">
+      <div class="row">
+        <div class="col--12 col--md-6">
+          <div class="text">
+            {{ partial "image.html" (dict "src" "images/projects/nighthawk/distributed-performance_green.svg" "alt" "Cloud Native Distributed Performance Management" "class" "distributedPerf") }}
+            <h2>Standards-based, distributed performance management</h2>
+            <p>Nighthawk will provide generally-available distributions of Nighthawk under different architectures and platforms and easy-to-use tooling for installation and operation. This will include creating distributions of Nighthawk as well as augmenting existing tooling, Meshery, to retrieve these arch-specific packages and update their deployments.</p>
+          </div>
+        </div>
+        <div class="col--12 col--md-6">
+          <div class="listed">
+            <table class="table">
+              <tbody>
+                {{- range $d.goals }}
+                <tr>
+                  <td class="icon">{{ $check }}</td>
+                  <td class="service"><h3>{{ .title | safeHTML }}</h3>{{ .text }}</td>
+                </tr>
+                {{- end }}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nh-callout">
+    {{ partial "image.html" (dict "src" "images/projects/nighthawk/cncf-white.svg" "alt" "Cloud Native Computing Foundation logo") }}
+    <p>Participate in the state of the art. <br>
+      Join us in the Cloud Native Computing Foundation's Service Mesh Working Group.</p>
+    {{ partial "button.html" (dict "url" "/community/calendar#meetings" "text" "Join Us" "style" "primary") }}
+  </div>
+</section>

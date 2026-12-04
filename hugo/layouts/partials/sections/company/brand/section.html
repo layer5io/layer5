@@ -1,0 +1,23 @@
+{{- /* One brand kit (Gatsby: Brand-components/<project>.js). Params: page, s (data/company/brand.yaml section). */ -}}
+{{- $s := .s -}}{{- $page := .page -}}
+{{- $colsTitle := cond ($s.full_cols | default false) "b-col b-col-full" "b-col b-col-xs-12 b-col-sm-6" -}}
+{{- $titleClass := cond (eq ($s.title_size | default "") "sub") "layerH3 brand-title brand-title--sub" "layerH3 brand-title" -}}
+<div class="section" id="{{ $s.id }}">
+  <div class="post-content">
+    {{- $head := printf `<div class="%s"><h2 class="%s">%s</h2></div><div class="%s download-button">%s</div><div class="b-col"><p>%s</p></div>` $colsTitle $titleClass ($s.title | htmlEscape) $colsTitle (partial "sections/company/brand/button.html" $s.download) ($s.intro | htmlEscape) -}}
+    {{- with $s.kicker }}
+    <div class="b-row b-row--wrap brand-section"><div class="b-col b-col-xs-12 b-col-sm-6"><h2 class="layerH3 brand-title">{{ . }}</h2></div></div>
+    <div class="b-row b-row--wrap brand-kicker-row">{{ replace $head `<h2 class="layerH3 brand-title">` `<h3 class="layerH3 brand-subtitle">` | replaceRE `</h2>` `</h3>` | safeHTML }}</div>
+    {{- else }}
+    <div class="b-row b-row--wrap brand-section{{ with $s.section_class }} {{ . }}{{ end }}">{{ $head | safeHTML }}</div>
+    {{- end }}
+    {{- range $s.blocks }}
+      {{- if eq .type "logos" }}{{ partial "sections/company/brand/logos.html" (dict "page" $page "block" .) }}
+      {{- else if eq .type "colors" }}{{ partial "sections/company/brand/colors.html" . }}
+      {{- else if eq .type "link-image" }}{{ partial "sections/company/brand/link-image.html" (dict "page" $page "block" .) }}
+      {{- else if eq .type "image" }}{{ partial "sections/company/brand/image.html" (dict "page" $page "block" .) }}
+      {{- else if eq .type "cards" }}{{ partial "sections/company/brand/cards.html" (dict "page" $page "block" .) }}
+      {{- else }}{{ errorf "brand: unknown block type %q in section %q" .type $s.id }}{{ end }}
+    {{- end }}
+  </div>
+</div>

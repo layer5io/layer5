@@ -1,0 +1,10 @@
+{{- /* Outlined icon card with a full-card link (Gatsby src/components/Card-Outline). Context: url, icon, alt, title, content. */ -}}
+<div class="card-outline-wrap">
+  <div class="card-outline">
+    <div class="card-outline__image">{{ partial "image.html" (dict "src" .icon "alt" .alt) }}</div>
+    <a class="card-outline__link" href="{{ if hasPrefix .url "/" }}{{ .url | relURL }}{{ else }}{{ .url }}{{ end }}">
+      <span class="card-outline__title">{{ .title }}</span>
+      <span class="card-outline__content">{{ .content }}</span>
+    </a>
+  </div>
+</div>

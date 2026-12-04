@@ -1,0 +1,23 @@
+{{- /* Gatsby src/sections/Solutions/qa-section.js. The accordion is native <details> (one open at a time via name). */ -}}
+<section class="sol-qa">
+  <div class="sol-qa__inner">
+    <h2 class="sol-qa__title">Some answers to more of your questions</h2>
+    <div class="sol-qa__list">
+      {{- range $i, $q := hugo.Data.cnm.solutions.qa }}
+      <details class="sol-qa__item" name="sol-qa"{{ if eq $i 0 }} open{{ end }}>
+        <summary class="sol-qa__q"><h3>{{ $q.question }}</h3><span class="sol-qa__icon" aria-hidden="true"></span></summary>
+        <div class="sol-qa__a">
+          <ul>
+            {{- range $q.answer }}<li>{{ . }}</li>{{ end }}
+          </ul>
+          {{- with $q.link }}
+          <div class="sol-qa__cta">
+            <a class="cnm-btn cnm-btn--primary" href="{{ . }}"{{ if not (hasPrefix . "/") }} target="_blank" rel="noreferrer"{{ end }}>{{ $q.linktext }}</a>
+          </div>
+          {{- end }}
+        </div>
+      </details>
+      {{- end }}
+    </div>
+  </div>
+</section>

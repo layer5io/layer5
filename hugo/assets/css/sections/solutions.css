@@ -1,0 +1,180 @@
+/* solutions.css: shared components of the /solutions/* pages (auto-loaded for section "solutions").
+   Partials: layouts/partials/sections/solutions/common/*.html. Gatsby sources: sections/FeatureHero, sections/SolutionHero,
+   components/FeatureUseCard (+ the ".feature-use-container" block of each solution section), components/RelatedPicks,
+   sections/SeeYou, sections/Home/Service-mesh-focussed and the "features.js" rows of the SolutionHero pages.
+   Needs home-base.css (styles: [home-base]) for .g-page/.g-container/.g-row/.g-col/.g-btn. Rules that override a g-*
+   class use two classes (this file can load before home-base.css). */
+
+.sol-page {
+  --sol-heading: #000000;          /* whiteToBlack */
+  --sol-muted: #666666;            /* greyA0AAAAToGrey666666 */
+  --sol-box: #fafafa;              /* grey191919ToGreyFAFAFA */
+  --sol-highlight: #00b39f;        /* green009A89ToGreen00B39F */
+  --sol-card-bg: linear-gradient(123deg, white 60%, white 100%); /* grey212121ToLinear2 */
+  --sol-card-shadow: 0 0 30px #e6e6e6;                            /* projectShadowsize + green00D3A9ToGreyE6E6E6 */
+  --sol-card-shadow-hover: 0 0 5px #3c494f;                       /* whiteToGreen3C494F */
+}
+[data-theme="dark"] .sol-page {
+  --sol-heading: #ffffff;
+  --sol-muted: #a0aaaa;
+  --sol-box: #191919;
+  --sol-highlight: #009a89;
+  --sol-card-bg: #212121;
+  --sol-card-shadow: 0 0 5px #00d3a9;
+  --sol-card-shadow-hover: 0 0 5px #ffffff;
+}
+.sol-page img { max-width: 100%; height: auto; }
+
+/* ==========================================================================
+   FeatureHero / SolutionHero (feature-hero.html)
+   ========================================================================== */
+.sol-hero .sol-hero__container { position: relative; z-index: 3; width: 100%; padding: 100px 0 0; }
+.sol-hero__container::before {
+  content: ""; position: absolute; left: 50%; top: 40%; z-index: -3; width: 15rem; height: 15rem; border-radius: 50%;
+  background: #00b39f; filter: blur(150px); transform: translate(-50%, -50%);
+}
+.sol-hero__title { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.sol-page .sol-hero__heading {
+  color: var(--sol-heading); text-align: center; font-size: 4rem; font-weight: 600; max-width: 965px; margin: 0 auto; padding: 0 1rem;
+}
+.sol-page .sol-hero__text {
+  color: var(--sol-muted); text-align: center; font-size: 1.75rem; line-height: 2.4rem; max-width: 965px; margin: 1rem auto; padding: 0 1rem;
+}
+.sol-hero__media { perspective: 1000px; padding: 0 1rem; }
+.sol-hero__img { transition: transform 0.3s ease-out; transform-origin: top center; transform: rotateX(0deg); }
+.sol-hero__img img { display: block; width: 100%; margin: 2rem auto; }
+@media (max-width: 768px) {
+  .sol-page .sol-hero__heading { font-size: 2.75rem; }
+  .sol-page .sol-hero__text { font-size: 1.25rem; line-height: 1.5rem; }
+}
+@media (max-width: 500px) {
+  .sol-hero__title { margin-bottom: 1rem; text-align: center; }
+  .sol-page .sol-hero__heading { font-size: 2.5rem; }
+  .sol-page .sol-hero__text { font-size: 1rem; line-height: 1.2rem; }
+}
+
+/* ==========================================================================
+   Feature use cards (feature-uses.html + feature-use-card.html)
+   ========================================================================== */
+.sol-uses { display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.sol-page .sol-uses__head { color: var(--sol-heading); font-size: 2rem; font-weight: 600; text-align: center; margin-bottom: 2.5rem; }
+.sol-page .sol-uses__head--text { font-size: inherit; font-weight: inherit; margin-bottom: 2rem; }
+.sol-page .sol-uses__head--text h2 { color: var(--sol-heading); font-size: 2.125rem; font-weight: 600; margin-bottom: 0.5rem; }
+.sol-page .sol-uses__head--text p { color: var(--sol-muted); }
+@media (max-width: 62rem) { .sol-page .sol-uses__head--text h2 { font-size: 1.75rem; } }
+.sol-uses__cards { display: flex; flex-direction: row; width: 100%; margin: 0 10px; align-items: flex-start; justify-content: center; }
+@media (max-width: 600px) { .sol-uses__cards { flex-direction: column; } }
+
+.sol-use-card__inner { margin-bottom: 40px; height: 100%; }
+.sol-use-card__image { width: 100%; padding: 10px 10px 5px; border-radius: 0.5rem; border: 1px solid #a0aaaa; margin: 0 auto 10px; }
+.sol-use-card__image img { border-radius: 0.5rem; vertical-align: middle; }
+.sol-use-card__info { margin-top: 1.5rem; }
+.sol-page .sol-use-card__title { font-weight: bold; font-size: 1.2rem; margin-bottom: 0.25rem; }
+.sol-use-card__desc { color: var(--sol-muted); }
+
+/* ==========================================================================
+   RelatedPicks (related-picks.html)
+   ========================================================================== */
+.sol-picks { max-width: 1170px; margin: 0 auto; padding: 0 2rem; }
+.sol-page .sol-picks h2 { font-size: 2.125rem; font-weight: 600; }
+.sol-picks__list { padding: 2rem 0; display: flex; gap: 1.5rem; }
+.sol-picks__inner {
+  width: 350px; background: var(--sol-card-bg); border-radius: 0.25rem; box-shadow: var(--sol-card-shadow);
+  transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sol-picks__card:hover .sol-picks__inner { box-shadow: var(--sol-card-shadow-hover); }
+.sol-picks__card:focus-visible { outline: 3px solid var(--g-secondary); outline-offset: 3px; }
+.sol-picks__img img { display: block; }
+.sol-page .sol-picks__title { text-align: center; padding: 2rem 1rem; font-size: 1.5rem; font-weight: 400; }
+@media (max-width: 62rem) {
+  .sol-page .sol-picks h2 { font-size: 1.75rem; }
+  .sol-page .sol-picks__title { font-size: 1.25rem; }
+}
+@media only screen and (max-width: 675px) {
+  .sol-picks__list { flex-direction: column; }
+  .sol-picks__inner { width: 100%; }
+}
+
+/* ==========================================================================
+   SeeYou (see-you.html)
+   ========================================================================== */
+.sol-page .sol-see-you {
+  margin-top: 100px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 100px 0;
+}
+.sol-see-you__headings { z-index: 3; }
+.sol-page .sol-see-you__headings h2 { color: var(--sol-heading); font-size: 2.125rem; font-weight: 600; }
+@media (max-width: 62rem) { .sol-page .sol-see-you__headings h2 { font-size: 1.75rem; } }
+.sol-see-you__highlight { color: #fff; padding: 0 0.5rem; border-radius: 0.5rem; background: var(--sol-highlight); font-weight: bold; }
+.sol-page .sol-see-you__shape { position: absolute; animation: sol-floating ease-in-out infinite; height: 75px; width: auto; }
+.sol-page .sol-see-you__shape--square { animation-duration: 5s; top: 5%; left: 5%; }
+.sol-page .sol-see-you__shape--pentagon { animation-duration: 4s; top: 0; right: 30%; }
+.sol-page .sol-see-you__shape--hexagon { animation-duration: 3s; bottom: 20%; right: 10%; }
+.sol-page .sol-see-you__shape--heptagon { animation-duration: 2s; bottom: -37.5px; left: 30%; }
+.sol-page .sol-see-you__shape--cursor-1 { animation-duration: 4s; bottom: 14%; right: 15%; height: 50px; }
+.sol-page .sol-see-you__shape--cursor-2 { animation-duration: 5s; bottom: 5%; left: 40%; height: 50px; }
+.sol-page .sol-see-you__btn { margin: 70px 0 5px; }
+@keyframes sol-floating { from { transform: translate(0, 0); } 50% { transform: translate(0, 5px); } to { transform: translate(0, 0); } }
+@media (prefers-reduced-motion: reduce) { .sol-page .sol-see-you__shape { animation: none; } }
+@media (max-width: 500px) { .sol-page .sol-see-you__shape--cursor-2 { visibility: hidden; } }
+
+/* ==========================================================================
+   Service-mesh-focussed (service-mesh-focused.html)
+   ========================================================================== */
+.sol-smf { display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 2rem; }
+.sol-page .sol-smf__heading { text-align: center; margin: 1rem; }
+.sol-page .sol-smf__epic { font-size: 1.25rem; font-weight: 300; margin: 0; }
+.sol-page .sol-smf__title { font-size: 3.125rem; font-weight: 700; }
+.sol-page .sol-smf__epic2 { font-size: 1.5rem; font-weight: 400; margin: 0; }
+@media (max-width: 62rem) { .sol-page .sol-smf__title { font-size: 2.125rem; } }
+.sol-page .sol-smf__book-col { padding: 4rem; }
+.sol-page .sol-smf__book {
+  display: block; object-fit: contain; margin: auto; padding: 0; border-radius: 0.25vw; background: #f8f8f8;
+  box-shadow: -20px 3px 20px rgba(0, 0, 0, 0.5);
+  transform: translateZ(-1000px) scale(1.1, 1.1) perspective(125vw) rotateX(-10deg) rotateY(20deg); transform-origin: 50% 50%;
+}
+@media only screen and (max-width: 992px) { .sol-page .sol-smf__book { padding: 1rem; } }
+@media only screen and (max-width: 786px) { .sol-page .sol-smf__book { padding: 0; } }
+.sol-page .sol-smf__quote-icon {
+  display: block; width: 10vw; min-width: 60px; opacity: 0.3; margin-bottom: -4rem;
+  filter: invert(85%) sepia(6%) saturate(66%) hue-rotate(341deg) brightness(88%) contrast(78%);
+}
+.sol-page .sol-smf__quote { margin-bottom: 4rem; font-size: 20px; font-style: italic; }
+.sol-page .sol-smf__btn { padding-right: 3rem; text-align: center; }
+.sol-page .sol-smf__btn:hover { color: #fff; }
+.sol-smf__btn .icon-right { margin-left: 8px; }
+
+/* ==========================================================================
+   Feature rows of the SolutionHero pages (feature-rows.html; Gatsby "features.js" FeatureWrapper)
+   ========================================================================== */
+.sol-rows { min-height: fit-content; background-color: var(--g-body); transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); padding: 0 0 100px; }
+.sol-page .sol-rows__row { display: flex; padding: 2rem 0; }
+.sol-rows__detail, .sol-rows__media { display: flex; flex-direction: column; justify-content: center; }
+.sol-rows__wrap { display: flex; justify-content: center; align-items: center; }
+.sol-rows__wrap .themed-img { display: contents; }
+.sol-page .sol-rows__img--catalog { max-width: 300px; }
+/* kind "top": Developer-Infrastructure's unstyled .catalog-image column (image at its natural size, top-aligned). */
+.sol-rows__media:has(.sol-rows__img--top), .sol-rows__wrap:has(.sol-rows__img--top) { display: block; }
+.sol-page .sol-rows__heading {
+  font-size: 3.125rem; line-height: 3.813rem; font-weight: 600; color: var(--g-tertiary); margin-bottom: 2rem;
+  transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sol-page .sol-rows__caption {
+  font-weight: 400; font-size: 1.563rem; line-height: 2rem; color: var(--g-tertiary); opacity: 0.8;
+  transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (max-width: 992px) { .sol-page .sol-rows__heading { font-size: 2.8rem; line-height: 3rem; } }
+@media (max-width: 767px) {
+  .sol-rows { padding: 0; }
+  .sol-rows__row--text-first .sol-rows__detail { order: 1; }
+  .sol-page .sol-rows__heading { font-size: 2rem; line-height: 2.5rem; text-align: center; padding: 0 100px; margin-bottom: 1rem; }
+  .sol-page .sol-rows__caption { font-size: 1rem; line-height: 1.5rem; text-align: center; padding: 0 100px; }
+  .sol-page .sol-rows__img--catalog { max-width: 200px; margin-bottom: 20px; }
+  .sol-page .sol-rows__img--diagram { max-width: 90%; margin-bottom: 2rem; }
+}
+@media (max-width: 468px) {
+  .sol-rows { margin: 3rem 0; }
+  .sol-page .sol-rows__row { flex-direction: column; }
+}
+@media (max-width: 467px) {
+  .sol-page .sol-rows__heading, .sol-page .sol-rows__caption { padding: 0 25px; }
+}

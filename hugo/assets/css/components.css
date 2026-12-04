@@ -100,15 +100,6 @@
 .l5-back-link .l5-icon { width: 1.75rem; height: 1.75rem; color: var(--color-brand-strong); }
 .l5-back-link:hover { color: var(--color-link); }
 
-/* ---------- executive bio (src/sections/Company/Member-single/executive_bio.js) */
-.l5-exec-bio__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; max-width: 50rem; margin-inline: auto; text-align: left; }
-.l5-exec-bio__photo img { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; box-shadow: 0 0 8px 1px var(--color-brand-strong); }
-.l5-exec-bio__heading { max-width: 50rem; margin: 0 auto 1rem; }
-.l5-exec-bio__links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; max-width: 50rem; margin: 2rem auto 0; }
-.l5-exec-bio__social { display: flex; gap: 1rem; }
-.l5-exec-bio__social a { color: var(--color-text); }
-.l5-exec-bio__social a:hover { color: var(--color-link); }
-.l5-exec-bio__social .l5-icon { width: 32px; height: 32px; }
 
 /* ---------- meshery-embed: static fallback until the P4-07 island renders the design */
 .l5-meshery-embed { display: flex; align-items: center; justify-content: center; min-height: 8rem; margin: 15px 0; padding: 1.5rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius); text-align: center; }

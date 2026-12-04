@@ -45,30 +45,6 @@
   color: var(--text, #12201d);
 }
 
-.callout {
-  margin: 1.5rem 0;
-  padding: 1rem 1.25rem;
-  background: var(--surface, #ffffff);
-  border: 1px solid var(--line, #d6e2df);
-  border-left: 4px solid var(--accent-ink, #00695c);
-  border-radius: var(--radius, 10px);
-  color: var(--text, #12201d);
-}
-
-.callout--tip {
-  border-left-color: var(--accent, #00b39f);
-}
-
-.callout__title {
-  margin: 0 0 0.4rem;
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--accent-ink, #00695c);
-}
-
-.callout__body > :last-child {
-  margin-bottom: 0;
-}
 
 .inline-quote {
   margin: 1.5rem 0;
@@ -116,7 +92,6 @@
 }
 
 html[data-theme="dark"] .blockquote,
-html[data-theme="dark"] .callout,
 html[data-theme="dark"] .inline-quote {
   background: var(--surface, #121c19);
   border-color: var(--line, #223430);
@@ -132,9 +107,6 @@ html[data-theme="dark"] .blockquote--alt {
   border-top-color: var(--accent, #00d3a9);
 }
 
-html[data-theme="dark"] .callout__title {
-  color: var(--accent-ink, #3ee6c3);
-}
 
 @media (max-width: 640px) {
   .inline-quote {
@@ -142,3 +114,30 @@ html[data-theme="dark"] .callout__title {
     gap: 0.85rem;
   }
 }
+
+/* Callout (src/reusecore/Callout/callout.style.js): a colored left border, a tinted header with icon + label, and a
+   lighter tinted body. Per-type colors are the Gatsby palette; the tints mix them into the page background. */
+:root {
+  --callout-note: #477dff; --callout-tip: #00d3a9; --callout-warning: #ebc017; --callout-caution: #f97316; --callout-important: #b32700;
+  --callout-note-title: #2458cc; --callout-tip-title: #007a6b; --callout-warning-title: #7a5700; --callout-caution-title: #c75800; --callout-important-title: #8c1a00;
+  --callout-header-mix: 15%; --callout-body-mix: 6%;
+}
+[data-theme="dark"] {
+  --callout-note-title: #7eb3ff; --callout-tip-title: #00d3a9; --callout-warning-title: #ebc017; --callout-caution-title: #f97316; --callout-important-title: #ff6b4a;
+  --callout-header-mix: 20%; --callout-body-mix: 10%;
+}
+.callout { --c: var(--callout-note); --c-title: var(--callout-note-title); margin: 1.75rem 0; border-radius: .375rem; border-left: 4px solid var(--c); overflow: hidden; font-size: .95rem; }
+.callout--tip { --c: var(--callout-tip); --c-title: var(--callout-tip-title); }
+.callout--warning { --c: var(--callout-warning); --c-title: var(--callout-warning-title); }
+.callout--caution { --c: var(--callout-caution); --c-title: var(--callout-caution-title); }
+.callout--important { --c: var(--callout-important); --c-title: var(--callout-important-title); }
+.callout__header { display: flex; align-items: center; gap: .5rem; padding: .55rem 1rem; background: color-mix(in srgb, var(--c) var(--callout-header-mix), transparent); }
+.callout__icon { font-size: 1rem; line-height: 1; flex-shrink: 0; }
+.callout__title { font-weight: 700; font-size: .9rem; line-height: 1; letter-spacing: .01em; color: var(--c-title); }
+.callout__body { padding: .75rem 1rem; background: color-mix(in srgb, var(--c) var(--callout-body-mix), transparent); }
+.callout__body :is(p, li, code, strong) { color: var(--text); }
+.callout__body p { margin: 0 0 .5rem; line-height: 1.65; }
+.callout__body :is(ul, ol) { margin: 0 0 .5rem; padding-left: 1.4rem; }
+.callout__body li { line-height: 1.65; margin-bottom: .25rem; }
+.callout__body > :last-child { margin-bottom: 0; }
+.callout__body code { font-size: .875em; padding: .1em .3em; border-radius: 3px; background: color-mix(in srgb, var(--c) 12%, transparent); }

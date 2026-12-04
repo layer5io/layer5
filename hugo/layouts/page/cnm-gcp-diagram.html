@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{- /* /cloud-native-management/generate-gcp-architecture-diagram/ — Gatsby src/sections/GCP-Diagram (FeatureHero, diagram, review slider).
+     Shared partials: partials/sections/cnm/diagram/; copy: data/cnm/diagrams.yaml (gcp). */ -}}
+{{- $d := hugo.Data.cnm.diagrams.gcp -}}
+<div class="cnm cnm--cnm-diagram cnm--cnm-gcp-diagram cnm-base">
+  {{ partial "sections/cnm/diagram/feature-hero.html" (dict "data" $d.hero) }}
+  {{ partial "sections/cnm/diagram/diagram.html" (dict "key" "gcp") }}
+  {{ partial "sections/cnm/review-slider.html" . }}
+</div>
+{{ end }}

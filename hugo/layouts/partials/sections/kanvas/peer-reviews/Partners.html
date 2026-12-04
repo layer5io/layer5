@@ -1,0 +1,25 @@
+{{- /* Gatsby src/sections/Home/Partners-home ("ENGAGING AND COLLABORATING WITH", react-slick centerMode, initialSlide 1).
+     Logos and links are shared with the home page: data/home/partners.yaml, assets/images/home/partners/.
+     Static first state: the two last logos (slick clones) lead, and the second logo sits in the center.
+     Autoplay is the Phase 4 island "partners-slider". */ -}}
+{{- $p := hugo.Data.home.partners -}}
+{{- $n := len $p -}}
+{{- $items := (after (sub $n 2) $p) | append $p -}}
+<section class="pr-partners">
+  <div class="cnm-container">
+    <div class="cnm-row">
+      <div class="pr-partners__title"><h4>ENGAGING AND COLLABORATING WITH</h4></div>
+    </div>
+  </div>
+  <div class="pr-partners__slider" data-island="partners-slider">
+    {{- range $i, $e := $items }}
+    {{- $logo := partial "image.html" (dict "src" $e.image "alt" $e.name "class" "pr-partners__img") }}
+    {{- $hide := cond (lt $i 2) (` aria-hidden="true"` | safeHTMLAttr) ("" | safeHTMLAttr) }}
+    {{- if $e.url }}
+    <a class="pr-partners__card" href="{{ $e.url | relURL }}"{{ $hide }}{{ if lt $i 2 }} tabindex="-1"{{ end }}><div class="pr-partners__inner">{{ $logo }}</div></a>
+    {{- else }}
+    <div class="pr-partners__card"{{ $hide }}><div class="pr-partners__inner">{{ $logo }}</div></div>
+    {{- end }}
+    {{- end }}
+  </div>
+</section>

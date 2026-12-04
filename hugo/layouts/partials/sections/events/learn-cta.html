@@ -1,0 +1,14 @@
+{{- /* sections/events/learn-cta.html — src/sections/Learn/Learn-Service-Mesh-CTA (event pages). */ -}}
+<section class="ev-learn-cta">
+  <div class="container">
+    <div class="ev-learn-cta__row">
+      <div class="ev-learn-cta__content">
+        <h2>Learn Meshery with interactive labs</h2>
+        {{ partial "button.html" (dict "url" "/learn/kanvas-labs" "text" "Let's Learn" "style" "secondary") }}
+      </div>
+      <div class="ev-learn-cta__image">
+        {{ partial "image.html" (dict "src" "images/events/service-mesh.svg" "alt" "Learn how to configure Kubernetes") }}
+      </div>
+    </div>
+  </div>
+</section>

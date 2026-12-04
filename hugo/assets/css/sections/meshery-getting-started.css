@@ -1,0 +1,217 @@
+/* /cloud-native-management/meshery/getting-started/ (layout meshery-getting-started). Gatsby sources:
+   components/Animated-steps-list (hero, Steps-list, Steps-indicator), components/Terminal, components/Logo-List,
+   components/CodeBlock, sections/Meshery/Meshery-platforms, sections/Home/Playground-home (via Meshery-mange-mesh),
+   sections/Meshery/Meshery-quotes. Base typography and theme pairs: meshery-common.css. */
+
+.mshr .mshr-gs { position: relative; z-index: 1; width: 100%; }
+.mshr .mshr-gs code {
+  background-color: #000000;
+  border-radius: 3px;
+  font-family: courier, monospace;
+  font-size: inherit;
+  padding: 5px;
+  color: #ffffff;
+}
+
+/* ---- Code block (components/CodeBlock, Night Owl) ---- */
+.mshr .mshr-code {
+  position: relative;
+  width: 100%;
+  margin: 1em 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #011627;
+  color: #d6deeb;
+  text-align: left;
+}
+.mshr .mshr-code:first-child { margin-top: 0; }
+.mshr .mshr-code:last-child { margin-bottom: 0; }
+.mshr .mshr-code__pre {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  background: none;
+  font-family: "Courier New", Courier, monospace;
+  font-size: inherit;
+  line-height: 1.3em;
+}
+.mshr .mshr-code__pre code { display: block; font: inherit; color: inherit; background: none; padding: 0; }
+.mshr .mshr-code__line { display: block; height: 1.3em; white-space: pre; }
+.mshr .mshr-code__no { display: inline-block; width: 2em; user-select: none; opacity: 0.3; }
+@media (hover: none) {
+  .mshr .mshr-code__pre { margin-right: 4.5rem; }
+}
+.mshr .mshr-code__copy {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  z-index: 1;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid rgb(99 119 119);
+  border-radius: 4px;
+  background-color: #011627;
+  box-shadow: calc(0.625rem + 4px) 0 0 0 #011627, -0.75rem 0 0.5rem -0.25rem #011627;
+  color: #d6deeb;
+  font-family: inherit;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  cursor: pointer;
+  transition: opacity 0.15s ease, color 0.2s ease, border-color 0.2s ease;
+}
+@media (hover: hover) {
+  .mshr .mshr-code__copy { opacity: 0; }
+  .mshr .mshr-code:hover .mshr-code__copy, .mshr .mshr-code__copy:focus-visible { opacity: 1; }
+}
+.mshr .mshr-code__copy:hover, .mshr .mshr-code__copy:focus-visible { color: #00d3a9; border-color: #00d3a9; }
+.mshr .mshr-code__copy:focus-visible { outline: 2px solid #00d3a9; outline-offset: 2px; }
+
+/* ---- Hero (Animated-steps-list/hero) ---- */
+.mshr .mshr-gs-hero { padding: 4rem 0; }
+.mshr .mshr-gs-hero__content { max-width: 34rem; }
+.mshr .mshr-gs-hero h1 { margin-top: 1rem; line-height: 3.125rem; padding-bottom: 2rem; font-weight: 600; }
+.mshr .mshr-gs-hero__code .mshr-code__pre { display: flex; flex-direction: column; justify-content: center; height: 6rem; }
+.mshr .mshr-gs-hero__code .mshr-code__copy { top: 50%; transform: translateY(-50%); }
+.mshr .mshr-gs-hero__end { margin-top: 1rem; }
+@media (max-width: 1119px) { .mshr .mshr-gs-hero__content { max-width: 22rem; } }
+@media (max-width: 850px) {
+  .mshr .mshr-gs-hero__content { margin-inline: auto; max-width: 35rem; text-align: center; }
+  .mshr .mshr-gs-hero__code .mshr-code__pre { height: 4.5rem; }
+}
+@media (max-width: 800px) { .mshr .mshr-gs-hero { padding: 1rem 0 2rem; } }
+
+/* ---- Animated steps list ---- */
+.mshr .mshr-steps { display: flex; }
+@media (min-width: 851px) { .mshr .mshr-steps { margin-right: calc(50% - 50vw + 16px); } }
+.mshr .mshr-steps__indicator { margin-right: 115px; }
+.mshr .mshr-steps__indicator ul { position: sticky; top: 200px; padding: 0 0 395px; margin: 0; list-style: none; }
+.mshr .mshr-steps__indicator li { font-size: 17px; line-height: 28px; color: gray; margin-bottom: 16px; }
+.mshr .mshr-steps__indicator li.active { font-weight: 600; color: var(--mshr-text); }
+@media (max-width: 1199px) { .mshr .mshr-steps__indicator { display: none; } }
+.mshr .mshr-steps__list { list-style: none; margin: 0 0 46px; padding: 0; }
+.mshr .mshr-step { width: 314px; }
+.mshr .mshr-step:not(:last-of-type) { margin-bottom: 150px; }
+.mshr .mshr-step:last-of-type { margin-bottom: 40px; }
+.mshr .mshr-step h2 { font-size: 1.75rem; font-weight: 500; margin: 0 0 12px; }
+.mshr .mshr-step__description p { font-size: 17px; line-height: 28px; letter-spacing: 0.0125em; }
+.mshr .mshr-logo-list { margin-top: 38px; }
+.mshr .mshr-logo-list ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; margin: -10px -16px; }
+.mshr .mshr-logo-list li { height: 32px; margin: 10px 16px; }
+.mshr .mshr-logo-list a {
+  display: inline-flex; align-items: center; height: 32px; padding: 0; border-radius: 4px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.mshr .mshr-logo-list a:hover { transform: translateY(-2px) scale(1.1); opacity: 0.85; }
+.mshr .mshr-logo-list a:focus-visible { outline: 2px solid var(--mshr-secondary); outline-offset: 4px; }
+.mshr .mshr-logo-list img { height: 32px; width: auto; display: block; }
+@media (max-width: 62rem) { .mshr .mshr-step h2 { font-size: 1.5rem; } }
+@media (max-width: 850px) {
+  .mshr .mshr-step { width: auto; }
+  .mshr .mshr-step:not(:last-of-type) { margin-bottom: 88px; }
+  .mshr .mshr-step:last-of-type { margin-bottom: 0; }
+}
+
+.mshr .mshr-steps__terminal {
+  margin-left: 150px;
+  position: sticky;
+  top: 148px;
+  align-self: flex-start;
+  box-shadow: rgb(0 0 0 / 0.35) 7px 10px 25px;
+  min-width: 0;
+}
+@media (max-width: 1199px) { .mshr .mshr-steps__terminal { margin-left: 75px; } }
+@media (max-width: 850px) { .mshr .mshr-steps__terminal { display: none; } }
+
+/* ---- Terminal (components/Terminal) ---- */
+.mshr .mshr-terminal { width: 837px; max-width: 100%; }
+.mshr .mshr-terminal[hidden] { display: none; }
+.mshr .mshr-terminal__bar { display: flex; align-items: center; background: #323339; width: 100%; height: 46px; border-radius: 2px 2px 0 0; }
+.mshr .mshr-terminal__controls { display: block; list-style: none; margin: 0 0 0 16px; padding: 0; line-height: 0; }
+.mshr .mshr-terminal__controls li { display: inline-block; width: 14px; height: 14px; background: #1d1e23; border-radius: 12px; margin-right: 7px; }
+.mshr .mshr-terminal__content { width: 100%; min-height: 525px; height: 525px; background: #1d1e23; border-radius: 0 0 2px 2px; padding: 24px 32px; }
+.mshr .mshr-terminal__overflow { width: 100%; height: 100%; position: relative; overflow: hidden; }
+.mshr .mshr-terminal__code { position: absolute; bottom: 0; min-height: 100%; width: 100%; }
+.mshr .mshr-terminal pre {
+  padding: 0; margin: 0; width: 100%; background: none; border: 0;
+  font-family: monospace; font-style: normal; font-weight: normal; font-size: 13.5px; line-height: 26px;
+  white-space: pre-wrap; overflow-wrap: anywhere; color: var(--mshr-secondary);
+}
+.mshr .mshr-terminal pre.short { line-height: 16px; }
+.mshr .mshr-terminal pre.navy { color: #66a2ff; }
+.mshr .mshr-terminal pre.gray { color: #bdbec2; }
+.mshr .mshr-terminal pre.white { color: #ffffff; }
+.mshr .mshr-terminal pre.green { color: var(--mshr-secondary); }
+
+/* ---- Meshery-platforms (black skewed band) ---- */
+.mshr .mshr-platforms { margin-top: 5rem; background-color: #000000; transform: skew(0deg, -5deg); width: 100%; scroll-margin-top: 1rem; }
+.mshr .mshr-platforms__content { margin-top: -6rem; padding: 4rem 0; transform: skew(0deg, 5deg); text-align: center; color: #ffffff; }
+.mshr .mshr-platforms__content h2, .mshr .mshr-platforms__content h3, .mshr .mshr-platforms__content h4, .mshr .mshr-platforms__content p { color: #ffffff; }
+.mshr .mshr-platforms__content h2 > span { font-weight: 400; text-transform: uppercase; }
+.mshr .mshr-platforms__step-1 { display: flex; flex-direction: column; justify-content: center; margin: 0 auto; padding-top: 6rem; }
+@media (max-width: 32rem) { .mshr .mshr-platforms__step-1 { padding-top: 4rem; } }
+.mshr .mshr-platforms__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; max-width: 100%; margin: 0 auto; padding-top: 2rem; }
+.mshr .mshr-platform {
+  display: flex; align-items: center; justify-content: center;
+  height: 6rem; width: 10rem; min-width: 170px; padding: 14px; margin-bottom: 2rem;
+  border: 0; border-radius: 1rem; background-color: #1e2117; cursor: pointer;
+  scroll-margin-top: 6rem; transition: 450ms all;
+}
+.mshr .mshr-platform:hover, .mshr .mshr-platform[aria-expanded="true"] { background-color: var(--mshr-secondary); }
+.mshr .mshr-platform:hover { box-shadow: 0 2px 10px rgb(0 0 0 / 0.4); }
+.mshr .mshr-platform:focus-visible { outline: 3px solid var(--mshr-secondary); outline-offset: 3px; }
+.mshr .mshr-platform img { height: 3.5rem; width: auto; }
+.mshr .mshr-platforms__install { display: flex; flex-direction: column; text-align: center; padding-bottom: 1rem; }
+.mshr .mshr-platforms__install[hidden] { display: none; }
+.mshr .mshr-platforms__install h3.h2 { font-size: 2.125rem; font-weight: 600; }
+.mshr .mshr-platforms__install .spaced { margin-top: 20px; }
+.mshr .mshr-platforms__install .mshr-code { margin: 1em 0; }
+@media (max-width: 62rem) { .mshr .mshr-platforms__install h3.h2 { font-size: 1.75rem; } }
+.mshr .mshr-platforms__step-2 { margin: 0 auto; padding: 2rem 15px; }
+.mshr .mshr-platforms__step-2 h2 { padding-bottom: 1rem; }
+.mshr .mshr-platforms__step-2 p a { color: var(--cnm-keppel); }
+.mshr .mshr-platforms__logo-link { display: inline-block; transition: transform 0.2s ease, opacity 0.2s ease; }
+.mshr .mshr-platforms__logo-link:hover { transform: scale(1.03); opacity: 0.9; }
+.mshr .mshr-platforms__logo { width: 20vw; min-width: 200px; }
+
+/* ---- Meshery-mange-mesh → Home/Playground-home ---- */
+.mshr .mshr-manage { margin: 4rem auto; }
+.mshr .mshr-manage h2 { font-weight: 700; padding-bottom: 2%; }
+.mshr .mshr-manage p { margin-bottom: 2rem; }
+@media (max-width: 62rem) { .mshr .mshr-manage { text-align: center; } }
+.mshr .mshr-views { display: flex; align-items: center; justify-content: center; }
+.mshr .mshr-views__section {
+  --mshr-views-bg: #f2f5f7;            /* grey191919ToGreyF2F5F7 */
+  --mshr-views-box: #eeeeee;           /* backgroundColor */
+  --mshr-views-text: #000000;          /* whiteEightToBlack */
+  position: relative; display: flex; flex-direction: row; justify-content: space-evenly; align-items: center;
+  background-color: var(--mshr-views-bg); margin: 3%; border-radius: 1rem; max-width: 1920px; width: 90vw; height: 500px;
+  padding: 0 5% 0 0; overflow: hidden; transition: var(--mshr-ease);
+}
+[data-theme="dark"] .mshr .mshr-views__section { --mshr-views-bg: #191919; --mshr-views-box: rgb(33 33 33); --mshr-views-text: rgb(255 255 255 / 0.8); }
+.mshr .mshr-views__text { display: flex; flex-direction: column; flex: 0 0 50%; max-width: 50%; padding-bottom: 3rem; }
+.mshr .mshr-views__image { position: relative; display: flex; justify-content: center; flex: 0 0 50%; max-width: 50%; overflow: hidden; height: 100%; }
+.mshr .mshr-views__cols { display: flex; justify-content: center; gap: 1.5rem; height: 100%; }
+.mshr .mshr-views__line { position: relative; height: 100%; overflow: hidden; width: 200px; }
+.mshr .mshr-views__track { position: absolute; top: 0; left: 0; width: 100%; display: flex; flex-direction: column; }
+.mshr .mshr-views__line--down .mshr-views__track { animation: mshr-scroll-down 35s linear infinite; }
+.mshr .mshr-views__line--up .mshr-views__track { animation: mshr-scroll-up 35s linear infinite; }
+@keyframes mshr-scroll-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+@keyframes mshr-scroll-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.mshr .mshr-views__box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 150px;
+  padding: 2rem; background-color: var(--mshr-views-box); color: var(--mshr-views-text); margin-bottom: 1rem; border-radius: 1rem;
+}
+.mshr .mshr-views__img { width: auto; height: 60px; max-width: 100%; }
+.mshr .mshr-views__name { margin-top: 1rem; text-align: center; color: var(--mshr-views-text); }
+@media (min-width: 768px) and (max-width: 1100px) { .mshr .mshr-views__text { padding-left: 1rem; } }
+@media (max-width: 767px) {
+  .mshr .mshr-views__section { text-align: center; flex-direction: column-reverse; height: 600px; padding: 0 2%; }
+  .mshr .mshr-views__text { max-width: 100%; justify-content: center; text-align: center; margin-top: 4rem; }
+  .mshr .mshr-views__image { max-width: 100%; }
+}
+@media (max-width: 700px) {
+  .mshr .mshr-views__image { display: none; }
+  .mshr .mshr-views__section { padding: 2rem 2rem 0 2rem; height: auto; }
+}
+
+/* ---- Meshery-quotes (empty on the live site; keeps its spacing) ---- */
+.mshr .mshr-quotes { margin: 2rem 0 6rem; }

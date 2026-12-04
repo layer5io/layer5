@@ -1,0 +1,13 @@
+{{- /*
+  sections/resources/date.html — Gatsby date strings with an ordinal day. Returns a string.
+  {{ partial "sections/resources/date.html" (dict "date" .Date "style" "long") }}
+    long  → "October 24th, 2019"  (formatString "MMMM Do, YYYY": news cards, news header)
+    short → "Oct 24th 2019"       (formatString "MMM Do YYYY": related resources / latest news)
+*/ -}}
+{{- $d := .date -}}
+{{- $day := $d.Day -}}
+{{- $sfx := "th" -}}
+{{- if not (in (slice 11 12 13) (mod $day 100)) }}{{ $sfx = index (dict "1" "st" "2" "nd" "3" "rd") (string (mod $day 10)) | default "th" }}{{ end -}}
+{{- $out := printf "%s %d%s, %d" ($d.Format "January") $day $sfx $d.Year -}}
+{{- if eq .style "short" }}{{ $out = printf "%s %d%s %d" ($d.Format "Jan") $day $sfx $d.Year }}{{ end -}}
+{{- return $out -}}

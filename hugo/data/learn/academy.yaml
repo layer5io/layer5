@@ -1,0 +1,61 @@
+# /learn/academy/ (Gatsby: src/pages/learn/academy.js + src/components/Academy/*).
+hero:
+  title: "Learn Cloud Native, the Modern Way"
+  description: "Interactive courses and labs, real-world practices, and enterprise-ready training, transforming cloud native theory into hands-on expertise."
+  button: { text: "Browse All Programs", url: "https://cloud.layer5.io/academy" }
+# Features-Section/AcademyFeaturesCarousel.js + AcademyFeaturesMobileSwiper.js
+features:
+  heading: "Unlock Your Cloud Native Journey"
+  items:
+    - title: "Structured Learning Paths"
+      img: "/images/academy-catalog.webp"
+      description: "Comprehensive DevOps learning paths designed for different skill levels — from beginner to advanced. Master Kubernetes, cloud and cloud native technologies with hands-on experience."
+    - title: "Labs and Real-world Challenges"
+      img: "academy/challenges.webp"
+      description: "Hands-on labs and challenges on live Cloud connections and Kubernetes clusters. Practice real-world scenarios, earn points, and climb the leaderboard as you sharpen your cloud native skills."
+    - title: "Earn Certifications and Badges"
+      img: "academy/badges.webp"
+      description: "Validate your skills with recognized certifications and badges. Build credibility, celebrate your achievements, and showcase your cloud native expertise."
+    - title: "Track Your Learning Journey"
+      img: "academy/track.webp"
+      description: "Stay motivated with clear progress tracking as you move forward. Keep an eye on your completed labs, challenges, and milestones, and see how your cloud native skills steadily grow step by step."
+# Learners-Section/LearnerSection.js
+learners:
+  heading: "For Learners"
+  text: "Whether you're just starting with containers or deepening your microservices architecture knowledge, our comprehensive platform adapts to your learning style and pace."
+  features:
+    - 'Progressive <a href="https://cloud.layer5.io/academy?contentType=learning-path" target="_blank" rel="noopener noreferrer">learning paths</a> tailored to your experience'
+    - "Interactive courses and hands-on labs"
+    - 'Earn industry-recognized <a href="https://cloud.layer5.io/academy?contentType=certification" target="_blank" rel="noopener noreferrer">certifications</a>'
+    - 'Participate in coding <a href="https://cloud.layer5.io/academy?contentType=challenge" target="_blank" rel="noopener noreferrer">challenges</a>'
+    - 'Community mentorship through <a href="/community/meshmates/">MeshMate</a> program'
+    - '<a href="https://docs.layer5.io/cloud/academy/platform-development/" target="_blank" rel="noopener noreferrer">Open source</a> contribution opportunities'
+    - "Industry expert guidance and best practices"
+  button: { text: "Begin with Easy Academy Learner Guide", url: "https://docs.layer5.io/cloud/academy/using-the-academy/" }
+  stats_heading: "Learning Community"
+  stats:
+    - { number: "3", label: "Difficulty Levels" }
+    - { number: "24/7", label: "Community Support" }
+    - { number: "100%", label: "Cloud Native Focused" }
+    - { number: "100%", label: "Community Centric" }
+# Enterprise-Section/EnterpriseSection.js
+enterprise:
+  card_heading: "Organizations using Layer5 Academy achieve:"
+  progress:
+    - { label: "🚀 Platform Reliability", value: "99.9%" }
+    - { label: "⚡ Deployment Velocity", value: "3x Faster" }
+    - { label: "💰 Infrastructure Cost", value: "-35%" }
+    - { label: "🛡️ Security Compliance", value: "100%" }
+  stats:
+    - { number: "60%", label: "Reduced Time-to-Market" }
+    - { number: "90%", label: "Developer Productivity" }
+  heading: "For Large Organizations"
+  text: 'Accelerate your enterprise platform transformation with structured cloud native training, customizable contents, and enterprise-grade analytics to maximize ROI and reduce risk. <a href="/resources/academy/layer5-academy-vs-moocit/" target="_blank" rel="noopener noreferrer">Compare Layer5 Academy with traditional platforms.</a>'
+  features:
+    - 'Three comprehensive <a href="https://docs.layer5.io/cloud/academy/creating-content/" target="_blank" rel="noopener noreferrer">content library</a>: Learning Paths, Challenges, and Certifications for all skill levels and training scenarios'
+    - 'Enterprise <a href="https://badges.layer5.io/" target="_blank" rel="noopener noreferrer">badge system</a> to showcase team achievements and drive motivation across your organization'
+    - 'Advanced <a href="https://docs.layer5.io/cloud/academy/creating-content/instructor-console-guide/" target="_blank" rel="noopener noreferrer">instructor dashboard</a> with real-time progress tracking, skill assessment, and detailed analytics'
+    - "Flexible invitation system: Host public challenges, onboard new partners, and accelerate engineer hiring with structured assessments"
+  buttons:
+    - { text: "View Pricing", url: "/pricing/" }
+    - { text: "Schedule Enterprise Demo", url: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3pmcApaDP4xd8hvG5fy8ylxuFxD3akIRc5vpWJ60q-HemQi80SFFAVftbiIsq9pgiA2o8yvU56?gv=true" }
