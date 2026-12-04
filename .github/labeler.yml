@@ -1,8 +1,8 @@
 area/docs:
 - changed-files:
   - any-glob-to-any-file:
-    - "readme.md"
-    - "contributing.md"
+    - "README.md"
+    - "CONTRIBUTING.md"
 area/ci:
 - changed-files:
   - any-glob-to-any-file:
@@ -36,7 +36,7 @@ area/handbook:
 - changed-files:
   - any-glob-to-any-file:
     - "src/components/HandbookCard/**/*"
-    - "src/components/Handbook-navigation/**/*"
+    - "src/components/handbook-navigation/**/*"
     - "src/sections/Community/Handbook/**/*"
 area/landscape:
 - changed-files:
@@ -50,7 +50,6 @@ area/learn:
     - "content-learn"
     - "src/components/Learn-Components/**/*"
     - "src/collections/service-mesh-books/**/*"
-    - "src/collections/service-mesh-learn/**/*"
     - "src/collections/workshops/**/*"
     - "src/templates/book-*.js"
     - "src/templates/course-*.js"
@@ -65,7 +64,8 @@ area/news:
 area/partners:
 - changed-files:
   - any-glob-to-any-file:
-    - "src/collections/partners/**/*"
+    - "src/sections/Partners/**/*"
+    - "src/pages/partners.js"
 area/resources:
 - changed-files:
   - any-glob-to-any-file:
@@ -88,7 +88,7 @@ area/site-config:
 area/packages:
 - changed-files:
   - any-glob-to-any-file:
-    - "package-*.js"
+    - "package*.json"
 project/meshery:
 - changed-files:
   - any-glob-to-any-file:
