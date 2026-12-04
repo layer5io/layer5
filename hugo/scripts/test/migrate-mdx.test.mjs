@@ -2211,8 +2211,9 @@ test('MesheryDesignEmbed becomes {{< meshery-embed >}} with snake_case params; s
   assert.match(convertFile(src, { slug: 'e', file: 'sistent/e/index.mdx' }).output, /<MesheryDesignEmbed/);
 });
 
-test('nested meshesYouLearn imagepath values are bundled, and unbundlable ones warn', () => {
+test('nested meshesYouLearn imagepath values are bundled, and unbundlable ones warn', (t) => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-imagepath-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
   fs.mkdirSync(path.join(tmp, 'assets'), { recursive: true });
   fs.writeFileSync(path.join(tmp, 'assets/istio.svg'), '<svg></svg>');
   const dir = path.join(tmp, 'content-learn/course');
