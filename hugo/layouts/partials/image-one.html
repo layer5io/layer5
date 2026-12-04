@@ -1,0 +1,49 @@
+{{- /* image-one.html — renders a single image for image.html (call image.html, not this). */ -}}
+{{- $r := partial "image-resolve.html" . -}}
+{{- $alt := cond (.decorative | default false) "" (.alt | default "") -}}
+{{- $eager := .eager | default false -}}
+{{- $loading := cond $eager "eager" "lazy" -}}
+{{- $class := trim (.class | default "") " " -}}
+{{- $cls := cond (ne $class "") (printf ` class="%s"` $class) "" | safeHTMLAttr -}}
+{{- $prio := cond $eager (` fetchpriority="high"` | safeHTMLAttr) ("" | safeHTMLAttr) -}}
+{{- $hidden := cond (.decorative | default false) (` aria-hidden="true"` | safeHTMLAttr) ("" | safeHTMLAttr) -}}
+{{- with $r.res -}}
+  {{- $img := . -}}
+  {{- if eq .MediaType.SubType "svg" -}}
+    {{- $svg := .Content -}}
+    {{- $w := "" }}{{ $h := "" -}}
+    {{- with findRESubmatch `viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)` $svg 1 -}}
+      {{- $w = index (index . 0) 1 | float | math.Round | int }}{{ $h = index (index . 0) 2 | float | math.Round | int -}}
+    {{- end -}}
+    {{- if $.inline -}}
+      {{- $a := printf `<svg role="img" aria-label="%s"%s` (htmlEscape $alt) (cond (ne $class "") (printf ` class="%s"` $class) "") -}}
+      {{- if $.decorative }}{{ $a = printf `<svg aria-hidden="true" focusable="false"%s` (cond (ne $class "") (printf ` class="%s"` $class) "") }}{{ end -}}
+      {{- replaceRE `^(?s).*?<svg` $a $svg 1 | safeHTML -}}
+    {{- else -}}
+      <img src="{{ .RelPermalink }}" alt="{{ $alt }}"{{ with $w }} width="{{ . }}" height="{{ $h }}"{{ end }}{{ $cls }}{{ $hidden }} loading="{{ $loading }}"{{ $prio }} decoding="async">
+    {{- end -}}
+  {{- else if or (not (in (slice "jpeg" "png" "webp" "tiff" "bmp") .MediaType.SubType)) (not .Width) -}}
+    {{- /* GIF (may be animated) and anything Hugo cannot resize: copy as-is, keep intrinsic size when known.
+         Width 0 = Hugo could not decode the file (e.g. an AVIF saved as .webp), so .Process would fail. */ -}}
+    {{- $w := 0 }}{{ $h := 0 }}{{ if eq .MediaType.SubType "gif" }}{{ $w = .Width }}{{ $h = .Height }}{{ end -}}
+    <img src="{{ .RelPermalink }}" alt="{{ $alt }}"{{ with $w }} width="{{ . }}" height="{{ $h }}"{{ end }}{{ $cls }}{{ $hidden }} loading="{{ $loading }}"{{ $prio }} decoding="async">
+  {{- else -}}
+    {{- $set := slice -}}
+    {{- range $sw := slice 480 800 1200 1600 -}}
+      {{- if lt $sw $img.Width -}}
+        {{- $p := $img.Process (printf "resize %dx webp q85" $sw) -}}
+        {{- $set = $set | append (printf "%s %dw" $p.RelPermalink $p.Width) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $full := $img.Process (printf "resize %dx webp q85" (int (math.Min $img.Width 2000))) -}}
+    {{- $set = $set | append (printf "%s %dw" $full.RelPermalink $full.Width) -}}
+    <img src="{{ $full.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ $.sizes | default "100vw" }}" alt="{{ $alt }}" width="{{ $full.Width }}" height="{{ $full.Height }}"{{ $cls }}{{ $hidden }} loading="{{ $loading }}"{{ $prio }} decoding="async">
+  {{- end -}}
+{{- else -}}
+  {{- with $r.url -}}
+    <img src="{{ . }}" alt="{{ $alt }}"{{ $cls }}{{ $hidden }} loading="{{ $loading }}"{{ $prio }} decoding="async">
+  {{- else -}}
+    {{- $where := "a layout" }}{{ with $.page }}{{ with .File }}{{ $where = .Path }}{{ end }}{{ end -}}
+    {{- warnf "image.html: %q not found (page bundle → assets/images/ → static/) for %s" $.src $where -}}
+  {{- end -}}
+{{- end -}}

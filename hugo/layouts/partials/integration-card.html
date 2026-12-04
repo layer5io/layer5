@@ -1,7 +1,12 @@
 <a class="card card--link" href="{{ .RelPermalink }}" data-filter-item data-category="{{ .Params.category }}" data-name="{{ .Title | lower }}">
   <div class="card__body">
-    <h3>{{ .Title }}</h3>
-    <p class="muted">{{ .Params.summary | default .Description }}</p>
+    <h2 class="l5-card__title">{{ .Title }}</h2>
+    {{- with .Params.subtitle }}
+    <p class="l5-card__subtitle">{{ . }}</p>
+    {{- end }}
+    {{- with .Params.summary | default .Description }}{{ if ne . $.Params.subtitle }}
+    <p class="muted">{{ . }}</p>
+    {{- end }}{{ end }}
     <p class="meta"><span class="chip chip--static">{{ .Params.category }}</span>{{ with .Params.status }} <span class="meta">{{ . }}</span>{{ end }}</p>
   </div>
 </a>

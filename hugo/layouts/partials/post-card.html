@@ -1,10 +1,23 @@
-<article class="card">
-  {{ with .Params.thumbnail }}
-    <a class="card__media" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "responsive-image.html" (dict "page" $ "src" . "alt" "" "sizes" "(min-width: 60rem) 22rem, 100vw") }}</a>
-  {{ end }}
-  <div class="card__body">
-    <p class="meta">{{ .Date.Format "Jan 2, 2006" }}{{ with .Params.categories }} · {{ delimit . ", " }}{{ end }}</p>
-    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-    <p class="muted">{{ .Summary | plainify | truncate 140 }}</p>
+{{- /*
+  post-card.html — the collection card (src/components/Card): 16:9 theme-aware thumbnail, title, date/author/type, "see more" + external link.
+  {{ partial "post-card.html" . }} — used by the card-grid shell for blog, news, events, resources, …
+*/ -}}
+{{- $p := . -}}
+<article class="l5-card">
+  {{- if or .Params.thumbnail .Params.thumbnail_svg }}
+  <a class="l5-card__link" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <div class="l5-card__thumb">{{ partial "image-thumbnail.html" (dict "page" . "decorative" true "sizes" "(min-width: 62rem) 22rem, (min-width: 36rem) 50vw, 100vw") }}</div>
+  </a>
+  {{- end }}
+  <div class="l5-card__content">
+    <h2 class="l5-card__title">{{ .Title }}</h2>
+    <div class="l5-card__meta">
+      {{- if not .Date.IsZero }}<p><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date-long.html" .Date }}</time></p>{{ end -}}
+      {{- with .Params.author }}<p class="l5-card__author">{{ . }}</p>{{ else }}{{ with $p.Params.content_type | default $p.Params.type }}<p class="l5-card__type">{{ . }}</p>{{ end }}{{ end -}}
+    </div>
+    <div class="l5-card__more">
+      <a class="l5-card__readmore" href="{{ .RelPermalink }}" aria-label="See more about {{ .Title }}">see more <span aria-hidden="true">&rarr;</span></a>
+      {{- with .Params.eurl }}<a class="l5-card__external" href="{{ . }}" target="_blank" rel="noreferrer noopener" aria-label="Visit external link for {{ $p.Title }}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>{{ end -}}
+    </div>
   </div>
 </article>

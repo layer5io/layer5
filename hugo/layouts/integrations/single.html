@@ -2,15 +2,15 @@
 <article class="wrap prose-wrap">
   {{ partial "breadcrumbs.html" . }}
   <h1>{{ .Title }}</h1>
-  <p class="lede">{{ .Params.summary | default .Description }}</p>
+  <p class="lede">{{ .Params.summary | default .Params.subtitle | default .Description }}</p>
   <dl class="facts">
     {{ with .Params.category }}<div><dt>Category</dt><dd>{{ . }}</dd></div>{{ end }}
     {{ with .Params.status }}<div><dt>Status</dt><dd>{{ . }}</dd></div>{{ end }}
-    {{ with .Params.docs }}<div><dt>Docs</dt><dd><a href="{{ . }}" rel="noopener">{{ . }}</a></dd></div>{{ end }}
+    {{ with .Params.docs | default .Params.docURL }}<div><dt>Docs</dt><dd><a href="{{ . }}" rel="noopener">{{ . }}</a></dd></div>{{ end }}
   </dl>
   {{ with .Params.components }}
     <h2>Components</h2>
-    <ul class="chips plain">{{ range . }}<li class="chip chip--static">{{ . }}</li>{{ end }}</ul>
+    <ul class="chips plain">{{ range . }}<li class="chip chip--static">{{ if reflect.IsMap . }}{{ .name }}{{ else }}{{ . }}{{ end }}</li>{{ end }}</ul>
   {{ end }}
   <div class="prose">{{ .Content }}</div>
 </article>

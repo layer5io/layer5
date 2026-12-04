@@ -1,4 +1,4 @@
-.PHONY: serve build index test bench url-inventory check-urls verify-urls migrate-dry help
+.PHONY: serve build index test bench url-inventory check-urls verify-urls links migrate-dry help
 HUGO ?= hugo
 SRC ?= ../src/collections
 # The live site is the Gatsby build deployed to this branch.
@@ -8,10 +8,16 @@ LIVE_BRANCH ?= gh-pages
 help:            ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/'
 
-serve:           ## dev server with live reload (full site, no "lite" mode)
+# npm packages js.Build bundles into the page-scoped Sistent island (P1-11, docs/decisions/sistent.md).
+# A production build fails without them; other builds warn and render static fallbacks.
+node_modules: package-lock.json
+	npm ci --no-audit --no-fund
+	@touch node_modules
+
+serve: node_modules ## dev server with live reload (full site, no "lite" mode)
 	$(HUGO) server --disableFastRender --navigateToChanged
 
-build:           ## production build into ./public
+build: node_modules ## production build into ./public
 	$(HUGO) --minify --gc
 
 index: build     ## build + Pagefind search index
@@ -38,6 +44,10 @@ check-urls:      ## compare ./public with the inventory, MISSING per collection 
 
 verify-urls: build ## build, then fail if a live URL outside the allow-list would 404
 	@$(MAKE) --no-print-directory check-urls
+
+links:           ## internal link check of ./public; links to live URLs not built yet (inventory + allow-list) are "pending"
+	@test -f .bench/url-inventory.json || $(MAKE) url-inventory
+	node scripts/check-links.mjs --public public --inventory .bench/url-inventory.json
 
 migrate-dry:     ## dry-run the MDX converter against layer5 collections: make migrate-dry [SRC=../src/collections]
 	node scripts/migrate-mdx.mjs --src $(SRC) --dest content --dry-run --report .bench/migration-report.json

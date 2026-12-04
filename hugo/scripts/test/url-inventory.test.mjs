@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { urlForFile, yamlRedirects, redirectFrom, buildInventory } from '../url-inventory.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { urlForFile, yamlRedirects, redirectFrom, buildInventory, LIVE_FILES } from '../url-inventory.mjs';
 
 test('urlForFile: pages and HTML files of a Gatsby build, skipping previews, internals and 404', () => {
   assert.equal(urlForFile('index.html'), '/');
@@ -34,4 +39,16 @@ test('buildInventory: one row per URL with every source that lists it', () => {
     { url: '/old/', sources: ['redirects.yaml'] },
   ]);
   assert.deepEqual(inv.sources, { 'gatsby-public': 2, sitemap: 1, 'redirects.yaml': 1 });
+});
+
+test('CLI: LIVE_FILES (feeds, sitemap index, llms.txt, robots.txt) are always listed as live-file', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-inv-'));
+  fs.writeFileSync(path.join(dir, 'sitemap.xml'), '<urlset><url><loc>https://layer5.io/blog/feed.xml</loc></url></urlset>');
+  const out = path.join(dir, 'inv.json');
+  const script = path.join(path.dirname(fileURLToPath(import.meta.url)), '../url-inventory.mjs');
+  execFileSync(process.execPath, [script, '--sitemap', path.join(dir, 'sitemap.xml'), '--out', out]);
+  const inv = JSON.parse(fs.readFileSync(out, 'utf8'));
+  assert.equal(inv.sources['live-file'], LIVE_FILES.length);
+  assert.deepEqual(inv.urls.find((r) => r.url === '/blog/feed.xml').sources, ['live-file', 'sitemap']);
+  for (const f of ['/llms.txt', '/robots.txt', '/sitemap-index.xml']) assert.ok(inv.urls.some((r) => r.url === f), f);
 });

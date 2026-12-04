@@ -1,0 +1,85 @@
+// Content shortcodes, image partial and page shells (P2-05/P2-06/P2-07): static checks that need no Hugo build.
+// Set HUGO_PUBLIC=<dir> (a built site) to also check the rendered shortcode gallery and the event pager.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+const shortcode = (n) => read(`layouts/shortcodes/${n}.html`);
+// Hugo: a shortcode whose template reads .Inner must be closed; one that does not must NOT be closed.
+const readsInner = (src) => /\.Inner\b/.test(src.replace(/\{\{-?\s*\/\*[\s\S]*?\*\/\s*-?\}\}/g, ''));
+
+test('copy button strips a leading "$ " on each line and trailing blank lines', () => {
+  const src = read('assets/js/content.js');
+  const m = /const copyText = (\(text\) => [^\n]+);/.exec(src);
+  assert.ok(m, 'copyText not found in content.js');
+  const copyText = new Function(`return ${m[1]}`)();
+  assert.equal(copyText('$ mesheryctl system start\n$ mesheryctl system check\n\n'), 'mesheryctl system start\nmesheryctl system check');
+  assert.equal(copyText('echo "$ not a prompt"\n  $ indented stays'), 'echo "$ not a prompt"\n  $ indented stays');
+  assert.equal(copyText('$no-space stays'), '$no-space stays');
+});
+
+test('every shortcode in data/migration.json exists, except ones still open', () => {
+  const { shortcodes } = JSON.parse(read('data/migration.json'));
+  for (const s of shortcodes) {
+    if (/^open/.test(s.status) || s.name === 'fenced code') continue;
+    assert.ok(fs.existsSync(path.join(root, `layouts/shortcodes/${s.name}.html`)), `missing layouts/shortcodes/${s.name}.html`);
+  }
+});
+
+test('paired shortcodes read .Inner; parameter-only ones do not (the converter closes exactly the former)', () => {
+  for (const n of ['callout', 'meet-the-maintainer']) assert.ok(readsInner(shortcode(n)), `${n} should read .Inner`);
+  for (const n of ['blockquote', 'blockquote-alt', 'inline-quotes', 'button', 'cta-fullwidth', 'playground-cta', 'docker-extension-cta']) {
+    assert.ok(!readsInner(shortcode(n)), `${n} must not read .Inner`);
+  }
+});
+
+test('component and shell CSS use main.css tokens (color literals only inside token definitions)', () => {
+  for (const f of ['assets/css/components.css', 'assets/css/layouts.css']) {
+    const css = read(f)
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/(?:^|\n)\s*(?::root|\[data-theme="dark"\])\s*\{[^}]*\}/g, '');
+    const hit = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?)\(/i.exec(css);
+    assert.equal(hit, null, `${f} has a color literal: ${hit?.[0]}`);
+  }
+});
+
+test('every stylesheet and script in assets/ is loaded by head.html, scripts.html or a shortcode/layout', () => {
+  const layouts = [];
+  const walk = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true }).forEach((e) => {
+    const p = `${d}/${e.name}`;
+    if (e.isDirectory()) walk(p); else if (p.endsWith('.html')) layouts.push(read(p));
+  });
+  walk('layouts');
+  const all = layouts.join('\n');
+  for (const f of [...fs.readdirSync(path.join(root, 'assets/css')).map((n) => `css/${n}`),
+    ...fs.readdirSync(path.join(root, 'assets/js')).filter((n) => /\.m?js$/.test(n)).map((n) => `js/${n}`)]) {
+    assert.ok(all.includes(`"${f}"`), `${f} is not loaded by any template`);
+  }
+});
+
+test('image partial fails the build without alt unless decorative', () => {
+  const src = read('layouts/partials/image.html');
+  assert.match(src, /if not \(or \.alt \.decorative\)/);
+  assert.match(src, /errorf "image\.html: alt is required/);
+});
+
+test('callout accepts the types the converter emits and warns on others', () => {
+  const callout = shortcode('callout');
+  for (const t of ['note', 'tip']) assert.ok(callout.includes(`"${t}"`), `callout lacks type ${t}`);
+  assert.match(callout, /warnf "callout shortcode/);
+});
+
+test('built gallery and Gatsby-style event pagers (HUGO_PUBLIC)', { skip: !process.env.HUGO_PUBLIC }, () => {
+  const pub = process.env.HUGO_PUBLIC;
+  const html = fs.readFileSync(path.join(pub, 'migration/shortcodes/index.html'), 'utf8');
+  for (const cls of ['blockquote__quote', 'blockquote--alt', 'inline-quote', 'callout--note', 'callout--tip',
+    'btn btn-primary', 'btn btn-secondary', 'btn btn-outline', 'l5-cta', 'playground-cta', 'docker-extension-cta',
+    'meet-the-maintainer', 'chroma']) {
+    assert.ok(html.includes(cls), `gallery lacks ${cls}`);
+  }
+  assert.ok(fs.existsSync(path.join(pub, 'community/events/index.html')), '/community/events/ missing');
+});

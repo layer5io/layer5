@@ -92,3 +92,24 @@ menus:
     actions:
       - { name: Layer5 in the news, path: /company/news/, local: true }
       - { name: Recent announcements, path: /blog/category/announcements }
+
+# Right-hand header buttons while signed out (src/sections/General/Navigation/index.js). The signed-in island
+# (assets/js/account.js) hides them and shows the avatar menu below.
+cta:
+  - { name: Get Started, path: "https://cloud.layer5.io/login", id: get-started-2, style: primary }
+  - { name: Playground, path: "https://playground.meshery.io", id: book-a-demo, style: ghost }
+
+# Signed-in avatar menu. assets/js/account.js reads the session cookie, fetches `api`, and replaces `{id}` with the
+# profile id. Any failure (no cookie, 401, CORS) leaves the visitor signed out.
+account:
+  api: "https://cloud.layer5.io/api/identity/users/profile"
+  token_cookie: provider_token
+  logout: "https://cloud.layer5.io/logout"
+  links:
+    - { name: Cloud, path: "https://cloud.layer5.io/user/{id}", icon: cloud-icon.svg }
+    - { name: Kanvas, path: "https://playground.meshery.io/extension/meshmap?mode=visualize&view=default", icon: kanvas-icon-color.svg }
+    - { name: Playground, path: "https://playground.meshery.io", icon: meshery-icon.svg }
+
+# Top-level links shown only when hugo.Environment is not "production" (the migration dashboard).
+dev_only:
+  - { name: Migration, path: /migration/, local: true }

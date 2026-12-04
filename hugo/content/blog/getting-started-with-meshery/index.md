@@ -1,6 +1,6 @@
 ---
 title: "Sample: Getting started with Meshery"
-slug: getting-started-with-meshery
+url: /blog/meshery/sample-getting-started-with-meshery/
 date: 2026-10-20
 author: lee-calcote
 categories: [Meshery]

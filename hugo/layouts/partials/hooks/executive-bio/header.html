@@ -1,0 +1,13 @@
+{{- /* hooks/executive-bio/header.html — name, "executive_position, company" and the executive photo (links to the full image). */ -}}
+{{- $name := .Params.name | default .Title -}}
+<header class="l5-page-header l5-exec-bio__header">
+  <div class="l5-exec-bio__title">
+    <h1>{{ $name }}</h1>
+    {{- with .Params.executive_position }}
+    <p class="l5-page-header__subtitle">{{ . }}{{ with $.Params.company }}, {{ . }}{{ end }}</p>
+    {{- end }}
+  </div>
+  {{- with .Params.executive_image }}{{ $r := partial "image-resolve.html" (dict "page" $ "src" .) }}{{ with $r.url }}
+  <a class="l5-exec-bio__photo" href="{{ . }}">{{ partial "image.html" (dict "page" $ "src" $.Params.executive_image "alt" $name "sizes" "140px" "eager" true) }}</a>
+  {{- end }}{{ end }}
+</header>

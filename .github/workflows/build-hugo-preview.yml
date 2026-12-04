@@ -50,6 +50,12 @@ jobs:
           hugo-version: "0.162.1"
           extended: true
 
+      # The Sistent docs islands (js.Build) bundle from hugo/node_modules.
+      - name: Install island dependencies
+        if: github.event.action != 'closed'
+        working-directory: hugo
+        run: npm ci --no-audit --no-fund
+
       - name: Build Hugo PR preview
         if: github.event.action != 'closed'
         working-directory: hugo

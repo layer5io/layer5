@@ -49,8 +49,29 @@
           <div class="nav__item">{{ partial "nav-link.html" (dict "item" $menu "origin" $nav.legacy_origin "page" $page "class" "nav__link") }}</div>
         {{ end }}
       {{ end }}
+      {{- if not hugo.IsProduction }}
+        {{- range $nav.dev_only }}
+          <div class="nav__item nav__item--dev">{{ partial "nav-link.html" (dict "item" . "origin" $nav.legacy_origin "page" $page "class" "nav__link") }}</div>
+        {{- end }}
+      {{- end }}
     </nav>
     <div class="tools">
+      {{- range $nav.cta }}
+      <a class="btn btn-{{ .style }} btn-nav hide-sm" id="{{ .id }}" href="{{ .path }}" data-signed-out>{{ .name }}</a>
+      {{- end }}
+      {{- with $nav.account }}
+      <div class="account" data-account data-api="{{ .api }}" data-token-cookie="{{ .token_cookie }}" data-logout="{{ .logout }}" hidden>
+        <button class="account__avatar" type="button" aria-expanded="false" aria-controls="account-menu" aria-label="Account menu" data-account-toggle>
+          <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 1.5c-2 0-6 1-6 3V18h12v-1.5c0-2-4-3-6-3Z"/></svg>
+        </button>
+        <ul class="account__menu plain" id="account-menu" hidden>
+          {{- range .links }}
+          <li><a class="account__item" href="{{ replace .path "{id}" "" }}" target="_blank" rel="noopener noreferrer" data-href-template="{{ .path }}"><img src="{{ printf "images/chrome/%s" .icon | relURL }}" alt="" width="24" height="24" loading="lazy">{{ .name }}</a></li>
+          {{- end }}
+          <li><button class="account__item" type="button" data-account-logout><img src="{{ "images/chrome/logout-icon.svg" | relURL }}" alt="" width="24" height="24" loading="lazy">Logout</button></li>
+        </ul>
+      </div>
+      {{- end }}
       <button class="btn-icon" type="button" data-search-open aria-label="Search the site">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <span class="hide-sm">Search</span><kbd class="hide-sm">/</kbd>

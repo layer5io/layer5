@@ -1,6 +1,15 @@
-<form class="newsletter" data-newsletter data-endpoint="{{ site.Params.forms.newsletter }}" novalidate>
-  <label class="sr-only" for="nl-email">Email address</label>
-  <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
-  <button class="btn btn-primary" type="submit">Subscribe</button>
+{{- /* newsletter.html (P2-04) — footer subscribe form. Posts like the live footer (Gatsby master MarketingForm,
+       form "footer-subscribe"): JSON to params.forms.newsletter, field EMAIL → email, honeypot company_website.
+       Behavior lives in assets/js/main.js ([data-newsletter]); empty endpoint = demo mode (no network call).
+       Context: a page, or (dict "page" . "copy" (dict label placeholder button)). */ -}}
+{{- $copy := dict "label" "Subscribe to our Newsletter" "placeholder" "Email Address" "button" "Subscribe" -}}
+{{- if reflect.IsMap . }}{{ with .copy }}{{ $copy = merge $copy . }}{{ end }}{{ end -}}
+<form class="newsletter" name="contactform" method="post" data-newsletter data-endpoint="{{ site.Params.forms.newsletter }}" data-interests="community-newsletter" novalidate>
+  <label for="mce-EMAIL-2">{{ $copy.label }}</label>
+  <div class="newsletter__row">
+    <input id="mce-EMAIL-2" class="subscribe-email" name="EMAIL" type="email" required autocomplete="email" placeholder="{{ $copy.placeholder }}">
+    <div class="hp" aria-hidden="true"><label for="nl-company-website">Company website</label><input id="nl-company-website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
+    <button class="btn btn-primary" id="mc-embedded-subscribe-2" type="submit">{{ $copy.button }}</button>
+  </div>
   <p class="form-status" role="status" aria-live="polite"></p>
 </form>

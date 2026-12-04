@@ -1,6 +1,6 @@
 ---
 title: "Sample: Why layer5.io is moving to Hugo"
-slug: why-we-are-moving-to-hugo
+url: /blog/community/sample-why-layer5io-is-moving-to-hugo/
 date: 2026-11-02
 author: parth-gartan
 categories: [Community]

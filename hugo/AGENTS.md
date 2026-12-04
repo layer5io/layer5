@@ -92,8 +92,9 @@ Hugo renders Markdown content and Go templates to plain HTML at build time. Ther
 - **Styling**: Follow the repository's established styling conventions:
   - Use the site's existing CSS/SCSS, processed through Hugo Pipes (`resources.Get`, `css.Sass`, `minify`, `fingerprint`) from `assets/`.
   - Use CSS custom properties (design tokens) for colors, spacing, and typography instead of hardcoding values.
+  - Tokens are defined in `assets/css/main.css`. Every stylesheet in `assets/css/` is linked from `layouts/partials/head.html` (`handbook.css` from the handbook layout), and every script in `assets/js/` from `layouts/partials/scripts.html`; `scripts/test/shortcodes.test.mjs` fails if one is not.
   - Do not introduce Tailwind CSS or CSS-in-JS libraries (styled-components, Emotion); follow the repository's established styling patterns instead.
-- **JavaScript**: Keep client-side JavaScript minimal. Prefer vanilla JavaScript or small, framework-free libraries for interactivity. Bundle scripts with `js.Build` from `assets/js/`. Do not add React, MUI, or `@sistent/sistent` to pages; they require a React runtime that this site does not ship. If a genuinely app-like feature needs React, raise it in the pull request description first and mount it as an isolated island on a single page.
+- **JavaScript**: Keep client-side JavaScript minimal. Prefer vanilla JavaScript or small, framework-free libraries for interactivity. Bundle scripts with `js.Build` from `assets/js/`. Do not add React, MUI, or `@sistent/sistent` to pages; they require a React runtime that this site does not ship. If a genuinely app-like feature needs React, raise it in the pull request description first and mount it as an isolated island on a single page. The one existing island is the Sistent docs spike (`{{< sistent-demo >}}`, `assets/js/islands/sistent/`, decision in `docs/decisions/sistent.md`); it needs `npm ci` in `hugo/` before a production build.
 - **Design System Reference**:
   - Refer to [DESIGN.md](./DESIGN.md)
   - Match the visual language of Layer5's design system (colors, typography, spacing, component appearance) using the site's CSS tokens. Sistent components are React-based and are not used directly; reproduce their look with plain HTML and CSS where needed.
@@ -111,7 +112,7 @@ Hugo renders Markdown content and Go templates to plain HTML at build time. Ther
   docs: update AGENTS.md with LLM instructions
   ```
 
-- **Testing**: Ensure the site builds without errors or warnings using `hugo --gc --minify`. Test for responsiveness across devices.
+- **Testing**: Ensure the site builds without errors or warnings using `hugo --gc --minify` (run `npm ci` in `hugo/` first, or use `make build`, which does it). Test for responsiveness across devices.
 - **Verifying your fix**: Hugo builds quickly, so there is no excuse for skipping verification. Don't declare a fix done until you have ACTUALLY verified the solution. Start the dev server with `hugo server`, `curl` the affected page, and check the rendered HTML for the expected content. Also check the terminal output for template errors and warnings.
 
 ### 4. Content Restrictions

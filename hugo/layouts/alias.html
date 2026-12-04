@@ -1,0 +1,3 @@
+{{- /* Redirect stub for every page alias (P1-09). Byte-for-byte the shape gatsby-plugin-meta-redirect writes today:
+       meta refresh to the target path + canonical to its absolute URL. GitHub Pages serves it at <alias>/index.html. */ -}}
+<meta http-equiv="refresh" content="0; URL='{{ .Page.RelPermalink }}'" /><link rel="canonical" href="{{ .Permalink }}" />

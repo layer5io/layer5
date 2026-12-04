@@ -1,6 +1,7 @@
 ---
 title: Repositories
 weight: 2
+url: /community/handbook/repositories/
 ---
 ## Overview
 Sample page to prove the sidebar and table of contents render.

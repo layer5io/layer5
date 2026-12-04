@@ -22,6 +22,10 @@ module:
 
 pagination:
   pagerSize: 9
+  # Gatsby (gatsby-awesome-pagination) serves pager N at /<prefix>/N, e.g. /community/events/2. An empty path makes
+  # Hugo write pagers to /<section>/N/ too, so the old URLs resolve as real pages (P2-07). partials/pagination.html
+  # collapses the "//" Hugo then puts in .Paginator URLs.
+  path: ""
 
 taxonomies:
   tag: tags
@@ -29,12 +33,10 @@ taxonomies:
   program: programs
 
 # Workstream 4: preserve Gatsby URL patterns.
+# Content pages carry an explicit `url:` that scripts/migrate-mdx.mjs computes from gatsby-node.js, so collections
+# need no pattern here. Only taxonomy term pages (no front matter of their own) still use one.
 # NOTE: verify against the live sitemap with `make verify-urls` before trusting these.
 permalinks:
-  blog: /blog/:year/:slug/
-  news: /company/news/:slug/
-  events: /community/events/:slug/
-  integrations: /cloud-native-management/meshery/integrations/:slug/
   categories: /blog/category/:slug/
   tags: /blog/tag/:slug/
   programs: /careers/programs/:slug/
@@ -65,20 +67,17 @@ related:
 params:
   description: Layer5 — the cloud native management company, home of Meshery.
   image: /images/layer5-gradient.webp
+  not_found_title: "Merge conflict!"  # <title> of the 404 page (src/pages/404.js Head), partials/head.html
+  theme_color: "#00b39f"              # <meta name="theme-color">, same as static/manifest.webmanifest
   repo: https://github.com/layer5io/layer5
   analytics:
     # Keep empty in source. The production deploy supplies HUGO_PARAMS_ANALYTICS_GTMID.
     gtmId: ""
   forms:
-    # Point at the real Layer5 / HubSpot endpoint. Empty = demo mode (no network call).
-    newsletter: ""
+    # Footer newsletter: the endpoint the live footer posts to (Gatsby master src/components/MarketingForm/client.js,
+    # form "footer-subscribe"): JSON {email, company_website, interests:["community-newsletter"]}. Empty = demo mode.
+    newsletter: "https://cloud.layer5.io/api/marketing/subscribe"
     # Base URL of the meshery-cloud marketing form API for common-form and content-form (https://cloud.layer5.io). Empty = demo mode.
     marketing: ""
 
-menus:
-  main:
-    - { name: Cloud Native Management, url: /cloud-native-management/meshery/integrations/, weight: 10 }
-    - { name: Blog, pageRef: /blog, weight: 20 }
-    - { name: Community, pageRef: /members, weight: 30 }
-    - { name: Handbook, pageRef: /community/handbook, weight: 40 }
-    - { name: Migration, pageRef: /migration, weight: 50 }
+# Header links: data/nav.yaml (partials/header.html). Footer links: data/footer.yaml (partials/footer.html).

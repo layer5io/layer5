@@ -1,8 +1,16 @@
-{{ $p := .Paginator }}
-{{ if gt $p.TotalPages 1 }}
-<nav class="pagination" aria-label="Pagination" data-pagefind-ignore>
-  {{ if $p.HasPrev }}<a rel="prev" href="{{ $p.Prev.URL }}">Newer posts</a>{{ else }}<span></span>{{ end }}
-  <span class="muted">Page {{ $p.PageNumber }} of {{ $p.TotalPages }}</span>
-  {{ if $p.HasNext }}<a rel="next" href="{{ $p.Next.URL }}">Older posts</a>{{ else }}<span></span>{{ end }}
+{{- /*
+  pagination.html — "Newer / Older" pager (src/components/pager.js).
+  {{ partial "pagination.html" (dict "page" . "text" "Events") }} or {{ partial "pagination.html" . }}.
+  hugo.yaml sets pagination.path: "" so pagers live at /<section>/N/ like Gatsby (/community/events/2/); Hugo then
+  emits "//N/" in .URL, which is collapsed here.
+*/ -}}
+{{- $page := . }}{{ $text := "posts" -}}
+{{- if reflect.IsMap . }}{{ $page = .page }}{{ $text = .text | default "posts" }}{{ end -}}
+{{- $p := $page.Paginator -}}
+{{- if gt $p.TotalPages 1 -}}
+<nav class="l5-pager" aria-label="Pagination" data-pagefind-ignore>
+  <div>{{ with $p.Prev }}<a rel="prev" href="{{ replaceRE `/{2,}` "/" .URL }}"><span aria-hidden="true">&larr;</span> Newer {{ $text }}</a>{{ end }}</div>
+  <p class="sr-only">Page {{ $p.PageNumber }} of {{ $p.TotalPages }}</p>
+  <div class="l5-pager__older">{{ with $p.Next }}<a rel="next" href="{{ replaceRE `/{2,}` "/" .URL }}">Older {{ $text }} <span aria-hidden="true">&rarr;</span></a>{{ end }}</div>
 </nav>
-{{ end }}
+{{- end -}}

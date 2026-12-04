@@ -1,0 +1,114 @@
+/* Components that main.css, quotes-callouts.css and collections.css do not cover: theme-aware images (P2-06),
+   cta-fullwidth (P2-05), fenced code blocks with copy (P2-05), the Sistent island placeholder (P1-11), the executive
+   bio hooks and the meshery-embed fallback. Uses the tokens in main.css (DESIGN.md); the only tokens defined here are
+   the ones main.css has no equivalent for (Night Owl syntax colors, text on the brand gradient). Loaded by
+   partials/head.html. */
+
+:root {
+  /* Night Owl, the palette of src/components/CodeBlock. Code blocks are dark in both themes. */
+  --syntax-bg: #011627;
+  --syntax-text: #d6deeb;
+  --syntax-comment: rgb(99 119 119);
+  --syntax-keyword: rgb(127 219 202);
+  --syntax-boolean: rgb(255 88 116);
+  --syntax-string: rgb(173 219 103);
+  --syntax-number: rgb(247 140 108);
+  --syntax-function: rgb(130 170 255);
+  --syntax-class-name: rgb(255 203 139);
+  --syntax-attr-name: rgb(173 219 103);
+  --syntax-tag: rgb(127 219 202);
+  --syntax-variable: rgb(214 222 235);
+  --syntax-namespace: rgb(178 204 214);
+  --syntax-punctuation: rgb(199 146 234);
+  --syntax-deleted: rgb(239 83 80 / .56);
+  --syntax-inserted: rgb(173 219 103);
+  --syntax-changed: rgb(162 191 252);
+
+  /* Text on the brand gradient (sidebar-doc title band); white in both themes like the Gatsby PageHeader. */
+  --color-on-brand: #ffffff;
+
+}
+
+/* ---------- images (P2-06): theme-aware pairs switch on [data-theme] without a reload */
+.themed-img { display: contents; }
+:root:not([data-theme="dark"]) .themed-img__dark,
+[data-theme="dark"] .themed-img__light { display: none !important; }
+
+/* ---------- cta-fullwidth (src/components/Call-To-Actions/CTA_FullWidth) */
+.l5-cta {
+  display: flex; width: 98%; min-height: 16rem; margin: 1.5rem auto; padding: 1rem; clear: both;
+  border-radius: .5rem; background: color-mix(in srgb, var(--color-brand) 12%, transparent); box-shadow: var(--shadow-card);
+}
+.l5-cta__img, .l5-cta > img { width: 16rem; height: 14rem; object-fit: cover; flex-shrink: 0; pointer-events: none; border-radius: .5rem 0 0 .5rem; }
+.l5-cta__content { display: flex; flex: auto; align-items: center; gap: 1rem; padding: 2rem; text-align: center; }
+.l5-cta__content > div:first-child { flex: 1; padding-right: 1rem; }
+.l5-cta__content h3 { margin: 0; }
+.l5-cta__content p { margin: .5rem 0 0; }
+.l5-cta__actions { display: flex; flex-direction: column; gap: .75rem; flex: 0 0 auto; }
+@media (max-width: 1200px) { .l5-cta__content { padding: 1rem; } }
+@media (max-width: 699px) {
+  .l5-cta { flex-direction: column; width: 18rem; height: auto; border-radius: .25rem; }
+  .l5-cta__img, .l5-cta > img { width: 100%; height: auto; border-radius: .25rem .25rem 0 0; }
+  .l5-cta__content { flex-direction: column; justify-content: center; width: 100%; padding: 1.5rem 1rem; }
+  .l5-cta__content > div:first-child { padding-right: 0; }
+}
+
+/* ---------- fenced code: Night Owl highlighting (hugo.yaml markup.highlight.noClasses: false) + copy button (content.js) */
+.l5-code, .highlight { position: relative; margin: 1em 0; border-radius: 6px; overflow: hidden; background: var(--syntax-bg); }
+.l5-code pre, .highlight pre, .prose .l5-code pre {
+  margin: 0; padding: .75rem 1rem; overflow-x: auto; text-align: left; border-radius: 0;
+  background: var(--syntax-bg) !important; color: var(--syntax-text); font-family: var(--mono); line-height: 1.4;
+}
+.l5-code pre code { background: none; padding: 0; font-size: .9rem; color: inherit; }
+.l5-code__copy {
+  position: absolute; top: .625rem; right: .625rem; z-index: 1; padding: .125rem .5rem; cursor: pointer;
+  border: 1px solid var(--syntax-comment); border-radius: 4px; background: var(--syntax-bg); color: var(--syntax-text);
+  font: inherit; font-size: .75rem; line-height: 1.25rem; transition: opacity .15s ease, color .2s ease, border-color .2s ease;
+}
+.l5-code__copy:hover, .l5-code__copy:focus-visible { color: var(--color-brand); border-color: var(--color-brand); }
+@media (hover: hover) { .l5-code__copy { opacity: 0; } .l5-code:hover .l5-code__copy, .l5-code__copy:focus-visible { opacity: 1; } }
+@media (hover: none) { .l5-code pre { margin-right: 4.5rem; } }
+
+.chroma { color: var(--syntax-text); background: var(--syntax-bg); }
+.chroma .err { color: var(--syntax-boolean); }
+.chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) { color: var(--syntax-comment); font-style: italic; }
+.chroma :is(.k, .kd, .kn, .kp, .kr, .kt, .o, .ow) { color: var(--syntax-keyword); }
+.chroma .kc { color: var(--syntax-boolean); }
+.chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss) { color: var(--syntax-string); }
+.chroma :is(.m, .mb, .mf, .mh, .mi, .il, .mo) { color: var(--syntax-number); }
+.chroma :is(.nb, .bp, .no, .nf, .fm, .nd) { color: var(--syntax-function); }
+.chroma :is(.nc, .ne) { color: var(--syntax-class-name); }
+.chroma .na { color: var(--syntax-attr-name); font-style: italic; }
+.chroma .nt { color: var(--syntax-tag); }
+.chroma :is(.nv, .vc, .vg, .vi, .vm) { color: var(--syntax-variable); }
+.chroma .nn { color: var(--syntax-namespace); }
+.chroma .p { color: var(--syntax-punctuation); }
+.chroma .gd { color: var(--syntax-deleted); font-style: italic; }
+.chroma .gi { color: var(--syntax-inserted); font-style: italic; }
+.chroma :is(.gh, .gu) { color: var(--syntax-changed); font-style: italic; }
+.chroma .ge { font-style: italic; }
+.chroma .gs { font-weight: 700; }
+.chroma .hl { display: block; background: color-mix(in srgb, var(--syntax-text) 10%, transparent); }
+.chroma :is(.ln, .lnt) { margin-right: .4em; padding: 0 .4em; color: var(--syntax-comment); user-select: none; }
+
+/* ---------- sistent-demo: placeholder the Sistent island mounts into (shortcodes/sistent-demo.html, P1-11) */
+.sistent-demo { display: flex; justify-content: center; margin: 1rem 0; padding: 1.5rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius); }
+
+/* ---------- inline react-icons (partials/shortcode-icon.html) and the "back" link of executive bio pages */
+.l5-icon { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+.l5-back-link { display: inline-flex; align-items: center; gap: .5rem; color: var(--color-text); font-family: var(--font-heading); font-weight: 600; text-decoration: none; }
+.l5-back-link .l5-icon { width: 1.75rem; height: 1.75rem; color: var(--color-brand-strong); }
+.l5-back-link:hover { color: var(--color-link); }
+
+/* ---------- executive bio (src/sections/Company/Member-single/executive_bio.js) */
+.l5-exec-bio__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; max-width: 50rem; margin-inline: auto; text-align: left; }
+.l5-exec-bio__photo img { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; box-shadow: 0 0 8px 1px var(--color-brand-strong); }
+.l5-exec-bio__heading { max-width: 50rem; margin: 0 auto 1rem; }
+.l5-exec-bio__links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; max-width: 50rem; margin: 2rem auto 0; }
+.l5-exec-bio__social { display: flex; gap: 1rem; }
+.l5-exec-bio__social a { color: var(--color-text); }
+.l5-exec-bio__social a:hover { color: var(--color-link); }
+.l5-exec-bio__social .l5-icon { width: 32px; height: 32px; }
+
+/* ---------- meshery-embed: static fallback until the P4-07 island renders the design */
+.l5-meshery-embed { display: flex; align-items: center; justify-content: center; min-height: 8rem; margin: 15px 0; padding: 1.5rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius); text-align: center; }

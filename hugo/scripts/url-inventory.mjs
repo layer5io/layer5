@@ -7,11 +7,18 @@
  *
  * Sources, all optional and repeatable: --gatsby-files (path list), --gatsby-public (local build),
  * --sitemap, --redirects (redirects.yaml), --collections (redirect_from front matter).
+ * LIVE_FILES (source `live-file`) is always added: files the live site serves that neither the sitemap nor the
+ * gh-pages HTML file list contains.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { norm, locs } from './verify-urls.mjs';
+
+// Feeds, the sitemap index and text files the live site serves (all return 200) outside the sitemap and
+// the .html file list. The header and footer link to most of them.
+export const LIVE_FILES = ['/sitemap-index.xml', '/robots.txt', '/llms.txt', '/blog/feed.xml', '/news/feed.xml',
+  '/events/feed.xml', '/meshery-community-feed.xml'];
 
 // Previews, Gatsby internals and the 404 page live on gh-pages but are not site URLs.
 const SKIP = /^(pr-preview|hugo-preview|_gatsby)\/|^404(\.html|\/index\.html)$/;
@@ -80,6 +87,7 @@ function main() {
     process.exit(2);
   }
 
+  add('live-file', LIVE_FILES.map(norm));
   const inv = buildInventory(sources);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, JSON.stringify(inv, null, 2) + '\n');

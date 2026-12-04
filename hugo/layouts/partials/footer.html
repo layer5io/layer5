@@ -1,25 +1,49 @@
+{{- /* footer.html (P2-04): src/sections/General/Footer parity. Links, social icons and copy come from data/footer.yaml;
+       links render through partials/nav-link.html like the header. "Cookie Settings" reopens the consent banner
+       (assets/js/cookie-consent.mjs, [data-cookie-settings]). The newsletter form is partials/newsletter.html. */ -}}
+{{- $f := hugo.Data.footer -}}
+{{- $origin := hugo.Data.nav.legacy_origin -}}
+{{- $page := . -}}
 <footer class="site-footer" data-pagefind-ignore>
-  <div class="wrap footer-grid">
-    <div>
-      <p class="footer-title">Stay in the loop</p>
-      <p class="muted">Release notes, community calls and new integrations. No spam.</p>
-      {{ partial "newsletter.html" . }}
-    </div>
-    <div>
-      <p class="footer-title">Explore</p>
-      <ul class="plain">
-        {{ range site.Menus.main }}
-          {{ $menuUrl := .URL }}
-          {{ with .Page }}{{ $menuUrl = .RelPermalink }}{{ end }}
-          <li><a href="{{ $menuUrl }}">{{ .Name }}</a></li>
-        {{ end }}
-        <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
+  <div class="wrap">
+    <div class="footer-head">
+      <a href="{{ site.Home.RelPermalink }}" class="footer-logo-link" aria-label="Layer5 home"><img src="{{ "images/chrome/layer5-footer-logo.svg" | relURL }}" class="footer-logo" alt="Layer5" width="200" height="54" loading="lazy"></a>
+      <ul class="footer-social plain" aria-label="Layer5 elsewhere">
+        {{- range $f.social }}
+        <li><a href="{{ .path }}"{{ if not (hasPrefix .path "mailto:") }} target="_blank" rel="noopener noreferrer"{{ end }} aria-label="{{ .name }}"><img src="{{ printf "images/chrome/social/%s" .icon | relURL }}" alt="" width="32" height="32" loading="lazy"></a></li>
+        {{- end }}
       </ul>
     </div>
-    <div>
-      <p class="footer-title">Build</p>
-      <p class="muted">Built by Hugo {{ hugo.Version }} in {{ now.Format "2006-01-02" }}. No Node.js required to build.</p>
-      <p><a href="{{ site.Params.repo }}">github.com/layer5io/layer5</a></p>
+
+    <div class="footer-grid">
+      <p class="footer-desc muted">{{ $f.description }}</p>
+      <nav class="footer-sections" aria-label="Footer">
+        {{- range $f.columns }}
+        <div>
+          <p class="footer-title">{{ partial "nav-link.html" (dict "item" . "origin" $origin "page" $page) }}</p>
+          <ul class="plain">
+            {{- range .items }}
+            <li>{{ partial "nav-link.html" (dict "item" . "origin" $origin "page" $page) }}</li>
+            {{- end }}
+          </ul>
+        </div>
+        {{- end }}
+      </nav>
+      <div class="footer-subscribe">
+        {{ partial "newsletter.html" (dict "page" . "copy" $f.newsletter) }}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>{{ now.Year }} {{ $f.copyright }}</p>
+      <ul class="plain footer-inline">
+        {{- with partial "edit-link.html" (dict "page" . "text" "Edit This Page" "class" "footer-edit") }}<li>{{ . }}</li>{{ end }}
+        {{- range $f.misc }}<li>{{ partial "nav-link.html" (dict "item" . "origin" $origin "page" $page) }}</li>{{ end }}
+      </ul>
+      <ul class="plain footer-inline">
+        {{- range $f.policies }}<li>{{ partial "nav-link.html" (dict "item" . "origin" $origin "page" $page) }}</li>{{ end }}
+        <li><button class="footer-link-button" type="button" data-cookie-settings>Cookie Settings</button></li>
+      </ul>
     </div>
   </div>
 </footer>

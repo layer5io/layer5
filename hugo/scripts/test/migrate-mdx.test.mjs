@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { convertFile, migrate, parseExcludeArg, isTemplatePath, sniffImageFormat, normalizeAssetFilename, rewriteAssetReferences, parseOpenTag } from '../migrate-mdx.mjs';
+import { convertFile, migrate, parseExcludeArg, isTemplatePath, sniffImageFormat, normalizeAssetFilename, rewriteAssetReferences, parseOpenTag, slugify, gatsbyRoute, updateProgress } from '../migrate-mdx.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const fx = path.join(here, 'fixtures/collections');
@@ -2064,4 +2064,149 @@ test('normalizes /static/ prefix on imported and literal links/assets and respec
   assert.match(progOut, /\[Brand\]\(\/brand\/bookmarks\.pdf\)/);
   const sistentOut = fs.readFileSync(path.join(dest, 'sistent/comp/index.md'), 'utf8');
   assert.match(sistentOut, /src="\/static\/images\/avatar\/2\.jpg"/);
+});
+
+/* ---------------------------------------------------------------- URLs (port of gatsby-node.js, P1-03) */
+const routesFx = path.join(here, 'fixtures/routes/collections');
+const learnFx = path.join(here, 'fixtures/routes/content-learn');
+const migrateRoutes = (opts = {}) => {
+  const dest = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-routes-'));
+  const urls = new Map();
+  const report = migrate({ src: routesFx, dest, urls, ...opts });
+  migrate({ src: learnFx, dest: path.join(dest, 'learn/learning-paths'), collection: 'content-learn', urls, report });
+  return { dest, report, read: (p) => fs.readFileSync(path.join(dest, p), 'utf8') };
+};
+
+test('slugify matches src/utils/slugify.js (punctuation dropped, underscores kept)', () => {
+  assert.equal(slugify("What's New: Meshery v0.7 — Faster & Friendlier!"), 'whats-new-meshery-v07-faster-friendlier');
+  assert.equal(slugify('  Meshery & Kanvas  '), 'meshery-kanvas');
+  assert.equal(slugify('snake_case stays'), 'snake_case-stays');
+  assert.equal(slugify(2020), '2020');
+});
+
+test('gatsbyRoute: collection rules, permalink, published and trailing slashes', () => {
+  const blog = 'title: "What\'s New: Meshery v0.7"\ncategory: "Meshery & Kanvas"\npublished: true';
+  assert.equal(gatsbyRoute('blog', 'x/index.mdx', blog).url, '/blog/meshery-kanvas/whats-new-meshery-v07/');
+  const draft = gatsbyRoute('blog', 'x/index.mdx', 'title: D\ncategory: C\npublished: false # not yet');
+  assert.deepEqual([draft.url, draft.reason], [null, 'unpublished']);
+  assert.equal(gatsbyRoute('integrations', 'f/index.mdx', 'title: Fluentd\npermalink: fluentd\npublished: TRUE').url, '/cloud-native-management/meshery/integrations/fluentd/');
+  assert.equal(gatsbyRoute('integrations', 'f/index.mdx', 'title: Argo CD\npublished: true').url, '/cloud-native-management/meshery/integrations/argo-cd/');
+  assert.equal(gatsbyRoute('members', 'y/index.mdx', 'name: Yash\npermalink: yash-sharma-2\npublished: true').url, '/members/yash-sharma-2/');
+  assert.equal(gatsbyRoute('programs', 'l/index.mdx', 'title: L\npermalink: "../careers/internships/"\npublished: true').url, '/careers/internships/');
+  assert.equal(gatsbyRoute('news', 'a/index.mdx', 'title: Big News!\npublished: true').url, '/company/news/big-news/');
+  assert.equal(gatsbyRoute('events', 'a/index.mdx', 'title: KubeCon EU\npublished: true').url, '/community/events/kubecon-eu/');
+  assert.equal(gatsbyRoute('handbook', 'a/index.mdx', 'title: Code of Conduct').url, '/community/handbook/code-of-conduct/');
+  assert.equal(gatsbyRoute('kanvas-labs', 'a/index.mdx', 'title: Lab One').url, '/learn/kanvas-labs/lab-one/');
+  assert.equal(gatsbyRoute('workshops', 'a/index.mdx', 'title: Meshery CLI').url, '/learn/workshops/meshery-cli/');
+  assert.equal(gatsbyRoute('careers', 'a/index.mdx', 'title: UI Engineer\npublished: true').url, '/careers/ui-engineer/');
+  assert.equal(gatsbyRoute('members', 'x/index.mdx', 'name: X\npublished: # [true | false]').reason, 'unpublished');
+  for (const c of ['use-cases', 'service-mesh-workshops']) assert.equal(gatsbyRoute(c, 'a/index.mdx', 'title: A').reason, 'no-page');
+  assert.throws(() => gatsbyRoute('workshops', 'a/index.mdx', 'description: no title'), /missing "title"/);
+});
+
+test('gatsbyRoute: sistent sub-pages, content-learn levels and the executive /bio page', () => {
+  assert.equal(gatsbyRoute('sistent', 'components/button/index.mdx', 'title: B').url, '/projects/sistent/components/button/');
+  const code = gatsbyRoute('sistent', 'components/button/code.mdx', 'title: B');
+  assert.equal(code.url, '/projects/sistent/components/button/code/');
+  assert.deepEqual(code.fields, { componentName: 'button', pageType: 'code' });
+  assert.deepEqual(gatsbyRoute('content-learn', 'lp/course/index.mdx', '').fields, { learnpath: 'lp', course: 'course', pageType: 'course' });
+  const ch = gatsbyRoute('content-learn', 'lp/course/sec/mutual-tls.mdx', '');
+  assert.equal(ch.url, '/learn/learning-paths/lp/course/sec/mutual-tls/');
+  assert.deepEqual(ch.fields, { learnpath: 'lp', course: 'course', section: 'sec', chapter: 'mutual-tls', pageType: 'chapter' });
+  const bio = gatsbyRoute('members', 'j/index.mdx', 'name: Jane Q. Doe\npublished: true\nexecutive_bio: true');
+  assert.equal(bio.url, '/community/members/jane-q-doe/');
+  assert.deepEqual(bio.derived, [{ url: '/community/members/jane-q-doe/bio/', kind: 'executive-bio' }]);
+});
+
+test('migrate(): explicit url:, draft for unpublished, render:never for collections without pages', () => {
+  const { report, read } = migrateRoutes();
+  assert.deepEqual(report.duplicates, []);
+  const fluentd = read('integrations/fluent-d/index.md');
+  assert.match(fluentd, /^url: \/cloud-native-management\/meshery\/integrations\/fluentd\/$/m);
+  assert.doesNotMatch(fluentd, /^published:/m);
+  const draft = read('blog/draft-post/index.md');
+  assert.match(draft, /^draft: true$/m);
+  assert.equal((draft.match(/^draft:/gm) || []).length, 1);
+  assert.doesNotMatch(draft, /^url:/m);
+  assert.match(read('use-cases/whiteboarding/index.md'), /^build:\n {2}render: never\n {2}publishResources: false$/m);
+  assert.deepEqual([report.rendered, report.drafts, report.headless, report.derived], [7, 1, 1, 2]);
+});
+
+test('migrate(): executive /bio and /programs/<programSlug> stubs point at their source page', () => {
+  const { read } = migrateRoutes();
+  const bio = read('members/executive-bios/jane doe.md');
+  assert.match(bio, /^url: \/community\/members\/jane-q-doe\/bio\/$/m);
+  assert.match(bio, /^layout: executive-bio$/m);
+  assert.match(bio, /^source_page: "\/members\/jane doe"$/m);
+  const latest = read('programs/latest/gsoc.md');
+  assert.match(latest, /^url: \/programs\/gsoc\/$/m);
+  assert.match(latest, /^layout: program-latest$/m);
+  assert.match(latest, /^source_page: \/programs\/gsoc-2024$/m); // the newest slug wins, as in latestProgramsBySlug
+});
+
+test('migrate(): learn fields, title fallback, reserved keys renamed, section stubs for page-less sections', () => {
+  const { read } = migrateRoutes();
+  const ch = read('learn/learning-paths/lp/course/sec/mutual-tls/index.md');
+  assert.match(ch, /^title: "Mutual TLS"$/m);
+  assert.match(ch, /^url: \/learn\/learning-paths\/lp\/course\/sec\/mutual-tls\/$/m);
+  assert.match(ch, /^chapter: mutual-tls$/m);
+  assert.match(ch, /^pageType: chapter$/m);
+  const lp = read('learn/learning-paths/lp/_index.md');
+  assert.match(lp, /^content_type: "learning-path"$/m);
+  assert.doesNotMatch(lp, /^type:/m);
+  for (const s of ['use-cases', 'members', 'learn/learning-paths']) {
+    assert.match(read(`${s}/_index.md`), /^build:\n {2}render: never\n {2}list: always$/m, s);
+  }
+  const handWritten = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-hand-'));
+  fs.mkdirSync(path.join(handWritten, 'members'));
+  fs.writeFileSync(path.join(handWritten, 'members/_index.md'), '---\ntitle: Members\nurl: /community/members/\n---\n');
+  migrate({ src: routesFx, dest: handWritten, only: ['members'] });
+  assert.match(fs.readFileSync(path.join(handWritten, 'members/_index.md'), 'utf8'), /^url: \/community\/members\/$/m);
+});
+
+test('migrate(): duplicate URLs are reported and nothing is written', () => {
+  const src = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-dup-'));
+  for (const d of ['a', 'b']) {
+    fs.mkdirSync(path.join(src, 'blog', d), { recursive: true });
+    fs.writeFileSync(path.join(src, 'blog', d, 'index.mdx'), '---\ntitle: Same Title\ncategory: Same\npublished: true\n---\nBody\n');
+  }
+  const dest = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-dup-out-'));
+  const r = migrate({ src, dest });
+  assert.equal(r.duplicates.length, 1);
+  assert.equal(r.duplicates[0].url, '/blog/same/same-title/');
+  assert.deepEqual(fs.readdirSync(dest), []);
+  assert.throws(() => execFileSync(process.execPath, [script, '--src', src, '--dest', dest], { stdio: 'pipe' }), /duplicate URL/);
+});
+
+test('migrate(): --only keeps the listed collections; rerunning on the output changes nothing', () => {
+  const { dest } = migrateRoutes({ only: ['integrations', 'members'] });
+  assert.deepEqual(fs.readdirSync(dest).sort(), ['integrations', 'learn', 'members']);
+  const full = migrateRoutes();
+  const again = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-routes-2-'));
+  migrate({ src: full.dest, dest: again, exclude: ['learn'] });
+  migrate({ src: path.join(full.dest, 'learn/learning-paths'), dest: path.join(again, 'learn/learning-paths'), collection: 'content-learn' });
+  const files = (d) => fs.readdirSync(d, { recursive: true }).filter((f) => fs.statSync(path.join(d, f)).isFile()).sort();
+  assert.deepEqual(files(again), files(full.dest));
+  for (const f of files(full.dest)) assert.equal(fs.readFileSync(path.join(again, f), 'utf8'), fs.readFileSync(path.join(full.dest, f), 'utf8'), f);
+});
+
+test('updateProgress: rewrites only collections and source_sha, keeps the rest of the text', () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'l5-progress-')), 'migration.json');
+  const before = '{\n  "generated": "2026-01-01",\n  "collections": [\n    {"name": "members", "estimate": 1, "converted": 0, "owner": "x"}\n  ],\n  "budget": [{"metric": "m"}]\n}\n';
+  fs.writeFileSync(file, before);
+  updateProgress(file, { sourceSha: 'abc123', byCollection: { members: { files: 3, converted: 3 }, integrations: { files: 2, converted: 2 } } });
+  const after = fs.readFileSync(file, 'utf8');
+  assert.match(after, /"source_sha": "abc123"/);
+  assert.match(after, /\{"name": "members", "estimate": 3, "converted": 3, "owner": "x"\}/);
+  assert.match(after, /\{"name": "integrations", "estimate": 2, "converted": 2, "owner": ""\}/);
+  assert.match(after, /"generated": "2026-01-01"/);
+  assert.match(after, /"budget": \[\{"metric": "m"\}\]/);
+});
+
+test('MesheryDesignEmbed becomes {{< meshery-embed >}} with snake_case params; style is dropped', () => {
+  const src = '---\ntitle: "E"\n---\nimport MesheryDesignEmbed from "@layer5/meshery-design-embed";\n\n<MesheryDesignEmbed\n  style={{ border: "1px solid #eee" }}\n  embedId="embedded-design-abc"\n  embedScriptSrc="/embed-test/x.js"\n/>\n';
+  const { output, stats } = convertFile(src, { slug: 'e', file: 'blog/e/index.mdx' });
+  assert.match(output, /\{\{< meshery-embed embed_id="embedded-design-abc" embed_script_src="\/embed-test\/x\.js" >\}\}/);
+  assert.deepEqual(stats.unknown, {});
+  assert.match(convertFile(src, { slug: 'e', file: 'sistent/e/index.mdx' }).output, /<MesheryDesignEmbed/);
 });

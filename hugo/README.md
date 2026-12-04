@@ -2,8 +2,7 @@
 
 This repository is a proof of concept (POC) for migrating [layer5.io](https://layer5.io) from Gatsby to Hugo. The current Gatsby site build is resource-heavy, leading to high memory usage and slow CI build times; this Hugo version is being built in parallel to deliver near-instant builds. Parity with the current site comes first, with no redesign.
 
-<!-- TODO: add link to main migration tracking epic -->
-> **Tracking Epic**: [TODO: add migration epic link] <!-- TODO: add epic link --> | **Community Chat**: [TODO: add Slack/forum channel link] <!-- TODO: add chat channel link -->
+> **Tracking epic**: [layer5io/layer5#8297](https://github.com/layer5io/layer5/issues/8297) | **Community chat**: [Layer5 Slack](https://slack.layer5.io)
 
 ## How the migration works
 
@@ -17,10 +16,11 @@ This repository is a proof of concept (POC) for migrating [layer5.io](https://la
 | Piece | Status | Notes |
 |---|---|---|
 | Site build | **Working** | Compiles clean HTML into `public/` with zero template errors. |
-| Tooling tests | **112 tests** | All pass (`make test`); one is skipped on case-insensitive filesystems such as macOS. |
+| Tooling tests | **Passing** | All unit tests in `scripts/test/` pass (`make test`); one is skipped on case-insensitive filesystems such as macOS. CI runs them on every PR. |
 | Sample content | **Placeholder** | Minimal sample content to test components; real content will migrate from `layer5`. |
 | Redirects | **Working** | Hugo `aliases` generate HTML stubs (meta refresh + canonical). GitHub Pages ignores `_redirects`, so none is generated. |
 | Performance benchmarks | **Informal** | Windows numbers are approximate Go memory; true peak RSS is only measured on Linux CI. |
+| Build metrics | **Measured in CI** | The `hugo-migration` job summary shows Hugo cold/warm wall time and peak RSS (`/usr/bin/time -v`). A manual run with `gatsby_baseline: true` adds the Gatsby numbers next to them. See "Build metrics" below. |
 
 > [!WARNING]
 > No performance figure in this repo should be treated as an official result yet. Plan targets (< 6 s, < 250 MB) are goals, not measurements.
@@ -29,7 +29,7 @@ This repository is a proof of concept (POC) for migrating [layer5.io](https://la
 
 ### Prerequisites
 - **Hugo Extended**: Minimum `0.157.0` (required for `reflect.IsImageResourceProcessable`, `hugo.Data`, and `hugo.Sites`); CI pins `0.162.1` (`.github/workflows/hugo-migration.yml`, `.github/workflows/build-hugo-preview.yml`).
-- **Node.js**: Version 18 or newer (used solely for tooling in `scripts/` and Pagefind).
+- **Node.js**: Version 18 or newer, for the tooling in `scripts/`, Pagefind, and `npm ci` of the npm packages that the Sistent island bundles (`make serve` and `make build` run it when `package-lock.json` changes). Without them a production build stops at the Sistent spike pages; other builds warn and render static fallbacks.
 - **Make**: Standard command runner.
 *(Verified on Windows x64; native macOS and Linux environments are untested on this dev machine).*
 
@@ -40,6 +40,7 @@ make build         # Compile minified production site to ./public (verified on W
 make bench         # Run 1,210-page synthetic build benchmark (verified on Windows; approx Go memory)
 make index         # Build Pagefind search index (untested; requires network for npx on first run)
 make verify-urls   # Build, then report live URLs Hugo would 404, per collection (see "Keeping every URL working")
+make links         # Internal link check of ./public; links to live pages not built yet are reported as "pending"
 make migrate-dry   # Dry-run MDX converter against layer5 collections (reads ../src/collections)
 ```
 
@@ -72,17 +73,20 @@ make migrate-dry   # Dry-run MDX converter against layer5 collections (reads ../
 |---|---|
 | `layouts/` | Hugo templates for home, sections, handbook, members, and partials. |
 | `layouts/shortcodes/` | Hugo shortcodes replacing React components (`button`, `terminal`, `accordion`, etc.). |
-| `assets/` | Site styling (CSS variables mapped to Sistent tokens) and client-side scripts (`main.js`). |
+| `assets/css/` | `main.css` (tokens mapped to Sistent, base, header, footer, buttons), `quotes-callouts.css`, `collections.css`, `components.css` (code blocks, CTA, theme-aware images, Sistent placeholder, executive bio) and `layouts.css` (page shells, collection card, pager). All are linked from `layouts/partials/head.html`; `handbook.css` loads on handbook pages only. |
+| `assets/js/` | `main.js` (theme, header, search, newsletter), `cookie-consent.mjs` (consent-gated analytics), `account.js` (signed-in header menu), `content.js` (code-block copy). Loaded by `layouts/partials/scripts.html`. `islands/sistent/` is the page-scoped React island (see `docs/decisions/sistent.md`). |
+| `data/nav.yaml`, `data/footer.yaml` | Header and footer links, CTA buttons, signed-in menu and social links. |
+| `layouts/_default/{article,card-grid,sidebar-doc}.html` | Page shells (`layout:` in front matter); section hooks in `layouts/partials/hooks/<section>/`. Demo: `/migration/shells/`. |
 | `static/js/` | Optional libraries (`topology.js`, `calendar.js`) loaded only on pages requiring them. |
 | `content/` | Sample content bundles (`blog/`, `handbook/`, `members/`, `integrations/`). |
 | `data/migration.json` | Migration metrics and collection counts displayed on `/migration/`. |
 | `scripts/` | Tooling: `migrate-mdx.mjs` (converter), `verify-urls.mjs` (URL checker), `bench.mjs` (benchmark). |
 | `docs/` | Contributor cheatsheet, starter issues, demo script, maintainer notes, and first-run report. |
-| `.github/workflows/` | CI workflow (`hugo.yml`) running builds, link checks, and Linux benchmarks. |
+| `../.github/workflows/hugo-migration.yml` | CI: tests, converter report and idempotency, timed cold/warm builds, Pagefind, link check, synthetic benchmark, URL parity, and an optional Gatsby baseline. |
 
 ## Design notes
 
-- **Zero third-party requests on normal pages**: Uses system fonts, inline SVGs, and no tracking scripts.
+- **No third-party requests before consent**: self-hosted fonts (`../static/fonts`, mounted in `hugo.yaml`), inline SVGs, and Google Tag Manager only after the visitor accepts cookies, in production, when `HUGO_PARAMS_ANALYTICS_GTMID` is set.
 - **Token-based theme**: CSS variables provide dark/light modes and map cleanly to Sistent design tokens.
 - **Accessibility floor**: Visible focus states, keyboard navigation, skip links, and `prefers-reduced-motion` support.
 
@@ -95,13 +99,22 @@ Every URL that works on layer5.io today must keep working after the cutover, eit
 - CI runs the check on every PR to `hugo` in the `verify-urls` job and uploads the full list as the `url-report` artifact.
 - Collections listed in `scripts/verify-urls.allow` are only reported. When a collection's Phase 3 issue closes, delete its line in the same PR. From then on a missing URL in that collection fails CI. The list only ever shrinks.
 
+## Build metrics
+
+The `build` job times a cold Hugo build (empty resource dir and module cache) and a warm one (`resources/_gen`
+restored by `actions/cache`, keyed on the image sources) with `/usr/bin/time -v`. `scripts/ci-summary.mjs` turns the
+output into a table on the job summary (wall time, peak RSS, pages). Run the workflow manually with
+`gatsby_baseline: true` to also build the Gatsby site (`gatsby_ref`, default `master`) on the same runner type; the
+`summary` job then shows both side by side. Only these CI numbers are official.
+
 ## Learn more
 
 - [docs/CHEATSHEET.md](docs/CHEATSHEET.md) — Go template syntax for React and Gatsby developers.
 - [docs/FIRST_RUN_REPORT.md](docs/FIRST_RUN_REPORT.md) — Initial verification, bug fixes, and benchmark details.
 - [docs/MAINTAINER_NOTES.md](docs/MAINTAINER_NOTES.md) — Project lead handover notes and meeting recommendations.
 - [docs/PLAN_FEEDBACK.md](docs/PLAN_FEEDBACK.md) — Technical review and critique of the migration plan.
-- `/migration/` — Live migration burndown dashboard powered by `data/migration.json`.
+- [docs/PR_PREVIEWS.md](docs/PR_PREVIEWS.md) — PR preview builds.
+- `/migration/` — Live migration burndown dashboard powered by `data/migration.json`. Linked from the header outside production; `/migration/shortcodes/` and `/migration/shells/` show every shortcode and page shell.
 
 ## Glossary
 
@@ -123,6 +136,9 @@ Every URL that works on layer5.io today must keep working after the cutover, eit
 - **Redirects:** Hugo `aliases` generate HTML stubs (meta refresh + canonical),
   the same mechanism as today. GitHub Pages ignores `_redirects`, so the
   `Redirects` output format is not used.
+  `layouts/alias.html` writes them in the exact form `gatsby-plugin-meta-redirect`
+  writes today; `content/redirects/` (layout `redirect`) holds the
+  `redirects.yaml` entries that have no page of their own.
 - **Trailing slashes:** canonical, `og:url`, sitemap and internal links use
   `/path/` (Hugo's default), which returns `200`. Old slash-less URLs keep
   working via the GitHub Pages `301`.

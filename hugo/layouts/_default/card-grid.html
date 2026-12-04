@@ -1,0 +1,8 @@
+{{- /*
+  card-grid.html — list shell for blog, news, events, resources, members, integrations, books, workshops, labs (P2-07).
+  Select with `layout: card-grid` on an _index.md, or `{{ define "main" }}{{ partial "shells/card-grid.html" . }}{{ end }}`.
+  Front matter: sort_by (date|title|weight, default date, newest first), paginate (default true; 9 per page),
+  pager_text (default the section title), rss (show the feed icon when the section has an RSS output).
+  Hooks (partials/hooks/<section>/<name>.html, each receives the section page except "card"): header, filters, card (gets a page), after.
+*/ -}}
+{{ define "main" }}{{ partial "shells/card-grid.html" . }}{{ end }}

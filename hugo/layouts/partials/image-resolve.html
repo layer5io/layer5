@@ -1,0 +1,19 @@
+{{- /*
+  image-resolve.html — find an image by the P1-10 hybrid rule and return (dict "res" <Resource|nil> "url" <string>).
+  Order: 1. page bundle resource (page.Resources.GetMatch) 2. assets/images/<src> (resources.Get) 3. static/<src> (plain URL).
+  Usage: {{ $r := partial "image-resolve.html" (dict "page" . "src" "cover.png") }}
+*/ -}}
+{{- $src := .src | default "" | strings.TrimPrefix "./" -}}
+{{- $res := false -}}
+{{- $url := "" -}}
+{{- if and .page $src (not (hasPrefix $src "/")) -}}
+  {{- with .page.Resources.GetMatch $src }}{{ $res = . }}{{ end -}}
+{{- end -}}
+{{- if and (not $res) $src -}}
+  {{- $rel := strings.TrimPrefix "/" $src -}}
+  {{- $asset := strings.TrimPrefix "images/" (strings.TrimPrefix "assets/" (strings.TrimPrefix "src/assets/" $rel)) -}}
+  {{- with resources.Get (printf "images/%s" $asset) }}{{ $res = . }}{{ end -}}
+  {{- if and (not $res) (fileExists (path.Join "static" $rel)) }}{{ $url = $rel | printf "/%s" | relURL }}{{ end -}}
+{{- end -}}
+{{- with $res }}{{ $url = .RelPermalink }}{{ end -}}
+{{- return (dict "res" $res "url" $url) -}}

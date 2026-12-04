@@ -12,6 +12,10 @@ const xml = (...u) => `<urlset>${u.map((x) => `<url><loc>${x}</loc></url>`).join
 test('norm: strips origin/query, adds trailing slash, keeps file URLs', () => {
   assert.equal(norm('https://layer5.io/blog/a?x=1#y'), '/blog/a/');
   assert.equal(norm('/feed.xml'), '/feed.xml');
+  assert.equal(norm('/site.webmanifest'), '/site.webmanifest');
+  assert.equal(norm('/blog/meshery-v0.7'), '/blog/meshery-v0.7/');
+  assert.equal(norm('/bad%E0%A4%A'), '/bad%E0%A4%A/');
+  assert.equal(collectionOf('/site.webmanifest'), 'files');
 });
 
 test('missing vs redirected vs added', () => {

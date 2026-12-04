@@ -1,0 +1,33 @@
+{{- /*
+  shells/card-grid.html — implementation of layouts/_default/card-grid.html (documented there).
+  Takes the page, or (dict "page" . "sort_by" … "paginate" … "pager_text" … "filterable" true) so a section layout can set
+  options without front matter; front matter still wins. filterable adds the data-filter-root hook used by main.js.
+*/ -}}
+{{- $opts := dict -}}
+{{- $page := . -}}
+{{- if reflect.IsMap . }}{{ $opts = . }}{{ $page = .page }}{{ end -}}
+{{- $opts = merge $opts $page.Params -}}
+{{- with $page -}}
+{{- $hook := dict "page" . "section" (.Section | default "_default") -}}
+<section class="l5-grid-page wrap"{{ if $opts.filterable }} data-filter-root{{ end }}>
+  {{- with partial "shells/hook.html" (merge $hook (dict "name" "header")) }}{{ partial . $page }}{{ else }}
+  <header class="l5-page-header">
+    <h1>{{ .Title }}{{ if $opts.rss }}{{ with .OutputFormats.Get "rss" }} <a class="l5-page-header__feed" href="{{ .RelPermalink }}" aria-label="RSS feed"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="5" cy="19" r="2" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>{{ end }}{{ end }}</h1>
+    {{ with .Params.subtitle }}<p class="l5-page-header__subtitle">{{ . }}</p>{{ end }}
+  </header>
+  {{- end }}
+  {{ with .Content }}<div class="prose l5-grid-page__intro">{{ . }}</div>{{ end }}
+  {{ with partial "shells/hook.html" (merge $hook (dict "name" "filters")) }}{{ partial . $page }}{{ end }}
+  {{- $pages := .Pages -}}
+  {{- $by := $opts.sort_by | default "date" -}}
+  {{- if eq $by "title" }}{{ $pages = $pages.ByTitle }}{{ else if eq $by "weight" }}{{ $pages = $pages.ByWeight }}{{ else }}{{ $pages = $pages.ByDate.Reverse }}{{ end -}}
+  {{- $paged := ne $opts.paginate false -}}
+  {{- if $paged }}{{ $pages = (.Paginate $pages).Pages }}{{ end -}}
+  {{- $card := partial "shells/hook.html" (merge $hook (dict "name" "card")) -}}
+  <div class="l5-card-grid">
+    {{- range $pages }}{{ if $card }}{{ partial $card . }}{{ else }}{{ partial "post-card.html" . }}{{ end }}{{ end -}}
+  </div>
+  {{- if $paged }}{{ partial "pagination.html" (dict "page" . "text" ($opts.pager_text | default .Title)) }}{{ end }}
+  {{ with partial "shells/hook.html" (merge $hook (dict "name" "after")) }}{{ partial . $page }}{{ end }}
+</section>
+{{- end -}}

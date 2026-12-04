@@ -1,6 +1,6 @@
 ---
 title: "Sample: Service mesh patterns"
-slug: service-mesh-patterns
+url: /blog/service-mesh/sample-service-mesh-patterns/
 date: 2025-06-11
 author: saurabh-raghuvanshi
 categories: [Service Mesh]

@@ -1,7 +1,7 @@
 # First Run Report: Hugo Proof of Concept
 
 ## 1. Environment
-- **Hugo Version**: `hugo v0.162.1-bba860e3eda3091efe8c6d1a96bc49a29ad2d5f6+extended windows/amd64` (Confirmed Extended edition; differs from CI-pinned `0.145.0`).
+- **Hugo Version**: `hugo v0.162.1-bba860e3eda3091efe8c6d1a96bc49a29ad2d5f6+extended windows/amd64` (Confirmed Extended edition; the same version CI pins, see `HUGO_VERSION` in `.github/workflows/hugo-migration.yml`).
 - **Node.js Version**: `v26.5.0` (Meets requirement of Node ≥ 18).
 - **Operating System**: Windows (AMD64).
 
@@ -74,11 +74,25 @@ Measured from running `make bench` against the synthetic 1,210-page test suite:
 1. **Hugo Deprecation Warnings on v0.162.1**:
    - `WARN deprecated: .Site.Data was deprecated in Hugo v0.156.0 and will be removed in a future release. Use hugo.Data instead.`
    - `WARN deprecated: .Site.AllPages was deprecated in Hugo v0.156.0 and will be removed in a future release. See https://discourse.gohugo.io/t/56732.`
-   *Decision*: Kept as-is without changing templates because CI pins Hugo `0.145.0` (where `hugo.Data` is not available, and `.Site.Data` / `.Site.AllPages` are standard).
+   *Resolved*: the minimum is now Hugo `0.157.0` and CI pins `0.162.1`, so the templates use `hugo.Data` and `site.Pages` (#8534). `hugo --logLevel warn` prints no deprecation warnings.
 2. **Tooling Unit Tests Pass**:
-   - `make test` executes 23 unit tests across `scripts/test/*.test.mjs` (including tests for GNU/BSD time parsers, Go memory parsers, and platform detection) with 23 passing and 0 failing.
+   - `make test` executed 23 unit tests at the time, all passing. The suite has grown since; `make test` runs all of them.
 3. **Core Site Pages Generated**:
    - All expected routes verified in `public/`: `/` (home), `/blog/`, `/cloud-native-management/meshery/integrations/`, `/members/`, `/handbook/`, and `/migration/`.
+
+---
+
+## 6a. Linux re-run of the synthetic benchmark (local, not CI)
+
+The 106.72 s Windows figure in §3 did not reproduce on Linux. `make bench` on a local Linux machine
+(Fedora, Hugo `v0.158.0+extended`, 2026-12-04) built the same 1,210 synthetic pages into 1,403 HTML pages in
+**0.54 s** with **150 MB peak RSS** (`gnu-time-max-rss`). The cause of the Windows slowdown was not investigated
+further; per-file antivirus scanning of the output directory is the usual suspect. These local numbers are **not**
+official and are not in `data/migration.json`: the official ones come from the CI job summary of
+`.github/workflows/hugo-migration.yml` (cold and warm site builds timed with `/usr/bin/time -v`, Hugo `0.162.1`).
+
+`scripts/bench.mjs` uses its own resource dir (`.bench/resources`), so a cold benchmark no longer deletes the
+site's `resources/_gen`.
 
 ---
 

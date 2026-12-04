@@ -1,1 +1,8 @@
-{{- partial "shortcode-button.html" (dict "url" (.Get "url" | default "#") "text" (.Get "text" | default "Learn more") "style" (.Get "style")) -}}
+{{- /*
+  {{< button url="/join" text="Join" style="secondary" >}} — replaces the non-Sistent <Button> (src/reusecore/Button).
+  Every named param is passed to partials/button.html: url, text (or title), style (primary | secondary | default |
+  ghost | outline | invert; default primary), id, class, target, rel, aria_label. The converter maps $primary/$secondary to style.
+*/ -}}
+{{- $d := dict -}}
+{{- if .IsNamedParams }}{{ range $k, $v := .Params }}{{ $d = merge $d (dict $k $v) }}{{ end }}{{ end -}}
+{{- partial "shortcode-button.html" $d -}}

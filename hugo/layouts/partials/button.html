@@ -2,6 +2,7 @@
      Usage:
        {{ partial "button.html" (dict "url" "/learn" "text" "Explore" "style" "primary") }}
        {{ partial "button.html" (dict "text" "Submit" "type" "submit" "style" "primary") }}
+     Optional: class, id, target, rel, type, disabled, aria_label (accessible name when the text alone is ambiguous).
 */ -}}
 {{- $url := .url | default "" -}}
 {{- $text := .text | default (.title | default "Learn more") -}}
@@ -12,6 +13,7 @@
 {{- $rel := .rel | default "" -}}
 {{- $type := .type | default "button" -}}
 {{- $disabled := .disabled | default false -}}
+{{- $aria := .aria_label | default "" -}}
 
 {{- $btnClass := printf "btn btn-%s" $style -}}
 {{- with $class -}}
@@ -31,7 +33,7 @@
   {{- if and (eq $target "_blank") (not $rel) -}}
     {{- $rel = "noopener noreferrer" -}}
   {{- end -}}
-  <a class="{{ $btnClass }}" href="{{ $href }}"{{ with $id }} id="{{ . }}"{{ end }}{{ with $target }} target="{{ . }}"{{ end }}{{ with $rel }} rel="{{ . }}"{{ end }}>{{ $text }}</a>
+  <a class="{{ $btnClass }}" href="{{ $href }}"{{ with $id }} id="{{ . }}"{{ end }}{{ with $target }} target="{{ . }}"{{ end }}{{ with $rel }} rel="{{ . }}"{{ end }}{{ with $aria }} aria-label="{{ . }}"{{ end }}>{{ $text }}</a>
 {{- else -}}
-  <button class="{{ $btnClass }}" type="{{ $type }}"{{ with $id }} id="{{ . }}"{{ end }}{{ if $disabled }} disabled{{ end }}>{{ $text }}</button>
+  <button class="{{ $btnClass }}" type="{{ $type }}"{{ with $id }} id="{{ . }}"{{ end }}{{ if $disabled }} disabled{{ end }}{{ with $aria }} aria-label="{{ . }}"{{ end }}>{{ $text }}</button>
 {{- end -}}

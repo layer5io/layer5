@@ -15,7 +15,11 @@
  *   3. Leaves code fences and inline code untouched.
  *   4. Rewrites front matter: redirect_from → aliases, published:false → draft:true,
  *      ./thumbnail → bundle-relative, copies ../ front-matter images into the page bundle,
- *      and guarantees a `slug` (so permalinks are deterministic).
+ *      type/layout → content_type/gatsby_layout (Hugo reserves both), and guarantees a `slug`.
+ *   4a. URLs: every page gets an explicit `url:` (trailing slash) computed like gatsby-node.js (see gatsbyRoute).
+ *      Documents Gatsby builds no page for get `draft: true` (not published) or `build: {render: never}`.
+ *      Members with `executive_bio` and the newest program per `programSlug` get an extra stub page.
+ *      Duplicate URLs abort the run before anything is written.
  *   5. Flags anything it cannot convert with a <!-- TODO(mdx) --> marker AND a report entry,
  *      instead of silently dropping it.
  *
@@ -79,6 +83,8 @@ export const COMPONENTS = {
   MeetTheMaintainer: { shortcode: 'meet-the-maintainer', paired: true },
   MeetTheMeshMate: { shortcode: 'meet-the-meshmate', paired: true },
   MeshkitMesheryAdapterLib: { shortcode: 'meshkit-meshery-adapter-lib', paired: true },
+  // @layer5/meshery-design-embed: embedId/embedScriptSrc → embed_id/embed_script_src (static fallback until the P4-07 island)
+  MesheryDesignEmbed: { shortcode: 'meshery-embed' },
   PerfbytesPodcast: { shortcode: 'perfbytes-podcast', paired: true },
   PlaygroundCTA: { shortcode: 'playground-cta' },
   PositionApply: { shortcode: 'position-apply' },
@@ -99,7 +105,7 @@ const COLLECTION_EXCLUDED_COMPONENTS = {
     'Grid2', 'CommonForm', 'ContentForm',
     'Blog', 'BufProtocol', 'DockerExtensionCTA', 'FAQ', 'HPEbenefits', 'HPEfacts', 'HPEintro',
     'INFORbenefits', 'INFORfacts', 'INFORintro', 'MeetTheMaintainer', 'MeetTheMeshMate',
-    'MeshkitMesheryAdapterLib', 'PerfbytesPodcast', 'PlaygroundCTA', 'Table',
+    'MeshkitMesheryAdapterLib', 'MesheryDesignEmbed', 'PerfbytesPodcast', 'PlaygroundCTA', 'Table',
     'TCSbenefits', 'TCSfacts', 'TCSintro',
   ]),
 };
@@ -911,13 +917,119 @@ export function convertBody(body, ctx) {
   return t.replace(/\n{3,}/g, '\n\n');
 }
 
+/* ---------------------------------------------------------------- URL rules (port of gatsby-node.js) */
+/** Port of src/utils/slugify.js. Hugo's urlize differs, so every page gets an explicit `url:` built with this. */
+export const slugify = (text) => String(text).toLowerCase()
+  .replace(/\s+/g, '-')
+  .replace(/[^\w-]+/g, '')
+  .replace(/--+/g, '-')
+  .replace(/^-+/, '')
+  .replace(/-+$/, '');
+
+/** Read a top-level scalar from YAML front matter text. Returns undefined when absent, null when empty. */
+export function fmGet(fm, key) {
+  const lines = fm.split('\n');
+  const re = new RegExp(`^${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*:(.*)$`);
+  for (let i = 0; i < lines.length; i++) {
+    const m = re.exec(lines[i]);
+    if (!m) continue;
+    let v = m[1].trim();
+    if (v[0] === '"') { const e = /^"((?:[^"\\]|\\.)*)"/.exec(v); return e ? e[1].replace(/\\(["\\/])/g, '$1').replace(/\\n/g, '\n') : v; }
+    if (v[0] === "'") { const e = /^'((?:[^']|'')*)'/.exec(v); return e ? e[1].replace(/''/g, "'") : v; }
+    v = v.replace(/\s+#.*$/, '').replace(/^#.*$/, '');
+    if (v === '>' || v === '|' || v === '>-' || v === '|-' || v === '') {
+      const more = [];
+      for (let j = i + 1; j < lines.length && /^\s+\S/.test(lines[j]); j++) more.push(lines[j].trim());
+      if (!more.length) return null;
+      return more.join(v.startsWith('|') ? '\n' : ' ');
+    }
+    for (let j = i + 1; j < lines.length && /^\s+\S/.test(lines[j]) && !/^\s*-\s/.test(lines[j]); j++) v += ' ' + lines[j].trim();
+    return v;
+  }
+  return undefined;
+}
+const isTrue = (v) => v === 'true' || v === 'True' || v === 'TRUE'; // js-yaml 3 (gray-matter) booleans
+const yamlStr = (s) => (/^[\w/.-]+$/.test(s) && !/^(true|false|null|yes|no|~|\d[\d.]*)$/i.test(s) ? s : JSON.stringify(s));
+/** Front matter the converter already wrote (`url:` or `build:`): its URL fields are left alone, so reruns are no-ops. */
+const isConvertedFm = (fm) => /^(url|build)\s*:/m.test(fm);
+
+// createPages builds these collections only for `published: true`; the second set always gets pages.
+const PUBLISHED_ONLY = new Set(['blog', 'resources', 'news', 'service-mesh-books', 'events', 'programs', 'careers', 'members', 'integrations']);
+const ALWAYS_PAGES = new Set(['handbook', 'workshops', 'kanvas-labs', 'sistent', 'content-learn']);
+const normUrl = (p) => `${path.posix.normalize('/' + p).replace(/\/+$/, '')}/`;
+
+/**
+ * The live URL of a document, computed exactly like gatsby-node.js (onCreateNode slug + createPages path).
+ * @param collection  first folder under src/collections, or "content-learn"
+ * @param rel         path inside the collection folder, POSIX separators
+ * @param fm          front matter text
+ * @returns {{url: string|null, reason?: 'unpublished'|'no-page'|'no-slug', fields: object, derived: Array<{url, kind}>, slug: string}}
+ *   url is null when Gatsby builds no page: `unpublished` becomes `draft: true`, the rest `build: {render: never}`.
+ *   derived lists the extra pages Gatsby builds from the document (`/bio`, `/programs/<programSlug>`).
+ * Throws when Gatsby's slugify would crash on a missing title/category/name.
+ */
+export function gatsbyRoute(collection, rel, fm) {
+  const get = (k) => fmGet(fm, k);
+  const fields = {};
+  const derived = [];
+  if (collection === 'content-learn') { // createFilePath + onCreate{Path,Course,Section,Chapter}Node
+    const { dir, name } = path.posix.parse(rel);
+    const p = name === 'index' || name === '_index' ? dir : path.posix.join(dir, name);
+    const parts = p.split('/').filter(Boolean);
+    const type = ['learnpath', 'course', 'section', 'chapter'][parts.length - 1];
+    if (!type) return { url: null, reason: 'no-page', fields, derived, slug: '' };
+    const [learnpath, course, section, chapter] = parts;
+    Object.assign(fields, { learnpath, course, section, chapter, pageType: type });
+    for (const k of Object.keys(fields)) if (fields[k] === undefined) delete fields[k];
+    return { url: normUrl(`learn/learning-paths/${p}`), fields, derived, slug: `/learn/learning-paths/${p}` };
+  }
+  const title = get('title');
+  const permalink = get('permalink');
+  const published = isTrue(get('published'));
+  const sl = (v, what) => { if (v === undefined || v === null) throw new Error(`missing "${what}" (Gatsby's slugify would crash)`); return slugify(v); };
+  let slug = '';
+  if (permalink) slug = `/${collection}/${permalink}`;
+  else {
+    switch (collection) {
+      case 'blog': case 'resources': if (published) slug = `/${collection}/${sl(get('category'), 'category')}/${sl(title, 'title')}`; break;
+      case 'news': slug = `/company/${collection}/${sl(title, 'title')}`; break;
+      case 'service-mesh-books': case 'workshops': case 'kanvas-labs': slug = `/learn/${collection}/${sl(title, 'title')}`; break;
+      case 'members': if (published) slug = `/community/members/${sl(get('name'), 'name')}`; break;
+      case 'handbook': slug = `/community/handbook/${sl(title, 'title')}`; break;
+      case 'events': if (title) slug = `/community/events/${slugify(title)}`; break;
+      case 'sistent': {
+        const parts = rel.split('/');
+        const component = parts[parts.length - 2];
+        const file = path.posix.parse(rel).name;
+        slug = `/projects/sistent/components/${component}${file === 'index' ? '' : `/${file}`}`;
+        Object.assign(fields, { componentName: component, pageType: file === 'index' ? 'overview' : file });
+        break;
+      }
+      default: slug = `/${collection}/${sl(title, 'title')}`;
+    }
+  }
+  const hasPage = ALWAYS_PAGES.has(collection) || (PUBLISHED_ONLY.has(collection) && published);
+  if (!hasPage) return { url: null, reason: PUBLISHED_ONLY.has(collection) ? 'unpublished' : 'no-page', fields, derived, slug };
+  if (!slug) return { url: null, reason: 'no-slug', fields, derived, slug };
+  const pagePath = collection === 'integrations' ? `/cloud-native-management/meshery${slug}` : slug;
+  if (collection === 'members' && isTrue(get('executive_bio'))) derived.push({ url: normUrl(`${slug}/bio`), kind: 'executive-bio' });
+  return { url: normUrl(pagePath), fields, derived, slug };
+}
+
 /* ---------------------------------------------------------------- front matter */
 // Every front-matter key that holds an image path. Blog posts also carry dark-mode and SVG variants.
 const IMAGE_KEY = /^(thumbnail|darkthumbnail|thumbnail_svg|darkthumbnail_svg|image|cover|cardImage)\s*:\s*(.*)$/;
+// Keys Hugo reserves for itself: `type`/`layout` would pick templates (`type: Blog` → layouts/Blog/), so they are renamed.
+const FM_RENAME = { type: 'content_type', layout: 'gatsby_layout' };
 
-export function convertFrontMatter(fm, slug, ctx) {
+/**
+ * `route` (from gatsbyRoute) adds the explicit `url:` with a trailing slash, `draft: true` for unpublished documents,
+ * `build: {render: never}` when Gatsby builds no page, and the route fields (learn path parts, Sistent component).
+ */
+export function convertFrontMatter(fm, slug, ctx, route) {
   const lines = fm.split('\n').map((l) => l.replace(/\r$/, ''));
   const out = [];
+  const converted = isConvertedFm(fm);
   let hasSlug = false;
   const hasDraft = lines.some((l) => /^\s*draft\s*:/i.test(l));
   const hasDraftFalse = lines.some((l) => /^\s*draft\s*:\s*false\b/i.test(l));
@@ -1005,12 +1117,29 @@ export function convertFrontMatter(fm, slug, ctx) {
       continue;
     }
 
+    if (!converted && (m = /^(type|layout)(\s*:.*)$/.exec(line))) {
+      out.push(FM_RENAME[m[1]] + m[2]);
+      ctx.count(`${m[1]}Renamed`);
+      continue;
+    }
+
     if (/^slug\s*:/.test(line)) hasSlug = true;
     out.push(line);
   }
   if (!hasSlug && slug) {
     out.push(`slug: ${slug}`);
     ctx.count('slugAdded');
+  }
+  if (route && !converted) {
+    const text = out.join('\n');
+    if (fmGet(text, 'title') === undefined) {
+      const t = fmGet(text, 'name') ?? fmGet(text, 'chapterTitle') ?? fmGet(text, 'courseTitle');
+      if (t) out.push(`title: ${JSON.stringify(t)}`);
+    }
+    if (route.url) out.push(`url: ${yamlStr(route.url)}`);
+    else if (route.reason === 'unpublished') { if (fmGet(text, 'draft') === undefined) out.push('draft: true'); }
+    else out.push('build:', '  render: never', '  publishResources: false');
+    for (const [k, v] of Object.entries(route.fields || {})) if (fmGet(text, k) === undefined) out.push(`${k}: ${yamlStr(v)}`);
   }
   return out.join('\n');
 }
@@ -1019,7 +1148,7 @@ export function convertFrontMatter(fm, slug, ctx) {
  * `dir` is the source document's folder. When given, `../` front-matter images are resolved against it,
  * listed in stats.assets for the caller to copy into the bundle, and the value is rewritten to the file name.
  */
-export function convertFile(source, { slug, file = '', collection, dir, renames, taken = () => false, isIndex = false } = {}) {
+export function convertFile(source, { slug, file = '', collection, dir, renames, taken = () => false, isIndex = false, route } = {}) {
   const normFile = file ? file.replace(/\\/g, '/').replace(/^\/+/, '') : '';
   const resolvedCollection = collection ?? (normFile.includes('/') ? normFile.split('/')[0] : '');
   const stats = { components: {}, unknown: {}, counters: {}, warnings: [], assets: [] };
@@ -1053,7 +1182,8 @@ export function convertFile(source, { slug, file = '', collection, dir, renames,
   let fm = '', body = source;
   if (fmMatch) { fm = fmMatch[1]; body = source.slice(fmMatch[0].length); }
   else ctx.warn('no front matter found; generated a minimal one');
-  const newFm = fmMatch ? convertFrontMatter(fm, slug, ctx) : `title: ${slug ?? path.basename(file)}${slug ? `\nslug: ${slug}` : ''}`;
+  if (route?.error) ctx.warn(`url: ${route.error}`);
+  const newFm = convertFrontMatter(fmMatch ? fm : `title: ${slug ?? path.basename(file)}`, slug, ctx, route);
   const newBody = convertBody(body.replace(/\r\n/g, '\n'), ctx).replace(/^\n+/, '');
   if (stats.unknown && Object.keys(stats.unknown).length) ctx.warn(`unknown components: ${Object.keys(stats.unknown).join(', ')}`);
   return { output: `---\n${newFm}\n---\n\n${newBody.trimEnd()}\n`, stats };
@@ -1248,22 +1378,82 @@ export function findBranchDirs(files, root) {
   return new Set([...branch].filter((d) => indexDirs.has(d)));
 }
 
-export function migrate({ src, dest, dryRun = false, exclude = [], execFileFn = execFileSync, collection: collectionName, report: sharedReport, written: sharedWritten, writtenAssets: sharedWrittenAssets, writtenTargets: sharedWrittenTargets, bundledOwners: sharedBundledOwners }) {
+/**
+ * Pass 0 of migrate(): the Gatsby URL of every document (see gatsbyRoute), the `/programs/<programSlug>` page that
+ * re-renders the newest program (gatsby-node.js latestProgramsBySlug), and every URL claimed twice.
+ * Documents the converter already wrote (`url:`/`build:`) keep their URL and add no extra pages.
+ */
+export function planRoutes(docs, claimed = new Map()) {
+  const routes = new Map(), duplicates = [];
+  const progs = new Map();
+  for (const d of docs) {
+    const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(d.source)?.[1]?.replace(/\r\n/g, '\n') ?? '';
+    if (isConvertedFm(fm)) { const url = fmGet(fm, 'url'); if (url) routes.set(d.file, { url, derived: [], existing: true }); continue; }
+    let r;
+    try { r = gatsbyRoute(d.collection, d.rel, fm); } catch (e) { r = { url: null, reason: 'error', error: e.message, fields: {}, derived: [] }; }
+    routes.set(d.file, r);
+    if (d.collection === 'programs' && r.url) {
+      const k = fmGet(fm, 'programSlug') ?? 'null';
+      const cur = progs.get(k);
+      if (!cur || r.slug > cur.slug) progs.set(k, r);
+    }
+  }
+  for (const [k, r] of progs) r.derived.push({ url: normUrl(`programs/${k}`), kind: 'program-latest' });
+  const claim = (url, who) => {
+    const key = url.toLowerCase();
+    if (claimed.has(key)) duplicates.push({ url, files: [claimed.get(key), who] }); else claimed.set(key, who);
+  };
+  for (const d of docs) {
+    const r = routes.get(d.file);
+    if (r?.url) claim(r.url, d.key);
+    for (const x of r?.derived ?? []) claim(x.url, `${d.key} (${x.kind})`);
+  }
+  return { routes, duplicates };
+}
+
+/** Run front matter + body through convertFile so generated pages are already in converted form (reruns are no-ops). */
+function generatedPage(fmLines, { slug, file, collection }) {
+  return convertFile(`---\n${fmLines.join('\n')}\n---\n`, { slug, file, collection }).output;
+}
+
+export function migrate({ src, dest, dryRun = false, exclude = [], only, execFileFn = execFileSync, collection: collectionName, report: sharedReport, written: sharedWritten, writtenAssets: sharedWrittenAssets, writtenTargets: sharedWrittenTargets, bundledOwners: sharedBundledOwners, urls: sharedUrls, sourceSha }) {
   const excludeList = Array.isArray(exclude) ? exclude : String(exclude).split(',');
   const excludeSet = new Set(
     excludeList.map((s) => String(s).trim().replace(/\\/g, '/').replace(/^\/+|\/+$/g, '')).filter(Boolean)
   );
+  const onlySet = only && new Set((Array.isArray(only) ? only : String(only).split(',')).map((s) => String(s).trim()).filter(Boolean));
   const report = sharedReport || {
-    generated: new Date().toISOString(), dryRun, excluded: [...excludeSet], excludedFiles: 0,
+    generated: new Date().toISOString(), dryRun, sourceSha: sourceSha ?? null, excluded: [...excludeSet], only: onlySet ? [...onlySet] : null, excludedFiles: 0,
     files: 0, converted: 0, withWarnings: 0, assetsCopied: 0, assetsBundled: 0,
     templatesSkipped: 0, skippedTemplates: [], assetsRenamed: 0, assetRenames: [],
     emptyAssets: [], transcodeFailures: [], renameCollisions: [], assetsTranscoded: [],
     pagesOut: 0, branchBundles: 0, collisions: [],
+    rendered: 0, drafts: 0, headless: 0, derived: 0, duplicates: [],
     components: {}, unknown: {}, byCollection: {}, warnings: []
   };
+  report.duplicates ||= [];
   const bump = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
   const root = path.resolve(src);
-  const allFiles = [...walk(root)];
+  const allFiles = [...walk(root)].sort();
+  // --only <a,b> keeps just those collections (content-learn counts as one collection)
+  const skipCollection = (top) => excludeSet.has(top) || (collectionName && excludeSet.has(collectionName))
+    || (onlySet && !onlySet.has(collectionName || top));
+
+  // Pass 0: URLs. Duplicates abort the run before anything is written (Gatsby's createPagePathGuard would panic).
+  const routeDocs = [];
+  for (const file of allFiles) {
+    const rel = path.relative(src, file).replace(/\\/g, '/');
+    const top = rel.split('/')[0];
+    if (!DOC_RE.test(file) || isTemplatePath(rel) || skipCollection(top)) continue;
+    if (!collectionName && !rel.includes('/')) continue; // loose files beside the collections have no Gatsby route
+    const collection = collectionName || top;
+    routeDocs.push({ file, key: rel, collection, rel: collectionName ? rel : rel.slice(top.length + 1), source: fs.readFileSync(file, 'utf8') });
+  }
+  const { routes, duplicates } = planRoutes(routeDocs, sharedUrls);
+  if (duplicates.length) {
+    report.duplicates.push(...duplicates);
+    return report;
+  }
   // templates are skipped, so they must not turn a folder into a branch bundle
   const branchDirs = findBranchDirs(allFiles.filter((f) => !isTemplatePath(path.relative(src, f))), root);
   // Folders with non-index docs and sibling assets must become leaf bundles (<dir>/<docBase>/index.md)
@@ -1272,7 +1462,7 @@ export function migrate({ src, dest, dryRun = false, exclude = [], execFileFn = 
   for (const file of allFiles) {
     const relNorm = path.relative(src, file).replace(/\\/g, '/');
     const topCollection = relNorm.split('/')[0];
-    if (excludeSet.has(topCollection) || isTemplatePath(path.relative(src, file))) continue;
+    if (skipCollection(topCollection) || isTemplatePath(path.relative(src, file))) continue;
     const d = path.dirname(file);
     let entry = dirInventory.get(d);
     if (!entry) { entry = { docs: [], assets: 0 }; dirInventory.set(d, entry); }
@@ -1340,7 +1530,7 @@ export function migrate({ src, dest, dryRun = false, exclude = [], execFileFn = 
     const rel = path.relative(src, file);
     const relNorm = rel.replace(/\\/g, '/');
     const topCollection = relNorm.split('/')[0];
-    if (excludeSet.has(topCollection) || (collectionName && excludeSet.has(collectionName))) {
+    if (skipCollection(topCollection)) {
       report.excludedFiles++;
       continue;
     }
@@ -1510,8 +1700,9 @@ export function migrate({ src, dest, dryRun = false, exclude = [], execFileFn = 
     }
 
     const isLeaf = (isIndexName && !isBranchIndex) || isPromotedLeaf;
+    const route = routes.get(file);
     const { output, stats } = convertFile(sourceText, {
-      slug, file: rel, collection,
+      slug, file: rel, collection, route: route?.existing ? undefined : route,
       dir: ((!isBranchIndex || collection === 'content-learn') && collection !== 'sistent') ? path.dirname(file) : undefined,
       isIndex: isIndexName || isPromotedLeaf,
       renames: dirRenames,
@@ -1578,20 +1769,78 @@ export function migrate({ src, dest, dryRun = false, exclude = [], execFileFn = 
     report.converted++; col.converted++;
     report.pagesOut++; col.pagesOut++;
     if (isBranchIndex) { report.branchBundles++; col.branchBundles++; }
+    if (route && !route.existing) {
+      const kind = route.url ? 'rendered' : route.reason === 'unpublished' ? 'drafts' : 'headless';
+      report[kind]++; bump(col, kind);
+    }
+    // Extra pages Gatsby builds from this document: a stub with the URL that renders the source page (layouts/_default/<kind>.html).
+    for (const x of route?.existing ? [] : route?.derived ?? []) {
+      const relPosix = outRel.replace(/\\/g, '/');
+      const sourcePage = `/${/(^|\/)_?index\.md$/.test(relPosix) ? path.posix.dirname(relPosix) : relPosix.replace(/\.md$/, '')}`.replace(/\/\.$/, '');
+      const name = x.kind === 'executive-bio' ? path.basename(path.dirname(file)) : x.url.split('/')[2];
+      const stubRel = path.join(collection, x.kind === 'executive-bio' ? 'executive-bios' : 'latest', `${name}.md`);
+      const key = path.join(dest, stubRel).toLowerCase();
+      if (written.has(key)) { report.collisions.push({ output: stubRel, sources: [written.get(key), `${rel} (${x.kind})`] }); continue; }
+      written.set(key, `${rel} (${x.kind})`);
+      const title = fmGet(sourceText, 'title') ?? fmGet(sourceText, 'name') ?? name;
+      const stub = generatedPage([`title: ${JSON.stringify(title)}`, `url: ${yamlStr(x.url)}`, `layout: ${x.kind}`,
+        `source_page: ${yamlStr(sourcePage)}`, 'build:', '  list: never'], { slug: name, file: stubRel, collection });
+      if (!dryRun) {
+        fs.mkdirSync(path.dirname(path.join(dest, stubRel)), { recursive: true });
+        fs.writeFileSync(path.join(dest, stubRel), stub);
+      }
+      report.derived++; bump(col, 'derived');
+    }
+  }
+  // A section Gatsby never built a page for must not appear at /<collection>/: give it a non-rendering _index.md.
+  for (const collection of new Set(docFiles.map((f) => collectionName || path.relative(src, f).split(path.sep)[0]))) {
+    const dir = collectionName ? '' : collection;
+    const rel = path.join(dir, '_index.md');
+    const target = path.join(dest, rel);
+    if (['_index.md', 'index.md'].some((n) => written.has(path.join(dest, dir, n).toLowerCase()) || fs.existsSync(path.join(dest, dir, n)))) continue;
+    written.set(target.toLowerCase(), `${collection} (section)`);
+    const page = generatedPage([`title: ${JSON.stringify(collection)}`, '# No Gatsby page at this path: the section exists for its children only.',
+      'build:', '  render: never', '  list: always'], { slug: path.basename(path.join(dest, dir)), file: rel, collection });
+    if (!dryRun) {
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, page);
+    }
   }
   return report;
 }
 
-function updateProgress(file, report) {
-  const cur = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { collections: [], budget: [], shortcodes: [] };
+/**
+ * Update `collections` and `source_sha` in data/migration.json. The other keys belong to other tools, so the rest of
+ * the file keeps its text and formatting (one row per line).
+ */
+export function updateProgress(file, report) {
+  let text = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '{\n  "collections": []\n}\n';
+  const cur = JSON.parse(text);
+  const cols = cur.collections || [];
   for (const [name, c] of Object.entries(report.byCollection)) {
-    const e = cur.collections.find((x) => x.name === name);
+    const e = cols.find((x) => x.name === name);
     if (e) { e.converted = c.converted; e.estimate = Math.max(e.estimate || 0, c.files); }
-    else cur.collections.push({ name, estimate: c.files, converted: c.converted, owner: '' });
+    else cols.push({ name, estimate: c.files, converted: c.converted, owner: '' });
   }
-  cur.generated = report.generated.slice(0, 10);
-  cur.source = 'scripts/migrate-mdx.mjs';
-  fs.writeFileSync(file, JSON.stringify(cur, null, 2) + '\n');
+  const row = (o) => `{${Object.entries(o).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(', ')}}`;
+  const arr = `"collections": [\n${cols.map((o) => `    ${row(o)}`).join(',\n')}\n  ]`;
+  const start = text.indexOf('"collections"');
+  if (start === -1) text = text.replace(/\{\s*/, `{\n  ${arr},\n  `);
+  else {
+    let i = text.indexOf('[', start), depth = 0, q = false;
+    for (; i < text.length; i++) {
+      const ch = text[i];
+      if (q) { if (ch === '\\') i++; else if (ch === '"') q = false; continue; }
+      if (ch === '"') q = true; else if (ch === '[') depth++; else if (ch === ']' && --depth === 0) break;
+    }
+    text = text.slice(0, start) + arr + text.slice(i + 1);
+  }
+  if (report.sourceSha) {
+    if (/"source_sha"\s*:/.test(text)) text = text.replace(/("source_sha"\s*:\s*)"[^"]*"/, `$1${JSON.stringify(report.sourceSha)}`);
+    else text = text.replace('"collections"', `"source_sha": ${JSON.stringify(report.sourceSha)},\n  "collections"`);
+  }
+  JSON.parse(text); // never write a broken file
+  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) fs.writeFileSync(file, text);
 }
 
 /* ---------------------------------------------------------------- CLI */
@@ -1601,17 +1850,20 @@ function main() {
   const defaultSrc = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../src/collections');
   const src = get('--src') || (fs.existsSync(defaultSrc) ? defaultSrc : undefined);
   if (args.includes('--help') || !src) {
-    console.log('Usage: migrate-mdx.mjs [--src <collections dir>] [--dest content] [--exclude <col1,col2>] [--dry-run] [--report report.json] [--progress data/migration.json] [--strict]');
+    console.log('Usage: migrate-mdx.mjs [--src <collections dir>]... [--dest content] [--only <col1,col2>] [--exclude <col1,col2>] [--dry-run] [--report report.json] [--progress data/migration.json] [--source-sha <sha>] [--strict]');
+    console.log('  --src may be repeated (src/collections and content-learn). Duplicate URLs always exit 1 and write nothing.');
     process.exit(args.includes('--help') ? 0 : 1);
   }
   const dryRun = args.includes('--dry-run');
   const exclude = parseExcludeArg(args);
+  const only = get('--only')?.split(',').map((x) => x.trim()).filter(Boolean);
   const destRoot = get('--dest') || 'content';
   const srcs = args.flatMap((a, i) => (a === '--src' ? [args[i + 1]] : []));
   const written = new Map();
   const writtenAssets = new Map();
   const writtenTargets = new Set();
   const bundledOwners = new Map();
+  const urls = new Map();
   let report;
   for (const s of srcs.length ? srcs : [src]) {
     const learn = path.basename(path.resolve(s)) === 'content-learn';
@@ -1620,18 +1872,28 @@ function main() {
       dest: learn ? path.join(destRoot, 'learn', 'learning-paths') : destRoot,
       dryRun,
       exclude,
+      only,
       collection: learn ? 'content-learn' : undefined,
       report,
       written,
       writtenAssets,
       writtenTargets,
-      bundledOwners
+      bundledOwners,
+      urls,
+      sourceSha: get('--source-sha'),
     });
+    if (report.duplicates.length) break;
+  }
+  if (report.duplicates.length) {
+    console.error(`${report.duplicates.length} duplicate URL(s): Gatsby would panic (createPagePathGuard). Nothing written.`);
+    report.duplicates.forEach((x) => console.error(`  ${x.url}: ${x.files.join(' and ')}`));
+    process.exit(1);
   }
   if (get('--report')) fs.writeFileSync(get('--report'), JSON.stringify(report, null, 2));
   if (get('--progress') && !dryRun) updateProgress(get('--progress'), report);
   const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}×${v}`).join(', ') || '—';
   console.log(`${dryRun ? '[dry-run] ' : ''}${report.converted}/${report.files} documents converted, ${report.assetsCopied} assets (+${report.assetsBundled} pulled into bundles), ${report.templatesSkipped} templates skipped, ${report.withWarnings} with warnings`);
+  console.log(`URLs: ${report.rendered} pages with url:, ${report.drafts} drafts (unpublished), ${report.headless} headless (no Gatsby page), ${report.derived} extra pages (/bio, /programs/<slug>)`);
   if (report.excluded?.length) {
     console.log(`Excluded collections (${report.excluded.join(', ')}): ${report.excludedFiles} files skipped`);
   }

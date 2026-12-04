@@ -18,11 +18,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+// A file URL keeps no trailing slash: an extension of 2–12 characters that starts with a letter
+// (.xml, .txt, .webmanifest), so a version like /blog/meshery-v0.7 is still a page.
+export const FILE_EXT = /\.[a-z][a-z0-9]{1,11}$/i;
+
 export const norm = (u) => {
   let p = u.trim();
   try { p = new URL(p, 'https://x.invalid').pathname; } catch { /* already a path */ }
-  p = decodeURI(p);
-  return p.endsWith('/') || /\.[a-z0-9]{2,5}$/i.test(p) ? p : p + '/';
+  try { p = decodeURI(p); } catch { /* malformed escape: keep it encoded */ }
+  return p.endsWith('/') || FILE_EXT.test(p) ? p : p + '/';
 };
 export const locs = (xml) => [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => norm(m[1]));
 export const redirectSources = (txt) =>
@@ -34,13 +38,19 @@ export const isAliasStub = (html) => /<meta[^>]+http-equiv\s*=\s*["']?refresh/i.
 // Files that can serve a URL: '/a/' → a/index.html, '/feed.xml' → feed.xml or feed.xml/index.html.
 export const filesFor = (u) => (u.endsWith('/') ? [u.slice(1) + 'index.html'] : [u.slice(1), u.slice(1) + '/index.html']);
 
+// 'page' | 'alias' | null: how a built site serves one URL.
+export function served(dir, u) {
+  const f = filesFor(u).map((p) => path.join(dir, p)).find((p) => fs.statSync(p, { throwIfNoEntry: false })?.isFile());
+  if (!f) return null;
+  return f.endsWith('.html') && isAliasStub(fs.readFileSync(f, 'utf8')) ? 'alias' : 'page';
+}
+
 // Which of the URLs a built site serves as a page and which as an alias stub.
 export function scanPublic(dir, urls) {
   const pages = new Set(), aliases = new Set();
   for (const u of urls) {
-    const f = filesFor(u).map((p) => path.join(dir, p)).find((p) => fs.statSync(p, { throwIfNoEntry: false })?.isFile());
-    if (!f) continue;
-    (f.endsWith('.html') && isAliasStub(fs.readFileSync(f, 'utf8')) ? aliases : pages).add(u);
+    const hit = served(dir, u);
+    if (hit) (hit === 'alias' ? aliases : pages).add(u);
   }
   return { pages, aliases };
 }
@@ -57,7 +67,7 @@ export const COLLECTIONS = [
   ['programs', /^\/(programs|careers)\//],
   ['learn', /^\/learn\//],
   ['sistent', /^\/projects\/sistent\//],
-  ['files', /\.[a-z0-9]{2,5}$/i],
+  ['files', FILE_EXT],
 ];
 export const collectionOf = (u) => (COLLECTIONS.find(([, re]) => re.test(u)) || ['pages'])[0];
 

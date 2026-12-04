@@ -1,0 +1,35 @@
+{{- /* shells/article.html — implementation of layouts/_default/article.html (documented there).
+     Context: the page, or (dict "page" <page> "hooks" "<set>") to render a page with the hooks in partials/hooks/<set>/
+     instead of its section's (pages that show another page, e.g. layout executive-bio / program-latest). */ -}}
+{{- $page := . }}{{ $set := "" -}}
+{{- if reflect.IsMap . }}{{ $page = .page }}{{ $set = .hooks | default "" }}{{ end -}}
+{{- with $page -}}
+{{- $hook := dict "page" . "section" ($set | default .Section | default "_default") -}}
+<article class="l5-article wrap{{ with $set | default .Section }} l5-article--{{ . }}{{ end }}">
+  {{ partial "breadcrumbs.html" . }}
+  {{- with partial "shells/hook.html" (merge $hook (dict "name" "header")) }}{{ partial . $page }}{{ else }}
+  <header class="l5-page-header">
+    {{- if or .Params.thumbnail .Params.thumbnail_svg }}
+    <div class="l5-page-header__image">{{ partial "image-thumbnail.html" (dict "page" . "alt" .Title "eager" true "sizes" "(min-width: 44rem) 700px, 90vw") }}</div>
+    {{- end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="l5-page-header__subtitle">{{ . }}</p>{{ end }}
+    {{- $cat := .Params.category | default (index (.Params.categories | default slice) 0) -}}
+    {{- if or $cat .Params.author (not .Date.IsZero) }}
+    <dl class="l5-page-header__meta">
+      {{- with $cat }}<div><dt>Category:</dt><dd><a href="{{ printf "/blog/category/%s/" (urlize (lower .)) | relURL }}">{{ . }}</a></dd></div>{{ end -}}
+      {{- with .Params.author }}{{ $m := site.GetPage (printf "/members/%s" (urlize (lower .))) }}<div><dt>By:</dt><dd>{{ with $m }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ . }}{{ end }}</dd></div>{{ end -}}
+      {{- if not .Date.IsZero }}<div><dt>On:</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></dd></div>{{ end -}}
+    </dl>
+    {{- end }}
+  </header>
+  {{- end }}
+  {{ with partial "shells/hook.html" (merge $hook (dict "name" "before-content")) }}{{ partial . $page }}{{ end }}
+  <div class="l5-article__body{{ if .Params.toc }} l5-article__body--toc{{ end }}">
+    <div class="prose">{{ .Content }}</div>
+    {{ if .Params.toc }}<aside class="l5-article__toc">{{ partial "toc.html" . }}</aside>{{ end }}
+  </div>
+  {{ with partial "shells/hook.html" (merge $hook (dict "name" "after-content")) }}{{ partial . $page }}{{ end }}
+  <p class="l5-article__edit">{{ partial "edit-link.html" . }}</p>
+</article>
+{{- end -}}
