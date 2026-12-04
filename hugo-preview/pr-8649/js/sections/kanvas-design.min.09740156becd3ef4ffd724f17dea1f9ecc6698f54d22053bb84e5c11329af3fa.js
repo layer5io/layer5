@@ -1,0 +1,1 @@
+(()=>{const e=[...document.querySelectorAll(".kd-popout__card[data-index]")];if(!e.length)return;const n=e.length,t=()=>e.forEach(e=>{const t=+e.dataset.index;e.dataset.index=String(t===0?n-1:t-1)});e.forEach(e=>{e.addEventListener("click",t),e.addEventListener("keydown",e=>{(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),t())})})})()
