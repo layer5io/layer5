@@ -263,49 +263,49 @@ const Catalog = () => {
             <div className="container">
               <div id="carousel">
                 <div className="slide one">
-                  <img src={Mutual_tls} alt="" />
+                  <img src={Mutual_tls} alt="Mutual TLS pattern" />
                 </div>
                 <div className="slide two">
-                  <img src={Retries} alt="" />
+                  <img src={Retries} alt="Retries pattern" />
                 </div>
                 <div className="slide three">
-                  <img src={Traces} alt="" />
+                  <img src={Traces} alt="Distributed tracing pattern" />
                 </div>
                 <div className="slide four">
-                  <img src={Denial} alt="" />
+                  <img src={Denial} alt="Access denial pattern" />
                 </div>
                 <div className="slide five">
-                  <img src={Correlate_event} alt="" />
+                  <img src={Correlate_event} alt="Event correlation pattern" />
                 </div>
                 <div className="slide six">
-                  <img src={Only_wagent} alt="" />
+                  <img src={Only_wagent} alt="Agent-only deployment pattern" />
                 </div>
                 <div className="slide seven">
-                  <img src={Node_agent} alt="" />
+                  <img src={Node_agent} alt="Node agent pattern" />
                 </div>
                 <div className="slide eight">
-                  <img src={Single_tenant} alt="" />
+                  <img src={Single_tenant} alt="Single-tenant deployment pattern" />
                 </div>
                 <div className="slide nine">
-                  <img src={Pre_provison} alt="" />
+                  <img src={Pre_provison} alt="Pre-provisioning pattern" />
                 </div>
                 <div className="slide ten">
-                  <img src={Circuit_breaker} alt="" />
+                  <img src={Circuit_breaker} alt="Circuit breaker pattern" />
                 </div>
                 <div className="slide eleven">
-                  <img src={Retry_deadline} alt="" />
+                  <img src={Retry_deadline} alt="Retry deadline pattern" />
                 </div>
                 <div className="slide twelve">
-                  <img src={Singleton} alt="" />
+                  <img src={Singleton} alt="Singleton pattern" />
                 </div>
                 <div className="slide thirteen">
-                  <img src={Jwt_transformer} alt="" />
+                  <img src={Jwt_transformer} alt="JWT transformer pattern" />
                 </div>
                 <div className="slide fourteen">
-                  <img src={Multicluster} alt="" />
+                  <img src={Multicluster} alt="Multi-cluster pattern" />
                 </div>
                 <div className="slide fifteen">
-                  <img src={Http_metrics} alt="" />
+                  <img src={Http_metrics} alt="HTTP metrics pattern" />
                 </div>
               </div>
             </div>
