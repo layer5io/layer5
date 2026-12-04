@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Layer5</title><link>https://layer5.io/hugo-preview/pr-8641/community/handbook/</link><description>Layer5 — the cloud native management company, home of Meshery.</description><language>en-us</language><atom:link href="https://layer5.io/hugo-preview/pr-8641/community/handbook/index.xml" rel="self" type="application/rss+xml"/><item><title>Websites</title><link>https://layer5.io/hugo-preview/pr-8641/community/handbook/websites/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://layer5.io/hugo-preview/pr-8641/community/handbook/websites/</guid><description>Sample content for Websites.
+Overview Placeholder text.
+Details More placeholder text.
+A sub-point Even more placeholder text.
+Related Links go here.</description></item><item><title>Tech stack</title><link>https://layer5.io/hugo-preview/pr-8641/community/handbook/layer5-io-stack/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://layer5.io/hugo-preview/pr-8641/community/handbook/layer5-io-stack/</guid><description>Sample content for Tech stack.
+Overview Placeholder text.
+Details More placeholder text.
+A sub-point Even more placeholder text.
+Related Links go here.</description></item><item><title>Repository Overview</title><link>https://layer5.io/hugo-preview/pr-8641/community/handbook/repository-overview/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://layer5.io/hugo-preview/pr-8641/community/handbook/repository-overview/</guid><description>Sample content for Repository Overview.
+Overview Placeholder text.
+Details More placeholder text.
+A sub-point Even more placeholder text.
+Related Links go here.</description></item><item><title>Recognition Badges</title><link>https://layer5.io/hugo-preview/pr-8641/community/handbook/badges/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://layer5.io/hugo-preview/pr-8641/community/handbook/badges/</guid><description>Sample content for Recognition Badges.
+Overview Placeholder text.
+Details More placeholder text.
+A sub-point Even more placeholder text.
+Related Links go here.</description></item><item><title>Mentorship Programs</title><link>https://layer5.io/hugo-preview/pr-8641/community/handbook/mentorship-programs/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://layer5.io/hugo-preview/pr-8641/community/handbook/mentorship-programs/</guid><description>Sample content for Mentorship Programs.
+Overview Placeholder text.
+Details More placeholder text.
+A sub-point Even more placeholder text.
+Related Links go here.</description></item><item><title>LFX Mentorship</title><link>https://layer5.io/hugo-preview/pr-8641/community/handbook/lfx-mentorship/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://layer5.io/hugo-preview/pr-8641/community/handbook/lfx-mentorship/</guid><description>Sample content for LFX Mentorship.
+Overview Placeholder text.
+Details More placeholder text.
+A sub-point Even more placeholder text.
+Related Links go here.</description></item><item><title>layer5.io</title><link>https://layer5.io/hugo-preview/pr-8641/community/handbook/layer5-io/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://layer5.io/hugo-preview/pr-8641/community/handbook/layer5-io/</guid><description>Sample content for layer5.io.
+Overview Placeholder text.
+Details More placeholder text.
+A sub-point Even more placeholder text.
+Related Links go here.</description></item><item><title>Hugo migration</title><link>https://layer5.io/hugo-preview/pr-8641/community/handbook/layer5-io-hugo/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://layer5.io/hugo-preview/pr-8641/community/handbook/layer5-io-hugo/</guid><description>Sample content for Hugo migration.
+Overview Placeholder text.
+Details More placeholder text.
+A sub-point Even more placeholder text.
+Related Links go here.</description></item><item><title>Design Pioneer</title><link>https://layer5.io/hugo-preview/pr-8641/community/handbook/design-pioneer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://layer5.io/hugo-preview/pr-8641/community/handbook/design-pioneer/</guid><description>Sample content for Design Pioneer.
+Overview Placeholder text.
+Details More placeholder text.
+A sub-point Even more placeholder text.
+Related Links go here.</description></item><item><title>Application Pioneer</title><link>https://layer5.io/hugo-preview/pr-8641/community/handbook/application-pioneer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://layer5.io/hugo-preview/pr-8641/community/handbook/application-pioneer/</guid><description>Sample content for Application Pioneer.
+Overview Placeholder text.
+Details More placeholder text.
+A sub-point Even more placeholder text.
+Related Links go here.</description></item><item><title>Repositories</title><link>https://layer5.io/hugo-preview/pr-8641/community/handbook/repositories/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://layer5.io/hugo-preview/pr-8641/community/handbook/repositories/</guid><description>Overview Sample page to prove the sidebar and table of contents render.
+Conventions Page bundles, kebab-case slugs, one index.md per page.</description></item><item><title>Contributing</title><link>https://layer5.io/hugo-preview/pr-8641/community/handbook/contributing/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://layer5.io/hugo-preview/pr-8641/community/handbook/contributing/</guid><description>Where to start Pick an issue labelled good first issue under area/hugo-migration.
+Run the site terminalCopy make serve Open a pull request Keep PRs small: one shortcode, one layout, or one collection.</description></item></channel></rss>
