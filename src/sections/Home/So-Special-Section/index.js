@@ -125,7 +125,7 @@ const SoSpecial = () => {
                     {console.log("Thumbnail:", frontmatter.thumbnail)} */}
                     <Image
                       {...(frontmatter.thumbnail || frontmatter.thumbnail_svg)}
-                      imgStyle={{ objectFit: "contain" }}
+                      imgStyle={{ objectFit: "cover", objectPosition: "center" }}
                       alt={frontmatter.title}
                     />
                     {/* <Image

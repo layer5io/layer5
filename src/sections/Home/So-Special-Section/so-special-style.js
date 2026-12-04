@@ -61,7 +61,7 @@ const SoSpecialWrapper = styled.div`
     .slick-slide{
         height:30rem;
         margin:1rem 0;
-        div{
+        > div{
             height:100%;
         }    
     }
@@ -97,7 +97,9 @@ const SoSpecialWrapper = styled.div`
         transition: all 0.5s ease-in-out;   
         text-align:center;
         width:100%;
+        height:100%;
         border-radius:1rem;
+        overflow:hidden;
         background-color: ${props => props.theme.grey212121ToWhite};
         box-shadow:0 2px ${(props) => props.theme.projectPageShadowsize} ${(props) => props.theme.green00D3A9ToBlackFour};
         color:${(props) => props.theme.text};
@@ -106,16 +108,24 @@ const SoSpecialWrapper = styled.div`
     #special-cont_img{
         height:17rem;
         width:100%;
+        border-radius:1rem 1rem 0 0;
         overflow:hidden;
           .gatsby-image-wrapper, .old-gatsby-image-wrapper{
-              height:100%;
+              width:100%;
+              height:100% !important;
+              max-width:100%;
+              max-height:100%;
           }
           img{
-            height: 17rem;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
             display: block;
             text-align: center;
             margin: auto;
-            object-fit: fill !important;
+            object-fit: cover;
+            object-position: center;
             image-rendering: auto;
           }
     }
@@ -137,6 +147,8 @@ const SoSpecialWrapper = styled.div`
     .special-cont_btn{
         background-color:${(props) => props.theme.body};
         color:black;
+        width: 100%;
+        max-width: 100%;
         height: 30rem;
         outline:none;
         border:none;
@@ -204,6 +216,12 @@ const SoSpecialWrapper = styled.div`
         .slick-slide{
             height:25rem;
             margin:0;
+        }
+        .special-cont_btn{
+            height:25rem;
+        }
+        #special-cont_img{
+            height:15rem;
         }
         #special-cont_content{
             .special-cont_para
