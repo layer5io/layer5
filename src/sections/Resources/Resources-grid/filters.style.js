@@ -6,8 +6,13 @@ export const ResourceNavigationWrapper = styled.div`
     margin-bottom:1rem;
     font-size: 1.5rem;
     border-bottom: 2px solid rgba(153, 151, 151, 0.2);
-    span{
+    .clear-filters-btn{
       float: right;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      line-height: inherit;
       font-size: 0.9rem;
       color: ${(props) => props.theme.primaryColor};
       cursor: pointer;
@@ -18,14 +23,23 @@ export const ResourceNavigationWrapper = styled.div`
         width: 1rem; 
         height: 1rem; 
       }
+
+      &:hover{
+        box-shadow: none;
+      }
+
+      &:focus-visible{
+        border-radius: 4px;
+      }
     }
   }
 
   .heading-name{
     margin: 0 0 0.3rem 0;
   }
-  .heading-name>span:hover{
+  .heading-name>.clear-filters-btn:hover:not(:disabled){
     color: ${(props) => props.theme.secondaryColor};
+    box-shadow: none;
   }
 
   .heading-name>strong{
@@ -60,6 +74,10 @@ export const ResourceNavigationWrapper = styled.div`
     padding: 0.5rem;
     border: none;
     border-radius: 5px;
+    cursor: pointer;
+    &:focus-visible{
+      border-radius: 5px;
+    }
     span{
       padding-left: 0.5rem;
       float: right;
@@ -137,10 +155,26 @@ input[type="checkbox"] {
             vertical-align: bottom;
           }
             .toggle-btn{
+                width: 100%;
+                background: transparent;
+                border: none;
+                padding: 0;
+                font: inherit;
+                color: ${(props) => props.theme.text};
+                text-align: left;
+                transition: color 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+                span,
                 p{
                     display:inline;
+                    color: inherit;
                 }
                 cursor: pointer;
+                &:hover{
+                    box-shadow: none;
+                }
+                &:focus-visible{
+                    border-radius: 4px;
+                }
             }
          
             .ul{

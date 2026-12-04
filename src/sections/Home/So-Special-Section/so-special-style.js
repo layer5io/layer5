@@ -6,11 +6,15 @@ const SoSpecialWrapper = styled.div`
     justify-content: space-around;
     align-items:center;
     padding:0 3rem 2rem 3rem;
-    Button:hover{
-        box-shadow: none;
+    Button:hover #special-cont{
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 8px 16px ${(props) => props.theme.green00D3A9ToBlackFour};
     }
     .slick-list .slick-track{
         width:5000px;
+    }
+    .slick-list{
+        padding: 16px 0 24px !important;
     }
     @media only screen and (max-width:600px){
         padding:1rem;
@@ -94,19 +98,21 @@ const SoSpecialWrapper = styled.div`
     }
     #special-cont{
         cursor: pointer;
-        transition: all 0.5s ease-in-out;   
         text-align:center;
         width:100%;
         border-radius:1rem;
+        overflow: hidden;
         background-color: ${props => props.theme.grey212121ToWhite};
         box-shadow:0 2px ${(props) => props.theme.projectPageShadowsize} ${(props) => props.theme.green00D3A9ToBlackFour};
         color:${(props) => props.theme.text};
-        transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+                    box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     #special-cont_img{
         height:17rem;
         width:100%;
         overflow:hidden;
+        border-radius: 1rem 1rem 0 0;
           .gatsby-image-wrapper, .old-gatsby-image-wrapper{
               height:100%;
           }
@@ -139,7 +145,10 @@ const SoSpecialWrapper = styled.div`
         color:black;
         height: 30rem;
         border:none;
-        transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); 
+        transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        &:hover{
+            box-shadow: none;
+        }
     }
 
     .so-special-foot{
