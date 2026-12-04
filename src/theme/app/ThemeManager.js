@@ -25,14 +25,13 @@ export const ThemeManagerContext = createContext(defaultState);
 // Safe check for browser environment
 const isBrowser = typeof window !== "undefined";
 
-const systemDarkModeSetting = () =>
+const systemLightModeSetting = () =>
   isBrowser && window.matchMedia
-    ? window.matchMedia("(prefers-color-scheme: dark)")
+    ? window.matchMedia("(prefers-color-scheme: light)")
     : null;
 
-const isDarkModeActive = () => {
-  return !!systemDarkModeSetting()?.matches;
-};
+const getSystemTheme = () =>
+  systemLightModeSetting()?.matches ? ThemeSetting.LIGHT : ThemeSetting.DARK;
 
 const applyThemeToDOM = (theme) => {
   if (!isBrowser) return;
@@ -60,11 +59,7 @@ export const ThemeManagerProvider = (props) => {
       preference === ThemeSetting.SYSTEM ||
       (preference !== ThemeSetting.LIGHT && preference !== ThemeSetting.DARK);
 
-    const resolvedTheme = isSystem
-      ? isDarkModeActive()
-        ? ThemeSetting.DARK
-        : ThemeSetting.LIGHT
-      : preference;
+    const resolvedTheme = isSystem ? getSystemTheme() : preference;
 
     setThemeSetting(isSystem ? ThemeSetting.SYSTEM : preference);
     setIsDark(resolvedTheme === ThemeSetting.DARK);
@@ -96,8 +91,8 @@ export const ThemeManagerProvider = (props) => {
   useEffect(() => {
     if (!isBrowser || themeSetting !== ThemeSetting.SYSTEM) return;
 
-    const darkModeMediaQuery = systemDarkModeSetting();
-    if (!darkModeMediaQuery) return;
+    const lightModeMediaQuery = systemLightModeSetting();
+    if (!lightModeMediaQuery) return;
 
     const handleChange = () => {
       const storedTheme = localStorage.getItem(DarkThemeKey);
@@ -111,10 +106,14 @@ export const ThemeManagerProvider = (props) => {
       }
     };
 
-    darkModeMediaQuery.addEventListener("change", handleChange);
+    lightModeMediaQuery.addEventListener("change", handleChange);
+
+    // Reconcile immediately in case the system preference changed
+    // before the listener was registered.
+    handleChange();
 
     return () => {
-      darkModeMediaQuery.removeEventListener("change", handleChange);
+      lightModeMediaQuery.removeEventListener("change", handleChange);
     };
   }, [themeSetting, applyThemePreference]);
 
@@ -166,8 +165,8 @@ export const ThemeManagerProvider = (props) => {
 
       switch (setting) {
         case ThemeSetting.SYSTEM: {
-          newIsDark = isDarkModeActive();
-          themeToApply = newIsDark ? ThemeSetting.DARK : ThemeSetting.LIGHT;
+          themeToApply = getSystemTheme();
+          newIsDark = themeToApply === ThemeSetting.DARK;
           break;
         }
         case ThemeSetting.LIGHT:
