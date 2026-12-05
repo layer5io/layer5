@@ -107,7 +107,7 @@ const AutoVideo = ({ src, poster, width, height, alt, className, style, active =
         playsInline
         preload="none"
       />
-      <button type="button" className="auto-video-toggle" onClick={toggle} aria-label={paused ? "Play animation" : "Pause animation"}>
+      <button type="button" className="auto-video-toggle" tabIndex={active ? undefined : -1} onClick={toggle} aria-label={paused ? "Play animation" : "Pause animation"}>
         {paused ? "▶" : "❚❚"}
       </button>
     </AutoVideoWrapper>

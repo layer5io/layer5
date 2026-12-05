@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Row, Col } from "../../../reusecore/Layout";
 import Button from "../../../reusecore/Button";
 import Slider from "react-slick";
@@ -17,7 +17,9 @@ const slide3Path = "../../../assets/images/kanvas/gifs/rendered-design.webp";
 const slides_list = [Slide1Poster, Slide2Poster, Slide3];
 
 const FeaturesSection = () => {
+  const [current, setCurrent] = useState(0);
   var settings = {
+    beforeChange: (_, next) => setCurrent(next),
     customPaging: function (i) {
       return (
         <p>
@@ -70,10 +72,10 @@ const FeaturesSection = () => {
             <Col $xs={12} $xl={8} className="smp-section-carousel">
               <Slider {...settings}>
                 <div>
-                  <AutoVideo src={Slide1} poster={Slide1Poster} width={1914} height={878} alt="Slide 1" />
+                  <AutoVideo src={Slide1} poster={Slide1Poster} width={1914} height={878} alt="Slide 1" active={current === 0} />
                 </div>
                 <div>
-                  <AutoVideo src={Slide2} poster={Slide2Poster} width={1920} height={860} alt="Slide 2" />
+                  <AutoVideo src={Slide2} poster={Slide2Poster} width={1920} height={860} alt="Slide 2" active={current === 1} />
                 </div>
                 <div>
                   <StaticImage src={slide3Path} alt="Slide 3" loading="lazy" />
