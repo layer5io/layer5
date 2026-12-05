@@ -36,9 +36,10 @@ function main(argv) {
   walk(pub);
   const bad = new Map();
   for (const f of files) {
+    const rel = path.relative(pub, f).split(path.sep).join('/').replace(/index\.html$/, '');
+    if (rel.startsWith('mail/')) continue; // static email archives mounted verbatim from ../static
     const html = fs.readFileSync(f, 'utf8');
     if (html.length < 800 && /http-equiv="?refresh/i.test(html)) continue; // alias stub
-    const rel = path.relative(pub, f).split(path.sep).join('/').replace(/index\.html$/, '');
     for (const v of escapes(html, new URL(base + rel, 'https://preview.test'), base)) {
       if (!bad.has(v)) bad.set(v, `/${rel}`);
     }

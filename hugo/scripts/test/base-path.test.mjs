@@ -3,7 +3,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { escapes } from '../check-base-path.mjs';
 
@@ -35,4 +37,17 @@ test('href helper: same-site absolute → root path, idempotent under a base pat
   assert.match(src, /layer5\\\.io/);
   assert.match(src, /site\.Home\.RelPermalink/);
   assert.match(src, /strings\.HasPrefix \$u \$base/);
+});
+
+test('CLI skips static mail archives mounted verbatim from ../static', () => {
+  const pub = fs.mkdtempSync(path.join(os.tmpdir(), 'base-path-mail-'));
+  try {
+    fs.mkdirSync(path.join(pub, 'mail/2022'), { recursive: true });
+    fs.writeFileSync(path.join(pub, 'index.html'), `<a href="${base}pricing/">ok</a>`);
+    fs.writeFileSync(path.join(pub, 'mail/2022/recap.html'), '<a href="https://layer5.io/blog/">static</a>');
+    const out = execFileSync(process.execPath, [path.join(root, 'scripts/check-base-path.mjs'), '--public', pub, '--base', base], { encoding: 'utf8' });
+    assert.match(out, /0 distinct link\(s\) leave/);
+  } finally {
+    fs.rmSync(pub, { recursive: true, force: true });
+  }
 });
