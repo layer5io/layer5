@@ -276,6 +276,7 @@ function buildShortcode(spec, tag, children, ctx, rawTag = '') {
 /** Normalize a <Link to="..."> URL or return null if bare-relative. */
 function normalizeLinkUrl(raw) {
   const u = raw.trim();
+  if (u === 'newcomer') return '/newcomers/';
   if (/^https?:\/\/layer5\.io(?=[/?#]|$)/i.test(u)) {
     const rest = u.replace(/^https?:\/\/layer5\.io/i, '');
     if (!rest) return '/';
@@ -663,6 +664,11 @@ function convertSegment(text, ctx) {
             ctx.warn(`non-literal expression for "${a.key}" on <${name}>`);
           }
         } else if (ctx.collection !== 'sistent' && (a.key === 'src' || a.key === 'href')) {
+          const trimmed = a.value.trim();
+          if (trimmed !== a.value) {
+            a.value = trimmed;
+            tagChanged = true;
+          }
           if (a.value.startsWith('../')) {
             const bundled = ctx.bundle?.(a.value);
             if (bundled) {
@@ -695,10 +701,10 @@ function convertSegment(text, ctx) {
 
       const spreadProblems = tag.problems.filter((p) => p.startsWith('spread/expression attribute'));
       if (spreadProblems.length) spreadProblems.forEach((p) => ctx.warn(`<${name}>: ${p}`));
-      if (tagChanged && !hasUnresolved && !spreadProblems.length) {
+      if (tagChanged && !spreadProblems.length) {
         const attrParts = [];
         for (const a of tag.attrs) {
-          attrParts.push(`${a.key}="${a.value.replace(/"/g, '&quot;')}"`);
+          attrParts.push(a.literal ? `${a.key}="${a.value.replace(/"/g, '&quot;')}"` : `${a.key}={${a.value}}`);
         }
         const rendered = `<${name}${attrParts.length ? ' ' + attrParts.join(' ') : ''}${tag.selfClosing ? ' />' : '>'}`;
         out += closeNonVoid(rendered, name, tag);
