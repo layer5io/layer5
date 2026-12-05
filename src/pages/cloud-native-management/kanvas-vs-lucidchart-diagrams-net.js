@@ -32,14 +32,15 @@ const PageWrapper = styled.div`
 
   th,
   td {
-    border: 1px solid #ddd;
+    border: 1px solid ${(props) => props.theme.grey505050ToGreyB4B4B4};
     padding: 0.6rem;
     text-align: left;
     vertical-align: top;
   }
 
   th {
-    background: #f4f4f4;
+    background: ${(props) => props.theme.grey212121ToGreyF0F0F0};
+    color: ${(props) => props.theme.text};
   }
 `;
 
@@ -94,22 +95,22 @@ const ComparisonPage = () => {
       <p>
         In Kanvas, dragging a Kubernetes Deployment onto the canvas creates a
         real deployment manifest, not a drawing of one. Connecting services
-        defines real relationships. Import an existing Kubernetes manifest,
-        Helm chart, Kustomize configuration, or Docker Compose file and Kanvas
-        turns it into a visual, editable design. Review the design with GitOps
+        defines real relationships. Import an existing Kubernetes manifest, Helm
+        chart, Kustomize configuration, or Docker Compose file and Kanvas turns
+        it into a visual, editable design. Review the design with GitOps
         snapshots in a GitHub pull request, then dry-run and deploy it from a
-        Meshery deployment. In Operator mode, Kanvas shows the live cluster,
-        so the diagram does not drift from what is actually running.
+        Meshery deployment. In Operator mode, Kanvas shows the live cluster, so
+        the diagram does not drift from what is actually running.
       </p>
 
       <h2>Comparison</h2>
       <table>
         <thead>
           <tr>
-            <th></th>
-            <th>Kanvas</th>
-            <th>Lucidchart</th>
-            <th>diagrams.net</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Kanvas</th>
+            <th scope="col">Lucidchart</th>
+            <th scope="col">diagrams.net</th>
           </tr>
         </thead>
         <tbody>
@@ -120,12 +121,10 @@ const ComparisonPage = () => {
               Kubernetes infrastructure
             </td>
             <td>
-              General-purpose diagrams, process maps, and documentation across
-              a whole company
+              General-purpose diagrams, process maps, and documentation across a
+              whole company
             </td>
-            <td>
-              Free, general-purpose diagramming, including offline use
-            </td>
+            <td>Free, general-purpose diagramming, including offline use</td>
           </tr>
           <tr>
             <td>Diagram is deployable</td>
@@ -151,8 +150,8 @@ const ComparisonPage = () => {
               Yes. Real-time collaboration, commenting, and revision history
             </td>
             <td>
-              Basic. Real-time collaboration is more limited than Lucidchart
-              or Kanvas
+              Basic. Real-time collaboration is more limited than Lucidchart or
+              Kanvas
             </td>
           </tr>
           <tr>
@@ -169,9 +168,7 @@ const ComparisonPage = () => {
             <td>
               Yes. Kubernetes manifests, Helm charts, Kustomize, Docker Compose
             </td>
-            <td>
-              Import of Visio files and data, but not live infrastructure
-            </td>
+            <td>Import of Visio files and data, but not live infrastructure</td>
             <td>
               Import of Visio and other diagram files, but not live
               infrastructure
@@ -234,8 +231,8 @@ const ComparisonPage = () => {
           Compose files) instead of redrawing it.
         </li>
         <li>
-          You need to see live cluster state on the same canvas where the
-          design lives.
+          You need to see live cluster state on the same canvas where the design
+          lives.
         </li>
         <li>
           Your team works in shared workspaces with roles and permissions.
@@ -258,35 +255,35 @@ const ComparisonPage = () => {
       <h2>Choose diagrams.net if</h2>
       <ul>
         <li>
-          Cost is the deciding factor, or you need a free, open-source tool
-          that works offline.
+          Cost is the deciding factor, or you need a free, open-source tool that
+          works offline.
         </li>
         <li>
           Your diagrams are documentation only, and you are comfortable
           implementing them separately.
         </li>
         <li>
-          You want to store diagrams in Google Drive, OneDrive, Dropbox,
-          GitHub, or GitLab.
+          You want to store diagrams in Google Drive, OneDrive, Dropbox, GitHub,
+          or GitLab.
         </li>
       </ul>
 
       <h2>Pricing, in plain terms</h2>
       <p>
-        Kanvas: free Personal plan to start. Team Designer and Team Operator
-        are $16 per user per month. Enterprise is $44 per user per month. The
-        two $16 plans are not the same: Team Designer includes GitOps
-        Snapshots but not deployments or dry-runs, and Team Operator includes
-        deployments and dry-runs but not GitOps Snapshots. Neither $16 plan
-        alone covers the full GitOps review, dry-run, and deployment
-        workflow; that workflow requires a plan that includes both
-        capabilities. See <Link to="/pricing">Layer5 pricing</Link> for
-        current prices and plan details.
+        Kanvas: free Personal plan to start. Team Designer and Team Operator are
+        $16 per user per month. Enterprise is $44 per user per month. The two
+        $16 plans are not the same: Team Designer includes GitOps Snapshots but
+        not deployments or dry-runs, and Team Operator includes deployments and
+        dry-runs but not GitOps Snapshots. Neither $16 plan alone covers the
+        full GitOps review, dry-run, and deployment workflow; that workflow
+        requires a plan that includes both capabilities. See{" "}
+        <Link to="/pricing">Layer5 pricing</Link> for current prices and plan
+        details.
       </p>
       <p>
-        Lucidchart: paid plans, with a limited free plan. diagrams.net: free
-        and open source. Check the current pricing on each vendor site before
-        you buy, since prices change.
+        Lucidchart: paid plans, with a limited free plan. diagrams.net: free and
+        open source. Check the current pricing on each vendor site before you
+        buy, since prices change.
       </p>
 
       <h2>Frequently asked questions</h2>
@@ -298,11 +295,10 @@ const ComparisonPage = () => {
       ))}
 
       <p>
-        Start with <Link to="/cloud-native-management/kanvas">Kanvas</Link>,
-        or try the design trial at{" "}
-        <a href="https://www.kanvas.new">kanvas.new</a>. Deploying, dry-runs,
-        and live-cluster operations require a Meshery deployment, not the
-        kanvas.new trial.
+        Start with <Link to="/cloud-native-management/kanvas">Kanvas</Link>, or
+        try the design trial at <a href="https://www.kanvas.new">kanvas.new</a>.
+        Deploying, dry-runs, and live-cluster operations require a Meshery
+        deployment, not the kanvas.new trial.
       </p>
     </PageWrapper>
   );
