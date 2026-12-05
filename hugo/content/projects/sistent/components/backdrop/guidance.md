@@ -123,7 +123,7 @@ The Backdrop component helps achieve the following functions:
 <td><code>sx</code></td>
 <td><code>Array&lt;func | object | bool&gt; | func | object</code></td>
 <td>-</td>
-<td>The system prop for defining system overrides and additional CSS styles. See the<a href="https://mui.com/system/sx/">sx page</a>for more details.</td>
+<td>The system prop for defining system overrides and additional CSS styles. See the<a href="https://mui.com/system/getting-started/the-sx-prop/">sx page</a>for more details.</td>
 </tr>
 <tr>
 <td><code>TransitionComponent</code></td>

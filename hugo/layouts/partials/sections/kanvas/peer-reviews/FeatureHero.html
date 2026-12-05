@@ -5,7 +5,7 @@
     <div class="pr-hero__title">
       <h1 class="pr-hero__heading">{{ .heading }}</h1>
       <p class="pr-hero__text">{{ .sub_heading }}</p>
-      <a class="cnm-btn cnm-btn--primary" href="{{ .cta_url }}" target="_blank" rel="noreferrer">{{ .cta_title }}</a>
+      <a class="cnm-btn cnm-btn--primary" href="{{ partial "functions/href.html" .cta_url }}" target="_blank" rel="noreferrer">{{ .cta_title }}</a>
     </div>
     <div class="pr-hero__image">
       {{ partial "image.html" (dict "src" .image "alt" "Kanvas canvas with a comment thread open beside the design" "eager" true) }}

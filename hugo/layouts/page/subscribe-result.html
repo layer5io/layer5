@@ -5,7 +5,7 @@
     {{- with .Params.heading }}<h1>{{ . }}</h1>{{ end }}
     {{- with .Params.subheading }}<h1 class="subscribe-result__h2">{{ . }}</h1>{{ end }}
     {{- with .Params.tagline }}<p class="subscribe-result__tagline">{{ . }}</p>{{ end }}
-    {{- with .Content }}<div class="subscribe-result__text">{{ . }}</div>{{ end }}
+    {{- with .Content }}<div class="subscribe-result__text">{{ partial "content.html" . }}</div>{{ end }}
   </div>
   {{ partial "sections/projects/kanvas-cta.html" . }}
 </div>

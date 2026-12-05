@@ -12,10 +12,10 @@
       <tr>
         <td>{{ .meeting }}</td>
         <td>{{ .day }}</td>
-        <td><a href="{{ .slack_link }}">{{ .slack_channel }}</a></td>
-        <td><a href="{{ .meeting_minutes }}">Minutes</a></td>
-        <td><a href="{{ .meeting_link }}">Zoom</a></td>
-        <td>{{ if ne .slack_channel "#smi" }}<a href="{{ .meeting_recordings }}">YouTube</a>{{ else }}N/A{{ end }}</td>
+        <td><a href="{{ partial "functions/href.html" .slack_link }}">{{ .slack_channel }}</a></td>
+        <td><a href="{{ partial "functions/href.html" .meeting_minutes }}">Minutes</a></td>
+        <td><a href="{{ partial "functions/href.html" .meeting_link }}">Zoom</a></td>
+        <td>{{ if ne .slack_channel "#smi" }}<a href="{{ partial "functions/href.html" .meeting_recordings }}">YouTube</a>{{ else }}N/A{{ end }}</td>
       </tr>
       {{- end }}
     </tbody>

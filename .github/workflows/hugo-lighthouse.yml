@@ -1,0 +1,77 @@
+name: hugo-lighthouse
+
+# Phase 5 budgets for the Hugo site (the Gatsby site keeps lighthouseci.yml). Fails when a budget is broken:
+#   - Lighthouse (desktop preset, median of 3 runs) on home, a blog post, the integrations list, a Sistent component
+#     and pricing: performance >= 95, accessibility 100, best practices >= 95, SEO 100 (hugo/lighthouserc.json).
+#   - JavaScript per page <= 50 KB gzip, except the Sistent docs (hugo/scripts/js-budget.mjs --max-page).
+# Gatsby vs Hugo scores are recorded in hugo/data/migration.json ("lighthouse").
+on:
+  pull_request:
+    branches: [hugo]
+    paths:
+      - 'hugo/**'
+      - '.github/workflows/hugo-lighthouse.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: "hugo-lighthouse-${{ github.ref }}"
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: hugo
+
+env:
+  HUGO_VERSION: "0.162.1"   # same pin as hugo-migration.yml
+  LHCI_VERSION: "0.16.1"
+
+jobs:
+  budgets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: hugo/package-lock.json
+
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      - name: Install island dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build site
+        run: hugo --minify --gc --logLevel warn
+
+      - name: JS budget (50 KB gzip per page, Sistent docs exempt)
+        run: node scripts/js-budget.mjs --public public --max-page 51200 --out .bench/js-budget.json
+
+      # Runs even when the JS budget failed, so one run reports every broken budget.
+      - name: Lighthouse CI (collect)
+        if: success() || failure()
+        run: npx -y "@lhci/cli@${LHCI_VERSION}" collect --config=lighthouserc.json
+
+      - name: Lighthouse CI (assert budgets)
+        if: success() || failure()
+        run: npx -y "@lhci/cli@${LHCI_VERSION}" assert --config=lighthouserc.json
+
+      - name: Lighthouse reports
+        if: always()
+        run: npx -y "@lhci/cli@${LHCI_VERSION}" upload --config=lighthouserc.json || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-hugo
+          path: |
+            hugo/.lighthouseci
+            hugo/.bench/js-budget.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14

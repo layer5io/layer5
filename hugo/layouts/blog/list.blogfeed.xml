@@ -1,41 +1,5 @@
-{{- /* /blog/feed.xml — gatsby-plugin-feed "Layer5 Blog" (gatsby-config.js FEED 4): the 20 newest published posts with
-     title, description (front matter, when set), link, guid, dc:creator (author), pubDate, category, the thumbnail
-     as enclosure and an empty content:encoded (the Gatsby MDX excerpt is empty on live). Output format BlogFeed (hugo.yaml). */ -}}
-{{- $desc := "Expect more from your infrastructure. Cloud native, open source software for your internal development platforms, your DevOps, platform engineering and site reliability engineering teams. Less finger-pointing and more collaborating. Allowing developers to focus on business logic, not infrastructure concerns. Empowering operators to confidently run modern infrastructure." -}}
-{{- $gmt := "Mon, 02 Jan 2006 15:04:05 GMT" -}}
-{{- $pages := first 20 (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
-{{- printf "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" | safeHTML }}
-<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
-  <channel>
-    <title>Layer5 Blog</title>
-    <description>{{ $desc }}</description>
-    <link>{{ site.Home.Permalink | strings.TrimSuffix "/" }}</link>
-    <atom:link href="{{ .Permalink }}feed.xml" rel="self" type="application/rss+xml"/>
-    <generator>Hugo</generator>
-    <lastBuildDate>{{ now.UTC.Format $gmt }}</lastBuildDate>
-    {{- range $p := $pages }}
-    <item>
-      <title>{{ .Title }}</title>
-      {{- with .Params.description }}
-      <description>{{ . }}</description>
-      {{- end }}
-      <link>{{ .Permalink }}</link>
-      <guid isPermaLink="false">{{ .Permalink }}</guid>
-      {{- with .Params.author }}
-      <dc:creator>{{ . }}</dc:creator>
-      {{- end }}
-      <pubDate>{{ .Date.UTC.Format $gmt }}</pubDate>
-      {{- with .Params.category }}
-      <category>{{ . }}</category>
-      {{- end }}
-      {{- with .Params.thumbnail | default .Params.thumbnail_svg }}
-      {{- $r := partial "image-resolve.html" (dict "page" $p "src" .) }}
-      {{- with $r.res }}
-      <enclosure url="{{ .Permalink }}" length="0" type="{{ .MediaType.Type }}"/>
-      {{- end }}
-      {{- end }}
-      <content:encoded></content:encoded>
-    </item>
-    {{- end }}
-  </channel>
-</rss>
+{{- /* /blog/feed.xml: gatsby-plugin-feed "FEED 4: Blog" (gatsby-config.js), the 20 newest published posts. Items:
+     partials/rss/item.html. Output format BlogFeed (hugo.yaml), enabled by content/blog/_index.md. */ -}}
+{{- partial "rss/channel-open.html" (dict "title" "Layer5 Blog" "self" "/blog/feed.xml") -}}
+{{- range first 20 (where site.RegularPages "Section" "blog").ByDate.Reverse }}{{ partial "rss/item.html" (dict "page" . "meshery" false) }}{{ end -}}
+</channel></rss>

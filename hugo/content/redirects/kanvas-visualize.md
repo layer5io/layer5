@@ -1,7 +1,7 @@
 ---
-title: "Redirect to /cloud-native-management/kanvas/operate"
+title: "Redirect to /cloud-native-management/kanvas/operate/"
 url: "/kanvas/visualize/"
-target: "/cloud-native-management/kanvas/operate"
+target: "/cloud-native-management/kanvas/operate/"
 layout: "redirect"
 outputs:
   - HTML

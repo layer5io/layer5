@@ -1,4 +1,4 @@
 <div class="perfbytes-podcast">
-  {{ .Inner | markdownify }}
+  {{ .Inner | markdownify | partial "content.html" }}
 </div>
 

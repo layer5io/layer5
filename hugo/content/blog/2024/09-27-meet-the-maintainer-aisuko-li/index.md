@@ -20,10 +20,10 @@ categories: ["Open Source"]
 
 {{< meet-the-maintainer >}}
 <div class="intro">
-  Continuing in our Meet the Maintainer series, we have{" "}
+  Continuing in our Meet the Maintainer series, we have 
 [Aisuko Li](/community/members/aisuko-li). Aisuko is a
-  maintainer of the{" "}
-[Meshery Adapters](/cloud-native-management/meshery){" "}
+  maintainer of the 
+[Meshery Adapters](/cloud-native-management/meshery) 
   project. In this interview, we get to know Aisuko a little better and learn
   about his journey as an open source project maintainer and with Layer5
   community.
@@ -223,7 +223,7 @@ categories: ["Open Source"]
 <div class="note">
   <img src="./forklift.svg" height="100px" />
   The Meshery project moves at an impressive pace thanks to maintainers like
-  Aisuko. Be like Aisuko. Join the{" "}
+  Aisuko. Be like Aisuko. Join the 
 <a href="https://slack.layer5.io">Layer5 Slack</a> and say “hi".
 </div>
 {{< /meet-the-maintainer >}}

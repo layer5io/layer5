@@ -1,4 +1,4 @@
 <table class="case-study-facts">
-  {{ .Inner | markdownify }}
+  {{ .Inner | markdownify | partial "content.html" }}
 </table>
 

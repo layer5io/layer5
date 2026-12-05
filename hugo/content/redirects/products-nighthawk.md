@@ -1,7 +1,7 @@
 ---
-title: "Redirect to /projects/nighthawk"
+title: "Redirect to /projects/nighthawk/"
 url: "/products/nighthawk/"
-target: "/projects/nighthawk"
+target: "/projects/nighthawk/"
 layout: "redirect"
 outputs:
   - HTML

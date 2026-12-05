@@ -44,9 +44,9 @@
 .sistent-toc__head { display: flex; justify-content: space-between; align-items: center; margin: 0 0 1rem 1rem; }
 .sistent-toc__head a { display: inline-flex; text-decoration: none; }
 .sistent-toc__head a svg { flex: 0 0 1.5rem; width: 1.5rem; height: 1.5rem; align-self: center; color: rgb(177 182 184); }
-.sistent-shell .sistent-toc__head h4 { margin: 0; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 500; line-height: normal; white-space: nowrap; text-transform: capitalize; color: var(--sistent-heading); }
+.sistent-shell .sistent-toc__head .sistent-toc__title { margin: 0; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 500; line-height: normal; white-space: nowrap; text-transform: capitalize; color: var(--sistent-heading); }
 .sistent-toc__head a svg path { stroke: var(--sistent-path); } /* live: sistent.style.js colors every path */
-.sistent-toc__head a:hover svg, .sistent-toc__head a:hover h4 { color: var(--sistent-keppel); }
+.sistent-toc__head a:hover svg, .sistent-toc__head a:hover .sistent-toc__title { color: var(--sistent-keppel); }
 .sistent-toc__toggle { display: none; padding: 0; border: 0; background: none; color: var(--sistent-nav-text); cursor: pointer; }
 .sistent-toc__toggle svg { width: 1.5rem; height: 1.5rem; fill: currentColor; transition: transform 0.2s; }
 .sistent-toc.is-open .sistent-toc__toggle svg { transform: rotate(90deg); }

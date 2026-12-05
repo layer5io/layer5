@@ -1,7 +1,7 @@
 {{- /* sections/home/case-study-banner.html — the HPE case study banner (Gatsby: src/components/Case-study-banner,
        caseStudy="hpe"). The hover zoom on the side logos is CSS. */ -}}
 {{- $title := "Discover how HPE uses Meshery to manage SPIRE" -}}
-<a class="case-study-banner" href="{{ "resources/case-study/hpes-adoption-of-meshery-and-kanvas" | relURL }}" aria-label="{{ $title }}">
+<a class="case-study-banner" href="{{ "resources/case-study/hpes-adoption-of-meshery-and-kanvas" | partial "functions/rel.html" }}" aria-label="{{ $title }}">
   <div class="case-study-banner__small">
     <div class="case-study-banner__small-desc"><h2>{{ $title }}</h2></div>
     <div class="case-study-banner__graphic">{{ partial "image.html" (dict "src" "home/case-study/meshery-and-hpe.svg" "alt" "HPE Meshery Case Study") }}</div>

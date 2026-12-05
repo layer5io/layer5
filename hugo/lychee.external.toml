@@ -1,0 +1,83 @@
+# lychee config for the weekly EXTERNAL link check (.github/workflows/hugo-external-links.yml).
+# Internal links are checked on every PR (check-links.mjs + lychee --offline in hugo-migration.yml); this file is only
+# passed with --config to the online run, so it never affects the PR gate.
+#
+#   lychee --config hugo/lychee.external.toml 'hugo/public/**/*.html'
+#
+# Every exclusion below carries the reason it is there. Before adding one, try to fix the link in the content.
+
+# Only http(s): root-relative and file links are the internal check's job.
+scheme = ["https", "http"]
+include_mail = false
+
+max_concurrency = 16
+host_concurrency = 4
+host_request_interval = "250ms"
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+max_redirects = 10
+# Many hosts serve bots a stub or a block page to a library user agent; a browser UA gets the real status.
+user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+# 429 (rate limited) means "alive, slow down", not broken.
+accept = ["100..=103", "200..=299", "429"]
+
+cache = true
+max_cache_age = "7d"
+# Don't cache failures: a transient error must be re-checked next week, not trusted for 7 days.
+cache_exclude_status = ["400..=599"]
+
+exclude = [
+  # --- Not external -------------------------------------------------------------------------------------------------
+  # Same-site absolute links: checked offline as internal links (check-links.mjs treats layer5.io as this build).
+  '^https?://(www\.)?layer5\.io(/|$)',
+  # "Edit this page" links (partials/edit-link.html) and repo links to hugo/: the files are on the hugo branch and
+  # reach master at cutover. Remove this line after cutover.
+  '^https://github\.com/layer5io/layer5/(blob|tree)/master/hugo/',
+
+  # --- Need a signed-in user (the link is right; an anonymous bot gets 401/403/404 or a login redirect loop) ----------
+  '^https://github\.com/issues\?',                       # GitHub cross-repo issue search: sign-in only
+  '^https://github\.com/meshery/meshery/stargazers',     # stargazer list: sign-in only
+  '^https://github\.com/(layer5labs/meshery-extensions|layer5io/meshery-cloud)/?$',  # private repositories
+  '^https://docs\.google\.com/',                         # shared Docs/Sheets/Slides: org sign-in
+  '^https://([a-z0-9-]+\.)?slack\.com/',                 # Slack workspace and channel archives: sign-in
+  '^https://(cloud\.layer5\.io|playground\.meshery\.io|kanvas\.new)(/|$)',  # Layer5 Cloud apps: login redirect loop
+  '^https://www\.facebook\.com/sharer/',                 # share dialog: 400 without a browser session
+
+  # --- Bot walls (403 or a challenge to curl and lychee even with a browser user agent, checked 2026-12-05) -----------
+  '^https?://(www\.)?(devops\.com|techgenix\.com|make\.com|globenewswire\.com|enterprisenetworkingplanet\.com)/',
+  '^https?://(www\.)?jdoqocy\.com/',                     # O'Reilly affiliate redirector
+  '^https://user-images\.githubusercontent\.com/',       # old issue attachments: 403 without a GitHub session
+  '^https://x\.com/',                                    # X shows profiles to signed-in users only
+  '^https://goo\.gl/maps/',                              # Google Maps short links: rate-limited/blocked for bots
+  # Community partner sites that never answered the check (60 s connection timeout, 2026-12-05). Re-test by hand
+  # before cutover; drop the line if they answer, fix or remove the link if the site is gone.
+  '^https://www\.(eddiehub|shecodeafrica)\.org/?$',
+
+  # --- Code samples and placeholders, not links to follow ------------------------------------------------------------
+  '^https?://(localhost|127\.0\.0\.1|0\.0\.0\.0)([:/]|$)',
+  '^https?://model-runner\.docker\.internal/',           # Docker Model Runner endpoint inside a container
+  '^https?://([a-z0-9-]+\.)?example\.(com|org)(/|$)',
+
+  # --- Gone upstream, no replacement: historical posts, news and event pages kept as published (404 or the domain no
+  # longer resolves on live too, checked 2026-12-05). Remove an entry when the content is updated. -------------------
+  '^https://adainitiative\.org/2014/02/18/howto-design-a-code-of-conduct',
+  '^https://cfp\.cloud-native\.rejekts\.io/cloud-native-rejekts-europe-london-2025/talk/X9JZXB',
+  '^https://digitalanarchist\.com/videos/open-source-summit-na-2022/',
+  '^https://docs\.buf\.build/tour-8/',
+  '^https://community\.cncf\.io/(events/details/cncf-cncf-|j/)',  # past CNCF community events and invite links
+  '^https://discourse\.linkerd\.io/',                     # Linkerd forum retired (domain gone)
+  '^https://docker\.events\.cube365\.net/',               # DockerCon 2022 virtual event platform (domain gone)
+  '^https://events\.istio\.io/istiocon-2021/',            # IstioCon 2021 site (domain gone)
+  '^https://kuttl\.dev/?$',                               # KUTTL project site (domain gone)
+  '^https://hacktoberfest-finder\.netlify\.com/',
+  '^https://raungar\.files\.wordpress\.com/2019/10/',     # images in a 2019 guest post's source blog
+  '^https://w\.soundcloud\.com/player/\?url=https%3A//api\.soundcloud\.com/tracks/774586579',  # private track removed
+  '^https://github\.com/meshery/meshery-nsm/issues/169',  # archived adapter repository
+  '^https://github\.com/servicemeshinterface/smi-spec/blob/master/SPEC\.md',  # SMI archived; spec file moved
+  '^https://github\.com/layer5io/layer5/blob/master/assets/',  # pre-Gatsby (Jekyll) site files cited by a 2020 post
+  # GitHub accounts deleted by their owners (member and author profiles of former contributors).
+  '^https://github\.com/(Code-Ebullient|legendarykamal|nupurthakur27|Shivam-AfA|Silvyre|sudo-NithishKarthik|UsmanDev09)/?$',
+  # Meshery docs pages removed with the adapters/features they described (2021-2023 release posts and programs).
+  '^https://docs\.meshery\.io/(service-meshes|extensibility/adapters/(cpx|nginx-sm)|functionality/service-mesh-interface|guides/(interpreting-performance-test-results|sample-apps|tutorials/kubernetes-pods)|project/contributing/contributing-cypress|extensions/merging-design)',
+]

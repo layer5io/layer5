@@ -1,7 +1,7 @@
 ---
-title: "Redirect to /projects/service-mesh-interface-conformance"
+title: "Redirect to /projects/service-mesh-interface-conformance/"
 url: "/smi/"
-target: "/projects/service-mesh-interface-conformance"
+target: "/projects/service-mesh-interface-conformance/"
 layout: "redirect"
 outputs:
   - HTML

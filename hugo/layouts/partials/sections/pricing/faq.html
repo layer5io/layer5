@@ -60,8 +60,8 @@
             </ul>
             {{- end }}
             {{- with $q.link }}
-            {{- $ext := not (hasPrefix . "/") }}
-            <div class="faqbutton"><a class="pricing-btn pricing-btn--primary" href="{{ if $ext }}{{ . }}{{ else }}{{ . | relURL }}{{ end }}"{{ if $ext }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $q.linktext }}</a></div>
+            {{- $href := partial "functions/href.html" . }}{{ $ext := strings.Contains $href "://" }}
+            <div class="faqbutton"><a class="pricing-btn pricing-btn--primary" href="{{ partial "functions/href.html" $href }}"{{ if $ext }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $q.linktext }}</a></div>
             {{- end }}
           </div>
         </details>
@@ -74,7 +74,7 @@
 
     <div class="askus_section">
       <h2>{{ .Params.faq.ask_title }}</h2>
-      <a class="pricing-btn pricing-btn--secondary" href="{{ .Params.faq.ask_url | relURL }}">{{ .Params.faq.ask_button }}</a>
+      <a class="pricing-btn pricing-btn--secondary" href="{{ .Params.faq.ask_url | partial "functions/rel.html" }}">{{ .Params.faq.ask_button }}</a>
     </div>
   </div>
 </section>

@@ -7,7 +7,7 @@
     <div class="docker-ext__cta-text">
       <h2><span>{{ .title_big }}</span> {{ .title_rest }}</h2>
       <h3 class="docker-ext__cta-sub">{{ .subtext }}</h3>
-      <a class="g-btn g-btn--primary" href="{{ .button.url | relURL }}">{{ .button.text }}</a>
+      <a class="g-btn g-btn--primary" href="{{ .button.url | partial "functions/rel.html" }}">{{ .button.text }}</a>
     </div>
   </div>
 </div>

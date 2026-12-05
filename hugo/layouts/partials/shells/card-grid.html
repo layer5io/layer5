@@ -16,7 +16,7 @@
     {{ with .Params.subtitle }}<p class="l5-page-header__subtitle">{{ . }}</p>{{ end }}
   </header>
   {{- end }}
-  {{ with .Content }}<div class="prose l5-grid-page__intro">{{ . }}</div>{{ end }}
+  {{ with .Content }}<div class="prose l5-grid-page__intro">{{ partial "content.html" . }}</div>{{ end }}
   {{ with partial "shells/hook.html" (merge $hook (dict "name" "filters")) }}{{ partial . $page }}{{ end }}
   {{- $pages := .Pages -}}
   {{- $by := $opts.sort_by | default "date" -}}

@@ -20,7 +20,7 @@ categories: ["Open Source"]
 
 {{< meet-the-maintainer >}}
 <div class="intro">
-  Continuing in our Meet the Maintainer series, we have{" "}
+  Continuing in our Meet the Maintainer series, we have 
   [Sangram Rath](/community/members/sangram-rath). Sangram is a
   maintainer of [Meshery CI](/cloud-native-management/meshery).
   In this interview, we get to know Sangram a little better and learn about his

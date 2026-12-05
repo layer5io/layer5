@@ -17,7 +17,7 @@ url: /learn/workshops/contributing-training-series-meshery-ui/
 <strong>Trainer:</strong> <a href="https://layer5.io/community/members/amit-amrutiya" target="_blank">Amit Amrutiya</a> <br />
 <strong>Technologies:</strong> React, Sistent, CASL
 
-This Contributor Training Series session offers a walkthrough on how to contribute to the Meshery UI. It introduces key architectural concepts like Providers and Extension Points and explores the major libraries used across the Meshery UI, including <a href="https://sistent.layer5.io" target="_blank">Sistent</a> and CASL.
+This Contributor Training Series session offers a walkthrough on how to contribute to the Meshery UI. It introduces key architectural concepts like Providers and Extension Points and explores the major libraries used across the Meshery UI, including <a href="https://layer5.io/projects/sistent/" target="_blank">Sistent</a> and CASL.
 
 Participants gain insights into Meshery's schema-driven approach to building consistent, dynamic, and maintainable user interfaces. The session wraps up by highlighting key contribution areas and resources to help you get started.
 

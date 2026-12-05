@@ -31,7 +31,7 @@
           </div>
         </div>
         {{- $ext := hasPrefix $plan.button.url "http" }}
-        <a class="price-button-link" href="{{ if $ext }}{{ $plan.button.url }}{{ else }}{{ $plan.button.url | relURL }}{{ end }}"{{ if $ext }} target="_blank" rel="noreferrer"{{ end }}>{{ $plan.button.text }}</a>
+        <a class="price-button-link" href="{{ if $ext }}{{ $plan.button.url }}{{ else }}{{ $plan.button.url | partial "functions/rel.html" }}{{ end }}"{{ if $ext }} target="_blank" rel="noreferrer"{{ end }}>{{ $plan.button.text }}</a>
         <p class="byline2">{{ $plan.byline2 }}</p>
         <div class="pricing-features">
           {{- $prevAddon := false -}}

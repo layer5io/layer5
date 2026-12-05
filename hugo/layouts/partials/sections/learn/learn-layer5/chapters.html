@@ -47,7 +47,7 @@
           <div class="l5-chapter__switcher">
             {{- range $switch }}
             <div class="l5-chapter__tech{{ if eq .section $section }} is-active{{ end }}">
-              <a href="{{ .url | relURL }}" title="{{ printf "%s%s" (upper (substr .section 0 1)) (substr .section 1) }}">{{ partial "image.html" (dict "src" .src "alt" .section) }}</a>
+              <a href="{{ .url | partial "functions/rel.html" }}" title="{{ printf "%s%s" (upper (substr .section 0 1)) (substr .section 1) }}">{{ partial "image.html" (dict "src" .src "alt" .section) }}</a>
             </div>
             {{- end }}
           </div>
@@ -59,7 +59,7 @@
       <div class="l5-chapter__data" data-island="lightbox">
         {{- if strings.Contains .Content "<img" }}{{ partial "island.html" (dict "page" . "name" "lightbox") }}{{ end }}
         <h1 class="l5-chapter__heading">{{ .Params.chapterTitle | default .Title }}</h1>
-        {{ .Content }}
+        {{ partial "content.html" . }}
       </div>
       {{- with $next }}
       <div class="l5-chapter-next">

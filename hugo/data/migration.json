@@ -25,6 +25,28 @@
     {"metric": "Dev server start", "gatsby": "45–90 s (lite)", "target": "< 800 ms", "measured": ""},
     {"metric": "Lighthouse (perf / SEO / a11y)", "gatsby": "not recorded", "target": "95 / 100 / 100", "measured": ""}
   ],
+  "lighthouse": {
+    "measured": "2026-12-05",
+    "method": "Lighthouse 13 via @lhci/cli 0.16.1, desktop preset, median of 3 runs. Gatsby: live https://layer5.io over the network; Hugo: local build served by lhci (hugo/lighthouserc.json). Budgets: performance >= 95, accessibility 100, best practices >= 95, SEO 100.",
+    "gatsby": {
+      "pages": {
+        "/": {"performance": 16, "accessibility": 92, "best-practices": 100, "seo": 100},
+        "/blog/ai/agentsmd-one-file-to-guide-them-all/": {"performance": 50, "accessibility": 92, "best-practices": 96, "seo": 92},
+        "/cloud-native-management/meshery/integrations/": {"performance": 21, "accessibility": 92, "best-practices": 100, "seo": 100},
+        "/projects/sistent/components/button/": {"performance": 45, "accessibility": 88, "best-practices": 96, "seo": 100},
+        "/pricing/": {"performance": 60, "accessibility": 85, "best-practices": 100, "seo": 92}
+      }
+    },
+    "hugo": {
+      "pages": {
+        "/": {"performance": 100, "accessibility": 97, "best-practices": 100, "seo": 92},
+        "/blog/ai/agentsmd-one-file-to-guide-them-all/": {"performance": 100, "accessibility": 95, "best-practices": 100, "seo": 85},
+        "/cloud-native-management/meshery/integrations/": {"performance": 96, "accessibility": 97, "best-practices": 100, "seo": 92},
+        "/projects/sistent/components/button/": {"performance": 67, "accessibility": 95, "best-practices": 100, "seo": 92},
+        "/pricing/": {"performance": 100, "accessibility": 94, "best-practices": 100, "seo": 92}
+      }
+    }
+  },
   "shortcodes": [
     {"name": "button", "jsx": "Button", "status": "done: style primary/secondary/default/ghost/outline/invert (partials/button.html)"},
     {"name": "blockquote", "jsx": "Blockquote", "status": "done"},

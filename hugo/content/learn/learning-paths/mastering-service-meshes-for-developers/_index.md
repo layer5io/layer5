@@ -9,6 +9,7 @@ slug: mastering-service-meshes-for-developers
 url: /learn/learning-paths/mastering-service-meshes-for-developers/
 learnpath: mastering-service-meshes-for-developers
 pageType: learnpath
+seo_title: "Mastering Service Meshes For Developers"  # courses-list.js getTitle(learnpath)
 ---
 
 <!-- This file is only used to render the courses list within a learning path.

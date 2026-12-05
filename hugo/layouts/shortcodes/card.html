@@ -3,6 +3,6 @@
 {{- $isHttp := or (hasPrefix $url "http://") (hasPrefix $url "https://") -}}
 {{- $ext := or $isHttp (hasPrefix $url "#") (hasPrefix $url "mailto:") -}}
 <div class="card"><div class="card__body">
-  <h3>{{ with $url }}<a href="{{ if $ext }}{{ $url }}{{ else }}{{ $url | strings.TrimPrefix "/" | relURL }}{{ end }}"{{ if $isHttp }} target="_blank" rel="noopener"{{ end }}>{{ $.Get "title" }}</a>{{ else }}{{ .Get "title" }}{{ end }}</h3>
-  <div class="muted">{{ .Inner | markdownify }}</div>
+  <h3>{{ with $url }}<a href="{{ if $ext }}{{ $url }}{{ else }}{{ $url | strings.TrimPrefix "/" | partial "functions/rel.html" }}{{ end }}"{{ if $isHttp }} target="_blank" rel="noopener"{{ end }}>{{ $.Get "title" }}</a>{{ else }}{{ .Get "title" }}{{ end }}</h3>
+  <div class="muted">{{ .Inner | markdownify | partial "content.html" }}</div>
 </div></div>

@@ -32,7 +32,7 @@
         <ul class="pa-menu" id="pa-menu" role="listbox" aria-labelledby="pa-label" tabindex="-1" hidden data-pa-menu>
           {{- range $addons }}
           <li class="pa-option" role="option" id="pa-opt-{{ .id }}" data-id="{{ .id }}" aria-selected="false">
-            {{ index $icons .icon | safeHTML }}
+            {{ index $icons .icon | partial "content.html" }}
             <span class="pa-option__text"><span class="pa-option__name">{{ .name }}</span><span class="pa-option__desc" data-pa-desc>{{ if eq .id "academy" }}{{ .description }}{{ end }}</span></span>
           </li>
           {{- end }}
@@ -50,7 +50,7 @@
             </div>
             <div class="feature-details__desc" id="pa-feature-{{ $s.id }}" hidden>
               <p>{{ $s.description }}</p>
-              <ul class="pa-chips">{{ range $s.features }}<li class="pa-chip">{{ $check | safeHTML }}<span>{{ . }}</span></li>{{ end }}</ul>
+              <ul class="pa-chips">{{ range $s.features }}<li class="pa-chip">{{ $check | partial "content.html" }}<span>{{ . }}</span></li>{{ end }}</ul>
             </div>
           </div>
         </div>
@@ -63,7 +63,7 @@
           <span class="pa-slider__tip" aria-hidden="true" data-pa-tip></span>
         </div>
         <ol class="pa-slider__marks" data-pa-marks></ol>
-        <p class="pa-slider__note" data-pa-note hidden>Looking for a plan larger than 2,500 learners? Great! <a href="{{ "company/contact" | relURL }}">Let us know</a>.</p>
+        <p class="pa-slider__note" data-pa-note hidden>Looking for a plan larger than 2,500 learners? Great! <a href="{{ "company/contact" | partial "functions/rel.html" }}">Let us know</a>.</p>
       </div>
     </div>
   </div>

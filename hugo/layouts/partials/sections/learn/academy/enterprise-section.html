@@ -24,10 +24,10 @@
     </div>
     <div class="ac-audience__text">
       <h2>{{ .heading }}</h2>
-      <p>{{ .text | safeHTML }}</p>
+      <p>{{ .text | partial "content.html" }}</p>
       <ul class="ac-audience__features">
         {{- range .features }}
-        <li>{{ . | safeHTML }}</li>
+        <li>{{ . | partial "content.html" }}</li>
         {{- end }}
       </ul>
       <div class="ac-audience__buttons">

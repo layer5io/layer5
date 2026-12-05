@@ -10,9 +10,9 @@
 {{- $components = sort $components "Params.sistent.name" -}}
 <nav class="sistent-toc" aria-label="Sistent" data-island="sistent-toc" data-pagefind-ignore>
   <div class="sistent-toc__head">
-    <a href="{{ $nav.home | relURL }}">
+    <a href="{{ $nav.home | partial "functions/rel.html" }}">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-      <h4>Table of Contents</h4>
+      <p class="sistent-toc__title">Table of Contents</p>{{/* live: <h4>; a <p> keeps the heading order valid (h1 → h2) */}}
     </a>
     <button type="button" class="sistent-toc__toggle" aria-expanded="false" aria-controls="sistent-toc-list" aria-label="Show table of contents">
       <svg class="sistent-chev" aria-hidden="true" viewBox="0 0 512 512"><path d="M294.1 256L167 129c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.3 34 0L345 239c9.1 9.1 9.3 23.7.7 33.1L201.1 417c-4.7 4.7-10.9 7-17 7s-12.3-2.3-17-7c-9.4-9.4-9.4-24.6 0-33.9l127-127.1z"/></svg>
@@ -33,8 +33,8 @@
             {{- end }}
             {{- else }}
             {{- range .items }}
-            {{- $url := .url | relURL }}
-            <li><a href="{{ $url }}"{{ if hasPrefix $path $url }} class="active"{{ if eq $url $path }} aria-current="page"{{ end }}{{ end }}>{{ .name }}</a></li>
+            {{- $url := .url | partial "functions/rel.html" }}
+            <li><a href="{{ partial "functions/href.html" $url }}"{{ if hasPrefix $path $url }} class="active"{{ if eq $url $path }} aria-current="page"{{ end }}{{ end }}>{{ .name }}</a></li>
             {{- end }}
             {{- end }}
           </ul>

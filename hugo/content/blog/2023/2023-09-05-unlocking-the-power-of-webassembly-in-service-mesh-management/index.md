@@ -104,5 +104,5 @@ This collaboration between Layer5 and Intel marks a significant milestone in ser
 
 Stay tuned for more exciting updates in the world of service mesh management with Meshery. We can't wait to see the incredible innovations these features will inspire in your projects. Don't forget to explore these new capabilities and let us know your thoughts!
 
-- [Get Started with Meshery](https://meshery.io/get-started)
+- [Get Started with Meshery](https://docs.meshery.io/installation)
 - [Try Meshery in the Cloud Native Playground](https://play.meshery.io)

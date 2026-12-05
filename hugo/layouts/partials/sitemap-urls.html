@@ -1,0 +1,36 @@
+{{- /*
+  sitemap-urls.html: the URLs of /sitemap-0.xml, sorted. gatsby-plugin-sitemap (gatsby-config.js) lists every page
+  Gatsby builds; Hugo's equivalent is every page with an HTML output, minus:
+    - pages with `sitemap: {disable: true}` (feeds, redirect stubs, the migration dashboard) or a robots noindex,
+    - drafts, and tag/category pages no blog post uses (Gatsby doesn't build them; Hugo has `build.render: never`).
+  Alias stubs aren't pages, so they're never listed. Pages with `build.list: never` are in no page collection, so the
+  folders that hold such real pages are read directly ($unlisted). The events list pagers (/community/events/2/, …)
+  are pages on live too: one URL per pager, as layouts/events/list.html paginates.
+  Usage: {{ range partial "sitemap-urls.html" . }}…{{ end }} (context: any page).
+*/ -}}
+{{- $unlisted := slice "programs/latest" "members/executive-bios" -}}
+{{- $pages := site.Pages -}}
+{{- range $unlisted -}}
+  {{- $dir := . -}}
+  {{- range os.ReadDir (path.Join "content" $dir) -}}
+    {{- if and (not .IsDir) (strings.HasSuffix .Name ".md") -}}
+      {{- with site.GetPage (path.Join "/" $dir (strings.TrimSuffix ".md" .Name)) }}{{ $pages = $pages | append . }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $urls := slice -}}
+{{- range $pages -}}
+  {{- $robots := lower (string (.Params.robots | default "")) -}}
+  {{- /* Gatsby builds tag and category pages from blog posts only; other terms don't render here either. */ -}}
+  {{- $term := or (ne .Kind "term") (where .Pages "Section" "blog") -}}
+  {{- if and $term (not .Sitemap.Disable) (not .Draft) (.OutputFormats.Get "html") (not (strings.Contains $robots "noindex")) -}}
+    {{- $urls = $urls | append .Permalink -}}
+    {{- if and (eq .Kind "section") (eq .Type "events") -}}
+      {{- $per := 9 }}{{/* hugo.yaml pagination.pagerSize (templates cannot read it) */ -}}
+      {{- $n := math.Ceil (div (float (len .RegularPages)) $per) -}}
+      {{- $list := .Permalink -}}
+      {{- if gt $n 1 }}{{ range seq 2 (int $n) }}{{ $urls = $urls | append (printf "%s%d/" $list .) }}{{ end }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort ($urls | uniq)) -}}

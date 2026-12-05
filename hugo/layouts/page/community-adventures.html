@@ -10,7 +10,7 @@
     {{- range $d.volumes }}
     {{- $body := partial "sections/community/adventure-card.html" . }}
     {{- if .url }}
-    <a class="hb-card" href="{{ .url | relURL }}" target="_blank" rel="noreferrer">{{ $body }}</a>
+    <a class="hb-card" href="{{ .url | partial "functions/rel.html" }}" target="_blank" rel="noreferrer">{{ $body }}</a>
     {{- else }}
     <div class="hb-card hb-card--static">{{ $body }}</div>
     {{- end }}

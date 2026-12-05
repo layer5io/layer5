@@ -8,7 +8,7 @@
 {{- $comps := where (where site.Pages "Params.sistent.group" "components") "Params.sistent.tab" "overview" -}}
 {{- $comps = sort $comps "Params.sistent.name" -}}
 <div class="sp-components">
-  <div class="sp-components__intro">{{ .Content }}</div>
+  <div class="sp-components__intro">{{ partial "content.html" . }}</div>
   <div class="sp-components__main" data-sp-filter>
     <div class="sp-search">
       <div class="sp-search__box">

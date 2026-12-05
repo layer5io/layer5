@@ -94,7 +94,7 @@ test('one Pagefind config, used by make index and both CI workflows from hugo/',
 test('the search dialog loads its island and the index lazily and follows the base path', () => {
   const dlg = read('layouts/partials/search-dialog.html');
   assert.match(dlg, /data-src="\{\{ \$js\.RelPermalink \}\}"/);
-  assert.match(dlg, /data-bundle="\{\{ "pagefind\/" \| relURL \}\}"/);
+  assert.match(dlg, /data-bundle="\{\{ "pagefind\/" \| partial "functions\/rel\.html" \}\}"/);
   assert.match(dlg, /role="status" aria-live="polite"/);
   assert.doesNotMatch(dlg, /partial "island\.html"/, 'declaring the island would load it on page load');
   const main = read('assets/js/main.js');

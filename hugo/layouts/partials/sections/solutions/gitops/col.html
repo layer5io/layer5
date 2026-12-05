@@ -6,5 +6,5 @@
   {{ partial "image.html" (dict "src" "solutions/gitops/conelight.svg" "decorative" true "class" "sgs__cone") }}
   {{- end }}
   {{- with .shot }}{{ partial "image.html" . }}{{ end }}
-  {{- with .heading }}<h2 class="sgs__h">{{ . | safeHTML }}</h2>{{ end }}
+  {{- with .heading }}<h2 class="sgs__h">{{ . | partial "content.html" }}</h2>{{ end }}
 </div>

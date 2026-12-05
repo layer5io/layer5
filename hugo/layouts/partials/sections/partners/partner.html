@@ -6,7 +6,7 @@
       <div class="img1">
         {{- $logo := dict "page" .page "partner" $x -}}
         {{- with $x.url }}
-        <a href="{{ . | relURL }}" target="_blank" rel="noopener noreferrer">{{ partial "sections/partners/logo.html" $logo }}</a>
+        <a href="{{ . | partial "functions/rel.html" }}" target="_blank" rel="noopener noreferrer">{{ partial "sections/partners/logo.html" $logo }}</a>
         {{- else }}
         <span class="img1__link">{{ partial "sections/partners/logo.html" $logo }}</span>
         {{- end }}

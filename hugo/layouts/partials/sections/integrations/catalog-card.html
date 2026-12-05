@@ -9,7 +9,7 @@
   <span class="ig-cat__type" data-f="type">{{ $d.type }}</span>
   <span class="ig-cat__body">
     <span class="ig-cat__name" data-f="name">{{ $d.name }}</span>
-    <span class="ig-cat__logo"><img src="{{ .logo }}" alt="" width="120" height="118" loading="lazy" decoding="async"></span>
+    <span class="ig-cat__logo"><img src="{{ partial "functions/href.html" .logo }}" alt="" width="120" height="118" loading="lazy" decoding="async"></span>
   </span>
   <span class="ig-cat__stats">
     {{- range $stats }}

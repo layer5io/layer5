@@ -14,7 +14,7 @@
     </div>
     <div class="osp__signup">
       <div class="osp__body">
-        {{ .Content }}
+        {{ partial "content.html" . }}
       </div>
       <div class="osp__form">
         {{- with .Params.form }}

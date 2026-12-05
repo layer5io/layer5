@@ -1,0 +1,13 @@
+# Phase 5 visual regression: section-owner approvals for pages over the diff threshold (scripts/visual-diff.mjs).
+# Before cutover, every page in scripts/visual-diff.urls is either under the threshold or approved here.
+# The report shows "approved by" for each page and variant.
+#
+# Format (a small YAML subset: a URL path, then indented `key: value` lines; lists in [brackets]):
+#
+#   /pricing/:
+#     approved_by: "Jane Doe (@jdoe), owner of Pricing"
+#     date: 2026-12-05
+#     variants: [375-dark, 1280-dark]   # optional; every width-theme variant when absent
+#     note: "Why the difference is acceptable"
+#
+# No page is approved yet.

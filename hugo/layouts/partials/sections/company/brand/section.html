@@ -7,9 +7,9 @@
     {{- $head := printf `<div class="%s"><h2 class="%s">%s</h2></div><div class="%s download-button">%s</div><div class="b-col"><p>%s</p></div>` $colsTitle $titleClass ($s.title | htmlEscape) $colsTitle (partial "sections/company/brand/button.html" $s.download) ($s.intro | htmlEscape) -}}
     {{- with $s.kicker }}
     <div class="b-row b-row--wrap brand-section"><div class="b-col b-col-xs-12 b-col-sm-6"><h2 class="layerH3 brand-title">{{ . }}</h2></div></div>
-    <div class="b-row b-row--wrap brand-kicker-row">{{ replace $head `<h2 class="layerH3 brand-title">` `<h3 class="layerH3 brand-subtitle">` | replaceRE `</h2>` `</h3>` | safeHTML }}</div>
+    <div class="b-row b-row--wrap brand-kicker-row">{{ replace $head `<h2 class="layerH3 brand-title">` `<h3 class="layerH3 brand-subtitle">` | replaceRE `</h2>` `</h3>` | partial "content.html" }}</div>
     {{- else }}
-    <div class="b-row b-row--wrap brand-section{{ with $s.section_class }} {{ . }}{{ end }}">{{ $head | safeHTML }}</div>
+    <div class="b-row b-row--wrap brand-section{{ with $s.section_class }} {{ . }}{{ end }}">{{ $head | partial "content.html" }}</div>
     {{- end }}
     {{- range $s.blocks }}
       {{- if eq .type "logos" }}{{ partial "sections/company/brand/logos.html" (dict "page" $page "block" .) }}

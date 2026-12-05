@@ -27,7 +27,7 @@
             </div>
             <div class="mshr-hmw__text">
               <h3>{{ .title }}</h3>
-              {{ .description | safeHTML }}
+              {{ .description | partial "content.html" }}
             </div>
           </div>
         </li>

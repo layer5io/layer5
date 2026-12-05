@@ -1,7 +1,7 @@
 ---
-title: "Redirect to /blog/tag/open-source"
+title: "Redirect to /blog/tag/open-source/"
 url: "/blog/tag/meshery-open-source/"
-target: "/blog/tag/open-source"
+target: "/blog/tag/open-source/"
 layout: "redirect"
 outputs:
   - HTML

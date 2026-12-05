@@ -18,7 +18,7 @@
 {{- define "partials/inline/mshr-fc-link.html" -}}
   {{- with .link -}}
   {{- $ext := not (hasPrefix . "/") -}}
-  <a class="learn-more-link" href="{{ . }}"{{ if $ext }} target="_blank" rel="noopener noreferrer"{{ end }}>Explore {{ partial "sections/meshery/icon.html" (dict "name" "arrow-forward") }}</a>
+  <a class="learn-more-link" href="{{ partial "functions/href.html" . }}"{{ if $ext }} target="_blank" rel="noopener noreferrer"{{ end }}>Explore {{ partial "sections/meshery/icon.html" (dict "name" "arrow-forward") }}</a>
   {{- end -}}
 {{- end -}}
 <div class="mshr-fc" data-island="features-carousel">

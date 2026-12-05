@@ -10,7 +10,7 @@
         {{ partial "sections/news/icon.html" "mail" }}
         <p>press@layer5.io</p>
       </a>
-      <a class="rn-press__card" href="{{ "company/brand" | relURL }}">
+      <a class="rn-press__card" href="{{ "company/brand" | partial "functions/rel.html" }}">
         <h5>Brand Kit</h5>
         <p>Get our brand, logo assets and more.</p>
         {{ partial "image.html" (dict "src" "layer5/5 icon/svg/light/5-light-no-trim.svg" "alt" "Five Logo" "class" "rn-press__five") }}<br>

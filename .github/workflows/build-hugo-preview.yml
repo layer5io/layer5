@@ -63,6 +63,13 @@ jobs:
           hugo --minify --gc --baseURL "https://${{ env.PREVIEW_HOST }}/hugo-preview/pr-${{ github.event.pull_request.number }}/" --environment preview
           npx --no-install pagefind --site public   # hugo/pagefind.yml, the lockfile's pagefind
 
+      # Every internal link must stay inside /hugo-preview/pr-N/; a root path or https://layer5.io/… link would send
+      # reviewers to the live site instead of the preview.
+      - name: Links stay in the preview
+        if: github.event.action != 'closed'
+        working-directory: hugo
+        run: node scripts/check-base-path.mjs --public public --base "/hugo-preview/pr-${{ github.event.pull_request.number }}/"
+
       - name: Save PR Metadata
         run: |
           mkdir -p pr-meta hugo/public

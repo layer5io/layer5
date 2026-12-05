@@ -1,13 +1,5 @@
-{{- /* /events/feed.xml — gatsby-plugin-feed FEED 5 (gatsby-config.js): the 20 newest published events by date, with
-     title, description, link, guid, pubDate, thumbnail enclosure and a 140-character excerpt as content:encoded. */ -}}
-{{- $events := (where site.RegularPages "Section" "events").ByDate.Reverse -}}
-{{- printf "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" | safeHTML -}}
-<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel>{{ printf "<title><![CDATA[%s]]></title>" .Title | safeHTML }}<description>{{ printf "<![CDATA[%s]]>" .Description | safeHTML }}</description><link>{{ strings.TrimSuffix "/" site.BaseURL }}</link><generator>Hugo</generator><lastBuildDate>{{ now.UTC.Format "Mon, 02 Jan 2006 15:04:05 GMT" }}</lastBuildDate>
-{{- range first 20 $events -}}
-{{- $link := strings.TrimSuffix "/" .Permalink -}}
-<item>{{ printf "<title><![CDATA[%s]]></title>" .Title | safeHTML }}{{ with .Params.description }}<description>{{ printf "<![CDATA[%s]]>" . | safeHTML }}</description>{{ end }}<link>{{ $link }}</link><guid isPermaLink="false">{{ $link }}</guid><pubDate>{{ .Date.UTC.Format "Mon, 02 Jan 2006 15:04:05 GMT" }}</pubDate>
-{{- $img := "" }}{{ with .Params.thumbnail }}{{ $img = . }}{{ end -}}
-{{- with and $img (.Resources.GetMatch (strings.TrimPrefix "./" $img)) }}<enclosure url="{{ .Permalink }}" length="0" type="{{ .MediaType.Type }}"/>{{ end -}}
-<content:encoded>{{ .Plain | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 140 "…" }}</content:encoded></item>
-{{- end -}}
+{{- /* /events/feed.xml (content/events/feed.md): gatsby-plugin-feed "FEED 5: Events" (gatsby-config.js), the 20 newest
+     events by date. Items: partials/rss/item.html. */ -}}
+{{- partial "rss/channel-open.html" (dict "title" "Layer5 Events" "self" "/events/feed.xml") -}}
+{{- range first 20 (where site.RegularPages "Section" "events").ByDate.Reverse }}{{ partial "rss/item.html" (dict "page" . "meshery" false) }}{{ end -}}
 </channel></rss>

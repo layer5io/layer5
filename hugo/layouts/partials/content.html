@@ -1,0 +1,17 @@
+{{- /*
+  {{ partial "content.html" . }} (a page) or {{ partial "content.html" $html }} (rendered HTML): the page body with its
+  internal URLs on the current host. Markdown links go through render-link.html; raw HTML in content does not, so here
+  href/src values that are same-site absolute (https://layer5.io/…) become root paths, and under a baseURL sub-path
+  (PR previews) root paths get that sub-path. URLs that already carry it (relURL output of shortcodes) are left alone.
+*/ -}}
+{{- $html := "" -}}
+{{- if strings.Contains (printf "%T" .) "page" }}{{ $html = string .Content }}{{ else }}{{ $html = string . }}{{ end -}}
+{{- $html = replaceRE `(href|src)\s*=\s*"https?://(?:www\.)?layer5\.io/?"` `$1="/"` $html -}}
+{{- $html = replaceRE `(href|src)\s*=\s*"https?://(?:www\.)?layer5\.io(/[^"]*)"` `$1="$2"` $html -}}
+{{- $base := site.Home.RelPermalink -}}
+{{- if ne $base "/" -}}
+  {{- $html = replace $html (printf `="%s` $base) `="@@L5BASE@@` -}}
+  {{- $html = replaceRE `(href|src)\s*=\s*"/([^/"][^"]*)?"` (printf `$1="%s$2"` $base) $html -}}
+  {{- $html = replace $html `="@@L5BASE@@` (printf `="%s` $base) -}}
+{{- end -}}
+{{- $html | safeHTML -}}

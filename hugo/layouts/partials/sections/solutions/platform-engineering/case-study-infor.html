@@ -2,7 +2,7 @@
        Same markup as partials/sections/home/case-study-banner.html (HPE preset), so it reuses the case-study-banner styles in
        home-base.css. */ -}}
 {{- $title := "Discover how Infor accelerates Platform Engineering with Meshery & Kanvas" -}}
-<a class="case-study-banner" href="{{ "resources/case-study/infors-adoption-of-meshery-and-kanvas" | relURL }}" aria-label="{{ $title }}">
+<a class="case-study-banner" href="{{ "resources/case-study/infors-adoption-of-meshery-and-kanvas" | partial "functions/rel.html" }}" aria-label="{{ $title }}">
   <div class="case-study-banner__small">
     <div class="case-study-banner__small-desc"><h2>{{ $title }}</h2></div>
     <div class="case-study-banner__graphic">{{ partial "image.html" (dict "src" "solutions/platform-engineering/case-study/infor-meshery.svg" "alt" "Infor Meshery Case Study") }}</div>

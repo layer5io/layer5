@@ -9,7 +9,7 @@
  *   node scripts/verify-urls.mjs --inventory .bench/url-inventory.json --public public --allow scripts/verify-urls.allow
  *
  * The older sitemap-to-sitemap mode still works:
- *   hugo --minify && node scripts/verify-urls.mjs --old .bench/gatsby-sitemap.xml --new public/sitemap.xml --public public
+ *   hugo --minify && node scripts/verify-urls.mjs --old .bench/gatsby-sitemap.xml --new public/sitemap-0.xml --public public
  *
  * Exit code 1 when a URL is unaccounted for, so it can gate CI. With --allow, missing URLs in the
  * listed collections are reported but don't fail.
@@ -105,10 +105,12 @@ function main() {
   const a = process.argv.slice(2); const get = (f) => { const i = a.indexOf(f); return i < 0 ? undefined : a[i + 1]; };
   let oldPath = get('--old');
   const invPath = get('--inventory'), publicDir = get('--public');
-  // Hugo writes a sitemap into public/. The Hugo URL and "new in Hugo" counts come from it.
-  const builtSitemap = publicDir && path.join(publicDir, 'sitemap.xml');
-  const newPath = get('--new') || (builtSitemap && fs.existsSync(builtSitemap) ? builtSitemap : undefined);
-  const hasSitemap = Boolean(newPath && fs.existsSync(newPath));
+  // Hugo writes a sitemap into public/ (sitemap-0.xml, the Gatsby name). The Hugo URL and "new in Hugo" counts come from it.
+  // public/sitemap.xml is now the /sitemap.xml/ redirect folder, so a --new that isn't a file falls back to sitemap-0.xml.
+  const isFile = (f) => Boolean(f) && fs.statSync(f, { throwIfNoEntry: false })?.isFile();
+  const builtSitemap = publicDir && ['sitemap-0.xml', 'sitemap.xml'].map((f) => path.join(publicDir, f)).find(isFile);
+  const newPath = isFile(get('--new')) ? get('--new') : builtSitemap;
+  const hasSitemap = isFile(newPath);
   if (!oldPath && !invPath && fs.existsSync('.bench/gatsby-sitemap.xml')) {
     console.warn('Warning: --old not specified. Falling back to cached benchmark sitemap (.bench/gatsby-sitemap.xml).');
     oldPath = '.bench/gatsby-sitemap.xml';
@@ -138,7 +140,7 @@ function main() {
   // Without a sitemap there is nothing to count, so print n/a rather than a misleading 0.
   const [hugoUrls, newInHugo] = hasSitemap ? [r.newCount, r.added.length] : ['n/a', 'n/a'];
   console.log(`\nGatsby URLs: ${r.oldCount}  Hugo URLs: ${hugoUrls}  same-or-redirected: ${r.present.length + r.redirected.length}  MISSING: ${r.missing.length}  new in Hugo: ${newInHugo}`);
-  if (!hasSitemap) console.log('(No Hugo sitemap.xml found, so Hugo URLs and new in Hugo are not counted.)');
+  if (!hasSitemap) console.log('(No Hugo sitemap-0.xml found, so Hugo URLs and new in Hugo are not counted.)');
   if (get('--report')) {
     fs.mkdirSync(path.dirname(get('--report')), { recursive: true });
     fs.writeFileSync(get('--report'), JSON.stringify({ collections: rows, missing: r.missing, redirected: r.redirected, added: r.added }, null, 2) + '\n');

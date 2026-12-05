@@ -36,12 +36,17 @@
       m.dataset.hover = String(open && byHover);
     };
     const closeAll = (except) => menus.forEach((m) => m !== except && setOpen(m, false));
+    let touch = false; /* last pointer was a finger or pen: the first tap on a top link opens its panel */
+    document.addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; }, true);
     menus.forEach((m) => {
       const btn = $('[data-menu-toggle]', m), panel = $('[data-menu-panel]', m);
       if (!btn || !panel) return;
       btn.hidden = false; /* JS is running, so the disclosure control is usable */
       const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
       let timer;
+      m.firstElementChild.addEventListener('click', (e) => {
+        if (touch && desktop.matches && !isOpen()) { e.preventDefault(); closeAll(m); setOpen(m, true); }
+      });
       btn.addEventListener('click', () => {
         if (m.dataset.hover === 'true') { m.dataset.hover = 'false'; return; } /* opened by hover: a click pins it open */
         closeAll(m); setOpen(m, !isOpen());
@@ -60,7 +65,7 @@
       });
       m.addEventListener('keydown', (e) => {
         if (!desktop.matches) return;
-        const links = $$('a', panel);
+        const links = $$('a:not([tabindex="-1"])', panel);
         if (e.key === 'ArrowDown' && document.activeElement === btn) {
           e.preventDefault(); closeAll(m); setOpen(m, true); links[0]?.focus();
         } else if (e.key === 'ArrowUp' && document.activeElement === btn) {

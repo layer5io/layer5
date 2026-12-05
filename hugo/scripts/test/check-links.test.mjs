@@ -20,6 +20,11 @@ test('internalRefs: absolute layer5.io links are internal, other hosts are not',
   assert.deepEqual(internalRefs(html), ['/learn/academy/', '/', '/pricing/']);
 });
 
+test('internalRefs: every srcset / imagesrcset candidate is checked, external candidates are not', () => {
+  const html = '<img src="/i/a.webp" srcset="/i/a_480.webp 480w, /i/a_800.webp 800w, https://cdn.x/y.webp 2x"><source srcset=/i/b.webp><link rel=preload imagesrcset="https://layer5.io/i/c.webp 1x">';
+  assert.deepEqual(internalRefs(html), ['/i/a.webp', '/i/a_480.webp', '/i/a_800.webp', '/i/b.webp', '/i/c.webp']);
+});
+
 test('internalRefs: HTML-escaped ampersands in attribute values are decoded', () => {
   const html = '<img src="/i/aws-a-&amp;-b/x-&amp;-y.svg">';
   assert.deepEqual(internalRefs(html), ['/i/aws-a-&-b/x-&-y.svg']);

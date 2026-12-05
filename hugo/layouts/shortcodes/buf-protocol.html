@@ -1,4 +1,4 @@
 <div class="buf-protocol">
-  {{ .Inner | markdownify }}
+  {{ .Inner | markdownify | partial "content.html" }}
 </div>
 

@@ -3,9 +3,9 @@
        hero per visit: an inline script picks it from sessionStorage before the heroes render (no flash) and advances
        it for the next page view, like Gatsby's html.js + Banner/index.js. Without JS the Kanvas hero (banner.html) shows.
        Styles: assets/css/sections/home-banners.css (front matter styles: in content/_index.md). Context: the page. */ -}}
-{{- $join := printf `<a class="g-btn g-btn--primary home-rb__btn home-rb__btn--one" href="%s">%sJoin in</a>` ("community" | relURL) (partial "sections/home/icon.html" "map-marked") -}}
-{{- $meshery := printf `<a class="g-btn g-btn--primary home-rb__btn home-rb__btn--two" href="%s">%sSee Meshery</a>` ("cloud-native-management/meshery" | relURL) (partial "sections/home/icon.html" "download-cloud") -}}
-{{- $projects := printf `<a class="g-btn g-btn--primary home-rb__btn home-rb__btn--two" href="%s">%sSee our Projects</a>` ("projects" | relURL) (partial "sections/home/icon.html" "download-cloud") -}}
+{{- $join := printf `<a class="g-btn g-btn--primary home-rb__btn home-rb__btn--one" href="%s">%sJoin in</a>` ("community" | partial "functions/rel.html") (partial "sections/home/icon.html" "map-marked") -}}
+{{- $meshery := printf `<a class="g-btn g-btn--primary home-rb__btn home-rb__btn--two" href="%s">%sSee Meshery</a>` ("cloud-native-management/meshery" | partial "functions/rel.html") (partial "sections/home/icon.html" "download-cloud") -}}
+{{- $projects := printf `<a class="g-btn g-btn--primary home-rb__btn home-rb__btn--two" href="%s">%sSee our Projects</a>` ("projects" | partial "functions/rel.html") (partial "sections/home/icon.html" "download-cloud") -}}
 <section class="home-rb home-rb--2">
   <div class="g-container">
     {{- with resources.Get "images/home/banner/banner1-background.svg" }}
@@ -18,7 +18,7 @@
           <h2>of <span>developer</span>-defined infrastructure</h2>
         </div>
         <p>an open source-first community of cloud native engineers</p>
-        <span class="home-rb__buttons">{{ partial "sections/home/vintage.html" (dict "content" (print $join $meshery | safeHTML)) }}</span>
+        <span class="home-rb__buttons">{{ partial "sections/home/vintage.html" (dict "content" (print $join $meshery | partial "content.html")) }}</span>
       </div>
     </div>
   </div>
@@ -37,7 +37,7 @@
           <h1>expect <span>more</span> from your infrastructure</h1>
         </div>
         <p>{{ $b.lead }}</p>
-        {{ partial "sections/home/vintage.html" (dict "content" (print $join $b.two | safeHTML)) }}
+        {{ partial "sections/home/vintage.html" (dict "content" (print $join $b.two | partial "content.html")) }}
       </div>
     </div>
   </div>

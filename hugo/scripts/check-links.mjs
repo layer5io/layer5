@@ -5,7 +5,7 @@
  *   node scripts/check-links.mjs --public public [--inventory .bench/url-inventory.json] [--allow scripts/verify-urls.allow]
  *        [--known scripts/check-links.known] [--lycheeignore ../.lycheeignore]
  *
- * Every root-relative or https://layer5.io/ href/src in public/**.html must resolve to a built file, page or alias stub. A link to a URL the
+ * Every root-relative or https://layer5.io/ href/src/srcset candidate in public/**.html must resolve to a built file, page or alias stub. A link to a URL the
  * live site serves but Hugo doesn't build yet is "pending", not broken: it is in the URL inventory and its collection
  * (collectionOf in verify-urls.mjs) is on the verify-urls allow-list. The ported header and footer link to live pages
  * long before Phase 3 builds them. Anything else is broken and exits 1. Without --inventory, the allow-list alone
@@ -26,9 +26,17 @@ import { norm, served, collectionOf, readAllowList } from './verify-urls.mjs';
  * Internal link targets in an HTML string: root-relative paths and absolute https://layer5.io/ links (the ported
  * header and footer use those; after cutover they point at this build). Protocol-relative `//host` links are external.
  */
-export const internalRefs = (html) =>
-  [...html.matchAll(/\s(?:href|src)\s*=\s*["']?(?:https?:\/\/(?:www\.)?layer5\.io(\/[^"'#?\s>]*)?(?=[/"'#?\s>]|$)|(\/(?!\/)[^"'#?\s>]*))/g)]
-    .map((m) => norm((m[1] ?? m[2] ?? '/').replace(/&amp;/g, '&'))); // attribute values are HTML-escaped (e.g. file names with &)
+const INTERNAL = /^(?:https?:\/\/(?:www\.)?layer5\.io(\/[^#?\s]*)?(?=[/#?\s]|$)|(\/(?!\/)[^#?\s]*))/;
+const refOf = (raw) => {
+  const m = INTERNAL.exec(raw.replace(/&amp;/g, '&')); // attribute values are HTML-escaped (e.g. file names with &)
+  return m ? norm(m[1] ?? m[2] ?? '/') : null;
+};
+export const internalRefs = (html) => [
+  ...[...html.matchAll(/\s(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)].map((m) => refOf(m[1] ?? m[2] ?? m[3])),
+  // srcset / imagesrcset: comma-separated candidates "url [descriptor]"
+  ...[...html.matchAll(/\s(?:srcset|imagesrcset)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)]
+    .flatMap((m) => (m[1] ?? m[2] ?? m[3]).split(/,\s+|,(?=\/)/).map((c) => refOf(c.trim().split(/\s+/)[0] || ''))),
+].filter(Boolean);
 
 /**
  * pages: iterable of [page path, html]; has(url): truthy when the build serves url; allow: Set of collection names;

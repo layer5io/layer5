@@ -10,7 +10,7 @@
         <div class="ab-col ab-col--half">
           <div class="about-text text-one">
             <h1>{{ $i.heading }}</h1>
-            <p>{{ $i.lead | safeHTML }}</p>
+            <p>{{ $i.lead | partial "content.html" }}</p>
             <div class="head-images-mobile">
               {{ partial "image.html" (dict "page" $p "src" $i.icon "decorative" true "class" "five-icon") }}
             </div>

@@ -18,7 +18,7 @@
     {{- $logo := partial "image.html" (dict "src" $e.image "alt" $e.name "class" "pr-partners__img") }}
     {{- $hide := cond (lt $i 2) (` aria-hidden="true" data-carousel-clone` | safeHTMLAttr) ("" | safeHTMLAttr) }}
     {{- if $e.url }}
-    <a class="pr-partners__card" href="{{ $e.url | relURL }}"{{ $hide }}{{ if lt $i 2 }} tabindex="-1"{{ end }}><div class="pr-partners__inner">{{ $logo }}</div></a>
+    <a class="pr-partners__card" href="{{ $e.url | partial "functions/rel.html" }}"{{ $hide }}{{ if lt $i 2 }} tabindex="-1"{{ end }}><div class="pr-partners__inner">{{ $logo }}</div></a>
     {{- else }}
     <div class="pr-partners__card"{{ $hide }}><div class="pr-partners__inner">{{ $logo }}</div></div>
     {{- end }}

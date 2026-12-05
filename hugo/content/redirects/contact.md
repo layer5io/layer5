@@ -1,7 +1,7 @@
 ---
-title: "Redirect to /company/contact"
+title: "Redirect to /company/contact/"
 url: "/contact/"
-target: "/company/contact"
+target: "/company/contact/"
 layout: "redirect"
 outputs:
   - HTML

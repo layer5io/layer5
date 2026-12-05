@@ -1,7 +1,7 @@
 ---
-title: "Redirect to /learn/kanvas-labs"
+title: "Redirect to /learn/kanvas-labs/"
 url: "/labs/"
-target: "/learn/kanvas-labs"
+target: "/learn/kanvas-labs/"
 layout: "redirect"
 outputs:
   - HTML

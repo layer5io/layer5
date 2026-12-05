@@ -15,7 +15,7 @@
           <p class="spe-header__desc">Deliver reliable self-service toolchains and workflows for all dev teams, at scale, with observability, security, and automation.</p>
           <div class="spe-header__buttons">
             <a class="g-btn g-btn--primary" href="https://kanvas.new" target="_blank" rel="noreferrer">Try Kanvas</a>
-            <span class="spe-header__doc"><a href="{{ "cloud-native-management/kanvas" | relURL }}">See Documentation</a>{{ (resources.Get "images/solutions/platform-engineering/icons/arrow-right.svg").Content | safeHTML }}</span>
+            <span class="spe-header__doc"><a href="{{ "cloud-native-management/kanvas" | partial "functions/rel.html" }}">See Documentation</a>{{ (resources.Get "images/solutions/platform-engineering/icons/arrow-right.svg").Content | partial "content.html" }}</span>
           </div>
         </div>
         <div class="g-col g-col--md-6 spe-header__image" data-island="lightbox">
@@ -36,7 +36,7 @@
     <div class="spe-banner">
       <div class="spe-banner__content">
         <span class="spe-banner__text">Discover best practices and reusable templates for Kubernetes and cloud-native infrastructure.</span>
-        <a class="g-btn g-btn--primary" href="{{ "cloud-native-management/catalog" | relURL }}">{{ (resources.Get "images/solutions/platform-engineering/icons/arrow-up-right.svg").Content | safeHTML }}Cloud native catalog</a>
+        <a class="g-btn g-btn--primary" href="{{ "cloud-native-management/catalog" | partial "functions/rel.html" }}">{{ (resources.Get "images/solutions/platform-engineering/icons/arrow-up-right.svg").Content | partial "content.html" }}Cloud native catalog</a>
       </div>
     </div>
     <h2 class="spe-benefits-title">Benefits of Platform Engineering</h2>

@@ -23,6 +23,6 @@
     <a class="l5-design-embed__fallback" href="https://cloud.layer5.io/catalog/content/design/{{ $uuid }}" target="_blank" rel="noopener noreferrer">View this Meshery design in Layer5 Cloud</a>
   </div>
   <a class="l5-design-embed__badge" href="https://cloud.layer5.io/catalog/content/design/{{ $uuid }}" target="_blank" rel="noopener noreferrer" aria-label="View this design in Meshery Cloud">
-    <img src="{{ "embed-test/meshery-logo.svg" | relURL }}" alt="" width="97" height="17">
+    <img src="{{ "embed-test/meshery-logo.svg" | partial "functions/rel.html" }}" alt="" width="97" height="17">
   </a>
 </div>

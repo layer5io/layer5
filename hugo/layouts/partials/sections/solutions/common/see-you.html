@@ -10,6 +10,6 @@
   <div>{{ partial "image.html" (dict "src" .src "decorative" true "class" (printf "sol-see-you__shape sol-see-you__shape--%s" .class)) }}</div>
   {{- end }}
   <div>
-    <a class="g-btn g-btn--primary sol-see-you__btn" href="{{ $d.button.url }}" target="_blank" rel="noreferrer">{{ $d.button.title }}</a>
+    <a class="g-btn g-btn--primary sol-see-you__btn" href="{{ partial "functions/href.html" $d.button.url }}" target="_blank" rel="noreferrer">{{ $d.button.title }}</a>
   </div>
 </section>

@@ -55,10 +55,7 @@ Speakers:
 
 <h2>
   Talk: 
-  <a href="https://sched.co/siEs">
-     
-    Journey Into the World of Service Meshes and Meshery
-  </a>
+  <a href="https://sched.co/siEs">Journey Into the World of Service Meshes and Meshery</a>
 </h2>
 
 <br />

@@ -3,7 +3,7 @@ title: Piraeus Datastore
 subtitle: Collaborative and visual infrastructure as design for Piraeus Datastore
 integrationIcon: icons/color/piraeus-datastore-color.svg
 darkModeIntegrationIcon: icons/white/piraeus-datastore-white.svg
-docURL: https://docs.meshery.io/extensibility/integrations/piraeus datastore
+docURL: https://docs.meshery.io/extensibility/integrations/piraeus-datastore
 description: 
 category: Cloud Native Storage
 subcategory: Database

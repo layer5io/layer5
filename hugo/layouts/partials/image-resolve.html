@@ -13,7 +13,7 @@
   {{- $rel := strings.TrimPrefix "/" $src -}}
   {{- $asset := strings.TrimPrefix "images/" (strings.TrimPrefix "assets/" (strings.TrimPrefix "src/assets/" $rel)) -}}
   {{- with resources.Get (printf "images/%s" $asset) }}{{ $res = . }}{{ end -}}
-  {{- if and (not $res) (fileExists (path.Join "static" $rel)) }}{{ $url = $rel | printf "/%s" | relURL }}{{ end -}}
+  {{- if and (not $res) (fileExists (path.Join "static" $rel)) }}{{ $url = $rel | printf "/%s" | partial "functions/rel.html" }}{{ end -}}
 {{- end -}}
 {{- with $res }}{{ $url = .RelPermalink }}{{ end -}}
 {{- return (dict "res" $res "url" $url) -}}

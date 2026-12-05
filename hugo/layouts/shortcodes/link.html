@@ -3,6 +3,6 @@
 {{- $target := .Get "target" | default "" -}}
 {{- $rel := .Get "rel" | default "" -}}
 {{- if and (strings.HasPrefix $to "/") (not (strings.HasPrefix $to "//")) -}}
-  {{- $to = strings.TrimPrefix "/" $to | relURL -}}
+  {{- $to = strings.TrimPrefix "/" $to | partial "functions/rel.html" -}}
 {{- end -}}
-<a href="{{ $to | safeURL }}"{{ with $class }} class="{{ . }}"{{ end }}{{ with $target }} target="{{ . }}"{{ end }}{{ with $rel }} rel="{{ . }}"{{ end }}>{{- .Inner | strings.TrimSpace | safeHTML -}}</a>
+<a href="{{ $to | safeURL }}"{{ with $class }} class="{{ . }}"{{ end }}{{ with $target }} target="{{ . }}"{{ end }}{{ with $rel }} rel="{{ . }}"{{ end }}>{{- .Inner | strings.TrimSpace | partial "content.html" -}}</a>

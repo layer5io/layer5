@@ -13,12 +13,12 @@ url: /blog/community/meshmate-of-the-year-2021-aditya-chatterjee/
 categories: ["Community"]
 ---
 
-Nurturing a diverse, inclusive, and newcomer-friendly community like Layer5's is not easy. As a group of hardworking, committed mentors,{" "}
+Nurturing a diverse, inclusive, and newcomer-friendly community like Layer5's is not easy. As a group of hardworking, committed mentors, 
 {{< link to="/community/meshmates" class="highlight" >}}MeshMates{{< /link >}}, tirelessly work to help make the Layer5 community the award-winning, open source community that it is. Each year, out of the group of MeshMates who continuously engage and support community members, a single individual is identified as the MeshMate of the Year.
 
-As the{" "}
-{{< link to="/blog/community/meshmate-of-the-year-2020-nikhil-ladha" class="highlight" >}}inaugural winner of last year's{{< /link >}}{" "}
-MeshMate of the Year award, I am honored to present the prestigious MeshMate of the Year badge to{" "}
+As the 
+{{< link to="/blog/community/meshmate-of-the-year-2020-nikhil-ladha" class="highlight" >}}inaugural winner of last year's{{< /link >}} 
+MeshMate of the Year award, I am honored to present the prestigious MeshMate of the Year badge to 
 {{< link to="/community/members/aditya-chatterjee" class="highlight" >}}Aditya Chatterjee{{< /link >}}. Chosen by his peers and for his sheer dedication, Aditya Chatterjee is awarded this badge of honor for 2021. *Congratulations mate, you have earned it!*
 
 {{< blockquote quote="Aditya was one of the mentees who I guided through the community as the MeshMate, and seeing him grow into a MeshMate and in turn be awarded the MeshMate of the Year award gives me the ultimate level of satisfaction and happiness! His dedication and commitment are commendable and his efforts truly appreciated. In some corner of my mind, I already knew he would be achieving this feat, and finally, the time has come. Many congratulations, Aditya, for achieving this. I wish you more in the future :)" person="Nikhil Ladha" >}}
@@ -108,7 +108,7 @@ With all that said, you must have already realized that it is not easy being a M
 
 <img style="width: 30%" class="left" src="./meshmate-of-the-year-2021.svg" alt="MeshMate of the Year 2021: Aditya Chatterjee" />
 
-In recognition of a year's worth of paying it forward, and for the award,{" "}
+In recognition of a year's worth of paying it forward, and for the award, 
 [Aditya Chatterjee](/community/members/aditya-chatterjee)'s profile identifies him as the MeshMate of the Year award winner. Only two people carry this badge today.
 
 {{< blockquote quote="MeshMate Aditya gives of his time willingly and freely, consistently exceeding my expectations with steadfast dedication to his role as a steward of the Layer5 community. More couldn’t be asked of any MeshMate." person="Lee Calcote" >}}

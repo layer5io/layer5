@@ -20,10 +20,10 @@
     <li class="ig-components__item">
       <span class="ig-components__img">
         {{- if eq $w $c }}
-        <img src="{{ $c }}" alt="{{ $name }}" loading="lazy">
+        <img src="{{ partial "functions/href.html" $c }}" alt="{{ $name }}" loading="lazy">
         {{- else }}
-        <img class="ig-theme--dark" src="{{ $w }}" alt="{{ $name }}" loading="lazy">
-        <img class="ig-theme--light" src="{{ $c }}" alt="{{ $name }}" loading="lazy">
+        <img class="ig-theme--dark" src="{{ partial "functions/href.html" $w }}" alt="{{ $name }}" loading="lazy">
+        <img class="ig-theme--light" src="{{ partial "functions/href.html" $c }}" alt="{{ $name }}" loading="lazy">
         {{- end }}
       </span>
       <p class="ig-components__name">{{ replace $name "-" " " }}</p>

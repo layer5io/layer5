@@ -3,6 +3,6 @@
 {{ define "main" }}
 <div class="landscape-embed">
   <h1 class="sr-only">{{ .Title }}</h1>
-  {{ .Content }}
+  {{ partial "content.html" . }}
 </div>
 {{ end }}

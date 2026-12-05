@@ -1,7 +1,7 @@
 ---
-title: "Redirect to /blog/tag/landscape"
+title: "Redirect to /blog/tag/landscape/"
 url: "/blog/category/landscape/"
-target: "/blog/tag/landscape"
+target: "/blog/tag/landscape/"
 layout: "redirect"
 outputs:
   - HTML

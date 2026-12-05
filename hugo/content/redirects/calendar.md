@@ -1,7 +1,7 @@
 ---
-title: "Redirect to /community/calendar"
+title: "Redirect to /community/calendar/"
 url: "/calendar/"
-target: "/community/calendar"
+target: "/community/calendar/"
 layout: "redirect"
 outputs:
   - HTML

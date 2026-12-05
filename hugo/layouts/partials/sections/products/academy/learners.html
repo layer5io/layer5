@@ -6,10 +6,10 @@
       <p>{{ .text }}</p>
       <ul class="academy__checks">
         {{- range .features }}
-        <li>{{ . | safeHTML }}</li>
+        <li>{{ . | partial "content.html" }}</li>
         {{- end }}
       </ul>
-      <a class="g-btn g-btn--primary" href="{{ .button.url }}" target="_blank" rel="noopener noreferrer">{{ .button.text }}</a>
+      <a class="g-btn g-btn--primary" href="{{ partial "functions/href.html" .button.url }}" target="_blank" rel="noopener noreferrer">{{ .button.text }}</a>
     </div>
     <div class="academy__stats">
       <h3>{{ .stats_title }}</h3>

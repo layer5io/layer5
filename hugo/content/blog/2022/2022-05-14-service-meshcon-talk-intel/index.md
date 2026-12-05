@@ -21,7 +21,7 @@ categories: ["Service Mesh"]
 ---
 
 <div class="intro">
-  [Lee Calcote](/community/members/lee-calcote) and{" "}
+  [Lee Calcote](/community/members/lee-calcote) and 
   [Mrittika Ganguli](#) presented <i>MeshMark: Service Mesh value measurement</i> at ServiceMeshCon Europe 2022.
 </div>
 

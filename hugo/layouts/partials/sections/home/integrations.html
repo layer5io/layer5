@@ -5,20 +5,20 @@
 {{- $d := hugo.Data.home.integrations -}}
 {{- $all := where (where site.RegularPages "Section" "integrations") "Params.published" "!=" false -}}
 {{- $total := len $all -}}
-{{- $catalog := $d.see_all_url | relURL -}}
+{{- $catalog := $d.see_all_url | partial "functions/rel.html" -}}
 <div class="home-integrations" data-island="integrations-grid">
   <div class="honeycomb">
     <div class="honeycomb__heading">
       <h2 class="honeycomb__title">{{ mul (math.Ceil (div (float $total) 10)) 10 | int }}{{ $d.heading_suffix }}</h2>
       <p class="honeycomb__subtitle">{{ $d.subheading }}</p>
     </div>
-    <form class="search-box integration-search" role="search" action="{{ $catalog }}" method="get">
+    <form class="search-box integration-search" role="search" action="{{ partial "functions/href.html" $catalog }}" method="get">
       <input id="integration-search" name="q" type="text" placeholder="Search..." aria-label="Search integrations" autocomplete="off">
       <button type="submit" aria-label="Search">{{ partial "sections/home/icon.html" "search" }}</button>
     </form>
     <div class="honeycomb__chips-wrap">
       <button class="honeycomb__arrow honeycomb__arrow--prev" type="button" aria-label="Scroll categories left" data-scroll-target="home-integration-chips" data-scroll-dir="-1" disabled>&lsaquo;</button>
-      <ul class="honeycomb__chips" id="home-integration-chips" aria-label="Integration categories">
+      <ul class="honeycomb__chips" id="home-integration-chips" aria-label="Integration categories" tabindex="0">
         <li class="items selected" aria-current="true">All ({{ $total }})</li>
         {{- range $d.categories }}
         <li class="items">{{ . }} ({{ len (where $all "Params.category" .) }})</li>
@@ -35,13 +35,14 @@
       {{- if in $d.dark_logo_slugs (path.Base (strings.TrimSuffix "/" .RelPermalink)) }}
         {{- with .Params.darkModeIntegrationIcon }}{{ with $p.Resources.GetMatch . }}{{ $dark = .RelPermalink }}{{ end }}{{ end }}
       {{- end }}
-      {{- $logo := printf `<img class="integration-icon%s" src="%s" alt="%s" width="70" height="70" loading="lazy">` (cond (ne $dark "") " themed-img__light" "") $icon (.Title | htmlEscape) }}
-      {{- with $dark }}{{ $logo = printf `%s<img class="integration-icon themed-img__dark" src="%s" alt="%s" width="70" height="70" loading="lazy">` $logo . ($p.Title | htmlEscape) }}{{ end }}
+      {{- /* alt="": the tile's visible title names the integration (axe image-redundant-alt). */}}
+      {{- $logo := printf `<img class="integration-icon%s" src="%s" alt="" width="70" height="70" loading="lazy">` (cond (ne $dark "") " themed-img__light" "") $icon }}
+      {{- with $dark }}{{ $logo = printf `%s<img class="integration-icon themed-img__dark" src="%s" alt="" width="70" height="70" loading="lazy">` $logo . }}{{ end }}
       <li>
         {{- if eq .Params.status "InProgress" }}
-        <div class="hexagon hexagon--inactive"><span class="integration-container">{{ $logo | safeHTML }}<span class="integration-content"><span class="title">{{ .Title }}</span></span></span></div>
+        <div class="hexagon hexagon--inactive"><span class="integration-container">{{ $logo | partial "content.html" }}<span class="integration-content"><span class="title">{{ .Title }}</span></span></span></div>
         {{- else }}
-        <a href="{{ .RelPermalink }}"><div class="hexagon hexagon--active"><span class="integration-container">{{ $logo | safeHTML }}<span class="integration-content"><span class="title">{{ .Title }}</span></span></span></div></a>
+        <a href="{{ .RelPermalink }}"><div class="hexagon hexagon--active"><span class="integration-container">{{ $logo | partial "content.html" }}<span class="integration-content"><span class="title">{{ .Title }}</span></span></span></div></a>
         {{- end }}
       </li>
       {{- else }}{{ warnf "sections/home/integrations.html: integration %q not found" . }}
@@ -50,6 +51,6 @@
     </ul>
   </div>
   <div class="home-integrations__see-all">
-    <a class="g-btn g-btn--primary" href="{{ $catalog }}">See All</a>
+    <a class="g-btn g-btn--primary" href="{{ partial "functions/href.html" $catalog }}">See All</a>
   </div>
 </div>

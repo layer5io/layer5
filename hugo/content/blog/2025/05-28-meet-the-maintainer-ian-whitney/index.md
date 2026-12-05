@@ -20,7 +20,7 @@ categories: ["Open Source"]
 
 {{< meet-the-maintainer >}}
 <div class="intro">
-  Continuing in our Meet the Maintainer series, we have{" "}
+  Continuing in our Meet the Maintainer series, we have 
 [Ian Whitney](/community/members/ian-whitney). Ian is a
   maintainer of [Meshery UI](/cloud-native-management/meshery).
   In this interview, we get to know Ian a little better and learn about his
@@ -139,7 +139,7 @@ categories: ["Open Source"]
 <div class="note">
   <img src="./forklift.svg" />
   The Meshery project moves at an impressive pace thanks to maintainers like
-  Ian. Be like Ian. Join the{" "}
+  Ian. Be like Ian. Join the 
 <a href="https://slack.layer5.io">Layer5 Slack</a> and say “hi".
 </div>
 {{< /meet-the-maintainer >}}

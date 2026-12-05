@@ -28,7 +28,7 @@ categories: ["Programs"]
   My project was to introduce multiple net new features and minor enhancements
   in Meshery and mesheryctl (Meshery’s CLI).
  As a self-service engineering platform, Meshery enables collaborative design and operation of cloud and cloud native infrastructure.
- Meshery uses the{" "}
+ Meshery uses the 
   <a href="https://smp-spec.io/">Sloud Native Performance</a> specification to
   describe and capture performance benchmarks and characterize infrasturcture
   behavior.
@@ -71,7 +71,7 @@ categories: ["Programs"]
   with calculating Code-coverage with CodeCov
   </li>
 </ul>
-  Refer here for{" "}
+  Refer here for 
   <a href="https://github.com/piyushsingariya/gsoc2021">GSoC Final Report</a>
 <h2 id="what-did-i-learn-">What did I learn?</h2>
   During the whole season, as my work was mostly focused on Golang so I can say

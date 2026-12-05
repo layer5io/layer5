@@ -1,7 +1,7 @@
 ---
-title: "Redirect to /learn/workshops"
+title: "Redirect to /learn/workshops/"
 url: "/learn/service-mesh-workshops/"
-target: "/learn/workshops"
+target: "/learn/workshops/"
 layout: "redirect"
 outputs:
   - HTML

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pageScripts, scriptFile, measurePage, report } from '../js-budget.mjs';
+import { pageScripts, scriptFile, measurePage, report, overPageBudget } from '../js-budget.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -46,6 +46,22 @@ test('report flags an over-budget base and prints the Pagefind size', () => {
   assert.match(md, /`\/x\/` \| not built/);
   assert.match(md, /\*\*over budget\*\*/);
   assert.match(md, /Pagefind index: \*\*3\.0 MB\*\*/);
+});
+
+test('overPageBudget flags pages over --max-page, except Sistent docs and missing pages', () => {
+  const pages = [
+    { url: '/', gzip: 9000, scripts: 1, islands: [] },
+    { url: '/community/calendar/', gzip: 72000, scripts: 1, islands: [] },
+    { url: '/projects/sistent/components/button/', gzip: 1958000, scripts: 1, islands: [] },
+    { url: '/gone/', missing: true },
+  ];
+  assert.deepEqual(overPageBudget(pages, 51200).map((p) => p.url), ['/community/calendar/']);
+  assert.deepEqual(overPageBudget(pages, 51200, '').map((p) => p.url), ['/community/calendar/', '/projects/sistent/components/button/']);
+  assert.deepEqual(overPageBudget(pages, 51200, '^/(projects/sistent|community/calendar)/'), []);
+  const md = report({ pages, base: 4000, maxBase: 5120, maxPage: 51200, over: overPageBudget(pages, 51200) });
+  assert.match(md, /Per page \(Sistent docs exempt\): budget 50\.0 KB: \*\*over budget\*\*: `\/community\/calendar\/` 70\.3 KB/);
+  assert.match(report({ pages: [], base: 1, maxBase: 5120, maxPage: 51200, over: [] }), /budget 50\.0 KB: OK/);
+  assert.doesNotMatch(report({ pages: [], base: 1, maxBase: 5120 }), /Per page/);
 });
 
 test('islands load only through partials/island.html and render once from scripts.html', () => {

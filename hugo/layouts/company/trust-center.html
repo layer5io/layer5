@@ -5,7 +5,7 @@
   <div class="community-home-subtitle"><h2>{{ .Params.subtitle }}</h2></div>
   <div class="community-home-container">
     {{- range hugo.Data.company.legal.cards }}
-    <a class="handbook-card" href="{{ .url | relURL }}">
+    <a class="handbook-card" href="{{ .url | partial "functions/rel.html" }}">
       <h3 class="handbook-card__head">{{ .title }}</h3>
       <div class="handbook-card__line"></div>
       <p class="handbook-card__para">{{ .description }}</p>

@@ -5,7 +5,7 @@
   <div class="kc-row{{ if .reverse }} kc-row--reverse{{ end }}">
     <div class="kc-row__image{{ if .svg }} kc-row__image--svg{{ end }}">
       {{- if hasPrefix .image "/" }}
-      <img src="{{ .image | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+      <img src="{{ .image | partial "functions/rel.html" }}" alt="{{ .alt }}" loading="lazy" decoding="async">
       {{- else }}
       {{ partial "image.html" (dict "src" .image "dark" (.image_dark | default "") "alt" .alt) }}
       {{- end }}

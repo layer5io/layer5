@@ -14,7 +14,7 @@
   </div>
   <div class="sp-home__cards">
     {{- range .Params.cards }}
-    <a href="{{ .url | relURL }}" class="sp-hcard__link">
+    <a href="{{ .url | partial "functions/rel.html" }}" class="sp-hcard__link">
       <div class="sp-hcard">
         <h2 class="sp-hcard__head">{{ .title }}</h2>
         <div class="sp-hcard__line"></div>

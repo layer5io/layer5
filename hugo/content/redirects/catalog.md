@@ -1,7 +1,7 @@
 ---
-title: "Redirect to /cloud-native-management/catalog"
+title: "Redirect to /cloud-native-management/catalog/"
 url: "/catalog/"
-target: "/cloud-native-management/catalog"
+target: "/cloud-native-management/catalog/"
 layout: "redirect"
 outputs:
   - HTML

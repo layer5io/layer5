@@ -3,9 +3,9 @@
     <h2>Contributor's Journey</h2>
     <div class="heading-start">
       <h5>Start Here</h5>
-      {{- $arrow := "images/newcomers-guide/long-arrow.svg" | relURL -}}
+      {{- $arrow := "images/newcomers-guide/long-arrow.svg" | partial "functions/rel.html" -}}
       {{- with .Page.Resources.GetMatch "long-arrow.svg" }}{{ $arrow = .RelPermalink }}{{ end -}}
-      <img class="heading-start__arrow" src="{{ $arrow }}" alt="Contributor Journey arrow">
+      <img class="heading-start__arrow" src="{{ partial "functions/href.html" $arrow }}" alt="Contributor Journey arrow">
     </div>
   </div>
 </div>

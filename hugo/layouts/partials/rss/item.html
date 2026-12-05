@@ -1,0 +1,33 @@
+{{- /*
+  rss/item.html: one <item> of the gatsby-plugin-feed feeds (gatsby-config.js serialize), element for element:
+    title, description (front matter; Meshery feed: description || subtitle), link, guid, dc:creator (author),
+    pubDate, enclosure (thumbnail file), content:encoded (Gatsby's MDX excerpt: 140 characters of an event's text,
+    empty for blog and news posts), and for the Meshery feed content:type / content:category / content:tags.
+  link is the page URL (trailing slash, P1-09). guid keeps live's slash-less URL, so subscribers don't see every item
+  as new after the migration (gatsby: guid = siteUrl + slug).
+  Usage: {{ partial "rss/item.html" (dict "page" $p "meshery" false) }}
+*/ -}}
+{{- $p := .page -}}
+{{- $site := strings.TrimSuffix "/" site.Home.Permalink -}}
+{{- $guid := printf "%s%s" $site (strings.TrimSuffix "/" $p.RelPermalink) -}}
+{{- $desc := $p.Params.description -}}
+{{- if .meshery }}{{ $desc = $desc | default $p.Params.subtitle }}{{ end -}}
+{{- $excerpt := "" -}}
+{{- if eq $p.Section "events" }}{{ $excerpt = $p.Plain | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 139 "…" }}{{ end -}}
+{{- $cdata := "<![CDATA[%s]]>" -}}{{/* <title> is RCDATA to html/template: print it whole, with safeHTML. */}}
+<item>{{ printf "<title><![CDATA[%s]]></title>" $p.Title | safeHTML }}
+{{- with $desc }}<description>{{ printf $cdata . | safeHTML }}</description>{{ end -}}
+<link>{{ $p.Permalink }}</link><guid isPermaLink="false">{{ $guid }}</guid>
+{{- with $p.Params.author }}<dc:creator>{{ printf $cdata . | safeHTML }}</dc:creator>{{ end -}}
+<pubDate>{{ $p.Date.UTC.Format "Mon, 02 Jan 2006 15:04:05 GMT" }}</pubDate>
+{{- with $p.Params.thumbnail | default $p.Params.thumbnail_svg }}{{ with (partial "image-resolve.html" (dict "page" $p "src" .)).res -}}
+<enclosure url="{{ .Permalink }}" length="0" type="{{ .MediaType.Type }}"/>
+{{- end }}{{ end -}}
+<content:encoded>{{ $excerpt }}</content:encoded>
+{{- if .meshery -}}
+<content:type>{{ $p.Params.content_type | default $p.Params.type }}</content:type>
+{{- with $p.Params.category }}<content:category>{{ . }}</content:category>{{ else }}<content:category/>{{ end -}}
+<content:tags>{{ with $p.Params.tags }}{{ delimit . ", " }}{{ end }}</content:tags>
+{{- end -}}
+</item>
+{{- /**/ -}}

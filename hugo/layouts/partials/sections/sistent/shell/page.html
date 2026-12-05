@@ -33,12 +33,12 @@
         <div class="sistent-content">
           {{- with $s.tab }}
           <div class="sistent-intro">
-            {{ $tag := $s.intro | default "h1" }}{{ printf "<%s>%s</%s>" $tag ($heading | htmlEscape) $tag | safeHTML }}
+            {{ $tag := $s.intro | default "h1" }}{{ printf "<%s>%s</%s>" $tag ($heading | htmlEscape) $tag | partial "content.html" }}
             {{- with $.Description }}<p>{{ . }}</p>{{ end }}
           </div>
           {{ partial "sections/sistent/shell/tabs.html" $ }}
           {{- end }}
-          <div class="sistent-main{{ with $s.tab }} sistent-main--tabbed{{ end }}">{{ with $s.body }}{{ partial . $ }}{{ else }}{{ .Content }}{{ end }}</div>
+          <div class="sistent-main{{ with $s.tab }} sistent-main--tabbed{{ end }}">{{ with $s.body }}{{ partial . $ }}{{ else }}{{ partial "content.html" . }}{{ end }}</div>
         </div>
         {{ partial "sections/sistent/shell/pager.html" . }}
       </div>

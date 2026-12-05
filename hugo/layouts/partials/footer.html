@@ -11,12 +11,12 @@
   <div class="container">
     <div class="footer-row footer-head">
       <div class="footer-head__logo">
-        <a href="{{ site.Home.RelPermalink }}" class="footer-logo-link" aria-label="Layer5 home"><img src="{{ "images/chrome/layer5-footer-logo.svg" | relURL }}" class="footer-logo" alt="Layer5" width="200" height="54"></a>
+        <a href="{{ site.Home.RelPermalink }}" class="footer-logo-link" aria-label="Layer5 home"><img src="{{ "images/chrome/layer5-footer-logo.svg" | partial "functions/rel.html" }}" class="footer-logo" alt="Layer5" width="200" height="54"></a>
       </div>
       <div class="footer-head__social">
         <ul class="footer-social plain" aria-label="Layer5 elsewhere">
           {{- range $f.social }}
-          <li><a class="footer-social__{{ strings.TrimSuffix ".svg" .icon }}" href="{{ .path }}"{{ if not (hasPrefix .path "mailto:") }} target="_blank" rel="noopener noreferrer"{{ end }} aria-label="{{ .name }}" title="{{ .name }}"><img src="{{ printf "images/chrome/social/%s" .icon | relURL }}" alt="" width="32" height="30"></a></li>
+          <li><a class="footer-social__{{ strings.TrimSuffix ".svg" .icon }}" href="{{ partial "functions/href.html" .path }}"{{ if not (hasPrefix .path "mailto:") }} target="_blank" rel="noopener noreferrer"{{ end }} aria-label="{{ .name }}" title="{{ .name }}"><img src="{{ printf "images/chrome/social/%s" .icon | partial "functions/rel.html" }}" alt="" width="32" height="30"></a></li>
           {{- end }}
         </ul>
       </div>
@@ -54,7 +54,7 @@
           {{- $edit := partial "edit-link.html" (dict "page" . "text" "Edit This Page" "class" "footer-edit") -}}
           <li>{{ with $edit }}{{ . }}{{ else }}<a class="footer-edit" href="{{ $repo }}/tree/master/hugo/layouts" target="_blank" rel="noopener noreferrer">Edit This Page</a>{{ end }}</li>
           {{- range $f.misc -}}
-          <li>{{ if .status }}<a class="status-link" href="{{ .path }}" target="_blank" rel="noopener noreferrer">{{ .name }} <span class="pulse-icon" aria-hidden="true"></span><span class="sr-only"> (opens in a new tab)</span></a>{{ else }}{{ partial "nav-link.html" (dict "item" . "origin" $origin "page" $page) }}{{ end }}</li>
+          <li>{{ if .status }}<a class="status-link" href="{{ partial "functions/href.html" .path }}" target="_blank" rel="noopener noreferrer">{{ .name }} <span class="pulse-icon" aria-hidden="true"></span><span class="sr-only"> (opens in a new tab)</span></a>{{ else }}{{ partial "nav-link.html" (dict "item" . "origin" $origin "page" $page) }}{{ end }}</li>
           {{- end }}
         </ul>
         <ul class="plain footer-inline footer-policies">

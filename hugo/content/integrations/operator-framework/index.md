@@ -3,7 +3,7 @@ title: Operator Framework
 subtitle: Collaborative and visual infrastructure as design for Operator Framework
 integrationIcon: icons/color/operator-framework-color.svg
 darkModeIntegrationIcon: icons/white/operator-framework-white.svg
-docURL: https://docs.meshery.io/extensibility/integrations/operator framework
+docURL: https://docs.meshery.io/extensibility/integrations/operator-framework
 description: 
 category: App Definition and Development
 subcategory: Application Definition & Image Build

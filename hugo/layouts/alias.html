@@ -1,3 +1,14 @@
-{{- /* Redirect stub for every page alias (P1-09). Byte-for-byte the shape gatsby-plugin-meta-redirect writes today:
-       meta refresh to the target path + canonical to its absolute URL. GitHub Pages serves it at <alias>/index.html. */ -}}
-<meta http-equiv="refresh" content="0; URL='{{ .Page.RelPermalink }}'" /><link rel="canonical" href="{{ .Permalink }}" />
+{{- /* Redirect stub for every page alias (P1-09, Phase 5 redirect parity). The shape gatsby-plugin-meta-redirect writes on
+       live (meta refresh to the target path + canonical to its absolute URL) plus robots noindex, so the stub never
+       competes with its target in search. The refresh is base-relative, so it stays on a PR preview. Same shape as
+       layouts/_default/redirect.html; scripts/check-redirects.mjs checks both. */ -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ .Permalink }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={{ .Page.RelPermalink }}">
+</head>
+</html>

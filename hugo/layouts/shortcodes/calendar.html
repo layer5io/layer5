@@ -11,7 +11,7 @@
 {{- $gcal := printf "https://calendar.google.com/calendar/embed?src=%s&ctz=%s" (urlquery $c.google_calendar_id) (urlquery ($c.timezone | default "UTC")) -}}
 <div class="l5-cal" data-calendar data-calendar-id="{{ $c.google_calendar_id }}" data-calendar-key="{{ $c.api_key }}"{{ with $c.add_url }} data-calendar-add="{{ . }}"{{ end }}>
   <p class="l5-cal__fallback">
-    <a href="{{ $gcal }}" target="_blank" rel="noopener noreferrer">View the community calendar in Google Calendar</a>
-    {{- with $c.add_url }}<a class="l5-cal__fallback-add" href="{{ . }}" target="_blank" rel="noopener noreferrer">Add To Your Calendar</a>{{ end }}
+    <a href="{{ partial "functions/href.html" $gcal }}" target="_blank" rel="noopener noreferrer">View the community calendar in Google Calendar</a>
+    {{- with $c.add_url }}<a class="l5-cal__fallback-add" href="{{ partial "functions/href.html" . }}" target="_blank" rel="noopener noreferrer">Add To Your Calendar</a>{{ end }}
   </p>
 </div>

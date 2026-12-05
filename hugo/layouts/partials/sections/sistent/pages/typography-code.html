@@ -4,8 +4,8 @@
   data/sistent/pages/typography.yaml.
 */ -}}
 {{- $d := site.Data.sistent.pages.typography -}}
-{{- $html := string .Content -}}
+{{- $html := string (partial "content.html" .) -}}
 {{- $html = replace $html "<!-- sp-table:primitive -->" (partial "sections/sistent/pages/typography-table.html" (dict "kind" "primitive" "rows" $d.primitive)) -}}
 {{- $html = replace $html "<!-- sp-table:semantic -->" (partial "sections/sistent/pages/typography-table.html" (dict "kind" "semantic" "rows" $d.semantic)) -}}
-<div class="sp-baseline">{{ $html | safeHTML }}</div>
+<div class="sp-baseline">{{ $html | partial "content.html" }}</div>
 {{- partial "island.html" (dict "page" . "name" "sistent/pages") -}}

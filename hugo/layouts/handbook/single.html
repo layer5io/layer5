@@ -13,7 +13,7 @@
     <div class="hb-main">
       <div class="hb-container">
         <div class="hb-content">
-          {{ .Content }}
+          {{ partial "content.html" . }}
         </div>
         {{ partial "handbook/pagination.html" (dict "page" $page "pages" $pages) }}
       </div>
@@ -21,7 +21,7 @@
       <nav class="hb-intra" aria-label="On this page" data-pagefind-ignore>
         <ul>
           {{- range . }}
-          <li><a href="{{ .link }}">{{ .text }}</a></li>
+          <li><a href="{{ partial "functions/href.html" .link }}">{{ .text }}</a></li>
           {{- end }}
         </ul>
       </nav>

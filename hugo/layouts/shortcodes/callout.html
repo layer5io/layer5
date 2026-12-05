@@ -12,5 +12,5 @@
     <span class="callout__icon" aria-hidden="true">{{ $cfg.icon }}</span>
     <span class="callout__title">{{ .Get "title" | default $cfg.label }}</span>
   </div>
-  <div class="callout__body">{{ .Inner | markdownify }}</div>
+  <div class="callout__body">{{ .Inner | markdownify | partial "content.html" }}</div>
 </aside>

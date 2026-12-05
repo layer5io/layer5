@@ -1,0 +1,20 @@
+{{- /*
+  {{ $href := partial "functions/href.html" "https://layer5.io/pricing" }} → "/pricing" (or "/hugo-preview/pr-N/pricing").
+  One rule for every internal link, so a local build, a PR preview and production each stay on their own host:
+  - same-site absolute URLs (https://layer5.io/…, www., http) and root paths ("/pricing") → base-relative (relURL keeps the
+    baseURL sub-path of PR previews);
+  - other absolute URLs, mailto:, tel:, "#…" and relative paths are returned unchanged.
+  Canonical and og: URLs stay absolute on purpose (seo.html): they name the production page.
+*/ -}}
+{{- $u := . | default "" | string -}}
+{{- $base := site.Home.RelPermalink -}}
+{{- with findRESubmatch `^https?://(?:www\.)?layer5\.io(/[^?#]*)?([?#].*)?$` $u 1 -}}
+  {{- $u = printf "%s%s" (index (index . 0) 1 | default "/") (index (index . 0) 2) -}}
+{{- end -}}
+{{- if and (strings.HasPrefix $u "/") (not (strings.HasPrefix $u "//")) -}}
+  {{- if not (and (ne $base "/") (strings.HasPrefix $u $base)) -}}
+    {{- $u = strings.TrimPrefix "/" $u | relURL -}}
+    {{- if and (eq $u (strings.TrimSuffix "/" $base)) }}{{ $u = $base }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $u -}}

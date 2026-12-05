@@ -107,7 +107,7 @@ The grouping of these components illustrates their interconnections, enhancing o
 <h3 class="chapter-sub-heading">Deploy Dapr</h3>
 1. The Dapr control plane has to deployed in the **dapr-system** namespace. Click on the namespaced components(deployments, services etc) to open up the configuration tab. Then change the namespace from **default** to **dapr-system**.
 
-1. To deploy, click **Actions** in the top right corner and click on Deploy (double tick). To learn about deploying Designs in Meshery, See Chapter [Deploying Meshery Designs](https://meshery.layer5.io/academy/learning-paths/mastering-meshery/introduction-to-meshery).
+1. To deploy, click **Actions** in the top right corner and click on Deploy (double tick). To learn about deploying Designs in Meshery, See Chapter [Deploying Meshery Designs](https://cloud.layer5.io/academy/learning-paths/mastering-meshery/introduction-to-meshery).
 
 1. After deployment, Click on **Open In Visualizer** to see the pre-filtered view of the deployed resources in the cluster.
 

@@ -12,6 +12,11 @@
 # Structure:
 #   menus[].items[]      a link; `children` renders indented beneath it as one group.
 #   menus[].actions[]    secondary links shown in the footer row of the dropdown.
+#   menus[].aside        right half of the desktop panel (layouts/partials/nav/aside.html; hidden in the mobile menu):
+#                          type: kanvas  -> the animated Kanvas diagram card (utility/KanvasCard.js)
+#                          type: cards   -> the `cards` listed here (title, path, image under assets/images/, dark)
+#                          type: posts   -> the 2 newest blog posts with `featured: true` (Gatsby's Resources query)
+#                          type: events  -> the 2 newest events by date, skipping `published: false` (Community query)
 #   A menu with no `items` is a plain top-level link.
 legacy_origin: https://layer5.io
 
@@ -28,6 +33,11 @@ menus:
       - { name: Platform Engineering, path: /solutions/platform-engineering }
     actions:
       - { name: Pricing, path: /pricing }
+    aside:
+      type: kanvas
+      path: /cloud-native-management/kanvas
+      title: Kanvas
+      lines: [Stop finger-pointing., Start collaborating.]
 
   - name: Products
     path: /products
@@ -49,6 +59,11 @@ menus:
           - { name: NightHawk, path: /projects/nighthawk }
     actions:
       - { name: Pricing, path: /pricing }
+    aside:
+      type: cards
+      cards:
+        - { title: "Kanvas, collaborative infrastructure management", path: /cloud-native-management/kanvas, image: nav/kanvas-icon-color.svg }
+        - { title: "Layer5 Cloud & Catalog", path: /cloud-native-management/catalog, image: nav/layer5-cloud-dark-text.svg, dark: nav/layer5-cloud-light-text.svg }
 
   - name: Integrations
     path: /cloud-native-management/meshery/integrations/
@@ -73,6 +88,7 @@ menus:
       - { name: Recognition Program, path: "https://badges.layer5.io", external: true }
       - { name: Discussion forum, path: "https://discuss.meshery.io", external: true }
       - { name: Open source internships, path: /careers/programs/, local: true }
+    aside: { type: events }
 
   - name: Resources
     path: /resources
@@ -92,6 +108,7 @@ menus:
     actions:
       - { name: Layer5 in the news, path: /company/news/, local: true }
       - { name: Recent announcements, path: /blog/category/announcements }
+    aside: { type: posts }
 
 # Right-hand header buttons while signed out (src/sections/General/Navigation/index.js). The signed-in island
 # (assets/js/account.js) hides them and shows the avatar menu below.

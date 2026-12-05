@@ -17,7 +17,7 @@
   <div class="sol-picks__list">
     {{- range sort $items "Title" }}
     {{- $url := .Params.redirectLink }}
-    <a class="sol-picks__card" href="{{ cond (hasPrefix $url "/") ($url | strings.TrimPrefix "/" | relURL) $url }}">
+    <a class="sol-picks__card" href="{{ cond (hasPrefix $url "/") ($url | strings.TrimPrefix "/" | partial "functions/rel.html") $url }}">
       <div class="sol-picks__inner">
         <div class="sol-picks__img">
           {{- partial "image.html" (dict "page" . "src" .Params.lightimgsrc "dark" .Params.darkimgsrc "alt" (printf "%s preview" .Title) "sizes" "350px") -}}

@@ -24,7 +24,7 @@ categories: ["Announcements"]
   KubeCon + CloudNativeCon NA 2020 is here and Layer5 is in the spotlight!
 </h3>
 
-<a href="https://kccncna20.sched.com/event/ekEz/service-mesh-specifications-and-why-they-matter-in-your-deployment-lee-calcote-naveen-kumar-layer5"> <b>Service Mesh Specifications and Why They Matter in your Deployment</b>{" "} <img class="image-right kubecon-img1" src="./kubecon1.webp" /> </a>
+<a href="https://kccncna20.sched.com/event/ekEz/service-mesh-specifications-and-why-they-matter-in-your-deployment-lee-calcote-naveen-kumar-layer5"> <b>Service Mesh Specifications and Why They Matter in your Deployment</b>  <img class="image-right kubecon-img1" src="./kubecon1.webp" /> </a>
 
 <h4 class="date"> November 18, 2020 </h4>
 As the ubiquity of service meshes unfolds so does the need for vendor and technology-agnostic
@@ -43,7 +43,7 @@ unique and why they are very much needed.
 
 <h4 class="date"> November 20, 2020 </h4>
 <b>It’s the network!</b> is the cry of every system administrator, every
-developer. With the increased prevalence of <a href="https://kccncna20.sched.com/event/etsE/cncf-sig-network-intro-deep-dive-lee-calcote-layer5"> <img class="image-right kubecon-img3" src="./kubecon3.webp" />{" "} </a>
+developer. With the increased prevalence of <a href="https://kccncna20.sched.com/event/etsE/cncf-sig-network-intro-deep-dive-lee-calcote-layer5"> <img class="image-right kubecon-img3" src="./kubecon3.webp" />  </a>
 microservice-based distributed systems, it’s true - networking as a discipline
 has never been more critical in the efficient operation of cloud native
 deployments. Networking primitives, including load balancing, observability,

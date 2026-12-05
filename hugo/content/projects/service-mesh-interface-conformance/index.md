@@ -6,4 +6,5 @@ type: page
 layout: projects-service-mesh-interface-conformance
 url: /projects/service-mesh-interface-conformance/
 # Gatsby: src/pages/projects/service-mesh-interface-conformance.js → sections/Projects/SMI (data in data/projects/smi.yaml).
+image: servicemeshinterface-icon-color.webp  # Gatsby <SEO image>
 ---

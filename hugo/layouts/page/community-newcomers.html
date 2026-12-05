@@ -7,7 +7,7 @@
   <header class="l5-page-header cm-nc__header"><h1>{{ .Params.heading | default .Title }}</h1></header>
   <div class="container">
     <div class="cm-nc__welcome">
-      <p>{{ $d.welcome | safeHTML }}</p>
+      <p>{{ $d.welcome | partial "content.html" }}</p>
       <div class="row cm-nc__journey">
         <div class="col cm-half cm-nc__journey-heading">
           <h2>Contributor's Journey</h2>
@@ -19,7 +19,7 @@
         <div class="col cm-half">{{ partial "sections/community/newcomers-map.html" . }}</div>
       </div>
       <h2 class="cm-nc__how">{{ $d.how.heading }}</h2>
-      <p class="cm-nc__how-body">{{ $d.how.body | safeHTML }}</p>
+      <p class="cm-nc__how-body">{{ $d.how.body | partial "content.html" }}</p>
     </div>
 
     <div class="cm-nc__steps">
@@ -36,8 +36,8 @@
         </div>
         <div class="col cm-half">
           <h3>{{ $d.issue_step.heading }}</h3>
-          <p>{{ $d.issue_step.body | safeHTML }}</p>
-          <ol type="i">{{ range $d.issue_step.steps }}<li>{{ . | safeHTML }}</li>{{ end }}</ol>
+          <p>{{ $d.issue_step.body | partial "content.html" }}</p>
+          <ol type="i">{{ range $d.issue_step.steps }}<li>{{ . | partial "content.html" }}</li>{{ end }}</ol>
         </div>
       </div>
 
@@ -45,7 +45,7 @@
         <div class="col cm-half">
           <h3>{{ $d.work_step.heading }}</h3>
           <p>{{ $d.work_step.body }}</p>
-          <ol type="i">{{ range $d.work_step.steps }}<li>{{ . | safeHTML }}</li>{{ end }}</ol>
+          <ol type="i">{{ range $d.work_step.steps }}<li>{{ . | partial "content.html" }}</li>{{ end }}</ol>
         </div>
         <div class="col cm-half cm-nc__img-col">
           {{ partial "image.html" (dict "src" $d.work_step.image.src "alt" $d.work_step.image.alt "sizes" "350px") }}
@@ -54,7 +54,7 @@
 
       <div class="row cm-nc__step">
         <div class="col cm-half cm-nc__collage cm-nc__order">
-          <a class="cm-book-container" href="{{ "community/handbook/" | relURL }}">
+          <a class="cm-book-container" href="{{ "community/handbook/" | partial "functions/rel.html" }}">
             <span class="cm-book">{{ partial "image.html" (dict "src" $d.explore_step.image.src "alt" $d.explore_step.image.alt "sizes" "200px") }}</span>
           </a>
         </div>
@@ -67,7 +67,7 @@
       <div class="row cm-nc__step">
         <div class="col cm-half">
           <h3>{{ $d.review_step.heading }}</h3>
-          <p>{{ $d.review_step.body | safeHTML }}</p>
+          <p>{{ $d.review_step.body | partial "content.html" }}</p>
         </div>
         <div class="col cm-half cm-nc__collage cm-nc__img-col">
           {{ partial "image.html" (dict "src" $d.review_step.image.src "alt" $d.review_step.image.alt "sizes" "350px") }}
@@ -88,13 +88,13 @@
               <td><span>{{ $date.Format "Jan 2, 2006" }}</span></td>
               <td><span class="cm-tutorials__topic">{{ .topic }}{{ if eq $date.Year now.Year }}{{ partial "image.html" (dict "src" "images/community/new-badge.png" "alt" "New" "sizes" "52px") }}{{ end }}</span></td>
               <td><p>
-                {{- with .resources.slides }}<span><a href="{{ . }}" target="_blank" rel="noreferrer">Slides</a></span>{{ end -}}
+                {{- with .resources.slides }}<span><a href="{{ partial "functions/href.html" . }}" target="_blank" rel="noreferrer">Slides</a></span>{{ end -}}
                 {{- with .resources.recording }}
-                  {{- if reflect.IsSlice . }}{{ range $i, $r := . }}<span><a href="{{ $r }}" target="_blank" rel="noreferrer">Recording {{ add $i 1 }}</a></span>{{ end -}}
-                  {{- else }}<span><a href="{{ . }}" target="_blank" rel="noreferrer">Recording</a></span>{{ end -}}
+                  {{- if reflect.IsSlice . }}{{ range $i, $r := . }}<span><a href="{{ partial "functions/href.html" $r }}" target="_blank" rel="noreferrer">Recording {{ add $i 1 }}</a></span>{{ end -}}
+                  {{- else }}<span><a href="{{ partial "functions/href.html" . }}" target="_blank" rel="noreferrer">Recording</a></span>{{ end -}}
                 {{- end -}}
               </p></td>
-              <td>{{ range .presenters }}<span>{{ with .link }}<a href="{{ . | relURL }}">{{ end }}{{ .name }}{{ if .link }}</a>{{ end }}</span>{{ end }}</td>
+              <td>{{ range .presenters }}<span>{{ with .link }}<a href="{{ . | partial "functions/rel.html" }}">{{ end }}{{ .name }}{{ if .link }}</a>{{ end }}</span>{{ end }}</td>
             </tr>
             {{- end }}
           </tbody>

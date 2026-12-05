@@ -11,7 +11,7 @@
     <div>{{ partial "image.html" (dict "src" "kanvas/design/underline.svg" "decorative" true "class" "kd-integrations__underline") }}</div>
     <div><p>Support for all of your Cloud Native Infrastructure and Applications.</p></div>
     <div>
-      <a class="cnm-btn cnm-btn--secondary kd-integrations__btn" id="integrations" href="https://layer5.io/cloud-native-management/meshery/integrations" target="_blank" rel="noopener noreferrer" aria-label="View all Kanvas cloud native integrations">All Integrations</a>
+      <a class="cnm-btn cnm-btn--secondary kd-integrations__btn" id="integrations" href="{{ partial "functions/href.html" "/cloud-native-management/meshery/integrations" }}" target="_blank" rel="noopener noreferrer" aria-label="View all Kanvas cloud native integrations">All Integrations</a>
     </div>
   </div>
 </div>

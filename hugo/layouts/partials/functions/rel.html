@@ -1,0 +1,13 @@
+{{- /*
+  {{ "images/x.svg" | partial "functions/rel.html" }}, {{ .url | partial "functions/rel.html" }}: relURL that also works for
+  root paths. Hugo's relURL leaves "/path" host-relative, so under a baseURL sub-path (PR previews) a root path would
+  escape the preview. Root paths and same-site absolute URLs go through functions/href.html; other relative paths
+  ("images/x.svg") through relURL; other absolute URLs, #, mailto: and data: are returned unchanged.
+*/ -}}
+{{- $u := . | default "" | string -}}
+{{- if or (strings.HasPrefix $u "/") (findRE `^https?://(?:www\.)?layer5\.io(?:[/?#]|$)` $u 1) -}}
+  {{- $u = partial "functions/href.html" $u -}}
+{{- else if not (or (strings.Contains $u ":") (strings.HasPrefix $u "#")) -}}
+  {{- $u = relURL $u -}}
+{{- end -}}
+{{- return $u -}}

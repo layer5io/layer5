@@ -12,5 +12,5 @@
   {{- $vars = $vars | append (printf "--%s: %s" $bp $span) -}}
 {{- end -}}
 <div class="grid__item" style="{{ delimit $vars "; " | safeCSS }}">
-{{ .Inner | markdownify }}
+{{ .Inner | markdownify | partial "content.html" }}
 </div>

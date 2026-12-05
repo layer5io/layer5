@@ -6,7 +6,7 @@
       <p>{{ .text }}</p>
       <ul class="ac-audience__features">
         {{- range .features }}
-        <li>{{ . | safeHTML }}</li>
+        <li>{{ . | partial "content.html" }}</li>
         {{- end }}
       </ul>
       {{ partial "button.html" (dict "url" .button.url "text" .button.text "style" "primary") }}

@@ -5,6 +5,6 @@
 {{- $urls := dict "overview" $base "guidance" (printf "%sguidance/" $base) "code" (printf "%scode/" $base) -}}
 <nav class="sistent-tabs" aria-label="{{ $s.heading | default .Title }} documentation">
   {{- range slice "overview" "guidance" "code" }}{{ if in $tabs . }}
-  <a href="{{ index $urls . | relURL }}"{{ if eq . $s.tab }} class="active" aria-current="page"{{ end }}>{{ . | title }}</a>
+  <a href="{{ index $urls . | partial "functions/rel.html" }}"{{ if eq . $s.tab }} class="active" aria-current="page"{{ end }}>{{ . | title }}</a>
   {{- end }}{{ end }}
 </nav>

@@ -37,17 +37,17 @@
 <section class="kanvas-fs kanvas-fs--{{ $kind }}" data-island="kanvas-feature-scroll">
   <div class="kanvas-fs__container">
     {{- if eq $kind "collaborator" }}
-    <a class="kanvas-fs__link" href="{{ $d.url }}">{{ $heading | safeHTML }}</a>
+    <a class="kanvas-fs__link" href="{{ partial "functions/href.html" $d.url }}">{{ $heading | partial "content.html" }}</a>
     <div class="kanvas-fs__content">
-      <a class="kanvas-fs__diagram" href="{{ $d.url }}" tabindex="-1" aria-hidden="true">{{ $diagram | safeHTML }}</a>
-      <ul class="kanvas-fs__features">{{ $list | safeHTML }}</ul>
+      <a class="kanvas-fs__diagram" href="{{ partial "functions/href.html" $d.url }}" tabindex="-1" aria-hidden="true">{{ $diagram | partial "content.html" }}</a>
+      <ul class="kanvas-fs__features">{{ $list | partial "content.html" }}</ul>
     </div>
     {{- else }}
-    <a class="kanvas-fs__link" href="{{ $d.url }}">
-      {{ $heading | safeHTML }}
+    <a class="kanvas-fs__link" href="{{ partial "functions/href.html" $d.url }}">
+      {{ $heading | partial "content.html" }}
       <div class="kanvas-fs__content">
-        <div class="kanvas-fs__diagram" aria-hidden="true">{{ $diagram | safeHTML }}</div>
-        <ul class="kanvas-fs__features">{{ $list | safeHTML }}</ul>
+        <div class="kanvas-fs__diagram" aria-hidden="true">{{ $diagram | partial "content.html" }}</div>
+        <ul class="kanvas-fs__features">{{ $list | partial "content.html" }}</ul>
       </div>
     </a>
     {{- end }}

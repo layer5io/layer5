@@ -98,6 +98,11 @@ jobs:
       - name: Hugo build metrics
         run: node scripts/ci-summary.mjs report .bench/metrics-hugo-*.json
 
+      # Phase 5: every redirects.yaml / redirect_from source has a stub that refreshes to the same final URL as live
+      # (scripts/redirects.expected), with canonical + noindex, and no stub points at another stub.
+      - name: Redirect parity
+        run: node scripts/check-redirects.mjs --public public
+
       # Config: hugo/pagefind.yml (read from the working directory); version: the lockfile's pagefind.
       - name: Search index (Pagefind)
         run: npx --no-install pagefind --site public
@@ -152,6 +157,27 @@ jobs:
       - name: Verify URLs (MISSING per collection)
         run: make check-urls
 
+      # P5 SEO parity, report only: title, description, robots, canonical, og:* and twitter:* of every inventory URL
+      # against the deployed Gatsby page (scripts/head-diff.mjs). The Gatsby heads are cached per gh-pages commit.
+      - name: gh-pages commit
+        id: ghpages
+        run: echo "sha=$(git -C .bench/live rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v4
+        id: gatsby-heads
+        with:
+          path: hugo/.bench/gatsby-heads.json
+          key: gatsby-heads-${{ steps.ghpages.outputs.sha }}-${{ hashFiles('hugo/scripts/head-diff.mjs', 'hugo/.bench/url-inventory.json') }}
+
+      - name: Gatsby head snapshot
+        if: steps.gatsby-heads.outputs.cache-hit != 'true'
+        run: node scripts/head-diff.mjs snapshot --inventory .bench/url-inventory.json --gh-pages .bench/live --out .bench/gatsby-heads.json
+
+      - name: Head diff (report)
+        run: |
+          node scripts/head-diff.mjs diff --gatsby .bench/gatsby-heads.json --public public --report .bench/head-diff
+          cat .bench/head-diff.md >> "$GITHUB_STEP_SUMMARY"
+
       # check-links needs the URL inventory, so it runs here. It lists links to live URLs not built yet as "pending"
       # and links that are 404 on live too (scripts/check-links.known) as "known", fails on anything else, and writes
       # both sets to .lycheeignore so lychee stays a strict gate for every other link.
@@ -171,7 +197,48 @@ jobs:
           path: |
             hugo/.bench/url-inventory.json
             hugo/.bench/verify-urls.json
+            hugo/.bench/head-diff.md
+            hugo/.bench/head-diff.json
           retention-days: 7
+
+  # Phase 5 accessibility gate: pa11y-ci (axe runner, WCAG 2.1 AA) on one URL per layout at 1280 and 375 px, in the
+  # light and the dark theme. Fails on any serious or critical violation. URLs and exclusions: hugo/.pa11yci.cjs.
+  a11y:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [light, dark]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: hugo/.pa11yci.cjs
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: hugo/public
+
+      - name: Serve the site
+        run: |
+          python3 -m http.server 1313 --bind 127.0.0.1 --directory public > "$RUNNER_TEMP/http.log" 2>&1 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:1313/ && exit 0; sleep 1; done; exit 1
+
+      # The runner's Chrome; puppeteer's own download is skipped.
+      - name: pa11y-ci (${{ matrix.theme }})
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+          CHROME_PATH: /usr/bin/google-chrome
+          PA11Y_BASE: http://127.0.0.1:1313
+          PA11Y_THEME: ${{ matrix.theme }}
+        run: npx -y pa11y-ci@5.0.0 --config .pa11yci.cjs
 
   # P1-01 Gatsby baseline: manual only (workflow_dispatch with gatsby_baseline: true), same runner and Node setup as
   # build-and-deploy-site.yml. Measures the production `npm run build` of gatsby_ref and uploads its URL list.

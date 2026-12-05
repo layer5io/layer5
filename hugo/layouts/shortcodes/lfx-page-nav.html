@@ -2,7 +2,7 @@
   <div class="lfx-page-nav__card">
     <p class="lfx-page-nav__title">On this page</p>
     <div class="lfx-page-nav__list">
-      {{ .Inner | markdownify }}
+      {{ .Inner | markdownify | partial "content.html" }}
     </div>
   </div>
 </nav>

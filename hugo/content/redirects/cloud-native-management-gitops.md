@@ -1,7 +1,7 @@
 ---
-title: "Redirect to /solutions/gitops"
+title: "Redirect to /solutions/gitops/"
 url: "/cloud-native-management/gitops/"
-target: "/solutions/gitops"
+target: "/solutions/gitops/"
 layout: "redirect"
 outputs:
   - HTML

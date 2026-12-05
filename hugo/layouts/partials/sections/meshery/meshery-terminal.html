@@ -25,12 +25,12 @@
     {{- range $i, $s := $d.steps }}
     <li class="mshr-step" data-step="{{ $i }}">
       <h2>{{ $s.name }}</h2>
-      <div class="mshr-step__description">{{ $s.description | safeHTML }}</div>
+      <div class="mshr-step__description">{{ $s.description | partial "content.html" }}</div>
       <div class="mshr-logo-list">
         <ul>
           {{- range $s.logos }}
           {{- $ext := hasPrefix .link "http" }}
-          <li><a href="{{ .link }}" aria-label="{{ .alt }}" title="{{ .alt }}"{{ if $ext }} target="_blank" rel="noopener noreferrer"{{ end }}{{ with .platform }} data-mshr-platform="{{ . }}"{{ end }}>{{ partial "image.html" (dict "src" .src "alt" .alt) }}</a></li>
+          <li><a href="{{ partial "functions/href.html" .link }}" aria-label="{{ .alt }}" title="{{ .alt }}"{{ if $ext }} target="_blank" rel="noopener noreferrer"{{ end }}{{ with .platform }} data-mshr-platform="{{ . }}"{{ end }}>{{ partial "image.html" (dict "src" .src "alt" .alt) }}</a></li>
           {{- end }}
         </ul>
       </div>

@@ -32,7 +32,7 @@
     <tbody>
       {{- if $front }}
       <tr>
-        <td><a href="{{ .site }}" target="_blank" rel="noreferrer">{{ partial "handbook/repo-icon.html" (dict "page" $page "src" .image "class" "site-icon" "alt" (printf "%s site" .project)) }}</a></td>
+        <td><a href="{{ partial "functions/href.html" .site }}" target="_blank" rel="noreferrer">{{ partial "handbook/repo-icon.html" (dict "page" $page "src" .image "class" "site-icon" "alt" (printf "%s site" .project)) }}</a></td>
         <td>{{ .project }}</td>
         <td>{{ .language }}</td>
         <td>{{ partial "handbook/repo-maintainers.html" . }}</td>
@@ -44,7 +44,7 @@
         <td>{{ partial "handbook/repo-maintainers.html" . }}</td>
       {{- end }}
         <td>
-          <a href="{{ .repository }}" target="_blank" rel="noreferrer" aria-label="{{ .project }} on GitHub">{{ with $github }}<span class="hb-repo__img"><img class="github-icon" src="{{ .RelPermalink }}" alt="" loading="lazy"></span>{{ end }}</a>
+          <a href="{{ partial "functions/href.html" .repository }}" target="_blank" rel="noreferrer" aria-label="{{ .project }} on GitHub">{{ with $github }}<span class="hb-repo__img"><img class="github-icon" src="{{ .RelPermalink }}" alt="" loading="lazy"></span>{{ end }}</a>
           <div class="accessRequired">{{ .accessRequired }}</div>
         </td>
       </tr>

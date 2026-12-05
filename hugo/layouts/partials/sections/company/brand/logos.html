@@ -18,11 +18,11 @@
     {{- $rowsHTML = printf `%s<div class="b-row b-row--vcenter%s%s %s"%s>%s</div>` $rowsHTML (cond ($b.row_hcenter | default false) " b-row--hcenter" "") (cond ($b.row_wrap | default false) " b-row--wrap" "") $cls (cond (ne $style "") (printf ` style="%s"` $style) "") $r -}}
   {{- end -}}
   {{- if eq $b.lightbox false -}}
-    {{ $rowsHTML | safeHTML }}
+    {{ $rowsHTML | partial "content.html" }}
   {{- else if $b.wrap_col -}}
-  <div class="b-col b-col-{{ $b.wrap_col }}"><div class="brand-lightbox" data-island="lightbox">{{ $rowsHTML | safeHTML }}</div></div>
+  <div class="b-col b-col-{{ $b.wrap_col }}"><div class="brand-lightbox" data-island="lightbox">{{ $rowsHTML | partial "content.html" }}</div></div>
   {{- else -}}
-  <div class="brand-lightbox" data-island="lightbox">{{ $rowsHTML | safeHTML }}</div>
+  <div class="brand-lightbox" data-island="lightbox">{{ $rowsHTML | partial "content.html" }}</div>
   {{- end }}
   {{- if ne $b.lightbox false }}{{ partial "island.html" (dict "page" $page "name" "lightbox") }}{{ end }}
 </div>

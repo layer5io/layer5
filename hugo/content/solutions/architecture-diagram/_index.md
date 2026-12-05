@@ -1,5 +1,6 @@
 ---
 title: "Design Architecture Diagram"
+seo_title: "Design Architecture Diagram | Layer5"  # <title> on live (src/pages/solutions/*/index.js Head)
 description: "Create architecture diagram for AWS, GCP or Kubernetes"
 type: page
 layout: solutions-architecture-diagram

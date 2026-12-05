@@ -19,7 +19,7 @@
     {{- end }}
     <article class="l5-doc__body">
       {{ partial "breadcrumbs.html" . }}
-      <div class="prose">{{ .Content }}</div>
+      <div class="prose">{{ partial "content.html" . }}</div>
       {{ with partial "shells/hook.html" (merge $hook (dict "name" "after-content")) }}{{ partial . $page }}{{ end }}
       {{- if not .IsSection }}
       {{- $i := 0 }}{{ range $k, $p := $list }}{{ if eq $p $page }}{{ $i = $k }}{{ end }}{{ end }}

@@ -1,6 +1,6 @@
 {{- /* Gatsby: src/components/Learn-Components/Card-Component. Context: a learning path section page. */ -}}
 {{- $slug := .Params.learnpath | default (path.Base .File.Dir) -}}
-{{- $url := .RelPermalink | default (printf "/learn/learning-paths/%s/" $slug | relURL) -}}
+{{- $url := .RelPermalink | default (printf "/learn/learning-paths/%s/" $slug | partial "functions/rel.html") -}}
 {{- $count := len .Sections -}}
 {{- $title := .Title | default .Params.courseTitle -}}
 {{- $color := .Params.themeColor | default "rgb(117, 232, 168)" -}}
@@ -18,7 +18,7 @@
     {{ with .Params.cardImage }}<div class="lp-card__image">{{ partial "image.html" (dict "page" $ "src" . "alt" $title) }}</div>{{ end }}
   </div>
   {{- else }}
-  <a href="{{ $url }}" class="lp-card__link">
+  <a href="{{ partial "functions/href.html" $url }}" class="lp-card__link">
     <div class="lp-card__parent lp-card__parent--active" style="{{ printf "border-top-color: %s" $color | safeCSS }}">
       <div>
         <div class="lp-card__head">

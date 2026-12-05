@@ -1,6 +1,10 @@
+{{- /* Redirect stub for content/redirects/*.md (src/utils/redirects.yaml, written by scripts/generate-redirects.mjs).
+       Same shape as layouts/alias.html: canonical to the absolute target, robots noindex, meta refresh to the
+       base-relative target, so the redirect stays on the local server or PR preview. */ -}}
 {{- $target := .Params.target -}}
 {{- $isExternal := or (hasPrefix $target "http://") (hasPrefix $target "https://") -}}
 {{- $abs := cond $isExternal $target (absURL (strings.TrimPrefix "/" $target)) -}}
+{{- $to := partial "functions/href.html" $target -}}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +12,6 @@
   <title>{{ $abs }}</title>
   <link rel="canonical" href="{{ $abs }}">
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url={{ $abs }}">
+  <meta http-equiv="refresh" content="0; url={{ $to }}">
 </head>
 </html>

@@ -6,7 +6,7 @@
     <div class="op-features__wrap">
       {{- range $i, $f := . }}
       <div class="cnm-col cnm-col--sm-12 cnm-col--md-6 cnm-col--lg-4">
-        <a class="op-card__link" href="{{ $f.url }}">
+        <a class="op-card__link" href="{{ partial "functions/href.html" $f.url }}">
           <div class="op-card{{ with $f.variant }} op-card--{{ . }}{{ end }}" data-feature-id="Feature{{ add $i 1 }}">
             <div class="op-card__docs">{{ partial "sections/kanvas/operate/docs-icon.html" }}</div>
             <div class="op-card__image">

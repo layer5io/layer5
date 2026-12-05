@@ -6,7 +6,7 @@
   <div class="legal-layout">
     {{ partial "sections/company/legal/toc.html" . }}
     <div class="terms-content">
-      {{ .Content }}
+      {{ partial "content.html" . }}
     </div>
   </div>
   {{ partial "sections/company/legal/pagination.html" . }}

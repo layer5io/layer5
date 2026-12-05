@@ -3,11 +3,14 @@
  * js-budget.mjs — P4-00: JavaScript shipped per page, for the CI job summary.
  *
  *   node scripts/js-budget.mjs --public public [--urls scripts/js-budget.urls] [--max-base 5120] [--out .bench/js-budget.json]
+ *     [--max-page 51200 [--page-exempt '^/projects/sistent/']]
  *
  * For each URL in the list (the 20 most-visited live pages), sums the gzip size (level 9) of every local
  * <script src> the page loads, and names its islands (<script data-island-script>). It also checks the budget a
  * page with no islands must meet: the JS every page loads (site bundle, no islands, no section scripts) is at most
- * --max-base bytes gzip. Exit 1 when it is over. The Pagefind index size is reported when public/pagefind exists.
+ * --max-base bytes gzip. Exit 1 when it is over. With --max-page (Phase 5 budget: 50 KB), every listed page must load at
+ * most that many bytes of JS gzip, except pages whose path matches --page-exempt (default: the Sistent docs, whose React
+ * bundle was measured and agreed in P1-11); exit 1 when one is over. The Pagefind index size is reported when public/pagefind exists.
  * Markdown goes to stdout and, in CI, to $GITHUB_STEP_SUMMARY. Zero dependencies.
  */
 import fs from 'node:fs';
@@ -53,6 +56,14 @@ export function measurePage(publicDir, url, basePath = '/') {
   };
 }
 
+export const SISTENT_EXEMPT = '^/projects/sistent/';
+
+/* Pages over the per-page JS budget (missing pages and exempt paths are skipped). */
+export function overPageBudget(pages, maxPage, exempt = SISTENT_EXEMPT) {
+  const skip = exempt ? new RegExp(exempt) : null;
+  return pages.filter((p) => !p.missing && p.gzip > maxPage && !(skip && skip.test(p.url)));
+}
+
 function dirBytes(dir) {
   let n = 0;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -64,12 +75,15 @@ function dirBytes(dir) {
 
 const kb = (b) => `${(b / 1024).toFixed(1)} KB`;
 
-export function report({ pages, base, maxBase, pagefind }) {
+export function report({ pages, base, maxBase, pagefind, maxPage = null, over = [] }) {
   const lines = ['### JavaScript per page (gzip)', '', '| URL | JS (gzip) | scripts | islands |', '|---|---:|---:|---|'];
   for (const p of pages) {
     lines.push(p.missing ? `| \`${p.url}\` | not built | | |` : `| \`${p.url}\` | ${kb(p.gzip)} | ${p.scripts} | ${p.islands.join(', ') || '—'} |`);
   }
   lines.push('', `Every page (no islands): **${kb(base)}** gzip, budget ${kb(maxBase)}: ${base <= maxBase ? 'OK' : '**over budget**'}.`);
+  if (maxPage != null) {
+    lines.push('', `Per page (Sistent docs exempt): budget ${kb(maxPage)}: ${over.length ? `**over budget**: ${over.map((p) => `\`${p.url}\` ${kb(p.gzip)}`).join(', ')}` : 'OK'}.`);
+  }
   if (pagefind != null) lines.push('', `Pagefind index: **${(pagefind / 1048576).toFixed(1)} MB** (\`public/pagefind\`).`);
   return `${lines.join('\n')}\n`;
 }
@@ -79,6 +93,8 @@ function main(argv) {
   const publicDir = get('--public', 'public');
   const basePath = get('--base-path', '/');
   const maxBase = Number(get('--max-base', 5120));
+  const maxPage = argv.includes('--max-page') ? Number(get('--max-page')) : null;
+  const exempt = get('--page-exempt', SISTENT_EXEMPT);
   const urlsFile = get('--urls', new URL('./js-budget.urls', import.meta.url).pathname);
   const urls = fs.readFileSync(urlsFile, 'utf8').split('\n').map((l) => l.replace(/#.*/, '').trim()).filter(Boolean);
   const pages = urls.map((u) => measurePage(publicDir, u, basePath));
@@ -89,16 +105,18 @@ function main(argv) {
   const pf = path.join(publicDir, 'pagefind');
   const pagefind = fs.existsSync(pf) ? dirBytes(pf) : null;
 
-  const md = report({ pages, base, maxBase, pagefind });
+  const over = maxPage == null ? [] : overPageBudget(pages, maxPage, exempt);
+  const md = report({ pages, base, maxBase, pagefind, maxPage, over });
   process.stdout.write(md);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${md}\n`);
   const out = get('--out');
-  if (out) fs.writeFileSync(out, JSON.stringify({ pages, base, maxBase, pagefind }, null, 2));
+  if (out) fs.writeFileSync(out, JSON.stringify({ pages, base, maxBase, maxPage, over: over.map((p) => p.url), pagefind }, null, 2));
   const bad = pages.filter((p) => p.unresolved?.length);
   for (const p of bad) console.error(`js-budget: ${p.url} loads scripts missing from ${publicDir}: ${p.unresolved.join(', ')}`);
   if (basePage.missing) { console.error('js-budget: no 404.html to measure the every-page JS'); return 1; }
   if (base > maxBase) { console.error(`js-budget: every-page JS is ${base} B gzip, over the ${maxBase} B budget`); return 1; }
-  return bad.length ? 1 : 0;
+  for (const p of over) console.error(`js-budget: ${p.url} loads ${p.gzip} B of JS gzip, over the ${maxPage} B per-page budget`);
+  return bad.length || over.length ? 1 : 0;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) process.exit(main(process.argv.slice(2)));

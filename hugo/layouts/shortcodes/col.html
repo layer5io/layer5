@@ -6,5 +6,5 @@
 {{- $xl := .Get "xl" | default "" -}}
 {{- $class := .Get "class" | default (.Get "className" | default "") -}}
 <div{{ with $id }} id="{{ . }}"{{ end }} class="col{{ with $xs }} col--xs-{{ . }}{{ end }}{{ with $sm }} col--sm-{{ . }}{{ end }}{{ with $md }} col--md-{{ . }}{{ end }}{{ with $lg }} col--lg-{{ . }}{{ end }}{{ with $xl }} col--xl-{{ . }}{{ end }}{{ with $class }} {{ . }}{{ end }}">
-  {{ .Inner | markdownify }}
+  {{ .Inner | markdownify | partial "content.html" }}
 </div>

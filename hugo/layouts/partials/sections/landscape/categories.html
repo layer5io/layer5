@@ -12,7 +12,7 @@
     <h3 class="category-row-heading">{{ .title }}</h3>
     <ul class="category">
       {{- range .items }}{{ if .name -}}
-      <li><div class="tooltip"><a href="{{ .link }}" rel="nofollow"{{ with .desc }} title="{{ . }}"{{ end }}>{{ .name }}</a></div></li>
+      <li><div class="tooltip"><a href="{{ partial "functions/href.html" .link }}" rel="nofollow"{{ with .desc }} title="{{ . }}"{{ end }}>{{ .name }}</a></div></li>
       {{- end }}{{ end }}
     </ul>
   </div>

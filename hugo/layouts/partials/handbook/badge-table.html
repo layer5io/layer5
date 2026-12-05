@@ -17,7 +17,7 @@
         </td>
         <td><b>{{ .name }}</b></td>
         <td><code>{{ .key }}</code></td>
-        <td>{{ .description | safeHTML }}</td>
+        <td>{{ .description | partial "content.html" }}</td>
       </tr>
       {{- end }}
     </tbody>

@@ -1,3 +1,3 @@
 {{- /* One swatch (Gatsby: src/components/ColorBox). Params: name, rgb, hex, dark, box. */ -}}
 {{- $swatch := printf `<div class="color-box%s" style="--swatch: %s"><div class="b-col"><div class="PalletBox"><div class="b-row"><h4 class="color-name">%s</h4></div><div class="color-data"><div class="b-row">RGB %s<br>%s</div></div></div></div></div>` (cond (.dark | default false) " color-box--dark" "") .hex (.name | htmlEscape) .rgb .hex -}}
-{{- with .box }}<div class="{{ . }}">{{ $swatch | safeHTML }}</div>{{ else }}{{ $swatch | safeHTML }}{{ end -}}
+{{- with .box }}<div class="{{ . }}">{{ $swatch | partial "content.html" }}</div>{{ else }}{{ $swatch | partial "content.html" }}{{ end -}}

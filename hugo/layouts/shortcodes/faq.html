@@ -12,15 +12,15 @@
         <div class="faq-answer">
           {{- if reflect.IsSlice .answer -}}
             {{- range .answer }}
-              <p>{{ . | markdownify }}</p>
+              <p>{{ . | markdownify | partial "content.html" }}</p>
             {{- end -}}
           {{- else -}}
-            {{ .answer | markdownify }}
+            {{ .answer | markdownify | partial "content.html" }}
           {{- end -}}
           {{- $link := .link -}}
           {{- $linktext := .linktext | default "Learn more" -}}
           {{- with $link }}
-            <p><a href="{{ . | relURL }}">{{ $linktext }} &rarr;</a></p>
+            <p><a href="{{ . | partial "functions/rel.html" }}">{{ $linktext }} &rarr;</a></p>
           {{- end }}
         </div>
       </details>

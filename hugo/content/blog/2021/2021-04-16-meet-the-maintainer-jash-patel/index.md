@@ -23,7 +23,7 @@ categories: ["Open Source"]
   Next on Layer5 Meet the Maintainer’s series, we have Jash Patel. Jash is a
   Computer Science undergraduate at the Indian Institute of Technology and a
   maintainer for the Layer5 website -
-[Service Mesh Performance](/projects/cloud-native-performance){" "}
+[Service Mesh Performance](/projects/cloud-native-performance) 
   and
 [Service Mesh Landscape](/service-mesh-landscape). He works with
   React, Gatsby, Jekyll, and Discourse and loves contributing to Open Source.

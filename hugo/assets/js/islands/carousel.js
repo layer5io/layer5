@@ -62,7 +62,11 @@ function carousel(root) {
   slides.forEach((s, i) => {
     s.ci = i;
     s.classList.add('c-slide');
-    if (!s.hasAttribute('role')) s.setAttribute('role', 'group');
+    // A slide that is itself a link or button keeps its role and its own name (a group role would hide the link from
+    // screen readers, and "n of m" would replace its name).
+    if (s.matches('a[href], button')) return;
+    // A <li> keeps its listitem role (a role=group child would break the <ul>, axe "list"); others become groups.
+    if (!s.hasAttribute('role') && s.tagName !== 'LI') s.setAttribute('role', 'group');
     s.setAttribute('aria-roledescription', 'slide');
     if (!s.hasAttribute('aria-label')) s.setAttribute('aria-label', `${i + 1} of ${n}`);
   });

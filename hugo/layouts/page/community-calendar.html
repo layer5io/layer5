@@ -11,7 +11,7 @@
   <div class="container">
     <div class="cm-cal__wrapper">
       {{- /* The "Add To Your Calendar" button is in the calendar's toolbar (params.calendar.add_url), as on live. */}}
-      <div class="cm-cal__grid" data-island="calendar">{{ .Content }}</div>
+      <div class="cm-cal__grid" data-island="calendar">{{ partial "content.html" . }}</div>
     </div>
   </div>
   {{ partial "sections/community/meetings-table.html" (dict "rows" (where $d.meetings "archived" "!=" true) "header" true) }}

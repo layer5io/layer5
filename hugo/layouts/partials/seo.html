@@ -1,36 +1,62 @@
 {{- /*
-  seo.html: per-page meta, src/components/seo.js parity. Front matter it reads:
-    seo_title      title override (partials/seo-title.html)
-    description    meta/og/twitter description, untruncated (collections also try abstract / bio / subtitle, as their
-                   Gatsby templates do); then params.seo_description (Gatsby siteMetadata.description), params.description
-    image          og/twitter/meta image, resolved like Gatsby's toAbsoluteUrl via partials/image-resolve.html:
-                   page bundle resource -> assets/images/<path> -> static path. Collections fall back to the field
-                   their Gatsby template passes (thumbnail, thumbnail_svg, image_path, integrationIcon), then params.image.
-    keywords       list or string -> <meta name="keywords">
-    canonical      canonical override (Gatsby canonical prop); default .Permalink (trailing slash, P1-09)
-    schema_markup  map/list or JSON string -> page-level <script type="application/ld+json"> (Gatsby schemaMarkup)
+  seo.html: per-page meta, src/components/seo.js parity (scripts/head-diff.mjs checks every live URL). Front matter it reads:
+    seo_title        title override (partials/seo-title.html)
+    description      meta/og/twitter description, untruncated. Collections use the field their Gatsby template passes
+                     to <SEO> instead (abstract, subtitle, bio; programs and learning-path chapters pass none). Then
+                     params.seo_description (Gatsby siteMetadata.description), params.description.
+    seo_description  description override for this page only (wins over every other source)
+    image            og/twitter/meta image, resolved like Gatsby's toAbsoluteUrl via partials/image-resolve.html:
+                     page bundle resource -> assets/images/<path> -> static path. Collections fall back to the field
+                     their Gatsby template passes (thumbnail, thumbnail_svg, image_path, integrationIcon,
+                     executive_image), then params.image.
+    keywords         list or string -> <meta name="keywords">
+    canonical        canonical override (Gatsby canonical prop, ignored in previews like Gatsby); default the page URL
+                     (trailing slash, P1-09). Absolute production URL, never base-relative.
+    robots           <meta name="robots"> value (e.g. "noindex"); previews always get "noindex, nofollow"
+    schema_markup    map/list or JSON string -> page-level <script type="application/ld+json"> (Gatsby schemaMarkup)
+  Every page also links the sitemap index and the four RSS feeds, as gatsby-plugin-sitemap/-feed do on live.
 */ -}}
+{{- $preview := or (eq hugo.Environment "preview") (eq (getenv "HUGO_PREVIEW") "true") -}}
 {{- $title := partial "seo-title.html" . -}}
-{{- /* Per-collection fallbacks: the fields each Gatsby template passes to <SEO> (src/templates/*-single.js). */ -}}
+{{- /* Per-collection fields: what each Gatsby template passes to <SEO> (src/templates/*.js). */ -}}
 {{- $type := .Type -}}
+{{- $imgPage := . -}}
 {{- $descKeys := slice "description" -}}
 {{- $imgKeys := slice "image" -}}
 {{- if in (slice "blog" "events" "news" "resources" "workshops" "service-mesh-books" "service-mesh-workshops") $type }}{{ $imgKeys = $imgKeys | append "thumbnail" "thumbnail_svg" }}{{ end -}}
 {{- if eq $type "blog" }}{{ $imgKeys = $imgKeys | append "darkthumbnail" "darkthumbnail_svg" }}{{ end -}}
-{{- if in (slice "workshops" "service-mesh-books" "service-mesh-workshops") $type }}{{ $descKeys = $descKeys | append "abstract" }}{{ end -}}
-{{- if eq $type "members" }}{{ $imgKeys = $imgKeys | append "image_path" }}{{ $descKeys = $descKeys | append "bio" }}{{ end -}}
-{{- if eq $type "integrations" }}{{ $imgKeys = $imgKeys | append "integrationIcon" }}{{ $descKeys = $descKeys | append "subtitle" }}{{ end -}}
+{{- /* Single pages only: the collection list pages pass their own description, like any page. */ -}}
+{{- if .IsPage -}}
+  {{- if in (slice "workshops" "service-mesh-books" "service-mesh-workshops" "careers") $type }}{{ $descKeys = slice "abstract" }}{{ end -}}
+  {{- if eq $type "members" }}{{ $imgKeys = $imgKeys | append "image_path" }}{{ $descKeys = $descKeys | append "bio" }}{{ end -}}
+  {{- if eq $type "integrations" }}{{ $imgKeys = $imgKeys | append "integrationIcon" }}{{ $descKeys = slice "subtitle" }}{{ end -}}
+  {{- if eq .Section "programs" }}{{ $descKeys = slice }}{{ end -}}
+{{- end -}}
+{{- /* executive-bio.js: <SEO title={name} image={executive_image} /> of the member the stub points at. */ -}}
+{{- if eq .Layout "executive-bio" }}{{ with .Params.source_page }}{{ with site.GetPage . }}{{ $imgPage = . }}{{ $imgKeys = slice "executive_image" }}{{ end }}{{ end }}{{ $descKeys = slice }}{{ end -}}
 {{- $desc := "" -}}
 {{- range $descKeys }}{{ if not $desc }}{{ with index $.Params (lower .) }}{{ $desc = . }}{{ end }}{{ end }}{{ end -}}
+{{- /* Learning paths: course-overview.js and courses-list.js pass fixed descriptions, learn-chapter.js none. */ -}}
+{{- with .Params.pageType -}}
+  {{- if eq . "course" }}{{ $desc = "Learn Cloud Native: Kubernetes, Istio, Prometheus, Jaeger, Linkerd, Envoy, Open Policy Agent, Microservices, Docker..." -}}
+  {{- else if eq . "learnpath" }}{{ $desc = "Learn Cloud Native Infrastructure: Kubernetes, Prometheus, Fluentd, Envoy, Istio, GitHub, Linkerd, Open Policy Agent..." -}}
+  {{- else if eq . "chapter" }}{{ $desc = "" }}{{ end -}}
+{{- end -}}
+{{- /* sistent-component.js: "<Component Name> component guidance, ..." when the page has no description. */ -}}
+{{- if and (eq $type "sistent") (not $desc) .Params.componentName -}}
+  {{- $words := slice }}{{ range split .Params.componentName "-" }}{{ $words = $words | append (printf "%s%s" (upper (substr . 0 1)) (substr . 1)) }}{{ end -}}
+  {{- $desc = printf "%s component guidance, usage, and code reference from Sistent, Layer5's open source design system for cloud native applications." (delimit $words " ") -}}
+{{- end -}}
+{{- with .Params.seo_description }}{{ $desc = . }}{{ end -}}
 {{- $desc = $desc | default site.Params.seo_description | default site.Params.description | plainify | htmlUnescape | strings.TrimSpace -}}
 {{- $src := "" -}}
-{{- range $imgKeys }}{{ if not $src }}{{ with index $.Params (lower .) }}{{ $src = . }}{{ end }}{{ end }}{{ end -}}
+{{- range $imgKeys }}{{ if not $src }}{{ with index $imgPage.Params (lower .) }}{{ $src = . }}{{ end }}{{ end }}{{ end -}}
 {{- $image := "" -}}
 {{- with $src -}}
   {{- if findRE `^(?:[a-zA-Z]+:)?//` . 1 -}}
     {{- $image = . -}}
   {{- else -}}
-    {{- $r := partial "image-resolve.html" (dict "page" $ "src" .) -}}
+    {{- $r := partial "image-resolve.html" (dict "page" $imgPage "src" .) -}}
     {{- with $r.res -}}
       {{- if and (reflect.IsImageResourceProcessable .) (gt .Width 1200) }}{{ $image = (.Resize "1200x webp q85").Permalink }}{{ else }}{{ $image = .Permalink }}{{ end -}}
     {{- else -}}
@@ -39,11 +65,28 @@
   {{- end -}}
 {{- end -}}
 {{- $image = $image | default (site.Params.image | default "/images/layer5-gradient.webp" | absURL) -}}
-{{- $canonical := .Permalink -}}
-{{- with .Params.canonical }}{{ $canonical = absURL . }}{{ end -}}
+{{- /* The page's own URL. A pager of the events list (/community/events/2/, …) is its own URL, as on live: build the
+     same paginator layouts/events/list.html builds (same list, so Hugo reuses it) and take its URL. */ -}}
+{{- $url := .Permalink -}}
+{{- if and (eq .Kind "section") (eq .Type "events") -}}
+  {{- $events := slice -}}
+  {{- range .RegularPages.GroupByDate "2006-01-02" }}{{ range sort .Pages "File.Path" }}{{ $events = $events | append . }}{{ end }}{{ end -}}
+  {{- with .Paginate $events }}{{ if gt .PageNumber 1 }}{{ $url = replaceRE `/{2,}` "/" .URL | absURL }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $canonical := $url -}}
+{{- /* courses-list.js and learn-chapter.js point the canonical of learning paths and chapters at the paths index. */ -}}
+{{- $canonicalParam := .Params.canonical -}}
+{{- if in (slice "learnpath" "chapter") .Params.pageType }}{{ $canonicalParam = $canonicalParam | default "/learn/learning-paths/" }}{{ end -}}
+{{- if not $preview }}{{ with $canonicalParam }}{{ $canonical = absURL . }}{{ end }}{{ end -}}
 <meta name="description" content="{{ $desc }}">
 <meta name="image" content="{{ $image }}">
 <meta name="author" content="Layer5, Inc.">
+{{- if $preview }}
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+{{- else }}{{ with .Params.robots }}
+<meta name="robots" content="{{ . }}">
+{{- end }}{{ end }}
 {{- with .Params.keywords }}
 <meta name="keywords" content="{{ if reflect.IsSlice . }}{{ delimit . ", " }}{{ else }}{{ . }}{{ end }}">
 {{- end }}
@@ -52,13 +95,17 @@
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:image" content="{{ $image }}">
-<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:url" content="{{ $url }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@layer5">
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $desc }}">
 <meta name="twitter:image" content="{{ $image }}">
-<meta name="twitter:url" content="{{ .Permalink }}">
+<meta name="twitter:url" content="{{ $url }}">
+<link rel="sitemap" type="application/xml" href="{{ "/sitemap-index.xml" | partial "functions/rel.html" }}">
+{{- range slice (slice "Layer5 News" "/news/feed.xml") (slice "Meshery RSSFeed" "/meshery-community-feed.xml") (slice "Layer5 Blog" "/blog/feed.xml") (slice "Layer5 Events" "/events/feed.xml") }}
+<link rel="alternate" type="application/rss+xml" title="{{ index . 0 }}" href="{{ index . 1 | partial "functions/rel.html" }}">
+{{- end }}
 {{- with .Params.schema_markup }}
 <script type="application/ld+json">{{ if reflect.IsMap . }}{{ . | jsonify | safeJS }}{{ else if reflect.IsSlice . }}{{ . | jsonify | safeJS }}{{ else }}{{ . | safeJS }}{{ end }}</script>
 {{- end }}
