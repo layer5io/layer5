@@ -1,0 +1,7 @@
+# /unsubscribe (Gatsby src/components/ContactCard-unsubscribe, form "unsubscribe"). The success text follows the API
+# result: "You have been unsubscribed." or "This address is not subscribed."
+type: unsubscribe
+success: button
+errors: status
+fields:
+  - { name: EMAIL, type: email, required: true, placeholder: Email Address, autocomplete: email }

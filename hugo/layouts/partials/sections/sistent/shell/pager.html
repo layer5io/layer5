@@ -1,0 +1,21 @@
+{{- /* Previous / Next (port of SistentNavigation/pagination.js): data/sistent/nav.yaml `pager`, then every component's
+     overview, guidance and code pages sorted by component slug. Pages outside that list get no buttons, as on live. */ -}}
+{{- $order := dict "overview" 1 "guidance" 2 "code" 3 -}}
+{{- $routes := slice -}}
+{{- range site.Data.sistent.nav.pager }}{{ $routes = $routes | append (relURL .) }}{{ end -}}
+{{- $comp := slice -}}
+{{- range $pg := where site.Pages "Params.sistent.group" "components" -}}
+  {{- $p := $pg.Params.sistent -}}
+  {{- with $p.tab -}}
+    {{- $comp = $comp | append (dict "key" (printf "%s %d" $p.component (index $order . | default 9)) "url" $pg.RelPermalink) -}}
+  {{- end -}}
+{{- end -}}
+{{- range sort $comp "key" }}{{ $routes = $routes | append .url }}{{ end -}}
+{{- $i := -1 -}}
+{{- range $k, $u := $routes }}{{ if eq $u $.RelPermalink }}{{ $i = $k }}{{ end }}{{ end -}}
+{{- if ge $i 0 }}
+<div class="sistent-pager">
+  {{- if gt $i 0 }}{{ partial "button.html" (dict "url" (index $routes (sub $i 1)) "text" "← Previous" "style" "secondary") }}{{ end -}}
+  {{- if lt $i (sub (len $routes) 1) }}{{ partial "button.html" (dict "url" (index $routes (add $i 1)) "text" "Next →" "style" "primary") }}{{ end -}}
+</div>
+{{- end }}

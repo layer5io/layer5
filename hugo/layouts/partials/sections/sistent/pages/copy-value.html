@@ -1,0 +1,6 @@
+{{- /*
+  Copy-to-clipboard token button (port of src/components/CopyValue): {{ partial "sections/sistent/pages/copy-value.html" "theme.palette.text.default" }}.
+  The tooltip text ("Click to copy to clipboard" → "Copied" / "Copy failed") is swapped by assets/js/islands/sistent/pages.js;
+  the page that uses this partial declares that island.
+*/ -}}
+<span class="sp-copy"><button type="button" class="sp-copy__btn" data-sp-copy="{{ . }}" aria-label="Copy {{ . }} to clipboard"><span>{{ . }}</span></button><span class="sp-copy__tip" role="status" aria-live="polite">Click to copy to clipboard</span></span>

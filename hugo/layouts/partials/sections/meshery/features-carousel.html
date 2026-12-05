@@ -1,6 +1,6 @@
 {{- /* sections/meshery/features-carousel.html — Gatsby src/components/Features-carousel: a selectable feature list with
-       its image (>= 768px) and a one-slide carousel (< 768px). Both start on the first feature; assets/js/sections/meshery.js
-       switches them (Phase 4 island "features-carousel"). Context: (dict "features" <list> "id" "prefix" "heading" "Features") */ -}}
+       its image (>= 768px) and a one-slide carousel (< 768px). Both start on the first feature; the carousel island runs the
+       one-slide carousel (autoplay 3.5 s, infinite, dots) and assets/js/sections/meshery.js the feature list. Context: (dict "page" . "features" <list> "id" "prefix" "heading" "Features") */ -}}
 {{- $id := .id | default "mshr-feat" -}}
 {{- define "partials/inline/mshr-fc-content.html" -}}
   {{- $img := partial "image.html" (dict "src" .f.image "alt" .f.alt "sizes" "(min-width: 768px) 50vw, 100vw") -}}
@@ -22,8 +22,10 @@
   {{- end -}}
 {{- end -}}
 <div class="mshr-fc" data-island="features-carousel">
-  <div class="mshr-fc__carousel" data-mshr-carousel>
+  {{ partial "island.html" (dict "page" .page "name" "carousel") }}
+  <div class="mshr-fc__carousel" data-carousel="swap" data-carousel-slides=".mshr-fc__slide" data-carousel-loop data-carousel-autoplay="3500" data-carousel-media="(max-width: 767px)" data-carousel-label="{{ .heading | default "Features" }}">
     <h2 class="main-heading">{{ .heading | default "Features" }}</h2>
+    <div class="mshr-fc__slides">
     {{- range $i, $f := .features }}
     <div class="mshr-fc__slide" id="{{ $id }}-slide-{{ $i }}"{{ if $i }} hidden{{ end }}>
       <div class="feature active-feature">
@@ -33,9 +35,10 @@
       <div class="terminal-wrapper">{{ partial "inline/mshr-fc-content.html" (dict "f" $f) }}</div>
     </div>
     {{- end }}
+    </div>
     <ul class="mshr-fc__dots">
       {{- range $i, $f := .features }}
-      <li><button type="button" aria-controls="{{ $id }}-slide-{{ $i }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}" aria-label="Show feature {{ add $i 1 }}: {{ $f.title }}"></button></li>
+      <li><button type="button" data-carousel-dot aria-controls="{{ $id }}-slide-{{ $i }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}" aria-label="Show feature {{ add $i 1 }}: {{ $f.title }}"></button></li>
       {{- end }}
     </ul>
   </div>

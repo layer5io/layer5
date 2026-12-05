@@ -1,6 +1,6 @@
-// Sistent island runtime (P1-11 spike). Mounts registered demo components into
-// <div data-sistent-demo="Name"> placeholders written by the `sistent-demo` shortcode,
-// and keeps SistentThemeProvider in step with the site toggle (<html data-theme>).
+// Sistent island runtime (shared by every /projects/sistent/* page through docs.jsx). Mounts registered demo
+// components into <div data-sistent-demo="Name" data-sistent-set="module"> placeholders written by the
+// `sistent-demo` shortcode, and keeps SistentThemeProvider in step with the site toggle (<html data-theme>).
 import React, { useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { Box, SistentThemeProvider } from "@sistent/sistent";
@@ -28,14 +28,25 @@ export const ActionBox = ({ children }) => (
   <Box sx={{ display: "flex", justifyContent: "end", width: "100%", gap: "1rem" }}>{children}</Box>
 );
 
-export function mount(demos) {
+// sets: { button: { DemoName: Component, ... }, avatarGroup: {...} } (one entry per demos/<set>.jsx module;
+// a placeholder's data-sistent-set "avatar-group" matches the key avatarGroup).
+// A placeholder without data-sistent-set (or with an unknown set) is looked up in every module.
+export function mount(sets) {
+  const camel = (s) => String(s || "").replace(/-+([a-z0-9])/g, (_, c) => c.toUpperCase());
+  const find = (set, name) => {
+    const own = sets[camel(set)];
+    if (own && typeof own[name] === "function") return own[name];
+    for (const mod of Object.values(sets)) if (typeof mod[name] === "function") return mod[name];
+    return null;
+  };
   for (const el of document.querySelectorAll("[data-sistent-demo]")) {
-    const Demo = demos[el.dataset.sistentDemo];
+    const { sistentDemo: name, sistentSet: set } = el.dataset;
+    const Demo = find(set, name);
+    el.removeAttribute("aria-busy");
     if (!Demo) {
-      console.warn(`sistent island: no demo named "${el.dataset.sistentDemo}"`);
+      console.warn(`sistent island: no demo named "${name}"${set ? ` in "${set}"` : ""}`);
       continue;
     }
-    el.removeAttribute("aria-busy");
     createRoot(el).render(<Demo />);
   }
 }

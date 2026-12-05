@@ -24,4 +24,5 @@
   {{- else -}}
   <div class="brand-lightbox" data-island="lightbox">{{ $rowsHTML | safeHTML }}</div>
   {{- end }}
+  {{- if ne $b.lightbox false }}{{ partial "island.html" (dict "page" $page "name" "lightbox") }}{{ end }}
 </div>

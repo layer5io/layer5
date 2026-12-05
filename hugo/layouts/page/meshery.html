@@ -20,7 +20,7 @@
     </div>
     <div class="mshr-features">
       <div class="cnm-container">
-        {{ partial "sections/meshery/features-carousel.html" (dict "features" hugo.Data.meshery.features "id" "mshr-feat") }}
+        {{ partial "sections/meshery/features-carousel.html" (dict "page" . "features" hugo.Data.meshery.features "id" "mshr-feat") }}
       </div>
     </div>
     <div class="cnm-container">

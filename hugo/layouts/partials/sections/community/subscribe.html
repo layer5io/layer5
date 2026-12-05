@@ -1,14 +1,15 @@
 {{- /* "Join the <msg> community. Subscribe." band (src/sections/subscribe/subscribe.js, form "footer-subscribe").
-     Submits through the shared [data-newsletter] handler in assets/js/main.js. Input: dict "msg". */ -}}
+     Field and behavior: data/forms/subscribe.yaml (form island). Input: dict "msg". */ -}}
 <section class="cm-subscribe">
-  <form class="cm-subscribe__form" name="contactform" method="post" data-newsletter data-endpoint="{{ site.Params.forms.newsletter }}" data-interests="community-newsletter" novalidate>
+  <form class="cm-subscribe__form" name="contactform" {{ partial "form-attrs.html" (dict "form" "subscribe") | safeHTMLAttr }}>
     <h2 class="cm-subscribe__title">Join the <span>{{ .msg }}</span> community. Subscribe.</h2>
-    <div class="cm-subscribe__fields">
+    <div class="cm-subscribe__fields" data-form-body>
       <label class="sr-only" for="cm-sub-email">Email Address</label>
-      <input id="cm-sub-email" type="email" name="EMAIL" placeholder="Email Address" autocomplete="email" required>
+      {{ partial "form-field.html" (dict "field" (index hugo.Data.forms.subscribe.fields 0) "style" "bare" "set" (dict "id" "cm-sub-email" "class" "")) }}
       <div class="sr-only" aria-hidden="true"><label for="cm-sub-website">Company website</label><input id="cm-sub-website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
       {{ partial "button.html" (dict "text" "Subscribe" "type" "submit" "style" "default") }}
-      <p class="form-status" role="status" aria-live="polite"></p>
+      <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+      {{ partial "form-noscript.html" }}
     </div>
   </form>
 </section>

@@ -4,8 +4,10 @@
 {{ define "main" }}
 {{- $d := hugo.Data.solutions.devrel -}}
 {{- $q := "sections/solutions/platform-engineering/inline-quote.html" -}}
+{{- partial "island.html" (dict "page" . "name" "inline-quote") -}}
 {{- $list := "sections/solutions/devrel/list.html" -}}
 {{- $slider := "sections/solutions/devrel/slider.html" -}}
+{{- partial "island.html" (dict "page" . "name" "carousel") -}}
 <div class="g-page sdr">
   <div class="sdr-header">
     <div class="g-container">

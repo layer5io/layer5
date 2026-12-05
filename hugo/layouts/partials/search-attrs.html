@@ -1,0 +1,17 @@
+{{- /* Pagefind attributes for <main> (P4 search). baseof.html: <main id="main"{{ partial "search-attrs.html" . | safeHTMLAttr }}>
+     Indexed: every page except tag and category pages, the 404, the migration POC pages and utility pages. Pages
+     without data-pagefind-body are skipped (alias stubs and redirect pages never have it).
+     Filter: section (label below, "Pages" for the rest); blog posts add a category filter in
+     partials/sections/blog/post-header.html. Meta: title (the page title, without " | Layer5"). */ -}}
+{{- $skipKinds := slice "term" "taxonomy" "404" -}}
+{{- $skipSections := slice "migration" -}}
+{{- $skipPaths := slice "/embed/" "/embed-test/" "/thank-you/" "/subscribe/" "/unsubscribe/" "/unsubscribed/" -}}
+{{- $labels := dict
+  "blog" "Blog" "news" "News" "resources" "Resources" "service-mesh-books" "Resources"
+  "integrations" "Integrations" "handbook" "Handbook" "learn" "Learn" "workshops" "Learn"
+  "events" "Events" "members" "Members" "programs" "Programs" "careers" "Company" "company" "Company" -}}
+{{- $path := strings.TrimPrefix (strings.TrimSuffix "/" ("" | relURL)) .RelPermalink -}}
+{{- if not (or (in $skipKinds .Kind) (in $skipSections .Section) (in $skipPaths $path) (eq .Params.search false)) -}}
+  {{- $section := index $labels .Section | default "Pages" -}}
+  {{- printf ` data-pagefind-body data-pagefind-filter="section:%s" data-pagefind-meta="title:%s"` $section (.Title | htmlEscape) | safeHTML -}}
+{{- end -}}

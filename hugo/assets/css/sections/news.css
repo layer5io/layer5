@@ -107,3 +107,8 @@
   .rn-news-sidebar__media, .rn-news-sidebar__cta { margin: 6% 15%; padding: 6% 10%; }
 }
 .rn-news-source { margin: 2rem 0 0; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 300; font-style: italic; }
+
+/* Embedded videos in news singles: Gatsby's NewsWrapper (src/collections/news/News.style.js), used by every news post with
+   an iframe, centers it and lets it shrink on phones. */
+.l5-article--news .l5-article__body iframe { display: block; margin: 0 auto; }
+@media (max-width: 750px) { .l5-article--news .l5-article__body iframe { max-width: 100% !important; } }

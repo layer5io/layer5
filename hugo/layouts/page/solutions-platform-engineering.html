@@ -19,6 +19,7 @@
           </div>
         </div>
         <div class="g-col g-col--md-6 spe-header__image" data-island="lightbox">
+          {{- partial "island.html" (dict "page" . "name" "lightbox") }}
           {{ partial "image.html" (dict "src" "solutions/platform-engineering/meshery-dashboard-hero-image.svg" "alt" "Meshery Dashboard" "eager" true) }}
         </div>
       </div>
@@ -51,6 +52,7 @@
     </div>
     {{- end }}
     {{ partial (print $p "inline-quote.html") $d.quote }}
+    {{- partial "island.html" (dict "page" . "name" "inline-quote") }}
     {{ partial (print $p "playground.html") . }}
     {{ partial (print $p "related.html") . }}
   </div>

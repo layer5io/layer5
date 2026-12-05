@@ -63,7 +63,7 @@ jobs:
       - name: Verify converter idempotency
         run: node scripts/check-idempotency.mjs
 
-      # P1-11: js.Build bundles the page-scoped Sistent island from hugo/node_modules. A production build fails without it.
+      # P4-00: js.Build bundles the page-scoped islands (assets/js/islands) from hugo/node_modules. A build fails without it.
       - name: Install island dependencies
         run: npm ci --no-audit --no-fund
 
@@ -98,8 +98,14 @@ jobs:
       - name: Hugo build metrics
         run: node scripts/ci-summary.mjs report .bench/metrics-hugo-*.json
 
+      # Config: hugo/pagefind.yml (read from the working directory); version: the lockfile's pagefind.
       - name: Search index (Pagefind)
-        run: npx -y pagefind --site public
+        run: npx --no-install pagefind --site public
+
+      # P4-00: JS per page (gzip) for the top URLs, plus the Pagefind index size. Fails when the JS every page loads
+      # (site bundle, no islands) is over 5 KB gzip.
+      - name: JS budget
+        run: node scripts/js-budget.mjs --public public --out .bench/js-budget.json
 
       - name: Benchmark (1,210 synthetic pages)
         run: ./scripts/bench.sh

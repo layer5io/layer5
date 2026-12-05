@@ -56,7 +56,8 @@
       </div>
     </aside>
     <div class="l5-chapter__main">
-      <div class="l5-chapter__data">
+      <div class="l5-chapter__data" data-island="lightbox">
+        {{- if strings.Contains .Content "<img" }}{{ partial "island.html" (dict "page" . "name" "lightbox") }}{{ end }}
         <h1 class="l5-chapter__heading">{{ .Params.chapterTitle | default .Title }}</h1>
         {{ .Content }}
       </div>
@@ -69,7 +70,16 @@
         </div>
       </div>
       {{- else }}
-      <div data-island="quiz" data-course="{{ .Params.course }}" data-section="{{ $section }}" hidden></div>
+      {{- /* Quiz island (QuizModal): only when the chapter defines `quiz: {title, questions: [{prompt, answers: […], correct: <index>}]}`
+           in front matter. No chapter does yet, so like live nothing shows (live's "Take Quiz" button is commented out). */}}
+      {{- with .Params.quiz }}{{ if .questions }}
+      <div class="l5-quiz" data-island="quiz" data-course="{{ $page.Params.course }}" data-section="{{ $section }}">
+        <script type="application/json">{{ jsonify (dict "title" (.title | default "Quiz") "questions" .questions) | safeJS }}</script>
+        <div class="l5-chapter-next__link"><button type="button" class="btn btn-secondary l5-chapter-next__btn" data-quiz-open hidden>Take Quiz</button></div>
+        <div class="l5-quiz__stage" aria-live="polite" hidden></div>
+      </div>
+      {{- partial "island.html" (dict "page" $page "name" "quiz") }}
+      {{- end }}{{ end }}
       {{- end }}
     </div>
   </div>

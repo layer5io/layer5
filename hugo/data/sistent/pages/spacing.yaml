@@ -1,0 +1,54 @@
+# Generated from Gatsby identity/spacing/code.js (master 9073392136). Rendered by layouts/partials/sections/sistent/pages/*.
+tokens:
+  - token: "spacing-00"
+    px: "0px (8 × 0)"
+    rem: "0rem"
+    size: 0
+  - token: "spacing-01"
+    px: "2px (8 × 0.25)"
+    rem: "0.125rem"
+    size: 2
+  - token: "spacing-02"
+    px: "4px (8 × 0.5)"
+    rem: "0.25rem"
+    size: 4
+  - token: "spacing-03"
+    px: "8px (8 × 1)"
+    rem: "0.5rem"
+    size: 8
+  - token: "spacing-04"
+    px: "16px (8 × 2)"
+    rem: "1rem"
+    size: 16
+  - token: "spacing-05"
+    px: "24px (8 × 3)"
+    rem: "1.5rem"
+    size: 24
+  - token: "spacing-06"
+    px: "32px (8 × 4)"
+    rem: "2rem"
+    size: 32
+  - token: "spacing-07"
+    px: "40px (8 × 5)"
+    rem: "2.5rem"
+    size: 40
+  - token: "spacing-08"
+    px: "48px (8 × 6)"
+    rem: "3rem"
+    size: 48
+  - token: "spacing-09"
+    px: "56px (8 × 7)"
+    rem: "3.5rem"
+    size: 56
+  - token: "spacing-10"
+    px: "64px (8 × 8)"
+    rem: "4rem"
+    size: 64
+  - token: "spacing-11"
+    px: "72px (8 × 9)"
+    rem: "4.5rem"
+    size: 72
+  - token: "spacing-12"
+    px: "80px (8 × 10)"
+    rem: "5rem"
+    size: 80

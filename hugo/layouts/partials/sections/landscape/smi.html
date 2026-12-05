@@ -1,7 +1,7 @@
 {{- /* SMI_Compatibility (src/sections/Landscape/smi.js + src/components/SMI-Table): results grouped by SMI version
        (one tab each), specs ordered traffic-access, traffic-split, traffic-spec. Static first state from
-       data/landscape/smi.json; data-island="smi-results" lets Phase 4 load live results
-       (cloud.layer5.io/api/smi/results/public) into the same markup. */ -}}
+       data/landscape/smi.json. Static, like live: Gatsby master renders src/collections/landscape/smi.js and fetches
+       nothing (cloud.layer5.io/api/smi/results/public answers 401 without a session). Tabs: data-landscape-tabs. */ -}}
 {{- $order := slice "traffic-access" "traffic-split" "traffic-spec" -}}
 {{- $nf := index .data "non-functional" -}}
 {{- $versions := slice -}}
@@ -21,7 +21,7 @@
   "NONE" (dict "src" "landscape/failing.svg" "alt" "Fail Mark")
 -}}
 {{- $help := `<svg class="smiHelp" viewBox="0 0 512 512" role="img" aria-label="Unknown"><path fill="currentColor" d="M256 48C141.2 48 48 141.2 48 256s93.2 208 208 208 208-93.2 208-208S370.8 48 256 48zm21 333h-42v-42h42v42zm-.2-63h-41.6c0-67 62.4-62.2 62.4-103.8 0-22.9-18.7-41.7-41.6-41.7S214.4 192 214.4 214h-41.6c0-46 37.2-83 83.2-83s83.2 37.1 83.2 83.1c0 52-62.4 57.9-62.4 103.9z"/></svg>` | safeHTML -}}
-<div class="landscape-table landscape-tabs landscape-smi" data-landscape-tabs data-island="smi-results" data-api="https://cloud.layer5.io/api/smi/results/public">
+<div class="landscape-table landscape-tabs landscape-smi" data-landscape-tabs>
   <div class="landscape-tabs__list" role="tablist" aria-label="SMI versions">
     {{- range $i, $v := $versions }}
     <button type="button" class="landscape-tabs__tab{{ if eq $i 0 }} is-selected{{ end }}" role="tab" id="smi-tab-{{ $i }}" aria-controls="smi-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>{{ $v }}</button>

@@ -1,0 +1,590 @@
+# Last known Layer5 Cloud catalog designs per integration technology (fetched 2026-12-05 from
+# https://cloud.layer5.io/api/catalog/content/pattern?technology=<slug>&page=0&pagesize=5&search=&order=&metrics=true).
+# Build-time fallback for the integration pages' catalog grid (partials/sections/integrations/catalog-grid.html);
+# the "data-widget" island refreshes it from the live API. Only technologies with at least one design are listed.
+# Fields per design: id, name, class (catalogData.contentClass), type (catalogData.type), counts d/c/v/p/s =
+# downloadCount, cloneCount, viewCount, deploymentCount, shareCount.
+"Azure Kubernetes Service":
+  total: 2
+  designs:
+    - { id: "c8b4f9ed-ae71-47f1-b576-2c46ec927685", name: "MS Catalogs gRPC Microservice", class: "community", type: "deployment", d: 2, c: 1, v: 118, p: 0, s: 0 }
+    - { id: "12250207-b931-43b6-b3c2-a3dbc0ab775a", name: "Kyverno Policy Engine", class: "community", type: "deployment", d: 0, c: 3, v: 98, p: 0, s: 0 }
+"aad-pod-identity":
+  total: 1
+  designs:
+    - { id: "a67af210-22af-4115-a788-c64aadcd67ac", name: "apache-11.3.5.tgz", class: "official", type: "deployment", d: 0, c: 28, v: 282, p: 0, s: 2 }
+"accurate":
+  total: 6
+  designs:
+    - { id: "5711bcf9-9711-4447-8a23-6307c032f59c", name: "MEAL PLAN", class: "official", type: "deployment", d: 2, c: 2, v: 16, p: 0, s: 0 }
+    - { id: "d79ab97f-86bd-44d1-8a37-aa05506b2b14", name: "clickhouse-9.4.4.tgz", class: "community", type: "deployment", d: 1, c: 0, v: 102, p: 0, s: 0 }
+    - { id: "e0eb807e-360a-4f65-9c6e-aa9e70ff9912", name: "nexus3-5.15.0.tgz", class: "community", type: "deployment", d: 4, c: 0, v: 125, p: 0, s: 0 }
+    - { id: "2f7c65a7-dc3d-4359-8bdf-3d5344ef64e8", name: "Kafka Meshery design", class: "community", type: "deployment", d: 1, c: 1, v: 103, p: 0, s: 0 }
+    - { id: "4d3d5921-2293-4b12-b3b5-aa147fbbf755", name: "hello-design.yml", class: "community", type: "deployment", d: 0, c: 3, v: 133, p: 2, s: 0 }
+"ace":
+  total: 1
+  designs:
+    - { id: "bef1a2a2-9ae0-4d43-a277-13e8acd8149d", name: "Rajshree", class: "community", type: "deployment", d: 0, c: 0, v: 130, p: 0, s: 1 }
+"admin-console-operator":
+  total: 1
+  designs:
+    - { id: "42ae63d9-06d1-4957-bf91-7be82ce80742", name: "ms-microsoftgraph-worker-0.0.11.tgz", class: "community", type: "deployment", d: 1, c: 0, v: 117, p: 0, s: 0 }
+"aks-appgw-fe":
+  total: 1
+  designs:
+    - { id: "88794a57-f0f7-4ff6-9192-54ab7241ded8", name: "Azure-monitor-containers", class: "", type: "observability", d: 0, c: 6, v: 634, p: 0, s: 0 }
+"amd-gpu":
+  total: 11
+  designs:
+    - { id: "eaf47786-6cfa-4fc4-a599-4b2f817cea99", name: "kafka-", class: "community", type: "deployment", d: 1, c: 0, v: 6, p: 0, s: 0 }
+    - { id: "13e803b7-596c-4620-bdc4-4d3a28a027a2", name: "container-hierarchical-parent-alias-relationship", class: "official", type: "deployment", d: 2, c: 12, v: 12790, p: 0, s: 0 }
+    - { id: "dbc5cf33-6db9-4644-a5aa-c8df5ffaf0a6", name: "Expose Kubernetes App with NGINX Ingress", class: "community", type: "deployment", d: 0, c: 4, v: 145, p: 2, s: 0 }
+    - { id: "bf5913ca-e6b3-4467-8830-7718b8b86636", name: "Expose NGINX app with Ingress", class: "community", type: "deployment", d: 0, c: 2, v: 133, p: 1, s: 0 }
+    - { id: "b00abde6-3416-4e3f-acbb-2af51adfd398", name: "Untitled Design", class: "community", type: "deployment", d: 1, c: 6, v: 709, p: 0, s: 0 }
+"apache-shardingsphere-operator-charts":
+  total: 2
+  designs:
+    - { id: "470c84f8-32ba-4741-8a78-64e64774a7b4", name: "kafka-32.3.10.tgz", class: "community", type: "deployment", d: 3, c: 25, v: 331, p: 0, s: 0 }
+    - { id: "2d54f372-10e5-4c4e-8d23-b9c35c68ce98", name: "Robot Shop Sample App", class: "", type: "observability", d: 1, c: 22, v: 569, p: 0, s: 0 }
+"apisix":
+  total: 2
+  designs:
+    - { id: "13e803b7-596c-4620-bdc4-4d3a28a027a2", name: "container-hierarchical-parent-alias-relationship", class: "official", type: "deployment", d: 2, c: 12, v: 12790, p: 0, s: 0 }
+    - { id: "bffca2b7-b3c3-4a9d-86f4-bdae70848cfa", name: "AWS cloudfront controller", class: "official", type: "deployment", d: 1, c: 8, v: 591, p: 0, s: 0 }
+"appmesh-controller":
+  total: 3
+  designs:
+    - { id: "80181f03-ff56-4c63-bfb1-0686fc50fee5", name: "MERN ", class: "community", type: "deployment", d: 1, c: 1, v: 111, p: 0, s: 0 }
+    - { id: "b5f5dc10-40e3-473d-b77d-83e329285bdf", name: "Brainstorming Template", class: "verified", type: "deployment", d: 4, c: 108, v: 1003, p: 0, s: 2 }
+    - { id: "2df29b2b-7e5e-4d8b-a5b3-3dea569f4d25", name: "WordPress and MySQL with Persistent Volume on Kubernetes", class: "", type: "deployment", d: 1, c: 35, v: 569, p: 0, s: 0 }
+"argo-cd":
+  total: 4
+  designs:
+    - { id: "bda951e5-329a-48c8-a4e2-1f3d269cc8b6", name: "Argocd metrics", class: "official", type: "observability", d: 1, c: 13, v: 661, p: 0, s: 0 }
+    - { id: "7656ade4-9934-4b51-b182-2e04ca70522e", name: "Adobe Flex-in-a-Box Architecture", class: "official", type: "deployment", d: 2, c: 11, v: 494, p: 0, s: 0 }
+    - { id: "4690406b-60e7-4c82-87c3-20b22862f5b5", name: "Argo CD w/Dex", class: "", type: "resiliency", d: 1, c: 20, v: 571, p: 0, s: 0 }
+    - { id: "4efe3cb7-c901-48a9-9324-67d73d546aff", name: "ArgoCD application controller", class: "", type: "deployment", d: 1, c: 34, v: 574, p: 1, s: 0 }
+"argo-workflows":
+  total: 1
+  designs:
+    - { id: "7656ade4-9934-4b51-b182-2e04ca70522e", name: "Adobe Flex-in-a-Box Architecture", class: "official", type: "deployment", d: 2, c: 11, v: 494, p: 0, s: 0 }
+"argocd-operator":
+  total: 2
+  designs:
+    - { id: "d86c6005-fa0b-4f74-bb66-7e3e47cbc846", name: "App-graph", class: "", type: "deployment", d: 1, c: 11, v: 407, p: 0, s: 0 }
+    - { id: "4690406b-60e7-4c82-87c3-20b22862f5b5", name: "Argo CD w/Dex", class: "", type: "resiliency", d: 1, c: 20, v: 571, p: 0, s: 0 }
+"aws-api-gateway-operator":
+  total: 3
+  designs:
+    - { id: "0af60a5c-f58a-4160-b48d-4ad49dda732d", name: "SeekHostel-copy", class: "community", type: "deployment", d: 0, c: 0, v: 5, p: 0, s: 0 }
+    - { id: "d55d0818-4b00-4ab1-bf40-1c7df9598a42", name: "API Architecture", class: "community", type: "deployment", d: 4, c: 10, v: 29, p: 0, s: 0 }
+    - { id: "df24a01a-8235-449f-8dad-4a2474059ad3", name: "Amazon Web Services IoT Architecture Diagram", class: "", type: "deployment", d: 10, c: 27, v: 576, p: 0, s: 3 }
+"aws-apigatewayv2-controller":
+  total: 6
+  designs:
+    - { id: "2acfea0e-f26c-4d1c-b602-eb1c2aff279e", name: "Load- Balancer-AWS-Architecture", class: "official", type: "deployment", d: 2, c: 2, v: 22, p: 0, s: 0 }
+    - { id: "3cf2d3a4-460f-44a0-8efc-bfc5b5ae661c", name: "Exam Portal with Real-Time Leaderboard (AWS)", class: "official", type: "deployment", d: 8, c: 58, v: 850, p: 0, s: 0 }
+    - { id: "336465da-5ead-418c-baee-a369fb5581e9", name: "Kubernetes-service Design", class: "community", type: "deployment", d: 1, c: 27, v: 351, p: 1, s: 1 }
+    - { id: "69c0efd0-08bd-48f2-8b20-c172f3489ee2", name: "Edge-Annotation-relationship", class: "official", type: "deployment", d: 0, c: 4, v: 636, p: 0, s: 0 }
+    - { id: "8ba4a8da-9455-4079-a771-388eb5a14a21", name: "Load Balanced AWS Architecture", class: "", type: "traffic-management", d: 0, c: 24, v: 693, p: 0, s: 0 }
+"aws-cloudfront-controller":
+  total: 3
+  designs:
+    - { id: "9fc0c134-4a85-4e59-8593-e93d9cc2fce2", name: "Brainstorming Template", class: "community", type: "deployment", d: 0, c: 1, v: 102, p: 1, s: 0 }
+    - { id: "bffca2b7-b3c3-4a9d-86f4-bdae70848cfa", name: "AWS cloudfront controller", class: "official", type: "deployment", d: 1, c: 8, v: 591, p: 0, s: 0 }
+    - { id: "37792455-294f-481b-a7a8-13e79ca835ca", name: "AWS cloudfront controller", class: "official", type: "deployment", d: 16, c: 71, v: 783, p: 0, s: 0 }
+"aws-cloudtrail-controller":
+  total: 2
+  designs:
+    - { id: "73435d9c-c8bc-4527-b0c2-91b8dc212eb5", name: "Aws design -copy", class: "community", type: "deployment", d: 5, c: 9, v: 33, p: 0, s: 0 }
+    - { id: "b95f6d26-e5ed-43c9-93a8-1fa15bdbfa4d", name: "config.yaml", class: "official", type: "deployment", d: 1, c: 2, v: 41, p: 0, s: 0 }
+"aws-cloudwatch-controller":
+  total: 2
+  designs:
+    - { id: "df24a01a-8235-449f-8dad-4a2474059ad3", name: "Amazon Web Services IoT Architecture Diagram", class: "", type: "deployment", d: 10, c: 27, v: 576, p: 0, s: 3 }
+    - { id: "9144ecb9-36e3-4b82-9725-b5e1b60d565a", name: "Aws Cloudwatch Agent for Cluster Metrics", class: "community", type: "observability", d: 0, c: 15, v: 582, p: 0, s: 0 }
+"aws-cloudwatchlogs-controller":
+  total: 2
+  designs:
+    - { id: "ecff93ab-0ae0-4799-a5f8-e295582185ea", name: "my-mesh-design", class: "community", type: "observability", d: 0, c: 0, v: 5, p: 0, s: 0 }
+    - { id: "9144ecb9-36e3-4b82-9725-b5e1b60d565a", name: "Aws Cloudwatch Agent for Cluster Metrics", class: "community", type: "observability", d: 0, c: 15, v: 582, p: 0, s: 0 }
+"aws-ec2-controller":
+  total: 10
+  designs:
+    - { id: "a3be228c-f7fe-4b12-9aa7-9fa00e14bc1a", name: "AWS Architecture Starter Template", class: "community", type: "deployment", d: 0, c: 0, v: 16, p: 0, s: 0 }
+    - { id: "8ee7c57f-66bf-4b50-83d0-7960145b74e5", name: "aws-infra", class: "official", type: "deployment", d: 1, c: 13, v: 36, p: 0, s: 0 }
+    - { id: "3cf2d3a4-460f-44a0-8efc-bfc5b5ae661c", name: "Exam Portal with Real-Time Leaderboard (AWS)", class: "official", type: "deployment", d: 8, c: 58, v: 850, p: 0, s: 0 }
+    - { id: "0e64cfa4-c8a4-4155-a8b1-bf21aa9e5107", name: "3-Tier Architecture", class: "community", type: "deployment", d: 0, c: 4, v: 124, p: 0, s: 0 }
+    - { id: "045bdba0-bc55-4bf8-8e54-1ae05ebd671c", name: "example project", class: "community", type: "deployment", d: 0, c: 21, v: 193, p: 0, s: 0 }
+"aws-ecr-controller":
+  total: 1
+  designs:
+    - { id: "4085f7a4-34e4-45a5-b00b-7fb1c19543a7", name: "Distributed Web Crawler", class: "community", type: "deployment", d: 2, c: 15, v: 185, p: 0, s: 0 }
+"aws-efs-controller":
+  total: 2
+  designs:
+    - { id: "8e09b604-e558-4b12-9b0b-f0c92f55e935", name: "aws efs", class: "community", type: "deployment", d: 3, c: 5, v: 21, p: 0, s: 0 }
+    - { id: "6f3f0b77-3f4a-4639-b513-e7d6a0c57550", name: "Untitled Design", class: "official", type: "workloads", d: 1, c: 0, v: 230, p: 0, s: 0 }
+"aws-eks-controller":
+  total: 3
+  designs:
+    - { id: "095d53c9-c852-4231-a83c-11457456e8b9", name: "AWS EKS GPU Inference Infrastructure", class: "community", type: "workloads", d: 0, c: 0, v: 18, p: 0, s: 0 }
+    - { id: "4085f7a4-34e4-45a5-b00b-7fb1c19543a7", name: "Distributed Web Crawler", class: "community", type: "deployment", d: 2, c: 15, v: 185, p: 0, s: 0 }
+    - { id: "df24a01a-8235-449f-8dad-4a2474059ad3", name: "Amazon Web Services IoT Architecture Diagram", class: "", type: "deployment", d: 10, c: 27, v: 576, p: 0, s: 3 }
+"aws-elasticache-controller":
+  total: 1
+  designs:
+    - { id: "4085f7a4-34e4-45a5-b00b-7fb1c19543a7", name: "Distributed Web Crawler", class: "community", type: "deployment", d: 2, c: 15, v: 185, p: 0, s: 0 }
+"aws-load-balancer-controller":
+  total: 1
+  designs:
+    - { id: "8ba4a8da-9455-4079-a771-388eb5a14a21", name: "Load Balanced AWS Architecture", class: "", type: "traffic-management", d: 0, c: 24, v: 693, p: 0, s: 0 }
+"aws-opensearchservice-controller":
+  total: 1
+  designs:
+    - { id: "4085f7a4-34e4-45a5-b00b-7fb1c19543a7", name: "Distributed Web Crawler", class: "community", type: "deployment", d: 2, c: 15, v: 185, p: 0, s: 0 }
+"aws-rds-controller":
+  total: 2
+  designs:
+    - { id: "4085f7a4-34e4-45a5-b00b-7fb1c19543a7", name: "Distributed Web Crawler", class: "community", type: "deployment", d: 2, c: 15, v: 185, p: 0, s: 0 }
+    - { id: "1abccf09-dcb8-46e4-8cac-f9e33c27516d", name: "AWS rds controller", class: "", type: "deployment", d: 0, c: 1, v: 527, p: 0, s: 0 }
+"aws-s3-controller":
+  total: 2
+  designs:
+    - { id: "50579aa0-0ada-4400-b954-02d237a107c2", name: "Mattermost Server Scaling for aws design", class: "community", type: "deployment", d: 0, c: 8, v: 125, p: 0, s: 0 }
+    - { id: "4085f7a4-34e4-45a5-b00b-7fb1c19543a7", name: "Distributed Web Crawler", class: "community", type: "deployment", d: 2, c: 15, v: 185, p: 0, s: 0 }
+"aws-sagemaker-controller":
+  total: 2
+  designs:
+    - { id: "303a263a-13ec-49c1-a4a7-a617cc76bc6b", name: "Gemma 7B SageMaker Inference Endpoint", class: "community", type: "deployment", d: 0, c: 0, v: 21, p: 0, s: 0 }
+    - { id: "f6d6fbad-2e97-4869-a54b-0757d7431d55", name: "AWS Serverless ML Inference with SageMaker", class: "community", type: "deployment", d: 0, c: 1, v: 11, p: 0, s: 0 }
+"aws-sns-controller":
+  total: 1
+  designs:
+    - { id: "50579aa0-0ada-4400-b954-02d237a107c2", name: "Mattermost Server Scaling for aws design", class: "community", type: "deployment", d: 0, c: 8, v: 125, p: 0, s: 0 }
+"aws-vpc-cni":
+  total: 1
+  designs:
+    - { id: "df24a01a-8235-449f-8dad-4a2474059ad3", name: "Amazon Web Services IoT Architecture Diagram", class: "", type: "deployment", d: 10, c: 27, v: 576, p: 0, s: 3 }
+"awx-operator":
+  total: 1
+  designs:
+    - { id: "f970dc8a-137e-49cc-a53e-362a924bf726", name: "aws-k8s-cni.yaml", class: "official", type: "workloads", d: 6, c: 29, v: 717, p: 1, s: 0 }
+"azure-architecture":
+  total: 3
+  designs:
+    - { id: "d427862d-4658-437c-97f3-44208f9c8c51", name: "Mattermost Server Scaling for Azure design", class: "community", type: "deployment", d: 2, c: 3, v: 133, p: 0, s: 0 }
+    - { id: "d9fdd47e-84d7-4395-b9e0-1f3db50df818", name: "Azure Microservices Architecture with AKS design", class: "community", type: "deployment", d: 0, c: 13, v: 184, p: 0, s: 0 }
+    - { id: "69e3ebda-e5d7-436b-82ec-c0295a08122c", name: "Azure Istio CICD Mesh Architecture-copy", class: "community", type: "deployment", d: 0, c: 1, v: 107, p: 0, s: 0 }
+"azure-cache":
+  total: 1
+  designs:
+    - { id: "d9fdd47e-84d7-4395-b9e0-1f3db50df818", name: "Azure Microservices Architecture with AKS design", class: "community", type: "deployment", d: 0, c: 13, v: 184, p: 0, s: 0 }
+"azure-container-registry":
+  total: 1
+  designs:
+    - { id: "d9fdd47e-84d7-4395-b9e0-1f3db50df818", name: "Azure Microservices Architecture with AKS design", class: "community", type: "deployment", d: 0, c: 13, v: 184, p: 0, s: 0 }
+"azure-db-for-postgresql":
+  total: 1
+  designs:
+    - { id: "d427862d-4658-437c-97f3-44208f9c8c51", name: "Mattermost Server Scaling for Azure design", class: "community", type: "deployment", d: 2, c: 3, v: 133, p: 0, s: 0 }
+"azure-event-hub":
+  total: 1
+  designs:
+    - { id: "470c84f8-32ba-4741-8a78-64e64774a7b4", name: "kafka-32.3.10.tgz", class: "community", type: "deployment", d: 3, c: 25, v: 331, p: 0, s: 0 }
+"azure-insights":
+  total: 1
+  designs:
+    - { id: "d9fdd47e-84d7-4395-b9e0-1f3db50df818", name: "Azure Microservices Architecture with AKS design", class: "community", type: "deployment", d: 0, c: 13, v: 184, p: 0, s: 0 }
+"azure-key-vault":
+  total: 1
+  designs:
+    - { id: "d9fdd47e-84d7-4395-b9e0-1f3db50df818", name: "Azure Microservices Architecture with AKS design", class: "community", type: "deployment", d: 0, c: 13, v: 184, p: 0, s: 0 }
+"azure-kubernetes-configuration":
+  total: 2
+  designs:
+    - { id: "d427862d-4658-437c-97f3-44208f9c8c51", name: "Mattermost Server Scaling for Azure design", class: "community", type: "deployment", d: 2, c: 3, v: 133, p: 0, s: 0 }
+    - { id: "d9fdd47e-84d7-4395-b9e0-1f3db50df818", name: "Azure Microservices Architecture with AKS design", class: "community", type: "deployment", d: 0, c: 13, v: 184, p: 0, s: 0 }
+"azure-managed-identity":
+  total: 1
+  designs:
+    - { id: "d9fdd47e-84d7-4395-b9e0-1f3db50df818", name: "Azure Microservices Architecture with AKS design", class: "community", type: "deployment", d: 0, c: 13, v: 184, p: 0, s: 0 }
+"azure-network":
+  total: 1
+  designs:
+    - { id: "d427862d-4658-437c-97f3-44208f9c8c51", name: "Mattermost Server Scaling for Azure design", class: "community", type: "deployment", d: 2, c: 3, v: 133, p: 0, s: 0 }
+"azure-resources":
+  total: 2
+  designs:
+    - { id: "22f5ec4d-362f-423d-be53-ff4a34a80f4c", name: "ms-microsoftgraph-rest-0.0.11.tgz", class: "community", type: "deployment", d: 0, c: 0, v: 104, p: 0, s: 0 }
+    - { id: "4213db96-87ad-4829-9553-d3c6fdaa9206", name: "Azure Service Operator", class: "verified", type: "deployment", d: 1, c: 29, v: 248, p: 0, s: 0 }
+"azure-service-bus":
+  total: 1
+  designs:
+    - { id: "d9fdd47e-84d7-4395-b9e0-1f3db50df818", name: "Azure Microservices Architecture with AKS design", class: "community", type: "deployment", d: 0, c: 13, v: 184, p: 0, s: 0 }
+"azure-storage":
+  total: 1
+  designs:
+    - { id: "d427862d-4658-437c-97f3-44208f9c8c51", name: "Mattermost Server Scaling for Azure design", class: "community", type: "deployment", d: 2, c: 3, v: 133, p: 0, s: 0 }
+"cass-operator":
+  total: 1
+  designs:
+    - { id: "470c84f8-32ba-4741-8a78-64e64774a7b4", name: "kafka-32.3.10.tgz", class: "community", type: "deployment", d: 3, c: 25, v: 331, p: 0, s: 0 }
+"cert-manager":
+  total: 4
+  designs:
+    - { id: "b304db7a-0d0d-4a4b-8e1d-cf6d578229d7", name: "Meshery Ingress TLS with cert-manager", class: "community", type: "security", d: 0, c: 0, v: 23, p: 0, s: 0 }
+    - { id: "e81d639e-5c9b-4acb-8833-93a8e708f1b2", name: "cert-manager-architecture-copy", class: "community", type: "deployment", d: 1, c: 2, v: 100, p: 0, s: 0 }
+    - { id: "69afa37b-0ac4-4be5-a55e-ac4247dd3c1b", name: "First_Contribution", class: "community", type: "observability", d: 0, c: 6, v: 204, p: 1, s: 0 }
+    - { id: "b5f5dc10-40e3-473d-b77d-83e329285bdf", name: "Brainstorming Template", class: "verified", type: "deployment", d: 4, c: 108, v: 1003, p: 0, s: 2 }
+"chaos-mesh":
+  total: 2
+  designs:
+    - { id: "48db8990-978a-4845-9e82-de1eae091498", name: "chaos-mesh-architecture-copy", class: "community", type: "deployment", d: 0, c: 0, v: 110, p: 0, s: 0 }
+    - { id: "31ed2484-4aeb-4dcc-aa98-b61933d371cc", name: "Delay Action for Chaos Mesh", class: "", type: "resiliency", d: 0, c: 2, v: 658, p: 0, s: 0 }
+"cilium":
+  total: 1
+  designs:
+    - { id: "3b2a210d-77b4-4267-bc8e-bc32758edf76", name: "meshery-cilium-deployment", class: "", type: "deployment", d: 0, c: 7, v: 575, p: 0, s: 0 }
+"clickhouse":
+  total: 1
+  designs:
+    - { id: "10919143-fe49-419d-9022-7906e75fe1bf", name: "clickhouse-otel-hyperdx-arch", class: "community", type: "deployment", d: 0, c: 4, v: 115, p: 0, s: 0 }
+"cloudcore":
+  total: 1
+  designs:
+    - { id: "b5f5dc10-40e3-473d-b77d-83e329285bdf", name: "Brainstorming Template", class: "verified", type: "deployment", d: 4, c: 108, v: 1003, p: 0, s: 2 }
+"cloudnative-pg":
+  total: 1
+  designs:
+    - { id: "7464feb1-450a-47d8-b03c-4318a4b62589", name: "treafik-enterprise-architecture.yaml", class: "community", type: "deployment", d: 1, c: 1, v: 127, p: 0, s: 0 }
+"consul":
+  total: 1
+  designs:
+    - { id: "2df29b2b-7e5e-4d8b-a5b3-3dea569f4d25", name: "WordPress and MySQL with Persistent Volume on Kubernetes", class: "", type: "deployment", d: 1, c: 35, v: 569, p: 0, s: 0 }
+"dapr":
+  total: 6
+  designs:
+    - { id: "109bc209-677b-461b-a580-e049bb83ce65", name: "Hello_Wasm_config", class: "community", type: "deployment", d: 1, c: 8, v: 26, p: 0, s: 1 }
+    - { id: "04cf78e7-6041-45f7-bca5-999d5d7d6a19", name: "Dapr ", class: "community", type: "deployment", d: 1, c: 23, v: 700, p: 0, s: 0 }
+    - { id: "e31a3c6d-2102-4215-8ea2-3ab399ca29f6", name: "Dapr with  Kubernetes events", class: "", type: "observability", d: 0, c: 6, v: 542, p: 2, s: 0 }
+    - { id: "962c49f4-39c0-4ce9-ad79-0adc78ebb4f5", name: "Dapr OAuth Authorization to External Service", class: "", type: "security", d: 0, c: 8, v: 568, p: 1, s: 0 }
+    - { id: "107f4fc2-0655-4d00-be3d-164947159647", name: "Hello Kubernetes Tutorial", class: "community", type: "troubleshooting", d: 1, c: 4, v: 560, p: 0, s: 0 }
+"datadog-operator":
+  total: 2
+  designs:
+    - { id: "e81a4aaa-fda4-4840-88ef-5d4a6a831553", name: "datadog-3.127.1.tgz", class: "community", type: "deployment", d: 0, c: 3, v: 208, p: 0, s: 0 }
+    - { id: "dc027e0a-ae6c-4d44-9d48-76d41322902a", name: "datadog-3.127.1.tgz", class: "community", type: "observability", d: 1, c: 0, v: 112, p: 0, s: 0 }
+"devfile":
+  total: 1
+  designs:
+    - { id: "c8320ac6-8b12-449b-a86f-d2a518a112c5", name: "Architecture Diagramming", class: "official", type: "deployment", d: 87, c: 249, v: 625, p: 40, s: 60 }
+"elasticsearch-operator":
+  total: 2
+  designs:
+    - { id: "6036b918-a3c7-4b16-9da1-8727909ab2be", name: "ELK stack", class: "", type: "observability", d: 1, c: 9, v: 593, p: 0, s: 0 }
+    - { id: "b7782414-0dd6-486d-ba77-888577e9fa2e", name: "elastic-stack", class: "community", type: "observability", d: 0, c: 4, v: 521, p: 0, s: 0 }
+"external-secrets-operator":
+  total: 1
+  designs:
+    - { id: "57fd2528-fa40-4627-9a4a-67144982b9c3", name: "Acme Operator", class: "", type: "troubleshooting", d: 0, c: 14, v: 674, p: 0, s: 0 }
+"fluent-operator":
+  total: 1
+  designs:
+    - { id: "9815d6cf-ef6d-49fa-99a7-97e935af67c4", name: "fluentd-kubernetes-aws", class: "", type: "deployment", d: 2, c: 3, v: 482, p: 0, s: 0 }
+"fluentbit-operator":
+  total: 1
+  designs:
+    - { id: "8b646678-95c0-42ec-b5c5-42f7b88a7791", name: "fluentbit-log-pipeline", class: "community", type: "deployment", d: 0, c: 6, v: 188, p: 0, s: 0 }
+"fluentd-operator":
+  total: 2
+  designs:
+    - { id: "96c43aaf-4bd9-4f28-bc02-c64e3d26f1f8", name: "fluentd deployment", class: "", type: "observability", d: 0, c: 2, v: 533, p: 0, s: 0 }
+    - { id: "9815d6cf-ef6d-49fa-99a7-97e935af67c4", name: "fluentd-kubernetes-aws", class: "", type: "deployment", d: 2, c: 3, v: 482, p: 0, s: 0 }
+"flux":
+  total: 1
+  designs:
+    - { id: "463898cd-548f-4139-a89a-1662023ea54b", name: "kubernetes-orchestration-management", class: "community", type: "deployment", d: 2, c: 2, v: 15, p: 0, s: 0 }
+"gcp":
+  total: 5
+  designs:
+    - { id: "9df3db05-520e-437e-8944-1027a4f819a6", name: "STRATOS v2 : Geo-Distributed AI Workload Platform", class: "community", type: "deployment", d: 0, c: 0, v: 26, p: 0, s: 0 }
+    - { id: "c0db1f13-46e8-481f-b5b5-27b6d2e0b74d", name: "gke-online-serving-single-gpu", class: "", type: "scaling", d: 0, c: 1, v: 586, p: 0, s: 0 }
+    - { id: "4fe5b8f3-d8c7-487c-9860-bc7cb8674d48", name: "Prometheus dummy exporter", class: "", type: "observability", d: 1, c: 5, v: 540, p: 0, s: 0 }
+    - { id: "35ecff6c-41f5-400b-92c4-f959dd23ee15", name: "Autoscaling based on Metrics in GKE", class: "", type: "scaling", d: 3, c: 12, v: 458, p: 0, s: 0 }
+    - { id: "e79ebaa2-06f1-498b-8307-c434a8911b18", name: "Online Boutique", class: "", type: "deployment", d: 5, c: 16, v: 363, p: 0, s: 0 }
+"gerrit-operator":
+  total: 1
+  designs:
+    - { id: "5fdb64c5-80ca-4f6c-ba6e-1a1f98b553a9", name: "Gerrit operator ", class: "", type: "deployment", d: 2, c: 1, v: 564, p: 0, s: 0 }
+"github-actions-runner-operator":
+  total: 1
+  designs:
+    - { id: "6eff99e1-1397-40dc-b90b-9e4a53cd9563", name: "engineering context memory", class: "community", type: "deployment", d: 0, c: 0, v: 5, p: 0, s: 0 }
+"github-actions-runners":
+  total: 3
+  designs:
+    - { id: "b5f5dc10-40e3-473d-b77d-83e329285bdf", name: "Brainstorming Template", class: "verified", type: "deployment", d: 4, c: 108, v: 1003, p: 0, s: 2 }
+    - { id: "508efffb-d106-4593-af7b-0b85e1a59822", name: "[Tutorial] - Comments", class: "verified", type: "deployment", d: 1, c: 4, v: 612, p: 0, s: 0 }
+    - { id: "40e5c357-472a-43cd-be4a-8af002974ed5", name: "TagSet Relationships", class: "official", type: "workloads", d: 1, c: 4, v: 595, p: 0, s: 0 }
+"gitlab":
+  total: 5
+  designs:
+    - { id: "b7564324-53b2-4f29-95b3-80b785160487", name: "NetIT", class: "community", type: "deployment", d: 0, c: 3, v: 10, p: 0, s: 0 }
+    - { id: "b1e81bd2-787a-4bd2-88cd-932d53a57405", name: "Publishing test microserivce architecture using spring cloud", class: "community", type: "scaling", d: 0, c: 0, v: 108, p: 0, s: 0 }
+    - { id: "8aff6564-9e88-40f3-ae6f-75d92654d7b0", name: "BitBucket Publishing Test", class: "official", type: "workloads", d: 0, c: 3, v: 99, p: 0, s: 0 }
+    - { id: "84b3e150-36a0-439f-a1f4-03d1aa240a45", name: "myFirstMesheryDesign", class: "community", type: "deployment", d: 0, c: 3, v: 165, p: 0, s: 0 }
+    - { id: "508efffb-d106-4593-af7b-0b85e1a59822", name: "[Tutorial] - Comments", class: "verified", type: "deployment", d: 1, c: 4, v: 612, p: 0, s: 0 }
+"gitlab-runner-operator":
+  total: 1
+  designs:
+    - { id: "129c524b-ead9-4170-b236-a1c9dd274ece", name: "gitlab runner deployment", class: "", type: "deployment", d: 0, c: 4, v: 507, p: 0, s: 0 }
+"grafana-agent-operator":
+  total: 1
+  designs:
+    - { id: "a2e7d86c-ff41-4385-9c19-81335a1204e7", name: "Keycloak SSO with OAuth2 Proxy design", class: "community", type: "deployment", d: 0, c: 7, v: 142, p: 0, s: 0 }
+"grafana-ui-server":
+  total: 1
+  designs:
+    - { id: "3a38cc90-e998-4f2a-9747-17f2d7ddf313", name: "grafana deployment", class: "", type: "deployment", d: 2, c: 10, v: 640, p: 0, s: 0 }
+"istio":
+  total: 2
+  designs:
+    - { id: "075ec9ba-6ad7-4421-a09c-3b8edd5fb4a6", name: "Accelerated mTLS handshake for Envoy data planes", class: "", type: "security", d: 0, c: 25, v: 353, p: 0, s: 0 }
+    - { id: "66d4e848-fe7e-4baf-b8db-9ff54d0113d6", name: "QAT-TLS-handshake-acceleration-for-Istio.yaml", class: "", type: "deployment", d: 0, c: 14, v: 488, p: 0, s: 0 }
+"jaeger-operator":
+  total: 2
+  designs:
+    - { id: "32f10b2a-82eb-4ab9-b1f7-4f8c7f888011", name: "Jaeger operator", class: "", type: "deployment", d: 0, c: 8, v: 570, p: 0, s: 0 }
+    - { id: "abf90eeb-9cd9-4186-b9e4-118946f35ac4", name: "Untitled Design", class: "", type: "observability", d: 2, c: 2, v: 553, p: 0, s: 0 }
+"jenkins-operator":
+  total: 2
+  designs:
+    - { id: "4c918765-c145-4607-a0ad-af01a7fa696e", name: "jenkins-13.6.17.tgz", class: "community", type: "deployment", d: 1, c: 3, v: 106, p: 0, s: 0 }
+    - { id: "d695eba0-7703-42f3-934f-f1779367281a", name: "Jenkins operator", class: "", type: "deployment", d: 1, c: 6, v: 523, p: 0, s: 0 }
+"k6-operator":
+  total: 1
+  designs:
+    - { id: "6046f07a-e9b5-4ffd-ad5d-d8d5f55a2203", name: "Managing Configuration for Kubernetes Pods", class: "community", type: "security", d: 0, c: 2, v: 411, p: 0, s: 0 }
+"k8s-config-connector":
+  total: 1
+  designs:
+    - { id: "070b4569-2b26-4e13-93f7-9992fdf1e6fd", name: "GCP DataMesh", class: "official", type: "scaling", d: 0, c: 32, v: 612, p: 0, s: 0 }
+"keda":
+  total: 2
+  designs:
+    - { id: "62e3f0ef-503e-4637-85d3-288584db81a5", name: "KEDA HTTPRequestsScaler", class: "", type: "resiliency", d: 1, c: 4, v: 560, p: 0, s: 0 }
+    - { id: "e958fd44-4a43-4096-9cd5-ef1e9204996f", name: "KEDA Setup", class: "", type: "resiliency", d: 2, c: 21, v: 601, p: 0, s: 0 }
+"keda-http-scaler":
+  total: 1
+  designs:
+    - { id: "b82e1abb-318b-4462-badc-494a21612381", name: "KEDA HTTPRequestsScaler", class: "", type: "resiliency", d: 0, c: 3, v: 580, p: 0, s: 0 }
+"keycloak-operator":
+  total: 1
+  designs:
+    - { id: "0e426f91-14df-4f70-b6cc-ed3624d53ccd", name: "Key cloak operator", class: "", type: "deployment", d: 3, c: 6, v: 533, p: 0, s: 0 }
+"kiali-operator":
+  total: 1
+  designs:
+    - { id: "496ac5d6-cf5c-4943-b0ca-2e3e346ad202", name: "kiali-architecture-design", class: "community", type: "deployment", d: 0, c: 2, v: 142, p: 0, s: 0 }
+"knative-serving":
+  total: 1
+  designs:
+    - { id: "e5c65f06-4616-4ce7-9fe9-cb528128d242", name: "knative-service", class: "", type: "deployment", d: 1, c: 14, v: 530, p: 0, s: 0 }
+"kube-prometheus":
+  total: 5
+  designs:
+    - { id: "a5828d7d-d4eb-4e94-b013-ca804685cf15", name: " Lightrun Architecture", class: "community", type: "deployment", d: 0, c: 0, v: 101, p: 0, s: 0 }
+    - { id: "7a65270b-b5f1-4229-8abc-def9856cd06a", name: "Prometheus and Grafana monitoring stack", class: "community", type: "deployment", d: 1, c: 2, v: 109, p: 0, s: 0 }
+    - { id: "3c3439a0-d215-4a71-aa47-13a5f2d007b7", name: "prometheus_kubernetes", class: "", type: "observability", d: 0, c: 10, v: 585, p: 0, s: 0 }
+    - { id: "aaae149b-95d2-458f-b3c1-710fb544acad", name: "ebpf-exporter", class: "community", type: "observability", d: 0, c: 5, v: 592, p: 0, s: 0 }
+    - { id: "fffb7c9d-3051-4dd9-a198-39aee88da1d6", name: "prometheus-postgres-exporter", class: "", type: "observability", d: 2, c: 3, v: 546, p: 1, s: 0 }
+"kube-prometheus-stack":
+  total: 6
+  designs:
+    - { id: "100a9ac6-9cb2-47e3-b960-6429674cdb04", name: "ObserverbalKubernetesWorkloads", class: "community", type: "observability", d: 0, c: 3, v: 150, p: 0, s: 0 }
+    - { id: "3c3439a0-d215-4a71-aa47-13a5f2d007b7", name: "prometheus_kubernetes", class: "", type: "observability", d: 0, c: 10, v: 585, p: 0, s: 0 }
+    - { id: "aaae149b-95d2-458f-b3c1-710fb544acad", name: "ebpf-exporter", class: "community", type: "observability", d: 0, c: 5, v: 592, p: 0, s: 0 }
+    - { id: "fffb7c9d-3051-4dd9-a198-39aee88da1d6", name: "prometheus-postgres-exporter", class: "", type: "observability", d: 2, c: 3, v: 546, p: 1, s: 0 }
+    - { id: "4fe5b8f3-d8c7-487c-9860-bc7cb8674d48", name: "Prometheus dummy exporter", class: "", type: "observability", d: 1, c: 5, v: 540, p: 0, s: 0 }
+"kubedb-grafana-dashboards":
+  total: 1
+  designs:
+    - { id: "7a65270b-b5f1-4229-8abc-def9856cd06a", name: "Prometheus and Grafana monitoring stack", class: "community", type: "deployment", d: 1, c: 2, v: 109, p: 0, s: 0 }
+"kubernetes-ingress":
+  total: 1
+  designs:
+    - { id: "a70386a6-2b09-45dd-9c91-15b7beb0ac87", name: "HAProxy_Ingress_Controller", class: "", type: "traffic-management", d: 1, c: 7, v: 496, p: 2, s: 0 }
+"kubernetes-secret-generator":
+  total: 1
+  designs:
+    - { id: "efb9258a-773e-4fce-8f62-a444299eaf1f", name: "Atharva - WordPress Kubernetes Architecture", class: "official", type: "deployment", d: 0, c: 0, v: 7, p: 0, s: 0 }
+"kubevela":
+  total: 1
+  designs:
+    - { id: "66ca6523-f21c-4fc1-a247-fa32f0ad753b", name: "Untitled Design", class: "official", type: "deployment", d: 1, c: 2, v: 17, p: 0, s: 0 }
+"kuma":
+  total: 1
+  designs:
+    - { id: "d127a347-5af5-422a-b1ff-508fda5d239e", name: "uptime-kuma", class: "community", type: "observability", d: 1, c: 1, v: 557, p: 0, s: 0 }
+"kyverno":
+  total: 1
+  designs:
+    - { id: "f04fa69e-5574-45e9-81db-e1d84922f717", name: "Canary Release with Policy Guardrails", class: "community", type: "deployment", d: 0, c: 4, v: 9, p: 0, s: 0 }
+"linkerd":
+  total: 1
+  designs:
+    - { id: "2df29b2b-7e5e-4d8b-a5b3-3dea569f4d25", name: "WordPress and MySQL with Persistent Volume on Kubernetes", class: "", type: "deployment", d: 1, c: 35, v: 569, p: 0, s: 0 }
+"litmus-core":
+  total: 2
+  designs:
+    - { id: "c920fb94-6c51-463a-9b71-c370ee76adf5", name: "Litmus Architecture", class: "community", type: "deployment", d: 1, c: 4, v: 203, p: 0, s: 0 }
+    - { id: "210422ee-a1c4-4844-9591-bab374608cba", name: "Litmus Chaos Operator", class: "", type: "deployment", d: 1, c: 8, v: 543, p: 0, s: 0 }
+"loxilb":
+  total: 2
+  designs:
+    - { id: "cc4fcaaa-5b7e-492c-9920-f2408bdcefed", name: "LoxiLB 5G Load Balancer & LBO architecture", class: "community", type: "traffic-management", d: 0, c: 3, v: 111, p: 0, s: 0 }
+    - { id: "4fb7a134-d048-4db4-a556-c1e2c834c995", name: "loxilb-0.1.0.tgz", class: "community", type: "deployment", d: 0, c: 0, v: 95, p: 0, s: 0 }
+"mattermost-operator":
+  total: 1
+  designs:
+    - { id: "c60f32ae-358b-4eab-81b6-2e52ef383bab", name: "mattermost operator", class: "", type: "deployment", d: 1, c: 1, v: 543, p: 0, s: 0 }
+"meshery-core":
+  total: 7
+  designs:
+    - { id: "082aa60b-b46a-4941-80cc-eca8c9f97f6b", name: "Abhiram-webapp", class: "community", type: "deployment", d: 2, c: 0, v: 12, p: 0, s: 0 }
+    - { id: "5cf1b2a1-ec5b-4660-b620-ef288c5b1aea", name: "Agentic Rag Architecture", class: "community", type: "deployment", d: 3, c: 1, v: 51, p: 0, s: 0 }
+    - { id: "a10ca98d-d978-4cfd-accb-d9834a26904f", name: "Kanvas Docker Extension Architecture", class: "official", type: "deployment", d: 5, c: 24, v: 344, p: 0, s: 0 }
+    - { id: "7464feb1-450a-47d8-b03c-4318a4b62589", name: "treafik-enterprise-architecture.yaml", class: "community", type: "deployment", d: 1, c: 1, v: 127, p: 0, s: 0 }
+    - { id: "dbc5cf33-6db9-4644-a5aa-c8df5ffaf0a6", name: "Expose Kubernetes App with NGINX Ingress", class: "community", type: "deployment", d: 0, c: 4, v: 145, p: 2, s: 0 }
+"minio-operator":
+  total: 2
+  designs:
+    - { id: "c53373a6-48fd-46a5-97ac-6a81fc7cc63b", name: "ML Model Serving Stack", class: "community", type: "deployment", d: 0, c: 1, v: 13, p: 0, s: 0 }
+    - { id: "d3481e21-5000-4c90-a999-f53050863dc3", name: "minIO Deployment", class: "", type: "deployment", d: 1, c: 7, v: 651, p: 0, s: 0 }
+"mpi-operator":
+  total: 1
+  designs:
+    - { id: "6e232806-21da-4ec5-9962-d23ea011b0bf", name: "kubeflow-ecosystem-architecture.yaml", class: "community", type: "deployment", d: 0, c: 1, v: 99, p: 0, s: 0 }
+"mysql-operator":
+  total: 5
+  designs:
+    - { id: "34cc15a9-2cf7-4eb6-91b6-c9731e0984d8", name: "sqlcl-liquibase-1.0.0.tgz", class: "community", type: "deployment", d: 0, c: 0, v: 110, p: 0, s: 0 }
+    - { id: "68a67a3a-eb39-472e-8d9c-a3b34fa23a71", name: "Simple MySQL Pod", class: "", type: "deployment", d: 0, c: 3, v: 583, p: 0, s: 0 }
+    - { id: "ea57586d-7d26-4367-bf9e-1a0fe1fe81f3", name: "mysql operator", class: "", type: "deployment", d: 2, c: 1, v: 528, p: 0, s: 0 }
+    - { id: "ea07d238-15f4-4693-afe2-e413b3b93d6f", name: "MySQL installation with cinder volume plugin", class: "", type: "deployment", d: 0, c: 1, v: 510, p: 0, s: 0 }
+    - { id: "3546d0d4-ba6e-4c7e-9661-853ade11847f", name: "Wordpress and MySql on Kubernetes", class: "", type: "deployment", d: 3, c: 14, v: 478, p: 0, s: 0 }
+"nats-operator":
+  total: 1
+  designs:
+    - { id: "d7de240c-62a7-4c99-8a80-2250c053bc95", name: "NATS JetStream Cluster", class: "community", type: "deployment", d: 3, c: 0, v: 36, p: 0, s: 0 }
+"newrelic-operator":
+  total: 1
+  designs:
+    - { id: "22df0361-9be1-4e48-a3fb-f782ce900cbd", name: "Namespaces in kubernetes", class: "official", type: "deployment", d: 1, c: 11, v: 209, p: 0, s: 0 }
+"nginx":
+  total: 3
+  designs:
+    - { id: "fe260015-147d-487a-9e2c-44cbff354f60", name: "Kubernetes Deployment with Azure File Storage", class: "", type: "deployment", d: 0, c: 7, v: 590, p: 0, s: 0 }
+    - { id: "2df29b2b-7e5e-4d8b-a5b3-3dea569f4d25", name: "WordPress and MySQL with Persistent Volume on Kubernetes", class: "", type: "deployment", d: 1, c: 35, v: 569, p: 0, s: 0 }
+    - { id: "2d54f372-10e5-4c4e-8d23-b9c35c68ce98", name: "Robot Shop Sample App", class: "", type: "observability", d: 1, c: 22, v: 569, p: 0, s: 0 }
+"nginx-ingress":
+  total: 12
+  designs:
+    - { id: "10caf581-6498-4a1f-a00a-76011b60af48", name: "Oracle e-commerce microservices on kubernetes", class: "community", type: "deployment", d: 1, c: 7, v: 150, p: 0, s: 0 }
+    - { id: "a2e7d86c-ff41-4385-9c19-81335a1204e7", name: "Keycloak SSO with OAuth2 Proxy design", class: "community", type: "deployment", d: 0, c: 7, v: 142, p: 0, s: 0 }
+    - { id: "d9fdd47e-84d7-4395-b9e0-1f3db50df818", name: "Azure Microservices Architecture with AKS design", class: "community", type: "deployment", d: 0, c: 13, v: 184, p: 0, s: 0 }
+    - { id: "ac4014f9-d320-4a39-9364-46a1b3627b33", name: "robot-shop", class: "community", type: "deployment", d: 5, c: 9, v: 541, p: 0, s: 0 }
+    - { id: "ec6a41d2-d2bd-4089-b1c2-72a5c76b9313", name: "hello-app", class: "", type: "deployment", d: 1, c: 11, v: 658, p: 0, s: 0 }
+"nirmata-aws-adapter":
+  total: 1
+  designs:
+    - { id: "22df0361-9be1-4e48-a3fb-f782ce900cbd", name: "Namespaces in kubernetes", class: "official", type: "deployment", d: 1, c: 11, v: 209, p: 0, s: 0 }
+"pg-db":
+  total: 1
+  designs:
+    - { id: "6f8474c8-d81b-43eb-83a0-52f71af4ce7b", name: "Cloud native pizza store", class: "verified", type: "deployment", d: 3, c: 15, v: 492, p: 0, s: 0 }
+"postgres-controller":
+  total: 1
+  designs:
+    - { id: "fffb7c9d-3051-4dd9-a198-39aee88da1d6", name: "prometheus-postgres-exporter", class: "", type: "observability", d: 2, c: 3, v: 546, p: 1, s: 0 }
+"postgres-operator":
+  total: 2
+  designs:
+    - { id: "1e2478e0-7611-4d4f-a44f-ea02cebf7b91", name: "postgreSQL cluster", class: "", type: "deployment", d: 2, c: 19, v: 690, p: 0, s: 0 }
+    - { id: "fffb7c9d-3051-4dd9-a198-39aee88da1d6", name: "prometheus-postgres-exporter", class: "", type: "observability", d: 2, c: 3, v: 546, p: 1, s: 0 }
+"postgres-with-operator":
+  total: 3
+  designs:
+    - { id: "2f73884e-e86b-4148-b6e5-73f308f31713", name: "my-first-design", class: "community", type: "deployment", d: 0, c: 0, v: 6, p: 0, s: 0 }
+    - { id: "fffb7c9d-3051-4dd9-a198-39aee88da1d6", name: "prometheus-postgres-exporter", class: "", type: "observability", d: 2, c: 3, v: 546, p: 1, s: 0 }
+    - { id: "6f8474c8-d81b-43eb-83a0-52f71af4ce7b", name: "Cloud native pizza store", class: "verified", type: "deployment", d: 3, c: 15, v: 492, p: 0, s: 0 }
+"pravega":
+  total: 1
+  designs:
+    - { id: "517a238d-da27-47d3-94e0-1b75fd0b3052", name: "Guestbook Application - Extended Version", class: "community", type: "deployment", d: 1, c: 6, v: 183, p: 0, s: 0 }
+"prometheus":
+  total: 1
+  designs:
+    - { id: "464b4f2a-78d8-4034-915a-612475f757d2", name: "Thanos Query Design", class: "", type: "observability", d: 1, c: 6, v: 619, p: 0, s: 0 }
+"prometheus-operator-crds":
+  total: 1
+  designs:
+    - { id: "464b4f2a-78d8-4034-915a-612475f757d2", name: "Thanos Query Design", class: "", type: "observability", d: 1, c: 6, v: 619, p: 0, s: 0 }
+"psmdb-operator":
+  total: 1
+  designs:
+    - { id: "4085f7a4-34e4-45a5-b00b-7fb1c19543a7", name: "Distributed Web Crawler", class: "community", type: "deployment", d: 2, c: 15, v: 185, p: 0, s: 0 }
+"rabbitmq-cluster-operator":
+  total: 1
+  designs:
+    - { id: "33307744-8085-4f09-9dda-28666c6bb8c1", name: "rabbitmq-cluster-operator", class: "", type: "scaling", d: 2, c: 4, v: 391, p: 1, s: 0 }
+"rabbitmq-operator":
+  total: 1
+  designs:
+    - { id: "33307744-8085-4f09-9dda-28666c6bb8c1", name: "rabbitmq-cluster-operator", class: "", type: "scaling", d: 2, c: 4, v: 391, p: 1, s: 0 }
+"redis-operator":
+  total: 2
+  designs:
+    - { id: "d55ca969-a0c9-4bbf-a975-e4fca1dc4fca", name: "Cloud-Native Distributed Job Scheduler", class: "community", type: "deployment", d: 3, c: 2, v: 33, p: 0, s: 0 }
+    - { id: "3cf2d3a4-460f-44a0-8efc-bfc5b5ae661c", name: "Exam Portal with Real-Time Leaderboard (AWS)", class: "official", type: "deployment", d: 8, c: 58, v: 850, p: 0, s: 0 }
+"rook":
+  total: 1
+  designs:
+    - { id: "0dcaacf8-3538-4cb3-b877-a80078af0378", name: "Untitled Design", class: "official", type: "deployment", d: 0, c: 2, v: 448, p: 0, s: 0 }
+"security-role-perm-operator-svc":
+  total: 1
+  designs:
+    - { id: "ce088baa-27d0-4bdd-8d89-71b4cfb8e236", name: "ms-rbac-rest-0.0.11.tgz", class: "community", type: "deployment", d: 1, c: 0, v: 172, p: 0, s: 0 }
+"slack-operator":
+  total: 1
+  designs:
+    - { id: "87d6fb65-d4b2-4033-988e-4c10181a40e3", name: "slack-operator-iotp", class: "community", type: "deployment", d: 1, c: 0, v: 14, p: 0, s: 0 }
+"terraform":
+  total: 2
+  designs:
+    - { id: "60467829-05b2-4ccd-97b9-bb57221d42bc", name: "Terraform_Architecture", class: "community", type: "deployment", d: 0, c: 3, v: 123, p: 0, s: 0 }
+    - { id: "f967e5a4-9ca6-4fba-b9cd-5ee000576a91", name: "Architectural-Design-Terraform", class: "community", type: "deployment", d: 0, c: 5, v: 111, p: 0, s: 0 }
+"thanos":
+  total: 1
+  designs:
+    - { id: "464b4f2a-78d8-4034-915a-612475f757d2", name: "Thanos Query Design", class: "", type: "observability", d: 1, c: 6, v: 619, p: 0, s: 0 }
+"thanos-operator":
+  total: 2
+  designs:
+    - { id: "464b4f2a-78d8-4034-915a-612475f757d2", name: "Thanos Query Design", class: "", type: "observability", d: 1, c: 6, v: 619, p: 0, s: 0 }
+    - { id: "2b8ca8e9-b964-4102-8ee7-dbb2f1fbed49", name: "Autogenerated", class: "", type: "deployment", d: 1, c: 4, v: 502, p: 0, s: 0 }
+"vault-operator":
+  total: 1
+  designs:
+    - { id: "3f3e545b-063b-4c0a-9cb5-0928d7bd9462", name: "Vault operator", class: "", type: "deployment", d: 0, c: 0, v: 491, p: 0, s: 0 }
+"vault-secrets":
+  total: 1
+  designs:
+    - { id: "254aa1d3-d972-4894-813a-f58fdd24021c", name: "Hashicorp Vault ", class: "community", type: "security", d: 1, c: 2, v: 535, p: 0, s: 0 }
+"wordpress-operator":
+  total: 3
+  designs:
+    - { id: "bc1cc8eb-1171-4532-a62f-cb9d247b4c22", name: "WordPress on Kubernetes with MySQL", class: "community", type: "workloads", d: 2, c: 3, v: 14, p: 0, s: 0 }
+    - { id: "a3a75d20-9453-4c80-a404-4d126fc72aa9", name: "wordpress-26.0.0.tgz", class: "community", type: "deployment", d: 1, c: 4, v: 107, p: 0, s: 0 }
+    - { id: "3546d0d4-ba6e-4c7e-9661-853ade11847f", name: "Wordpress and MySql on Kubernetes", class: "", type: "deployment", d: 3, c: 14, v: 478, p: 0, s: 0 }

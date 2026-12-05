@@ -173,7 +173,7 @@
 }
 .mshr .mshr-smp__arrow svg circle { fill: #ffffff; opacity: 0.75; }
 .mshr .mshr-smp__arrow svg path { stroke: #000000; }
-.mshr .mshr-smp__arrow:disabled { opacity: 0.25; cursor: default; }
+.mshr .mshr-smp__arrow:disabled, .mshr .mshr-smp__arrow[aria-disabled="true"] { opacity: 0.25; cursor: default; }
 .mshr .mshr-smp__arrow:focus-visible { outline: 2px solid var(--mshr-secondary); border-radius: 50%; }
 .mshr .mshr-smp__arrow--prev{ left: -1.75rem; }
 .mshr .mshr-smp__arrow--next{ right: -1.75rem; }

@@ -1,0 +1,35 @@
+{{- /* sections/integrations/catalog-grid.html — the integration page's catalog designs (Gatsby
+       Individual-Integrations/CatalogGrid.js: Sistent CatalogCard, 5 designs, "Load More" adds 5).
+       Context: dict "page" (the integration page) "tech" (last segment of docURL).
+       Build-time first state: the last known designs from data/integrations/catalog.yaml, so the grid shows with JS off or
+       Layer5 Cloud down; technologies without designs render the section hidden, like live renders nothing.
+       The "data-widget" island (kind "catalog") refreshes the cards from params.cloud.catalog_designs, shows the section
+       when live has designs and loads 5 more per click; <template data-catalog-card> is the card it clones.
+       Styles: assets/css/sections/integrations.css (.ig-cat*). */ -}}
+{{- $page := .page -}}
+{{- $tech := .tech -}}
+{{- $cloud := site.Params.cloud -}}
+{{- $data := index (hugo.Data.integrations.catalog | default dict) $tech -}}
+{{- $total := 0 }}{{ $designs := slice }}{{ with $data }}{{ $total = .total }}{{ $designs = .designs }}{{ end -}}
+{{- $logo := (resources.Get "images/integrations/catalog-design.svg").RelPermalink -}}
+{{- $link := $cloud.catalog_design_url -}}
+{{- partial "island.html" (dict "page" $page "name" "data-widget") -}}
+<section class="ig-collection ig-catalog" aria-labelledby="ig-catalog-title" data-island="data-widget" data-widget="catalog"
+  data-src="{{ $cloud.catalog_designs }}" data-technology="{{ $tech }}" data-link="{{ $link }}" data-timeout="{{ $cloud.timeout_ms }}"
+  data-size="{{ len $designs | default 5 }}"{{ if not $total }} hidden{{ end }}>
+  <svg class="ig-cat__sprite" aria-hidden="true" focusable="false">
+    <symbol id="ig-cat-d" viewBox="0 -960 960 960"><path fill="currentColor" d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></symbol>
+    <symbol id="ig-cat-c" viewBox="0 0 16 16"><path fill="#51636B" d="M14.5 0h-10A1.5 1.5 0 0 0 3 1.5V3H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V13h1.5a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 14.5 0Zm-3.188 14.5H1.688a.188.188 0 0 1-.188-.188V4.688a.187.187 0 0 1 .188-.188H3v7A1.5 1.5 0 0 0 4.5 13h7v1.313a.188.188 0 0 1-.188.187Zm3-3H4.688a.188.188 0 0 1-.188-.188V1.688a.187.187 0 0 1 .188-.188h9.625a.188.188 0 0 1 .187.188v9.624a.188.188 0 0 1-.188.188Z"/></symbol>
+    <symbol id="ig-cat-v" viewBox="0 0 17 16"><path fill="#51636B" d="M13.0651 12.6667H3.73177V3.33333H8.39844V2H3.73177C2.99177 2 2.39844 2.6 2.39844 3.33333V12.6667C2.39844 13.4 2.99177 14 3.73177 14H13.0651C13.7984 14 14.3984 13.4 14.3984 12.6667V8H13.0651V12.6667ZM9.73177 2V3.33333H12.1251L5.57177 9.88667L6.51177 10.8267L13.0651 4.27333V6.66667H14.3984V2H9.73177Z"/></symbol>
+    <symbol id="ig-cat-p" viewBox="0 0 20 20"><path fill="#51636B" d="M15.0021 5.83516L13.8271 4.66016L8.54375 9.94349L9.71875 11.1185L15.0021 5.83516ZM18.5354 4.66016L9.71875 13.4768L6.23542 10.0018L5.06042 11.1768L9.71875 15.8352L19.7188 5.83516L18.5354 4.66016ZM0.34375 11.1768L5.00208 15.8352L6.17708 14.6602L1.52708 10.0018L0.34375 11.1768Z"/></symbol>
+    <symbol id="ig-cat-s" viewBox="0 0 18 16"><path fill="#51636B" stroke="#51636B" stroke-width="1.5" d="M11.5 4.95703V5.39068L11.0707 5.45201C7.68596 5.93554 5.29546 7.37866 3.62629 9.28628C2.43591 10.6467 1.60118 12.2567 1.04239 13.9499C3.51457 11.4886 6.75712 10.357 11 10.357H11.5V10.857V13.7499L17.2929 7.95703L11.5 2.16414V4.95703Z"/></symbol>
+  </svg>
+  <h2 class="ig-section-title" id="ig-catalog-title">{{ $page.Title }} Designs (<span data-catalog-total>{{ $total }}</span>)</h2>
+  <div class="ig-cat__grid" data-catalog-grid>
+    {{- range $designs }}
+    {{ partial "sections/integrations/catalog-card.html" (dict "d" . "logo" $logo "link" $link) }}
+    {{- end }}
+  </div>
+  <button type="button" class="btn btn-primary ig-btn ig-cat__more" data-catalog-more{{ if le $total (len $designs) }} hidden{{ end }}>Load More</button>
+  <template data-catalog-card>{{ partial "sections/integrations/catalog-card.html" (dict "d" dict "logo" $logo "link" $link) }}</template>
+</section>

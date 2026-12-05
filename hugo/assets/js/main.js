@@ -1,10 +1,7 @@
-/* layer5.io POC — one small file, no framework. Heavy widgets load only when a page has their hook. */
+/* layer5.io site script (bundled into assets/js/site.js): theme, header, search opener and small hooks. Page widgets are islands (assets/js/islands). */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const baseMeta = $('meta[name="base-url"]')?.getAttribute('content');
-  const rawBase = baseMeta || document.documentElement.dataset.base || '/';
-  const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
   const html = document.documentElement;
 
   /* Theme toggle (initial theme is set by the inline <head> script) */
@@ -232,110 +229,35 @@
     }));
   });
 
-  /* Pagefind search dialog — index is produced after the Hugo build (`make index`) */
+  /* Search dialog: "/", Ctrl/Cmd+K and [data-search-open] open it; the first open loads the search island (Pagefind). */
   const dlg = $('#search-dialog');
-  let searchReady;
-  const loadSearch = () => searchReady ||= new Promise((resolve) => {
-    const css = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `${base}pagefind/pagefind-ui.css` });
-    const js = Object.assign(document.createElement('script'), { src: `${base}pagefind/pagefind-ui.js` });
-    js.onload = () => { new window.PagefindUI({ element: '#search', showSubResults: true, showImages: false, bundlePath: `${base}pagefind/` }); resolve(true); };
-    js.onerror = () => { $('.search-missing', dlg).hidden = false; resolve(false); };
-    document.head.append(css, js);
-  });
-  const openSearch = async () => { dlg?.showModal(); await loadSearch(); $('#search input')?.focus(); };
+  const openSearch = (e) => {
+    e?.preventDefault();
+    if (!dlg || dlg.open) return;
+    dlg.showModal();
+    if (!dlg.dataset.loading) {
+      dlg.dataset.loading = 1;
+      document.head.append(Object.assign(document.createElement('script'), { type: 'module', src: dlg.dataset.src, integrity: dlg.dataset.integrity }));
+    }
+  };
   $$('[data-search-open]').forEach((b) => b.addEventListener('click', openSearch));
-  $('[data-search-close]')?.addEventListener('click', () => dlg.close());
-  dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   document.addEventListener('keydown', (e) => {
-    const typing = /input|textarea|select/i.test(document.activeElement?.tagName || '');
-    if ((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); openSearch(); }
+    const t = e.target;
+    if ((e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !t.isContentEditable && !/^(input|textarea|select)$/i.test(t.tagName)) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) openSearch(e);
   });
 
-  /* Newsletter (footer). Same request as the live footer (Gatsby master MarketingForm, form "footer-subscribe"):
-     POST JSON {email, company_website, interests} to data-endpoint, credentials omitted; messages match the live ones.
-     Empty endpoint = demo mode. P4-02 replaces this with the shared form module. */
-  $$('[data-newsletter]').forEach((form) => {
-    const status = $('.form-status', form);
-    const say = (text, error) => { status.textContent = text; status.setAttribute('role', error ? 'alert' : 'status'); };
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = form.elements.EMAIL || form.elements.email;
-      if (!form.checkValidity()) { say('Please fill-in this field', true); email?.focus(); return; }
-      const endpoint = form.dataset.endpoint;
-      if (!endpoint) { say('Demo mode: no endpoint configured, nothing was sent.'); return; }
-      const body = { email: email.value.trim(), company_website: form.elements.company_website?.value || '' };
-      if (form.dataset.interests) body.interests = form.dataset.interests.split(',');
-      const submit = $('[type="submit"]', form);
-      submit && (submit.disabled = true);
-      say('Sending…');
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST', credentials: 'omit', body: JSON.stringify(body),
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        });
-        if (res.ok) { say('Thanks for subscribing.'); form.reset(); return; }
-        let detail = '';
-        if (res.status === 400 || res.status === 500) try { const d = await res.json(); detail = d.long_description || d.longDescription || d.short_description || d.shortDescription || ''; } catch (_) {}
-        const wait = Number.parseInt(res.headers.get('Retry-After'), 10);
-        say(res.status === 429 ? (wait > 0 ? `Too many submissions. Please wait ${wait} seconds and try again.` : 'Too many submissions. Please wait and try again.')
-          : (typeof detail === 'string' && detail && detail.length <= 300 && !/[<>]/.test(detail)) ? detail.replace(/[\r\n]+/g, ' ').trim()
-          : res.status === 400 ? 'Please check the form and try again.' : 'We could not submit this form. Please try again.', true);
-      } catch (_) { say('We could not reach the server. Please try again.', true); }
-      finally { submit && (submit.disabled = false); }
-    });
-  });
-
-  /* {{< common-form >}} and {{< content-form >}}: post to the meshery-cloud marketing API, or demo mode without an endpoint */
-  const anonEmail = /@(?:duck\.com|protonmail\.com|anonaddy\.me|tuta\.io)$/i;
-  const toBody = {
-    common: (f) => Object.fromEntries(Object.entries(f).filter(([k, v]) => v.trim() || k === 'company_website')),
-    content: (f) => {
-      const [firstName, ...rest] = f.name.trim().split(/\s+/);
-      const message = [
-        `Content type: ${f.content}`, f.title && `Title: ${f.title}`, f.details && `Details: ${f.details}`,
-        f.comment && `Comments: ${f.comment}`, `Slack member: ${f.slack}`, f.slackName && `Slack username: ${f.slackName}`,
-      ].filter(Boolean).join('\n');
-      return { email: f.email, firstName, lastName: rest.join(' ') || firstName, subject: f.title || `Writing program: ${f.content}`, message, scope: 'Community', company_website: f.company_website };
-    },
+  /* Forms (P4-02): every form[data-form] is enhanced by the form island (assets/js/islands/form.js), loaded on the
+     first focus inside or submit of one; a submit before it has loaded is queued and replayed by the island. */
+  const loadForms = (e) => {
+    const form = e.target.closest?.('form[data-form-src]');
+    if (!form || 'formReady' in form.dataset) return;
+    if (e.type === 'submit') { e.preventDefault(); form.dataset.formQueued = ''; }
+    if (html.dataset.formJs) return;
+    html.dataset.formJs = 1;
+    const js = Object.assign(document.createElement('script'), { type: 'module', src: form.dataset.formSrc, integrity: form.dataset.formSri });
+    js.onerror = () => { delete html.dataset.formJs; const s = $('[data-form-status]', form); if (s) s.textContent = 'We could not reach the server. Please try again.'; };
+    document.head.append(js);
   };
-  $$('[data-marketing-form]').forEach((form) => {
-    const status = $('.form-status', form);
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!form.checkValidity()) { status.textContent = 'Please fill in the required fields.'; form.reportValidity(); return; }
-      const fields = Object.fromEntries(new FormData(form));
-      if ('noAnon' in form.dataset && anonEmail.test(fields.email)) { status.textContent = 'Please use a non-anonymous email address.'; return; }
-      const endpoint = form.dataset.endpoint;
-      if (!endpoint) { status.textContent = 'Demo mode: no endpoint configured, nothing was sent.'; return; }
-      const button = $('[type="submit"]', form);
-      button.disabled = true;
-      status.textContent = 'Sending…';
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(toBody[form.dataset.marketingForm](fields)),
-        });
-        if (res.ok) {
-          form.hidden = true;
-          const done = form.nextElementSibling;
-          done.hidden = false;
-          done.focus();
-          return;
-        }
-        status.textContent = res.status === 429 ? 'Too many submissions. Please wait and try again.' : 'We could not submit this form. Please try again.';
-      } catch (_) { status.textContent = 'We could not reach the server. Please try again.'; }
-      button.disabled = false;
-    });
-  });
-
-  /* Lazy widgets: loaded only when the hook exists, and only when visible */
-  const lazy = (selector, loader) => {
-    const els = $$(selector); if (!els.length) return;
-    const io = new IntersectionObserver((entries, o) => {
-      if (entries.some((x) => x.isIntersecting)) { o.disconnect(); loader(els); }
-    }, { rootMargin: '200px' });
-    els.forEach((el) => io.observe(el));
-  };
-  lazy('[data-cytoscape-graph]', async (els) => (await import(`${base}js/topology.js`)).init(els));
-  lazy('[data-calendar]', async (els) => (await import(`${base}js/calendar.js`)).init(els));
+  document.addEventListener('focusin', loadForms);
+  document.addEventListener('submit', loadForms);
 })();

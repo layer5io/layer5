@@ -1,7 +1,17 @@
-{{- /* {{< calendar >}} — month grid built from content/events; @fullcalendar loads lazily. */ -}}
-{{- $events := slice -}}
-{{- range where site.RegularPages "Section" "events" -}}
-  {{- $events = $events | append (dict "title" .Title "start" (.Date.Format "2006-01-02") "url" .RelPermalink) -}}
-{{- end -}}
-<div class="calendar" data-calendar="{{ $events | jsonify }}" aria-label="Community calendar"></div>
-<noscript><ul>{{ range where site.RegularPages "Section" "events" }}<li><a href="{{ .RelPermalink }}">{{ .Date.Format "Jan 2" }} — {{ .Title }}</a></li>{{ end }}</ul></noscript>
+{{- /*
+  {{< calendar >}} — the Layer5 community calendar: FullCalendar month view of the Google Calendar feed, like live
+  (Gatsby master src/sections/Community/Calendar/index.js). Config: hugo.yaml params.calendar. Island "calendar"
+  (assets/js/islands/calendar.js) mounts FullCalendar into the box once it nears the viewport; styles in
+  assets/css/islands/calendar.css. Without JS the box keeps the links below: the calendar in Google Calendar and the
+  "Add To Your Calendar" subscription link.
+*/ -}}
+{{- $c := site.Params.calendar -}}
+{{- if not (and $c $c.google_calendar_id $c.api_key) }}{{ errorf "calendar shortcode: set params.calendar.google_calendar_id and api_key in hugo.yaml (%s)" .Position }}{{ end -}}
+{{- partial "island.html" (dict "page" .Page "name" "calendar") -}}
+{{- $gcal := printf "https://calendar.google.com/calendar/embed?src=%s&ctz=%s" (urlquery $c.google_calendar_id) (urlquery ($c.timezone | default "UTC")) -}}
+<div class="l5-cal" data-calendar data-calendar-id="{{ $c.google_calendar_id }}" data-calendar-key="{{ $c.api_key }}"{{ with $c.add_url }} data-calendar-add="{{ . }}"{{ end }}>
+  <p class="l5-cal__fallback">
+    <a href="{{ $gcal }}" target="_blank" rel="noopener noreferrer">View the community calendar in Google Calendar</a>
+    {{- with $c.add_url }}<a class="l5-cal__fallback-add" href="{{ . }}" target="_blank" rel="noopener noreferrer">Add To Your Calendar</a>{{ end }}
+  </p>
+</div>

@@ -1,5 +1,6 @@
 {{- /* Gatsby src/sections/Kanvas/Kanvas-design/kanvas-design-banner.js. The Cytoscape graph (cytoscapeCanvas.js,
-     cose-bilkent layout) renders as a static image of its first state: Phase 4 island "cytoscape". */ -}}
+     cose-bilkent layout) is partials/cytoscape.html with data/topologies/kanvas-design.json (island "cytoscape"); a still
+     image of its first state is the no-JS view. */ -}}
 {{- $plus := resources.Get "images/kanvas/design/plus-sign-colorMode.svg" }}
 <div class="kd-banner" style="--kd-plus: url({{ $plus.RelPermalink }})">
   <div class="kd-banner__text">
@@ -8,8 +9,9 @@
     <p>Drag-and-drop your cloud native infrastructure using a palette of thousands of versioned Kubernetes components. Using GitOps? Integrate visual reviews into your pipeline.</p>
   </div>
   <div class="kd-banner__image">
-    <div class="kd-cytoscape" data-island="cytoscape">
-      {{ partial "image.html" (dict "src" "kanvas/design/cytoscape-first-state.webp" "alt" "Kanvas design: a namespace holding application-set, prometheus and cluster-role components, linked to nginx and to a service in a second namespace" "eager" true "sizes" "40vw") }}
+    {{- $still := partial "image.html" (dict "src" "kanvas/design/cytoscape-first-state.webp" "alt" "" "decorative" true "eager" true "sizes" "40vw") }}
+    <div data-island="cytoscape">
+      {{ partial "cytoscape.html" (dict "page" . "name" "kanvas-design" "class" "kd-cytoscape" "fallback" $still "label" "Kanvas design: a namespace holding application-set, prometheus and cluster-role components, linked to nginx and to a service in a second namespace") }}
     </div>
     <a class="cnm-btn cnm-btn--secondary" href="https://kanvas.new" target="_blank" rel="noreferrer">Experience context-aware design</a>
     <h5>Upload your Helm Chart or Kubernetes manifest to have your infra diagrammed</h5>

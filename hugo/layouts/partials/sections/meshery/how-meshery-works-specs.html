@@ -1,5 +1,8 @@
 {{- /* sections/meshery/how-meshery-works-specs.html — Gatsby src/sections/Meshery/How-meshery-works/specs (+ data-card.js,
-       reusecore/VintageBox). Counters show final values; the performance count is live data (island "performance-count"). */ -}}
+       reusecore/VintageBox). The data card's numbers count up when in view (island "data-widget", react-countup duration 3);
+       "Performance tests run" is live: last known value from data/cloud/live.yaml, refreshed from params.cloud.performance_total. */ -}}
+{{- partial "island.html" (dict "page" . "name" "data-widget") -}}
+{{- $runs := hugo.Data.cloud.live.performance_total -}}
 {{- $logo := resources.Get "images/meshery/icon-only/meshery-logo.svg" -}}
 {{- $vintage := resources.Get "images/meshery/how-it-works/vintage-2.svg" -}}
 <div class="mshr-specs" style="--mshr-specs-logo: url('{{ $logo.RelPermalink }}'); --mshr-vintage: url('{{ $vintage.RelPermalink }}')">
@@ -11,7 +14,7 @@
           <p>Adopt and operate cloud native infrastructure with confidence using Meshery's intuitive management features</p>
         </div>
         <div class="cnm-col cnm-col--xs-12 cnm-col--md-6 cnm-col--lg-6 mshr-specs__card">
-          <div class="mshr-data-card">
+          <div class="mshr-data-card" data-island="data-widget">
             <div class="cnm-row cnm-row--vcenter">
               <div class="cnm-col cnm-col--sm-6 cnm-col--lg-6 mshr-data-card__col-1">
                 <ul>
@@ -22,8 +25,8 @@
               </div>
               <div class="cnm-col cnm-col--sm-6 cnm-col--lg-6 mshr-data-card__col-2">
                 <ul>
-                  <li><p class="mshr-data-card__num">10,000+</p><p>Users</p></li>
-                  <li><p class="mshr-data-card__num" data-island="performance-count">161,598</p><p>Performance tests run</p></li>
+                  <li><p class="mshr-data-card__num" data-count="10000" data-count-sep="," data-count-suffix="+" data-count-duration="3">10,000+</p><p>Users</p></li>
+                  <li><p class="mshr-data-card__num" data-count="{{ $runs }}" data-count-sep="," data-count-duration="3" data-count-src="{{ site.Params.cloud.performance_total }}" data-count-timeout="{{ site.Params.cloud.timeout_ms }}">{{ lang.FormatNumberCustom 0 $runs }}</p><p>Performance tests run</p></li>
                 </ul>
               </div>
             </div>

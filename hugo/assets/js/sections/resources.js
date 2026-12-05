@@ -2,12 +2,33 @@
    Port of src/pages/resources/index.js + sections/Resources/Resources-grid. Within one group (Type, Product, …) the
    checked values are OR'ed; groups are AND'ed. URL state like live: ?filter=<value> (repeatable) and ?q=<text>. */
 (function () {
+  /* js-search:start (P4 search) — the list search of src/utils/usedataList.js (js-search PrefixIndexStrategy,
+     LowerCaseSanitizer, TfIdfSearchIndex over the title): indexes of the titles where every query word starts a word,
+     best TF-IDF score first, ties in list order. The same block is in blog.js, news.js, resources.js and
+     integrations.js; scripts/test/search.test.mjs checks they match. */
+  function jsSearch(titles, query) {
+    var words = function (s) { return String(s).toLowerCase().split(/[^a-zа-яё0-9\-']+/i).filter(Boolean); };
+    var q = words(query.trim());
+    if (!q.length) return [];
+    var docs = titles.map(words);
+    var tf = function (d, w) { return d.filter(function (t) { return t.lastIndexOf(w, 0) === 0; }).length; };
+    var idf = q.map(function (w) {
+      return 1 + Math.log(docs.length / (1 + docs.filter(function (d) { return tf(d, w) > 0; }).length));
+    });
+    return docs.map(function (d, i) {
+      var s = 0;
+      for (var k = 0; k < q.length; k++) { var f = tf(d, q[k]); if (!f) return null; s += f * idf[k]; }
+      return { i: i, s: s };
+    }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).map(function (r) { return r.i; });
+  }
+  /* js-search:end */
   var hub = document.querySelector('[data-resources-hub]');
   if (!hub) return;
   var PER_PAGE = 12;
   var grid = hub.querySelector('[data-items]');
   var items = Array.prototype.slice.call(grid.querySelectorAll('[data-item]'));
   var order = items.slice(); // server order = newest first
+  var titles = order.map(function (el) { return el.dataset.title; });
   var boxes = Array.prototype.slice.call(hub.querySelectorAll('[data-filters] input[type=checkbox]'));
   var clearBtn = hub.querySelector('[data-filters-clear]');
   var search = hub.querySelector('[data-search]');
@@ -38,10 +59,11 @@
   function render() {
     var by = selected();
     var fields = Object.keys(by);
-    var q = search.value.trim().toLowerCase();
+    var q = search.value.trim();
     var sort = sortSel.value;
-    var list = order.filter(function (el) {
-      if (q && el.dataset.title.indexOf(q) < 0) return false;
+    var hits = q && jsSearch(titles, q).map(function (i) { return order[i]; });
+    // Live's "Recent" sort compares a date its query never loads, so search results stay in js-search ranking order.
+    var list = (hits || order).filter(function (el) {
       return fields.every(function (f) { return by[f].indexOf(el.dataset[f]) >= 0; });
     });
     if (sort !== 'recent') {

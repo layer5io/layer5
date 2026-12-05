@@ -1,8 +1,11 @@
 {{- /* sections/home/banner.html — the home hero (Gatsby: src/sections/Home/Banner → Banner-4, the first of the four
-       rotating banners and the one a first visit sees). The video renders its poster with a link to YouTube; the
-       inline player and the per-session banner rotation are Phase 4 (data-island="home-banner"). */ -}}
+       rotating banners and the one a first visit sees). The video renders its poster with a link to YouTube; the video
+       island swaps in the player on click. The other three heroes are in banners-alt.html (rotation script below). */ -}}
 {{- $play := resources.Get "images/home/play-button.webp" -}}
 {{- $poster := resources.Get "images/home/banner/poster.webp" -}}
+{{- /* home-banner rotation (Gatsby html.js + sections/Home/Banner): sessionStorage "banner" picks the hero (1 = this one,
+     2–4 = partials/sections/home/banners-alt.html) before any of them renders, then advances for the next visit. */}}
+<script>(function(){try{var s=sessionStorage,v=s.getItem("banner"),n=+v||1;if(n<1||n>4)n=1;document.documentElement.setAttribute("data-home-banner",n);s.setItem("banner",v===null?2:n%4+1)}catch(e){}})();</script>
 <section class="home-banner" data-island="home-banner">
   <div class="home-banner__bg">
     <div class="home-banner__content">
@@ -23,9 +26,11 @@
             {{- partial "image.html" (dict "src" "home/banner/meshery-infrastructure-as-diagram.webp" "alt" "Kanvas collaborative design canvas" "class" "home-banner__thumb" "eager" true "sizes" "(min-width: 768px) 45vw, 100vw") -}}
             <img class="g-video__play" src="{{ $play.RelPermalink }}" alt="" aria-hidden="true" width="64" height="64">
           </a>
+          {{- partial "island.html" (dict "page" . "name" "video") }}
         </div>
       </div>
     </div>
     <img class="home-banner__poster" src="{{ $poster.RelPermalink }}" alt="" aria-hidden="true" loading="eager">
   </div>
 </section>
+{{ partial "sections/home/banners-alt.html" . }}

@@ -33,7 +33,8 @@
   <div class="member-single__row">
     <div class="exec-bio__main">
       <h2 class="exec-bio__heading">Executive Bio</h2>
-      <div class="exec-bio__body">{{ .Content }}</div>
+      <div class="exec-bio__body" data-island="lightbox">{{ .Content }}</div>
+      {{- if strings.Contains .Content "<img" }}{{ partial "island.html" (dict "page" $ "name" "lightbox") }}{{ end }}
     </div>
     <div class="exec-bio__side">
       <div class="exec-bio__image">

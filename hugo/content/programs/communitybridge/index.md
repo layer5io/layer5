@@ -41,7 +41,7 @@ The Linux Foundation's <a href="https://communitybridge.org/">CommunityBridge</a
 <hr />
 <div class="flex-div">&nbsp;</div>
 <div id="layer5-intro" class="iframe-container">
-<iframe width="392" height="220.5" src="https://www.youtube.com/embed/0yN5T5LB9ps" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen="true"></iframe>
+{{< video id="0yN5T5LB9ps" width="392" height="220.5" >}}
 </div>
 <b>What is Layer5?</b>
   At Layer5, we champion developer-defined infrastructure, giving engineers the power to reshape application delivery. We empower operators in reimagining how they manage modern infrastructure: collaboratively.

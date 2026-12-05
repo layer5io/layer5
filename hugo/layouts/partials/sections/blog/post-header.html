@@ -17,7 +17,7 @@
   {{ with $p.Params.subtitle }}<p class="blog-post__subtitle">{{ . }}</p>{{ end }}
   {{- with $p.Params.category }}
   <dl class="blog-post__meta">
-    <div><dt>Category:</dt><dd><a href="{{ printf "blog/category/%s/" (partial "sections/blog/slugify.html" .) | relURL }}">{{ . }}</a></dd></div>
+    <div><dt>Category:</dt><dd data-pagefind-filter="category"><a href="{{ printf "blog/category/%s/" (partial "sections/blog/slugify.html" .) | relURL }}">{{ . }}</a></dd></div>
     {{- with $p.Params.author }}
     <div><dt>By:</dt><dd>{{ if eq . "Layer5 Team" }}{{ partial "sections/blog/layer5-team.html" . }}{{ else if $member }}<a href="{{ $member.RelPermalink }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}</dd></div>
     {{- end }}

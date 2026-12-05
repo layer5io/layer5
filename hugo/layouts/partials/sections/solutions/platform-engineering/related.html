@@ -1,17 +1,20 @@
 {{- /* sections/solutions/platform-engineering/related.html — Gatsby src/components/Related-Posts with the platform page's query:
        the 6 newest published blog posts in data/solutions/platform-engineering.yaml related_categories, then an "All Resources"
        card linking to /blog. Static first state of the react-slick carousel (3 / 2 / 1.5 / 1 per view, scroll-snap track);
-       arrows/dots are the Phase 4 island "related-carousel". Cards: partials/post-card.html. */ -}}
+       the carousel island adds arrows (above 800px) and dots. Cards: partials/post-card.html. */ -}}
 {{- $cats := (index hugo.Data.solutions "platform-engineering").related_categories -}}
 {{- $posts := where (where (where site.RegularPages "Section" "blog") "Params.category" "in" $cats) "Params.published" "!=" false -}}
 <section class="spe-related" aria-labelledby="spe-related-title" data-island="related-carousel">
   <div class="spe-related__title"><h2 id="spe-related-title">Related Resources</h2></div>
-  <div class="spe-related__track">
+  {{ partial "island.html" (dict "page" . "name" "carousel") }}
+  <div class="spe-related__carousel" data-carousel="scroll" data-carousel-arrows="(min-width: 801px)" data-carousel-dots="(max-width: 800px)" aria-labelledby="spe-related-title">
+  <div class="spe-related__track" data-carousel-track>
     {{- range first 6 $posts.ByDate.Reverse }}
     <div class="spe-related__slide">{{ partial "post-card.html" (dict "page" . "date" "nocomma") }}</div>
     {{- end }}
     <div class="spe-related__slide">
       <a class="spe-related__all" href="{{ "blog" | relURL }}"><span>All Resources</span>{{ (resources.Get "images/solutions/platform-engineering/icons/arrow-round-forward.svg").Content | safeHTML }}</a>
     </div>
+  </div>
   </div>
 </section>

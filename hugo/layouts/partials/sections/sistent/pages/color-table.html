@@ -1,0 +1,37 @@
+{{- /* One color token table (see color-code.html). dict: key, rows, primitive (bool). */ -}}
+{{- $label := replace .key "_" "-" -}}
+{{- if eq .key "text_colors" }}{{ $label = "brand-colors" }}{{ end -}}{{/* live's aria-label for the text table */}}
+<div class="sp-table-container">
+<table class="sp-ttable sp-ttable--color" aria-label="{{ $label }}">
+  <thead>
+    <tr>
+      <th>Token Name</th>
+      <th>{{ if .primitive }}Name{{ else }}Alias Of{{ end }}</th>
+      <th>Hex Code</th>
+      <th>Sistent Token</th>
+      <th class="sp-center">Preview</th>
+      {{- if not .primitive }}<th>Role</th>{{ end }}
+    </tr>
+  </thead>
+  <tbody>
+    {{- range .rows }}
+    <tr>
+      <td>{{ .token_name }}</td>
+      <td>{{ if $.primitive }}{{ .name }}{{ else }}{{ .alias }}{{ end }}</td>
+      <td>{{ .hex }}</td>
+      <td class="sp-mono">{{ partial "sections/sistent/pages/copy-value.html" .token }}</td>
+      <td class="sp-center">
+        {{- if eq $.key "text_colors" -}}
+        <p class="sp-prev sp-prev--text" style="color: var(--sp-t-{{ .token_name }})">Aa</p>
+        {{- else if eq $.key "border_colors" -}}
+        <div class="sp-prev sp-prev--border" style="border-color: var(--sp-t-{{ .token_name }})"></div>
+        {{- else -}}
+        <div class="sp-prev" style="background-color: {{ .hex | safeCSS }}"></div>
+        {{- end -}}
+      </td>
+      {{- if not $.primitive }}<td>{{ .role }}</td>{{ end }}
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+</div>

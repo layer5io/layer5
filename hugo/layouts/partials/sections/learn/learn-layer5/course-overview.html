@@ -36,7 +36,8 @@
   <div class="l5-course__body" id="toc">
     <div class="l5-course__main">
       <h2 class="l5-course__overview">Overview</h2>
-      <div class="l5-course__content">{{ .Content }}</div>
+      <div class="l5-course__content" data-island="lightbox">{{ .Content }}</div>
+      {{- if strings.Contains .Content "<img" }}{{ partial "island.html" (dict "page" . "name" "lightbox") }}{{ end }}
       <h2 class="l5-course__toc-title">Table Of Contents</h2>
       <ol class="plain">
         {{- range $i, $slug := $toc }}{{ $ch := index $find $slug }}

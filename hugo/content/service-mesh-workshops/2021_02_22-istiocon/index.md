@@ -45,6 +45,6 @@ See link for self-paced study.
 <br />
 <h4 style="margin-bottom: 1.25rem">Workshop Recording</h4>
 
-<iframe width="50%" src="https://www.youtube.com/embed/T1Kwh3SRAXQ" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowfullscreen="true"></iframe>
+{{< video id="T1Kwh3SRAXQ" width="50%" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" >}}
 <br />
 <br />

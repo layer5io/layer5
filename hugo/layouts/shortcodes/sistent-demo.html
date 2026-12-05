@@ -1,34 +1,24 @@
 {{- /*
-  {{< sistent-demo name="BasicModalDemo" entry="modal" />}}  (or set `sistent_entry: modal` in front matter)
-  Writes a placeholder that the Sistent island (assets/js/islands/sistent/<entry>.jsx) mounts a live React demo into.
-  The first call on a page bundles the entry with js.Build (esbuild) and emits one <script type="module">,
-  so Sistent JS ships only on pages that use this shortcode (P4-00). Optional inner content = no-JS fallback.
+  {{< sistent-demo name="BasicModalDemo" />}}   (self-closing; optional inner content = no-JS fallback)
+  Placeholder for a live Sistent demo. The shared island assets/js/islands/sistent/docs.jsx (declared here through
+  partial "island.html", so Sistent JS ships only on pages that use this shortcode) mounts the React component
+  registered as `name` into it. Optional `set` = the demo module (assets/js/islands/sistent/demos/<set>.jsx);
+  default: front matter sistent.demos, else sistent.component. Without a set, the island looks the name up in every module.
   node_modules missing: hard error in production (CI runs `npm ci`), warning + static fallback otherwise.
 */ -}}
 {{- $name := .Get "name" | default (.Get 0) -}}
 {{- if not $name }}{{ errorf "sistent-demo: missing name (%s)" .Position }}{{ end -}}
-{{- $entry := .Get "entry" | default (.Page.Param "sistent_entry") -}}
-{{- $src := resources.Get (printf "js/islands/sistent/%s.jsx" $entry) -}}
-{{- if not $src }}{{ errorf "sistent-demo: no assets/js/islands/sistent/%s.jsx (%s)" $entry .Position }}{{ end -}}
+{{- $s := .Page.Params.sistent | default dict -}}
+{{- $set := .Get "set" | default ($s.demos | default $s.component) -}}
 {{- $ready := fileExists "node_modules/@sistent/sistent/package.json" -}}
-<div class="sistent-demo" data-sistent-demo="{{ $name }}" aria-busy="{{ $ready }}">
-  {{- with .Inner }}{{ . | $.Page.RenderString }}{{ else }}<p>Live demo: <code>{{ $name }}</code> (requires JavaScript).</p>{{ end -}}
+<div class="sistent-demo" data-sistent-demo="{{ $name }}"{{ with $set }} data-sistent-set="{{ . }}"{{ end }}{{ if $ready }} aria-busy="true"{{ end }}>
+  {{- with .Inner }}{{ . | $.Page.RenderString }}{{ else }}<p class="sistent-demo__fallback">Live demo: <code>{{ $name }}</code> (requires JavaScript).</p>{{ end -}}
 </div>
-{{- if not (.Page.Store.Get "sistent-island") -}}
-  {{- .Page.Store.Set "sistent-island" true -}}
-  {{- if $ready -}}
-    {{- $shim := "js/islands/sistent/shims/node-builtins.js" -}}
-    {{- $opts := dict
-      "targetPath" (printf "js/islands/sistent-%s.js" $entry)
-      "format" "esm" "target" "es2019" "minify" true "jsx" "automatic"
-      "defines" (dict "process.env.NODE_ENV" `"production"` "process.env" "{}")
-      "shims" (dict "path" $shim "process" $shim "url" $shim "@mui/icons-material" "js/islands/sistent/shims/mui-icons-material.js")
-    -}}
-    {{- $js := $src | js.Build $opts | fingerprint -}}
-<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
-  {{- else if hugo.IsProduction -}}
-    {{- errorf "sistent-demo: run `npm ci` in hugo/ first; @sistent/sistent is not installed (%s)" .Position -}}
-  {{- else -}}
-    {{- warnf "sistent-demo: @sistent/sistent not installed (run `npm ci` in hugo/); %s renders static fallbacks" .Page.RelPermalink -}}
-  {{- end -}}
+{{- if $ready -}}
+  {{- partial "island.html" (dict "page" .Page "name" "sistent/docs") -}}
+{{- else if hugo.IsProduction -}}
+  {{- errorf "sistent-demo: run `npm ci` in hugo/ first; @sistent/sistent is not installed (%s)" .Position -}}
+{{- else if not (.Page.Store.Get "sistent-warned") -}}
+  {{- .Page.Store.Set "sistent-warned" true -}}
+  {{- warnf "sistent-demo: @sistent/sistent not installed (run `npm ci` in hugo/); %s renders static fallbacks" .Page.RelPermalink -}}
 {{- end -}}

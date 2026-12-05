@@ -1,0 +1,12 @@
+# /deploy-service-mesh questionnaire (Gatsby src/sections/DeployServiceMesh, form "questionnaire"). The sliders,
+# meter and "Continue" gate are assets/js/sections/deploy-service-mesh.js, which also keeps the hidden `message`
+# (the eight "Factor: value" lines) current. A success swaps Submit for "Your response has been recorded!".
+type: questionnaire
+success: button
+# Gatsby's submit object: {email, firstName, lastName, organization, scope, company_website, message}.
+order: [email, firstName, lastName, organization, scope, company_website, message]
+fields:
+  - { name: firstName, placeholder: First Name, label: First Name, required: true, autocomplete: given-name, validate: filled }
+  - { name: lastName, placeholder: Second Name, label: Second Name, required: true, autocomplete: family-name, validate: filled }
+  - { name: organization, placeholder: Organization or Company, label: Organization or Company, required: true, autocomplete: organization, validate: filled }
+  - { name: email, type: email, placeholder: Email Address, label: Email Address, required: true, autocomplete: email, validate: filled }

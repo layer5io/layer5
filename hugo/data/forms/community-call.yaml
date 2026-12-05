@@ -1,0 +1,7 @@
+# "Community Meeting" card on /community/meshmates (Gatsby src/components/CommunityCallCard, form "community-call").
+# A success replaces the form with "Thanks. You are registered."
+type: community-call
+success: replace
+errors: status
+fields:
+  - { name: EMAIL, type: email, required: true, autocomplete: email, placeholder: Email Address, msg: Please fill-in this field }

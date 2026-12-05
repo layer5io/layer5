@@ -1,0 +1,33 @@
+/* Form island (assets/js/islands/form.js): error, success and no-JS states, plus steps 2–5 of /newcomers
+   (Gatsby src/sections/Community/Web-based-from/webform.style.js). .form-error and .form-status are in main.css. */
+[data-form] [aria-invalid="true"]:not([type="radio"]):not([type="checkbox"]) { border-color: var(--color-error) !important; }
+[data-form] fieldset:has([aria-invalid="true"]) legend { color: var(--color-error); }
+.form-success:focus { outline: none; }
+.form-noscript { flex-basis: 100%; margin: .5rem 0 0; font-size: .9rem; }
+.dsm__submit-btn [data-form-done] { font-weight: 700; }
+
+/* /newcomers steps */
+.cm-webform .cm-timeline li.is-complete .cm-timeline__status { border-top-color: #00b39f; }
+.cm-webform .cm-timeline li.is-complete .cm-timeline__status::before { border: 0; background-color: #00b39f; }
+.cm-webform .cm-timeline__status, .cm-webform .cm-timeline__status::before { transition: all 200ms ease-in; }
+.cm-webform .form-check { display: inline-block; width: 20px; height: 20px; margin: 2px 10px !important; vertical-align: middle; }
+.cm-webform .checkbox-label { font-size: .8rem; }
+.cm-webform__choices { margin: 90px; padding: 0 10px; }
+.cm-webform__option { display: block; width: calc(100% - 10px); margin: 25px 5px; padding: 25px 10px; border: 0; background-color: #c9fcf6; color: #00b39f; font: inherit; text-align: center; cursor: pointer; }
+.cm-webform__option:hover, .cm-webform__option.active { background-color: #00b39f; color: #fff; }
+.cm-webform__option:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+html[data-theme="dark"] .cm-webform__option:focus-visible { outline-color: #00b39f; }
+.cm-webform__btns { float: right; width: 350px; max-width: 100%; margin: 20px 0 6rem; }
+.cm-webform__btns .btn { float: left; }
+.cm-webform__prev { float: left; margin: 0 5px; padding: 12px 15px; border: 0; background: none; color: #828c8c; font: inherit; font-size: 16px; cursor: pointer; }
+.cm-webform__prev:hover { color: #00b39f; transition: all 200ms ease-in; }
+.cm-webform__back { font-size: 20px; }
+.cm-webform [data-form-step]::after { content: ""; display: table; clear: both; }
+.cm-webform__black-box { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; margin: 3rem 13%; padding: 20px; background-color: #1e2117; text-align: center; }
+.cm-webform__black-box h2, .cm-webform__black-box h3, .cm-webform__black-box p { color: #fff; }
+.cm-webform__black-box h3 { margin: 1rem 0 2rem; font-size: 1.25rem; }
+.cm-webform__black-box p { margin-top: .85rem; }
+.cm-webform__black-box a:not(.btn) { color: #00d3a9; }
+.cm-webform__btn-box .btn { margin: .65rem; }
+@media (max-width: 600px) { .cm-webform__choices { margin: 40px 0; } .cm-webform__black-box { margin: 3rem 0; } }
+@media (prefers-reduced-motion: reduce) { .cm-webform .cm-timeline__status, .cm-webform .cm-timeline__status::before { transition: none; } }

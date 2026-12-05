@@ -26,8 +26,8 @@
         </div>
         {{- end }}
       </div>
-      <div class="feature__image{{ if not .perspective }} feature__image--slide{{ end }}"{{ if .cursors }} data-island="feature-cursors"{{ end }}>
-        {{- if .cursors }}
+      <div class="feature__image{{ if not .perspective }} feature__image--slide{{ end }}"{{ if .cursors }} data-island="feature-cursors" data-wave="{{ (resources.Get "images/home/features/wave.svg").RelPermalink }}"{{ end }}>
+        {{- if .cursors }}{{ partial "island.html" (dict "page" $ "name" "feature-cursors") }}
         <div class="feature__person feature__person--1" aria-hidden="true">{{ with resources.Get "images/home/features/cursor-1.svg" }}<img src="{{ .RelPermalink }}" alt="">{{ end }}</div>
         <div class="feature__person feature__person--2" aria-hidden="true">{{ with resources.Get "images/home/features/cursor-2.svg" }}<img src="{{ .RelPermalink }}" alt="">{{ end }}</div>
         {{- end }}

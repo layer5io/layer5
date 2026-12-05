@@ -1,6 +1,9 @@
 {{- /* sections/meshery/features-col.html — "Your full-service cloud native manager" (Gatsby: src/sections/Meshery/Features-Col).
-       Data: data/meshery/features_col.yaml. Counters show their final value; the performance count is live data (Phase 4 island). */ -}}
-<section class="mshr-features-col">
+       Data: data/meshery/features_col.yaml. The counts count up when in view (island "data-widget", react-countup duration 5);
+       the "performance tests run" count (count.island) is live: last known value from data/cloud/live.yaml, refreshed from
+       params.cloud.performance_total. */ -}}
+{{- partial "island.html" (dict "page" . "name" "data-widget") -}}
+<section class="mshr-features-col" data-island="data-widget">
   <div class="mshr-features-col__title">
     <h2><span class="light">Your</span> full-service<span class="light"> cloud native manager</span></h2>
   </div>
@@ -17,7 +20,8 @@
         {{- end }}
       </ul>
       <div class="mshr-feature-col__count">
-        <p class="count"{{ with .count.island }} data-island="{{ . }}"{{ end }}>{{ .count.value }}{{ .count.suffix }}</p>
+        {{- $n := int (replace .count.value "," "") }}{{ if .count.island }}{{ $n = hugo.Data.cloud.live.performance_total }}{{ end }}
+        <p class="count" data-count="{{ $n }}" data-count-sep="," data-count-suffix="{{ .count.suffix }}" data-count-duration="5"{{ if .count.island }} data-count-src="{{ site.Params.cloud.performance_total }}" data-count-timeout="{{ site.Params.cloud.timeout_ms }}"{{ end }}>{{ lang.FormatNumberCustom 0 $n }}{{ .count.suffix }}</p>
         <p class="count-desc">{{ .count.description }}</p>
       </div>
     </div>

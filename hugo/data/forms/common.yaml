@@ -1,0 +1,47 @@
+# Fields every CommonForm variant starts with (Gatsby master src/components/CommonForm/index.js): contact,
+# open-source-pricing, epsma-book and docker-extension list `extends: common` and add their own fields after these.
+# Field keys (partials/form-field.html): name, label, type (text|email|url|textarea|select|radio|checkbox|checkboxes|
+# hidden|note), id (suffix of the control id), required, pattern, maxlength, placeholder, autocomplete, rows, value,
+# options (strings or {value, label}), options_from (a hugo.Data path), msg (replaces the browser's validation text,
+# like Gatsby's setCustomValidity), validate (a rule in assets/js/islands/lib/form-rules.js RULES), help, html.
+# Gatsby's email fields also carry pattern="[a-z0-9._%+-]+@…". Browsers compile pattern with the v flag, where the
+# unescaped "-" in those classes is a syntax error, so on live the pattern is ignored (with a console error). It is
+# left out here: same validation as live, no console error.
+fields:
+  - { name: firstname, id: first, label: First Name, required: true, maxlength: 32, autocomplete: given-name,
+      pattern: '^[\p{L}]+(''[\p{L}]*)?(?:-[\p{L}]+)*([\s][\p{L}]+(''[\p{L}]*)?(?:-[\p{L}]+)*){0,31}$' }
+  - { name: lastname, id: last, label: Last Name, required: true, maxlength: 32, autocomplete: family-name,
+      pattern: '^[\p{L}]+(''[\p{L}]*)?(?:-[\p{L}]+)*([\s][\p{L}]+(''[\p{L}]*)?(?:-[\p{L}]+)*){0,31}$' }
+  - { name: email, label: Email Address, type: email, required: true, autocomplete: email, validate: email-lead }
+  - { name: occupation, label: Occupation / Title, required: true, autocomplete: organization-title }
+  # Gatsby marks Organization with * but does not require it.
+  - { name: org, label: Organization / Company / School, star: true, autocomplete: organization }
+  - name: role
+    label: What role best identifies you?
+    star: true
+    type: select
+    validate: role
+    placeholder: Select your role
+    options:
+      - Architect
+      - Backend Engineer
+      - Business Operations
+      - Data Analyst
+      - Designer
+      - Developer
+      - { value: DevOps Engineer, label: DevOps Engineer / SysAdmin }
+      - Executive
+      - Frontend Engineer
+      - Fullstack Engineer
+      - IT Operations
+      - Manager
+      - Marketing
+      - Media/Analyst
+      - Platform Engineer
+      - Professor/Academic
+      - Product Manager
+      - Sales
+      - Sales Engineer
+      - Site Reliability Engineer
+      - Student
+      - Other

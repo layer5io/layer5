@@ -18,4 +18,4 @@
   {{- end -}}
   {{- range first 6 (sort $scored "k") }}{{ $related = $related | append .p }}{{ end -}}
 {{- end -}}
-{{ partial "sections/resources/related.html" (dict "pages" $related "heading" "Related Resources" "last" "All Resources" "link" "/resources" "fit" true) }}
+{{ partial "sections/resources/related.html" (dict "page" . "pages" $related "heading" "Related Resources" "last" "All Resources" "link" "/resources" "fit" true) }}

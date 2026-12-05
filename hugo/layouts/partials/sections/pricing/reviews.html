@@ -1,10 +1,11 @@
 {{- /* Gatsby sections/Pricing/review-slider.js (react-slick, autoplay) with reusecore/Blockquote/Blockquote-image cards.
      Static first state: the track starts at the first slide; 3 slides show above 1024px, 2 above 800px, else 1.
-     Autoplay / sliding is the Phase 4 island "pricing-reviews". Data: data/pricing/reviews.yaml. */ -}}
+     The carousel island autoplays it (2 s, infinite). Data: data/pricing/reviews.yaml. */ -}}
 <section class="pricing-reviews" aria-labelledby="pricing-reviews-title">
   <h2 id="pricing-reviews-title">{{ .Params.reviews_title }}</h2>
-  <div class="pricing-reviews__viewport" data-island="pricing-reviews">
-    <ul class="pricing-reviews__track">
+  {{ partial "island.html" (dict "page" . "name" "carousel") }}
+  <div class="pricing-reviews__viewport" data-island="pricing-reviews" data-carousel="scroll" data-carousel-loop data-carousel-autoplay="2000" data-carousel-arrows data-carousel-arrows-sr aria-labelledby="pricing-reviews-title">
+    <ul class="pricing-reviews__track" data-carousel-track>
       {{- range hugo.Data.pricing.reviews }}
       {{- $img := partial "image.html" (dict "src" (printf "pricing/reviews/%s" .image) "alt" .person "sizes" "90px") }}
       <li class="pricing-reviews__slide">

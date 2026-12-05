@@ -1,0 +1,15 @@
+{{- /*
+  /projects/sistent/identity/color/code/ body (port of sections/Projects/Sistent/identity/color/code.js): .Content with
+  each <!-- sp-table:KEY --> marker replaced by the table for data/sistent/pages/color.yaml KEY. Live renders these
+  with Sistent Table inside SistentThemeProvider; here they are plain HTML and the theme values are CSS (sistent-pages.css).
+*/ -}}
+{{- $data := site.Data.sistent.pages.color -}}
+{{- $primitive := slice "brand_colors" "greyscale_colors" "function_colors" -}}
+{{- $html := string .Content -}}
+{{- range $key, $rows := $data -}}
+  {{- $isPrim := in $primitive $key -}}
+  {{- $t := partial "sections/sistent/pages/color-table.html" (dict "key" $key "rows" $rows "primitive" $isPrim) -}}
+  {{- $html = replace $html (printf "<!-- sp-table:%s -->" $key) $t -}}
+{{- end -}}
+<div class="sp-baseline">{{ $html | safeHTML }}</div>
+{{- partial "island.html" (dict "page" . "name" "sistent/pages") -}}

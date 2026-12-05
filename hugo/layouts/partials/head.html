@@ -31,6 +31,19 @@
 <link rel="stylesheet" href="{{ $componentsCss.RelPermalink }}" integrity="{{ $componentsCss.Data.Integrity }}">
 {{ $layoutsCss := resources.Get "css/layouts.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $layoutsCss.RelPermalink }}" integrity="{{ $layoutsCss.Data.Integrity }}">
+{{- /* Island styles (P4-00). css/islands/global/*.css (the search dialog, forms and the video facade, which any page can
+     show) are one stylesheet on every page. css/islands/<name>.css loads only on pages that declare island <name>: the
+     head renders before the body declares its islands, so templates.Defer runs partials/island-styles.html after the
+     page is rendered and fills in the links. Data passed to Defer must be plain values, hence the page path. */}}
+{{- with resources.Match "css/islands/global/*.css" }}
+{{- $islandsCss := . | resources.Concat "css/islands.css" | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ $islandsCss.RelPermalink }}" integrity="{{ $islandsCss.Data.Integrity }}">
+{{- end }}
+{{- $path := .Path }}
+{{- $key := printf "island-styles:%s" $path }}
+{{- with (templates.Defer (dict "key" $key "data" (dict "path" $path))) }}
+{{- with site.GetPage .path }}{{ partial "island-styles.html" . }}{{ end }}
+{{- end }}
 {{- /* Phase 3 page styles: assets/css/sections/<name>.css for the page's section, type and layout, plus any names
      listed in front matter `styles: [...]`. Each Phase 3 area owns its own file, so pages load only what they use. */}}
 {{- $styleNames := slice (cond .IsHome "home" .Section) .Type .Layout -}}

@@ -1,10 +1,30 @@
-/* Meshery integrations (P3-06): honeycomb height, category chips, search and the How it Works slider.
+/* Meshery integrations (P3-06): honeycomb height, category chips and search (the How it Works
+   slider is the carousel island).
    Markup: layouts/partials/sections/integrations/*. Rules from src/sections/Meshery/Meshery-integrations/IntegrationsGrid.js:
    - chips toggle; several categories can be selected; none selected = All; clicking All clears the others;
    - search matches when every query word is a prefix of a word in the title (js-search PrefixIndexStrategy), ignores
      the categories and hides the chips while there is a query. ?category=<name> preselects a category on the list page. */
 (() => {
-  const words = (s) => s.toLowerCase().split(/[^a-z0-9\-']+/).filter(Boolean);
+  /* js-search:start (P4 search) — the list search of src/utils/usedataList.js (js-search PrefixIndexStrategy,
+     LowerCaseSanitizer, TfIdfSearchIndex over the title): indexes of the titles where every query word starts a word,
+     best TF-IDF score first, ties in list order. The same block is in blog.js, news.js, resources.js and
+     integrations.js; scripts/test/search.test.mjs checks they match. */
+  function jsSearch(titles, query) {
+    var words = function (s) { return String(s).toLowerCase().split(/[^a-zа-яё0-9\-']+/i).filter(Boolean); };
+    var q = words(query.trim());
+    if (!q.length) return [];
+    var docs = titles.map(words);
+    var tf = function (d, w) { return d.filter(function (t) { return t.lastIndexOf(w, 0) === 0; }).length; };
+    var idf = q.map(function (w) {
+      return 1 + Math.log(docs.length / (1 + docs.filter(function (d) { return tf(d, w) > 0; }).length));
+    });
+    return docs.map(function (d, i) {
+      var s = 0;
+      for (var k = 0; k < q.length; k++) { var f = tf(d, q[k]); if (!f) return null; s += f * idf[k]; }
+      return { i: i, s: s };
+    }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).map(function (r) { return r.i; });
+  }
+  /* js-search:end */
 
   /* Honeycomb: the float + shape-outside pattern needs an explicit height (Honeycomb.js layoutHoneycomb). */
   const layout = (ul) => {
@@ -27,16 +47,18 @@
     const track = grid.querySelector('[data-ig-track]');
     const prev = grid.querySelector('[data-ig-prev]');
     const next = grid.querySelector('[data-ig-next]');
-    const titles = new Map(items.map((li) => [li, words(li.dataset.igTitle)]));
+    const titles = items.map((li) => li.dataset.igTitle);
     let selected = new Set(chips.filter((c) => c.dataset.igCat && c.classList.contains('is-selected')).map((c) => c.dataset.igCat));
 
     const apply = () => {
-      const q = words(input.value.trim());
-      grid.classList.toggle('ig-grid--searching', q.length > 0);
+      const q = input.value.trim();
+      const hits = q ? jsSearch(titles, q).map((i) => items[i]) : null;
+      grid.classList.toggle('ig-grid--searching', !!q);
+      (hits || items).forEach((li) => ul.appendChild(li)); // search results in ranking order, like live
       let n = 0;
       items.forEach((li) => {
-        const ok = q.length
-          ? q.every((w) => titles.get(li).some((t) => t.startsWith(w)))
+        const ok = hits
+          ? hits.includes(li)
           : selected.size === 0 || selected.has(li.dataset.igCategory);
         li.hidden = !ok;
         if (ok) n++;
@@ -82,28 +104,5 @@
     addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(ul); arrows(); }, 150); });
     /* Lazy images do not change cell size, but web fonts can shift the grid's top; relayout once everything loaded. */
     addEventListener('load', () => layout(ul));
-  });
-
-  /* How it Works slider (react-slick: arrows, dots, autoplay 4 s, pause on hover). */
-  document.querySelectorAll('[data-ig-slider]').forEach((slider) => {
-    const slides = [...slider.querySelectorAll('[data-ig-slide]')];
-    const dots = [...slider.querySelectorAll('[data-ig-dot]')];
-    if (slides.length < 2) return;
-    let i = 0;
-    const show = (n) => {
-      i = (n + slides.length) % slides.length;
-      slides.forEach((s, k) => { s.hidden = k !== i; });
-      dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
-    };
-    slider.querySelector('[data-ig-slide-prev]').addEventListener('click', () => show(i - 1));
-    slider.querySelector('[data-ig-slide-next]').addEventListener('click', () => show(i + 1));
-    dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let paused = false;
-    slider.addEventListener('mouseenter', () => { paused = true; });
-    slider.addEventListener('mouseleave', () => { paused = false; });
-    slider.addEventListener('focusin', () => { paused = true; });
-    slider.addEventListener('focusout', () => { paused = false; });
-    setInterval(() => { if (!paused && !document.hidden) show(i + 1); }, 4000);
   });
 })();

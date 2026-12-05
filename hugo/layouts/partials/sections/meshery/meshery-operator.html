@@ -1,6 +1,7 @@
 {{- /* sections/meshery/meshery-operator.html — Gatsby src/sections/Meshery/meshery-operator (hero, controllers,
-       deployment diagrams slider, deploy/delete lists). The two-slide react-slick slider shows slide 1 with prev/next
-       buttons (assets/js/sections/meshery-operator.js; Phase 4 island "operator-slider"). */ -}}
+       deployment diagrams slider, deploy/delete lists). The two-slide react-slick slider (arrows, infinite: false) shows
+       slide 1; the carousel island (swap mode) runs the prev/next buttons. */ -}}
+{{- partial "island.html" (dict "page" . "name" "carousel") -}}
 {{- $slides := slice
   (dict "src" "meshery/operator/deployment.svg" "alt" "Meshery Operator and MeshSync Deployment")
   (dict "src" "meshery/operator/initialization.svg" "alt" "Meshery Operator and MeshSync Initialization") -}}
@@ -41,8 +42,8 @@
     </div>
     <div class="mshr-op__showcase">
       <h2>DEPLOYMENTS</h2>
-      <div class="mshr-op__slider" data-island="operator-slider" data-mshr-slider>
-        <button type="button" class="mshr-op__arrow mshr-op__arrow--prev" data-dir="-1" aria-label="Previous diagram" disabled><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M11.5 6 7.5 10l4 4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mshr-op__slider" data-island="operator-slider" data-carousel="swap" data-carousel-slides=".mshr-op__slide" data-carousel-label="Meshery Operator deployment diagrams">
+        <button type="button" class="mshr-op__arrow mshr-op__arrow--prev" data-carousel-prev aria-label="Previous diagram" disabled><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M11.5 6 7.5 10l4 4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         {{- range $i, $s := $slides }}
         {{- $res := resources.Get (printf "images/%s" $s.src) }}
         <div class="mshr-op__slide"{{ if $i }} hidden{{ end }}>
@@ -51,7 +52,7 @@
           </a>
         </div>
         {{- end }}
-        <button type="button" class="mshr-op__arrow mshr-op__arrow--next" data-dir="1" aria-label="Next diagram"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M8.5 6l4 4-4 4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mshr-op__arrow mshr-op__arrow--next" data-carousel-next aria-label="Next diagram"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M8.5 6l4 4-4 4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
     <div class="mshr-op__lists">

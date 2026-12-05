@@ -1,0 +1,23 @@
+{{- /* {{< video id="<YouTube id>" title="…" [start="<seconds>"] [width height class style] >}} — YouTube facade.
+     An <iframe> whose srcdoc shows the local thumbnail (assets/images/video/<id>.jpg) and a play button. Activating the
+     button navigates the frame to the youtube-nocookie player with autoplay, so nothing loads from YouTube before a click
+     and no JS is needed. width/height/class/style land on the iframe exactly like the MDX <iframe> it replaces
+     (scripts/migrate-mdx.mjs converts YouTube embeds to this shortcode), so page CSS that sizes iframes still applies.
+     A new video needs its thumbnail: curl -o assets/images/video/<id>.jpg https://i.ytimg.com/vi/<id>/maxresdefault.jpg */ -}}
+{{- $id := .Get "id" | default "" -}}
+{{- $where := .Position -}}
+{{- if not (findRE `^[\w-]{11}$` $id) }}{{ errorf "video shortcode: missing or invalid id %q (%s)" $id $where }}{{ end -}}
+{{- $title := .Get "title" | default "YouTube video player" -}}
+{{- $start := .Get "start" | default "" -}}
+{{- $src := printf "https://www.youtube-nocookie.com/embed/%s?autoplay=1&rel=0%s" $id (cond (ne $start "") (printf "&start=%s" $start) "") -}}
+{{- $img := "" -}}
+{{- with resources.Get (printf "images/video/%s.jpg" $id) -}}
+  {{- $t := . -}}
+  {{- if gt .Width 960 }}{{ $t = .Resize "960x webp q75" }}{{ else }}{{ $t = .Process "webp q75" }}{{ end -}}
+  {{- $img = printf `<img src="%s" alt="" width="%d" height="%d">` $t.RelPermalink $t.Width $t.Height -}}
+{{- else -}}
+  {{- warnf "video shortcode: no thumbnail assets/images/video/%s.jpg (%s)" $id $where -}}
+{{- end -}}
+{{- $doc := printf `<!doctype html><meta charset="utf-8"><style>*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%%;overflow:hidden;background:#000}a{position:absolute;inset:0;display:block}img{width:100%%;height:100%%;object-fit:cover}svg{position:absolute;top:50%%;left:50%%;width:68px;height:48px;margin:-24px 0 0 -34px}.b{fill:#212121;fill-opacity:.8;transition:fill .1s,fill-opacity .1s}a:hover .b,a:focus-visible .b{fill:#f00;fill-opacity:1}a:focus-visible{outline:3px solid #00b39f;outline-offset:-3px}</style><a href="%s" aria-label="Play video: %s">%s<svg viewBox="0 0 68 48" aria-hidden="true"><path class="b" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/><path d="M45 24 27 14v20" fill="#fff"/></svg></a>` $src (htmlEscape $title) $img -}}
+<iframe class="l5-video{{ with .Get "class" }} {{ . }}{{ end }}" src="{{ $src }}" srcdoc="{{ $doc }}" title="{{ $title }}"
+  {{- with .Get "width" }} width="{{ . }}"{{ end }}{{ with .Get "height" }} height="{{ . }}"{{ end }}{{ with .Get "style" }} style="{{ . | safeCSS }}"{{ end }} loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

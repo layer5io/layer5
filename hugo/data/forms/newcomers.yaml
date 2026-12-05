@@ -1,0 +1,88 @@
+# /newcomers: the five-step New Community Member form (Gatsby src/sections/Community/Web-based-from, form "newcomers").
+# layouts/page/community-member-form.html renders every step; the island shows one at a time and posts all of them
+# from the fourth. Everything except the profile fields travels as "key: value" lines in `message`
+# (client.js PRESERVED_ANSWERS).
+type: newcomers
+style: formik
+success: steps
+group: cm-webform__group
+# Gatsby posts {...step 1, role, ...step 3, ...step 4}.
+order: [firstname, lastname, email, occupation, org, github, twitter, linkedin, tshirtSize, picture, company_website, role,
+  projects, tutorials, meshMate, interests, profiency, interestToShareContribution, areaOfFocus,
+  expect, highlighted, paid, affiliated, help]
+steps:
+  - title: New Community Member
+    intro: Hi! Welcome to the Layer5 community. As you get oriented with the community and its projects, will you consider filling in this form? It helps us get familiarized with you and you with the ongoing projects and community. There is much to learn around the technologies at-hand. We'll look to get you acclimated and engaged around your areas of interest and passion.
+    next: Next Step
+    fields:
+      - { name: firstname, label: First Name, required: true, maxlength: 32, pattern: '[A-Za-z\s]{1,32}', msg: Please fill-in this field, autocomplete: given-name }
+      - { name: lastname, label: Last Name, required: true, maxlength: 32, pattern: '[A-Za-z\s]{1,32}', msg: Please fill-in this field, autocomplete: family-name }
+      - { name: email, label: Email Address, star: true, validate: email-newcomer, autocomplete: email }
+      - { name: occupation, label: Occupation / Title, autocomplete: organization-title }
+      - { name: org, label: Organization / Company / School, autocomplete: organization }
+      - { name: github, label: GitHub, type: url, placeholder: "https://github.com/", pattern: 'http(s?)(:\/\/)((www.)?)github.com(\/)([a-zA-z0-9\-_]+)' }
+      - { name: twitter, label: Twitter, type: url, placeholder: "https://twitter.com/", pattern: 'http(s?)(:\/\/)((www.)?)(twitter|x).com(\/)([a-zA-z0-9\-_]+)' }
+      - { name: linkedin, label: Linkedin, type: url, placeholder: "https://www.linkedin.com/" }
+      - { name: tshirtSize, label: T-shirt size, type: radio, stacked: true, options: [XS, S, M, L, XL, XXL] }
+      - { name: picture, label: Picture, type: url, validate: picture, help: picture-help }
+      - { type: honeypot }
+      - { type: note, id: picture-help, class: cm-webform__para cm-webform__label, md: "Please provide a link to your profile photo. Profile photos are used for [community member profiles](/community/members/) of longstanding community members." }
+  - title: About You and Why You're Here
+    intro: Which describes your main focus as a community member?
+    # Gatsby's buttons and the role each one records (the labels and values differ on live too).
+    choices:
+      - { value: Contributor, label: "I'm here as a Contributor" }
+      - { value: Developer, label: "I'm here as a User" }
+      - { value: User, label: "I'm here as a User and Contributor" }
+      - { value: Bystander, label: "I'm here as a Bystander", small: "(here to learn and absorb passively)" }
+    fields:
+      - { name: role, type: hidden, value: "" }
+  - title: Layer5 and You
+    fields:
+      - name: projects
+        label: Which project(s) are of interest to you?
+        type: checkboxes
+        options: [Meshery, Cloud Native Performance (CMP), NightHawk, Kanvas, "I'm not sure,yet. I'm still exploring", All of them!]
+      - name: tutorials
+        label: Mark any of the following 101 tutorials that you would like to receive.
+        type: checkboxes
+        options:
+          - A Git and Github primer
+          - Contributing to Meshery UI with ReactJS, NextJS and Material UI
+          - Introduction to Kanvas
+          - "Introduction to using a cloud native management plane: Meshery"
+          - { value: How gRPC is used in Meshery and Cloud Native Performance (CMP), label: How CRDTs are used in Meshery to facilitate distributed data synchronization }
+          - How Jekyll, Hugo, Gatsby websites work and how to contribute to Layer5 projects
+          - How mesheryctl uses Go Cobra
+          - Introduction to AWS with Meshery
+          - None of the above
+      - name: meshMate
+        md: "[Layer5 MeshMates](/community/meshmates/) is a community member mentoring program aimed at individuals new to open source or simply new to Layer5 projects. Is this program of interest to you?"
+        type: checkboxes
+        options: ["Yes, and I would like to explore engaging with a Layer5 MeshMate.", Maybe later., "No, thank you."]
+      - { type: note, class: cm-webform__para cm-webform__label, md: "If you would like to pair with a MeshMate, please review each MeshMate profile to identify your ideal mentor. Once you have identified your ideal MeshMate or if you can’t decide on one, simply ask to be partnered in the [#newcomers channel](https://layer5io.slack.com/archives/C019426UBNY) in the Layer5 Slack." }
+      - { name: interests, label: "What has your recent focus been? Why have you joined the community? What are you passionate about? Is there a specific project or aspect of project that interests you?", type: textarea, required: true, msg: Please fill-in this field }
+      - { name: profiency, label: "If a contributor, what tools, technologies, or languages are you most proficient with?", type: textarea, help: profiency-help }
+      - { type: note, id: profiency-help, class: cm-webform__para cm-webform__label, html: "Examples: [Go/Gorilla, Javascript/React… ], [Photoshop, Illustrator, Figma…], [DevOps, Kubernetes, AWS, CI pipelining…], [Digital marketing, social media, community management…]" }
+      - name: areaOfFocus
+        label: Area(s) of Desired Focus
+        type: checkboxes
+        options: [Community Ambassador, Community Management, Documentation, Digital Marketing, Frontend Engineering, Backend Engineering, DevOps, User, Other]
+      - { name: interestToShareContribution, label: "Now or eventually, would you like to speak or write about your works in the community and/or on the projects?", type: radio, required: true, options: ["Yes", Eventually, "No"] }
+  - title: Expectations and Programs FAQ
+    intro: "Commonly asked questions about general engagement expectations and information focal to internship programs. See the [Layer5 Community](/community/) and [Open Source Internship Programs](/careers/programs/) for additional information."
+    submit: Complete
+    fields:
+      - { name: expect, type: checkbox, label: Ok, question: "What can I expect from Layer5? What does Layer5 expect of me?", answer: "The Layer5 community expects you to get as much or more out of your time than you give to the projects. We expect earnest effort from its contributors. What “earnest effort” means is different for each community member as all have different circumstances. Suffice to say, the more you put into your efforts, the greater your reward will be. Most community contributors stay with the project for many months, if not indefinitely. Length of involvement is entirely up to the individual community member." }
+      - { name: highlighted, type: checkbox, label: Ok, question: "I see works of other contributors being highlighted in the Layer5social channels.", answer: "We try to elevate the works of our contributors. All of our community members are proud of their work and so are we! We want their work and names to be recognized across our collective technology industry. Be sure to follow and engage with these Twitter accounts, YouTube, and LinkedIn accounts." }
+      - { name: paid, type: checkbox, label: Ok, question: "Are community contributors paid? Are internships paid? What do I get in return?", answer: "With few exceptions, generally community contributors and interns are not paid. Those that participate through Google Summer of Code or LFX do receive a stipend at the culmination of their internship. The largest return on time invested in the community for any contributor is the knowledge, relationships, recognition, and experience gained throughout their engagement. Their participation affords them an opportunity to work with world-class engineers, gives focus and purpose to their learning efforts on technologies they otherwise may not understand, and exposes their work broadly to the Cloud Native community. Letters of recommendation, mentorship and coaching, introduction to engineers at globally-recognized technology companies, potential contract or full-time work at Layer5, public writing and speaking opportunities are all examples of benefits those that participate can receive for their time spent." }
+      - { name: affiliated, type: checkbox, label: Ok, question: "I see other contributors have affiliated themselves with Layer5 on LinkedIn. Am I encouraged to do the same?", answer: "Yes! We welcome you to affiliate with the community and projects. We consider this affiliation helpful in boosting your profile and resume in context of job searches and overall in general. Be sure to update your profile, and be social about your activities. We love to highlight our members!" }
+      - { name: help, label: "Is there anything else we should know about you? How can we help you?" }
+final:
+  title: Welcome to the Layer5 Community!
+  subtitle: "Resources are on their way. See these in the meantime:"
+  buttons:
+    - { text: Community Handbook, url: /community/handbook/, style: primary }
+    - { text: Newcomers Roadmap, url: /community/newcomers/, style: secondary }
+  # The "unsubscribe" link is params.forms.base + params.forms.preferences.
+  body: "We are pleased to have you as a new member! You have been added to the community mailing list. You can also access the [community calendar](/community/calendar/) to stay updated on weekly meetings. If you prefer not to receive emails, you can [unsubscribe](%s) at anytime."

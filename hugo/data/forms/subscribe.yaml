@@ -1,0 +1,8 @@
+# "Join the Layer5 community. Subscribe." bands (Gatsby src/sections/subscribe/subscribe.js, "footer-subscribe"):
+# home, events, landscape, Meshery, projects and community pages. A success replaces the email row with the message.
+type: footer-subscribe
+success: replace
+errors: status
+pending: Subscribing…
+fields:
+  - { name: EMAIL, type: email, required: true, autocomplete: email, placeholder: Email Address, msg: Please fill-in this field }

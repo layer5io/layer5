@@ -93,7 +93,7 @@ url: /programs/gsoc/2020/
 <hr/>
 <div class="flex-div">&nbsp;</div>
 <div id="layer5-intro" class="iframe-container">
-  <iframe width="392" height="220.5" src="https://www.youtube.com/embed/0yN5T5LB9ps" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen="true"></iframe>
+  {{< video id="0yN5T5LB9ps" width="392" height="220.5" >}}
 </div>
 <b>Layer5</b>
 

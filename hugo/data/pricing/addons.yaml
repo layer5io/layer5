@@ -1,0 +1,72 @@
+# Enterprise add-ons calculator on /pricing/ (island "pricing", partials/sections/pricing/addons.html).
+# Port of Gatsby master src/components/Pricing/PricingAddons/pricingData.js; prices in USD, converted with
+# data/pricing/currencies.yaml. Sub add-on descriptions are the ones PricingAddons/index.js renders.
+- id: academy
+  name: "Academy"
+  description: "A comprehensive learning management system for creators and learners."
+  icon: academy
+  unit_label: learners
+  unit_singular: learner
+  sub_addons:
+    - id: academy-theory
+      name: "Theoretical Learning"
+      description: "A comprehensive learning management system for creators and instructors on how to build, manage, and extend educational content like learning paths, challenges, and certifications."
+      unit_singular: learner
+      features: ["Learning Paths","Challenges","Certifications","Instructor Console"]
+      pricing:
+        - { learners: 250, monthly: 1.08, yearly: 10.81 }
+        - { learners: 500, monthly: 0.68, yearly: 6.74 }
+        - { learners: 1000, monthly: 0.46, yearly: 4.69 }
+        - { learners: 2500, monthly: 0.4, yearly: 4.08 }
+      plan_links:
+        - { learners: 250, cadence: monthly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=7fe3c084-c25d-4add-88da-70f7de1b1338" }
+        - { learners: 500, cadence: monthly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=3b1c48e1-456d-405d-9639-4794e8a78f6c" }
+        - { learners: 1000, cadence: monthly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=8d641b71-cc54-4e77-9908-4f66bfecd4ba" }
+        - { learners: 2500, cadence: monthly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=7a7569b4-e552-481c-a323-d51ebfe603d0" }
+        - { learners: 250, cadence: yearly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=4c4c7f40-dcc5-4ab9-b381-ee4d1ee4f603" }
+        - { learners: 500, cadence: yearly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=13b69e5e-0cc2-4a24-948c-4955d1c9c44d" }
+        - { learners: 1000, cadence: yearly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=9dcdef1a-283c-4405-acf0-cdd76ba9ec65" }
+        - { learners: 2500, cadence: yearly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=7a7569b4-e552-481c-a323-d51ebfe603d0" }
+    - id: academy-practical
+      name: "Practical Learning"
+      description: "An inclusive, collaborative, hands-on learning environment powered by Kanvas with labs for students."  # as PricingAddons/index.js shows it
+      unit_singular: learner
+      features: ["Hands-on Learning","Collaborative Instruction","Visual Design","Orchestrated Infrastructure"]
+      pricing:
+        - { learners: 250, monthly: 1.08, yearly: 10.81 }
+        - { learners: 500, monthly: 0.68, yearly: 6.74 }
+        - { learners: 1000, monthly: 0.46, yearly: 4.69 }
+        - { learners: 2500, monthly: 0.4, yearly: 4.08 }
+      plan_links:
+        - { learners: 250, cadence: monthly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=cc52a8c7-8f19-4475-8a43-896711438423" }
+        - { learners: 500, cadence: monthly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=5643b020-fba2-41e5-a26a-8e7dd00728eb" }
+        - { learners: 1000, cadence: monthly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=ac7b571a-97c4-4c38-896a-c7228cf6cd75" }
+        - { learners: 2500, cadence: monthly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=aace63be-0f9c-4147-a30b-21b8b741c0e4" }
+        - { learners: 250, cadence: yearly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=33cf6739-af74-4ef2-ae51-4e21cc915a84" }
+        - { learners: 500, cadence: yearly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=0c15f971-45a6-4429-98a9-407eaa430ae8" }
+        - { learners: 1000, cadence: yearly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=88d4bd46-5c0f-4b32-bc6c-6d37b555c993" }
+        - { learners: 2500, cadence: yearly, url: "https://cloud.layer5.io/account/plans/upgrade?plan=5c34cf16-2884-4606-94e5-e95985e1b42c" }
+- id: meshery-server
+  name: "Managed Meshery Servers"
+  description: "Managed cloud instances for comprehensive infrastructure configuration and lifecycle management"
+  icon: cloud
+  unit_label: Servers
+  unit_singular: Server
+  monthly: 64
+  yearly: 653
+  pricing:
+    - { units: 1, monthly: 64, yearly: 54.4 }
+    - { units: 25, monthly: 64, yearly: 54.4 }
+    - { units: 50, monthly: 64, yearly: 54.4 }
+- id: team-seats
+  name: "Dedicated WebRTC with Conflict-Free Collaboration"
+  description: "This premium offering delivers a secure, high-performance WebRTC solution, purpose-built for real-time, multiplayer collaboration across distributed teams. Powered by Conflict-Free Replicated Data Types (CRDT), this feature ensures seamless, low-latency synchronization of cloud native designs, configurations, and operational workflows, even in complex multi-cluster Kubernetes and public Cloud environments."
+  icon: group
+  unit_label: Collaborators
+  unit_singular: Collaborator
+  monthly: 1.5
+  yearly: 15.3
+  pricing:
+    - { units: 1, monthly: 2, yearly: 1.7 }
+    - { units: 100, monthly: 1.5, yearly: 1.275 }
+    - { units: 200, monthly: 1.5, yearly: 1.275 }

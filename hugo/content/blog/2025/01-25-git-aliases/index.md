@@ -22,7 +22,7 @@ Git is an incredibly powerful tool, but its command-line interface can sometimes
 
   <div>
 
-<iframe width="800" height="490" src="https://www.youtube.com/embed/vkk2jHUgbNQ?si=ohL-fnpZJDkwHO6w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowfullscreen="true"></iframe>
+{{< video id="vkk2jHUgbNQ" width="800" height="490" title="YouTube video player" >}}
   Video: `git lg` alias for a more visually appealing log
 </div>
 

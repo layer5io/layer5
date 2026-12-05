@@ -1,0 +1,5 @@
+# Last known values of the live data widgets (island "data-widget"), rendered at build time so the pages show a
+# meaningful number with JavaScript off or with Layer5 Cloud unreachable. The island replaces them with the live value.
+# performance_total: {"totalRuns"} from https://cloud.layer5.io/api/performance/results/total (hugo.yaml
+# params.cloud.performance_total), fetched 2026-12-05.
+performance_total: 161614

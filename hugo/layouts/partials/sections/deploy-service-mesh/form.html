@@ -1,10 +1,11 @@
-{{- /* Questionnaire (Gatsby DeployServiceMesh #form + .additional). One <form data-marketing-form="common"> posted by
-       assets/js/main.js to /api/marketing/forms/questionnaire with {firstName, lastName, organization, email, scope,
-       message, company_website}; deploy-service-mesh.js fills `message` from the sliders and handles "Continue"
-       (the last five factors stay blurred until the contact fields are valid). Context: deploy-service-mesh.yaml. */ -}}
-{{- $base := strings.TrimSuffix "/" (site.Params.forms.marketing | default "") -}}
+{{- /* Questionnaire (Gatsby DeployServiceMesh #form + .additional): one form, posted by the form island as the
+       "questionnaire" form (data/forms/questionnaire.yaml) with Gatsby's body {email, firstName, lastName, organization,
+       scope, company_website, message}. assets/js/sections/deploy-service-mesh.js drives the sliders, the meter and
+       "Continue" (the last five factors stay blurred until the contact fields are valid) and keeps `message` current.
+       A success swaps Submit for "Your response has been recorded!". Context: deploy-service-mesh.yaml. */ -}}
 {{- $id := "dsm-form" -}}
-<form class="dsm__form" id="form" data-marketing-form="common" data-endpoint="{{ with $base }}{{ . }}/api/marketing/forms/questionnaire{{ end }}" data-dsm-form novalidate>
+{{- $fields := hugo.Data.forms.questionnaire.fields -}}
+<form class="dsm__form" id="form" data-dsm-form {{ partial "form-attrs.html" (dict "form" "questionnaire") | safeHTMLAttr }}>
   <div class="g-container">
     <div class="dsm__scale dsm__scale--form" aria-hidden="true"><p>Lightly</p><p class="dsm__scale-right">Strongly</p></div>
     <div class="dsm__sliders">
@@ -16,14 +17,14 @@
       <div class="dsm__submit" data-dsm-gate>
         <h2>{{ .survey_title | safeHTML }}</h2>
         <label class="sr-only" for="{{ $id }}-first">First Name</label>
-        <input class="dsm__field" id="{{ $id }}-first" name="firstName" placeholder="First Name" required autocomplete="given-name">
+        {{ partial "form-field.html" (dict "field" (index $fields 0) "style" "bare" "set" (dict "id" (printf "%s-first" $id) "class" "dsm__field")) }}
         <label class="sr-only" for="{{ $id }}-last">Second Name</label>
-        <input class="dsm__field" id="{{ $id }}-last" name="lastName" placeholder="Second Name" required autocomplete="family-name">
+        {{ partial "form-field.html" (dict "field" (index $fields 1) "style" "bare" "set" (dict "id" (printf "%s-last" $id) "class" "dsm__field")) }}
         <br>
         <label class="sr-only" for="{{ $id }}-org">Organization or Company</label>
-        <input class="dsm__field" id="{{ $id }}-org" name="organization" placeholder="Organization or Company" required autocomplete="organization">
+        {{ partial "form-field.html" (dict "field" (index $fields 2) "style" "bare" "set" (dict "id" (printf "%s-org" $id) "class" "dsm__field")) }}
         <label class="sr-only" for="{{ $id }}-email">Email Address</label>
-        <input class="dsm__field" id="{{ $id }}-email" name="email" type="email" placeholder="Email Address" required autocomplete="email">
+        {{ partial "form-field.html" (dict "field" (index $fields 3) "style" "bare" "set" (dict "id" (printf "%s-email" $id) "class" "dsm__field")) }}
         {{- partial "marketing-honeypot.html" $id }}
         <br>
         <button class="g-btn g-btn--secondary dsm__continue" type="button" data-dsm-continue>Continue &rarr;</button>
@@ -36,13 +37,11 @@
           <input type="hidden" name="scope" value="Meshery">
           <input type="hidden" name="message" value="" data-dsm-message>
           <button class="g-btn g-btn--secondary" type="submit">Submit &rarr;</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
+          <h3 data-form-done hidden>{{ .done }}</h3>
+          <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+          {{ partial "form-noscript.html" }}
         </div>
       </div>
     </div>
   </div>
 </form>
-<div class="dsm__done lead-form__done" tabindex="-1" hidden>
-  <h3 role="status">{{ .done }}</h3>
-  {{ partial "marketing-thanks.html" }}
-</div>

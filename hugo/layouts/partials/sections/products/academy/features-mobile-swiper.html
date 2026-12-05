@@ -1,10 +1,11 @@
 {{- /* "Unlock Your Cloud Native Journey" card swiper, < 768px (Gatsby: Features-Section/AcademyFeaturesMobileSwiper.js,
        Swiper effect "cards" + autoplay; styles from Kanvas mobile-swiper.style.js). Static first state: the first card
-       on top of the stack. Phase 4 island: data-island="academy-swiper". */ -}}
+       on top of the stack. The carousel island (stack mode, declared by
+       page/products-academy.html) autoplays it every 2 s, rewinds and stops on interaction. */ -}}
 <div class="academy__swiper-wrap">
   <div class="academy__swiper" data-island="academy-swiper">
     <h2 class="academy__swiper-title">{{ .title }}</h2>
-    <ul class="academy__swiper-stack">
+    <ul class="academy__swiper-stack" data-carousel="stack" data-carousel-stack="@data-i" data-carousel-autoplay="2000" data-carousel-rewind data-carousel-stop-on-interact data-carousel-label="{{ .title }}">
       {{- range $i, $c := .items }}
       <li class="academy__swiper-slide" data-i="{{ $i }}">
         <div class="academy__swiper-card academy__swiper-card--{{ $c.gradient }}"><div class="academy__swiper-inner">

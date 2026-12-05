@@ -1,0 +1,47 @@
+{{- /* Typography token tables (see typography-code.html). dict: kind (primitive | semantic), rows. */ -}}
+{{- define "partials/inline/sp-type-preview.html" -}}
+{{- /* TypographyPreviewBox: size and line height are the px half of "64px/4rem"; weight from the label. */ -}}
+{{- $w := "400" -}}
+{{- with .weight }}{{ if in . "Bold" }}{{ $w = "700" }}{{ else if in . "Semi-bold" }}{{ $w = "600" }}{{ else if in . "Medium" }}{{ $w = "500" }}{{ end }}{{ end -}}
+{{- with .fixed_weight }}{{ $w = . }}{{ end -}}
+{{- $style := printf "font-size: %s; line-height: %s; font-weight: %s; font-family: %s" (index (split .size "/") 0 | strings.TrimSpace) (index (split .line_height "/") 0 | strings.TrimSpace) $w .typeface -}}
+<div class="sp-type" style="{{ $style | safeCSS }}">{{ .sample }}</div>
+{{- end -}}
+<div class="sp-table-container">
+<table class="sp-ttable sp-ttable--type">
+  <thead>
+    <tr>
+      {{- if eq .kind "primitive" }}
+      <th>Token</th><th>Size</th><th>Line Height</th><th>Preview</th>
+      {{- else }}
+      <th>Token</th><th>Desktop</th><th>Preview</th><th>Mobile</th><th>Preview</th>
+      {{- end }}
+    </tr>
+  </thead>
+  <tbody>
+    {{- range .rows }}
+    {{- $row := . }}
+    <tr>
+      <td>{{ partial "sections/sistent/pages/copy-value.html" .token }}</td>
+      {{- if eq $.kind "primitive" }}
+      <td>{{ .size }}</td>
+      <td>{{ .line_height }}</td>
+      <td class="sp-center">{{ partial "inline/sp-type-preview.html" (dict "size" .size "line_height" .line_height "fixed_weight" "500" "typeface" "Qanelas Soft" "sample" .sample) }}</td>
+      {{- else }}
+      {{- range slice .desktop .mobile }}
+      <td>
+        <strong>Typeface:</strong> {{ .typeface }}<br>
+        <strong>Size:</strong> {{ .size }}<br>
+        <strong>Line Height:</strong> {{ .line_height }}<br>
+        <strong>Weight:</strong> {{ .weight }}<br>
+        <strong>Category:</strong> {{ .category }}<br>
+        <strong>Case Style:</strong> {{ .case }}
+      </td>
+      <td class="sp-center">{{ partial "inline/sp-type-preview.html" (merge . (dict "sample" $row.sample)) }}</td>
+      {{- end }}
+      {{- end }}
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+</div>

@@ -1,11 +1,28 @@
 {{- /*
-  {{< meshery-embed embed_id="embedded-design-<uuid>" embed_script_src="/embed-test/….js" >}} — <MesheryDesignEmbed>
-  (@layer5/meshery-design-embed). Static fallback until the Phase 4 island (P4-07) renders the design: a link to the
-  design in the Layer5 Cloud catalog. The container keeps the embed id and script path for the island to pick up.
+  {{< meshery-embed embed_id="embedded-design-<uuid>" embed_script_src="/embed-test/<file>.js" >}} — <MesheryDesignEmbed>
+  (@layer5/meshery-design-embed 0.6.0): a 30rem box the design's self-contained embed script draws into
+  (#embedded-design-<uuid>), with the Meshery badge linking to the design in the Layer5 Cloud catalog.
+  The script is ../static/embed-test/<file>.js (mounted at assets/embed-test), published at its Gatsby URL with its
+  jsDelivr cytoscape import replaced by the site's own build (assets/js/islands/lib/meshery-embed-cytoscape.js).
+  Island "meshery-embed" injects it only when the box nears the viewport; pages without an embed load none of this.
+  Without JS the box shows a link to the design in Layer5 Cloud.
 */ -}}
 {{- $id := .Get "embed_id" -}}
-{{- if not $id }}{{ errorf "meshery-embed: missing embed_id (%s)" .Position }}{{ end -}}
+{{- if not (strings.HasPrefix $id "embedded-design-") }}{{ errorf "meshery-embed: embed_id must be embedded-design-<uuid> (%s)" .Position }}{{ end -}}
+{{- $src := .Get "embed_script_src" -}}
+{{- $res := resources.Get (printf "embed-test/%s" (path.Base $src)) -}}
+{{- if not (and (strings.HasPrefix (strings.TrimPrefix "/" $src) "embed-test/") $res) }}{{ errorf "meshery-embed: embed_script_src %q is not a file in static/embed-test (%s)" $src .Position }}{{ end -}}
+{{- $cy := resources.Get "js/islands/lib/meshery-embed-cytoscape.js" | js.Build (dict "targetPath" "embed-test/cytoscape.js" "format" "esm" "target" "es2019" "minify" true) | fingerprint -}}
+{{- $cdn := `"https://cdn.jsdelivr.net/npm/cytoscape@3.27.0/+esm"` -}}
+{{- if not (strings.Contains $res.Content $cdn) }}{{ errorf "meshery-embed: %s no longer imports %s; update the shortcode (%s)" $src $cdn .Position }}{{ end -}}
+{{- $script := resources.FromString (printf "embed-test/%s" (path.Base $src)) (replace $res.Content $cdn (printf "%q" $cy.RelPermalink)) -}}
 {{- $uuid := strings.TrimPrefix "embedded-design-" $id -}}
-<div class="l5-meshery-embed" id="{{ $id }}"{{ with .Get "embed_script_src" }} data-embed-script="{{ . }}"{{ end }}>
-  <a class="l5-meshery-embed__link" href="https://cloud.layer5.io/catalog/content/design/{{ $uuid }}" target="_blank" rel="noopener noreferrer">View this Meshery design in Layer5 Cloud</a>
+{{- partial "island.html" (dict "page" .Page "name" "meshery-embed") -}}
+<div class="l5-design-embed" data-meshery-embed="{{ $script.RelPermalink }}">
+  <div id="{{ $id }}" class="l5-design-embed__canvas">
+    <a class="l5-design-embed__fallback" href="https://cloud.layer5.io/catalog/content/design/{{ $uuid }}" target="_blank" rel="noopener noreferrer">View this Meshery design in Layer5 Cloud</a>
+  </div>
+  <a class="l5-design-embed__badge" href="https://cloud.layer5.io/catalog/content/design/{{ $uuid }}" target="_blank" rel="noopener noreferrer" aria-label="View this design in Meshery Cloud">
+    <img src="{{ "embed-test/meshery-logo.svg" | relURL }}" alt="" width="97" height="17">
+  </a>
 </div>

@@ -1,13 +1,14 @@
 {{- /* Gatsby src/sections/Kanvas/Kanvas-design/kanvas-design-features-carousel.js + components/PopOutCardCarousel
-     (> 767px only). Card 0 is open; clicking a card rotates the deck (assets/js/sections/kanvas-design.js). */ -}}
+     (> 767px only). Card 0 is open; clicking a card (or Enter / the arrow keys on the focused deck) rotates
+     it: the carousel island in stack mode, declared by page/kanvas-design.html. */ -}}
 <div class="kd-popout">
   <div class="kd-popout__left">
     <h1 class="kd-popout__title">Multi-user real-time collaboration</h1>
     <p>Designer and Operator live side-by-side, so all design work, from ideation to operation, can be found in one place.</p>
   </div>
-  <div class="kd-popout__right" data-island="kanvas-popout-cards">
+  <div class="kd-popout__right" data-island="kanvas-popout-cards" data-carousel="stack" data-carousel-stack="@data-index" data-carousel-click data-carousel-loop data-carousel-label="Multi-user real-time collaboration">
     {{- range $i, $c := . }}
-    <div class="kd-popout__card" data-index="{{ $i }}" tabindex="0" role="button" aria-label="Show next feature">
+    <div class="kd-popout__card" data-index="{{ $i }}">
       <div>
         <h3>{{ $c.title }}</h3>
         <p>{{ $c.description }}</p>

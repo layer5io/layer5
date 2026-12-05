@@ -12,7 +12,8 @@
     {{ partial "sections/blog/post-header.html" (dict "page" . "member" $member) }}
     <div class="blog-post__body{{ if .Params.toc }} blog-post__body--toc{{ end }}">
       {{ if .Params.toc }}<aside class="blog-post__toc">{{ partial "toc.html" . }}</aside>{{ end }}
-      <div class="prose blog-post__content">{{ .Content }}</div>
+      <div class="prose blog-post__content" data-island="lightbox">{{ .Content }}</div>
+      {{- if strings.Contains .Content "<img" }}{{ partial "island.html" (dict "page" . "name" "lightbox") }}{{ end }}
     </div>
     {{ partial "sections/blog/signoff.html" (dict "author" $author "member" $member) }}
     <div class="blog-post__footer">

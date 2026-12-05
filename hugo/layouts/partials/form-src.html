@@ -1,0 +1,13 @@
+{{- /* The form island bundle (assets/js/islands/form.js), built with the same js.Build options as partials/islands.html
+       so it is the same fingerprinted file a page that declares the island loads. Returns the resource; pure, so
+       callers may use partialCached. */ -}}
+{{- $shim := "js/islands/sistent/shims/node-builtins.js" -}}
+{{- $opts := dict
+  "targetPath" "js/islands/form.js"
+  "format" "esm" "target" "es2019" "minify" true "jsx" "automatic"
+  "defines" (dict "process.env.NODE_ENV" `"production"`)
+  "shims" (dict "path" $shim "process" $shim "url" $shim "@mui/icons-material" "js/islands/sistent/shims/mui-icons-material.js")
+-}}
+{{- $src := resources.Get "js/islands/form.js" -}}
+{{- $js := $src | js.Build $opts | fingerprint -}}
+{{- return $js -}}

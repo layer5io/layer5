@@ -80,8 +80,7 @@ Speakers:
 <li>All Meshery project maintainers</li>
 </ul>
 
-<iframe width="50%" height="360px" style="margin-bottom: 3rem" loading="lazy" src="https://www.youtube.com/embed/GTZamP6r74A" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="true">
-</iframe>
+{{< video id="GTZamP6r74A" width="50%" height="360px" style="margin-bottom: 3rem" title="YouTube video player" >}}
 
 <h2>Cloud Native Performance Project Office Hours</h2>
 
@@ -98,8 +97,7 @@ Speakers:
 <li>All SMP project maintainers</li>
 </ul>
 
-<iframe width="50%" height="360px" style="margin-bottom: 3rem" loading="lazy" src="https://www.youtube.com/embed/WEu6MorFtM0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="true">
-</iframe>
+{{< video id="WEu6MorFtM0" width="50%" height="360px" style="margin-bottom: 3rem" title="YouTube video player" >}}
 
 <div style="background-color: #E6E6E6; border-top: 1px #D3D3D3 solid; border-bottom: 1px #D3D3D3 solid; padding: 1rem; align: center; color: #666; margin-bottom: 1rem">CHINESE</div>
 

@@ -68,7 +68,7 @@
 .mshr .mshr-op__arrow svg circle { fill: var(--mshr-primary); opacity: 0.75; transition: fill var(--mshr-ease); }
 .mshr .mshr-op__arrow svg path { stroke: var(--mshr-body); }
 .mshr .mshr-op__arrow:hover svg circle { fill: var(--mshr-secondary); }
-.mshr .mshr-op__arrow:disabled { opacity: 0.25; cursor: default; }
+.mshr .mshr-op__arrow:disabled, .mshr .mshr-op__arrow[aria-disabled="true"] { opacity: 0.25; cursor: default; }
 .mshr .mshr-op__arrow:focus-visible { outline: 2px solid var(--mshr-secondary); border-radius: 50%; }
 .mshr .mshr-op__arrow--prev { left: -4.375rem; }
 .mshr .mshr-op__arrow--next { right: -4.375rem; }

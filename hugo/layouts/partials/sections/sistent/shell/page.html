@@ -1,0 +1,49 @@
+{{- /*
+  Sistent docs shell: port of src/sections/Projects/Sistent/sistent-layout.js + src/templates/sistent-component.js.
+  Gradient band, left table of contents (shell/toc.html), optional title + description + Overview/Guidance/Code tab
+  links, content, Previous/Next (shell/pager.html) and the "on this page" list (shell/intra-page.html).
+
+  Front matter (all optional except type):
+    type: sistent
+    sistent:
+      group: components          # sidebar group to expand: getting-started | identity | components
+      component: button          # components: folder slug (active sidebar item)
+      name: Button               # components, overview page: sidebar label (sidebar lists these)
+      heading: Button            # band title and content h1 (default: .Title)
+      tab: overview              # overview | guidance | code: renders the h1, description and tab links
+      tabs: [overview, guidance, code]   # tabs that exist (default: all three)
+      base: /projects/sistent/components/button/   # overview URL; tabs link to base, base/guidance/, base/code/
+      demos: button              # default demo module for {{< sistent-demo >}} (else component; else any module)
+      body: sections/sistent/pages/x.html   # partial (gets the page) rendered instead of .Content
+      bare: true                 # no shell at all: only the body partial (the /projects/sistent/ overview)
+      intro: h2                  # heading tag of the tabbed intro (live: h1 on component pages, h2 on identity pages)
+      baseline: true             # page mounts a SistentThemeProvider on live: CssBaseline font/color for the content
+    toc: [{link: "#id", text: "Label"}]     # "on this page" entries (default: top-level <a id> in the content)
+  Live demos: {{< sistent-demo name="X" />}} in the content (loads the shared island sistent/docs).
+*/ -}}
+{{- $s := .Params.sistent | default dict -}}
+{{- $heading := $s.heading | default .Title -}}
+{{- if $s.bare }}{{ partial $s.body . }}{{ else -}}
+<div class="sistent-shell{{ if $s.baseline }} sistent-shell--baseline{{ end }}">
+  <header class="sistent-band"><h1>{{ $heading }}</h1></header>
+  <div class="sistent-container">
+    {{ partial "sections/sistent/shell/toc.html" . }}
+    <div class="sistent-section">
+      <div class="sistent-inner">
+        <div class="sistent-content">
+          {{- with $s.tab }}
+          <div class="sistent-intro">
+            {{ $tag := $s.intro | default "h1" }}{{ printf "<%s>%s</%s>" $tag ($heading | htmlEscape) $tag | safeHTML }}
+            {{- with $.Description }}<p>{{ . }}</p>{{ end }}
+          </div>
+          {{ partial "sections/sistent/shell/tabs.html" $ }}
+          {{- end }}
+          <div class="sistent-main{{ with $s.tab }} sistent-main--tabbed{{ end }}">{{ with $s.body }}{{ partial . $ }}{{ else }}{{ .Content }}{{ end }}</div>
+        </div>
+        {{ partial "sections/sistent/shell/pager.html" . }}
+      </div>
+      {{ partial "sections/sistent/shell/intra-page.html" . }}
+    </div>
+  </div>
+</div>
+{{- end }}

@@ -28,7 +28,7 @@
 | `type:` / `published: false` / `permalink:` in front matter | `content_type:` / `draft: true` / an explicit `url:` (the converter computes it) |
 | `import img from "../../assets/images/x.svg"` + `<img src={img} />` | copy `x.svg` into the page bundle and write `<img src="x.svg" alt="…">` |
 | GraphQL page query | `{{ range where site.RegularPages "Section" "blog" }}` |
-| `useState` + conditional render | plain HTML + `data-*` hooks in `assets/js/main.js` |
+| `useState` + conditional render | plain HTML + a `data-island` hook and a JS island (`assets/js/islands/<name>.js`, README "JS islands") |
 
 ## Rules of thumb
 - **Shortcode attribute names are snake_case** (`button_text`). The migration script converts camelCase for you.

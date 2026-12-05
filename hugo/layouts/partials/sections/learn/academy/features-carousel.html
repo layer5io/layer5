@@ -1,9 +1,10 @@
 {{- /* Gatsby: src/components/Academy/Features-Section/AcademyFeaturesCarousel.js + components/PopOutCardCarousel.
      Desktop (≥768px) pop-out card stack. Static first state: card 0 open, the others stacked behind it.
-     Phase 4 hook: data-island="academy-features" (cards rotate on click). */ -}}
+     Clicking a card (or Enter / the arrow keys on the focused deck) moves every card one place
+     forward, card 0 to the back: the carousel island in stack mode (declared by page/learn-academy.html). */ -}}
 <section class="ac-features" data-island="academy-features">
   <div class="ac-features__left"><h2>{{ .heading }}</h2></div>
-  <div class="ac-features__right">
+  <div class="ac-features__right" data-carousel="stack" data-carousel-stack="ac-popout--" data-carousel-active-class="is-active" data-carousel-click data-carousel-loop data-carousel-label="{{ .heading }}">
     {{- range $i, $c := .items }}
     <div class="ac-popout ac-popout--{{ $i }}{{ if eq $i 0 }} is-active{{ end }}" data-index="{{ $i }}">
       <div class="ac-popout__text">

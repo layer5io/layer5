@@ -1,0 +1,29 @@
+{{- /*
+  /projects/sistent/ body (port of src/sections/Projects/Sistent/index.js): gradient band with the white Sistent
+  logo, subtitle and the three HandbookCards from front matter `cards`. Rendered bare by the shell
+  (front matter sistent.bare + sistent.body), so there is no sidebar, pager or intra-page list, as on live.
+*/ -}}
+<div class="sp-home">
+  <div class="sp-home__band">
+    {{- with .Resources.Get "sistent-horizontal-white.svg" }}
+    <img src="{{ .RelPermalink }}" alt="Sistent Logo" width="500" height="160" fetchpriority="high">
+    {{- end }}
+  </div>
+  <div class="sp-home__subtitle">
+    <h3>{{ .Description }}</h3>
+  </div>
+  <div class="sp-home__cards">
+    {{- range .Params.cards }}
+    <a href="{{ .url | relURL }}" class="sp-hcard__link">
+      <div class="sp-hcard">
+        <h2 class="sp-hcard__head">{{ .title }}</h2>
+        <div class="sp-hcard__line"></div>
+        <p class="sp-hcard__para">{{ .description }}</p>
+        <div class="sp-hcard__more-wrap">
+          <span class="sp-hcard__more">Read More <svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
+    </a>
+    {{- end }}
+  </div>
+</div>

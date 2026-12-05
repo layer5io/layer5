@@ -1,6 +1,7 @@
 {{- /* sections/meshery/features-section.html — black "Cloud native infrastructure is complex." band
-       (Gatsby: src/sections/Meshery/Features-section). The react-slick vertical slider is a small tab set here:
-       slide 1 shows, the thumbnails switch slides (assets/js/sections/meshery.js; Phase 4 island "kanvas-slider"). */ -}}
+       (Gatsby: src/sections/Meshery/Features-section). The react-slick vertical slider (thumbnail dots, arrows,
+       infinite: false): slide 1 shows; the carousel island (swap mode) runs the thumbnails and arrows. */ -}}
+{{- partial "island.html" (dict "page" . "name" "carousel") -}}
 {{- $slides := slice
   (dict "src" "meshery/features-section/start-from-scratch.gif" "alt" "Kanvas: starting a design from scratch")
   (dict "src" "meshery/features-section/catalog.gif" "alt" "Kanvas: importing a design from the catalog")
@@ -24,10 +25,10 @@
           <h3>The Visual Designer: Kanvas</h3>
           <p>Drag, drop, and deploy your infrastructure with ease. Kanvas, built on Meshery, simplifies Kubernetes and cloud management through intuitive visual designer and operator.</p>
         </div>
-        <div class="mshr-smp__carousel" data-island="kanvas-slider" data-mshr-tabs>
+        <div class="mshr-smp__carousel" data-island="kanvas-slider" data-carousel="swap" data-carousel-slides=".mshr-smp__slide" data-carousel-label="Kanvas slides">
           <div class="mshr-smp__slides">
-            <button type="button" class="mshr-smp__arrow mshr-smp__arrow--prev" data-dir="-1" aria-label="Previous slide" disabled><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M11.5 6 7.5 10l4 4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" class="mshr-smp__arrow mshr-smp__arrow--next" data-dir="1" aria-label="Next slide"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M8.5 6l4 4-4 4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="mshr-smp__arrow mshr-smp__arrow--prev" data-carousel-prev aria-label="Previous slide" disabled><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M11.5 6 7.5 10l4 4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="mshr-smp__arrow mshr-smp__arrow--next" data-carousel-next aria-label="Next slide"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M8.5 6l4 4-4 4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             {{- range $i, $s := $slides }}
             <div class="mshr-smp__slide" id="mshr-kanvas-slide-{{ $i }}" role="tabpanel"{{ if $i }} hidden{{ end }}>
               {{ partial "image.html" (dict "src" $s.src "alt" $s.alt "eager" (eq $i 0)) }}
@@ -36,7 +37,7 @@
           </div>
           <div class="mshr-smp__dots" role="tablist" aria-label="Kanvas slides">
             {{- range $i, $s := $slides }}
-            <button type="button" role="tab" class="mshr-smp__dot" aria-controls="mshr-kanvas-slide-{{ $i }}" aria-selected="{{ if $i }}false{{ else }}true{{ end }}" aria-label="Slide {{ add $i 1 }}">
+            <button type="button" role="tab" class="mshr-smp__dot" data-carousel-dot aria-controls="mshr-kanvas-slide-{{ $i }}" aria-selected="{{ if $i }}false{{ else }}true{{ end }}" aria-label="Slide {{ add $i 1 }}">
               {{ partial "image.html" (dict "src" $s.src "decorative" true) }}
             </button>
             {{- end }}

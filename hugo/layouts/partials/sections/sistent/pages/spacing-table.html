@@ -1,0 +1,18 @@
+{{- /* Spacing token table (see spacing-code.html). Visual: brand box, width max(size, 4)px; size 0 draws nothing. */ -}}
+<div class="sp-table-container">
+<table class="sp-ttable" aria-label="spacing-tokens">
+  <thead>
+    <tr><th>Token</th><th>Pixel Value</th><th>REM Value</th><th class="sp-center">Visual</th></tr>
+  </thead>
+  <tbody>
+    {{- range . }}
+    <tr>
+      <td class="sp-mono">{{ partial "sections/sistent/pages/copy-value.html" .token }}</td>
+      <td> {{ .px }} </td>
+      <td> {{ .rem }} </td>
+      <td class="sp-center"><div class="sp-space{{ if eq .size 0 }} sp-space--zero{{ end }}" style="width: {{ if eq .size 0 }}0{{ else }}{{ math.Max .size 4 }}{{ end }}px"></div></td>
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+</div>

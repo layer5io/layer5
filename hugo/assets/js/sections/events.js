@@ -1,4 +1,5 @@
-// Events (P3-04): list tabs and upcoming slider on /community/events/, past-event check on event pages.
+// Events (P3-04): list tabs on /community/events/, past-event check on event pages (the upcoming slider is the
+// carousel island).
 (() => {
   // All / Events / Workshops / MeetUps tabs (src/sections/Events/index.js): show one panel at a time.
   document.querySelectorAll('[data-events-tabs]').forEach((tabs) => {
@@ -13,20 +14,6 @@
       });
       root.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== btn.dataset.tab; });
     });
-  });
-
-  // Upcoming events slider: the dots switch slides (Phase 4 adds swipe and mousewheel, data-island="events-upcoming").
-  document.querySelectorAll('[data-island="events-upcoming"]').forEach((slider) => {
-    const slides = slider.querySelectorAll('.upcoming__slide');
-    const dots = slider.querySelectorAll('[data-slide]');
-    dots.forEach((dot) => dot.addEventListener('click', () => {
-      const n = Number(dot.dataset.slide);
-      slides.forEach((s, i) => { s.hidden = i !== n; });
-      dots.forEach((d, i) => {
-        d.classList.toggle('active', i === n);
-        if (i === n) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
-      });
-    }));
   });
 
   // Event pages: the registration form and "Join us" button only show while the event has not started (Gatsby

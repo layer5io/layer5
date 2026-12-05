@@ -26,4 +26,4 @@
 {{- $self := . -}}
 {{- $latest := slice -}}
 {{- range first 6 (where site.RegularPages "Section" "news").ByDate.Reverse }}{{ if ne .Permalink $self.Permalink }}{{ $latest = $latest | append . }}{{ end }}{{ end -}}
-{{ partial "sections/resources/related.html" (dict "pages" $latest "heading" "Latest News" "last" "All News" "link" "/company/news") }}
+{{ partial "sections/resources/related.html" (dict "page" . "posts" true "pages" $latest "heading" "Latest News" "last" "All News" "link" "/company/news") }}

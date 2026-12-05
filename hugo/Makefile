@@ -20,8 +20,8 @@ serve: node_modules ## dev server with live reload (full site, no "lite" mode)
 build: node_modules ## production build into ./public
 	$(HUGO) --minify --gc
 
-index: build     ## build + Pagefind search index
-	npx -y pagefind --site public
+index: build     ## build + Pagefind search index (pagefind.yml; the pinned pagefind from node_modules)
+	npx --no-install pagefind --site public
 
 test:            ## unit tests for the migration tooling (Node >= 18, no install needed)
 	node --test "scripts/test/*.test.mjs"

@@ -39,10 +39,10 @@
     {"name": "terminal", "jsx": "Terminal", "status": "done in POC"},
     {"name": "accordion", "jsx": "Accordion", "status": "done in POC"},
     {"name": "card", "jsx": "Card", "status": "done in POC"},
-    {"name": "topology", "jsx": "Cytoscape graph", "status": "done in POC"},
-    {"name": "calendar", "jsx": "FullCalendar", "status": "done in POC"},
-    {"name": "meshery-embed", "jsx": "meshery-design-embed", "status": "static fallback; island in P4-07"},
-    {"name": "sistent-demo", "jsx": "Sistent docs demos", "status": "spike: page-scoped React island (P1-11, docs/decisions/sistent.md)"}
+    {"name": "topology", "jsx": "Cytoscape graph", "status": "island cytoscape: npm cytoscape + cose-bilkent (P4-05)"},
+    {"name": "calendar", "jsx": "FullCalendar", "status": "island calendar: npm FullCalendar + Google Calendar feed (P4-06)"},
+    {"name": "meshery-embed", "jsx": "meshery-design-embed", "status": "island meshery-embed: lazy-loads the design script when scrolled into view (P4-07)"},
+    {"name": "sistent-demo", "jsx": "Sistent docs demos", "status": "React island: one shared sistent/docs bundle on /projects/sistent/* (P4-08, docs/decisions/sistent.md)"}
   ],
   "source_sha": "9073392136d1a9803c0822aa3148d0a1c6907c00"
 }

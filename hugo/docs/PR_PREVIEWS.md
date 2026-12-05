@@ -79,20 +79,16 @@ Example for PR #8350:
 
 ## Search Indexing (Pagefind) Under Subpath
 
-Pagefind search UI is initialized in `assets/js/main.js` with dynamic `bundlePath`:
-```javascript
-const baseMeta = $('meta[name="base-url"]')?.getAttribute('content');
-const rawBase = baseMeta || document.documentElement.dataset.base || '/';
-const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+The preview build runs `npx --no-install pagefind --site public` from `hugo/`, so it uses the same index config
+(`hugo/pagefind.yml`) and Pagefind version (the lockfile's) as `make index` and the hugo-migration CI job. Pagefind
+indexes the files in `public/` with root-relative URLs (`/blog/...`); the base path is added in the browser:
 
-new window.PagefindUI({
-  element: '#search',
-  showSubResults: true,
-  showImages: false,
-  bundlePath: `${base}pagefind/`
-});
-```
-This ensures Pagefind loads search chunks and WASM modules from `/hugo-preview/pr-<N>/pagefind/` instead of the root.
+- `layouts/partials/search-dialog.html` renders `data-bundle="{{ "pagefind/" | relURL }}"` on the dialog, which is
+  `/hugo-preview/pr-<N>/pagefind/` in a preview, so `pagefind.js`, its WASM and the index chunks load from the preview.
+- `assets/js/islands/search.js` calls `pagefind.options({ baseUrl })` with the site base path (`<html data-base>`),
+  so result links point into the preview too.
+- The search island itself is fingerprinted by Hugo (`js/islands/search.<hash>.js`, under the base path) and loaded
+  on the first open of the dialog only.
 
 ---
 

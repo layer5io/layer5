@@ -23,7 +23,7 @@ categories: ["Meshery"]
 <span class="starting-letter">I</span>t’s no secret that service mesh tech is boiling hot. Microservice architectures brought on as many challenges as they have advantages. With operational complexity being one of the most acute pains. Service meshes do offer solutions to a number of these operational concerns. Including but not limited to: resilience, improved observability, security and advanced service discovery.
 
 <div>
-<iframe width="100%" alt="Deploying Linkerd with Meshery" title="Deploying Linkerd with Meshery" src="https://www.youtube.com/embed/MXQV-i-Hkf8" allowFullScreen="true" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px"></iframe>
+{{< video id="MXQV-i-Hkf8" width="100%" title="Deploying Linkerd with Meshery" style="min-height: 315px; min-width: 280px" >}}
 </div>
 
 But with so many mesh options around - how do we choose, evaluate and compare them? And once we’ve chosen a solution - how do we make it accessible to all our engineers? It is to provide an answer to these questions that the Layer5 community has created [Meshery](/cloud-native-management/meshery), the open-source, service mesh management plane. Meshery already supports a number of leading mesh providers with adapters for additional meshes on the way. In today’s video, I’ll show how to use Meshery for rolling out and evaluating Linkerd.

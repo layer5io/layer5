@@ -1,8 +1,9 @@
 {{- /* Gatsby src/components/Features-carousel (mobile half only: the desktop FeaturesList is display:none wherever
-     these pages use it, because the parent hides it above 768px). react-slick autoplay → static first slide
-     (the others stay in the DOM, hidden) + Phase 4 island "kanvas-features-carousel".
-     Context: (dict "heading" "…" (empty = blank spacer) "features" (slice (dict "title" "description" "image" "alt" "url" "class"))). */ -}}
-<div class="kanvas-fc" data-island="kanvas-features-carousel">
+     these pages use it, because the parent hides it above 768px). react-slick (autoplay 3.5 s, infinite, dots) →
+     static first slide (the others stay in the DOM, hidden), run by the carousel island (swap mode).
+     Context: (dict "page" . "heading" "…" (empty = blank spacer) "features" (slice (dict "title" "description" "image" "alt" "url" "class"))). */ -}}
+{{- partial "island.html" (dict "page" .page "name" "carousel") }}
+<div class="kanvas-fc" data-island="kanvas-features-carousel" data-carousel="swap" data-carousel-slides=".kanvas-fc__slide" data-carousel-loop data-carousel-autoplay="3500" data-carousel-label="{{ trim (.heading | default "Features") " " | default "Features" }}">
   {{- /* Platform passes heading " " on live (an empty heading that only keeps its spacing). */}}
   {{- with trim (.heading | default "") " " }}
   <h2 class="kanvas-fc__heading">{{ . }}</h2>
@@ -23,7 +24,7 @@
     </div>
     {{- end }}
   </div>
-  <ul class="kanvas-fc__dots" aria-hidden="true">
-    {{- range $i, $f := .features }}<li{{ if not $i }} class="is-active"{{ end }}></li>{{ end }}
+  <ul class="kanvas-fc__dots" aria-label="Choose slide">
+    {{- range $i, $f := .features }}<li data-carousel-dot aria-label="Show slide {{ add $i 1 }}: {{ $f.title }}"{{ if not $i }} class="is-active" aria-current="true"{{ end }}></li>{{ end }}
   </ul>
 </div>
