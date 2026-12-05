@@ -1,4 +1,4 @@
-.PHONY: serve build index test bench url-inventory check-urls verify-urls links head-diff migrate-dry help
+.PHONY: stale-public serve build index test bench url-inventory check-urls verify-urls links head-diff migrate-dry help
 HUGO ?= hugo
 SRC ?= ../src/collections
 # The live site is the Gatsby build deployed to this branch.
@@ -14,10 +14,15 @@ node_modules: package-lock.json
 	npm ci --no-audit --no-fund
 	@touch node_modules
 
-serve: node_modules ## dev server with live reload (full site, no "lite" mode)
+# public/sitemap.xml was a file before Phase 5; now /sitemap.xml/ is a redirect folder (content/sitemap-redirect.md).
+# Hugo can't replace a file with a folder, so a stale public/ from an older build fails with "not a directory".
+stale-public:
+	@if [ -f public/sitemap.xml ]; then rm -f public/sitemap.xml && echo "removed stale public/sitemap.xml"; fi
+
+serve: node_modules stale-public ## dev server with live reload (full site, no "lite" mode)
 	$(HUGO) server --disableFastRender --navigateToChanged
 
-build: node_modules ## production build into ./public
+build: node_modules stale-public ## production build into ./public
 	$(HUGO) --minify --gc
 
 index: build     ## build + Pagefind search index (pagefind.yml; the pinned pagefind from node_modules)
