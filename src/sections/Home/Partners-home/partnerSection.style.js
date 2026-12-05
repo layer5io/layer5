@@ -35,14 +35,14 @@ const PartnerItemWrapper = styled.section`
 				box-shadow: none;
 		}
 
-    a.partner-card {
+    .partner-card {
         @media(max-width: 1400px){
             flex: 0 0 12%;
             margin-left:0.5rem;
             margin-right:0.5rem;
         }
 
-        &:hover
+        &[href]:hover
         {
             img{
                 opacity: 1;

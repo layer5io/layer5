@@ -1,20 +1,41 @@
-import React from "react";
+import React, { useState } from "react";
 import Card from "../../../components/Card";
 import { Row, Col } from "../../../reusecore/Layout";
 import Pagination from "./paginate";
 import SearchBox from "../../../reusecore/Search";
+import SortBox from "./sortbox";
 import EmptyResources from "../Resources-error/emptyStateTemplate";
 
 import { ResourcePageWrapper } from "./resourceGrid.style";
 
+const sortOptions = [
+  { value: "recent", label: "Recent" },
+  { value: "az", label: "A-Z" },
+  { value: "za", label: "Z-A" },
+];
 const ResourceGrid = (props) => {
+  const [sortBy, setSortBy] = useState("recent");
+  const handleSortByChange = (value) => {
+    setSortBy(value);
+    props.setCurrentPage(1);
+  };
+  const sortedData = [...props.data].sort((a, b) => {
+    const titleA = a.frontmatter?.title ?? "";
+    const titleB = b.frontmatter?.title ?? "";
+    const dateA = new Date(a.frontmatter?.date).getTime() || 0;
+    const dateB = new Date(b.frontmatter?.date).getTime() || 0;
+    if (sortBy === "az") return titleA.localeCompare(titleB);
+    if (sortBy === "za") return titleB.localeCompare(titleA);
+    return dateB - dateA;
+  });
+
   // Get current posts
   const indexOfLastPost = props.currentPage * props.postsPerPage;
   const indexOfFirstPost = indexOfLastPost - props.postsPerPage;
   const searchedResource =
     props.postsPerPage > 0
-      ? props.data.slice(indexOfFirstPost, indexOfLastPost)
-      : props.data;
+      ? sortedData.slice(indexOfFirstPost, indexOfLastPost)
+      : sortedData;
 
   const paginate = (pageNumber) => {
     props.setCurrentPage(pageNumber);
@@ -23,13 +44,20 @@ const ResourceGrid = (props) => {
       left: 100,
       behavior: "smooth",
     });
-
   };
 
   return (
     <ResourcePageWrapper>
       <div className="resource-grid-wrapper">
         <div className="search">
+          <div className="sort-by">
+            <SortBox
+              id="resource-sort"
+              value={sortBy}
+              onChange={handleSortByChange}
+              options={sortOptions}
+            />
+          </div>
           <div className="searchBox">
             <SearchBox
               searchQuery={props.searchQuery}
@@ -37,20 +65,35 @@ const ResourceGrid = (props) => {
               paginate={paginate}
               currentPage={props.currentPage}
               focusSearch={true}
+              ariaLabel="Search resources"
+              id="resource-search"
+              name="resource-search"
             />
           </div>
         </div>
-        <Row style={{
-          flexWrap: "wrap"
-        }}
+        <Row
+          style={{
+            flexWrap: "wrap",
+          }}
         >
-          {props.data.length < 1 && <EmptyResources errorMessage={"No matching resources"} errorSubtitle={"Try removing one or more filters to broaden your results."} />}
+          {props.data.length < 1 && (
+            <EmptyResources
+              errorMessage={"No matching resources"}
+              errorSubtitle={
+                "Try removing one or more filters to broaden your results."
+              }
+            />
+          )}
 
           {searchedResource.map(({ id, frontmatter, fields }) => (
             <Col key={id} $xs={12} $sm={6} $xl={4}>
               <Card
                 frontmatter={frontmatter}
                 fields={fields}
+                fitContainer={
+                  frontmatter.type === "Article" ||
+                  frontmatter.type === "Comparison"
+                }
               />
             </Col>
           ))}

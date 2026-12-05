@@ -1,6 +1,7 @@
 import React from "react";
+import { withPrefix } from "gatsby";
 import styled from "styled-components";
-import { SRLWrapper } from "simple-react-lightbox";
+import SimpleReactLightbox, { SRLWrapper } from "simple-react-lightbox";
 import { Row, Col } from "../../../../reusecore/Layout";
 import Button from "../../../../reusecore/Button";
 import ColorBox from "../../../../components/ColorBox";
@@ -9,6 +10,15 @@ import AcademyIcon from "../../../../assets/images/academy/academy-layer5.svg";
 import AcademyLight from "../../../../assets/images/academy/academy-layer5-light.svg";
 
 const AcademyWrapper = styled.section`
+  .academy-logo-light {
+    background: ${props => props.theme.DarkTheme ? "none" : props.theme.blackToGreen3C494F};
+    padding: 0.95rem;
+    border-radius: 4px;
+    width: fit-content;
+    margin: auto;
+    transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
   @media (max-width: 575px) {
     .brandHeader {
       padding: 3rem 0;
@@ -30,7 +40,7 @@ const AcademyBrand = () => {
             </h1>
           </Col>
           <Col $xs={12} $sm={6} className="download-button">
-            <a href="/brand/academy-brand-kit.zip">
+            <a href={withPrefix("/brand/academy-brand-kit.zip")}>
               <Button $primary title="Download Logo Assets" $external={true}>
                 <FiDownloadCloud size={21} className="icon-left" />
               </Button>
@@ -56,16 +66,40 @@ const AcademyBrand = () => {
               Logos
             </h2>
           </Col>
-          <SRLWrapper>
-            <Row $Vcenter className="ImgDiv">
-              <Col $xs={12} $sm={4}>
-                <img src={AcademyIcon} style={{ minWidth: "200px" }} alt="Academy Logo" />
-              </Col>
-              <Col $xs={12} $sm={4}>
-                <img src={AcademyLight} style={{ minWidth: "200px" }} alt="AcademyLight Logo" />
-              </Col>
-            </Row>
-          </SRLWrapper>
+          <Col $xs={12}>
+            <SimpleReactLightbox>
+              <SRLWrapper>
+                <Row $Vcenter $Hcenter className="ImgDiv">
+                  <Col $xs={12} $sm={4}>
+                    <img
+                      src={AcademyIcon}
+                      style={{
+                        width: "100%",
+                        maxWidth: "200px",
+                        display: "block",
+                        margin: "auto",
+                      }}
+                      alt="Academy Logo"
+                    />
+                  </Col>
+                  <Col $xs={12} $sm={4}>
+                    <div className="academy-logo-light">
+                      <img
+                        src={AcademyLight}
+                        style={{
+                          width: "100%",
+                          maxWidth: "200px",
+                          display: "block",
+                          margin: "auto",
+                        }}
+                        alt="AcademyLight Logo"
+                      />
+                    </div>
+                  </Col>
+                </Row>
+              </SRLWrapper>
+            </SimpleReactLightbox>
+          </Col>
         </Row>
         <Row style={{
           flexWrap: "wrap"

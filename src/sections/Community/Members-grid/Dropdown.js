@@ -27,7 +27,6 @@ const Dropdown = (props) => {
         >
           <Select
             name="Filter Members"
-            defaultValue={[props.defaultOption]}
             isSearchable={false}
             styles={selectStyles}
             options={props.options}

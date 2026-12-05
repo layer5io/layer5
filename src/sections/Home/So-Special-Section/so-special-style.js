@@ -6,11 +6,17 @@ const SoSpecialWrapper = styled.div`
     justify-content: space-around;
     align-items:center;
     padding:0 3rem 2rem 3rem;
-    Button:hover{
-        box-shadow: none;
+    Button:hover #special-cont{
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 8px 16px ${(props) => props.theme.green00D3A9ToBlackFour};
     }
     .slick-list .slick-track{
         width:5000px;
+        display:flex;
+        align-items:stretch;
+    }
+    .slick-list{
+        padding: 16px 0 24px !important;
     }
     @media only screen and (max-width:600px){
         padding:1rem;
@@ -59,10 +65,15 @@ const SoSpecialWrapper = styled.div`
         }
     }
     .slick-slide{
-        height:30rem;
+        height:auto;
         margin:1rem 0;
         > div{
             height:100%;
+            > a{
+                display:block;
+                width:100%;
+                height:100%;
+            }
         }    
     }
     
@@ -94,24 +105,38 @@ const SoSpecialWrapper = styled.div`
     }
     #special-cont{
         cursor: pointer;
-        transition: all 0.5s ease-in-out;   
         text-align:center;
         width:100%;
         height:100%;
+        display:flex;
+        flex-direction:column;
         border-radius:1rem;
-        overflow:hidden;
+        overflow: hidden;
         background-color: ${props => props.theme.grey212121ToWhite};
         box-shadow:0 2px ${(props) => props.theme.projectPageShadowsize} ${(props) => props.theme.green00D3A9ToBlackFour};
         color:${(props) => props.theme.text};
-        transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+                    box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     #special-cont_img{
-        height:17rem;
+        height:11.5rem;
         width:100%;
-        border-radius:1rem 1rem 0 0;
+        flex-shrink:0;
+        padding:0.75rem 0.75rem 0;
         overflow:hidden;
-          .gatsby-image-wrapper, .old-gatsby-image-wrapper{
+        border-radius: 1rem 1rem 0 0;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+          .gatsby-image-wrapper{
               width:100%;
+              height:100%;
+              max-width:100%;
+              max-height:100%;
+          }
+          .old-gatsby-image-wrapper{
+              width:100%;
+              /* !important overrides inline height: "auto" set on SVG wrappers in src/components/image.js so img max-height resolves against #special-cont_img */
               height:100% !important;
               max-width:100%;
               max-height:100%;
@@ -124,7 +149,7 @@ const SoSpecialWrapper = styled.div`
             display: block;
             text-align: center;
             margin: auto;
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
             image-rendering: auto;
           }
@@ -133,10 +158,11 @@ const SoSpecialWrapper = styled.div`
         display:none;
     }
     #special-cont_content{
-        padding-top:1rem;
+        flex:1;
+        display:flex;
+        align-items:center;
+        justify-content:center;
         text-align: center;
-        bottom:0;
-        height:30%;
         .special-cont_para{
             font-weight:bold;
             font-size:1rem;
@@ -149,10 +175,13 @@ const SoSpecialWrapper = styled.div`
         color:black;
         width: 100%;
         max-width: 100%;
-        height: 30rem;
-        outline:none;
+        height: 100%;
+        min-height: 24.5rem;
         border:none;
-        transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); 
+        transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        &:hover{
+            box-shadow: none;
+        }
     }
 
     .so-special-foot{
@@ -214,14 +243,14 @@ const SoSpecialWrapper = styled.div`
     }
     @media screen and (max-width: 300px){
         .slick-slide{
-            height:25rem;
+            height:auto;
             margin:0;
         }
         .special-cont_btn{
-            height:25rem;
+            min-height:22rem;
         }
         #special-cont_img{
-            height:15rem;
+            height:10rem;
         }
         #special-cont_content{
             .special-cont_para

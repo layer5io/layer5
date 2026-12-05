@@ -177,7 +177,7 @@ const BlogSideBarWrapper = styled.div`
             margin: 0.15rem auto 2.5rem ;
             max-width: 50rem;
             padding: 0rem 2.7rem 0rem 1rem;
-            background-color: none;
+            background-color: transparent;
             border-radius: 25px;
             @media only screen and (max-width: 1200px) {
             //  margin-top: 0rem;
@@ -215,8 +215,7 @@ const BlogSideBarWrapper = styled.div`
                 .logo{
                  width: 100%;  
                  }
-                &:hover,
-                &:focus {
+                &:focus:not(:focus-visible) {
                    outline: none;
                 }
                 &:hover{
