@@ -18,6 +18,7 @@ const CourseOverview = ({ course, chapters, serviceMeshesList, children }) => {
   const [hasBookmark, setHasBookmark] = useState(false);
   const [bookmarkUrl, setBookmarkUrl] = useState("");
   const [showNotification, setShowNotification] = useState(true);
+  const courseKey = course.fields.slug.split("/")[3];
   const serviceMeshImages = course.frontmatter.meshesYouLearn || [];
   const getChapterTitle = (chapter, chapterList) => {
     for (let i = 0; i < chapterList.length; i++) {
@@ -88,14 +89,17 @@ const CourseOverview = ({ course, chapters, serviceMeshesList, children }) => {
     });
 
   useEffect(() => {
-    let bookmarkPath = localStorage.getItem(
-      "bookmarkpath-" + course.fields.slug.split("/")[3],
-    );
+    const bookmarkPath = localStorage.getItem(`bookmarkpath-${courseKey}`);
     if (bookmarkPath) {
       setHasBookmark(true);
       setBookmarkUrl(bookmarkPath);
+    } else {
+      // Reset so a previous course's Resume button does not linger when this
+      // component stays mounted across courses.
+      setHasBookmark(false);
+      setBookmarkUrl("");
     }
-  });
+  }, [courseKey]);
 
   return (
     <CourseOverviewWrapper>
