@@ -123,6 +123,13 @@ params:
   not_found_title: "Merge conflict!"  # <title> of the 404 page (src/pages/404.js Head), partials/head.html
   theme_color: "#00b39f"              # <meta name="theme-color">, same as static/manifest.webmanifest
   repo: https://github.com/layer5io/layer5
+  edit:
+    # "Edit this page" targets (partials/edit-link.html, partials/footer.html). Pre-cutover defaults preserve
+    # master source links; at cutover set use_source_path: false (and content_dir/layouts_dir if hugo/ is promoted).
+    branch: master
+    content_dir: hugo/content
+    layouts_dir: hugo/layouts
+    use_source_path: true
   analytics:
     # Keep empty in source. The production deploy supplies HUGO_PARAMS_ANALYTICS_GTMID.
     gtmId: ""
