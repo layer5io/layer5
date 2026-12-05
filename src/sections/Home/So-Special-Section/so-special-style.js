@@ -12,6 +12,8 @@ const SoSpecialWrapper = styled.div`
     }
     .slick-list .slick-track{
         width:5000px;
+        display:flex;
+        align-items:stretch;
     }
     .slick-list{
         padding: 16px 0 24px !important;
@@ -63,10 +65,15 @@ const SoSpecialWrapper = styled.div`
         }
     }
     .slick-slide{
-        height:30rem;
+        height:auto;
         margin:1rem 0;
-        div{
+        > div{
             height:100%;
+            > a{
+                display:block;
+                width:100%;
+                height:100%;
+            }
         }    
     }
     
@@ -100,6 +107,9 @@ const SoSpecialWrapper = styled.div`
         cursor: pointer;
         text-align:center;
         width:100%;
+        height:100%;
+        display:flex;
+        flex-direction:column;
         border-radius:1rem;
         overflow: hidden;
         background-color: ${props => props.theme.grey212121ToWhite};
@@ -109,19 +119,38 @@ const SoSpecialWrapper = styled.div`
                     box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     #special-cont_img{
-        height:17rem;
+        height:11.5rem;
         width:100%;
+        flex-shrink:0;
+        padding:0.75rem 0.75rem 0;
         overflow:hidden;
         border-radius: 1rem 1rem 0 0;
-          .gatsby-image-wrapper, .old-gatsby-image-wrapper{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+          .gatsby-image-wrapper{
+              width:100%;
               height:100%;
+              max-width:100%;
+              max-height:100%;
+          }
+          .old-gatsby-image-wrapper{
+              width:100%;
+              /* !important overrides inline height: "auto" set on SVG wrappers in src/components/image.js so img max-height resolves against #special-cont_img */
+              height:100% !important;
+              max-width:100%;
+              max-height:100%;
           }
           img{
-            height: 17rem;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
             display: block;
             text-align: center;
             margin: auto;
-            object-fit: fill !important;
+            object-fit: contain;
+            object-position: center;
             image-rendering: auto;
           }
     }
@@ -129,10 +158,11 @@ const SoSpecialWrapper = styled.div`
         display:none;
     }
     #special-cont_content{
-        padding-top:1rem;
+        flex:1;
+        display:flex;
+        align-items:center;
+        justify-content:center;
         text-align: center;
-        bottom:0;
-        height:30%;
         .special-cont_para{
             font-weight:bold;
             font-size:1rem;
@@ -143,7 +173,10 @@ const SoSpecialWrapper = styled.div`
     .special-cont_btn{
         background-color:${(props) => props.theme.body};
         color:black;
-        height: 30rem;
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        min-height: 24.5rem;
         border:none;
         transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
         &:hover{
@@ -210,8 +243,14 @@ const SoSpecialWrapper = styled.div`
     }
     @media screen and (max-width: 300px){
         .slick-slide{
-            height:25rem;
+            height:auto;
             margin:0;
+        }
+        .special-cont_btn{
+            min-height:22rem;
+        }
+        #special-cont_img{
+            height:10rem;
         }
         #special-cont_content{
             .special-cont_para
