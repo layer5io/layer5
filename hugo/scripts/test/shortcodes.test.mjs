@@ -55,8 +55,9 @@ test('every stylesheet and script in assets/ is loaded by head.html, scripts.htm
   });
   walk('layouts');
   const all = layouts.join('\n');
+  assert.match(all, /resources\.Match "css\/islands\/global\/\*\.css"/);
   for (const f of [...fs.readdirSync(path.join(root, 'assets/css')).filter((n) => n.endsWith('.css')).map((n) => `css/${n}`),
-    ...fs.readdirSync(path.join(root, 'assets/js')).filter((n) => /\.m?js$/.test(n)).map((n) => `js/${n}`)]) {
+    'js/site.js']) { // the other top-level scripts are imported by site.js (js-budget.test.mjs checks)
     assert.ok(all.includes(`"${f}"`), `${f} is not loaded by any template`);
   }
 });

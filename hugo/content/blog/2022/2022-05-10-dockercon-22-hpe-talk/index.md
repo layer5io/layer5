@@ -155,7 +155,7 @@ categories: ["Docker"]
 </div>
 
 <div class="iframe-container">
-  <iframe src="https://www.youtube.com/embed/SazEJizK4xQ" loading="lazy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen="true"></iframe>
+  {{< video id="SazEJizK4xQ" title="YouTube video player" >}}
 </div>
 
 Lee Calcote and Maximiliano Churichi packed a great deal of information into this talk. Watch the recording above! The Meshery Extension is now out—try it and share your experience!

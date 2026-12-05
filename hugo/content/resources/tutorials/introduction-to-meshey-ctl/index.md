@@ -18,5 +18,4 @@ url: /resources/service-mesh/an-introduction-to-mesheryctl/
   <iframe src="https://docs.google.com/presentation/d/1LxhzJhUs9-Hc9mwlKVUMlDAVdH-QWLvU1KWxVuRbSHg/embed?start=false&loop=false&delayms=3000" loading="lazy" frameborder="0" allowFullScreen="true" width="100%" height="500">	
   </iframe>
 <h3> Tutorial Recording </h3>
-  <iframe class="iframe" src="https://www.youtube.com/embed/wK7Q-zbJ3gQ" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen="true" width="100%" height="500">
-  </iframe>
+  {{< video id="wK7Q-zbJ3gQ" class="iframe" width="100%" height="500" >}}

@@ -1,0 +1,5 @@
+# /pricing/ currency picker (island "pricing"): Gatsby master src/utils/currencies.js. Prices are kept in USD and
+# converted with these fixed rates, as live does. Order = picker order; the first one is the default.
+- { code: USD, symbol: "$", rate: 1 }
+- { code: EUR, symbol: "€", rate: 0.86 }
+- { code: INR, symbol: "₹", rate: 88.32 }

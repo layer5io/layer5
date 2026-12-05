@@ -19,5 +19,4 @@ url: /resources/service-mesh/an-introduction-to-contributing-to-meshery/
   <iframe src="https://docs.google.com/presentation/d/1Wc5ALdn-G3fADJ8I6nJlyOGhV2XHVprYPqDvkZ1MEqY/embed?start=false&loop=false&delayms=3000" loading="lazy" frameborder="0" allowFullScreen="true" width="100%" height="500">	
   </iframe>
 <h3> Tutorial Recording </h3>
-  <iframe class="iframe" src="https://www.youtube.com/embed/67iy2JEp4Ss" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen="true" width="100%" height="500">
-  </iframe>
+  {{< video id="67iy2JEp4Ss" class="iframe" width="100%" height="500" >}}

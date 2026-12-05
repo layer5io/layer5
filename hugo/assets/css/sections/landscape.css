@@ -335,3 +335,24 @@ main:has(> .landscape-page) { padding-block: 0; }
   .landscape-page .landscape-section-sub-heading { font-size: 1.25rem; }
   .landscape-page .mesh-img h3 { font-size: 1.5rem; }
 }
+
+/* Service mesh timeline entrance (react-vertical-timeline-component "animate"): bubbles pop in (cd-bounce-1), cards
+   slide in from their side (cd-bounce-2 / -inverse) as they scroll into view. Pure CSS with a scroll-driven animation;
+   browsers without animation-timeline, and reduced motion, show the timeline static. The layout is Phase 3's
+   (assets/css/sections/landscape.css). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .landscape-page .vertical-timeline-element:not(.vertical-timeline-element--no-children) .vertical-timeline-element-icon {
+      animation: tl-bounce-1 linear both; animation-timeline: view(); animation-range: entry 10% entry 90%;
+    }
+    .landscape-page .vertical-timeline-element:not(.vertical-timeline-element--no-children) .vertical-timeline-element-content {
+      animation: tl-bounce-2-inverse linear both; animation-timeline: view(); animation-range: entry 10% entry 90%;
+    }
+    @media (min-width: 1170px) {
+      .landscape-page .vertical-timeline-element--left .vertical-timeline-element-content { animation-name: tl-bounce-2; }
+    }
+  }
+}
+@keyframes tl-bounce-1 { 0% { opacity: 0; transform: scale(0.5); } 60% { opacity: 1; transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes tl-bounce-2 { 0% { opacity: 0; transform: translateX(-100px); } 60% { opacity: 1; transform: translateX(20px); } 100% { transform: translateX(0); } }
+@keyframes tl-bounce-2-inverse { 0% { opacity: 0; transform: translateX(100px); } 60% { opacity: 1; transform: translateX(-20px); } 100% { transform: translateX(0); } }

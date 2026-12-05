@@ -36,6 +36,6 @@ You will learn to:
 <br />
 <h4 style="margin-bottom: 1.25rem">Workshop Recording</h4>
 
-<iframe width="50%" src="https://www.youtube.com/embed/7wRbbOSwrtI" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" allowFullScreen="true"></iframe>
+{{< video id="7wRbbOSwrtI" width="50%" style="min-height: 315px; min-width: 280px; margin: auto; text-align: center" >}}
 <br />
 <br />

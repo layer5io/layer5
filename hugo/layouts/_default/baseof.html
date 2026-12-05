@@ -6,7 +6,7 @@
 <body class="kind-{{ .Kind }}{{ with .Section }} section-{{ . }}{{ end }}">
   <a class="skip" href="#main">Skip to content</a>
   {{ partial "header.html" . }}
-  <main id="main" data-pagefind-body>
+  <main id="main"{{ partial "search-attrs.html" . | safeHTMLAttr }}>
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}

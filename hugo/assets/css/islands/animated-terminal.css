@@ -1,0 +1,2 @@
+/* Island animated-terminal: the hero terminal's blinking cursor frame keeps the line height steady. */
+.mshr-terminal[data-animating] pre { min-height: 1em; }

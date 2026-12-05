@@ -78,7 +78,7 @@ The `cleanup` is used to reset your Meshery deployment configuration back to its
 - ES-Lint has been added to the client side to ensure the quality of code and increase maintainaiblity of code.
 - Cypress has been set-up to enable end-to-end tests and integration tests for Meshery UI.
 
-<center><iframe frameborder="0" width="100%" height="300" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true" frameborder="0" width="100%" height="300" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true" src="https://www.youtube.com/embed/ds9D2KgZKxo" loading="lazy"></iframe></center>
+<center>{{< video id="ds9D2KgZKxo" width="100%" height="300" >}}</center>
 
 ### Other notable changes
 

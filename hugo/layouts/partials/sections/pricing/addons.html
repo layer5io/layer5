@@ -1,5 +1,17 @@
-{{- /* Gatsby components/Pricing/PricingAddons: the Enterprise add-ons calculator, rendered in its initial state
-     (nothing selected). The picker, sliders and totals are the Phase 4 island "pricing-addons". */ -}}
+{{- /* Gatsby components/Pricing/PricingAddons: the Enterprise add-ons calculator. Server-rendered in its initial state
+     (nothing selected; the no-JS view). The island "pricing" (assets/js/islands/pricing.js) runs the add-on picker
+     (listbox), the Academy feature switches, the tier slider and the subtotal/total panel, in the page's currency and
+     billing period. Data: data/pricing/addons.yaml, currencies.yaml, plans.yaml (Enterprise price per user), passed to
+     the island as JSON. Island styles: assets/css/islands/pricing.css (.pa-*). */ -}}
+{{- partial "island.html" (dict "page" . "name" "pricing") -}}
+{{- $addons := hugo.Data.pricing.addons -}}
+{{- $ent := index (where hugo.Data.pricing.plans "key" "Enterprise") 0 -}}
+{{- $icons := dict
+  "academy" `<svg class="pa-icon pa-icon--academy" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M3.8,7.5v9h-1.7c-.3,0-.6.3-.6.6v.9h19.5v-.9c0-.3-.3-.6-.6-.6h-1.7V7.5h-3v9h-3V7.5h-3v9h-3V7.5h-3Z"/><path d="M21.4,18.8H1.1c-.6,0-1.1.5-1.1,1.1v.8c0,.2.2.4.4.4h21.8c.2,0,.4-.2.4-.4v-.8c0-.6-.5-1.1-1.1-1.1Z"/><path d="M22.5,4.5v.8c0,.2-.2.4-.4.4h-1.1v.6c0,.3-.3.6-.6.6H2.1c-.3,0-.6-.3-.6-.6v-.6H.4c-.2,0-.4-.2-.4-.4v-.8c0-.2,0-.3.2-.3L11.1,0c0,0,.2,0,.3,0l10.9,4.1c.1,0,.2.2.2.3Z"/></svg>`
+  "cloud" `<svg class="pa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96"/></svg>`
+  "group" `<svg class="pa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3m-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3m0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5m8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5"/></svg>`
+-}}
+{{- $check := `<svg class="pa-chip__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"/></svg>` -}}
 <div class="pricing-addons" data-island="pricing-addons">
   <div class="pricing-addons__card">
     <div class="pricing-addons__header">
@@ -10,10 +22,65 @@
       </div>
     </div>
     <div class="pricing-addons__body">
-      <div class="pricing-addons__select">
-        <span>Optionally, choose one or more add-ons</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10l5 5 5-5z"/></svg>
+      <div class="pa-field">
+        <span class="pa-field__label" id="pa-label">Optionally, choose one or more add-ons</span>
+        <button type="button" class="pricing-addons__select" id="pa-button" aria-haspopup="listbox" aria-expanded="false" aria-controls="pa-menu" aria-labelledby="pa-label pa-button" disabled data-pa-button>
+          <span class="pa-field__value" data-pa-value></span>
+          <svg class="pa-field__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10l5 5 5-5z"/></svg>
+        </button>
+        <fieldset class="pa-field__outline" aria-hidden="true"><legend><span>Optionally, choose one or more add-ons</span></legend></fieldset>
+        <ul class="pa-menu" id="pa-menu" role="listbox" aria-labelledby="pa-label" tabindex="-1" hidden data-pa-menu>
+          {{- range $addons }}
+          <li class="pa-option" role="option" id="pa-opt-{{ .id }}" data-id="{{ .id }}" aria-selected="false">
+            {{ index $icons .icon | safeHTML }}
+            <span class="pa-option__text"><span class="pa-option__name">{{ .name }}</span><span class="pa-option__desc" data-pa-desc>{{ if eq .id "academy" }}{{ .description }}{{ end }}</span></span>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- with index (where $addons "id" "academy") 0 }}
+      <div class="pa-academy pricing-features" data-pa-academy hidden>
+        <h4 class="pa-academy__title">Add-On Features</h4>
+        {{- range $i, $s := .sub_addons }}
+        <div class="pa-feature feature">
+          <label class="pa-switch"><input type="checkbox" role="switch" aria-label="{{ $s.name }}"{{ if eq $i 0 }} checked disabled{{ else }} data-pa-practical{{ end }}><span class="pa-switch__track" aria-hidden="true"></span></label>
+          <div class="feature-details">
+            <div class="feature-details__row">
+              <button type="button" class="feature-details__toggle" aria-expanded="false" aria-controls="pa-feature-{{ $s.id }}"><svg class="feature-details__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.17 12 8.22 7.05l1.42-1.41L16 12l-6.36 6.36-1.42-1.41z"/></svg><span class="feature-details__name">{{ $s.name }}</span></button>
+            </div>
+            <div class="feature-details__desc" id="pa-feature-{{ $s.id }}" hidden>
+              <p>{{ $s.description }}</p>
+              <ul class="pa-chips">{{ range $s.features }}<li class="pa-chip">{{ $check | safeHTML }}<span>{{ . }}</span></li>{{ end }}</ul>
+            </div>
+          </div>
+        </div>
+        {{- end }}
+      </div>
+      {{- end }}
+      <div class="pa-slider" data-pa-slider hidden>
+        <div class="pa-slider__track">
+          <input class="pa-slider__input" type="range" min="0" max="3" step="1" value="0" aria-label="Quantity" data-pa-range>
+          <span class="pa-slider__tip" aria-hidden="true" data-pa-tip></span>
+        </div>
+        <ol class="pa-slider__marks" data-pa-marks></ol>
+        <p class="pa-slider__note" data-pa-note hidden>Looking for a plan larger than 2,500 learners? Great! <a href="{{ "company/contact" | relURL }}">Let us know</a>.</p>
       </div>
     </div>
   </div>
+  <section class="pa-summary" aria-label="Add-ons cost summary" aria-live="polite" data-pa-summary hidden>
+    <div class="pa-summary__head"><span>Add-on × Quantity / per Subscription Duration</span><span>Subtotal</span></div>
+    <div class="pa-summary__rows">
+      <div class="pa-summary__row"><span data-pa-line="base"></span><span class="pa-summary__amt" data-pa-amt="base"></span></div>
+      <div class="pa-summary__row" data-pa-row="practical" hidden><span data-pa-line="practical"></span><span class="pa-summary__amt" data-pa-amt="practical"></span></div>
+      <div class="pa-summary__row">
+        <label class="pa-summary__users">Enterprise User × <input type="number" min="1" max="2500" value="1" inputmode="numeric" data-pa-users></label>
+        <span class="pa-summary__amt" data-pa-amt="users"></span>
+      </div>
+      <div class="pa-summary__row pa-summary__row--total"><span class="pa-summary__caption">Total Cost</span><span class="pa-summary__total"><span data-pa-amt="total"></span><span class="pa-summary__per" data-pa-per></span></span></div>
+      <div class="pa-summary__cta"><a class="btn btn-primary pa-summary__btn" href="#" data-pa-link>Subscribe</a></div>
+    </div>
+    <p class="pa-summary__note" data-pa-disclaimer></p>
+  </section>
+  {{- $data := dict "addons" $addons "enterprise" (dict "monthly" $ent.monthly "yearly" $ent.yearly) "currencies" hugo.Data.pricing.currencies }}
+  <script type="application/json" data-pa-data>{{ $data | jsonify | safeJS }}</script>
 </div>

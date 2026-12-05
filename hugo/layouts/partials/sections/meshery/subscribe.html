@@ -1,22 +1,23 @@
 {{- /* sections/meshery/subscribe.html — Gatsby src/sections/subscribe/subscribe.js ("Join the Layer5 community. Subscribe.").
-       Submits through the shared [data-newsletter] handler in assets/js/main.js (same fields as partials/sections/home/subscribe.html). */ -}}
+       Field and behavior: data/forms/subscribe.yaml (form island). */ -}}
 <div class="mshr-subscribe">
-  <form class="cnm-container" name="contactform" method="post" data-newsletter data-endpoint="{{ site.Params.forms.newsletter }}" data-interests="community-newsletter" novalidate>
+  <form class="cnm-container" name="contactform" {{ partial "form-attrs.html" (dict "form" "subscribe") | safeHTMLAttr }}>
     <div class="cnm-row cnm-row--vcenter">
       <div class="cnm-col cnm-col--md-6">
         <h2 class="mshr-subscribe__title">Join the <span>Layer5</span> community. Subscribe.</h2>
       </div>
       <div class="cnm-col cnm-col--md-6">
-        <div class="cnm-row mshr-subscribe__email">
+        <div class="cnm-row mshr-subscribe__email" data-form-body>
           <div class="cnm-col cnm-col--xs-12 cnm-col--md-6">
             <label class="sr-only" for="mshr-subscribe-email">Email Address</label>
-            <input class="mshr-subscribe__input" type="email" placeholder="Email Address" name="EMAIL" id="mshr-subscribe-email" autocomplete="email" required>
+            {{ partial "form-field.html" (dict "field" (index hugo.Data.forms.subscribe.fields 0) "style" "bare" "set" (dict "id" "mshr-subscribe-email" "class" "mshr-subscribe__input")) }}
           </div>
           <div>
             {{ partial "marketing-honeypot.html" "mshr-subscribe" }}
             <button class="cnm-btn cnm-btn--secondary mshr-subscribe__btn" type="submit">Subscribe</button>
           </div>
-          <p class="form-status mshr-subscribe__status" role="status" aria-live="polite"></p>
+          <p class="form-status mshr-subscribe__status" role="status" aria-live="polite" data-form-status></p>
+          {{ partial "form-noscript.html" }}
         </div>
       </div>
     </div>

@@ -1,0 +1,20 @@
+# /community/open-source-program (Gatsby CommonForm form="open-source-pricing"). The extra answers are not required
+# on Gatsby either (their labels carry * only). users, sponsors, commercialization and license travel as
+# "key: value" lines in `message` (client.js PRESERVED_ANSWERS).
+type: open-source-pricing
+style: lead
+success: thanks
+extends: common
+order: [firstname, lastname, email, occupation, org, role, scope, company_website, form, projectname, repository, website, goal, users, sponsors, commercialization, license]
+fields:
+  - { name: projectname, label: "What is the name of your project?", star: true }
+  - { name: repository, label: "Please link the public repository of your OSS organization (github, gitlab, etc.)", type: url, star: true }
+  - { name: website, label: Please provide a link to your project website., type: url, star: true }
+  - { name: goal, label: "What is the goal of this project?", star: true }
+  - { name: users, label: "What types of user(s) benefit from this project?", star: true }
+  - { name: sponsors, label: Please list all sponsors for this project., type: textarea, rows: 2, star: true }
+  - { name: commercialization, label: Path to Commercialization, type: select, star: true, placeholder: Select an option,
+      options_from: pricing/osp_form/commercialization, help: commercialization-desc }
+  - { name: license, label: "What is the code distribution license for your OSS project?", type: select, star: true,
+      placeholder: Select a license, options_from: pricing/osp_form/licenses }
+  - { type: note, id: commercialization-desc, class: lead-form__note, html_from: pricing/osp_form/note }

@@ -4,6 +4,26 @@
 // - sidebar: collapsible Categories and Tags.
 // - posts: "Copy link" in the mobile share bar.
 (() => {
+  /* js-search:start (P4 search) — the list search of src/utils/usedataList.js (js-search PrefixIndexStrategy,
+     LowerCaseSanitizer, TfIdfSearchIndex over the title): indexes of the titles where every query word starts a word,
+     best TF-IDF score first, ties in list order. The same block is in blog.js, news.js, resources.js and
+     integrations.js; scripts/test/search.test.mjs checks they match. */
+  function jsSearch(titles, query) {
+    var words = function (s) { return String(s).toLowerCase().split(/[^a-zа-яё0-9\-']+/i).filter(Boolean); };
+    var q = words(query.trim());
+    if (!q.length) return [];
+    var docs = titles.map(words);
+    var tf = function (d, w) { return d.filter(function (t) { return t.lastIndexOf(w, 0) === 0; }).length; };
+    var idf = q.map(function (w) {
+      return 1 + Math.log(docs.length / (1 + docs.filter(function (d) { return tf(d, w) > 0; }).length));
+    });
+    return docs.map(function (d, i) {
+      var s = 0;
+      for (var k = 0; k < q.length; k++) { var f = tf(d, q[k]); if (!f) return null; s += f * idf[k]; }
+      return { i: i, s: s };
+    }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).map(function (r) { return r.i; });
+  }
+  /* js-search:end */
   const list = document.querySelector('[data-blog-list]');
   if (list) {
     const perPage = Number(list.dataset.perPage) || 10;
@@ -14,8 +34,7 @@
     const next = list.querySelector('[data-blog-next]');
     const empty = list.querySelector('[data-blog-empty]');
     const input = list.querySelector('#blog-search');
-    const words = (s) => s.toLowerCase().split(/[^a-z0-9\-'À-ɏ]+/i).filter(Boolean);
-    const titles = cards.map((c) => words(c.dataset.title));
+    const titles = cards.map((c) => c.dataset.title);
     let page = 1;
     let matches = cards;
 
@@ -37,8 +56,7 @@
     };
 
     const search = () => {
-      const q = words(input.value.trim());
-      matches = q.length ? cards.filter((_, i) => q.every((w) => titles[i].some((t) => t.startsWith(w)))) : cards;
+      matches = input.value.trim() ? jsSearch(titles, input.value).map((i) => cards[i]) : cards;
       list.querySelector('[data-blog-query]').textContent = input.value;
       page = 1;
       render(false);

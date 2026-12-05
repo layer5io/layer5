@@ -24,4 +24,4 @@ Let’s learn how to manage service meshes with confidence with the extensible s
 </h3>
 
 <div class="iframe-container">
-<iframe width="460" height="215" src="https://www.youtube.com/embed/mU8qHUGYsk8" loading="lazy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="true"></iframe></div>
+{{< video id="mU8qHUGYsk8" width="460" height="215" title="YouTube video player" >}}</div>

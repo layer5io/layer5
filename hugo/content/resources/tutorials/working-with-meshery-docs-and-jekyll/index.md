@@ -19,5 +19,4 @@ url: /resources/service-mesh/working-with-meshery-docs-and-jekyll/
   <iframe src="https://docs.google.com/presentation/d/1GhJH3YF5mBeYX7I7ItEd-EbUmk1cnn3BdK1X230kwII/embed?start=false&loop=false&delayms=3000" loading="lazy" frameborder="0" allowFullScreen="true" width="100%" height="500">	
   </iframe>
 <h3> Tutorial Recording </h3>
-  <iframe class="iframe" src="https://www.youtube.com/embed/PBq7mIPnPhM" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen="true" width="100%" height="500">
-  </iframe>
+  {{< video id="PBq7mIPnPhM" class="iframe" width="100%" height="500" >}}

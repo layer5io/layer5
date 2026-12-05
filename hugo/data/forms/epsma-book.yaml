@@ -1,0 +1,6 @@
+# The Enterprise Path to Service Mesh Architectures eBook pages (Gatsby CommonForm form="epsma-book").
+type: epsma-book
+style: lead
+success: thanks
+extends: common
+order: [firstname, lastname, email, occupation, org, role, scope, company_website, form]

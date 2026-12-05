@@ -17,5 +17,4 @@ url: /resources/service-mesh/contributing-to-meshery-api-swagger-documentation/
 ---
 
 <h3> Tutorial Recording </h3>
-<iframe class="iframe" src="https://www.youtube.com/embed/PBq7mIPnPhM" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen="true" width="100%" height="500">
-</iframe>
+{{< video id="PBq7mIPnPhM" class="iframe" width="100%" height="500" >}}

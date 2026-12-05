@@ -15,8 +15,7 @@ url: /resources/service-mesh/an-introduction-to-all-layer5-repositories/
 ---
 
 <h3> Tutorial Recording </h3>
-<iframe class="iframe" src="https://www.youtube.com/embed/Yu03slXrdS0" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen="true" width="100%" height="500">
-</iframe>
+{{< video id="Yu03slXrdS0" class="iframe" width="100%" height="500" >}}
 <div class="Tutorial-btn"> 
 {{< button style="primary" url="/community/handbook/repository-overview" text="Check out the Layer5 Repository Overview" >}}
 </div>

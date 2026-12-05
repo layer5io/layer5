@@ -1,6 +1,8 @@
 {{- /* Nighthawk (Gatsby: src/sections/Projects/Nighthawk). Styles: assets/css/sections/projects-nighthawk.css.
-       Live data: the "Meshery Tests" counter (Gatsby fetches sections/Counters URL and animates it) renders its static first
-       state; data-island="nighthawk" + data-endpoint let Phase 4 fill it in. */ -}}
+       Stats count up when in view (island "data-widget"; react-countup durations 3, live one 6). The "Meshery Tests" counter
+       (Gatsby fetches the sections/Counters URL) is live: last known value from data/cloud/live.yaml, refreshed from
+       params.cloud.performance_total. */ -}}
+{{- partial "island.html" (dict "page" . "name" "data-widget") -}}
 {{- $d := hugo.Data.projects.nighthawk -}}
 {{- $check := `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M28 14L17 25L12 20"/></svg>` | safeHTML -}}
 <section class="nighthawk-page" id="projects">
@@ -19,11 +21,13 @@
       </div>
     </div>
 
-    <div class="stats" data-island="nighthawk" data-endpoint="https://cloud.layer5.io/api/performance/results/total">
+    <div class="stats" data-island="data-widget">
       <div class="row">
         {{- range $d.stats }}
         <div class="col--12 col--sm-6 col--md-3">
-          <p class="stats__value"{{ if .live }} data-counter="totalRuns"{{ end }}>{{ .value }}</p>
+          {{- $v := printf "%v" .value }}{{ $n := int (replace (index (findRE `^[0-9,]+` $v) 0 | default "0") "," "") }}{{ $suffix := replaceRE `^[0-9,]+` "" $v }}
+          {{- if .live }}{{ $n = hugo.Data.cloud.live.performance_total }}{{ end }}
+          <p class="stats__value" data-count="{{ $n }}"{{ with $suffix }} data-count-suffix="{{ . }}"{{ end }} data-count-duration="{{ cond .live 6 3 }}"{{ if .live }} data-count-sep="," data-count-src="{{ site.Params.cloud.performance_total }}" data-count-timeout="{{ site.Params.cloud.timeout_ms }}"{{ end }}>{{ if .live }}{{ lang.FormatNumberCustom 0 $n }}{{ else }}{{ $n }}{{ end }}{{ $suffix }}</p>
           <p>{{ .label }}</p>
         </div>
         {{- end }}

@@ -1,0 +1,12 @@
+# Event registration on event pages with `register: true` (Gatsby src/components/CommonForm/events.js, form="event",
+# which client.js posts as the community-call form).
+type: community-call
+style: lead
+success: thanks
+order: [firstname, lastname, email, occupation, org, company_website, form]
+fields:
+  - { name: firstname, id: first, label: First Name, required: true, maxlength: 32, pattern: '[A-Za-z]{1,32}', autocomplete: given-name }
+  - { name: lastname, id: last, label: Last Name, required: true, maxlength: 32, pattern: '[A-Za-z]{1,32}', autocomplete: family-name }
+  - { name: email, label: Email Address, required: true, autocomplete: email }
+  - { name: occupation, label: Occupation / Title, required: true, autocomplete: organization-title }
+  - { name: org, label: Organization / Company / School, star: true, autocomplete: organization }

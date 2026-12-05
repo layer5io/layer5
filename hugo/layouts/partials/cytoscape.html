@@ -1,0 +1,20 @@
+{{- /*
+  {{ partial "cytoscape.html" (dict "page" .Page "name" "kanvas-design" "label" "…" "class" "…" "fallback" $html) }}
+  A Cytoscape graph from data/topologies/<name>.json ({elements, style?, layout?, options?}), drawn by island
+  "cytoscape" (assets/js/islands/cytoscape.js: npm cytoscape + cose-bilkent) once it nears the viewport. Style values
+  "asset:<file>" point at assets/images/topologies/<name>/<file> (node icons), resolved here; "var(--token)" values are
+  read from the theme at runtime. "fallback" is the no-JS content (e.g. a still image of the graph), replaced on render.
+  Used by the {{< topology >}} shortcode and the Kanvas design banner. Size the box with CSS ("class") or "height".
+*/ -}}
+{{- $name := .name -}}
+{{- $g := index hugo.Data.topologies $name -}}
+{{- if not $g }}{{ errorf "cytoscape.html: no data/topologies/%s.json (page %s)" $name .page.RelPermalink }}{{ end -}}
+{{- $assets := dict -}}
+{{- range resources.Match (printf "images/topologies/%s/*" $name) -}}
+  {{- $assets = merge $assets (dict (path.Base .Name) .RelPermalink) -}}
+{{- end -}}
+{{- partial "island.html" (dict "page" .page "name" "cytoscape") -}}
+<div class="l5-cy{{ with .class }} {{ . }}{{ end }}" data-cytoscape="{{ $g | jsonify }}"{{ with $assets }} data-cytoscape-assets="{{ . | jsonify }}"{{ end }}
+  {{- with .height }} style="height: {{ . }}px"{{ end }} role="img" aria-label="{{ .label | default "Topology diagram" }}">
+  {{- with .fallback }}{{ . }}{{ end -}}
+</div>

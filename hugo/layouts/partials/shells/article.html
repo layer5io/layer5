@@ -26,7 +26,10 @@
   {{- end }}
   {{ with partial "shells/hook.html" (merge $hook (dict "name" "before-content")) }}{{ partial . $page }}{{ end }}
   <div class="l5-article__body{{ if .Params.toc }} l5-article__body--toc{{ end }}">
-    <div class="prose">{{ .Content }}</div>
+    {{- /* news and resources wrap the body in SRLWrapper on live: images open in the lightbox island */}}
+    {{- $lightbox := and (in (slice "news" "resources") .Section) (strings.Contains .Content "<img") }}
+    <div class="prose"{{ if $lightbox }} data-island="lightbox"{{ end }}>{{ .Content }}</div>
+    {{- if $lightbox }}{{ partial "island.html" (dict "page" . "name" "lightbox") }}{{ end }}
     {{ if .Params.toc }}<aside class="l5-article__toc">{{ partial "toc.html" . }}</aside>{{ end }}
   </div>
   {{ with partial "shells/hook.html" (merge $hook (dict "name" "after-content")) }}{{ partial . $page }}{{ end }}

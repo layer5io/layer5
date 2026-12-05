@@ -6,6 +6,7 @@
   {{ partial "sections/kanvas/design/KanvasDesignBanner.html" . }}
   {{ partial "sections/kanvas/design/KanvasHeroSection.html" . }}
   {{ partial "sections/kanvas/design/KanvasIntegrationsSection.html" . }}
+  {{ partial "island.html" (dict "page" . "name" "carousel") }}
   {{ partial "sections/kanvas/design/KanvasMobileSwiper.html" $d.swiper }}
   {{ partial "sections/kanvas/design/KanvasDesignFeatureCarousel.html" $d.carousel }}
   {{ partial "sections/cnm/review-slider.html" . }}

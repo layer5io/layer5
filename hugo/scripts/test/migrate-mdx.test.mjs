@@ -895,7 +895,7 @@ test('zero-width stripping targets U+200B only and preserves ZWJ emoji, U+200C, 
   assert.match(output, /text="Dev👨\u200D💻\u200C\uFEFFx"/);
 });
 
-test('migrate() without exclude leaves sistent Button and Card unconverted while converting blog', () => {
+test('migrate() without exclude turns sistent Button and Card into live demos while converting blog', () => {
   const tempSrc = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-noexcl-src-'));
   const tempDest = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-noexcl-dest-'));
   try {
@@ -916,12 +916,11 @@ test('migrate() without exclude leaves sistent Button and Card unconverted while
     assert.equal(report.excludedFiles, 0);
     assert.equal(report.components.Button, 1);
     assert.equal(report.components.Card, 1);
-    assert.equal(report.unknown.Button, 1);
-    assert.equal(report.unknown.Card, 1);
-    const sistentOut = fs.readFileSync(path.join(tempDest, 'sistent/components/button/index.md'), 'utf8');
+    assert.equal(report.unknown.Button, undefined);
+    assert.equal(report.sistent.demoModules, 1);
+    const sistentOut = fs.readFileSync(path.join(tempDest, 'projects/sistent/components/button/index.md'), 'utf8');
     assert.doesNotMatch(sistentOut, /\{\{<\s*(button|card)\b/);
-    assert.match(sistentOut, /<!-- TODO\(mdx\): unconverted component <Button> -->/);
-    assert.match(sistentOut, /<!-- TODO\(mdx\): unconverted component <Card> -->/);
+    assert.match(sistentOut, /\{\{< sistent-demo name="InlineOverview1" \/>\}\}\n\{\{< sistent-demo name="InlineOverview2" \/>\}\}/);
     const blogOut = fs.readFileSync(path.join(tempDest, 'blog/post/index.md'), 'utf8');
     assert.match(blogOut, /\{\{< button url="\/join" text="Join" >\}\}/);
     assert.match(blogOut, /\{\{< card title="C" text="T" link="\/x" >\}\}/);
@@ -1648,11 +1647,11 @@ test('branch bundle: index + code + guidance become _index.md + sibling pages; a
     'sistent/badge/index.mdx': doc('Badge'), // lone index stays a leaf bundle
   });
   const dest = outDir(); const r = migrate({ src, dest });
-  assert.ok(has(dest, 'sistent/button/_index.md'));
-  assert.ok(!has(dest, 'sistent/button/index.md'));
-  assert.ok(has(dest, 'sistent/button/code.md') && has(dest, 'sistent/button/guidance.md'));
+  assert.ok(has(dest, 'projects/sistent/button/_index.md'));
+  assert.ok(!has(dest, 'projects/sistent/button/index.md'));
+  assert.ok(has(dest, 'projects/sistent/button/code.md') && has(dest, 'projects/sistent/button/guidance.md'));
   assert.ok(has(dest, 'sistent/button/diagram.svg'));
-  assert.ok(has(dest, 'sistent/badge/index.md') && !has(dest, 'sistent/badge/_index.md'));
+  assert.ok(has(dest, 'projects/sistent/badge/index.md') && !has(dest, 'projects/sistent/badge/_index.md'));
   assert.deepEqual([r.byCollection.sistent.files, r.byCollection.sistent.pagesOut, r.byCollection.sistent.branchBundles], [4, 4, 1]);
 });
 
@@ -2061,7 +2060,7 @@ test('own-bundle root-relative img src rewrites to ./localName and respects sist
   assert.match(blogOut, /<img src="\.\/pic\.png" alt="ok" \/>/);
   assert.match(blogOut, /<img src="\/blog\/2024\/post\/missing\.png" alt="miss" \/>/);
   assert.match(blogOut, /<img src="\/blog\/2024\/post\/" alt="dir" \/>/);
-  const sistentOut = fs.readFileSync(path.join(dest, 'sistent/comp/index.md'), 'utf8');
+  const sistentOut = fs.readFileSync(path.join(dest, 'projects/sistent/comp/index.md'), 'utf8');
   assert.match(sistentOut, /<img src="\/sistent\/comp\/pic\.png" alt="sistent" \/>/);
 });
 
@@ -2088,7 +2087,7 @@ test('normalizes /static/ prefix on imported and literal links/assets and respec
   assert.match(progOut, /<a href="\/case-studies\/report\.pdf">Report<\/a>/);
   assert.match(progOut, /\{\{< button url="\/brand\/brand-guide\.pdf" text="Guide" >\}\}/);
   assert.match(progOut, /\[Brand\]\(\/brand\/bookmarks\.pdf\)/);
-  const sistentOut = fs.readFileSync(path.join(dest, 'sistent/comp/index.md'), 'utf8');
+  const sistentOut = fs.readFileSync(path.join(dest, 'projects/sistent/comp/index.md'), 'utf8');
   assert.match(sistentOut, /src="\/static\/images\/avatar\/2\.jpg"/);
 });
 
@@ -2278,4 +2277,123 @@ test('imported asset used as a Markdown link destination resolves to its URL', (
   const { output } = convertFile(src, { slug: 'prep', file: 'programs/prep/index.mdx', collection: 'programs', checkAsset: () => true });
   assert.match(output, /\[slides\]\(\/events\/2022\/prep\.pdf\)/);
   assert.match(output, /\[left alone\]\(\{notImported\}\)/);
+});
+
+/* ---------------------------------------------------------------- Sistent mode (P4-08, scripts/migrate-sistent.mjs) */
+import { transformSistentBody, createSistentCollector, scanStatement, rewriteImportSource } from '../migrate-sistent.mjs';
+
+test('sistent: exports move to the demo module, demo usages become placeholders, HTML wrappers stay', () => {
+  const body = [
+    'import { Box } from "@sistent/sistent";',
+    '',
+    'export const Demo = () => {',
+    '  const x = "{";',
+    '  return <Box>Don\'t {x}</Box>;',
+    '};',
+    '',
+    'Intro text.',
+    '',
+    '<div className="showcase">',
+    '  <div className="items">',
+    '    <Demo />',
+    '  </div>',
+    '</div>',
+    '',
+    '<Row className="image-container">',
+    '  <ThemeWrapper>',
+    '    <Box sx={{ p: 1 }}>Hi</Box>',
+    '  </ThemeWrapper>',
+    '</Row>',
+    '',
+  ].join('\n');
+  const r = transformSistentBody(body, 'overview');
+  assert.deepEqual(r.exports.map((e) => e.name), ['Demo']);
+  assert.match(r.exports[0].code, /return <Box>Don't \{x\}<\/Box>;\n\};$/);
+  assert.equal(r.inline.length, 1);
+  assert.match(r.inline[0].code, /^export const InlineOverview1 = \(\) => \(\n  <ThemeWrapper>/);
+  assert.match(r.body, /<div class="showcase">\n<div class="items">\n\{\{< sistent-demo name="Demo" \/>\}\}\n<\/div>\n<\/div>/);
+  assert.match(r.body, /<div class="row image-container">\n\{\{< sistent-demo name="InlineOverview1" \/>\}\}\n<\/div>/);
+  assert.doesNotMatch(r.body, /^(import|export) /m);
+  assert.deepEqual(r.imports, [{ source: '@sistent/sistent', named: [['Box', 'Box']] }]);
+});
+
+test('sistent: CodeBlock becomes a fenced block, collapsible behind a Show Code checkbox; code from data exports', () => {
+  const body = [
+    'export const codes = [`<A />`, `line1\\nline2`];',
+    '',
+    '<div className="showcase">',
+    '  <CodeBlock name="one" collapsible code={codes[1]} />',
+    '  <CodeBlock name="one" collapsible code={`import x from "y";',
+    'export default function Z() {}',
+    '`} />',
+    '</div>',
+    '',
+    '<CodeBlock code={`npm i x`} language="bash" />',
+  ].join('\n');
+  const r = transformSistentBody(body, 'code');
+  assert.deepEqual(r.exports.map((e) => e.name), ['codes']); // `export default function` inside the sample stays code
+  assert.match(r.body, /<input type="checkbox" id="toggle-one"><label for="toggle-one">Show Code<\/label>\n\n```jsx\nline1\nline2\n```\n\n<\/div>/);
+  assert.match(r.body, /id="toggle-one-2"/);
+  assert.match(r.body, /```jsx\nimport x from "y";\nexport default function Z\(\) \{\}\n```/);
+  assert.match(r.body, /\n```bash\nnpm i x\n```\n/);
+});
+
+test('sistent: inline code in JSX text renders as <code>, not as a tag', () => {
+  const r = transformSistentBody('<ul>\n  <li>Wrap each `<Avatar>` alone.</li>\n</ul>\n', 'guidance');
+  assert.match(r.body, /<li>Wrap each <code>&lt;Avatar&gt;<\/code> alone\.<\/li>/);
+});
+
+test('sistent: scanStatement ends exports without semicolons and keeps arrow bodies', () => {
+  const t = 'export const A = () =>\n  <b>x</b>\n\nexport const B = 1\nNext';
+  const a = scanStatement(t, 0);
+  assert.equal(t.slice(0, a).trim(), 'export const A = () =>\n  <b>x</b>');
+  const b = scanStatement(t, t.indexOf('export const B'));
+  assert.equal(t.slice(t.indexOf('export const B'), b), 'export const B = 1\n');
+});
+
+test('sistent: collector merges pages, renames conflicting exports, rewrites Gatsby imports', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-sistent-'));
+  try {
+    const comp = path.join(dir, 'src/sistent/components/widget');
+    fs.mkdirSync(comp, { recursive: true });
+    const pages = {
+      'index.mdx': 'import { FaUser } from "@react-icons/all-files/fa/FaUser";\nimport { useStyledDarkMode } from "../../../../theme/app/useStyledDarkMode";\n\nexport const Same = () => <FaUser />;\n\nexport const Diff = () => 1;\n\n<Diff />\n',
+      'code.mdx': 'import { Same } from "./index.mdx";\n\nexport const Same = () => <FaUser />;\n\nexport const Diff = () => 2;\n\n<Diff />\n\n<ThemeWrapper><Same /></ThemeWrapper>\n',
+    };
+    for (const [f, t] of Object.entries(pages)) fs.writeFileSync(path.join(comp, f), t);
+    const c = createSistentCollector({ sourceSha: 'abc' });
+    const o = c.page(path.join(comp, 'index.mdx'), pages['index.mdx']);
+    const k = c.page(path.join(comp, 'code.mdx'), pages['code.mdx']);
+    assert.deepEqual([o.pageType, k.pageType, o.tabs], ['overview', 'code', ['overview', 'code']]);
+    assert.match(k.body, /name="Diff_code"/);
+    const island = path.join(dir, 'island');
+    fs.mkdirSync(island);
+    fs.writeFileSync(path.join(island, 'docs.jsx'), 'a\n// demos:begin\nold\n// demos:end\nb\n');
+    const w = c.write(island);
+    assert.deepEqual(w.written, ['widget']);
+    const mod = fs.readFileSync(path.join(island, 'demos/widget.jsx'), 'utf8');
+    assert.match(mod, /import \{ FaUser \} from "\.\.\/shims\/react-icons\.jsx";/);
+    assert.match(mod, /import \{ useStyledDarkMode, ThemeWrapper \} from "\.\.\/runtime\.jsx";/);
+    assert.doesNotMatch(mod, /index\.mdx"/);
+    assert.equal((mod.match(/export const Same = /g) || []).length, 1);
+    assert.match(mod, /export const Diff_code = \(\) => 2;/);
+    assert.equal(fs.readFileSync(path.join(island, 'docs.jsx'), 'utf8'), 'a\n// demos:begin\nexport * as widget from "./demos/widget.jsx";\n// demos:end\nb\n');
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('sistent: Gatsby-only imports map to the island runtime and shims', () => {
+  assert.equal(rewriteImportSource('../../../../sections/Projects/Sistent/sistent.style').source, '../runtime.jsx');
+  assert.equal(rewriteImportSource('../../../../reusecore/Button').source, '../shims/reusecore-button.jsx');
+  assert.equal(rewriteImportSource('../../../../assets/images/sistent/placeholder/user.webp').source, '../shims/placeholder-user.js');
+  assert.ok(rewriteImportSource('./index.mdx').drop);
+  assert.equal(rewriteImportSource('@mui/icons-material/Info').source, '@mui/icons-material/Info');
+});
+
+test('YouTube iframes become the {{< video >}} facade shortcode; other iframes stay', () => {
+  const src = '---\ntitle: V\n---\n\n<iframe width="560" height="315" src="https://www.youtube.com/embed/dGMGUocTvOk?si=a" title="Talk" allowFullScreen="true"></iframe>\n\n<iframe src="https://docs.google.com/x" />\n';
+  const { output, stats } = convertFile(src, { slug: 'v' });
+  assert.match(output, /^\{\{< video id="dGMGUocTvOk" width="560" height="315" title="Talk" >\}\}$/m);
+  assert.match(output, /<iframe src="https:\/\/docs.google.com\/x"><\/iframe>/);
+  assert.equal(stats.counters.youtubeFacades, 1);
+  assert.equal(convertFile(output, { slug: 'v' }).output, output);
 });

@@ -1,0 +1,29 @@
+# Pagefind search index (P4 search). Pagefind reads this file from its working directory, so run it from hugo/:
+# `make index`, the "Search index (Pagefind)" step of hugo-migration.yml and build-hugo-preview.yml all do.
+#
+# What is indexed: only pages whose <main> carries data-pagefind-body (layouts/partials/search-attrs.html decides:
+# no tag/category pages, no 404, no migration POC pages, no utility pages). Alias redirect stubs (layouts/alias.html)
+# and redirect pages (_default/redirect.html) have no data-pagefind-body and are skipped.
+# Inside an indexed <main>, these blocks repeat content that belongs to other pages (related posts, the honeycomb of
+# every integration, CTAs, newsletter forms, breadcrumbs and tables of contents) and stay out of the index.
+exclude_selectors:
+  - "nav"
+  - "form"
+  - ".blog-related"
+  - ".blog-signoff"
+  - ".blog-post__meta"
+  - ".blog-post__footer"
+  - ".rn-related"
+  - ".rn-news-sidebar"
+  - ".rn-cta"
+  - ".rn-back"
+  - ".ev-cta"
+  - ".ev-learn-cta"
+  - ".ev-subscribe"
+  - ".ig-related"
+  - ".ig-how"
+  - ".ig-book"
+  - ".member-posts"
+  - ".member-single__cta"
+  - ".l5-learn-back"
+  - ".corner-popup"

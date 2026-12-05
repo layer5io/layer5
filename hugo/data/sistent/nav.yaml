@@ -1,0 +1,36 @@
+# Sistent docs sidebar and pager (port of src/components/SistentNavigation/{index,pagination}.js).
+# The Components group is not listed here: the shell builds it from the content tree
+# (pages with `sistent.group: components` and `sistent.tab: overview`, sorted by `sistent.name`).
+home: /projects/sistent/
+groups:
+  - key: getting-started
+    title: Getting Started
+    items:
+      - { name: About, url: /projects/sistent/getting-started/about/ }
+      - { name: Installation, url: /projects/sistent/getting-started/installation/ }
+      - { name: Usage, url: /projects/sistent/getting-started/usage/ }
+      - { name: Tokens, url: /projects/sistent/getting-started/tokens/ }
+  - key: identity
+    title: Identity
+    items:
+      - { name: Color, url: /projects/sistent/identity/color/ }
+      - { name: Spacing, url: /projects/sistent/identity/spacing/ }
+      - { name: Typography, url: /projects/sistent/identity/typography/ }
+  - key: components
+    title: Components
+# Previous / Next order before the component pages (STABLE_ROUTES in pagination.js). The component pages follow,
+# sorted by component slug, each as overview, guidance, code. Pages not in the list get no pager (as on live).
+pager:
+  - /projects/sistent/getting-started/about/
+  - /projects/sistent/getting-started/installation/
+  - /projects/sistent/getting-started/usage/
+  - /projects/sistent/getting-started/tokens/
+  - /projects/sistent/identity/color/
+  - /projects/sistent/identity/color/guidance/
+  - /projects/sistent/identity/color/code/
+  - /projects/sistent/identity/spacing/
+  - /projects/sistent/identity/spacing/guidance/
+  - /projects/sistent/identity/spacing/code/
+  - /projects/sistent/identity/typography/
+  - /projects/sistent/identity/typography/guidance/
+  - /projects/sistent/identity/typography/code/

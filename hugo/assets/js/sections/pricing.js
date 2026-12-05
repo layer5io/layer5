@@ -1,18 +1,10 @@
-// /pricing/: Monthly/Yearly toggle, collapsible feature descriptions and FAQ filters.
-// Currency, the add-ons calculator and the reviews slider are Phase 4 islands (data-island="pricing-*").
+// /pricing/: collapsible feature descriptions and FAQ filters. Currency, the Monthly/Yearly toggles and the add-ons
+// calculator are the island "pricing" (assets/js/islands/pricing.js); the reviews slider is its own island.
 (() => {
   const root = document.querySelector('.pricing-page');
   if (!root) return;
 
-  // Billing period: every toggle stays in sync; [data-monthly]/[data-yearly] hold both texts.
-  const setPeriod = (period) => {
-    root.dataset.period = period;
-    root.querySelectorAll('[data-set-period]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setPeriod === period)));
-    root.querySelectorAll('[data-monthly]').forEach((el) => { el.textContent = el.dataset[period]; });
-  };
   root.addEventListener('click', (e) => {
-    const periodBtn = e.target.closest('[data-set-period]');
-    if (periodBtn) { setPeriod(periodBtn.dataset.setPeriod); return; }
     const toggle = e.target.closest('.feature-details__toggle');
     if (toggle && !toggle.disabled) {
       const open = toggle.getAttribute('aria-expanded') !== 'true';

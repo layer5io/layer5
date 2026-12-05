@@ -1,7 +1,7 @@
 ---
 title: Layer5
 description: "Layer5 is the steward of the Meshery and creator of Kanvas, the collaborative canvas for cloud-native infrastructure. We bridge the gap between design and operation, allowing engineers to create, configure, and deploy orchestratable diagrams in real time. Whether managing Kubernetes or multi-cloud environments, Layer5 provides the tooling needed to oversee modern infrastructure with confidence."
-styles: [home-base]
+styles: [home-base, home-banners]
 scripts: [home-base]
 # Gatsby src/pages/index.js Head schemaMarkup (rendered by partials/seo.html).
 schema_markup:

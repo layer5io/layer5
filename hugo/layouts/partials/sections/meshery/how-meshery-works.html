@@ -11,6 +11,7 @@
     </div>
     <div class="mshr-hmw__content">
       <div class="mshr-hmw__diagram" data-island="how-meshery-works-diagram">
+        {{- partial "island.html" (dict "page" . "name" "how-meshery-works-diagram") }}
         {{ partial "image.html" (dict "src" "meshery/how-it-works/how-meshery-works-diagram.svg" "alt" "Meshery at the center of the cloud native integrations it manages: Kubernetes, Helm, Prometheus, KEDA, Argo CD, NGINX Service Mesh, Citrix, Linkerd and more" "class" "mshr-hmw__diagram-img") }}
       </div>
       <ul class="mshr-hmw__features">

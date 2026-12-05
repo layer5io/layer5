@@ -1,0 +1,6 @@
+# /cloud-native-management/meshery/meshery-docker-extension (Gatsby CommonForm form="docker-extension").
+type: docker-extension
+style: lead
+success: thanks
+extends: common
+order: [firstname, lastname, email, occupation, org, role, scope, company_website, form]

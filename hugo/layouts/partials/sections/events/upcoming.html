@@ -1,10 +1,10 @@
 {{- /*
   sections/events/upcoming.html — the "upcoming events" slider (src/components/UpcomingEventCard, Swiper).
-  Context: the events with `upcoming: true`, newest first. Renders every slide; the first is shown and the dots switch
-  slides (assets/js/sections/events.js). data-island="events-upcoming" marks it for the Phase 4 swipe/mousewheel port.
+  Context: the events with `upcoming: true`, newest first. Renders every slide; the first is shown. The carousel island
+  (swap mode, declared by events/list.html) runs the dots, swipe, the arrow keys and the mouse wheel (Swiper Mousewheel).
 */ -}}
 {{- with . }}
-<div class="upcoming" data-island="events-upcoming" role="region" aria-roledescription="carousel" aria-label="Upcoming events">
+<div class="upcoming" data-island="events-upcoming" role="region" aria-roledescription="carousel" aria-label="Upcoming events" data-carousel="swap" data-carousel-slides=".upcoming__slide" data-carousel-wheel>
   <div class="upcoming__slides">
     {{- range $i, $p := . }}
     <div class="upcoming__slide" id="upcoming-{{ $i }}" role="group" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ len $ }}"{{ if $i }} hidden{{ end }}>
@@ -23,7 +23,7 @@
   {{- if gt (len .) 1 }}
   <div class="upcoming__dots" role="group" aria-label="Choose slide">
     {{- range $i, $p := . }}
-    <button type="button" class="upcoming__dot{{ if not $i }} active{{ end }}" data-slide="{{ $i }}" aria-controls="upcoming-{{ $i }}" aria-label="Go to slide {{ add $i 1 }}"{{ if not $i }} aria-current="true"{{ end }}></button>
+    <button type="button" class="upcoming__dot{{ if not $i }} active{{ end }}" data-carousel-dot aria-controls="upcoming-{{ $i }}" aria-label="Go to slide {{ add $i 1 }}"{{ if not $i }} aria-current="true"{{ end }}></button>
     {{- end }}
   </div>
   {{- end }}

@@ -1,0 +1,2 @@
+/* Island inline-quote: the border flip is decorative; off under reduced motion. */
+@media (prefers-reduced-motion: reduce) { .sq-quote__box { transition: none; } }

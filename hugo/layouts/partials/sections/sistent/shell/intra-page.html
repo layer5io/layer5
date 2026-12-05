@@ -1,0 +1,16 @@
+{{- /* "On this page" (port of SistentNavigation/intra-page.js): one link per top-level <a id="…"> in the content, labeled
+     with the id as on live, or front matter `toc: [{link, text}]` when set (an empty list renders nothing). Shown from 1280px, below the content (live layout). */ -}}
+{{- $items := slice -}}
+{{- if isset .Params "toc" }}{{ $items = .Params.toc | default slice }}
+{{- else }}
+  {{- /* Live (intra-page.js) lists the <a id> anchors that are direct children of the content. In Markdown they render as a
+       line of their own or wrapped in a paragraph, so both count. */ -}}
+  {{- range findRESubmatch `(?m)^(?:<p>)?<a id="([^"]+)"` .Content }}{{ $items = $items | append (dict "link" (printf "#%s" (index . 1)) "text" (index . 1)) }}{{ end }}
+{{- end -}}
+<aside class="sistent-intra" aria-label="On this page">
+  {{- with $items }}
+  <ul>
+    {{- range . }}<li><a href="{{ .link }}">{{ .text }}</a></li>{{ end }}
+  </ul>
+  {{- end }}
+</aside>

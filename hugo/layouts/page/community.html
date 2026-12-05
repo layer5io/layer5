@@ -1,5 +1,5 @@
 {{- /* /community/ — port of src/sections/Community/index.js (+ community.style.js). Content: data/community/landing.yaml.
-     Styles: assets/css/sections/community.css. The member photo slider is a Phase 4 island (data-island="community-slider");
+     Styles: assets/css/sections/community.css. The member photo slider is the carousel island (autoplay 2 s, infinite);
      without JS the first slide shows. Section headings are h2 (the live page repeats h1), sized like live. */ -}}
 {{ define "main" }}
 {{- $d := hugo.Data.community.landing -}}
@@ -38,10 +38,11 @@
           {{- range $d.members.paragraphs }}<p>{{ . }}</p>{{ end }}
           {{ partial "button.html" (dict "url" $d.members.button.url "text" $d.members.button.text "style" "primary") }}
         </div>
-        <div class="col cm-half cm-landing__slider" data-island="community-slider">
-          <div class="cm-slider" role="group" aria-roledescription="carousel" aria-label="Community pictures">
+        {{- partial "island.html" (dict "page" $p "name" "carousel") }}
+        <div class="col cm-half cm-landing__slider" data-island="community-slider" data-carousel="scroll" data-carousel-loop data-carousel-autoplay="2000" data-carousel-arrows data-carousel-arrows-slick data-carousel-label="Community pictures">
+          <div class="cm-slider" data-carousel-track>
             {{- range $i, $s := $d.members.slides }}
-            <div class="cm-slider__slide"{{ if $i }} hidden{{ end }}>{{ partial "image.html" (dict "src" $s.src "alt" $s.alt "sizes" "(min-width: 992px) 560px, 100vw") }}</div>
+            <div class="cm-slider__slide">{{ partial "image.html" (dict "src" $s.src "alt" $s.alt "sizes" "(min-width: 992px) 560px, 100vw") }}</div>
             {{- end }}
           </div>
         </div>

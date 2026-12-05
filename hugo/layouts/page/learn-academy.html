@@ -3,6 +3,7 @@
 {{- $d := hugo.Data.learn.academy -}}
 <div class="academy-page">
   {{ partial "sections/learn/academy/hero-section.html" $d.hero }}
+  {{ partial "island.html" (dict "page" . "name" "carousel") }}
   {{ partial "sections/learn/academy/features-mobile-swiper.html" $d.features }}
   {{ partial "sections/learn/academy/features-carousel.html" $d.features }}
   {{ partial "sections/learn/academy/learner-section.html" $d.learners }}

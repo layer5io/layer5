@@ -1,0 +1,7 @@
+{{- /* {{< countdown date="2027-05-01T09:00:00Z" [text="…"] >}} — react-countdown: a live DD:HH:MM:SS countdown to `date`
+     (island assets/js/islands/countdown.js). The server renders `text` (default: the target date) as the no-JS view. */ -}}
+{{- $date := .Get "date" | default "" -}}
+{{- if not $date }}{{ errorf "countdown shortcode: date is required (%s)" .Position }}{{ end -}}
+{{- $t := time $date -}}
+<time class="l5-countdown" data-island="countdown" datetime="{{ $t.UTC.Format "2006-01-02T15:04:05Z" }}">{{ .Get "text" | default ($t.Format "January 2, 2006 15:04 MST") }}</time>
+{{- partial "island.html" (dict "page" .Page "name" "countdown") -}}

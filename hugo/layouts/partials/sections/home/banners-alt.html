@@ -1,0 +1,45 @@
+{{- /* sections/home/banners-alt.html — the other three home heroes of Gatsby's RotationalBanner
+       (src/sections/Home/Banner → Banner-1, Banner-2, Banner-3; live classes banner2–banner4). banner.html shows one
+       hero per visit: an inline script picks it from sessionStorage before the heroes render (no flash) and advances
+       it for the next page view, like Gatsby's html.js + Banner/index.js. Without JS the Kanvas hero (banner.html) shows.
+       Styles: assets/css/sections/home-banners.css (front matter styles: in content/_index.md). Context: the page. */ -}}
+{{- $join := printf `<a class="g-btn g-btn--primary home-rb__btn home-rb__btn--one" href="%s">%sJoin in</a>` ("community" | relURL) (partial "sections/home/icon.html" "map-marked") -}}
+{{- $meshery := printf `<a class="g-btn g-btn--primary home-rb__btn home-rb__btn--two" href="%s">%sSee Meshery</a>` ("cloud-native-management/meshery" | relURL) (partial "sections/home/icon.html" "download-cloud") -}}
+{{- $projects := printf `<a class="g-btn g-btn--primary home-rb__btn home-rb__btn--two" href="%s">%sSee our Projects</a>` ("projects" | relURL) (partial "sections/home/icon.html" "download-cloud") -}}
+<section class="home-rb home-rb--2">
+  <div class="g-container">
+    {{- with resources.Get "images/home/banner/banner1-background.svg" }}
+    <img class="home-rb__bg-svg" src="{{ .RelPermalink }}" alt="" aria-hidden="true" width="359" height="988" loading="lazy">
+    {{- end }}
+    <div class="g-row">
+      <div class="g-col g-col--sm-8 g-col--lg-8 home-rb__title-wrapper">
+        <div class="g-title g-title--left home-rb__title">
+          <h1>Cloud Native Management</h1>
+          <h2>of <span>developer</span>-defined infrastructure</h2>
+        </div>
+        <p>an open source-first community of cloud native engineers</p>
+        <span class="home-rb__buttons">{{ partial "sections/home/vintage.html" (dict "content" (print $join $meshery | safeHTML)) }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+{{- range $i, $b := slice
+  (dict "n" 3 "eyebrow" "Cloud Native Management" "lead" "open source-first company and community of cloud native engineers" "two" $meshery
+    "bg" (printf "url(%s), url(%s)" (resources.Get "images/home/banner/banner2-five.svg").RelPermalink (resources.Get "images/home/banner/banner2-ellipse.svg").RelPermalink))
+  (dict "n" 4 "eyebrow" "Industry-leading Cloud Native Management" "lead" "an open source-first community of cloud native engineers" "two" $projects
+    "bg" (printf "url(%s)" (resources.Get "images/home/banner/banner3-cubes.svg").RelPermalink)) }}
+<section class="home-rb home-rb--{{ $b.n }}" style="background-image: {{ $b.bg | safeCSS }}">
+  <div class="g-container">
+    <div class="g-row">
+      <div class="g-col g-col--sm-8 g-col--lg-8 home-rb__title-wrapper">
+        <div class="g-title g-title--left home-rb__title">
+          <h4>{{ $b.eyebrow }}</h4>
+          <h1>expect <span>more</span> from your infrastructure</h1>
+        </div>
+        <p>{{ $b.lead }}</p>
+        {{ partial "sections/home/vintage.html" (dict "content" (print $join $b.two | safeHTML)) }}
+      </div>
+    </div>
+  </div>
+</section>
+{{- end }}

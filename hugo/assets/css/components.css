@@ -91,15 +91,8 @@
 .chroma .hl { display: block; background: color-mix(in srgb, var(--syntax-text) 10%, transparent); }
 .chroma :is(.ln, .lnt) { margin-right: .4em; padding: 0 .4em; color: var(--syntax-comment); user-select: none; }
 
-/* ---------- sistent-demo: placeholder the Sistent island mounts into (shortcodes/sistent-demo.html, P1-11) */
-.sistent-demo { display: flex; justify-content: center; margin: 1rem 0; padding: 1.5rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius); }
-
 /* ---------- inline react-icons (partials/shortcode-icon.html) and the "back" link of executive bio pages */
 .l5-icon { display: inline-block; flex-shrink: 0; vertical-align: middle; }
 .l5-back-link { display: inline-flex; align-items: center; gap: .5rem; color: var(--color-text); font-family: var(--font-heading); font-weight: 600; text-decoration: none; }
 .l5-back-link .l5-icon { width: 1.75rem; height: 1.75rem; color: var(--color-brand-strong); }
 .l5-back-link:hover { color: var(--color-link); }
-
-
-/* ---------- meshery-embed: static fallback until the P4-07 island renders the design */
-.l5-meshery-embed { display: flex; align-items: center; justify-content: center; min-height: 8rem; margin: 15px 0; padding: 1.5rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius); text-align: center; }

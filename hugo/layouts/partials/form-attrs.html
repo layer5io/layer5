@@ -1,0 +1,32 @@
+{{- /* Attributes that hand a <form> to the form island (assets/js/islands/form.js), from data/forms/<form>.yaml and
+       hugo.yaml params.forms. Use: <form class="…" {{ partial "form-attrs.html" (dict "form" "newsletter") | safeHTMLAttr }}>
+       Optional keys: "message" (success text instead of the API's), "done" (id of the thank-you block), "final" (id of
+       the last step's block, /newcomers). The endpoint is params.forms.base + params.forms.paths.<type>; an empty base
+       renders no endpoint (demo mode). main.js loads the island from data-form-src on first focus or submit. */ -}}
+{{- $name := .form -}}
+{{- $spec := index hugo.Data.forms $name -}}
+{{- if not $spec }}{{ errorf "form-attrs.html: no data/forms/%s.yaml" $name }}{{ end -}}
+{{- $cfg := site.Params.forms -}}
+{{- $path := index $cfg.paths $spec.type -}}
+{{- if not $path }}{{ errorf "form-attrs.html: data/forms/%s.yaml type %q has no hugo.yaml params.forms.paths entry" $name $spec.type }}{{ end -}}
+{{- $endpoint := "" -}}
+{{- with $cfg.base }}{{ $endpoint = printf "%s%s" (strings.TrimSuffix "/" .) $path }}{{ end -}}
+{{- $js := partialCached "form-src.html" "form" -}}
+{{- $attrs := dict
+  "data-form" $name
+  "data-form-type" $spec.type
+  "data-form-endpoint" $endpoint
+  "data-form-src" $js.RelPermalink
+  "data-form-sri" $js.Data.Integrity
+  "data-form-success" ($spec.success | default "replace")
+  "data-form-order" (delimit ($spec.order | default slice) " ")
+  "data-form-shape" ($spec.shape | default "")
+  "data-form-errors" ($spec.errors | default "")
+  "data-form-pending" ($spec.pending | default "")
+  "data-form-message" (.message | default "")
+  "data-form-done" (.done | default "")
+  "data-form-final" (.final | default "")
+-}}
+{{- $out := slice "method=\"post\"" "novalidate" -}}
+{{- range $k, $v := $attrs }}{{ if or $v (in (slice "data-form-endpoint") $k) }}{{ $out = $out | append (printf "%s=\"%s\"" $k (htmlEscape $v)) }}{{ end }}{{ end -}}
+{{- return delimit $out " " -}}

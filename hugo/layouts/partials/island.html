@@ -1,0 +1,13 @@
+{{- /*
+  {{ partial "island.html" (dict "page" .Page "name" "carousel") }}: JS islands pipeline (P4-00).
+  Declares that the page needs assets/js/islands/<name>.js (or .jsx). partials/islands.html, rendered once at the end of
+  baseof, bundles each declared island with js.Build and loads it with <script type="module">, so a page ships an
+  island's JS only when something on it calls this. Call it from the shortcode or partial that writes the island's
+  markup (next to its data-island="<name>" hook). Not from a partialCached partial: a cached call skips the Store write.
+  Front matter `islands: [name, …]` declares islands for a whole page.
+*/ -}}
+{{- $name := .name -}}
+{{- if not (or (resources.Get (printf "js/islands/%s.js" $name)) (resources.Get (printf "js/islands/%s.jsx" $name))) -}}
+  {{- errorf "island.html: no assets/js/islands/%s.js (page %s)" $name .page.RelPermalink -}}
+{{- end -}}
+{{- .page.Store.SetInMap "islands" $name true -}}

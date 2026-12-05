@@ -1,0 +1,47 @@
+{{- /*
+  Left table of contents (port of src/components/SistentNavigation/index.js). Groups are <details>, open when the
+  page is in that group (as live). Under 751px the list collapses behind the chevron button; the sistent/toc island
+  wires the button (without JS the list stays visible) and keeps the list's scroll position like live.
+*/ -}}
+{{- $nav := site.Data.sistent.nav -}}
+{{- $s := .Params.sistent | default dict -}}
+{{- $path := .RelPermalink -}}
+{{- $components := where (where site.Pages "Params.sistent.group" "components") "Params.sistent.tab" "overview" -}}
+{{- $components = sort $components "Params.sistent.name" -}}
+<nav class="sistent-toc" aria-label="Sistent" data-island="sistent-toc" data-pagefind-ignore>
+  <div class="sistent-toc__head">
+    <a href="{{ $nav.home | relURL }}">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      <h4>Table of Contents</h4>
+    </a>
+    <button type="button" class="sistent-toc__toggle" aria-expanded="false" aria-controls="sistent-toc-list" aria-label="Show table of contents">
+      <svg class="sistent-chev" aria-hidden="true" viewBox="0 0 512 512"><path d="M294.1 256L167 129c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.3 34 0L345 239c9.1 9.1 9.3 23.7.7 33.1L201.1 417c-4.7 4.7-10.9 7-17 7s-12.3-2.3-17-7c-9.4-9.4-9.4-24.6 0-33.9l127-127.1z"/></svg>
+    </button>
+  </div>
+  <div class="sistent-toc__list" id="sistent-toc-list">
+    <ul class="sistent-toc__groups">
+      {{- range $nav.groups }}
+      {{- $open := or (eq $s.group .key) (strings.Contains $path (printf "/%s" .key)) }}
+      <li>
+        <details class="sistent-toc__group"{{ if $open }} open{{ end }}>
+          <summary>{{ .title }}<svg class="sistent-chev" aria-hidden="true" viewBox="0 0 512 512"><path d="M294.1 256L167 129c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.3 34 0L345 239c9.1 9.1 9.3 23.7.7 33.1L201.1 417c-4.7 4.7-10.9 7-17 7s-12.3-2.3-17-7c-9.4-9.4-9.4-24.6 0-33.9l127-127.1z"/></svg></summary>
+          <ul>
+            {{- if eq .key "components" }}
+            {{- range $components }}
+            {{- $active := eq .Params.sistent.component $s.component }}
+            <li><a href="{{ .RelPermalink }}"{{ if $active }} class="active"{{ if eq .RelPermalink $path }} aria-current="page"{{ end }}{{ end }}>{{ .Params.sistent.name }}</a></li>
+            {{- end }}
+            {{- else }}
+            {{- range .items }}
+            {{- $url := .url | relURL }}
+            <li><a href="{{ $url }}"{{ if hasPrefix $path $url }} class="active"{{ if eq $url $path }} aria-current="page"{{ end }}{{ end }}>{{ .name }}</a></li>
+            {{- end }}
+            {{- end }}
+          </ul>
+        </details>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</nav>
+{{- partial "island.html" (dict "page" . "name" "sistent/toc") -}}

@@ -29,7 +29,7 @@ This repository is a proof of concept (POC) for migrating [layer5.io](https://la
 
 ### Prerequisites
 - **Hugo Extended**: Minimum `0.157.0` (required for `reflect.IsImageResourceProcessable`, `hugo.Data`, and `hugo.Sites`); CI pins `0.162.1` (`.github/workflows/hugo-migration.yml`, `.github/workflows/build-hugo-preview.yml`).
-- **Node.js**: Version 18 or newer, for the tooling in `scripts/`, Pagefind, and `npm ci` of the npm packages that the Sistent island bundles (`make serve` and `make build` run it when `package-lock.json` changes). Without them a production build stops at the Sistent spike pages; other builds warn and render static fallbacks.
+- **Node.js**: Version 18 or newer, for the tooling in `scripts/`, Pagefind, and `npm ci` of the npm packages that the JS islands bundle (FullCalendar, Cytoscape, Sistent, …). Run `npm ci` in `hugo/` before `hugo`; `make serve` and `make build` run it when `package-lock.json` changes, and CI runs it before every build. Without it, `js.Build` cannot resolve the islands' imports and the build fails.
 - **Make**: Standard command runner.
 *(Verified on Windows x64; native macOS and Linux environments are untested on this dev machine).*
 
@@ -38,7 +38,7 @@ make serve         # Start local dev server with live reload at http://localhost
 make test          # Run all migration tooling unit tests (verified on Windows)
 make build         # Compile minified production site to ./public (verified on Windows)
 make bench         # Run 1,210-page synthetic build benchmark (verified on Windows; approx Go memory)
-make index         # Build Pagefind search index (untested; requires network for npx on first run)
+make index         # build + Pagefind search index (config: pagefind.yml; pagefind from node_modules)
 make verify-urls   # Build, then report live URLs Hugo would 404, per collection (see "Keeping every URL working")
 make links         # Internal link check of ./public; links to live pages not built yet are reported as "pending"
 make migrate-dry   # Dry-run MDX converter against layer5 collections (reads ../src/collections)
@@ -74,7 +74,7 @@ make migrate-dry   # Dry-run MDX converter against layer5 collections (reads ../
 | `layouts/` | Hugo templates for home, sections, handbook, members, and partials. |
 | `layouts/shortcodes/` | Hugo shortcodes replacing React components (`button`, `terminal`, `accordion`, etc.). |
 | `assets/css/` | `main.css` (tokens mapped to Sistent, base, header, footer, buttons), `quotes-callouts.css`, `collections.css`, `components.css` (code blocks, CTA, theme-aware images, Sistent placeholder) and `layouts.css` (page shells, collection card, pager), all linked from `layouts/partials/head.html`. Per-area styles live in `assets/css/sections/<name>.css` and load only on pages whose section, type or layout is `<name>`, or that list it in front matter `styles:` (scripts: `assets/js/sections/`, `scripts:`). |
-| `assets/js/` | `main.js` (theme, header, search, newsletter), `cookie-consent.mjs` (consent-gated analytics), `account.js` (signed-in header menu), `content.js` (code-block copy). Loaded by `layouts/partials/scripts.html`. `islands/sistent/` is the page-scoped React island (see `docs/decisions/sistent.md`). |
+| `assets/js/` | `site.js`, the one bundle every page loads (≤ 5 KB gzip): it imports `main.js` (theme, header, search), `cookie-consent.mjs` (consent-gated analytics), `account.js` (signed-in header menu) and `content.js` (code-block copy). `sections/<name>.js` are small per-area scripts (see `assets/css/` above). `islands/<name>.js` are page-scoped JS islands, see [JS islands](#js-islands). |
 | `data/nav.yaml`, `data/footer.yaml` | Header and footer links, CTA buttons, signed-in menu and social links. |
 | `layouts/_default/{article,card-grid,sidebar-doc}.html` | Page shells (`layout:` in front matter); section hooks in `layouts/partials/hooks/<section>/`. Demo: `/migration/shells/`. |
 | `static/js/` | Optional libraries (`topology.js`, `calendar.js`) loaded only on pages requiring them. |
@@ -89,6 +89,25 @@ make migrate-dry   # Dry-run MDX converter against layer5 collections (reads ../
 - **No third-party requests before consent**: self-hosted fonts (`../static/fonts`, mounted in `hugo.yaml`), inline SVGs, and Google Tag Manager only after the visitor accepts cookies, in production, when `HUGO_PARAMS_ANALYTICS_GTMID` is set.
 - **Token-based theme**: CSS variables provide dark/light modes and map cleanly to Sistent design tokens.
 - **Accessibility floor**: Visible focus states, keyboard navigation, skip links, and `prefers-reduced-motion` support.
+
+## JS islands
+
+Interactive features (carousels, calendar, graphs, forms, search, live data, Sistent demos) are islands: one entry per
+feature, `assets/js/islands/<name>.js` (or `.jsx`), loaded only on pages that need it.
+
+1. Write the markup as plain HTML that works, or shows a clear fallback, without JavaScript, with a `data-island="<name>"` hook.
+2. In the shortcode or partial that writes it, declare the island: `{{ partial "island.html" (dict "page" .Page "name" "<name>") }}`.
+   A whole page can declare islands in front matter instead: `islands: [<name>]`.
+3. `layouts/partials/islands.html` (rendered once from `scripts.html` at the end of `baseof`) bundles each declared island
+   with `js.Build` (esbuild: ESM, es2019, minified), fingerprints it and loads it with `<script type="module">` and SRI.
+
+npm imports resolve from `hugo/node_modules` (pin versions in `hugo/package.json`, run `npm ci` first). Shared helpers
+(`whenVisible`, `reducedMotion`, theme tracking) live in `assets/js/islands/lib/` and are bundled into each island that
+imports them. Every island gets the same build options, so per-page settings go in `data-*` attributes. Don't declare
+an island from a `partialCached` partial: the cached call skips the declaration.
+
+`scripts/js-budget.mjs` reports the gzip JS of the pages in `scripts/js-budget.urls` in the CI summary, and fails when the
+JS every page loads (`assets/js/site.js`, no islands) is over 5 KB gzip.
 
 ## Keeping every URL working
 

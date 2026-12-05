@@ -1,11 +1,11 @@
 {{- /* "Unlock Your Cloud Native Journey" pop-out card stack, >= 768px (Gatsby: Features-Section/AcademyFeaturesCarousel.js
-       + components/PopOutCardCarousel). Static first state: card 0 is open. assets/js/sections/products-academy.js
-       rotates data-i on click like the React state; Phase 4 island: data-island="academy-features". */ -}}
+       + components/PopOutCardCarousel). Static first state: card 0 is open. The carousel island (stack mode, declared
+       by page/products-academy.html) rotates data-i on click like the React state. */ -}}
 <div class="academy__features" data-island="academy-features">
   <div class="academy__features-head">
     <h2 class="academy__h1">{{ .title }}</h2>
   </div>
-  <div class="academy__features-stack">
+  <div class="academy__features-stack" data-carousel="stack" data-carousel-stack="@data-i" data-carousel-active-class="is-active" data-carousel-click data-carousel-loop data-carousel-label="{{ .title }}">
     {{- range $i, $c := .items }}
     <div class="academy__pop{{ if eq $i 0 }} is-active{{ end }}" data-i="{{ $i }}">
       <div class="academy__pop-text">

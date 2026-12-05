@@ -1,31 +1,7 @@
 {{- /*
-  sections/events/register-form.html — the event registration form (src/components/CommonForm/events.js, form "event").
-  Static port on the shared marketing-form handler (assets/js/main.js [data-marketing-form="common"]): posts JSON to
-  <params.forms.marketing>/api/marketing/forms/event (demo mode when that is empty), then shows the thank-you box.
-  Context: the event page.
+  sections/events/register-form.html — the event registration form (src/components/CommonForm/events.js, form "event",
+  which posts to the community-call API). Fields: data/forms/event.yaml; posted by the form island, then the
+  thank-you box shows. Context: the event page.
 */ -}}
-{{- $base := strings.TrimSuffix "/" (site.Params.forms.marketing | default "") -}}
-{{- $id := "event-form" -}}
-<section class="lead-form event-form">
-  <form data-marketing-form="common" data-endpoint="{{ with $base }}{{ . }}/api/marketing/forms/event{{ end }}" data-no-anon novalidate>
-    <h3 class="event-form__title">Register Today!</h3>
-    <label for="{{ $id }}-first">First Name <span class="req" aria-hidden="true">*</span></label>
-    <input id="{{ $id }}-first" name="firstName" maxlength="32" pattern="[A-Za-z]{1,32}" required autocomplete="given-name">
-    <label for="{{ $id }}-last">Last Name <span class="req" aria-hidden="true">*</span></label>
-    <input id="{{ $id }}-last" name="lastName" maxlength="32" pattern="[A-Za-z]{1,32}" required autocomplete="family-name">
-    <label for="{{ $id }}-email">Email Address <span class="req" aria-hidden="true">*</span></label>
-    <input id="{{ $id }}-email" name="email" type="email" required autocomplete="email">
-    <label for="{{ $id }}-occupation">Occupation / Title <span class="req" aria-hidden="true">*</span></label>
-    <input id="{{ $id }}-occupation" name="occupation" required autocomplete="organization-title">
-    <label for="{{ $id }}-org">Organization / Company / School <span class="req" aria-hidden="true">*</span></label>
-    <input id="{{ $id }}-org" name="organization" autocomplete="organization">
-    {{- partial "marketing-honeypot.html" $id }}
-    <p class="form-status" role="status" aria-live="polite"></p>
-    <button class="btn btn-secondary" type="submit">Submit</button>
-  </form>
-  <div class="lead-form__done" tabindex="-1" hidden>
-    <h2>Thank you for registering to {{ .Title }}!</h2>
-    <p>You are now signed up for the {{ .Title }} workshop by Layer5. Please patiently await your acceptance. We'll send out additional information about the event soon.</p>
-    {{ partial "marketing-thanks.html" }}
-  </div>
-</section>
+{{- $done := printf "<h2>Thank you for registering to %s!</h2>\n<p>You are now signed up for the %s workshop by Layer5. Please patiently await your acceptance. We'll send out additional information about the event soon.</p>\n%s" (htmlEscape .Title) (htmlEscape .Title) (partial "marketing-thanks.html" .) -}}
+{{- partial "form.html" (dict "page" . "form" "event" "prefix" "event-form" "class" "event-form" "title" "Register Today!" "title_tag" "h3" "title_class" "event-form__title" "button_class" "btn btn-secondary" "done" $done) -}}

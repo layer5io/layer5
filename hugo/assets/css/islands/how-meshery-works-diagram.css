@@ -1,0 +1,3 @@
+/* Island how-meshery-works-diagram: integrations fade in as their feature is reached (diagram.style.js .render / .show). */
+.mshr-hmw__svg [data-hmw-step] { visibility: visible; opacity: 1; transition: all 0.7s ease-in; }
+.mshr-hmw__svg [data-hmw-step].hmw-hidden { visibility: hidden; opacity: 0; transition: all 0.7s ease-out; }

@@ -76,7 +76,8 @@ main:has(> .cm-page) { padding-block: 0; }
 .cm-landing__members-text h2 { margin: 1rem 0 !important; }
 .cm-landing__members-text .btn { margin-top: 1.5rem; }
 .cm-landing__slider { padding: 0 3rem !important; }
-.cm-slider { margin-top: 1rem; display: flex; justify-content: center; align-items: center; }
+.cm-slider { margin-top: 1rem; display: flex; align-items: center; } /* carousel island track: one picture per view */
+.cm-slider__slide { flex: 0 0 100%; min-width: 0; }
 .cm-slider__slide img { display: block; margin: auto; max-width: 100%; height: auto; }
 @media (max-width: 991px) {
   .cm-landing__members { background: linear-gradient(to bottom, var(--cm-green) 42rem, #000 42rem); }
@@ -381,8 +382,6 @@ html[data-theme="dark"] .cm-subscribe { background-color: #1d1d1d; }
 .cm-cal__header h1 { padding-top: 1.5rem; font-size: 3.125rem; font-weight: 700; }
 .cm-cal__subtitle { margin: 0 !important; font-size: 1.75rem; font-weight: 500; line-height: normal; color: var(--color-heading); }
 .cm-cal__wrapper { margin-bottom: 5rem; }
-.cm-cal__toolbar { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
-.cm-cal__add { min-width: 10.625rem; padding: 1rem; }
 .cm-cal__grid { overflow-x: auto; min-height: 20rem; }
 .cm-cal__archived { margin-top: 2rem; opacity: .6; }
 .cm-cal__archived h2 { margin-bottom: .5rem; }
@@ -447,3 +446,7 @@ html[data-theme="dark"] .cm-webform__form .required-sign { color: #ff6b6b; }
 .cm-callcard__input { padding: 1rem !important; background: #f5f7fa !important; border: 1px solid #fff !important; border-radius: 7px !important; color: #000 !important; }
 .cm-subscribe__fields input[type="email"] { width: auto !important; padding: .9375rem !important; border: 1px solid #000 !important; border-radius: 5px !important; }
 html[data-theme="dark"] .cm-subscribe__fields input[type="email"] { border-color: #fff !important; }
+/* Calendar page: Gatsby's CalendarStyleWrapper gives .newcomers-section no margin or padding (community.style.js does,
+   on /community/); a <br> sits above it. */
+.cm-cal .cm-newcomers { margin: 0 0 1.75rem; padding: 0; }
+.cm-cal .cm-cal__archived + .container, .cm-cal .cm-meet + .container { padding-top: 2.75rem; }

@@ -1,36 +1,4 @@
-{{- /* Lead form (Gatsby: components/CommonForm, form "docker-extension"). Same markup and field names as the
-       common-form shortcode (layouts/shortcodes/common-form.html), so assets/js/main.js ([data-marketing-form]) posts it
-       to /api/marketing/forms/<form> on site.Params.forms.marketing and then reveals .lead-form__done.
-       Context: data/products/docker-extension-meshery.yaml form. */ -}}
-{{- $base := strings.TrimSuffix "/" (site.Params.forms.marketing | default "") -}}
-{{- $id := "docker-ext-form" -}}
-<section class="lead-form docker-ext__form">
-  <form data-marketing-form="common" data-endpoint="{{ with $base }}{{ . }}/api/marketing/forms/{{ $.form }}{{ end }}" data-no-anon novalidate>
-    <h2>{{ .title }}</h2>
-    <label for="{{ $id }}-first">First Name <span class="req" aria-hidden="true">*</span></label>
-    <input id="{{ $id }}-first" name="firstName" maxlength="32" required autocomplete="given-name">
-    <label for="{{ $id }}-last">Last Name <span class="req" aria-hidden="true">*</span></label>
-    <input id="{{ $id }}-last" name="lastName" maxlength="32" required autocomplete="family-name">
-    <label for="{{ $id }}-email">Email Address <span class="req" aria-hidden="true">*</span></label>
-    <input id="{{ $id }}-email" name="email" type="email" required autocomplete="email">
-    <label for="{{ $id }}-occupation">Occupation / Title <span class="req" aria-hidden="true">*</span></label>
-    <input id="{{ $id }}-occupation" name="occupation" required autocomplete="organization-title">
-    <label for="{{ $id }}-org">Organization / Company / School <span class="req" aria-hidden="true">*</span></label>
-    <input id="{{ $id }}-org" name="organization" required autocomplete="organization">
-    <label for="{{ $id }}-role">What role best identifies you? <span class="req" aria-hidden="true">*</span></label>
-    <select id="{{ $id }}-role" name="role" required>
-      <option value="" disabled selected hidden>Select your role</option>
-      {{- range slice "Architect" "Backend Engineer" "Business Operations" "Data Analyst" "Designer" "Developer" "DevOps Engineer" "Executive" "Frontend Engineer" "Fullstack Engineer" "IT Operations" "Manager" "Marketing" "Media/Analyst" "Platform Engineer" "Professor/Academic" "Product Manager" "Sales" "Sales Engineer" "Site Reliability Engineer" "Student" "Other" }}
-      <option value="{{ . }}">{{ if eq . "DevOps Engineer" }}DevOps Engineer / SysAdmin{{ else }}{{ . }}{{ end }}</option>
-      {{- end }}
-    </select>
-    {{- partial "marketing-honeypot.html" $id }}
-    <p class="form-status" role="status" aria-live="polite"></p>
-    <button class="btn btn-primary" type="submit">Submit</button>
-  </form>
-  <div class="lead-form__done" tabindex="-1" hidden>
-    <h2>{{ .submit_title }}</h2>
-    <p>{{ .submit_body }}</p>
-    {{ partial "marketing-thanks.html" }}
-  </div>
-</section>
+{{- /* Lead form (Gatsby: components/CommonForm, form "docker-extension"), the same form as the common-form shortcode.
+       Fields: data/forms/docker-extension.yaml; posted by the form island. Context: data/products/docker-extension-meshery.yaml form. */ -}}
+{{- $done := printf "<h2>%s</h2>\n<p>%s</p>\n%s" (htmlEscape .submit_title) (htmlEscape .submit_body) (partial "marketing-thanks.html" .) -}}
+{{- partial "form.html" (dict "page" site.Home "form" .form "prefix" "docker-ext-form" "class" "docker-ext__form" "title" .title "done" $done) -}}

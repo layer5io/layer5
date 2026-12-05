@@ -1,8 +1,30 @@
-<dialog class="search-dialog" id="search-dialog" aria-label="Site search" data-pagefind-ignore>
-  <div class="search-dialog__bar">
-    <span class="muted">Search layer5.io</span>
-    <button class="btn-icon" type="button" data-search-close aria-label="Close search">Esc</button>
+{{- /* Site search dialog (P4 search), on every page. Server-rendered so it opens at once; the opener in assets/js/main.js
+     ("/", Ctrl/Cmd+K, [data-search-open]) shows it and, on the first open, loads the search island from data-src
+     (assets/js/islands/search.js, bundled with the same js.Build options as partials/islands.html; not declared with
+     island.html because no page should load it before the first open). The island loads the Pagefind index from
+     data-bundle, which follows the site base path, so PR previews under /hugo-preview/pr-<N>/ work too. */ -}}
+{{- $js := resources.Get "js/islands/search.js" | js.Build (dict
+  "targetPath" "js/islands/search.js"
+  "format" "esm" "target" "es2019" "minify" true "jsx" "automatic"
+  "defines" (dict "process.env.NODE_ENV" `"production"`)
+) | fingerprint -}}
+<dialog class="sd" id="search-dialog" aria-labelledby="sd-label" data-pagefind-ignore="all"
+  data-src="{{ $js.RelPermalink }}" data-integrity="{{ $js.Data.Integrity }}" data-bundle="{{ "pagefind/" | relURL }}">
+  <div class="sd__head">
+    <form class="sd__form" role="search" action="#" onsubmit="return false">
+      <label class="sd__label" id="sd-label" for="sd-input">
+        <span class="sr-only">Search layer5.io</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </label>
+      <input class="sd__input" id="sd-input" type="search" placeholder="Search layer5.io" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-describedby="sd-status" autofocus>
+      <button class="sd__close" type="button" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </form>
+    <div class="sd__filters" role="group" aria-label="Filter results by section" data-sd-filters hidden></div>
   </div>
-  <div id="search"></div>
-  <p class="muted search-missing" hidden>Search index not found. Run <code>make index</code> (Pagefind runs after the Hugo build).</p>
+  <div class="sd__body">
+    <p class="sd__status" id="sd-status" role="status" aria-live="polite"></p>
+    <ol class="sd__results" id="sd-results" aria-label="Search results"></ol>
+    <button class="sd__more" type="button" data-sd-more hidden>Show more results</button>
+  </div>
+  <p class="sd__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> to navigate <kbd>↵</kbd> to open <kbd>Esc</kbd> to close</p>
 </dialog>

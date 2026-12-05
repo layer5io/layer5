@@ -31,6 +31,7 @@
           {{- partial "image.html" (dict "src" "home/cloud-native-management/meshery-dashboard-hero-image.webp" "alt" "Meshery dashboard" "class" "home-cnm__img" "sizes" "(min-width: 768px) 55vw, 100vw") -}}
           <img class="g-video__play" src="{{ $play.RelPermalink }}" alt="" aria-hidden="true" width="64" height="64" loading="lazy">
         </a>
+        {{- partial "island.html" (dict "page" . "name" "video") }}
       </div>
     </div>
   </div>

@@ -740,10 +740,9 @@ th { color: var(--muted); font-weight: 600; }
 .bar__fill { height: 100%; background: var(--color-brand); min-width: 2px; }
 
 /* ==========================================================================
-   Topology + Calendar
+   Topology
    ========================================================================== */
 .topology { border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); margin-block: 1.25rem; }
-.calendar { margin-block: 1.25rem; min-height: 20rem; --fc-border-color: var(--color-border); --fc-page-bg-color: var(--color-surface); --fc-neutral-bg-color: var(--color-bg); --fc-button-bg-color: var(--color-brand); --fc-button-border-color: var(--color-brand); --fc-button-text-color: var(--on-accent); --fc-button-hover-bg-color: var(--color-brand); --fc-button-active-bg-color: var(--color-brand); --fc-today-bg-color: color-mix(in srgb, var(--color-brand) 12%, transparent); }
 
 /* ==========================================================================
    Footer, Forms, Search, Pagination (DESIGN.md §10)
@@ -982,10 +981,6 @@ textarea:focus {
 .lead-form .btn { justify-self: start; }
 .lead-form__team { font-weight: 600; }
 
-.search-dialog { width: min(100% - 2rem, 42rem); max-height: 80vh; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); color: var(--color-text); padding: 1rem; }
-.search-dialog::backdrop { background: rgb(0 0 0 / .55); }
-.search-dialog__bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: .75rem; }
-.search-dialog { --pagefind-ui-scale: .9; --pagefind-ui-primary: var(--color-link); --pagefind-ui-text: var(--color-text); --pagefind-ui-background: var(--color-surface); --pagefind-ui-border: var(--color-border); --pagefind-ui-font: var(--font); }
 .pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; }
 .list-rows li { padding: .6rem 0; border-bottom: 1px solid var(--color-border); }
 

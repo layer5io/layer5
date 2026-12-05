@@ -1,0 +1,4 @@
+/* Video facade: {{< video >}} shortcode (iframe + srcdoc thumbnail) and the video island (react-player light mode). */
+.l5-video { max-width: 100%; border: 0; }
+.l5-video--playing { position: relative; }
+.l5-video__frame { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; border: 0; border-radius: inherit; }

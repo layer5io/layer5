@@ -12,6 +12,8 @@
   </div>
 </div>
 <div class="mshr-steps" data-island="animated-terminal" data-mshr-steps>
+  <script type="application/json" data-terminal-frames>{{ hugo.Data.meshery.getting_started_terminal | jsonify | safeJS }}</script>
+  {{- partial "island.html" (dict "page" . "name" "animated-terminal") }}
   <div class="mshr-steps__indicator">
     <ul>
       {{- range $i, $s := $d.steps }}

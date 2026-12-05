@@ -1,0 +1,23 @@
+{{- /*
+  Island scripts for this page (P4-00), rendered once by baseof after the page body. Islands come from
+  partial "island.html" calls during rendering plus front matter `islands: [...]`. Each one is bundled by js.Build
+  (esbuild: ESM, es2019, minified), fingerprinted and loaded as a deferred module with SRI. npm imports resolve from
+  hugo/node_modules, so run `npm ci` in hugo/ first (CI does). Every island gets the same options, so a bundle is
+  identical on every page and environment; per-page config goes in data-* attributes, never in the bundle.
+*/ -}}
+{{- $names := slice -}}
+{{- with .Store.Get "islands" }}{{ range $k, $_ := . }}{{ $names = $names | append $k }}{{ end }}{{ end -}}
+{{- with .Params.islands }}{{ $names = $names | append . }}{{ end -}}
+{{- $shim := "js/islands/sistent/shims/node-builtins.js" -}}
+{{- range $names | uniq | sort -}}
+  {{- $src := or (resources.Get (printf "js/islands/%s.js" .)) (resources.Get (printf "js/islands/%s.jsx" .)) -}}
+  {{- if not $src }}{{ errorf "islands.html: no assets/js/islands/%s.js (page %s)" . $.RelPermalink }}{{ end -}}
+  {{- $opts := dict
+    "targetPath" (printf "js/islands/%s.js" .)
+    "format" "esm" "target" "es2019" "minify" true "jsx" "automatic"
+    "defines" (dict "process.env.NODE_ENV" `"production"`)
+    "shims" (dict "path" $shim "process" $shim "url" $shim "@mui/icons-material" "js/islands/sistent/shims/mui-icons-material.js")
+  -}}
+  {{- $js := $src | js.Build $opts | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" data-island-script="{{ . }}"></script>
+{{- end -}}

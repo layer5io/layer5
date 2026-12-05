@@ -1,0 +1,9 @@
+{{- /* <link>s for the island styles of one page (P4-00): assets/css/islands/<name>.css for each island the page declared
+     (partials/island.html, front matter `islands:`). Called from head.html inside templates.Defer, once the page is rendered. */ -}}
+{{- $names := slice -}}
+{{- with .Store.Get "islands" }}{{ range $k, $_ := . }}{{ $names = $names | append $k }}{{ end }}{{ end -}}
+{{- with .Params.islands }}{{ $names = $names | append . }}{{ end -}}
+{{- range $names | uniq | sort }}{{ with resources.Get (printf "css/islands/%s.css" .) }}
+{{- $s := . | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ $s.RelPermalink }}" integrity="{{ $s.Data.Integrity }}">
+{{- end }}{{ end -}}

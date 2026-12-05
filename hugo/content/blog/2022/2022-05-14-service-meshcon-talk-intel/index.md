@@ -131,7 +131,7 @@ In the demo, a Consul workload is loaded into MeshMap's visual designer to inspe
 ---
 
 <div style="text-align: center">
-  <iframe width="70%" height="450px" style="margin-right: 1.5rem; margin-left: 1.5rem" src="https://www.youtube.com/embed/yvqn6ckO7BI" title="MeshMark demo video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen="true" />
+  {{< video id="yvqn6ckO7BI" width="70%" height="450px" style="margin-right: 1.5rem; margin-left: 1.5rem" title="MeshMark demo video" >}}
   <p style="font-style: italic; font-size: 1rem; margin-left: 1rem">
   MeshMark in Meshery (excerpt from ServiceMeshCon EU 2022 demo)
   </p>

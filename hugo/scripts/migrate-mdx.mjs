@@ -30,6 +30,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { createSistentCollector, sistentFrontMatter } from './migrate-sistent.mjs';
 
 /* ---------------------------------------------------------------- component map */
 export const COMPONENTS = {
@@ -577,6 +578,39 @@ function convertLfxPageNav(tag, ctx, rawTag, rawFull) {
   return `{{< lfx-page-nav >}}\n${lines}\n{{< /lfx-page-nav >}}`;
 }
 
+/**
+ * A YouTube embed (<iframe src="https://www.youtube.com/embed/<id>">) becomes the {{< video >}} facade shortcode
+ * (local thumbnail, YouTube player on click). Size and placement attributes carry over; the player attributes don't.
+ * Returns null (iframe left as-is) for other iframes, non-literal attributes, or an iframe with content.
+ */
+const YOUTUBE_EMBED = /^(?:https?:)?\/\/(?:www\.)?youtube(?:-nocookie)?\.com\/embed\/([\w-]{11})(?:\?([^#]*))?/;
+function convertYouTubeIframe(tag, text, ctx) {
+  const id = YOUTUBE_EMBED.exec(tag.attrs.find((a) => a.key === 'src' && a.literal)?.value ?? '');
+  if (!id || tag.problems.length) return null;
+  let end = tag.end;
+  if (!tag.selfClosing) {
+    const c = findClose(text, tag.end, 'iframe');
+    if (!c || text.slice(tag.end, c.start).trim()) return null;
+    end = c.end;
+  }
+  const params = [['id', id[1]]];
+  const start = /(?:^|&)(?:start|t)=(\d+)/.exec(id[2] ?? '');
+  if (start) params.push(['start', start[1]]);
+  const seen = new Set();
+  for (const a of tag.attrs) {
+    const key = a.key === 'className' ? 'class' : a.key;
+    if (!['title', 'width', 'height', 'class', 'style'].includes(key) || seen.has(key)) continue;
+    let value = a.value;
+    if (key === 'style' && !a.literal) return null;
+    if (key === 'style' && value.startsWith('{')) value = jsxStyleToCss(value);
+    if (!value) return null;
+    seen.add(key);
+    params.push([key, value]);
+  }
+  ctx.count('youtubeFacades');
+  return { shortcode: `{{< video ${params.map(([k, v]) => `${k}=${fmtValue(v)}`).join(' ')} >}}`, end };
+}
+
 /* ---------------------------------------------------------------- body conversion */
 function convertSegment(text, ctx) {
   let out = '', i = 0;
@@ -596,6 +630,10 @@ function convertSegment(text, ctx) {
     }
 
     const isHtml = name[0] === name[0].toLowerCase();
+    if (isHtml && name === 'iframe' && ctx.collection !== 'sistent') {
+      const video = convertYouTubeIframe(tag, text, ctx);
+      if (video) { out += video.shortcode; i = video.end; continue; }
+    }
     if (isHtml) {
       let tagChanged = false;
       let hasUnresolved = false;
@@ -1174,7 +1212,7 @@ export function convertFrontMatter(fm, slug, ctx, route) {
  * `dir` is the source document's folder. When given, `../` front-matter images are resolved against it,
  * listed in stats.assets for the caller to copy into the bundle, and the value is rewritten to the file name.
  */
-export function convertFile(source, { slug, file = '', collection, dir, renames, taken = () => false, isIndex = false, route } = {}) {
+export function convertFile(source, { slug, file = '', collection, dir, renames, taken = () => false, isIndex = false, route, sistent } = {}) {
   const normFile = file ? file.replace(/\\/g, '/').replace(/^\/+/, '') : '';
   const resolvedCollection = collection ?? (normFile.includes('/') ? normFile.split('/')[0] : '');
   const stats = { components: {}, unknown: {}, counters: {}, warnings: [], assets: [] };
@@ -1209,7 +1247,13 @@ export function convertFile(source, { slug, file = '', collection, dir, renames,
   if (fmMatch) { fm = fmMatch[1]; body = source.slice(fmMatch[0].length); }
   else ctx.warn('no front matter found; generated a minimal one');
   if (route?.error) ctx.warn(`url: ${route.error}`);
-  const newFm = convertFrontMatter(fmMatch ? fm : `title: ${slug ?? path.basename(file)}`, slug, ctx, route);
+  let newFm = convertFrontMatter(fmMatch ? fm : `title: ${slug ?? path.basename(file)}`, slug, ctx, route);
+  // Sistent mode (scripts/migrate-sistent.mjs): demos → {{< sistent-demo >}} + demo module, shell front matter.
+  if (sistent && resolvedCollection === 'sistent') {
+    const s = sistent.collector.page(sistent.file, body.replace(/\r\n/g, '\n'), ctx.warn);
+    body = s.body;
+    newFm += `\n${sistentFrontMatter({ ...s, name: fmGet(fm, 'name'), published: isTrue(fmGet(fm, 'published') ?? '') }).join('\n')}`;
+  }
   const newBody = convertBody(body.replace(/\r\n/g, '\n'), ctx).replace(/^\n+/, '');
   if (stats.unknown && Object.keys(stats.unknown).length) ctx.warn(`unknown components: ${Object.keys(stats.unknown).join(', ')}`);
   return { output: `---\n${newFm}\n---\n\n${newBody.trimEnd()}\n`, stats };
@@ -1444,7 +1488,8 @@ function generatedPage(fmLines, { slug, file, collection }) {
 
 export const SOURCE_CODE_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
 
-export function migrate({ src, dest, dryRun = false, exclude = [], only, execFileFn = execFileSync, collection: collectionName, report: sharedReport, written: sharedWritten, writtenAssets: sharedWrittenAssets, writtenTargets: sharedWrittenTargets, bundledOwners: sharedBundledOwners, urls: sharedUrls, sourceSha }) {
+export function migrate({ src, dest, dryRun = false, exclude = [], only, execFileFn = execFileSync, collection: collectionName, report: sharedReport, written: sharedWritten, writtenAssets: sharedWrittenAssets, writtenTargets: sharedWrittenTargets, bundledOwners: sharedBundledOwners, urls: sharedUrls, sourceSha, sistentIsland }) {
+  const sistentCollector = createSistentCollector({ sourceSha });
   const excludeList = Array.isArray(exclude) ? exclude : String(exclude).split(',');
   const excludeSet = new Set(
     excludeList.map((s) => String(s).trim().replace(/\\/g, '/').replace(/^\/+|\/+$/g, '')).filter(Boolean)
@@ -1708,6 +1753,7 @@ export function migrate({ src, dest, dryRun = false, exclude = [], only, execFil
       : isPromotedLeaf
         ? path.join(path.dirname(rel), base, 'index.md')
         : rel.replace(DOC_RE, '.md');
+    if (collection === 'sistent') outRel = path.join('projects', outRel); // live: /projects/sistent/components/<c>/
     let target = path.join(dest, outRel);
     const bundleDir = canPromoteBundle ? path.join(dest, path.dirname(rel), base) : path.dirname(target);
     const col = (report.byCollection[collection] ||= { files: 0, converted: 0, pagesOut: 0, branchBundles: 0, withWarnings: 0 });
@@ -1736,7 +1782,7 @@ export function migrate({ src, dest, dryRun = false, exclude = [], only, execFil
     const isLeaf = (isIndexName && !isBranchIndex) || isPromotedLeaf;
     const route = routes.get(file);
     const { output, stats } = convertFile(sourceText, {
-      slug, file: rel, collection, route: route?.existing ? undefined : route,
+      slug, file: rel, collection, route: route?.existing ? undefined : route, sistent: { collector: sistentCollector, file },
       dir: ((!isBranchIndex || collection === 'content-learn') && collection !== 'sistent') ? path.dirname(file) : undefined,
       isIndex: isIndexName || isPromotedLeaf,
       renames: dirRenames,
@@ -1828,6 +1874,7 @@ export function migrate({ src, dest, dryRun = false, exclude = [], only, execFil
   }
   // A section Gatsby never built a page for must not appear at /<collection>/: give it a non-rendering _index.md.
   for (const collection of new Set(docFiles.map((f) => collectionName || path.relative(src, f).split(path.sep)[0]))) {
+    if (collection === 'sistent') continue; // pages live under projects/sistent/ (its _index.md is hand-written)
     const dir = collectionName ? '' : collection;
     const rel = path.join(dir, '_index.md');
     const target = path.join(dest, rel);
@@ -1839,6 +1886,13 @@ export function migrate({ src, dest, dryRun = false, exclude = [], only, execFil
       fs.mkdirSync(path.dirname(target), { recursive: true });
       fs.writeFileSync(target, page);
     }
+  }
+  if (sistentCollector.components.size) { // demos/<component>.jsx + the export list in docs.jsx
+    const islandDir = sistentIsland || path.resolve(dest, '../assets/js/islands/sistent');
+    // Without the island (e.g. a scratch --dest), report the modules but write nothing outside --dest.
+    const r = sistentCollector.write(islandDir, { dryRun: dryRun || !fs.existsSync(path.join(islandDir, 'runtime.jsx')) });
+    report.sistent = { demoModules: r.written.length, icons: r.icons, problems: r.problems };
+    r.problems.forEach((m) => report.warnings.push({ file: 'sistent', message: m }));
   }
   return report;
 }

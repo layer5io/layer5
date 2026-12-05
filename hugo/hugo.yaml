@@ -24,10 +24,16 @@ module:
         # Only files that pages link to directly: partials/image-resolve.html (image.html, seo.html) checks hugo/static
         # with fileExists, which can't see mounts, so any image a template resolves must live in hugo/static or assets/.
         - "brand/**"         # /company/brand downloads
-        - "embed-test/**"    # Meshery design embeds (learning paths, blog)
         - "five/**"          # /community/adventures-of-five-and-friends comic
         - "video/**"         # /cloud-native-management/meshery dashboard video
         - "blog/2024/11-05-what-is-the-kanvas-catalog/import-design-gif.gif"
+    # Declaring any assets mount drops the default one, so assets/ is listed explicitly.
+    - source: assets
+      target: assets
+    # Meshery design embeds (learning paths, blog): the {{< meshery-embed >}} shortcode publishes each one it uses at its
+    # Gatsby URL /embed-test/<file>.js, with the jsDelivr cytoscape import pointed at the site's own cytoscape build.
+    - source: ../static/embed-test
+      target: assets/embed-test
 
 pagination:
   pagerSize: 9
@@ -95,10 +101,37 @@ params:
     # Keep empty in source. The production deploy supplies HUGO_PARAMS_ANALYTICS_GTMID.
     gtmId: ""
   forms:
-    # Footer newsletter: the endpoint the live footer posts to (Gatsby master src/components/MarketingForm/client.js,
-    # form "footer-subscribe"): JSON {email, company_website, interests:["community-newsletter"]}. Empty = demo mode.
-    newsletter: "https://cloud.layer5.io/api/marketing/subscribe"
-    # Base URL of the meshery-cloud marketing form API for common-form and content-form (https://cloud.layer5.io). Empty = demo mode.
-    marketing: ""
+    # Every form posts JSON to the meshery-cloud public marketing form API, like live (Gatsby master
+    # src/components/MarketingForm/client.js). base + paths.<type> is a form's endpoint (data/forms/<form>.yaml names
+    # the type); partials/form-attrs.html renders it into data-form-endpoint for assets/js/islands/form.js.
+    # Empty base = demo mode (nothing is sent).
+    base: "https://cloud.layer5.io"
+    preferences: /api/marketing/preferences   # "unsubscribe" links (marketingPreferencesUrl)
+    paths:
+      footer-subscribe: /api/marketing/subscribe
+      community-call: /api/marketing/forms/community-call
+      contact: /api/marketing/forms/contact
+      questionnaire: /api/marketing/forms/questionnaire
+      newcomers: /api/marketing/forms/newcomers
+      epsma-book: /api/marketing/forms/epsma-book
+      open-source-pricing: /api/marketing/forms/open-source-pricing
+      docker-extension: /api/marketing/forms/docker-extension
+      kanvas-beta: /api/marketing/forms/kanvas-beta
+      playground-beta: /api/marketing/forms/playground-beta
+      unsubscribe: /api/marketing/forms/unsubscribe
+  calendar:
+    # {{< calendar >}} (island "calendar"): the Google Calendar feed live renders with FullCalendar (Gatsby master
+    # src/sections/Community/Calendar/index.js). The browser key is public by design: it ships in live's JS bundle too.
+    google_calendar_id: "layer5.io_eh2aa9dpf1g40elvoc762jnphs@group.calendar.google.com"
+    api_key: "AIzaSyDcmx-nLYfqvrfpEmVJuclwt9akayYfUgg"
+    add_url: "https://bit.ly/3fz1Vfs"   # "Add To Your Calendar" button
+    timezone: "America/Chicago"         # calendar's own zone, for the no-JS Google Calendar link
+  cloud:
+    # Live data widgets (island "data-widget"), the same public Layer5 Cloud endpoints live fetches. Build-time
+    # fallbacks (last known values) are in data/cloud/live.yaml and data/integrations/catalog.yaml.
+    performance_total: "https://cloud.layer5.io/api/performance/results/total"  # {"totalRuns": n}
+    catalog_designs: "https://cloud.layer5.io/api/catalog/content/pattern"       # ?technology=<slug>&page=0&pagesize=n
+    catalog_design_url: "https://cloud.layer5.io/catalog/content/catalog/"       # + design id (card link)
+    timeout_ms: 8000
 
 # Header links: data/nav.yaml (partials/header.html). Footer links: data/footer.yaml (partials/footer.html).

@@ -1,0 +1,3 @@
+/* Cytoscape graphs (partials/cytoscape.html, island "cytoscape"). Each use sizes its box (.topology in main.css,
+   .kd-cytoscape in sections/kanvas-design.css); the canvas Cytoscape adds fills it. */
+.l5-cy { position: relative; }

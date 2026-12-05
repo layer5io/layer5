@@ -47,9 +47,10 @@
   {{- end }}
 
   {{- /* Individual-Integrations/CatalogGrid.js fetches the published designs for this technology from Layer5 Cloud and renders
-       nothing until it has some. Phase 4 island (P4-05); the technology is the last segment of docURL. */}}
+       nothing until it has some. Last known designs at build time + the "data-widget" island; the technology is the last
+       segment of docURL. */}}
   {{- $tech := "" }}{{ with .Params.docURL }}{{ $tech = path.Base (strings.TrimSuffix "/" .) }}{{ end }}
-  <section class="ig-collection ig-catalog" data-island="integration-catalog" data-technology="{{ $tech }}" data-title="{{ .Title }}" hidden></section>
+  {{ partial "sections/integrations/catalog-grid.html" (dict "page" . "tech" $tech) }}
 
   {{ partial "sections/integrations/specs.html" . }}
   {{ partial "sections/integrations/how-it-works.html" . }}

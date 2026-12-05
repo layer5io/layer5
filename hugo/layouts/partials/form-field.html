@@ -1,0 +1,79 @@
+{{- /* One field of a data/forms/<form>.yaml form (keys: see data/forms/common.yaml). Context: dict
+       "field"  the field
+       "prefix" control id prefix ("" = the field id alone)
+       "style"  lead (.lead-form: <span class="req">) | formik (Gatsby Formik class names: form-name, text-field,
+                required-sign) | bare (the control only, for hand-laid one-field forms)
+       "group"  class of a radio or checkbox <fieldset> (formik style)
+       "page"   for Markdown in md/help notes
+       "set"    attributes that override the field's for the control (id, class, placeholder) */ -}}
+{{- $f := .field -}}
+{{- $style := .style | default "lead" -}}
+{{- $page := .page -}}
+{{- $set := .set | default dict -}}
+{{- $key := $f.id | default $f.name -}}
+{{- $id := cond (ne (.prefix | default "") "") (printf "%s-%s" .prefix $key) $key -}}
+{{- with $set.id }}{{ $id = . }}{{ end -}}
+{{- $type := $f.type | default "text" -}}
+{{- $star := or $f.required $f.star -}}
+{{- $req := "" -}}
+{{- if $star }}{{ $req = cond (eq $style "lead") ` <span class="req" aria-hidden="true">*</span>` ` <span class="required-sign" aria-hidden="true">*</span>` }}{{ end -}}
+{{- $inputClass := $set.class | default (cond (eq $style "formik") "text-field" "") -}}
+{{- $help := "" }}{{ with $f.help }}{{ $help = cond (ne ($.prefix | default "") "") (printf "%s-%s" $.prefix .) . }}{{ end -}}
+{{- $options := $f.options -}}
+{{- with $f.options_from }}{{ $options = hugo.Data }}{{ range split . "/" }}{{ $options = index $options . }}{{ end }}{{ end -}}
+{{- /* Attributes shared by text-like controls. */ -}}
+{{- $a := slice -}}
+{{- with $inputClass }}{{ $a = $a | append (printf `class="%s"` .) }}{{ end -}}
+{{- with $f.maxlength }}{{ $a = $a | append (printf `maxlength="%v"` .) }}{{ end -}}
+{{- with $f.pattern }}{{ $a = $a | append (printf `pattern="%s"` (htmlEscape .)) }}{{ end -}}
+{{- with ($set.placeholder | default $f.placeholder) }}{{ if ne $type "select" }}{{ $a = $a | append (printf `placeholder="%s"` (htmlEscape .)) }}{{ end }}{{ end -}}
+{{- if $f.required }}{{ $a = $a | append "required" }}{{ end -}}
+{{- with $f.autocomplete }}{{ $a = $a | append (printf `autocomplete="%s"` .) }}{{ end -}}
+{{- with $f.msg }}{{ $a = $a | append (printf `data-msg="%s"` (htmlEscape .)) }}{{ end -}}
+{{- with $f.validate }}{{ $a = $a | append (printf `data-validate="%s"` .) }}{{ end -}}
+{{- with $help }}{{ $a = $a | append (printf `aria-describedby="%s"` .) }}{{ end -}}
+{{- $attrs := delimit $a " " -}}
+{{- $text := "" -}}
+{{- with $f.md }}{{ $text = $page.RenderString . }}{{ else }}{{ with $f.html }}{{ $text = . | safeHTML }}{{ else }}{{ with $f.html_from }}{{ $text = hugo.Data }}{{ range split . "/" }}{{ $text = index $text . }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- $label := $f.label | default $text -}}
+
+{{- if eq $type "hidden" }}
+<input type="hidden" name="{{ $f.name }}" value="{{ $f.value }}">
+{{- else if eq $type "honeypot" }}
+{{ partial "marketing-honeypot.html" (.prefix | default "form") }}
+{{- else if eq $type "note" }}
+<p{{ with $f.id }} id="{{ cond (ne ($.prefix | default "") "") (printf "%s-%s" $.prefix .) . }}"{{ end }}{{ with $f.class }} class="{{ . }}"{{ end }}>{{ $text }}</p>
+{{- else if in (slice "radio" "checkboxes") $type }}
+{{- $input := cond (eq $type "radio") "radio" "checkbox" }}
+<fieldset{{ with (.group | default (cond (eq $style "lead") "" "form-group")) }} class="{{ . }}"{{ end }}>
+  <legend{{ if eq $style "formik" }} class="form-name"{{ end }}>{{ $label }}{{ $req | safeHTML }}</legend>
+  {{- range $i, $o := $options }}
+  {{- $v := $o }}{{ $t := $o }}{{ if reflect.IsMap $o }}{{ $v = $o.value }}{{ $t = $o.label }}{{ end }}
+  <label><input type="{{ $input }}" name="{{ $f.name }}" value="{{ $v }}"{{ if eq $input "checkbox" }} class="form-check"{{ end }}{{ if $f.required }} required{{ end }}{{ if eq $i 0 }}{{ with $f.validate }} data-validate="{{ . }}"{{ end }}{{ end }}>{{ if eq $input "checkbox" }}<span class="checkbox-label">{{ $t }}</span>{{ else }}{{ if eq $style "lead" }} {{ end }}{{ $t }}{{ end }}</label>{{ if or $f.stacked (eq $input "checkbox") }}<br>{{ end }}
+  {{- end }}
+</fieldset>
+{{- else if eq $type "checkbox" }}
+<p class="form-name" id="{{ $id }}-q">{{ $f.question }}</p>
+<p class="cm-webform__para cm-webform__label" id="{{ $id }}-a">{{ $f.answer }}</p>
+<label><input type="checkbox" name="{{ $f.name }}" id="{{ $id }}" class="form-check" aria-describedby="{{ $id }}-q {{ $id }}-a"><span>{{ $f.label }}</span></label>
+{{- else }}
+{{- if ne $style "bare" }}
+<label for="{{ $id }}"{{ if eq $style "formik" }} class="form-name"{{ end }}>{{ $label }}{{ $req | safeHTML }}</label>
+{{- end }}
+{{- if eq $type "textarea" }}
+<textarea id="{{ $id }}" name="{{ $f.name }}"{{ with $f.rows }} rows="{{ . }}"{{ end }} {{ $attrs | safeHTMLAttr }}></textarea>
+{{- else if eq $type "select" }}
+<select id="{{ $id }}" name="{{ $f.name }}" {{ $attrs | safeHTMLAttr }}>
+  <option value="" disabled selected hidden>{{ $f.placeholder }}</option>
+  {{- range $options }}
+  {{- if reflect.IsMap . }}
+  <option value="{{ .value }}">{{ .label }}</option>
+  {{- else }}
+  <option>{{ . }}</option>
+  {{- end }}
+  {{- end }}
+</select>
+{{- else }}
+<input id="{{ $id }}" name="{{ $f.name }}"{{ if ne $type "text" }} type="{{ $type }}"{{ else if eq $style "formik" }} type="text"{{ end }} {{ $attrs | safeHTMLAttr }}>
+{{- end }}
+{{- end }}

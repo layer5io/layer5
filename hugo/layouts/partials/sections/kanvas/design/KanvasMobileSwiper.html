@@ -1,9 +1,11 @@
 {{- /* Gatsby src/sections/Kanvas/Kanvas-design/Kanvas_Mobile_swiper (Swiper "cards" effect, autoplay; ≤ 767px only).
-     Static first state: the first card in front, the others stacked behind it. Phase 4 island "kanvas-mobile-swiper". */ -}}
+     Static first state: the first card in front, the others stacked behind it. The carousel island (stack mode,
+     declared by page/kanvas-design.html) autoplays it every 2 s, rewinds after the last card and stops once the visitor
+     swipes, like Swiper autoplay with disableOnInteraction. */ -}}
 <div class="kd-swiper">
   <h2>Multi user real time collaboration</h2>
   <h6>Designer and Operator live side-by-side, so all design work, from ideation to operation, can be found in one place.</h6>
-  <div class="kd-swiper__stack" data-island="kanvas-mobile-swiper">
+  <div class="kd-swiper__stack" data-island="kanvas-mobile-swiper" data-carousel="stack" data-carousel-stack="kd-swiper__slide--" data-carousel-autoplay="2000" data-carousel-rewind data-carousel-stop-on-interact data-carousel-label="Multi user real time collaboration">
     {{- range $i, $c := . }}
     <div class="kd-swiper__slide kd-swiper__slide--{{ $i }}"{{ if gt $i 0 }} aria-hidden="true"{{ end }}>
       <div class="kd-swiper__card kd-swiper__card--{{ $c.gradient }}">

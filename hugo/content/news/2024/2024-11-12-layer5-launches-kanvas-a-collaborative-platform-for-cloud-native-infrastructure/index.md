@@ -46,7 +46,7 @@ Like Figma for engineers, Kanvas users can access Kanvas from any computer with 
 </ul>
 
 <div>
-<iframe width="100%" height="315" style="margin-right: 1.5rem; margin-left: 1.5rem" src="https://www.youtube.com/embed/4WcofErPTx4?si=UfouUV7mhADg3zkk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen="true"></iframe>
+{{< video id="4WcofErPTx4" width="100%" height="315" style="margin-right: 1.5rem; margin-left: 1.5rem" title="YouTube video player" >}}
 <p style="font-style: italic; font-size: 1rem; margin-left: 1rem">Birth of Kanvas from Meshery</p>
 </div>
 

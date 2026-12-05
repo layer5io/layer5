@@ -1,0 +1,8 @@
+# /subscribe (Gatsby src/components/ContactCard, "footer-subscribe"). A success swaps the button for the message.
+type: footer-subscribe
+success: button
+errors: status
+fields:
+  - { name: FNAME, placeholder: First Name, autocomplete: given-name }
+  - { name: LNAME, placeholder: Last Name, autocomplete: family-name }
+  - { name: EMAIL, type: email, required: true, placeholder: Email Address, autocomplete: email }

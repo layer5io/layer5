@@ -61,7 +61,7 @@ jobs:
         working-directory: hugo
         run: |
           hugo --minify --gc --baseURL "https://${{ env.PREVIEW_HOST }}/hugo-preview/pr-${{ github.event.pull_request.number }}/" --environment preview
-          npx -y pagefind@1.6.0 --site public
+          npx --no-install pagefind --site public   # hugo/pagefind.yml, the lockfile's pagefind
 
       - name: Save PR Metadata
         run: |

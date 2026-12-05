@@ -1,0 +1,3 @@
+{{- /* The marketing preferences ("unsubscribe") URL, Gatsby's marketingPreferencesUrl(): params.forms.base + .preferences. */ -}}
+{{- $f := site.Params.forms -}}
+{{- return printf "%s%s" (strings.TrimSuffix "/" ($f.base | default "")) ($f.preferences | default "") -}}

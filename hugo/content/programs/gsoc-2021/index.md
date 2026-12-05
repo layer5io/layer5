@@ -128,7 +128,7 @@ url: /programs/gsoc/2021/
 <hr />
 <div class="flex-div">&nbsp;</div>
 <div id="layer5-intro" class="iframe-container">
-  <iframe width="392" height="220.5" src="https://www.youtube.com/embed/0yN5T5LB9ps" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen="true"></iframe>
+  {{< video id="0yN5T5LB9ps" width="392" height="220.5" >}}
 </div>
 <b>What is Layer5?</b>
 While small, the Layer5 community represents the largest collection of service mesh projects and their maintainers in the world. We build projects to provide learning environments, deployment and operational best practices, performance benchmarks, create documentation, share networking opportunities, and more. Our shared commitment to the open source spirit pushes Layer5 projects forward. New members are always welcome.

@@ -1,6 +1,6 @@
 # /projects/nighthawk/ (Gatsby: src/sections/Projects/Nighthawk/index.js).
-# stats: `live: true` marks the counter Gatsby fetches at runtime (Meshery performance test total); the value here is
-# the static first state, refreshed by the Phase 4 island (data-island="nighthawk").
+# stats: `live: true` marks the counter Gatsby fetches at runtime (Meshery performance test total). Its first state is the
+# last known value in data/cloud/live.yaml; the data-widget island refreshes it from params.cloud.performance_total.
 stats:
   - value: "12"
     label: Histogram Statistics

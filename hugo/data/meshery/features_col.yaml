@@ -42,4 +42,4 @@
     - Support for soak, burst, and capacity tests
     - HTTP, TCP, and gRPC load generation support
     - Behavioral comparison of CNFs across deployments
-  count: { value: "161,598", suffix: "", description: performance tests run, island: performance-count }
+  count: { value: "0", suffix: "", description: performance tests run, island: performance-count }  # live value: data/cloud/live.yaml

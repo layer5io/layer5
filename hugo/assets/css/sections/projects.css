@@ -303,7 +303,8 @@
   transition: color var(--ease-theme);
 }
 .slider-arrow:hover { color: var(--pj-accent); }
-.slider-arrow:disabled { opacity: 0.25; cursor: default; }
+.slider-arrow:disabled, .slider-arrow[aria-disabled="true"] { opacity: 0.25; cursor: default; }
+.so-special .c-dots { bottom: -3.75rem; --c-dot: #00b39f; --c-dot-on: 1; } /* carousel island dots (≤ 600px), under the cards */
 .slider-arrow--prev { left: -2.5rem; }
 .slider-arrow--next { right: -2.5rem; }
 @media (max-width: 1400px) { .so-special__carousel { width: 75%; } }

@@ -7,7 +7,7 @@
   <div class="kanvas-platform__mobile">
     {{- $slides := slice }}
     {{- range $items }}{{ $slides = $slides | append (dict "title" .carousel_title "description" .description "image" .image "alt" .alt "url" (.carousel_url | default .url)) }}{{ end }}
-    {{ partial "sections/kanvas/features-carousel.html" (dict "heading" "" "features" $slides) }}
+    {{ partial "sections/kanvas/features-carousel.html" (dict "page" . "heading" "" "features" $slides) }}
   </div>
   <div class="kanvas-platform__blocks">
     {{- range $i, $p := $items }}

@@ -1,0 +1,92 @@
+{
+  "_source": "Gatsby master src/sections/Kanvas/Kanvas-design/cytoscapeCanvas.js (/cloud-native-management/kanvas/design banner). Node icons: assets/images/topologies/kanvas-design/*.svg (were inline SVGs in images/cytoNodes.js), referenced as asset:<file>.",
+  "options": { "zoom": 3, "minZoom": 0.3, "maxZoom": 2, "boxSelectionEnabled": false },
+  "layout": {
+    "name": "cose-bilkent",
+    "animate": true,
+    "animationDuration": 1000,
+    "animationEasing": "ease-out",
+    "fit": true,
+    "idealEdgeLength": 20,
+    "spacingFactor": 1,
+    "gravityRangeCompound": 1,
+    "gravityCompound": 1
+  },
+  "elements": {
+    "nodes": [
+      { "data": { "id": "a", "parent": "b" }, "position": { "x": 300, "y": 175 } },
+      { "data": { "id": "b" } },
+      { "data": { "id": "c", "parent": "b" }, "position": { "x": 300, "y": 85 } },
+      { "data": { "id": "d" } },
+      { "data": { "id": "e" } },
+      { "data": { "id": "f", "parent": "e" }, "position": { "x": 300, "y": 175 } },
+      { "data": { "id": "g", "parent": "b" }, "position": { "x": 215, "y": 85 } }
+    ],
+    "edges": [
+      { "data": { "id": "ad", "source": "a", "target": "d" } },
+      { "data": { "id": "eb", "source": "e", "target": "b" } }
+    ]
+  },
+  "style": [
+    {
+      "selector": "node",
+      "style": {
+        "text-valign": "bottom",
+        "text-halign": "center",
+        "text-background-opacity": 0.7,
+        "text-background-shape": "round-rectangle",
+        "text-background-color": "#d2d4d2",
+        "font-family": "Qanelas Soft, sans-serif",
+        "font-size": "16px",
+        "font-weight": "300",
+        "text-background-padding": "2px",
+        "color": "#000",
+        "z-index": 2,
+        "text-margin-y": "7px",
+        "text-max-width": "50px"
+      }
+    },
+    {
+      "selector": "node[id=\"a\"]",
+      "style": { "background-image": "asset:cluster-role.svg", "width": 60, "height": 60, "shape": "round-rectangle", "padding": "20px", "background-color": "#326CE5", "label": "cluster-role" }
+    },
+    {
+      "selector": "node[id=\"c\"]",
+      "style": { "background-image": "asset:argo-cd.svg", "width": 60, "height": 60, "background-color": "#fe733e", "padding": "20px", "label": "application-set" }
+    },
+    {
+      "selector": "node[id=\"d\"]",
+      "style": { "background-image": "asset:nginx.svg", "width": 60, "height": 60, "background-color": "#009639", "padding": "20px", "label": "nginx" }
+    },
+    {
+      "selector": "node[id=\"f\"]",
+      "style": { "background-image": "asset:kubernetes-service.svg", "width": 60, "height": 60, "shape": "round-triangle", "background-color": "#326CE5", "padding": 8, "background-fit": "none", "background-position-y": 18, "label": "service" }
+    },
+    {
+      "selector": "node[id=\"g\"]",
+      "style": { "background-image": "asset:prometheus.svg", "width": 60, "height": 60, "background-color": "#e75225", "padding": "20px", "label": "prometheus" }
+    },
+    {
+      "selector": "node[id=\"b\"], node[id=\"e\"]",
+      "style": { "border-width": "2px", "border-color": "#326CE5", "border-style": "dashed", "background-color": "#326CE5", "label": "namespace", "background-opacity": 0.5 }
+    },
+    {
+      "selector": "edge",
+      "style": {
+        "font-family": "Qanelas Soft, sans-serif",
+        "font-size": "6px",
+        "curve-style": "bezier",
+        "z-index-compare": "manual",
+        "z-index": 999,
+        "line-style": "dotted",
+        "target-arrow-shape": "vee",
+        "text-events": "yes",
+        "text-outline-color": "rgb(255,255,255)",
+        "text-outline-width": "1px",
+        "text-wrap": "wrap",
+        "width": "1.5px"
+      }
+    },
+    { "selector": "edge[protocol]", "style": { "label": "data(protocol)" } }
+  ]
+}

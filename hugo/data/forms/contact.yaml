@@ -1,0 +1,12 @@
+# /company/contact (Gatsby CommonForm form="contact"), via {{< common-form form="contact" >}}.
+type: contact
+style: lead
+success: thanks
+extends: common
+# Formik values key order (initialValues, then the keys Formik adds as they are typed), so the JSON matches live.
+order: [firstname, lastname, email, occupation, org, role, scope, company_website, form, subject, message]
+fields:
+  - { name: scope, type: hidden, value: Community }
+  - { name: subject, label: Subject, required: true }
+  - { name: message, label: Message, type: textarea, rows: 8, required: true }
+  - { type: note, class: lead-form__consent, html: "By providing my contact information, I authorize Layer5 to contact me with communications about Layer5's products and services." }

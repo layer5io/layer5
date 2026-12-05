@@ -1,6 +1,6 @@
 {{- /* Image Hub (Gatsby: src/sections/Projects/Image-Hub). Styles: assets/css/sections/projects-image-hub.css.
-       The react-slick slider is a scroll-snap track with prev/next buttons (assets/js/sections/projects.js);
-       data-island="image-hub-slider" marks it for the Phase 4 carousel. */ -}}
+       The react-slick slider (arrows, infinite: false) is a scroll-snap track run by the carousel island. */ -}}
+{{- partial "island.html" (dict "page" . "name" "carousel") -}}
 {{- $slides := slice
   (dict "src" "images/projects/image-hub/service-mesh-architecture-consul.webp" "alt" "Consul Service Mesh Architecture")
   (dict "src" "images/projects/image-hub/image-hub-on-consul-with-wasm-and-meshery.webp" "alt" "Image Hub on Consul with WASM and Meshery") -}}
@@ -23,15 +23,15 @@
   </div>
   <div class="container">
     <div class="showcase">
-      <div class="slider" data-slider data-island="image-hub-slider">
-        <button class="slider-arrow slider-arrow--prev" type="button" aria-label="Previous image" data-slider-prev disabled>‹</button>
-        <ul class="slider__track" data-slider-track>
+      <div class="slider" data-island="image-hub-slider" data-carousel="scroll" data-carousel-label="Image Hub architecture diagrams">
+        <button class="slider-arrow slider-arrow--prev" type="button" aria-label="Previous image" data-carousel-prev disabled>‹</button>
+        <ul class="slider__track" data-carousel-track>
           {{- range $slides }}
           {{- $r := resources.Get .src }}
           <li class="slider__slide"><a href="{{ $r.RelPermalink }}">{{ partial "image.html" (dict "src" .src "alt" .alt "sizes" "(min-width: 1200px) 800px, 85vw") }}</a></li>
           {{- end }}
         </ul>
-        <button class="slider-arrow slider-arrow--next" type="button" aria-label="Next image" data-slider-next>›</button>
+        <button class="slider-arrow slider-arrow--next" type="button" aria-label="Next image" data-carousel-next>›</button>
       </div>
       <p>Consul Service Mesh Architecture w/WebAssembly</p>
     </div>

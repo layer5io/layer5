@@ -1,0 +1,29 @@
+# Handbook Writing Program proposal ({{< handbook-content-form >}}, Gatsby
+# src/collections/handbook/writing-program/content-form.js, form "content" = the contact API). The values are folded
+# into {email, firstName, lastName, subject, message, scope, company_website} first (form-rules.js contentBody).
+type: contact
+style: formik
+success: thanks
+shape: content
+group: form-group
+fields:
+  - { name: email, label: Email Address, required: true, autocomplete: email }
+  - { name: name, label: Name, required: true, autocomplete: name }
+  - { name: slack, label: "Are you a member of the Layer5 Slack Community?", star: true, type: radio, validate: slack,
+      options: [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }] }
+  - { name: slackName, label: "If yes, please mention your username on Slack. If no, you are welcome to join - https://slack.layer5.io/", maxlength: 32 }
+  - name: content
+    label: Choose the type of content
+    star: true
+    type: radio
+    validate: content
+    options:
+      - { value: blog, label: Blog Post }
+      - { value: article, label: Article }
+      - { value: tutorial, label: Tutorial }
+      - { value: workshop, label: Workshop }
+      - { value: event, label: Event }
+      - { value: other, label: Other }
+  - { name: title, label: Title }
+  - { name: details, label: Details }
+  - { name: comment, id: comments, label: Comments }

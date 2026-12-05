@@ -16,6 +16,7 @@
     <h1>{{ .Title }} <a class="l5-page-header__feed" href="{{ "/events/feed.xml" | relURL }}" target="_blank" rel="noreferrer" aria-label="RSS feed"><svg viewBox="2.5 2.5 19 19" width="32" height="32" aria-hidden="true" focusable="false"><circle cx="5" cy="19" r="2" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a></h1>
   </header>
   <h2 class="events-page__subhead">Join Layer5 at these events</h2>
+  {{ partial "island.html" (dict "page" . "name" "carousel") }}
   {{ partial "sections/events/upcoming.html" (where $events "Params.upcoming" true) }}
   <div class="container">
     <div class="events-tabs" role="group" aria-label="Filter events by type" data-events-tabs>

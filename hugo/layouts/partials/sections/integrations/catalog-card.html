@@ -1,0 +1,19 @@
+{{- /* One catalog design card (Sistent CatalogCard as live renders it): content-class ribbon, type tab, name, design
+       logo and the download / clone / view / deploy / share counts. Context: dict "d" (a design from
+       data/integrations/catalog.yaml, or an empty dict for the island's <template>), "logo", "link".
+       The island fills the same [data-f] hooks (assets/js/islands/lib/data-catalog.js). */ -}}
+{{- $d := .d -}}
+{{- $stats := slice (dict "k" "d" "label" "Downloads") (dict "k" "c" "label" "Clones") (dict "k" "v" "label" "Views") (dict "k" "p" "label" "Deployments") (dict "k" "s" "label" "Shares") -}}
+<a class="ig-cat__card" href="{{ .link }}{{ $d.id }}" target="_blank" rel="noopener noreferrer" data-f="link">
+  <span class="ig-cat__ribbon"{{ if not $d.class }} hidden{{ end }}><span class="ig-cat__ribbon-text" data-class="{{ $d.class }}" data-f="class">{{ $d.class }}</span></span>
+  <span class="ig-cat__type" data-f="type">{{ $d.type }}</span>
+  <span class="ig-cat__body">
+    <span class="ig-cat__name" data-f="name">{{ $d.name }}</span>
+    <span class="ig-cat__logo"><img src="{{ .logo }}" alt="" width="120" height="118" loading="lazy" decoding="async"></span>
+  </span>
+  <span class="ig-cat__stats">
+    {{- range $stats }}
+    <span class="ig-cat__stat" title="{{ .label }}"><svg aria-hidden="true" focusable="false"><use href="#ig-cat-{{ .k }}"/></svg><span class="sr-only">{{ .label }}: </span><span class="ig-cat__num" data-f="{{ .k }}">{{ index $d .k | default 0 }}</span></span>
+    {{- end }}
+  </span>
+</a>

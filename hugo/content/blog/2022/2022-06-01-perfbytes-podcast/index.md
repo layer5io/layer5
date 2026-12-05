@@ -112,7 +112,7 @@ Missed the podcast? No worries, we got you covered. Check out the recording belo
 
 <div class="iframe-container">
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/dGMGUocTvOk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="true"></iframe>
+{{< video id="dGMGUocTvOk" width="560" height="315" title="YouTube video player" >}}
 
 </div>
 {{< /perfbytes-podcast >}}

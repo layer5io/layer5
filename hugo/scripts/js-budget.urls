@@ -1,0 +1,26 @@
+# P4-00: pages whose JavaScript js-budget.mjs reports in the CI summary — the 20 most-visited live pages,
+# plus one page per heavy island. One root-relative URL per line; "#" starts a comment.
+/
+/cloud-native-management/meshery/
+/cloud-native-management/kanvas/
+/cloud-native-management/kanvas/design/
+/cloud-native-management/meshery/integrations/
+/pricing/
+/blog/
+/learn/
+/learn/learning-paths/
+/learn/service-mesh-books/
+/products/academy/
+/community/
+/community/events/
+/community/calendar/
+/community/handbook/
+/community/members/
+/company/about/
+/company/contact/
+/careers/
+/resources/
+/service-mesh-landscape/
+/careers/programs/
+/projects/sistent/
+/projects/sistent/components/button/

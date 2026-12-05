@@ -1,0 +1,55 @@
+{{- /* A field-driven form from data/forms/<form>.yaml, posted by the form island (assets/js/islands/form.js).
+       Context: dict
+         "page"    the page (Markdown in notes)
+         "form"    data/forms/<form>.yaml name
+         "prefix"  control id prefix, unique on the page
+         "title"   heading inside the form (optional); "title_tag" (h2) and "title_class"
+         "button"  submit text (Submit); "button_class" (btn btn-primary)
+         "class"   extra class on the wrapper
+         "done"    HTML of the thank-you block shown after a successful submit
+       style lead (data/forms "style"): Phase 3's .lead-form markup (common-form, docker extension, event registration).
+       style formik: Gatsby's Formik class names in .hb-content-form (handbook Writing Program). */ -}}
+{{- $spec := index hugo.Data.forms .form -}}
+{{- $fields := $spec.fields | default slice -}}
+{{- with $spec.extends }}{{ $fields = (index hugo.Data.forms .).fields | append $fields }}{{ end -}}
+{{- $style := $spec.style | default "lead" -}}
+{{- $prefix := .prefix | default .form -}}
+{{- $page := .page -}}
+{{- $button := .button | default "Submit" -}}
+{{- $tag := .title_tag | default "h2" -}}
+{{- if eq $style "formik" }}
+<section class="hb-content-form{{ with .class }} {{ . }}{{ end }}">
+  <div class="form-data">
+    <form class="form" {{ partial "form-attrs.html" (dict "form" .form) | safeHTMLAttr }}>
+      {{- range $fields }}{{ partial "form-field.html" (dict "field" . "prefix" $prefix "style" "formik" "group" $spec.group "page" $page) }}{{ end }}
+      {{- partial "marketing-honeypot.html" $prefix }}
+      <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+      {{- partial "form-noscript.html" }}
+      <div class="form-submit">{{ partial "button.html" (dict "text" $button "type" "submit" "style" "default") }}</div>
+    </form>
+    <div class="thank-you-box" tabindex="-1" hidden>
+      {{ .done | safeHTML }}
+    </div>
+  </div>
+</section>
+{{- else }}
+<section class="lead-form{{ with .class }} {{ . }}{{ end }}">
+  <form {{ partial "form-attrs.html" (dict "form" .form) | safeHTMLAttr }}>
+    {{- with .title }}
+    {{- if eq $tag "h3" }}
+    <h3{{ with $.title_class }} class="{{ . }}"{{ end }}>{{ . }}</h3>
+    {{- else }}
+    <h2{{ with $.title_class }} class="{{ . }}"{{ end }}>{{ . }}</h2>
+    {{- end }}
+    {{- end }}
+    {{- range $fields }}{{ partial "form-field.html" (dict "field" . "prefix" $prefix "style" "lead" "page" $page) }}{{ end }}
+    {{- partial "marketing-honeypot.html" $prefix }}
+    <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+    {{- partial "form-noscript.html" }}
+    <button class="{{ .button_class | default "btn btn-primary" }}" type="submit">{{ $button }}</button>
+  </form>
+  <div class="lead-form__done" tabindex="-1" hidden>
+    {{ .done | safeHTML }}
+  </div>
+</section>
+{{- end }}
