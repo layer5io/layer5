@@ -9,7 +9,7 @@
         <h3 class="sol-minimize__products-title">Layer5 Products and Tools Deployed</h3>
         <div class="sol-minimize__products">
           {{- range $d.products }}
-          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer"{{ if .wide }} class="sol-minimize__wide"{{ end }}>{{ partial "image.html" (dict "src" (printf "cnm/solutions/%s" .image) "alt" .alt) }}</a>
+          <a href="{{ partial "functions/href.html" .url }}" target="_blank" rel="noopener noreferrer"{{ if .wide }} class="sol-minimize__wide"{{ end }}>{{ partial "image.html" (dict "src" (printf "cnm/solutions/%s" .image) "alt" .alt) }}</a>
           {{- end }}
         </div>
       </div>

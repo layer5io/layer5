@@ -58,15 +58,15 @@ categories: ["Announcements"]
 </p>
 
 <div class="intro" style="text-align: center">
-  Within just a year of its creation,{" "}
+  Within just a year of its creation, 
   [Meshery lands in the CNCF Landscape](/company/news/meshery-accepted-into-the-cncf-landscape).
 </div>
 
 {{< blockquote quote="Open source contributions are a must-do for becoming a true cloud native hero. Cloud native is all about the community and one can't be a part of a community by only taking and never giving back. So, if you were looking for a promising and welcoming project to join - look no further!" person="Anton Weiss, Founder and CEO, Otomato" >}}
 
 <p>
-  Not long after, Meshery was{" "}
-  [adopted by the CNCF](/company/news/cncf-adopts-service-mesh-performance-standard-established-by-layer5){" "}in October 2021. With its natural step into the Cloud Native Computing Foundation, the contributor community and Meshery's functionality maintain steadfast in their rate of growth and use. With continuous improvements in the architecture, user experience and in other features regulated by inclusive  monitoring, the project is gaining traction <em>very quickly</em>.
+  Not long after, Meshery was 
+  [adopted by the CNCF](/company/news/cncf-adopts-service-mesh-performance-standard-established-by-layer5) in October 2021. With its natural step into the Cloud Native Computing Foundation, the contributor community and Meshery's functionality maintain steadfast in their rate of growth and use. With continuous improvements in the architecture, user experience and in other features regulated by inclusive  monitoring, the project is gaining traction <em>very quickly</em>.
 </p>
 
 ### Engagement in the community is on the rise!
@@ -105,11 +105,11 @@ categories: ["Announcements"]
 - Manage WASM filters  
 - Manage [Service Mesh Patterns](/learn/service-mesh-books/service-mesh-patterns)  
 - [Kanvas](/cloud-native-management/kanvas): Visualize infrastructure deployments  
-- Enhanced infrastructure discovery in{" "}
+- Enhanced infrastructure discovery in 
   [Meshery Operator and MeshSync](/cloud-native-management/meshery/meshery-operator)
 
 <p>
   Last, but not least is the announcement of Kanvas's beta release! The waiting
-  list is filling up fast, so I recommend{" "}
+  list is filling up fast, so I recommend 
   [signing up for access now](/cloud-native-management/kanvas)!
 </p>

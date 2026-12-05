@@ -3,7 +3,7 @@ title: Azure Kubernetes Service
 subtitle: Collaborative and visual infrastructure as design for Azure Kubernetes Service
 integrationIcon: icons/color/azure-kubernetes-service-color.svg
 darkModeIntegrationIcon: icons/white/azure-kubernetes-service-white.svg
-docURL: https://docs.meshery.io/extensibility/integrations/Azure Kubernetes Service
+docURL: https://docs.meshery.io/extensibility/integrations/azure-kubernetes-service
 description: 
 category: Orchestration & Management
 subcategory: Scheduling & Orchestration

@@ -5,11 +5,11 @@
 */ -}}
 {{- $data := site.Data.sistent.pages.color -}}
 {{- $primitive := slice "brand_colors" "greyscale_colors" "function_colors" -}}
-{{- $html := string .Content -}}
+{{- $html := string (partial "content.html" .) -}}
 {{- range $key, $rows := $data -}}
   {{- $isPrim := in $primitive $key -}}
   {{- $t := partial "sections/sistent/pages/color-table.html" (dict "key" $key "rows" $rows "primitive" $isPrim) -}}
   {{- $html = replace $html (printf "<!-- sp-table:%s -->" $key) $t -}}
 {{- end -}}
-<div class="sp-baseline">{{ $html | safeHTML }}</div>
+<div class="sp-baseline">{{ $html | partial "content.html" }}</div>
 {{- partial "island.html" (dict "page" . "name" "sistent/pages") -}}

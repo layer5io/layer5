@@ -32,9 +32,9 @@
       <div class="programs-grid__row">
         {{- range $programs }}
         {{- $archived := or .Params.archived (eq .Params.programSlug "gsod") }}
-        {{- $url := cond (eq .Params.program "Layer5") (.Params.url | relURL) (printf "/programs/%s/" .Params.programSlug | relURL) }}
+        {{- $url := cond (eq .Params.program "Layer5") (.Params.url | partial "functions/rel.html") (printf "/programs/%s/" .Params.programSlug | partial "functions/rel.html") }}
         <div class="programs-grid__col">
-          <a href="{{ $url }}" class="program-card{{ if $sub }} program-card--sub{{ end }}{{ if $archived }} program-card--archived{{ end }}">
+          <a href="{{ partial "functions/href.html" $url }}" class="program-card{{ if $sub }} program-card--sub{{ end }}{{ if $archived }} program-card--archived{{ end }}">
             <div class="program-card__icon">{{ partial "image-thumbnail.html" (dict "page" . "alt" .Title "sizes" "12rem") }}</div>
             <h3 class="program-card__name">{{ .Params.program }}{{ if $archived }}<span class="program-card__archived">(Archived)</span>{{ end }}</h3>
           </a>

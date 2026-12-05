@@ -7,7 +7,7 @@
   <div class="container">
     <div class="project__grid">
       {{- range hugo.Data.projects.grid }}
-      <a href="{{ .url }}/" class="project__card {{ .class }}">
+      <a href="{{ partial "functions/href.html" (printf "%s/" .url) }}" class="project__card {{ .class }}">
         {{- $cc := "project__card-container" }}{{ with .container }}{{ $cc = cond (eq . "seven") "project__card-container_seven" (printf "project__card-container project__card-container_%s" .) }}{{ end }}
         <div class="{{ $cc }}">
           {{ partial "image.html" (dict "src" .image "dark" (.dark | default "") "alt" (.alt | default .title)) }}

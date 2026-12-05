@@ -10,7 +10,7 @@
 <aside class="sistent-intra" aria-label="On this page">
   {{- with $items }}
   <ul>
-    {{- range . }}<li><a href="{{ .link }}">{{ .text }}</a></li>{{ end }}
+    {{- range . }}<li><a href="{{ partial "functions/href.html" .link }}">{{ .text }}</a></li>{{ end }}
   </ul>
   {{- end }}
 </aside>

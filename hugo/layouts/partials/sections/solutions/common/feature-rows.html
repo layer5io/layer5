@@ -15,7 +15,7 @@
         <h2 class="sol-rows__heading">{{ .heading }}</h2>
         <p class="sol-rows__caption">{{ .caption }}</p>
         {{- with .url }}
-        <a class="sol-rows__link" href="{{ . | strings.TrimPrefix "/" | relURL }}">Learn more &rarr;</a>
+        <a class="sol-rows__link" href="{{ . | strings.TrimPrefix "/" | partial "functions/rel.html" }}">Learn more &rarr;</a>
         {{- end }}
       </div>
       {{- if not .image_first }}

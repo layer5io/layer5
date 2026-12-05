@@ -17,7 +17,7 @@
               <h2>Collaborate to innovate</h2>
             </div>
             <span class="home-banner__buttons">
-              {{- partial "sections/home/vintage.html" (dict "content" (printf `<a class="g-btn g-btn--primary home-banner__btn home-banner__btn--one" href="%s">%sLearn about Kanvas</a><a class="g-btn g-btn--secondary home-banner__btn home-banner__btn--two" href="https://kanvas.new/" target="_blank" rel="noreferrer">%sOpen in Playground</a>` ("cloud-native-management/kanvas" | relURL) (partial "sections/home/icon.html" "map-marked") (partial "sections/home/icon.html" "arrow-up-right") | safeHTML)) -}}
+              {{- partial "sections/home/vintage.html" (dict "content" (printf `<a class="g-btn g-btn--primary home-banner__btn home-banner__btn--one" href="%s">%sLearn about Kanvas</a><a class="g-btn g-btn--secondary home-banner__btn home-banner__btn--two" href="https://kanvas.new/" target="_blank" rel="noreferrer">%sOpen in Playground</a>` ("cloud-native-management/kanvas" | partial "functions/rel.html") (partial "sections/home/icon.html" "map-marked") (partial "sections/home/icon.html" "arrow-up-right") | partial "content.html")) -}}
             </span>
           </div>
         </div>

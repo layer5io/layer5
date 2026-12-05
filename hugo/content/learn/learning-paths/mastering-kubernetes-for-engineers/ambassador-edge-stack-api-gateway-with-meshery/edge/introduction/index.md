@@ -57,7 +57,7 @@ The "stack" includes security functionalities such as automatic TLS, authenticat
 
 <h2 class="chapter-sub-heading">Access Meshery Playground</h2>
 
-1. Log in to the [Meshery Playground](https://meshery.layer5.io/) using your credentials.
+1. Log in to the [Meshery Playground](https://cloud.layer5.io/) using your credentials.
 2. Click **Explore** in the Cloud Native Playground tile to navigate to _Kanvas_.
 
 <main>

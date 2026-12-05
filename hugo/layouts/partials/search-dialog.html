@@ -9,7 +9,7 @@
   "defines" (dict "process.env.NODE_ENV" `"production"`)
 ) | fingerprint -}}
 <dialog class="sd" id="search-dialog" aria-labelledby="sd-label" data-pagefind-ignore="all"
-  data-src="{{ $js.RelPermalink }}" data-integrity="{{ $js.Data.Integrity }}" data-bundle="{{ "pagefind/" | relURL }}">
+  data-src="{{ $js.RelPermalink }}" data-integrity="{{ $js.Data.Integrity }}" data-bundle="{{ "pagefind/" | partial "functions/rel.html" }}">
   <div class="sd__head">
     <form class="sd__form" role="search" action="#" onsubmit="return false">
       <label class="sd__label" id="sd-label" for="sd-input">

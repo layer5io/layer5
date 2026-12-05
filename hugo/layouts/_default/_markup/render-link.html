@@ -1,6 +1,7 @@
 {{- $dest := .Destination -}}
-{{- if and (strings.HasPrefix $dest "/") (not (strings.HasPrefix $dest "//")) -}}
-  {{- $dest = strings.TrimPrefix "/" $dest | relURL -}}
+{{- if or (and (strings.HasPrefix $dest "/") (not (strings.HasPrefix $dest "//"))) (findRE `^https?://(?:www\.)?layer5\.io(?:[/?#]|$)` $dest 1) -}}
+  {{- /* Root paths and same-site absolute links (https://layer5.io/…) stay on the current host: local, PR preview or production. */ -}}
+  {{- $dest = partial "functions/href.html" $dest -}}
 {{- else if and $dest (not (strings.Contains $dest ":")) (not (strings.HasPrefix $dest "#")) (not (strings.HasPrefix $dest "?")) -}}
   {{- /* Relative page link, e.g. [Previous chapter](./getting-started). Gatsby served pages without a trailing slash,
        so authors meant a sibling; Hugo's /path/ URLs would resolve it as a child. Resolve it to a real page: the page's

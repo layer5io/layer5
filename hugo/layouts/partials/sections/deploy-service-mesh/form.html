@@ -15,7 +15,7 @@
   <div class="g-container">
     <div class="dsm__additional">
       <div class="dsm__submit" data-dsm-gate>
-        <h2>{{ .survey_title | safeHTML }}</h2>
+        <h2>{{ .survey_title | partial "content.html" }}</h2>
         <label class="sr-only" for="{{ $id }}-first">First Name</label>
         {{ partial "form-field.html" (dict "field" (index $fields 0) "style" "bare" "set" (dict "id" (printf "%s-first" $id) "class" "dsm__field")) }}
         <label class="sr-only" for="{{ $id }}-last">Second Name</label>

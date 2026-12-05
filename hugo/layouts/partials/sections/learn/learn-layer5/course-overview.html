@@ -15,7 +15,7 @@
 {{- range $sections | uniq }}{{ with partial "sections/learn/learn-layer5/tech-image.html" (dict "course" $course "section" .) }}{{ $techs = $techs | append . }}{{ end }}{{ end -}}
 <div class="l5-learn l5-course" data-learn-course="{{ .Params.course }}">
   <div class="l5-course__back">
-    <a href="{{ printf "/learn/learning-paths/%s/" .Params.learnpath | relURL }}">{{ partial "sections/learn/learn-layer5/icon.html" "chevron-back" }}<span>Learning Paths/Courses</span></a>
+    <a href="{{ printf "/learn/learning-paths/%s/" .Params.learnpath | partial "functions/rel.html" }}">{{ partial "sections/learn/learn-layer5/icon.html" "chevron-back" }}<span>Learning Paths/Courses</span></a>
   </div>
   <div class="l5-course__hero" style="background-color: {{ .Params.themeColor | safeCSS }}">
     <div class="l5-course__info">
@@ -26,8 +26,8 @@
       <div class="l5-course__meta">
         <div class="l5-course__meta-item">{{ partial "sections/learn/learn-layer5/icon.html" "document" }} <span>{{ len $toc }} Chapters</span></div>
       </div>
-      <a class="btn l5-course__start" href="{{ $first }}" data-learn-start>Get Started</a>
-      <a class="btn btn-primary l5-course__resume" href="{{ $first }}" data-learn-resume hidden>Resume</a>
+      <a class="btn l5-course__start" href="{{ partial "functions/href.html" $first }}" data-learn-start>Get Started</a>
+      <a class="btn btn-primary l5-course__resume" href="{{ partial "functions/href.html" $first }}" data-learn-resume hidden>Resume</a>
     </div>
     <div class="l5-course__hero-image">
       {{ with .Params.cardImage }}{{ partial "image.html" (dict "page" $course "src" . "decorative" true) }}{{ end }}
@@ -36,7 +36,7 @@
   <div class="l5-course__body" id="toc">
     <div class="l5-course__main">
       <h2 class="l5-course__overview">Overview</h2>
-      <div class="l5-course__content" data-island="lightbox">{{ .Content }}</div>
+      <div class="l5-course__content" data-island="lightbox">{{ partial "content.html" . }}</div>
       {{- if strings.Contains .Content "<img" }}{{ partial "island.html" (dict "page" . "name" "lightbox") }}{{ end }}
       <h2 class="l5-course__toc-title">Table Of Contents</h2>
       <ol class="plain">

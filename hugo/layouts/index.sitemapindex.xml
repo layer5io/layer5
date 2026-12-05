@@ -1,0 +1,4 @@
+{{- /* /sitemap-index.xml: gatsby-plugin-sitemap's index, byte for byte the live shape; it lists /sitemap-0.xml
+     (layouts/index.sitemappages.xml). Output format SitemapIndex (hugo.yaml). */ -}}
+{{- printf `<?xml version="1.0" encoding="UTF-8"?>` | safeHTML -}}
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>{{ with .OutputFormats.Get "SitemapPages" }}{{ .Permalink }}{{ end }}</loc></sitemap></sitemapindex>

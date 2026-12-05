@@ -5,4 +5,5 @@ thumbnail: landscape.webp
 type: page
 layout: landscape
 url: /service-mesh-landscape/
+image: landscape.webp  # Gatsby <SEO image> (/images/landscape.webp)
 ---

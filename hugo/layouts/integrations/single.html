@@ -12,10 +12,10 @@
 <div class="ig-single">
   <section class="ig-hero">
     {{- if and $dark (ne $dark $light) }}
-    <img class="ig-hero__icon ig-theme--dark" src="{{ $dark }}" alt="{{ .Title }}" fetchpriority="high">
-    <img class="ig-hero__icon ig-theme--light" src="{{ $light }}" alt="{{ .Title }}" fetchpriority="high">
+    <img class="ig-hero__icon ig-theme--dark" src="{{ partial "functions/href.html" $dark }}" alt="{{ .Title }}" fetchpriority="high">
+    <img class="ig-hero__icon ig-theme--light" src="{{ partial "functions/href.html" $light }}" alt="{{ .Title }}" fetchpriority="high">
     {{- else if $light }}
-    <img class="ig-hero__icon" src="{{ $light }}" alt="{{ .Title }}" fetchpriority="high">
+    <img class="ig-hero__icon" src="{{ partial "functions/href.html" $light }}" alt="{{ .Title }}" fetchpriority="high">
     {{- end }}
     <h1 class="ig-hero__title">{{ .Title }} with <span>Kanvas</span></h1>
     {{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
@@ -26,17 +26,17 @@
       <h2>Features</h2>
       <ul class="plain">
         {{- range .Params.featureList }}{{ with trim (printf "%v" .) " " }}
-        <li><img src="{{ $bullet }}" alt="" width="10" height="10">{{ . }}</li>
+        <li><img src="{{ partial "functions/href.html" $bullet }}" alt="" width="10" height="10">{{ . }}</li>
         {{- end }}{{ end }}
       </ul>
     </div>
     <div class="ig-overview__content">
       <h2>Overview</h2>
-      {{ .Content }}
+      {{ partial "content.html" . }}
       <div class="ig-overview__actions">
         {{ partial "button.html" (dict "url" "/cloud-native-management/meshery/getting-started" "text" "Get Started" "style" "primary" "class" "ig-btn") }}
         {{- with .Params.docURL }}
-        <a class="ig-doc-link" href="{{ . }}">See Documentation <svg viewBox="0 0 448 512" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"/></svg></a>
+        <a class="ig-doc-link" href="{{ partial "functions/href.html" . }}">See Documentation <svg viewBox="0 0 448 512" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"/></svg></a>
         {{- end }}
       </div>
     </div>

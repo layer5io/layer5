@@ -28,6 +28,8 @@ whenVisible('[data-calendar]', (el) => {
     contentHeight: 700,
     // The feed failed (offline, quota): keep the grid and show the Google Calendar link under it.
     eventSourceFailure: () => { if (fallback) fallback.hidden = false; },
+    // a11y: FullCalendar's chevron spans are role="img" with no name; the button around them is already labeled.
+    datesSet: () => mount.querySelectorAll('.fc-icon[role="img"]').forEach((i) => i.setAttribute('aria-hidden', 'true')),
   });
   cal.render();
   if (fallback) fallback.hidden = true;

@@ -20,7 +20,7 @@ categories: ["Open Source"]
 
 {{< meet-the-maintainer >}}
 <div class="intro">
-  Continuing in our Meet the Maintainer series, we have{" "}
+  Continuing in our Meet the Maintainer series, we have 
   [Mia Grenell](/community/members/mia-grenell). Mia is a
   maintainer of <a href="https://docs.meshery.io/">Meshery Docs</a>.
   In this interview, we get to know Mia a little better and learn about her

@@ -13,7 +13,7 @@
   {{- $svg = replaceRE `url\(#` (printf "url(#%s" $k) $svg -}}
   {{- $svg = replaceRE `href="#` (printf `href="#%s` $k) $svg -}}
   {{- $svg = replaceRE `^(?s)\s*<svg` (printf `<svg role="img" aria-label="%s" class="partner-logo"` (htmlEscape $x.name)) $svg 1 -}}
-  {{- $svg | safeHTML -}}
+  {{- $svg | partial "content.html" -}}
 {{- else -}}
   {{- partial "image.html" (dict "page" .page "src" $x.logo "alt" $x.name "sizes" "224px" "class" "partner-logo") -}}
 {{- end -}}

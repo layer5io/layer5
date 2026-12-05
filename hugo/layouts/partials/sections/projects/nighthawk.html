@@ -4,7 +4,7 @@
        params.cloud.performance_total. */ -}}
 {{- partial "island.html" (dict "page" . "name" "data-widget") -}}
 {{- $d := hugo.Data.projects.nighthawk -}}
-{{- $check := `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M28 14L17 25L12 20"/></svg>` | safeHTML -}}
+{{- $check := `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M28 14L17 25L12 20"/></svg>` | partial "content.html" -}}
 <section class="nighthawk-page" id="projects">
   <div class="container">
     <div class="hero-section">
@@ -79,7 +79,7 @@
           <div class="nh-card">
             <div class="circle">{{ partial "image.html" (dict "src" "images/projects/nighthawk/smp-colorMode.svg" "alt" "SMP logo") }}</div>
             <h3>SERVICE MESH PERFORMANCE COMPATIBILITY</h3>
-            <p>Enabling Standards-based, Distributed Performance Management - Nighthawk integrates Meshery and Nighthawk. Through this integration Meshery facilitates <a href="/projects/cloud-native-performance/">Service Mesh Performance (SMP)</a> compatibility for Nighthawk.</p>
+            <p>Enabling Standards-based, Distributed Performance Management - Nighthawk integrates Meshery and Nighthawk. Through this integration Meshery facilitates <a href="{{ partial "functions/href.html" "/projects/cloud-native-performance/" }}">Service Mesh Performance (SMP)</a> compatibility for Nighthawk.</p>
           </div>
           <div class="nh-card">
             <div class="circle">{{ partial "image.html" (dict "src" "images/projects/nighthawk/cloud-network_green.svg" "alt" "Cloud network icon") }}</div>
@@ -92,7 +92,7 @@
           <div class="nh-card">
             <div class="circle">{{ partial "image.html" (dict "src" "images/projects/nighthawk/cpu_green.svg" "alt" "CPU icon") }}</div>
             <h3>SCHEDULING AND ANALYSIS</h3>
-            <p>Nighthawk integrates with <a href="/cloud-native-management/meshery/">Meshery</a> and provides you with the ability to schedule performance tests or insert them into your CI pipeline.</p>
+            <p>Nighthawk integrates with <a href="{{ partial "functions/href.html" "/cloud-native-management/meshery/" }}">Meshery</a> and provides you with the ability to schedule performance tests or insert them into your CI pipeline.</p>
             <p>Adaptive analysis in which you may run multi-stage performance tests and persist their results in a historical archive is also enabled through integration with Meshery.</p>
           </div>
         </div>
@@ -115,7 +115,7 @@
                 {{- range $d.goals }}
                 <tr>
                   <td class="icon">{{ $check }}</td>
-                  <td class="service"><h3>{{ .title | safeHTML }}</h3>{{ .text }}</td>
+                  <td class="service"><h3>{{ .title | partial "content.html" }}</h3>{{ .text }}</td>
                 </tr>
                 {{- end }}
               </tbody>

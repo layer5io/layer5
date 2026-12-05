@@ -16,7 +16,7 @@
             <p class="indent">{{ $c.lead }}</p>
             <p class="section-title">{{ $c.subheading }}</p>
             <p>{{ $c.body }}</p>
-            <a class="mute" href="{{ $c.link_url | relURL }}">{{ $c.link_text }}</a>
+            <a class="mute" href="{{ $c.link_url | partial "functions/rel.html" }}">{{ $c.link_text }}</a>
           </div>
         </div>
       </div>

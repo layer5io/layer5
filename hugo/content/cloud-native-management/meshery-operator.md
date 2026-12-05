@@ -5,5 +5,4 @@ url: /cloud-native-management/meshery/meshery-operator/
 type: page
 layout: meshery-operator
 styles: [cnm, meshery-common]
-image: /images/meshery-operator.webp
 ---

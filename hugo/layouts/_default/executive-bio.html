@@ -33,13 +33,13 @@
   <div class="member-single__row">
     <div class="exec-bio__main">
       <h2 class="exec-bio__heading">Executive Bio</h2>
-      <div class="exec-bio__body" data-island="lightbox">{{ .Content }}</div>
+      <div class="exec-bio__body" data-island="lightbox">{{ partial "content.html" . }}</div>
       {{- if strings.Contains .Content "<img" }}{{ partial "island.html" (dict "page" $ "name" "lightbox") }}{{ end }}
     </div>
     <div class="exec-bio__side">
       <div class="exec-bio__image">
         <ul class="plain member-links member-links--social" aria-label="Profiles">
-          {{- with .Params.profile }}<li class="member-links__item"><a class="member-links__github" href="{{ . | relURL }}" aria-label="Download the executive profile of {{ $name }}">{{ partial "shortcode-icon.html" "download" }}</a></li>{{ end }}
+          {{- with .Params.profile }}<li class="member-links__item"><a class="member-links__github" href="{{ . | partial "functions/rel.html" }}" aria-label="Download the executive profile of {{ $name }}">{{ partial "shortcode-icon.html" "download" }}</a></li>{{ end }}
           {{- with .Params.github }}<li class="member-links__item"><a class="member-links__github" href="https://github.com/{{ . }}" aria-label="{{ $name }} on GitHub">{{ partial "shortcode-icon.html" "github" }}</a></li>{{ end }}
           {{- with .Params.twitter }}<li class="member-links__item"><a class="member-links__twitter" href="https://twitter.com/{{ . }}" aria-label="{{ $name }} on Twitter">{{ partial "shortcode-icon.html" "twitter" }}</a></li>{{ end }}
           {{- with .Params.linkedin }}<li class="member-links__item"><a class="member-links__linkedin" href="https://Linkedin.com/in/{{ . }}" aria-label="{{ $name }} on LinkedIn">{{ partial "shortcode-icon.html" "linkedin" }}</a></li>{{ end }}

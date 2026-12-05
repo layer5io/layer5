@@ -1,0 +1,65 @@
+# Phase 5 visual regression: the pages scripts/visual-diff.mjs compares (live https://layer5.io vs the Hugo build).
+#
+# How the 50 were chosen (no analytics access): (1) the 20 most-visited live pages already listed in js-budget.urls,
+# (2) every local target of the header navigation (data/nav.yaml) and the main footer links, (3) one page per Hugo
+# layout that the first two groups do not cover (a single page of every collection, a taxonomy term, Sistent docs).
+# Replace group (1) with the real top pages by traffic when analytics are available.
+#
+# Format: one root-relative path per line, then optional `threshold=<0..1>` (default --threshold 0.05) and
+# `mask=<CSS selector list>` (rest of the line; masked on both sites in addition to the default mask).
+
+# (1) Top pages (js-budget.urls)
+/ mask=.honeycomb__chips
+/cloud-native-management/meshery/
+/cloud-native-management/kanvas/
+/cloud-native-management/kanvas/design/
+/cloud-native-management/meshery/integrations/ mask=.honeycomb__chips
+/pricing/
+/blog/
+/learn/
+/learn/learning-paths/
+/learn/service-mesh-books/
+/products/academy/
+/community/
+/community/events/
+/community/calendar/
+/community/handbook/
+/community/members/
+/company/about/
+/company/contact/
+/careers/
+/resources/
+
+# (2) Header and footer navigation
+/cloud-native-management/kanvas/operate/
+/cloud-native-management/kanvas/collaborate/
+/cloud-native-management/catalog/
+/cloud-native-management/meshery/getting-started/
+/learn/academy/
+/learn/workshops/
+/learn/kanvas-labs/
+/products/
+/projects/
+/projects/nighthawk/
+/community/newcomers/
+/community/meshmates/
+/company/news/
+/company/brand/
+/careers/programs/
+/solutions/platform-engineering/
+/solutions/gitops/
+/service-mesh-landscape/
+
+# (3) One page per layout: collection singles, taxonomy term, Sistent docs, company/legal templates
+/blog/ai/agentsmd-one-file-to-guide-them-all/
+/blog/category/announcements/
+/cloud-native-management/meshery/integrations/istio/
+/community/members/lee-calcote/
+/community/handbook/contribution/
+/community/events/kubecon-cloudnativecon-eu-paris-france-2024/
+/company/news/cncf-adopts-meshery-the-service-mesh-management-plane/
+/programs/gsoc/2024/
+/resources/case-study/hpes-adoption-of-meshery-and-kanvas/
+/learn/learning-paths/mastering-kubernetes-for-engineers/
+/projects/sistent/
+/projects/sistent/components/button/

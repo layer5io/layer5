@@ -1,0 +1,7 @@
+{{- /* /sitemap-0.xml: gatsby-plugin-sitemap's page list (gatsby-config.js serialize: changefreq daily, priority 0.7),
+     same namespaces as live. Which pages: partials/sitemap-urls.html. URLs keep Hugo's trailing slash (P1-09), like
+     the canonical links. Output format SitemapPages (hugo.yaml). */ -}}
+{{- printf `<?xml version="1.0" encoding="UTF-8"?>` | safeHTML -}}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+{{- range partial "sitemap-urls.html" . }}<url><loc>{{ . }}</loc><changefreq>daily</changefreq><priority>0.7</priority></url>{{ end -}}
+</urlset>

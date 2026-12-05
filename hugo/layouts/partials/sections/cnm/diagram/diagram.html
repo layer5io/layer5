@@ -14,7 +14,7 @@
         <h2 class="dg__heading">{{ $r.heading }}</h2>
         <p class="dg__caption">{{ $r.caption }}</p>
         {{- with $r.link }}
-        <a class="dg__link" href="{{ . }}">{{ $r.link_text }} &rarr;</a>
+        <a class="dg__link" href="{{ partial "functions/href.html" . }}">{{ $r.link_text }} &rarr;</a>
         {{- end }}
       </div>
       {{- if not (modBool $i 2) }}

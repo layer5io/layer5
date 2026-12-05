@@ -231,7 +231,7 @@ While default shapes, colors, and icons are provided for components and annotati
   <img src="create-annotation.gif" width="100%" align="center" />
 </a>
 
-**_Edge Style Guide:_** To learn more about the available arrow edge styles, See Edge Sytle Guide(https://docs.meshery.io/extensions/edges-shape-guide).
+**_Edge Style Guide:_** To learn more about the available arrow edge styles, See [Edge Style Guide](https://docs.meshery.io/extensions/edges-shape-guide).
 
 Every other Component and Annotation that has been discussed can be customized using the method shown above.
 

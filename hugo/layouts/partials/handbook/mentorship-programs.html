@@ -16,7 +16,7 @@
         {{- $p := . }}
         {{- with $page.Resources.Get .image }}
           {{- if $p.inline }}
-          <div class="hb-program__logo" role="img" aria-label="{{ $p.name }}">{{ .Content | safeHTML }}</div>
+          <div class="hb-program__logo" role="img" aria-label="{{ $p.name }}">{{ .Content | partial "content.html" }}</div>
           {{- else }}
           <img src="{{ .RelPermalink }}" alt="{{ $p.name }}" title="Click to know More about our partner" loading="lazy">
           {{- end }}

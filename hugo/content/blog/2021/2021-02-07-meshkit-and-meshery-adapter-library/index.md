@@ -39,7 +39,7 @@ Another advantage MeshKit that it is not necessary to use the command line versi
 and better logging and error handling integration.
 
 <a href="https://github.com/layer5io/meshkit" target="_blank" rel="noreferrer">MeshKit</a> is simple and straight
-forward to use, as the following code example illustrates.{" "}
+forward to use, as the following code example illustrates. 
 
 ```go
 package main

@@ -22,7 +22,7 @@
 <div class="{{ $cardClass }}">
   {{- with $image -}}
   <div class="card__media">
-    <img src="{{ if or (hasPrefix . "http://") (hasPrefix . "https://") }}{{ . }}{{ else }}{{ . | strings.TrimPrefix "/" | relURL }}{{ end }}" alt="{{ $imageAlt }}" loading="lazy">
+    <img src="{{ if or (hasPrefix . "http://") (hasPrefix . "https://") }}{{ . }}{{ else }}{{ . | strings.TrimPrefix "/" | partial "functions/rel.html" }}{{ end }}" alt="{{ $imageAlt }}" loading="lazy">
   </div>
   {{- end -}}
   <div class="card__body">
@@ -34,7 +34,7 @@
       {{- if $url -}}
         {{- $isHttp := or (hasPrefix $url "http://") (hasPrefix $url "https://") -}}
         {{- $ext := or $isHttp (hasPrefix $url "#") (hasPrefix $url "mailto:") -}}
-        <a href="{{ if $ext }}{{ $url }}{{ else }}{{ $url | strings.TrimPrefix "/" | relURL }}{{ end }}"{{ if $isHttp }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ . }}</a>
+        <a href="{{ if $ext }}{{ $url }}{{ else }}{{ $url | strings.TrimPrefix "/" | partial "functions/rel.html" }}{{ end }}"{{ if $isHttp }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ . }}</a>
       {{- else -}}
         {{ . }}
       {{- end -}}

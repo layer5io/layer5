@@ -7,6 +7,7 @@ author: "Lee Calcote"
 abstract: "Planning to build a microservice-driven cloud native application or looking to modernize existing application services?"
 aliases:
   - /books/the-enterprise-path-to-service-mesh-architectures-2nd-edition/
+  - /books/the-enterprise-path-to-service-mesh-architectures-2nd-Edition/
 slug: the-enterprise-path-to-service-mesh-architectures-2nd-Edition
 url: /learn/service-mesh-books/the-enterprise-path-to-service-mesh-architectures-2nd-edition/
 ---

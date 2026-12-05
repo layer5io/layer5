@@ -23,7 +23,7 @@ Creating designs in Kanvas is a seamless process that enables you to visualize, 
 
 <h2 class="chapter-sub-heading">Accessing Designer Mode</h2>
 
-1. Log in to [Meshery Playground](https://meshery.layer5.io/). After successfully logging in, you'll land on the dashboard.
+1. Log in to [Meshery Playground](https://cloud.layer5.io/). After successfully logging in, you'll land on the dashboard.
 
 2. In the Cloud Native Playground tile, click **Explore** to navigate to Kanvas.
 
@@ -149,7 +149,7 @@ When working with Kanvas, you can effortlessly integrate various design files to
 
 Integrating your GitHub account with Meshery unlocks the ability to import files as designs directly from your repositories, enhancing your collaboration and version control processes. This integration allows you to streamline your workflow, ensuring that your design infrastructure is always up-to-date and aligned with your source code. To get started with integrating GitHub into Meshery, follow the comprehensive guide available [here](https://docs.layer5.io/cloud/getting-started/github-integration/).
 
-After importing your designs, they will appear in the [catalog](https://meshery.layer5.io/catalog).
+After importing your designs, they will appear in the [catalog](https://cloud.layer5.io/catalog).
 
 <a href="catalog.png">
   <img src="catalog.png" width="100%" align="center" />

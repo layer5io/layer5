@@ -5,7 +5,7 @@
   <header class="hb-band"><h1>{{ .Title }}</h1></header>
   <div class="hb-home__subtitle"><h2>Explore the Layer5 Community</h2></div>
   <div class="hb-home__cards">
-    <a class="hb-card" href="{{ "community/adventures-of-five-and-friends/" | relURL }}">
+    <a class="hb-card" href="{{ "community/adventures-of-five-and-friends/" | partial "functions/rel.html" }}">
       <span class="hb-card__head">Meet Five</span>
       <span class="hb-card__line"></span>
       {{ partial "image.html" (dict "page" . "src" "images/community/adventures-of-five/meet-five.webp" "alt" "Meet Five, our intergalactic Cloud Native Hero" "sizes" "400px") }}

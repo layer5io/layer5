@@ -16,12 +16,12 @@
       <h1 class="sol-hero__heading">{{ $h.heading }}</h1>
       <p class="sol-hero__text">{{ $h.sub_heading }}</p>
       {{- if $solution }}
-      <a class="g-btn g-btn--primary sol-hero__btn" href="{{ "cloud-native-management/meshery" | relURL }}">
-        {{- (resources.Get "images/solutions/common/icons/download-cloud.svg").Content | safeHTML }}See Meshery</a>
+      <a class="g-btn g-btn--primary sol-hero__btn" href="{{ "cloud-native-management/meshery" | partial "functions/rel.html" }}">
+        {{- (resources.Get "images/solutions/common/icons/download-cloud.svg").Content | partial "content.html" }}See Meshery</a>
       {{- else }}
       {{- $url := $h.cta_url | default "https://cloud.layer5.io" -}}
       {{- $ext := cond (isset $h "cta_external") $h.cta_external true }}
-      <a class="g-btn g-btn--primary sol-hero__btn" href="{{ cond (hasPrefix $url "/") ($url | strings.TrimPrefix "/" | relURL) $url }}"{{ if $ext }} target="_blank" rel="noreferrer"{{ end }}>{{ $h.cta_title | default "Try Now!" }}</a>
+      <a class="g-btn g-btn--primary sol-hero__btn" href="{{ cond (hasPrefix $url "/") ($url | strings.TrimPrefix "/" | partial "functions/rel.html") $url }}"{{ if $ext }} target="_blank" rel="noreferrer"{{ end }}>{{ $h.cta_title | default "Try Now!" }}</a>
       {{- end }}
     </div>
     <div class="sol-hero__media">

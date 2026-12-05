@@ -41,7 +41,7 @@
   {{- end -}}
 {{- else -}}
   {{- with $r.url -}}
-    <img src="{{ . }}" alt="{{ $alt }}"{{ $cls }}{{ $hidden }} loading="{{ $loading }}"{{ $prio }} decoding="async">
+    <img src="{{ partial "functions/href.html" . }}" alt="{{ $alt }}"{{ $cls }}{{ $hidden }} loading="{{ $loading }}"{{ $prio }} decoding="async">
   {{- else -}}
     {{- $where := "a layout" }}{{ with $.page }}{{ with .File }}{{ $where = .Path }}{{ end }}{{ end -}}
     {{- warnf "image.html: %q not found (page bundle → assets/images/ → static/) for %s" $.src $where -}}

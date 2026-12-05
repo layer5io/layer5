@@ -3,7 +3,7 @@
 {{- $close := resources.Get "images/home/corner-popup/closeIcon.svg" -}}
 <div class="corner-popup" data-corner-popup hidden>
   <div class="corner-popup__inner">
-    <button type="button" class="corner-popup__close" aria-label="Close popup" data-corner-popup-close>{{ replace $close.Content "<svg " "<svg aria-hidden=\"true\" focusable=\"false\" " | safeHTML }}</button>
+    <button type="button" class="corner-popup__close" aria-label="Close popup" data-corner-popup-close>{{ replace $close.Content "<svg " "<svg aria-hidden=\"true\" focusable=\"false\" " | partial "content.html" }}</button>
     <a href="https://play.meshery.io/">{{ partial "image.html" (dict "src" "home/corner-popup/power-of-meshery-small.webp" "alt" "Explore Meshery's cloud native playground" "class" "corner-popup__image" "sizes" "260px") }}</a>
     <a class="g-btn g-btn--primary corner-popup__btn" href="https://play.meshery.io/" target="_blank" rel="noreferrer">Access Playground</a>
   </div>

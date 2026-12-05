@@ -9,4 +9,5 @@ scripts: [home-base]
 reviews_title: "Hear what other users have to say..."
 # Gatsby: src/pages/solutions/gitops/performance-management.js → sections/gitops/PerformanceManagementPage.js
 # (styles: sections/gitops/snapshot.style.js, shared with the snapshot page → assets/css/sections/solutions-gitops.css).
+image: /images/meshery-logo-dark-text.webp  # Gatsby <SEO image>
 ---

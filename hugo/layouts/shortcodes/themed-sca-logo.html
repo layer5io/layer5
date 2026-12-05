@@ -1,9 +1,9 @@
-{{- $dark := "images/programs/sca-dark.svg" | relURL -}}
-{{- $light := "images/programs/sca.svg" | relURL -}}
+{{- $dark := "images/programs/sca-dark.svg" | partial "functions/rel.html" -}}
+{{- $light := "images/programs/sca.svg" | partial "functions/rel.html" -}}
 {{- with .Page.Resources.GetMatch "sca-dark.svg" }}{{ $dark = .RelPermalink }}{{ end -}}
 {{- with .Page.Resources.GetMatch "sca.svg" }}{{ $light = .RelPermalink }}{{ end -}}
 {{- /* Light and dark logos; [data-theme] shows one (themed-img__* in components.css), so the site toggle switches them. */ -}}
 <span class="sca-logo-picture">
-  <img src="{{ $light }}" alt="She Code Africa logo" class="sca_logo themed-img__light">
-  <img src="{{ $dark }}" alt="She Code Africa logo" class="sca_logo themed-img__dark">
+  <img src="{{ partial "functions/href.html" $light }}" alt="She Code Africa logo" class="sca_logo themed-img__light">
+  <img src="{{ partial "functions/href.html" $dark }}" alt="She Code Africa logo" class="sca_logo themed-img__dark">
 </span>

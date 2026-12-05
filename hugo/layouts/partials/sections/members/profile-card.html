@@ -24,6 +24,6 @@
     <span class="member-card__name">{{ $name }}</span>
   </a>
   {{- with $mm }}
-  <a class="member-card__meshmate" href="{{ "/community/meshmates" | relURL }}"><img src="{{ partial "sections/members/asset.html" . }}" alt="MeshMate" width="28" height="28"></a>
+  <a class="member-card__meshmate" href="{{ "/community/meshmates" | partial "functions/rel.html" }}"><img src="{{ partial "sections/members/asset.html" . }}" alt="MeshMate" width="28" height="28"></a>
   {{- end }}
 </li>

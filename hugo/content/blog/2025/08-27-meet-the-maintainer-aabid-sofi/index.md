@@ -20,7 +20,7 @@ categories: ["Open Source"]
 
 {{< meet-the-maintainer >}}
 <div class="intro">
-  Continuing in our Meet the Maintainer series, we have{" "}
+  Continuing in our Meet the Maintainer series, we have 
 [Aabid Sofi](/community/members/aabid-sofi). Aabid is a
   maintainer of [Meshery UI](/cloud-native-management/meshery).
   In this interview, we get to know Aabid a little better and learn about his
@@ -145,7 +145,7 @@ categories: ["Open Source"]
 <div class="note">
   <img src="./forklift.svg" />
   The Meshery project moves at an impressive pace thanks to maintainers like
-  Aabid. Be like Aabid. Join the{" "}
+  Aabid. Be like Aabid. Join the 
 <a href="https://slack.layer5.io">Layer5 Slack</a> and say “hi".
 </div>
 {{< /meet-the-maintainer >}}

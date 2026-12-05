@@ -4,5 +4,5 @@
 */ -}}
 {{- $rows := site.Data.sistent.pages.spacing.tokens -}}
 {{- $t := partial "sections/sistent/pages/spacing-table.html" $rows -}}
-<div class="sp-baseline">{{ replace (string .Content) "<!-- sp-table:tokens -->" $t | safeHTML }}</div>
+<div class="sp-baseline">{{ replace (string (partial "content.html" .)) "<!-- sp-table:tokens -->" $t | partial "content.html" }}</div>
 {{- partial "island.html" (dict "page" . "name" "sistent/pages") -}}

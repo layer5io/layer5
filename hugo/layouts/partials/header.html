@@ -23,9 +23,13 @@
             <button class="nav__toggle" type="button" data-menu-toggle aria-haspopup="true" aria-expanded="false" aria-controls="{{ $panelId }}" aria-label="{{ .name }} menu" hidden>
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
+            {{- /* ScrollspyMenu.js .dropdown: left column (.hr) = title, links, action links; right = nav/aside.html. */}}
             <div class="mega" id="{{ $panelId }}" data-menu-panel hidden>
-              <div class="mega__card">
-                <p class="mega__title" aria-hidden="true">{{ .name }}</p>
+              <div class="mega__card{{ with .aside }} mega__card--{{ .type }}{{ end }}">
+               <div class="mega__col">
+                {{- /* Live's section heading links to the menu page; the top-level link above already does, so it is
+                       skipped in the Tab order. */}}
+                <a class="mega__title" href="{{ partial "functions/href.html" .path }}" tabindex="-1">{{ .name }}</a>
                 <ul class="mega__list">
                   {{ range .items }}
                     <li class="mega__group">
@@ -40,9 +44,11 @@
                 </ul>
                 {{ with .actions }}
                   <ul class="mega__actions">
-                    {{ range . }}<li>{{ partial "nav-link.html" (dict "item" . "origin" $nav.legacy_origin "page" $page "class" "mega__action") }}</li>{{ end }}
+                    {{ range . }}<li>{{ partial "nav-link.html" (dict "item" . "origin" $nav.legacy_origin "page" $page "class" "mega__action" "arrow" true) }}</li>{{ end }}
                   </ul>
                 {{ end }}
+               </div>
+                {{- with .aside }}{{ partialCached "nav/aside.html" $menu $menu.name }}{{ end }}
               </div>
             </div>
           </div>
@@ -58,9 +64,9 @@
       {{- /* Mobile only (<= 1100px): live shows Get Started and Playground at the bottom of the menu card. */}}
       <div class="nav__mobile-extra">
         {{- range $nav.cta }}{{ if eq .style "primary" }}
-        <a class="btn-nav btn-nav--primary" href="{{ .path }}" data-signed-out>{{ .name }}</a>
+        <a class="btn-nav btn-nav--primary" href="{{ partial "functions/href.html" .path }}" data-signed-out>{{ .name }}</a>
         {{- else }}
-        <a class="nav__link nav__link--extra" href="{{ .path }}">{{ .name }}</a>
+        <a class="nav__link nav__link--extra" href="{{ partial "functions/href.html" .path }}">{{ .name }}</a>
         {{- end }}{{ end }}
         <button class="nav__link nav__link--extra nav__search" type="button" data-search-open>Search</button>
       </div>
@@ -70,7 +76,7 @@
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
       {{- range $nav.cta }}
-      <a class="btn-nav btn-nav--{{ .style }}" id="{{ .id }}" href="{{ .path }}" data-signed-out>{{ .name }}</a>
+      <a class="btn-nav btn-nav--{{ .style }}" id="{{ .id }}" href="{{ partial "functions/href.html" .path }}" data-signed-out>{{ .name }}</a>
       {{- end }}
       {{- with $nav.account }}
       <div class="account" data-account data-api="{{ .api }}" data-token-cookie="{{ .token_cookie }}" data-logout="{{ .logout }}" hidden>
@@ -79,9 +85,9 @@
         </button>
         <ul class="account__menu plain" id="account-menu" hidden>
           {{- range .links }}
-          <li><a class="account__item" href="{{ replace .path "{id}" "" }}" target="_blank" rel="noopener noreferrer" data-href-template="{{ .path }}"><img src="{{ printf "images/chrome/%s" .icon | relURL }}" alt="" width="24" height="24" loading="lazy">{{ .name }}</a></li>
+          <li><a class="account__item" href="{{ replace .path "{id}" "" }}" target="_blank" rel="noopener noreferrer" data-href-template="{{ .path }}"><img src="{{ printf "images/chrome/%s" .icon | partial "functions/rel.html" }}" alt="" width="24" height="24" loading="lazy">{{ .name }}</a></li>
           {{- end }}
-          <li><button class="account__item" type="button" data-account-logout><img src="{{ "images/chrome/logout-icon.svg" | relURL }}" alt="" width="24" height="24" loading="lazy">Logout</button></li>
+          <li><button class="account__item" type="button" data-account-logout><img src="{{ "images/chrome/logout-icon.svg" | partial "functions/rel.html" }}" alt="" width="24" height="24" loading="lazy">Logout</button></li>
         </ul>
       </div>
       {{- end }}

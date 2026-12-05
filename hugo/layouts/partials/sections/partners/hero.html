@@ -7,7 +7,7 @@
   <div class="partner-container-body">
     <div class="partner-text">{{ $h.body }}</div>
     <div class="partner-button">
-      <a class="btn btn-primary partner-btn" href="{{ $h.button_url }}">
+      <a class="btn btn-primary partner-btn" href="{{ partial "functions/href.html" $h.button_url }}">
         {{- partial "image.html" (dict "page" .page "src" $h.button_icon "decorative" true) -}}
         <span>{{ $h.button_text }}</span>
       </a>

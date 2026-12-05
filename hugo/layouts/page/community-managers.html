@@ -24,7 +24,7 @@
     </div>
     <div class="cm-managers__meet">
       <h2>{{ $d.more.heading }}</h2>
-      <p>{{ $d.more.body | safeHTML }}</p>
+      <p>{{ $d.more.body | partial "content.html" }}</p>
     </div>
     {{ partial "sections/community/code-of-conduct.html" . }}
   </div>

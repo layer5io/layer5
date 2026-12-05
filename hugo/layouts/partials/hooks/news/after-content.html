@@ -1,9 +1,9 @@
 {{- /* News single: sidebar (Sidebar.js), the source line and Latest News (the 6 newest news posts minus this one). */ -}}
 <aside class="rn-news-sidebar" aria-label="Press">
   {{- with .Params.presskit }}
-  <a class="btn btn-primary rn-news-sidebar__btn" href="{{ if hasPrefix . "/" }}{{ . | strings.TrimPrefix "/" | relURL }}{{ else }}{{ . }}{{ end }}">{{ partial "sections/news/icon.html" "download" }} Press Kit</a>
+  <a class="btn btn-primary rn-news-sidebar__btn" href="{{ if hasPrefix . "/" }}{{ . | strings.TrimPrefix "/" | partial "functions/rel.html" }}{{ else }}{{ . }}{{ end }}">{{ partial "sections/news/icon.html" "download" }} Press Kit</a>
   {{- end }}
-  <a class="btn btn-secondary rn-news-sidebar__btn" href="{{ "company/brand" | relURL }}">Layer5 Brand Kit</a>
+  <a class="btn btn-secondary rn-news-sidebar__btn" href="{{ "company/brand" | partial "functions/rel.html" }}">Layer5 Brand Kit</a>
   <a class="rn-news-sidebar__media" href="mailto:press@layer5.io" target="_blank" rel="noreferrer">
     <h5>Media Contacts</h5>
     <p>Kate Suttons</p>
@@ -14,14 +14,14 @@
     <h4 class="rn-news-sidebar__cta-heading">Kanvas</h4>
     <div class="rn-news-sidebar__cta-body">
       <h3 class="rn-news-sidebar__cta-text">Your friendly cloud native visual editor.</h3>
-      <a class="btn btn-primary" href="{{ "cloud-native-management/kanvas" | relURL }}">Try Now!</a>
+      <a class="btn btn-primary" href="{{ "cloud-native-management/kanvas" | partial "functions/rel.html" }}">Try Now!</a>
     </div>
   </div>
 </aside>
 {{- with .Params.source_url }}
-<p class="rn-news-source">Originally published on <a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $.Params.author }}</a></p>
+<p class="rn-news-source">Originally published on <a href="{{ partial "functions/href.html" . }}" target="_blank" rel="noopener noreferrer">{{ $.Params.author }}</a></p>
 {{- else }}{{ with .Params.eurl }}
-<p class="rn-news-source">Read the full article on <a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $.Params.author }}</a></p>
+<p class="rn-news-source">Read the full article on <a href="{{ partial "functions/href.html" . }}" target="_blank" rel="noopener noreferrer">{{ $.Params.author }}</a></p>
 {{- end }}{{ end }}
 {{- $self := . -}}
 {{- $latest := slice -}}

@@ -13,7 +13,7 @@
       </div>
       <p class="products__card-text">{{ .text }}</p>
       <div class="products__card-bottom">
-        <a class="products__learn" href="{{ if hasPrefix .url "http" }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}" aria-label="Learn more about {{ .title }}">Learn more</a>
+        <a class="products__learn" href="{{ if hasPrefix .url "http" }}{{ .url }}{{ else }}{{ .url | partial "functions/rel.html" }}{{ end }}" aria-label="Learn more about {{ .title }}">Learn more</a>
       </div>
     </li>
     {{- end }}

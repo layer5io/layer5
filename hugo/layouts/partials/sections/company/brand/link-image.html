@@ -7,7 +7,7 @@
   <div class="b-col b-col-xs-12">
     {{- with $b.text }}<p class="layerH3">{{ . }}</p>{{ end }}
     <div class="b-row bookmarks">
-      <a href="{{ $b.url | relURL }}" target="_blank" rel="noreferrer">{{ partial "sections/company/brand/img.html" (dict "page" $.page "src" $b.src "alt" $b.alt "class" "bookmarks") }}</a>
+      <a href="{{ $b.url | partial "functions/rel.html" }}" target="_blank" rel="noreferrer">{{ partial "sections/company/brand/img.html" (dict "page" $.page "src" $b.src "alt" $b.alt "class" "bookmarks") }}</a>
     </div>
   </div>
 </div>

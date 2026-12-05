@@ -10,7 +10,7 @@
   "blog" "Blog" "news" "News" "resources" "Resources" "service-mesh-books" "Resources"
   "integrations" "Integrations" "handbook" "Handbook" "learn" "Learn" "workshops" "Learn"
   "events" "Events" "members" "Members" "programs" "Programs" "careers" "Company" "company" "Company" -}}
-{{- $path := strings.TrimPrefix (strings.TrimSuffix "/" ("" | relURL)) .RelPermalink -}}
+{{- $path := strings.TrimPrefix (strings.TrimSuffix "/" ("" | partial "functions/rel.html")) .RelPermalink -}}
 {{- if not (or (in $skipKinds .Kind) (in $skipSections .Section) (in $skipPaths $path) (eq .Params.search false)) -}}
   {{- $section := index $labels .Section | default "Pages" -}}
   {{- printf ` data-pagefind-body data-pagefind-filter="section:%s" data-pagefind-meta="title:%s"` $section (.Title | htmlEscape) | safeHTML -}}

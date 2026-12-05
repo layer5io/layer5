@@ -9,7 +9,7 @@
     <div class="lh-labs__courses">
       {{- range $d.courses }}
       <div class="lh-labs__course">
-        <a class="lh-labs__course-btn" href="{{ .url | relURL }}">{{ .text }}</a>
+        <a class="lh-labs__course-btn" href="{{ .url | partial "functions/rel.html" }}">{{ .text }}</a>
       </div>
       {{- end }}
       {{ partial "image.html" (dict "src" "learn/oreilly-logo-rgb.svg" "alt" "O'Reilly logo" "class" "lh-labs__oreilly") }}
@@ -20,7 +20,7 @@
     <div class="lh-labs__cards">
       {{- range $d.scenarios }}
       <div class="lh-labs__col">
-        <a class="lh-labs__link" href="{{ .url | relURL }}">
+        <a class="lh-labs__link" href="{{ .url | partial "functions/rel.html" }}">
           <div class="lh-labs__card">
             <h4>{{ .title }}</h4>
             <p>{{ .info }}</p>

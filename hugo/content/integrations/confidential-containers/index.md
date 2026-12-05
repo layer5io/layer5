@@ -3,7 +3,7 @@ title: Confidential Containers
 subtitle: Collaborative and visual infrastructure as design for Confidential Containers
 integrationIcon: icons/color/confidential-containers-color.svg
 darkModeIntegrationIcon: icons/white/confidential-containers-white.svg
-docURL: https://docs.meshery.io/extensibility/integrations/confidential containers
+docURL: https://docs.meshery.io/extensibility/integrations/confidential-containers
 description: 
 category: Runtime
 subcategory: Security & Compliance

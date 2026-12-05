@@ -93,7 +93,7 @@
           <div class="g-col g-col--md-4 sdr-journey__step">
             <div class="sdr-journey__card">
               <div class="sdr-journey__number">{{ .number }}</div>
-              <div class="sdr-journey__icon">{{ (resources.Get (printf "images/solutions/devrel/icons/%s.svg" .icon)).Content | safeHTML }}</div>
+              <div class="sdr-journey__icon">{{ (resources.Get (printf "images/solutions/devrel/icons/%s.svg" .icon)).Content | partial "content.html" }}</div>
               <h3>{{ .title }}</h3>
               <p>{{ .description }}</p>
             </div>

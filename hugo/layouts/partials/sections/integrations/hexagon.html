@@ -10,10 +10,10 @@
   {{- if $inactive }}<div class="ig-hex ig-hex--inactive">{{ else }}<a class="ig-hex" href="{{ .RelPermalink }}">{{ end }}
     <span class="ig-hex__inner">
       {{- if and $dark (ne $dark $light) }}
-      <img class="ig-hex__icon ig-theme--light" src="{{ $light }}" alt="{{ .Title }}" width="70" height="70" loading="lazy">
-      <img class="ig-hex__icon ig-theme--dark" src="{{ $dark }}" alt="{{ .Title }}" width="70" height="70" loading="lazy">
+      <img class="ig-hex__icon ig-theme--light" src="{{ partial "functions/href.html" $light }}" alt="{{ .Title }}" width="70" height="70" loading="lazy">
+      <img class="ig-hex__icon ig-theme--dark" src="{{ partial "functions/href.html" $dark }}" alt="{{ .Title }}" width="70" height="70" loading="lazy">
       {{- else }}
-      <img class="ig-hex__icon" src="{{ $light }}" alt="{{ .Title }}" width="70" height="70" loading="lazy">
+      <img class="ig-hex__icon" src="{{ partial "functions/href.html" $light }}" alt="{{ .Title }}" width="70" height="70" loading="lazy">
       {{- end }}
       <span class="ig-hex__title" aria-hidden="true">{{ .Title }}</span>
     </span>

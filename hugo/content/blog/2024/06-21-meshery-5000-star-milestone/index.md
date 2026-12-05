@@ -74,9 +74,9 @@ As we celebrate this milestone, we also recognize that this is just the beginnin
 #### Reflections on the Journey
 
   For many, contributing to Meshery has been more than a technical endeavor; it has been a personal and professional growth journey.
-{" "}
+ 
   {{< blockquote quote="Meshery has been a fantastic platform for honing my technical skills and learning from an incredibly supportive community." person="Alex Johnson, Contributor" >}}
-{" "}
+ 
   Each contribution, big or small, has been a stepping stone, enhancing technical prowess and fostering essential soft skills like communication and collaboration.
 
 ## The Journey Has Just Begun

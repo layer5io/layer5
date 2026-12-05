@@ -36,7 +36,7 @@
         </div>
         <div class="career-single__logo">{{ partial "image.html" (dict "src" "images/app/layer5-colorMode.svg" "alt" "Layer5 logo" "inline" true) }}</div>
       </div>
-      <div class="career-body">{{ .Content }}</div>
+      <div class="career-body">{{ partial "content.html" . }}</div>
     </div>
   </div>
 </div>

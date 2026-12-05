@@ -9,7 +9,7 @@
       <h3>{{ .title }}</h3>
       <p class="pg-feature__desc">{{ .text }}</p>
       {{- with .url }}
-      <a class="cnm-btn pg-feature__btn" href="{{ . }}">Learn more</a>
+      <a class="cnm-btn pg-feature__btn" href="{{ partial "functions/href.html" . }}">Learn more</a>
       {{- end }}
     </div>
     <div class="pg-feature__image{{ if .scaled }} pg-feature__image--scaled{{ end }}">

@@ -17,7 +17,7 @@
             {{- range $c.scenarios }}
             <li class="l5-labs__card-col" data-scenario>
               <div class="l5-scenario">
-                <a class="l5-scenario__site" href="{{ .link | relURL }}" aria-label="Open {{ .title }}">{{ partial "sections/learn/collections/icon.html" "external" }}</a>
+                <a class="l5-scenario__site" href="{{ .link | partial "functions/rel.html" }}" aria-label="Open {{ .title }}">{{ partial "sections/learn/collections/icon.html" "external" }}</a>
                 <div class="l5-scenario__row">
                   <div class="l5-scenario__cover">{{ partial "image.html" (dict "src" .cover "decorative" true "class" "l5-scenario__image") }}</div>
                   <div class="l5-scenario__desc">

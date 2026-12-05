@@ -1,0 +1,18 @@
+{{- /* /meshery-community-feed.xml: gatsby-plugin-feed "FEED 3: Meshery Community" (gatsby-config.js). Published blog,
+     resources, news and events, newest first; every event plus posts with a Meshery / Announcements / Events category
+     and a Community / Meshery / mesheryctl tag; the first 30. Items carry content:type, content:category and
+     content:tags (partials/rss/item.html). Output format MesheryFeed on the home page (hugo.yaml).
+     No public consumer turned up in a GitHub code search (Dec 2026), but outside tools may read it: keep the element
+     names and the guids as they are. */ -}}
+{{- $cats := slice "Meshery" "Announcements" "Events" -}}
+{{- $tags := slice "Community" "Meshery" "mesheryctl" -}}
+{{- $items := slice -}}
+{{- range (where site.RegularPages "Section" "in" (slice "blog" "resources" "news" "events")).ByDate.Reverse -}}
+  {{- if lt (len $items) 30 -}}
+    {{- $tagged := false }}{{ range .Params.tags }}{{ if in $tags . }}{{ $tagged = true }}{{ end }}{{ end -}}
+    {{- if or (eq .Section "events") (and (in $cats .Params.category) $tagged) }}{{ $items = $items | append . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- partial "rss/channel-open.html" (dict "title" "Meshery RSSFeed" "self" "/meshery-community-feed.xml") -}}
+{{- range $items }}{{ partial "rss/item.html" (dict "page" . "meshery" true) }}{{ end -}}
+</channel></rss>

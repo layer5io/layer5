@@ -27,11 +27,11 @@
         {{- $s := "" }}{{ with $v }}{{ $s = printf "%v" . }}{{ end }}
         <td>
           {{- if eq .key "name" -}}
-            <a href="{{ $row.link }}" rel="nofollow"{{ with $row.desc }} title="{{ . }}"{{ end }}>{{ $s }}</a>
+            <a href="{{ partial "functions/href.html" $row.link }}" rel="nofollow"{{ with $row.desc }} title="{{ . }}"{{ end }}>{{ $s }}</a>
           {{- else if eq .key "tool" -}}
-            <a href="{{ $row.link }}" rel="nofollow">{{ $s }}</a>
+            <a href="{{ partial "functions/href.html" $row.link }}" rel="nofollow">{{ $s }}</a>
           {{- else if eq $s "Project shutdown" -}}
-            <a href="{{ $row.tmp_link }}" rel="nofollow">{{ $s }}</a>
+            <a href="{{ partial "functions/href.html" $row.tmp_link }}" rel="nofollow">{{ $s }}</a>
           {{- else if in (slice "Yes" "Full") $s -}}
             {{ $passing }}
           {{- else if in (slice "No" "None") $s -}}

@@ -46,7 +46,7 @@
     {{- end }}
 
     <h2>Pricing, in plain terms</h2>
-    <p>Kanvas: free Personal plan to start. Team Designer and Team Operator are $16 per user per month. Enterprise is $44 per user per month. The two $16 plans are not the same: Team Designer includes GitOps Snapshots but not deployments or dry-runs, and Team Operator includes deployments and dry-runs but not GitOps Snapshots. Neither $16 plan alone covers the full GitOps review, dry-run, and deployment workflow; that workflow requires a plan that includes both capabilities. See <a href="/pricing">Layer5 pricing</a> for current prices and plan details.</p>
+    <p>Kanvas: free Personal plan to start. Team Designer and Team Operator are $16 per user per month. Enterprise is $44 per user per month. The two $16 plans are not the same: Team Designer includes GitOps Snapshots but not deployments or dry-runs, and Team Operator includes deployments and dry-runs but not GitOps Snapshots. Neither $16 plan alone covers the full GitOps review, dry-run, and deployment workflow; that workflow requires a plan that includes both capabilities. See <a href="{{ partial "functions/href.html" "/pricing" }}">Layer5 pricing</a> for current prices and plan details.</p>
     <p>Lucidchart: paid plans, with a limited free plan. diagrams.net: free and open source. Check the current pricing on each vendor site before you buy, since prices change.</p>
 
     <h2>Frequently asked questions</h2>
@@ -57,7 +57,7 @@
     </div>
     {{- end }}
 
-    <p>Start with <a href="/cloud-native-management/kanvas">Kanvas</a>, or try the design trial at <a href="https://www.kanvas.new">kanvas.new</a>. Deploying, dry-runs, and live-cluster operations require a Meshery deployment, not the kanvas.new trial.</p>
+    <p>Start with <a href="{{ partial "functions/href.html" "/cloud-native-management/kanvas" }}">Kanvas</a>, or try the design trial at <a href="https://www.kanvas.new">kanvas.new</a>. Deploying, dry-runs, and live-cluster operations require a Meshery deployment, not the kanvas.new trial.</p>
   </article>
 </div>
 {{ end }}

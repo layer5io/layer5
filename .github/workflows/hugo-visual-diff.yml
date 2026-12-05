@@ -1,0 +1,79 @@
+name: hugo-visual-diff
+
+# Phase 5 visual regression: screenshots live https://layer5.io and the Hugo build (375 / 1280 px, light / dark) for the
+# pages in hugo/scripts/visual-diff.urls and uploads a side-by-side report with pixel-diff scores.
+# On demand only (about 200 screenshot pairs; too slow and costly for every PR).
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated paths to compare (default: every URL in scripts/visual-diff.urls)"
+        type: string
+        default: ""
+      threshold:
+        description: "Default diff threshold (share of differing pixels, 0..1)"
+        type: string
+        default: "0.05"
+      fail_on_diff:
+        description: "Fail the run when a page is over its threshold and not approved"
+        type: boolean
+        default: false
+
+concurrency:
+  group: "hugo-visual-diff-${{ github.ref }}"
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: hugo
+
+env:
+  HUGO_VERSION: "0.162.1"          # same pin as hugo-migration.yml
+  PLAYWRIGHT_VERSION: "1.58.2"     # playwright-core and its matching Chromium
+
+jobs:
+  visual-diff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: hugo/package-lock.json
+
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      - name: Install island dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build site
+        run: hugo --minify --gc --logLevel warn
+
+      # playwright-core only for this job: not a package.json dependency (--no-save keeps package.json and the lock as they are).
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-audit --no-fund "playwright-core@${PLAYWRIGHT_VERSION}"
+          npx -y "playwright@${PLAYWRIGHT_VERSION}" install --with-deps chromium
+
+      - name: Visual diff (live vs Hugo)
+        env:
+          ONLY: ${{ inputs.only }}
+          THRESHOLD: ${{ inputs.threshold }}
+          FAIL: ${{ inputs.fail_on_diff && '--fail' || '' }}
+        run: |
+          node scripts/visual-diff.mjs --public public --out "$RUNNER_TEMP/visual-diff" \
+            --threshold "${THRESHOLD:-0.05}" ${ONLY:+--only "$ONLY"} $FAIL
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-diff-report
+          path: ${{ runner.temp }}/visual-diff
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,4 +1,4 @@
-.PHONY: serve build index test bench url-inventory check-urls verify-urls links migrate-dry help
+.PHONY: stale-public serve build index test bench url-inventory check-urls verify-urls links head-diff migrate-dry help
 HUGO ?= hugo
 SRC ?= ../src/collections
 # The live site is the Gatsby build deployed to this branch.
@@ -14,10 +14,15 @@ node_modules: package-lock.json
 	npm ci --no-audit --no-fund
 	@touch node_modules
 
-serve: node_modules ## dev server with live reload (full site, no "lite" mode)
+# public/sitemap.xml was a file before Phase 5; now /sitemap.xml/ is a redirect folder (content/sitemap-redirect.md).
+# Hugo can't replace a file with a folder, so a stale public/ from an older build fails with "not a directory".
+stale-public:
+	@if [ -f public/sitemap.xml ]; then rm -f public/sitemap.xml && echo "removed stale public/sitemap.xml"; fi
+
+serve: node_modules stale-public ## dev server with live reload (full site, no "lite" mode)
 	$(HUGO) server --disableFastRender --navigateToChanged
 
-build: node_modules ## production build into ./public
+build: node_modules stale-public ## production build into ./public
 	$(HUGO) --minify --gc
 
 index: build     ## build + Pagefind search index (pagefind.yml; the pinned pagefind from node_modules)
@@ -39,7 +44,7 @@ url-inventory:   ## list every live Gatsby URL into .bench/url-inventory.json (f
 
 check-urls:      ## compare ./public with the inventory, MISSING per collection (no build)
 	@test -f .bench/url-inventory.json || $(MAKE) url-inventory
-	node scripts/verify-urls.mjs --inventory .bench/url-inventory.json --public public --new public/sitemap.xml \
+	node scripts/verify-urls.mjs --inventory .bench/url-inventory.json --public public --new public/sitemap-0.xml \
 	  --allow scripts/verify-urls.allow --report .bench/verify-urls.json
 
 verify-urls: build ## build, then fail if a live URL outside the allow-list would 404
@@ -48,6 +53,11 @@ verify-urls: build ## build, then fail if a live URL outside the allow-list woul
 links:           ## internal link check of ./public; links to live URLs not built yet (inventory + allow-list) are "pending"
 	@test -f .bench/url-inventory.json || $(MAKE) url-inventory
 	node scripts/check-links.mjs --public public --inventory .bench/url-inventory.json
+
+head-diff:       ## SEO head tags of every inventory URL, Gatsby (gh-pages) vs ./public → .bench/head-diff.{md,json} (no build)
+	@test -f .bench/url-inventory.json -a -d .bench/live || $(MAKE) url-inventory
+	node scripts/head-diff.mjs snapshot --inventory .bench/url-inventory.json --gh-pages .bench/live --out .bench/gatsby-heads.json
+	node scripts/head-diff.mjs diff --gatsby .bench/gatsby-heads.json --public public --report .bench/head-diff
 
 migrate-dry:     ## dry-run the MDX converter against layer5 collections: make migrate-dry [SRC=../src/collections]
 	node scripts/migrate-mdx.mjs --src $(SRC) --dest content --dry-run --report .bench/migration-report.json

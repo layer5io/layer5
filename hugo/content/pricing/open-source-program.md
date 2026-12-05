@@ -14,6 +14,7 @@ form:
   submit_body: >-
     Your spot on the waiting list is now confirmed. We appreciate your patience as we process a growing
     number of applicants. Please await further communication regarding your acceptance and the start of the program.
+image: /images/Layer5-overview.svg  # Gatsby <SEO image>
 ---
 
 ## Who can Apply?

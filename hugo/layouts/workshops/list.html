@@ -25,7 +25,7 @@
               <div class="l5-workshop-card__actions">
                 <div class="l5-workshop-card__left">
                   {{- if and .Params.slack (eq .Params.status "delivered") }}
-                  <a class="l5-workshop-card__slack" href="{{ .Params.slack }}" target="_blank" rel="noreferrer">{{ partial "image.html" (dict "src" "socialIcons/slack-light.svg" "decorative" true) }}Slack</a>
+                  <a class="l5-workshop-card__slack" href="{{ partial "functions/href.html" .Params.slack }}" target="_blank" rel="noreferrer">{{ partial "image.html" (dict "src" "socialIcons/slack-light.svg" "decorative" true) }}Slack</a>
                   {{- end }}
                   <a class="l5-workshop-card__site" href="{{ .RelPermalink }}" aria-label="Open {{ .Title }}">{{ partial "sections/learn/collections/icon.html" "window" }}</a>
                 </div>

@@ -1,7 +1,7 @@
 ---
-title: "Redirect to /newcomers"
+title: "Redirect to /newcomers/"
 url: "/newcomer/"
-target: "/newcomers"
+target: "/newcomers/"
 layout: "redirect"
 outputs:
   - HTML

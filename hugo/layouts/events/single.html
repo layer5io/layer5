@@ -20,18 +20,18 @@
       {{- if and .Params.register $upcoming }}
       <div class="event-single__register" data-event-until="{{ $until }}">{{ partial "sections/events/register-form.html" . }}</div>
       {{- end }}
-      <div class="event-single__content">{{ .Content }}</div>
+      <div class="event-single__content">{{ partial "content.html" . }}</div>
       {{- if isset .Params "speakers" }}
       {{- $members := partialCached "sections/events/member-urls.html" . "members" }}
       <ul class="event-single__speakers">Speakers:
         {{- range $name := .Params.speakers }}
-        <li>{{ with index $members (lower $name) }}<a href="{{ . }}"><span>{{ $name }}</span></a>{{ else }}<span>{{ $name }}</span>{{ end }}</li>
+        <li>{{ with index $members (lower $name) }}<a href="{{ partial "functions/href.html" . }}"><span>{{ $name }}</span></a>{{ else }}<span>{{ $name }}</span>{{ end }}</li>
         {{- end }}
       </ul>
       {{- end }}
       {{- if and .Params.eurl $upcoming }}
       <div class="event-single__join" data-event-until="{{ $until }}">
-        <a class="btn btn-primary" href="{{ .Params.eurl }}" target="_blank" rel="noopener noreferrer"><span class="event-single__join-text">Join us at {{ .Title }}</span></a>
+        <a class="btn btn-primary" href="{{ partial "functions/href.html" .Params.eurl }}" target="_blank" rel="noopener noreferrer"><span class="event-single__join-text">Join us at {{ .Title }}</span></a>
       </div>
       {{- end }}
     </div>

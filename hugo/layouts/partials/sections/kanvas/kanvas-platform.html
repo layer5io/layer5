@@ -12,7 +12,7 @@
   <div class="kanvas-platform__blocks">
     {{- range $i, $p := $items }}
     <div class="kanvas-platform__block kanvas-platform__block--{{ cond (eq $i 0) "left" "right" }}">
-      <a class="kanvas-platform__item" href="{{ $p.url }}" target="_blank" rel="noopener noreferrer">
+      <a class="kanvas-platform__item" href="{{ partial "functions/href.html" $p.url }}" target="_blank" rel="noopener noreferrer">
         <h3>{{ $p.title }}</h3>
         {{ partial "image.html" (dict "src" $p.image "alt" $p.alt) }}
         <p>{{ $p.description }}</p>

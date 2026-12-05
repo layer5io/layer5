@@ -1,6 +1,6 @@
 {{- /* sections/solutions/devrel/list.html — a feature list (ul.caption in src/sections/Devrel-platform/content.js). Items are HTML. */ -}}
 <ul class="sdr-row__caption">
   {{- range . }}
-  <li>{{ . | safeHTML }}</li>
+  <li>{{ . | partial "content.html" }}</li>
   {{- end }}
 </ul>

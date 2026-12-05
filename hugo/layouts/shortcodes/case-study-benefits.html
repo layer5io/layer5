@@ -1,4 +1,4 @@
 <div class="case-study-benefits">
-  {{ .Inner | markdownify }}
+  {{ .Inner | markdownify | partial "content.html" }}
 </div>
 

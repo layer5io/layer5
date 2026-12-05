@@ -15,7 +15,7 @@
     <div class="ig-specs__card">
       <ul class="plain ig-specs__list">
         {{- range $d.features }}
-        <li><img src="{{ $tick }}" alt="" width="32" height="33" loading="lazy"><span>{{ . }}</span></li>
+        <li><img src="{{ partial "functions/href.html" $tick }}" alt="" width="32" height="33" loading="lazy"><span>{{ . }}</span></li>
         {{- end }}
       </ul>
     </div>

@@ -45,6 +45,6 @@ scaling, and management. It uses CRDs and Operator patterns for seamless integra
 
 <h3 class="chapter-sub-heading">Access Meshery Playground</h3>
 
-1. Log in to the [Meshery Playground](https://meshery.layer5.io/) using your credentials. On successful login, you should be at the dashboard. Press the **X** on the _Where do you want to start?_ popup to close it (if required).
+1. Log in to the [Meshery Playground](https://cloud.layer5.io/) using your credentials. On successful login, you should be at the dashboard. Press the **X** on the _Where do you want to start?_ popup to close it (if required).
 2. Click **Explore** in the Cloud Native Playground tile to navigate to _Kanvas_
 {{< /chapter-style >}}

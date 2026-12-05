@@ -24,11 +24,11 @@
           {{- range $d.why.items }}<p><strong>{{ .title }}</strong><br>{{ .body }}</p>{{ end }}
           <h2 class="cm-osp__h4 cm-osp__crit">{{ $d.criteria.heading }}</h2>
           <p class="cm-osp__intro">{{ $d.criteria.intro }}</p>
-          <ul>{{ range $d.criteria.items }}<li>{{ . | safeHTML }}</li>{{ end }}</ul>
+          <ul>{{ range $d.criteria.items }}<li>{{ . | partial "content.html" }}</li>{{ end }}</ul>
           <h2 class="cm-osp__h4 cm-osp__terms">{{ $d.terms.heading }}</h2>
           <ul>{{ range $d.terms.items }}<li>{{ . }}</li>{{ end }}</ul>
         </div>
-        <div class="col cm-osp__form">{{ .Content }}</div>
+        <div class="col cm-osp__form">{{ partial "content.html" . }}</div>
       </div>
     </div>
   </div>

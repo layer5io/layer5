@@ -1,7 +1,7 @@
 ---
-title: "Redirect to /careers/programs"
+title: "Redirect to /careers/programs/"
 url: "/programs/"
-target: "/careers/programs"
+target: "/careers/programs/"
 layout: "redirect"
 outputs:
   - HTML

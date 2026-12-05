@@ -61,7 +61,7 @@
         <div class="cm-landing__recognition-text">
           <p class="cm-kicker cm-kicker--dark">{{ $d.recognition.kicker }}</p>
           <h2 class="cm-h1">{{ $d.recognition.heading }}</h2>
-          {{- range $d.recognition.paragraphs }}<p>{{ . | safeHTML }}</p>{{ end }}
+          {{- range $d.recognition.paragraphs }}<p>{{ . | partial "content.html" }}</p>{{ end }}
           {{ partial "button.html" (dict "url" $d.recognition.button.url "text" $d.recognition.button.text "style" "primary") }}
         </div>
       </div>
@@ -76,7 +76,7 @@
         </div>
         <div class="col cm-half">
           {{ partial "image.html" (dict "src" "images/meshmate/meshmate-stack-colorMode.svg" "alt" "MeshMate" "inline" true "class" "cm-meshmate-logo") }}
-          <a class="cm-meshmate-link" href="{{ $d.meshmates.link.url | relURL }}">
+          <a class="cm-meshmate-link" href="{{ $d.meshmates.link.url | partial "functions/rel.html" }}">
             <span class="cm-meshmate-link__text">{{ $d.meshmates.link.text }}</span>
             <span class="cm-meshmate-link__icon" aria-hidden="true"><svg viewBox="0 0 448 512" width="20" height="20" fill="currentColor"><path d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"/></svg></span>
           </a>

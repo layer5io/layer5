@@ -27,6 +27,10 @@ module:
         - "five/**"          # /community/adventures-of-five-and-friends comic
         - "video/**"         # /cloud-native-management/meshery dashboard video
         - "blog/2024/11-05-what-is-the-kanvas-catalog/import-design-gif.gif"
+        - "llms.txt"         # /llms.txt, same file as live (P5 SEO parity)
+        # og:image of hand-written pages (front matter `image:`, partials/seo.html), at their live URLs.
+        - "images/Layer5-overview.svg"
+        - "images/layer5-community-sign.webp"
     # Declaring any assets mount drops the default one, so assets/ is listed explicitly.
     - source: assets
       target: assets
@@ -69,11 +73,33 @@ markup:
     startLevel: 2
     endLevel: 3
 
+# Live serves no /index.xml RSS per list page, only the four gatsby-plugin-feed feeds (P5 SEO parity): /blog/feed.xml
+# (BlogFeed), /news/feed.xml and /events/feed.xml (content pages with `outputs: [rss]`) and /meshery-community-feed.xml
+# (MesheryFeed). The sitemap keeps gatsby-plugin-sitemap's file names, /sitemap-index.xml → /sitemap-0.xml
+# (layouts/index.sitemapindex.xml, layouts/index.sitemappages.xml); Hugo's own /sitemap.xml is off (disableKinds) and
+# /sitemap.xml/ is a redirect stub to the index, as on live (content/sitemap-redirect.md).
+disableKinds: [sitemap]
 outputs:
-  home: [HTML, RSS]
-  section: [HTML, RSS]
+  home: [HTML, SitemapIndex, SitemapPages, MesheryFeed]
+  section: [HTML]
+  taxonomy: [HTML]
+  term: [HTML]
 
 outputFormats:
+  SitemapIndex:
+    mediaType: application/xml
+    baseName: sitemap-index
+    isPlainText: false
+    notAlternative: true
+  SitemapPages:
+    mediaType: application/xml
+    baseName: sitemap-0
+    notAlternative: true
+  # /meshery-community-feed.xml (gatsby-plugin-feed "Meshery RSSFeed"), template layouts/index.mesheryfeed.xml.
+  MesheryFeed:
+    mediaType: application/rss+xml
+    baseName: meshery-community-feed
+    notAlternative: true
   # /blog/feed.xml (gatsby-plugin-feed "Layer5 Blog"): the 20 newest posts. content/blog/_index.md opts in with
   # `outputs: [HTML, BlogFeed]`; template layouts/blog/list.blogfeed.xml.
   BlogFeed:

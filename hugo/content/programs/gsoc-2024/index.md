@@ -115,7 +115,7 @@ url: /programs/gsoc/2024/
   - Meshery clients (mesheryctl and Meshery UI) should be able to import/export MeshModels as OCI images.
   - Meshery clients (mesheryctl and Meshery UI) should be able to push/pull from OCI-compatible registries.
   - Stretch Goal: OCI image signing; Verify the authenticity of MeshModels using [cosign](https://github.com/sigstore/cosign).
-  - Target registries: Meshery Catalog (https://meshery.io/catalog), Artifact Hub.
+  - Target registries: Meshery Catalog (<https://meshery.io/catalog>), Artifact Hub.
 - **Recommended Skills:** Reactjs, Golang, GraphQL
 - **Mentor(s):** [Lee Calcote](/community/members/lee-calcote), [Abhishek Kumar](/community/members/abhishek-kumar)
 - **Expected project size:** 175 hours

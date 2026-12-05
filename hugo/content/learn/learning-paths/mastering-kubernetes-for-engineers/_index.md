@@ -10,6 +10,7 @@ slug: mastering-kubernetes-for-engineers
 url: /learn/learning-paths/mastering-kubernetes-for-engineers/
 learnpath: mastering-kubernetes-for-engineers
 pageType: learnpath
+seo_title: "Mastering Kubernetes For Engineers"  # courses-list.js getTitle(learnpath)
 ---
 
 <!-- This file is only used to render the courses list within a learning path.

@@ -13,12 +13,12 @@
     {{- range $l.items }}
     <div class="ab-col ab-col--half">
       <div class="footer-section">
-        <a href="{{ .map_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .country }} office on Google Maps">
+        <a href="{{ partial "functions/href.html" .map_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .country }} office on Google Maps">
           {{ partial "image.html" (dict "page" $p "src" $l.icon "decorative" true "class" "location") }}
         </a>
         <div class="loc">
           <p class="country">{{ .country }}</p>
-          <p class="address">{{ delimit .address "<br>" | safeHTML }}</p>
+          <p class="address">{{ delimit .address "<br>" | partial "content.html" }}</p>
         </div>
       </div>
     </div>

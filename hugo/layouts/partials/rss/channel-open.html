@@ -1,0 +1,6 @@
+{{- /* rss/channel-open.html: XML declaration, <rss> and the channel head every gatsby-plugin-feed feed starts with
+     (title, siteMetadata.description, site link, generator, lastBuildDate), plus an atom:link to itself.
+     Usage: {{ partial "rss/channel-open.html" (dict "title" "Layer5 Blog" "self" "/blog/feed.xml") }} … </channel></rss> */ -}}
+{{- printf `<?xml version="1.0" encoding="UTF-8"?>` | safeHTML -}}
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel>{{ printf "<title><![CDATA[%s]]></title>" .title | safeHTML }}<description>{{ printf "<![CDATA[%s]]>" site.Params.seo_description | safeHTML }}</description><link>{{ strings.TrimSuffix "/" site.Home.Permalink }}</link><atom:link href="{{ strings.TrimSuffix "/" site.Home.Permalink }}{{ .self }}" rel="self" type="application/rss+xml"/><generator>Hugo</generator><lastBuildDate>{{ now.UTC.Format "Mon, 02 Jan 2006 15:04:05 GMT" }}</lastBuildDate>
+{{- /**/ -}}

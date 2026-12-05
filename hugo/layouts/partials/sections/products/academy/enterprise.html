@@ -22,16 +22,16 @@
     </div>
     <div class="academy__audience-text academy__enterprise-text">
       <h2>{{ .title }}</h2>
-      <p>{{ .text | safeHTML }}</p>
+      <p>{{ .text | partial "content.html" }}</p>
       <ul class="academy__checks">
         {{- range .features }}
-        <li>{{ . | safeHTML }}</li>
+        <li>{{ . | partial "content.html" }}</li>
         {{- end }}
       </ul>
       <div class="academy__buttons">
         {{- range .buttons }}
         {{- $ext := hasPrefix .url "http" }}
-        <a class="g-btn g-btn--primary" href="{{ if $ext }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}"{{ if $ext }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .text }}</a>
+        <a class="g-btn g-btn--primary" href="{{ if $ext }}{{ .url }}{{ else }}{{ .url | partial "functions/rel.html" }}{{ end }}"{{ if $ext }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .text }}</a>
         {{- end }}
       </div>
     </div>

@@ -14,7 +14,7 @@
 <div class="member-single members-wrap">
   <div class="member-single__row member-single__head">
     <div class="member-single__col">
-      <a class="member-back" href="{{ "/community/members" | relURL }}">{{ partial "shortcode-icon.html" "back" }}<span>Go Back</span></a>
+      <a class="member-back" href="{{ "/community/members" | partial "functions/rel.html" }}">{{ partial "shortcode-icon.html" "back" }}<span>Go Back</span></a>
     </div>
     <div class="member-single__col">
       <h1 class="member-single__heading">Layer5 Community Member</h1>
@@ -43,33 +43,33 @@
         <ul class="plain member-links" aria-label="Project badges">
           {{- range hugo.Data.members.badges }}{{ if in $b .key }}
           <li class="member-links__item">
-            <a href="{{ cond (hasPrefix .url "http") .url (relURL .url) }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noreferrer"{{ end }}><img src="{{ partial "sections/members/asset.html" .icon }}" alt="{{ .alt }}" width="32" height="32"></a>
+            <a href="{{ cond (hasPrefix .url "http") .url (partial "functions/rel.html" .url) }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noreferrer"{{ end }}><img src="{{ partial "sections/members/asset.html" .icon }}" alt="{{ .alt }}" width="32" height="32"></a>
             <span class="member-links__tip" aria-hidden="true">{{ .tip }}</span>
           </li>
           {{- end }}{{ end }}
         </ul>
         {{- end }}
         {{ with .Params.bio }}<p class="member-single__text member-single__bio">{{ . }}</p>{{ end }}
-        {{ with .Content }}<div class="member-single__content">{{ . }}</div>{{ end }}
+        {{ with .Content }}<div class="member-single__content">{{ partial "content.html" . }}</div>{{ end }}
       </div>
       <ul class="plain member-links member-links--social" aria-label="Profiles">
         {{- if .Params.executive_bio }}
-        <li class="member-links__item"><a class="member-links__bio" href="{{ printf "%sbio/" .RelPermalink }}">{{ partial "sections/members/icon.html" "user-tie" }}<span class="member-links__tip">Executive Bio</span></a></li>
+        <li class="member-links__item"><a class="member-links__bio" href="{{ printf "%sbio/" .RelPermalink }}" aria-label="Executive Bio">{{ partial "sections/members/icon.html" "user-tie" }}<span class="member-links__tip">Executive Bio</span></a></li>
         {{- end }}
         {{- with .Params.github }}
-        <li class="member-links__item"><a class="member-links__github" href="https://github.com/{{ . }}">{{ partial "shortcode-icon.html" "github" }}<span class="member-links__tip{{ partial "sections/members/tip-size.html" . }}"><span class="sr-only">GitHub: </span>{{ . }}</span></a></li>
+        <li class="member-links__item"><a class="member-links__github" href="https://github.com/{{ . }}" aria-label="GitHub: {{ . }}">{{ partial "shortcode-icon.html" "github" }}<span class="member-links__tip{{ partial "sections/members/tip-size.html" . }}"><span class="sr-only">GitHub: </span>{{ . }}</span></a></li>
         {{- end }}
         {{- with .Params.twitter }}
-        <li class="member-links__item"><a class="member-links__twitter" href="https://twitter.com/{{ . }}">{{ with resources.Get "images/socialIcons/twitter.svg" }}{{ replaceRE `^(?s).*?<svg` `<svg aria-hidden="true" focusable="false"` .Content | safeHTML }}{{ end }}<span class="member-links__tip{{ partial "sections/members/tip-size.html" . }}"><span class="sr-only">X (Twitter): </span>{{ . }}</span></a></li>
+        <li class="member-links__item"><a class="member-links__twitter" href="https://twitter.com/{{ . }}" aria-label="X (Twitter): {{ . }}">{{ with resources.Get "images/socialIcons/twitter.svg" }}{{ replaceRE `^(?s).*?<svg` `<svg aria-hidden="true" focusable="false"` .Content | safeHTML }}{{ end }}<span class="member-links__tip{{ partial "sections/members/tip-size.html" . }}"><span class="sr-only">X (Twitter): </span>{{ . }}</span></a></li>
         {{- end }}
         {{- with .Params.linkedin }}
-        <li class="member-links__item"><a class="member-links__linkedin" href="https://Linkedin.com/in/{{ . }}">{{ partial "shortcode-icon.html" "linkedin" }}<span class="member-links__tip{{ partial "sections/members/tip-size.html" . }}"><span class="sr-only">LinkedIn: </span>{{ . }}</span></a></li>
+        <li class="member-links__item"><a class="member-links__linkedin" href="https://Linkedin.com/in/{{ . }}" aria-label="LinkedIn: {{ . }}">{{ partial "shortcode-icon.html" "linkedin" }}<span class="member-links__tip{{ partial "sections/members/tip-size.html" . }}"><span class="sr-only">LinkedIn: </span>{{ . }}</span></a></li>
         {{- end }}
         {{- with .Params.layer5 }}
-        <li class="member-links__item"><a href="https://cloud.layer5.io/user/{{ . }}"><img src="{{ partial "sections/members/asset.html" "meshery/icon-only/meshery-logo-light.svg" }}" alt="" width="32" height="32"><span class="member-links__tip">Meshery</span></a></li>
+        <li class="member-links__item"><a href="https://cloud.layer5.io/user/{{ . }}" aria-label="Meshery: {{ . }}"><img src="{{ partial "sections/members/asset.html" "meshery/icon-only/meshery-logo-light.svg" }}" alt="" width="32" height="32"><span class="member-links__tip">Meshery</span></a></li>
         {{- end }}
         {{- with .Params.meshmate }}
-        <li class="member-links__item"><a href="{{ "/community/meshmates" | relURL }}"><img src="{{ partial "sections/members/asset.html" "meshmate/meshmate-icon.svg" }}" alt="" width="32" height="32"><span class="member-links__tip">Meshmate</span></a></li>
+        <li class="member-links__item"><a href="{{ "/community/meshmates" | partial "functions/rel.html" }}" aria-label="MeshMate"><img src="{{ partial "sections/members/asset.html" "meshmate/meshmate-icon.svg" }}" alt="" width="32" height="32"><span class="member-links__tip">Meshmate</span></a></li>
         {{- end }}
       </ul>
     </div>

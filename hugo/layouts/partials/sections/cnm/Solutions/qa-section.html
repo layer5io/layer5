@@ -12,7 +12,7 @@
           </ul>
           {{- with $q.link }}
           <div class="sol-qa__cta">
-            <a class="cnm-btn cnm-btn--primary" href="{{ . }}"{{ if not (hasPrefix . "/") }} target="_blank" rel="noreferrer"{{ end }}>{{ $q.linktext }}</a>
+            <a class="cnm-btn cnm-btn--primary" href="{{ partial "functions/href.html" . }}"{{ if not (hasPrefix . "/") }} target="_blank" rel="noreferrer"{{ end }}>{{ $q.linktext }}</a>
           </div>
           {{- end }}
         </div>

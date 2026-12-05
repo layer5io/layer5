@@ -20,8 +20,8 @@ categories: ["Docker"]
 ---
 
 <div class="intro">
-  [Lee Calcote](/community/members/lee-calcote) and{" "}
-  [Maximiliano Churichi](/community/members/maximiliano-churichi){" "}
+  [Lee Calcote](/community/members/lee-calcote) and 
+  [Maximiliano Churichi](/community/members/maximiliano-churichi) 
   gave a presentation entitled <i>Extending Docker with Meshery, SPIRE, and Istio</i> at DockerCon 2022.
 </div>
 
@@ -33,7 +33,7 @@ categories: ["Docker"]
 </p>
 
 <p style="margin-left: 10px; font-style: italic">
-  [Maximiliano Churichi](/community/members/maximiliano-churichi){" "}
+  [Maximiliano Churichi](/community/members/maximiliano-churichi) 
   is a Software Engineer at Hewlett Packard Enterprise, working in the Security
   Engineering team, and fully engaged in open source technologies, passionate
   about service mesh and cloud-native security.
@@ -56,7 +56,7 @@ categories: ["Docker"]
 </div>
 
 <p>
-  As a{" "}
+  As a 
   <a href="https://www.docker.com/blog/docker-captain-take-5-lee-calcote/" target="_blank" rel="noreferrer">Docker Captain</a>, Lee has always been a proponent of Docker, particularly its enablement of developer workflows. Docker Extensions bring an integrated experience with ecosystem tooling like Meshery — a critical tool for developers configuring and managing cloud native applications.
 </p>
 
@@ -70,10 +70,10 @@ categories: ["Docker"]
 
   <p>
 <a href="https://spiffe.io" target="_blank" rel="noreferrer">SPIFFE</a> (Secure Production Identity
-  Framework For Everyone) is a{" "}
+  Framework For Everyone) is a 
 <a href="https://www.cncf.io/projects/" target="_blank" rel="noreferrer">CNCF-incubated</a> project that
   defines standards for identifying and securing communications between
-  application services. The{" "}
+  application services. The 
 <a href="https://spiffe.io/docs/latest/spire-about" target="_blank" rel="noreferrer">SPIRE</a> project is
   a production-ready reference implementation of these principles, offering
   APIs for attestation policies, certificate issuance, and rotation.
@@ -83,7 +83,7 @@ categories: ["Docker"]
 
   <p>
   Maximiliano explains how HPE's Project Mithril integrates SPIRE and Istio to
-  strengthen service identity in the data plane.{" "}
+  strengthen service identity in the data plane. 
 <strong>Project Mithril leverages the service management capabilities of Istio and the strong identity-by-attestation principles of SPIFFE and SPIRE to deliver robust and flexible attestation beyond Kubernetes namespaces and service accounts</strong>. It provides end-to-end secure workload attestation based on zero-trust principles, regardless of workload location.
   </p>
 
@@ -99,7 +99,7 @@ categories: ["Docker"]
 <img src="./dde.webp" alt="Docker Extension for Meshery" style="width: 50%; float: left; padding-right: 2rem" />
 
 <p>
-  The new Meshery Docker Extension brings{" "}
+  The new Meshery Docker Extension brings 
   [Layer5 MeshMap](/cloud-native-management/kanvas), the world's only visual designer
   for Kubernetes and service mesh deployments, to millions of developers’
   desktops. Developers and operators can visually configure and operate cloud
@@ -113,10 +113,10 @@ categories: ["Docker"]
 
 <ul>
   <li>
-<strong>Kubernetes and service mesh support for your Docker Compose apps</strong>{" "}— Import Docker Compose apps and deploy them to Kubernetes or any service mesh.
+<strong>Kubernetes and service mesh support for your Docker Compose apps</strong> — Import Docker Compose apps and deploy them to Kubernetes or any service mesh.
   </li>
   <li>
-<strong>Visual design of Kubernetes applications</strong> — Use{" "}
+<strong>Visual design of Kubernetes applications</strong> — Use 
 [MeshMap](/cloud-native-management/kanvas) as a visual topology designer for Docker
   Compose, Kubernetes workloads, CRDs, and operators.
   </li>

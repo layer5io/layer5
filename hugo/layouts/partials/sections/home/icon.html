@@ -1,3 +1,3 @@
 {{- /* sections/home/icon.html — inline a react-icons glyph saved as assets/images/home/icons/<name>.svg
        (aria-hidden, currentColor). Context: the icon name. */ -}}
-{{- with resources.Get (printf "images/home/icons/%s.svg" .) }}{{ .Content | safeHTML }}{{ else }}{{ errorf "sections/home/icon.html: unknown icon %q" . }}{{ end -}}
+{{- with resources.Get (printf "images/home/icons/%s.svg" .) }}{{ .Content | partial "content.html" }}{{ else }}{{ errorf "sections/home/icon.html: unknown icon %q" . }}{{ end -}}

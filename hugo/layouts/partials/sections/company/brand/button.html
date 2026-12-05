@@ -1,6 +1,6 @@
 {{- /* Download button (Gatsby: <a><Button $primary> with FiDownloadCloud). One link styled as the button,
      so there is no button nested in a link. Params: url, label. */ -}}
-<a class="brand-btn" href="{{ .url | relURL }}" title="{{ .label }}">
+<a class="brand-btn" href="{{ .url | partial "functions/rel.html" }}" title="{{ .label }}">
   <svg class="icon-left" aria-hidden="true" focusable="false" stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" width="21" height="21"><polyline points="8 17 12 21 16 17"></polyline><line x1="12" y1="12" x2="12" y2="21"></line><path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"></path></svg>
   {{ .label }}
 </a>

@@ -7,4 +7,4 @@
   "external" `<svg viewBox="0 0 512 512" fill="currentColor"><path d="M432 320h-32a16 16 0 00-16 16v112H64V128h144a16 16 0 0016-16V80a16 16 0 00-16-16H48a48 48 0 00-48 48v352a48 48 0 0048 48h352a48 48 0 0048-48V336a16 16 0 00-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l35.73 35.73L135 320.37a24 24 0 000 34L157.67 377a24 24 0 0034 0l243.61-243.68L471 169c15 15 41 4.5 41-17V24a24 24 0 00-24-24z"/></svg>`
   "drop-left" `<svg viewBox="0 0 512 512" fill="currentColor"><path d="M256 48C141.1 48 48 141.1 48 256s93.1 208 208 208 208-93.1 208-208S370.9 48 256 48zm34.7 291.4c4.7 4.7 4.7 12.3 0 17s-12.3 4.7-17 0l-92.5-92.5c-4.7-4.7-4.7-12.3 0-17l92.5-92.5c4.7-4.7 12.3-4.7 17 0s4.7 12.3 0 17L206.6 255.5l84.1 83.9z"/></svg>`
 -}}
-<span class="l5-learn-icon l5-learn-icon--{{ . }}" aria-hidden="true">{{ index $icons . | safeHTML }}</span>
+<span class="l5-learn-icon l5-learn-icon--{{ . }}" aria-hidden="true">{{ index $icons . | partial "content.html" }}</span>

@@ -40,7 +40,7 @@ Creating a [Team](https://docs.layer5.io/cloud/identity/teams/) is the first ste
 
 Follow the steps below to create a team:
 
-1. Teams are visible when you visit the [**Identity**](https://meshery.layer5.io/identity/teams) page in Layer5 Cloud.
+1. Teams are visible when you visit the [**Identity**](https://cloud.layer5.io/identity/teams) page in Layer5 Cloud.
 1. Select **Add Team**, enter a name for your team, add Team Members, and **Create Team**.
 
     <a href="create-team.png">

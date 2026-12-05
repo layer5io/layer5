@@ -1,17 +1,12 @@
 {{- /*
-  nav-link: one header navigation link.
-  Context: dict "item" (an entry from data/nav.yaml) "origin" (nav.legacy_origin) "page" (current page) "class" (optional).
+  nav-link: one header/footer navigation link.
+  Context: dict "item" (an entry from data/nav.yaml or data/footer.yaml) "page" (current page) "class" (optional)
+           "arrow" (optional: append live's decorative → icon, partials/nav/arrow.html).
   - external: true -> absolute URL on another site, opens in a new tab.
-  - local: true    -> built by this site; relURL keeps it correct under any baseURL subpath.
-  - otherwise      -> not migrated yet; points at the legacy origin until `local: true` is set in data/nav.yaml.
+  - otherwise      -> a page of this site: partials/functions/href.html makes it base-relative, so links stay on the
+                      local server, the PR preview or production (no jumps to the live site).
 */ -}}
 {{- $item := .item -}}
-{{- $href := "" -}}
-{{- if $item.external -}}
-  {{- $href = $item.path -}}
-{{- else if $item.local -}}
-  {{- $href = strings.TrimPrefix "/" $item.path | relURL -}}
-{{- else -}}
-  {{- $href = printf "%s%s" (strings.TrimSuffix "/" .origin) $item.path -}}
-{{- end -}}
-<a{{ with .class }} class="{{ . }}"{{ end }} href="{{ $href }}"{{ if $item.external }} target="_blank" rel="noopener noreferrer"{{ end }}{{ if and $item.local (eq $href .page.RelPermalink) }} aria-current="page"{{ end }}>{{ $item.name }}{{ if $item.external }}<span class="sr-only"> (opens in a new tab)</span>{{ end }}</a>
+{{- $href := cond (eq $item.external true) $item.path (partial "functions/href.html" $item.path) -}}
+{{- $local := not $item.external -}}
+<a{{ with .class }} class="{{ . }}"{{ end }} href="{{ partial "functions/href.html" $href }}"{{ if $item.external }} target="_blank" rel="noopener noreferrer"{{ end }}{{ if and $local (eq (strings.TrimSuffix "/" $href) (strings.TrimSuffix "/" .page.RelPermalink)) }} aria-current="page"{{ end }}>{{ $item.name }}{{ if .arrow }} {{ partial "nav/arrow.html" . }}{{ end }}{{ if $item.external }}<span class="sr-only"> (opens in a new tab)</span>{{ end }}</a>

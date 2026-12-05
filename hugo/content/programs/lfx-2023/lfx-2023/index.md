@@ -150,8 +150,8 @@ A use-case that fits very well is be the ability to use it to run performance te
 **Expected Outcome**: 
 1. Meshery clients (mesheryctl and Meshery UI) should be able to import/export MeshModels as OCI images.
 2. Meshery clients (mesheryctl and Meshery UI) should be able to push/pull from OCI-compatible registries.
-3. Stretch Goal: OCI image signing; Verify the authenticity of MeshModels using cosign (https://github.com/sigstore/cosign).
-4. Target registries: Meshery Catalog (https://meshery.io/catalog), Artifact Hub.
+3. Stretch Goal: OCI image signing; Verify the authenticity of MeshModels using cosign (<https://github.com/sigstore/cosign>).
+4. Target registries: Meshery Catalog (<https://meshery.io/catalog>), Artifact Hub.
 
 - Recommended Skills: Reactjs, Golang, GraphQL
 - Mentor(s): [Lee Calcote](/community/members/lee-calcote)

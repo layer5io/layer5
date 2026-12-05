@@ -20,9 +20,9 @@ categories: ["Open Source"]
 
 {{< meet-the-maintainer >}}
 <div class="intro">
-  Continuing in our Meet the Maintainer series, we have{" "}
+  Continuing in our Meet the Maintainer series, we have 
 [Aadhitya Amarendiran](/community/members/aadhitya-amarendiran). Aadhitya
-  is a maintainer of the{" "}
+  is a maintainer of the 
 [Meshery CLI](/cloud-native-management/meshery) project. In
   this interview, we get to know Aadhitya a little better and learn about his
   journey as an open source project maintainer and with Layer5 community.
@@ -147,7 +147,7 @@ categories: ["Open Source"]
 <div class="note">
   <img src="./forklift.svg" height="100px" />
   The Meshery project moves at an impressive pace thanks to maintainers like
-  Aadhitya. Be like Aadhitya. Join the{" "}
+  Aadhitya. Be like Aadhitya. Join the 
 <a href="https://slack.layer5.io">Layer5 Slack</a> and say “hi".
 </div>
 {{< /meet-the-maintainer >}}

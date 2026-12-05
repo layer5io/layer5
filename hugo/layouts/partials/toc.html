@@ -6,7 +6,7 @@
 {{- with .Params.contents -}}
 <nav class="l5-toc" aria-label="On this page" data-pagefind-ignore>
   <p class="l5-toc__title">On this page</p>
-  <ul>{{ range . }}<li><a href="{{ .link }}">{{ .text }}</a></li>{{ end }}</ul>
+  <ul>{{ range . }}<li><a href="{{ partial "functions/href.html" .link }}">{{ .text }}</a></li>{{ end }}</ul>
 </nav>
 {{- else -}}
   {{- if .Fragments.Headings -}}{{- if findRE `<li>` .TableOfContents 1 -}}

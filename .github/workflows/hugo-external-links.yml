@@ -1,0 +1,112 @@
+name: hugo-external-links
+
+# Weekly EXTERNAL link check of the Hugo site (Phase 5 · Broken links). It never runs on pull requests and never fails:
+# external sites break on their own schedule, so the result goes to ONE tracking issue that this job opens, updates
+# and closes. Internal links are gated on every PR by hugo-migration.yml (check-links.mjs + lychee --offline).
+# Exclusions, each with its reason: hugo/lychee.external.toml.
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"   # Mondays 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hugo-external-links
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: "0.162.1"
+  ISSUE_TITLE: "[Hugo] External link report"
+
+jobs:
+  external-links:
+    if: github.repository == 'layer5io/layer5'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@9af89fc71515a100421586dfdb3dc9c984fbf411 # v2.19.4
+        with:
+          egress-policy: audit
+
+      # GitHub runs scheduled workflows from the default branch only, so this file must be on master to run weekly;
+      # until cutover the site lives on the hugo branch. After cutover, drop `ref` (master then holds hugo/).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: hugo
+          persist-credentials: false
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+
+      - uses: peaceiris/actions-hugo@2752ce1d29631191ea3f27c23495fa06139a5b78 # v3.2.1
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      - name: Build site
+        working-directory: hugo
+        run: |
+          npm ci --no-audit --no-fund
+          hugo --minify --logLevel warn
+
+      # Results of passing links are kept for 7 days (max_cache_age), so a week's run re-checks only what changed or failed.
+      - name: Restore lychee cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lycheecache
+          key: lychee-external-${{ github.run_id }}
+          restore-keys: lychee-external-
+
+      - name: Check external links
+        id: lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --config hugo/lychee.external.toml --cache --no-progress 'hugo/public/**/*.html'
+          output: lychee/external.md
+          fail: false
+          failIfEmpty: false
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Prepare issue body
+        if: steps.lychee.outputs.exit_code != 0
+        run: |
+          {
+            echo "Weekly external link check of the Hugo build ([run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}))."
+            echo
+            echo "Fix the link in the content, or add an exclusion **with its reason** to \`hugo/lychee.external.toml\`."
+            echo "This issue is updated every week and closed automatically when the check passes."
+            echo
+            cat lychee/external.md
+          } > lychee/issue.md
+
+      - name: Find the tracking issue
+        id: issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$ISSUE_TITLE\" in:title" --json number,title \
+            --jq "map(select(.title == \"$ISSUE_TITLE\"))[0].number // empty")
+          echo "number=$n" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the tracking issue
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6.0.0
+        with:
+          title: ${{ env.ISSUE_TITLE }}
+          content-filepath: lychee/issue.md
+          issue-number: ${{ steps.issue.outputs.number }}
+          labels: area/hugo-migration, kind/bug
+
+      - name: Close the tracking issue (all external links pass)
+        if: steps.lychee.outputs.exit_code == 0 && steps.issue.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue close "${{ steps.issue.outputs.number }}" --repo "$GITHUB_REPOSITORY" --comment "External link check passed in ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}."

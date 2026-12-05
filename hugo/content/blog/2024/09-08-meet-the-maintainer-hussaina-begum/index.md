@@ -20,9 +20,9 @@ categories: ["Open Source"]
 
 {{< meet-the-maintainer >}}
 <div class="intro">
-  Continuing in our Meet the Maintainer series, we have{" "}
+  Continuing in our Meet the Maintainer series, we have 
 [Hussaina Begum](/community/members/hussaina-begum), Staff Engineer at VMware. Hussaina
-  is a maintainer of{" "}
+  is a maintainer of 
 [Meshery CLI](/cloud-native-management/meshery). In
   this interview, we get to know Hussaina a little better and learn about her
   journey as an open source project maintainer and with Layer5 community.
@@ -190,7 +190,7 @@ categories: ["Open Source"]
 <div class="note">
   <img src="./forklift.svg" height="100px" />
   The Meshery project moves at an impressive pace thanks to maintainers like
-  Hussaina. Be like Hussaina. Join the{" "}
+  Hussaina. Be like Hussaina. Join the 
 <a href="https://slack.layer5.io">Layer5 Slack</a> and say “hi".
 </div>
 {{< /meet-the-maintainer >}}

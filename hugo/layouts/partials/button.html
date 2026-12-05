@@ -21,19 +21,19 @@
 {{- end -}}
 
 {{- if $url -}}
+  {{- /* Same-site absolute URLs (https://layer5.io/…) become base-relative, so the button stays on the current host. */ -}}
+  {{- $url = partial "functions/href.html" $url -}}
   {{- $isHttp := or (hasPrefix $url "http://") (hasPrefix $url "https://") -}}
   {{- $ext := or $isHttp (hasPrefix $url "#") (hasPrefix $url "mailto:") (hasPrefix $url "tel:") -}}
   {{- $href := $url -}}
-  {{- if not $ext -}}
-    {{- $href = $url | strings.TrimPrefix "/" | relURL -}}
-  {{- end -}}
+  {{- /* $url is already base-relative (functions/href.html above). */ -}}
   {{- if and $isHttp (not $target) -}}
     {{- $target = "_blank" -}}
   {{- end -}}
   {{- if and (eq $target "_blank") (not $rel) -}}
     {{- $rel = "noopener noreferrer" -}}
   {{- end -}}
-  <a class="{{ $btnClass }}" href="{{ $href }}"{{ with $id }} id="{{ . }}"{{ end }}{{ with $target }} target="{{ . }}"{{ end }}{{ with $rel }} rel="{{ . }}"{{ end }}{{ with $aria }} aria-label="{{ . }}"{{ end }}>{{ $text }}</a>
+  <a class="{{ $btnClass }}" href="{{ partial "functions/href.html" $href }}"{{ with $id }} id="{{ . }}"{{ end }}{{ with $target }} target="{{ . }}"{{ end }}{{ with $rel }} rel="{{ . }}"{{ end }}{{ with $aria }} aria-label="{{ . }}"{{ end }}>{{ $text }}</a>
 {{- else -}}
   <button class="{{ $btnClass }}" type="{{ $type }}"{{ with $id }} id="{{ . }}"{{ end }}{{ if $disabled }} disabled{{ end }}{{ with $aria }} aria-label="{{ . }}"{{ end }}>{{ $text }}</button>
 {{- end -}}

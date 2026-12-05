@@ -8,7 +8,7 @@
   <div class="lh-workshops__wrapper">
     <div class="lh-workshops__col lh-workshops__intro">
       <h2>{{ $d.heading }}</h2>
-      <p>{{ $d.text | safeHTML }}</p>
+      <p>{{ $d.text | partial "content.html" }}</p>
       {{ partial "button.html" (dict "url" $d.button.url "text" $d.button.text "style" "primary") }}
     </div>
     <div class="lh-workshops__col lh-workshops__cards">

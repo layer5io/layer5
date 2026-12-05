@@ -1,7 +1,7 @@
 {{- /* News header hook, shared by the list (card-grid shell) and the single (article shell). */ -}}
 {{- if .IsSection -}}
 <header class="l5-page-header rn-news-header">
-  <h1>{{ .Params.heading | default .Title }} <a class="rn-news-header__feed" href="{{ "news/feed.xml" | relURL }}" target="_blank" rel="noreferrer">{{ partial "image.html" (dict "src" "socialIcons/rss-sign.svg" "alt" "RSS Feed" "class" "rn-news-header__rss") }}</a></h1>
+  <h1>{{ .Params.heading | default .Title }} <a class="rn-news-header__feed" href="{{ "news/feed.xml" | partial "functions/rel.html" }}" target="_blank" rel="noreferrer">{{ partial "image.html" (dict "src" "socialIcons/rss-sign.svg" "alt" "RSS Feed" "class" "rn-news-header__rss") }}</a></h1>
 </header>
 {{- else -}}
 {{- /* src/reusecore/PageHeader as News-single calls it: theme-aware thumbnail, title, subtitle, "By: … On: …"

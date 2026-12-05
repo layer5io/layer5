@@ -15,7 +15,7 @@
     {{- range hugo.Data.home.partners }}
     {{- $logo := partial "image.html" (dict "src" .image "alt" .name "class" "home-partners__img") }}
     {{- if .url }}
-    <a class="home-partners__card" href="{{ .url | relURL }}"><div class="home-partners__inner">{{ $logo }}</div></a>
+    <a class="home-partners__card" href="{{ .url | partial "functions/rel.html" }}"><div class="home-partners__inner">{{ $logo }}</div></a>
     {{- else }}
     <div class="home-partners__card"><div class="home-partners__inner">{{ $logo }}</div></div>
     {{- end }}

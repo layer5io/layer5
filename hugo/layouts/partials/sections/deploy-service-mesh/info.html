@@ -13,7 +13,7 @@
       {{- end }}
     </div>
     <div class="dsm__info-button">
-      <a class="g-btn g-btn--secondary" href="{{ "deploy-service-mesh/#form" | relURL }}">{{ .button }}</a>
+      <a class="g-btn g-btn--secondary" href="{{ "deploy-service-mesh/#form" | partial "functions/rel.html" }}">{{ .button }}</a>
     </div>
   </div>
 </div>

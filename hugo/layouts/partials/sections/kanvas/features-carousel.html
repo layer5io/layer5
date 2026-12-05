@@ -19,7 +19,7 @@
       </div>
       <div class="kanvas-fc__media">
         {{- $img := partial "image.html" (dict "src" $f.image "alt" $f.alt "sizes" "(max-width: 768px) 100vw, 720px" "class" (printf "modes-image %s" ($f.class | default ""))) }}
-        {{- with $f.url }}<a href="{{ . }}">{{ $img }}</a>{{ else }}{{ $img }}{{ end }}
+        {{- with $f.url }}<a href="{{ partial "functions/href.html" . }}">{{ $img }}</a>{{ else }}{{ $img }}{{ end }}
       </div>
     </div>
     {{- end }}

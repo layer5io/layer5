@@ -15,7 +15,7 @@
 {{- $link := $cloud.catalog_design_url -}}
 {{- partial "island.html" (dict "page" $page "name" "data-widget") -}}
 <section class="ig-collection ig-catalog" aria-labelledby="ig-catalog-title" data-island="data-widget" data-widget="catalog"
-  data-src="{{ $cloud.catalog_designs }}" data-technology="{{ $tech }}" data-link="{{ $link }}" data-timeout="{{ $cloud.timeout_ms }}"
+  data-src="{{ partial "functions/href.html" $cloud.catalog_designs }}" data-technology="{{ $tech }}" data-link="{{ $link }}" data-timeout="{{ $cloud.timeout_ms }}"
   data-size="{{ len $designs | default 5 }}"{{ if not $total }} hidden{{ end }}>
   <svg class="ig-cat__sprite" aria-hidden="true" focusable="false">
     <symbol id="ig-cat-d" viewBox="0 -960 960 960"><path fill="currentColor" d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></symbol>

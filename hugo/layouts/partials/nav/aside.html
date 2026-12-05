@@ -1,0 +1,53 @@
+{{- /*
+  nav/aside.html: right half of a desktop mega-menu panel (ScrollspyMenu.js .nav-display / .single-card).
+  Context: one data/nav.yaml menu with an `aside`. Identical on every page, so header.html calls it with
+  partialCached (keyed by menu name). Hidden in the mobile menu, as on live.
+  Thumbnails are decorative (alt=""): each card link already names the post, event or product in text.
+*/ -}}
+{{- $a := .aside -}}
+{{- $cards := slice -}}
+{{- if eq $a.type "posts" -}}
+  {{- /* Gatsby Navigation query "Resources": blog, frontmatter.featured == true, date DESC, limit 2. */ -}}
+  {{- range first 2 (where (where site.RegularPages "Section" "blog") "Params.featured" true).ByDate.Reverse -}}
+    {{- $cards = $cards | append (dict "title" .Title "href" .RelPermalink "page" . "src" (.Params.thumbnail | default .Params.thumbnail_svg)) -}}
+  {{- end -}}
+{{- else if eq $a.type "events" -}}
+  {{- /* Gatsby Navigation query "Community": events, published == true, date DESC, limit 2. Hugo drops the
+       `published` key on import (every migrated event was published), so only an explicit false is skipped. */ -}}
+  {{- range first 2 (where (where site.RegularPages "Section" "events") "Params.published" "ne" false).ByDate.Reverse -}}
+    {{- $cards = $cards | append (dict "title" .Title "href" .RelPermalink "page" . "src" (.Params.thumbnail | default .Params.thumbnail_svg)) -}}
+  {{- end -}}
+{{- else if eq $a.type "cards" -}}
+  {{- range $a.cards -}}
+    {{- $cards = $cards | append (dict "title" .title "href" .path "src" .image "dark" (.dark | default "") "logo" true) -}}
+  {{- end -}}
+{{- end -}}
+{{- if eq $a.type "kanvas" -}}
+<a class="mega__aside mega__kanvas" href="{{ partial "functions/href.html" $a.path }}">
+  {{- /* utility/KanvasCard.js: service interface stays put; the other parts fly in when the panel opens. */}}
+  <span class="mega__diagram" aria-hidden="true">
+    {{- range slice "service-interface" "ingress-gateway" "kubernetes" "pod" "prometheus" }}
+    {{ partial "image.html" (dict "src" (printf "nav/kanvas-card/%s-light.svg" .) "dark" (printf "nav/kanvas-card/%s-dark.svg" .) "decorative" true "class" (printf "mega__layer mega__layer--%s" .)) }}
+    {{- end }}
+    {{ partial "image.html" (dict "src" "nav/kanvas-card/supporting-arrows.svg" "decorative" true "class" "mega__layer mega__layer--arrows") }}
+  </span>
+  <span class="mega__kanvas-text">
+    <span class="mega__kanvas-name">{{ $a.title }}</span>
+    {{- range $a.lines }}
+    <span class="mega__kanvas-line">{{ . }}</span>
+    {{- end }}
+  </span>
+</a>
+{{- else if $cards -}}
+<div class="mega__aside mega__cards">
+  {{- range $c := $cards }}
+  <a class="mega__post" href="{{ partial "functions/href.html" .href }}">
+    <span class="mega__thumb{{ if .logo }} mega__thumb--logo{{ end }}">
+      {{- with .src }}{{ partial "image.html" (dict "page" $c.page "src" . "dark" $c.dark "decorative" true "sizes" "240px") }}{{ end -}}
+    </span>
+    <span class="mega__post-title">{{ .title }}</span>
+    <span class="mega__more" aria-hidden="true">see more {{ partial "nav/arrow.html" . }}</span>
+  </a>
+  {{- end }}
+</div>
+{{- end -}}

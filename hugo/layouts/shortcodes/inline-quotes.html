@@ -11,15 +11,15 @@
   {{- else if or (hasPrefix $image "http://") (hasPrefix $image "https://") -}}
     {{- $imgSrc = $image -}}
   {{- else if hasPrefix $image "/" -}}
-    {{- $imgSrc = strings.TrimPrefix "/" $image | relURL -}}
+    {{- $imgSrc = strings.TrimPrefix "/" $image | partial "functions/rel.html" -}}
   {{- else -}}
-    {{- $imgSrc = $image | relURL -}}
+    {{- $imgSrc = $image | partial "functions/rel.html" -}}
   {{- end -}}
 {{- end -}}
 <figure class="inline-quote">
   {{- with $imgSrc }}
   <div class="inline-quote__media">
-    <img src="{{ . }}" alt="{{ $person | default "Quote author" }}" loading="lazy">
+    <img src="{{ partial "functions/href.html" . }}" alt="{{ $person | default "Quote author" }}" loading="lazy">
   </div>
   {{- end }}
   <div class="inline-quote__body">

@@ -42,13 +42,13 @@
       <p class="cm-meshmates__kicker">{{ $d.expect.kicker }}</p>
       <h2>{{ $d.expect.heading }}</h2>
       <div class="cm-meshmates__book">{{ partial "sections/community/book.html" . }}</div>
-      {{- range $d.expect.paragraphs }}<p>{{ . | safeHTML }}</p>{{ end }}
+      {{- range $d.expect.paragraphs }}<p>{{ . | partial "content.html" }}</p>{{ end }}
     </div>
     <div class="cm-meshmates__meet">
       <div class="row cm-meshmates__meet-row">
         <div class="col cm-half">
           <h2>{{ $d.meet.heading }}</h2>
-          <p>{{ $d.meet.body | safeHTML }}</p>
+          <p>{{ $d.meet.body | partial "content.html" }}</p>
           <ul class="cm-goals">
             {{- range $d.meet.goals }}
             <li>
@@ -62,7 +62,7 @@
       </div>
     </div>
     <div class="cm-conduct">
-      <p class="cm-conduct__more">Get to know about <a class="cm-readmore" href="{{ "community/community-managers/" | relURL }}">Layer5 Community Managers <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
+      <p class="cm-conduct__more">Get to know about <a class="cm-readmore" href="{{ "community/community-managers/" | partial "functions/rel.html" }}">Layer5 Community Managers <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
     </div>
     {{ partial "sections/community/code-of-conduct.html" . }}
   </div>

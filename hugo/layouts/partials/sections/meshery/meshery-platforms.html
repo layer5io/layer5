@@ -25,7 +25,7 @@
         {{- with .h2 }}<h3 class="h2{{ if $sp }} spaced{{ end }}">{{ . }}</h3>{{ end }}
         {{- with .h3 }}<h3{{ if $sp }} class="spaced"{{ end }}>{{ . }}</h3>{{ end }}
         {{- with .h4 }}<h4>{{ . }}</h4>{{ end }}
-        {{- with .p }}<p>{{ . | safeHTML }}</p>{{ end }}
+        {{- with .p }}<p>{{ . | partial "content.html" }}</p>{{ end }}
         {{- with .code }}{{ partial "sections/meshery/code-block.html" (dict "code" .) }}{{ end }}
         {{- end }}
       </div>
@@ -34,7 +34,7 @@
     <div class="mshr-platforms__step-2">
       <h2><span>Step 2:</span> Manage your Cloud Native Infra</h2>
       <p>There is no step 2. Login and manage cloud native infrastructure! For more detailed instructions, visit <a href="https://docs.meshery.io">Meshery Docs</a></p>
-      <a href="/cloud-native-management/meshery" class="mshr-platforms__logo-link" aria-label="Meshery">
+      <a href="{{ partial "functions/href.html" "/cloud-native-management/meshery" }}" class="mshr-platforms__logo-link" aria-label="Meshery">
         {{ partial "image.html" (dict "src" "meshery/logos/meshery-logo-complete-white-side.svg" "alt" "Meshery" "class" "mshr-platforms__logo") }}
       </a>
     </div>

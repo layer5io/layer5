@@ -66,7 +66,7 @@ test('generateRedirectFiles writes _index.md and redirect markdown files', () =>
   assert.ok(fs.existsSync(path.join(outDir, '_index.md')));
   const content = fs.readFileSync(path.join(outDir, 'about.md'), 'utf8');
   assert.match(content, /url: "\/about\/"/);
-  assert.match(content, /target: "\/company\/about"/);
+  assert.match(content, /target: "\/company\/about\/"/);
   assert.match(content, /layout: "redirect"/);
   fs.rmSync(tmp, { recursive: true, force: true });
 });

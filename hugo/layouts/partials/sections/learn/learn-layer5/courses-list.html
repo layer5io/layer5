@@ -6,7 +6,7 @@
 {{- end -}}
 <div class="l5-learn l5-courses-list">
   <div class="l5-learn-back">
-    <a href="{{ "/learn/learning-paths/" | relURL }}">{{ partial "sections/learn/learn-layer5/icon.html" "chevron-left" }}<span>Learning Paths</span></a>
+    <a href="{{ "/learn/learning-paths/" | partial "functions/rel.html" }}">{{ partial "sections/learn/learn-layer5/icon.html" "chevron-left" }}<span>Learning Paths</span></a>
   </div>
   <header class="l5-learn-header l5-courses-list__header"><h1>{{ .Title }}</h1></header>
   <div class="l5-container">

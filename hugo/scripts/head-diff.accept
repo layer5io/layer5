@@ -1,0 +1,6 @@
+# head-diff.mjs accept list: deliberate differences from the live Gatsby head, counted as "expected".
+# One per line: <URL regex> <field regex> # reason. Both regexes match the whole URL / field name.
+# Keep this short: fix the Hugo side instead whenever live is right.
+
+# src/templates/blog-category-list.js has "operatate cloud native infrastucture"; Hugo spells it correctly.
+/blog/category/.*  (og:|twitter:)?description  # typo fix in the category description (content/categories/_index.md)

@@ -6,4 +6,5 @@ layout: projects
 url: /projects/
 outputs: [html]
 # Gatsby: src/pages/projects/index.js → sections/Projects/Project-grid. Body is the template (layouts/page/projects.html).
+image: /images/Layer5-overview.svg  # Gatsby <SEO image>
 ---

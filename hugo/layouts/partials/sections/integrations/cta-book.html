@@ -8,6 +8,6 @@
     {{ partial "button.html" (dict "url" $book "text" "Learn More" "style" "primary" "class" "ig-btn") }}
   </div>
   <div class="ig-book__img">
-    <a href="{{ $book | relURL }}">{{ partial "image.html" (dict "src" "learn/book-cover.webp" "alt" "Book Image" "sizes" "(min-width: 576px) 50vw, 100vw") }}</a>
+    <a href="{{ $book | partial "functions/rel.html" }}">{{ partial "image.html" (dict "src" "learn/book-cover.webp" "alt" "Book Image" "sizes" "(min-width: 576px) 50vw, 100vw") }}</a>
   </div>
 </section>

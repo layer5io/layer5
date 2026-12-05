@@ -3,7 +3,7 @@
 {{- $here := strings.TrimSuffix "/" .RelPermalink -}}
 <nav class="legal-toc" aria-label="Legal pages">
   <div class="legal-toc__head">
-    <a class="legal-toc__back" href="{{ "/company/legal" | relURL }}">
+    <a class="legal-toc__back" href="{{ "/company/legal" | partial "functions/rel.html" }}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
       <span class="legal-toc__title">Table of Contents</span>
     </a>
@@ -14,7 +14,7 @@
   </div>
   <ul class="legal-toc__list" id="legal-toc-list">
     {{- range hugo.Data.company.legal.nav }}
-    <li><a href="{{ .url | relURL }}"{{ if eq .url $here }} class="active" aria-current="page"{{ end }}>{{ .text }}</a></li>
+    <li><a href="{{ .url | partial "functions/rel.html" }}"{{ if eq .url $here }} class="active" aria-current="page"{{ end }}>{{ .text }}</a></li>
     {{- end }}
   </ul>
 </nav>

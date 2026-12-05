@@ -2,12 +2,12 @@
 <div class="g-row dsm__book">
   <div class="g-col g-col--xs-12 g-col--sm-6 dsm__book-col dsm__book-text">
     <p class="dsm__book-tag">{{ .tag }}</p>
-    <h2>{{ .title | safeHTML }}</h2>
+    <h2>{{ .title | partial "content.html" }}</h2>
     <p>{{ .text }}</p>
-    <a class="g-btn g-btn--primary dsm__learn" href="{{ .url | relURL }}">Learn More</a>
+    <a class="g-btn g-btn--primary dsm__learn" href="{{ .url | partial "functions/rel.html" }}">Learn More</a>
   </div>
   <div class="g-col g-col--xs-12 g-col--sm-6 dsm__book-col dsm__book-img">
-    <a href="{{ .url | relURL }}">
+    <a href="{{ .url | partial "functions/rel.html" }}">
       {{ partial "image.html" (dict "src" "products/deploy-service-mesh/book-cover.webp" "alt" "Book Image" "sizes" "(max-width: 576px) 90vw, 450px") }}
     </a>
   </div>

@@ -30,13 +30,13 @@ Our organization should not have to reinvent the wheel to create, maintain, and 
 <div class="fact">
 	Learn more about Buf Protocol, visit
 	<a href="https://buf.build" rel="nofollow">
-		{" "}
-		Buf Protocol{" "}
+		 
+		Buf Protocol 
 	</a>
 	or their documentation at
 	<a href="https://docs.buf.build/" rel="nofollow">
-		{" "}
-		Buf Protocol Docs{" "}
+		 
+		Buf Protocol Docs 
 	</a>
 </div>
 
@@ -90,8 +90,8 @@ In consideration of the use of Buf, we would adopt it in phases, starting with t
 
 <div class="intro">
 	If these topics excite you and you want to explore more
-	<a href="/resources"> cloud native technolgies </a>, come and say "Hi" on the community{" "}
-	<a href="http://slack.layer5.io"> Slack </a> and you are sure to be warmly welcomed.{" "}
+	<a href="/resources"> cloud native technolgies </a>, come and say "Hi" on the community 
+	<a href="http://slack.layer5.io"> Slack </a> and you are sure to be warmly welcomed. 
 	<span>😀</span>
 </div>
 {{< /buf-protocol >}}

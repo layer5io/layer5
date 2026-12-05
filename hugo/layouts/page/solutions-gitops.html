@@ -29,7 +29,7 @@
         {{ partial $pt "GitOps uses Git for defining and tracking infrastructure and app changes." }}
         {{ partial $pt "It automates syncing actual state with Git's desired state." }}
         {{ partial $pt "GitOps ensures consistent, auditable changes using code-defined configurations." }}
-        <div class="sgo__center"><a class="g-btn g-btn--primary sgo__btn" href="{{ "resources/cloud-native/what-is-gitops" | relURL }}">Read More</a></div>
+        <div class="sgo__center"><a class="g-btn g-btn--primary sgo__btn" href="{{ "resources/cloud-native/what-is-gitops" | partial "functions/rel.html" }}">Read More</a></div>
       </div>
       <div class="g-col g-col--xs-12 g-col--sm-10 g-col--md-6 g-col--lg-6 sgo__image">
         <div class="sgo__image-cont">{{ partial "image.html" (dict "src" "solutions/gitops/github-light.svg" "dark" "solutions/gitops/github-dark.svg" "alt" "GitHub" "class" "sgo__logo") }}</div>
@@ -46,7 +46,7 @@
         {{ partial $pt "Get snapshots of your infrastructure directly in your PRs" }}
         <div class="sgo__buttons">
           <a class="g-btn g-btn--primary sgo__btn" href="https://cloud.layer5.io/connect/github/new" target="_blank" rel="noreferrer">Install</a>
-          <a class="g-btn g-btn--secondary sgo__btn" href="{{ "solutions/gitops/snapshot" | relURL }}">Learn More</a>
+          <a class="g-btn g-btn--secondary sgo__btn" href="{{ "solutions/gitops/snapshot" | partial "functions/rel.html" }}">Learn More</a>
         </div>
       </div>
       <div class="g-col g-col--xs-12 g-col--sm-10 g-col--md-6 g-col--lg-6 sgo__image">

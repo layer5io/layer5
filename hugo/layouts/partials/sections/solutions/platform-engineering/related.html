@@ -13,7 +13,7 @@
     <div class="spe-related__slide">{{ partial "post-card.html" (dict "page" . "date" "nocomma") }}</div>
     {{- end }}
     <div class="spe-related__slide">
-      <a class="spe-related__all" href="{{ "blog" | relURL }}"><span>All Resources</span>{{ (resources.Get "images/solutions/platform-engineering/icons/arrow-round-forward.svg").Content | safeHTML }}</a>
+      <a class="spe-related__all" href="{{ "blog" | partial "functions/rel.html" }}"><span>All Resources</span>{{ (resources.Get "images/solutions/platform-engineering/icons/arrow-round-forward.svg").Content | partial "content.html" }}</a>
     </div>
   </div>
   </div>
