@@ -137,4 +137,4 @@ Repository administrators should verify the following GitHub settings:
    - GitHub Actions requires that any workflow triggered by `workflow_run` exists on the repository's default branch (`master`).
    - Consequently, `.github/workflows/deploy-hugo-preview.yml` is already merged to `master`, so it will pick up builds from this PR.
 
-<!-- Trigger Hugo PR preview deployment for visual verification -->
+<!-- Trigger Hugo PR preview deployment for visual verification (re-triggered after prune) -->
