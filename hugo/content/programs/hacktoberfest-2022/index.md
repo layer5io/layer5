@@ -17,7 +17,7 @@ Hacktoberfest is open to everyone in the global community. Whether you’re a de
 
 #### **Layer5 celebrates and supports all open source contributors in our global community.**
 
-Layer5 is a warm and welcoming community of open source contributors. We are continuously welcoming new {{< link to="/community/members" class="highlight" >}}members{{< /link >}}. If would like to join as community member, simply fill-in the <Link className="highlight" to="newcomer">new community member form</Link>. New members are always welcome.
+Layer5 is a warm and welcoming community of open source contributors. We are continuously welcoming new {{< link to="/community/members" class="highlight" >}}members{{< /link >}}. If would like to join as community member, simply fill-in the {{< link to="/newcomers/" class="highlight" >}}new community member form{{< /link >}}. New members are always welcome.
 
 Our cloud native application and infrastructure management software enables organizations to expect more from their infrastructure. The Layer5 community represents the largest collection of service mesh projects and their maintainers in the world. We build projects to provide learning environments, deployment and operational best practices, performance benchmarks, create documentation, share networking opportunities, and more. Our shared commitment to the open source spirit pushes Layer5 projects forward.
 
