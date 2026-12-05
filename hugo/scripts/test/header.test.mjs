@@ -90,4 +90,15 @@ test('rendered header (HUGO_PUBLIC): panels, cards and thumbnails', { skip: !pro
     assert.match(img[0], /loading="?lazy/, 'panel images load only when a panel opens');
     assert.doesNotMatch(img[0], /src="?https?:/, 'local images only');
   }
+  assert.doesNotMatch(header, />Migration<\/a>/, 'Migration link is not rendered in header');
+});
+
+test('navigation decisions (#8663): Migration link removed and mobile Playground points to play.meshery.io', () => {
+  const navYaml = read('data/nav.yaml');
+  const header = read('layouts/partials/header.html');
+  assert.doesNotMatch(navYaml, /^dev_only:/m);
+  assert.doesNotMatch(navYaml, /\bMigration\b/);
+  assert.doesNotMatch(header, /dev_only/);
+  assert.match(navYaml, /Playground,\s*path:\s*"https:\/\/playground\.meshery\.io",\s*mobile_path:\s*"https:\/\/play\.meshery\.io"/);
+  assert.match(header, /\.mobile_path \| default \.path/);
 });
