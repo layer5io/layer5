@@ -56,17 +56,12 @@
           <div class="nav__item">{{ partial "nav-link.html" (dict "item" $menu "origin" $nav.legacy_origin "page" $page "class" "nav__link") }}</div>
         {{ end }}
       {{ end }}
-      {{- if not hugo.IsProduction }}
-        {{- range $nav.dev_only }}
-          <div class="nav__item nav__item--dev">{{ partial "nav-link.html" (dict "item" . "origin" $nav.legacy_origin "page" $page "class" "nav__link") }}</div>
-        {{- end }}
-      {{- end }}
       {{- /* Mobile only (<= 1100px): live shows Get Started and Playground at the bottom of the menu card. */}}
       <div class="nav__mobile-extra">
         {{- range $nav.cta }}{{ if eq .style "primary" }}
-        <a class="btn-nav btn-nav--primary" href="{{ partial "functions/href.html" .path }}" data-signed-out>{{ .name }}</a>
+        <a class="btn-nav btn-nav--primary" href="{{ partial "functions/href.html" (.mobile_path | default .path) }}" data-signed-out>{{ .name }}</a>
         {{- else }}
-        <a class="nav__link nav__link--extra" href="{{ partial "functions/href.html" .path }}">{{ .name }}</a>
+        <a class="nav__link nav__link--extra" href="{{ partial "functions/href.html" (.mobile_path | default .path) }}">{{ .name }}</a>
         {{- end }}{{ end }}
         <button class="nav__link nav__link--extra nav__search" type="button" data-search-open>Search</button>
       </div>
