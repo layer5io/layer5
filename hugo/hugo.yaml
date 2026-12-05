@@ -28,9 +28,23 @@ module:
         - "video/**"         # /cloud-native-management/meshery dashboard video
         - "blog/2024/11-05-what-is-the-kanvas-catalog/import-design-gif.gif"
         - "llms.txt"         # /llms.txt, same file as live (P5 SEO parity)
+        - "mail/**"          # /mail/*.html newsletter archives
+        - "favicon.ico"
+        - ".well-known/microsoft-identity-association.json"
         # og:image of hand-written pages (front matter `image:`, partials/seo.html), at their live URLs.
         - "images/Layer5-overview.svg"
         - "images/layer5-community-sign.webp"
+        - "images/landscape.webp"
+        - "images/layer5-image-hub.webp"
+        - "images/layer5-projects.webp"
+        - "images/layer5.webp"
+        - "images/lite/bookmarks.webp"
+        - "images/lite/poster.webp"
+        - "images/lite/smp-hero.webp"
+        - "images/meshmate-icon.webp"
+        - "images/new-badge.png"
+        - "images/servicemeshinterface-icon-color.webp"
+        - "images/smp-dark.webp"
     # Declaring any assets mount drops the default one, so assets/ is listed explicitly.
     - source: assets
       target: assets
