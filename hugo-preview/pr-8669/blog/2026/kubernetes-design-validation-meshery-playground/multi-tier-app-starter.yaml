@@ -1,0 +1,121 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: storefront-config
+  namespace: playground-sandbox
+data:
+  APP_ENV: staging
+  API_BASE_URL: http://catalog-api-svc:8080
+  LOG_LEVEL: info
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-api
+  namespace: playground-sandbox
+  labels:
+    app: catalog-api
+    tier: backend
+spec:
+  replicas: "two" # Intentional schema error: must be an integer
+  selector:
+    matchLabels:
+      app: catalog-api
+  template:
+    metadata:
+      labels:
+        app: catalog-api
+        tier: backend
+    spec:
+      containers:
+        - name: catalog-api
+          image: ghcr.io/nginxinc/nginx-unprivileged:1.27-alpine
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: storefront-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog-api-svc
+  namespace: playground-sandbox
+spec:
+  type: ClusterIP
+  selector:
+    app: catalog-api-v1 # Intentional selector mismatch: Deployment pods have app=catalog-api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      protocol: TCP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-frontend
+  namespace: playground-sandbox
+  labels:
+    app: web-frontend
+    tier: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web-frontend
+  template:
+    metadata:
+      labels:
+        app: web-frontend
+        tier: frontend
+    spec:
+      containers:
+        - name: web-frontend
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80
+          envFrom:
+            - configMapRef:
+                name: storefront-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-frontend-svc
+  namespace: playground-sandbox
+spec:
+  type: ClusterIP
+  selector:
+    app: web-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: storefront-ingress
+  namespace: playground-sandbox
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: storefront.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-frontend-svc
+                port:
+                  number: 80
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: catalog-api-svc
+                port:
+                  number: 8080
