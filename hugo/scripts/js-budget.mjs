@@ -110,7 +110,10 @@ function main(argv) {
   process.stdout.write(md);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${md}\n`);
   const out = get('--out');
-  if (out) fs.writeFileSync(out, JSON.stringify({ pages, base, maxBase, maxPage, over: over.map((p) => p.url), pagefind }, null, 2));
+  if (out) {
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, JSON.stringify({ pages, base, maxBase, maxPage, over: over.map((p) => p.url), pagefind }, null, 2));
+  }
   const bad = pages.filter((p) => p.unresolved?.length);
   for (const p of bad) console.error(`js-budget: ${p.url} loads scripts missing from ${publicDir}: ${p.unresolved.join(', ')}`);
   if (basePage.missing) { console.error('js-budget: no 404.html to measure the every-page JS'); return 1; }
