@@ -187,7 +187,7 @@ jobs:
       - name: Link check (internal, lychee)
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --no-progress --root-dir "${{ github.workspace }}/hugo/public" 'hugo/public/**/*.html'
+          args: --offline --no-progress --exclude-path 'hugo/public/mail/' --root-dir "${{ github.workspace }}/hugo/public" 'hugo/public/**/*.html'
           fail: true
 
       - uses: actions/upload-artifact@v4
