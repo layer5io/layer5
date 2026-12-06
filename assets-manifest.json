@@ -116,8 +116,8 @@
   "aaa5778d.js": "aaa5778d-b5850cd4a2e893f8de07.js",
   "ac581ebe.js": "ac581ebe-d8f297aa0b7917a0edd2.js",
   "acf8f1d7eae75e3466fba11dc4ad63bf7bf526ff.js": "acf8f1d7eae75e3466fba11dc4ad63bf7bf526ff-0e51c50807eaa599cf91.js",
-  "app-e5482c1ac882000fd434.js.LICENSE.txt": "app-e5482c1ac882000fd434.js.LICENSE.txt",
-  "app.js": "app-e5482c1ac882000fd434.js",
+  "app-00a95484c9a10d5aecc5.js.LICENSE.txt": "app-00a95484c9a10d5aecc5.js.LICENSE.txt",
+  "app.js": "app-00a95484c9a10d5aecc5.js",
   "b5f6012b.js": "b5f6012b-0d788a08c9a6ff5be2b5.js",
   "b94c7d6e898e669bbfd99da21b2e9e67976b8f68.js": "b94c7d6e898e669bbfd99da21b2e9e67976b8f68-c41c7d24dd9cb777d7a6.js",
   "ba5828f4dac0658416d102e02536a23fbd61d3fb.js": "ba5828f4dac0658416d102e02536a23fbd61d3fb-3b825dbbc3a0851515d7.js",
@@ -1221,10 +1221,10 @@
   "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2020-index-mdx.js": "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2020-index-mdx-85dfade9b937687753ad.js",
   "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2021-index-mdx.js": "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2021-index-mdx-b00f5adc62df9207e97a.js",
   "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2022-index-mdx.js": "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2022-index-mdx-f55bc906af6633774110.js",
-  "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2023-index-mdx.js": "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2023-index-mdx-3ba5be837d7110bb074a.js",
-  "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2024-index-mdx.js": "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2024-index-mdx-9158b9ff2997fa4437ec.js",
-  "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2025-index-mdx.js": "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2025-index-mdx-6a568ab753a6fe56417c.js",
-  "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2026-index-mdx.js": "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2026-index-mdx-3c33bd4bf5275a98e6d0.js",
+  "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2023-index-mdx.js": "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2023-index-mdx-533db74f498c480fd52b.js",
+  "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2024-index-mdx.js": "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2024-index-mdx-9a0106d63d0b5f584073.js",
+  "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2025-index-mdx.js": "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2025-index-mdx-c89b1f5c2d3998dabb96.js",
+  "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2026-index-mdx.js": "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsoc-2026-index-mdx-348846d0f9642201ff88.js",
   "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsod-2024-index-mdx.js": "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsod-2024-index-mdx-9d9ff6cf2abdd6b817e7.js",
   "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsod-index-mdx.js": "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-gsod-index-mdx-195282b5068fd6406e4a.js",
   "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-hacktoberfest-2020-index-mdx.js": "component---src-templates-program-multiple-js-content-file-path-src-collections-programs-hacktoberfest-2020-index-mdx-ad730e9940bbd9079145.js",
@@ -2169,5 +2169,5 @@
   "static/yash-sharma.webp": "static/yash-sharma-54aa26b6e5743f0557cfc76aa9797f2d.webp",
   "static/yogi.webp": "static/yogi-d00ca1cc48ab74938a23d4359ef3fb01.webp",
   "styles.css": "styles.904ade09b2704f2b3047.css",
-  "webpack-runtime.js": "webpack-runtime-76d74c84e1e1b917ada5.js"
+  "webpack-runtime.js": "webpack-runtime-d18398bc18a96150124b.js"
 }
