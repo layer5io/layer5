@@ -97,6 +97,14 @@ test('callout accepts the types the converter emits and warns on others', () => 
   assert.match(callout, /warnf "callout shortcode/);
 });
 
+test('global anchor and component styles match Gatsby app.style.js without unintended underlines', () => {
+  const mainCss = read('assets/css/main.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.match(mainCss, /\ba\s*\{[^}]*text-decoration:\s*none\b/);
+  assert.doesNotMatch(mainCss, /text-decoration:\s*underline\b/);
+  const programsCss = read('assets/css/sections/programs.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(programsCss, /text-decoration:\s*underline\b/);
+});
+
 test('built gallery and Gatsby-style event pagers (HUGO_PUBLIC)', { skip: !process.env.HUGO_PUBLIC }, () => {
   const pub = process.env.HUGO_PUBLIC;
   const html = fs.readFileSync(path.join(pub, 'migration/shortcodes/index.html'), 'utf8');
