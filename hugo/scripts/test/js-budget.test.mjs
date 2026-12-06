@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { pageScripts, scriptFile, measurePage, report, overPageBudget } from '../js-budget.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -62,6 +63,22 @@ test('overPageBudget flags pages over --max-page, except Sistent docs and missin
   assert.match(md, /Per page \(Sistent docs exempt\): budget 50\.0 KB: \*\*over budget\*\*: `\/community\/calendar\/` 70\.3 KB/);
   assert.match(report({ pages: [], base: 1, maxBase: 5120, maxPage: 51200, over: [] }), /budget 50\.0 KB: OK/);
   assert.doesNotMatch(report({ pages: [], base: 1, maxBase: 5120 }), /Per page/);
+});
+
+test('CLI creates missing parent directory for --out report', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jsb-cli-'));
+  try {
+    const pub = path.join(dir, 'public');
+    fs.mkdirSync(pub, { recursive: true });
+    fs.writeFileSync(path.join(pub, '404.html'), '<html></html>');
+    const urls = path.join(dir, 'urls.txt');
+    fs.writeFileSync(urls, '/\n');
+    const outFile = path.join(dir, 'nested/dir/js-budget.json');
+    execFileSync(process.execPath, [path.join(root, 'scripts/js-budget.mjs'), '--public', pub, '--urls', urls, '--out', outFile]);
+    assert.ok(fs.existsSync(outFile));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('islands load only through partials/island.html and render once from scripts.html', () => {
