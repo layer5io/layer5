@@ -49,8 +49,10 @@ jobs:
       - name: Build site
         run: hugo --minify --gc --logLevel warn
 
-      - name: JS budget (50 KB gzip per page, Sistent docs exempt)
-        run: node scripts/js-budget.mjs --public public --max-page 51200 --out .bench/js-budget.json
+      # Sistent React docs, FullCalendar (/community/calendar/), and Cytoscape (/cloud-native-management/kanvas/design/)
+      # bundle third-party visualization libraries into page-scoped islands, so they are exempt from the 50 KB cap.
+      - name: JS budget (50 KB gzip per page, heavy interactive islands exempt)
+        run: node scripts/js-budget.mjs --public public --max-page 51200 --page-exempt '^/(projects/sistent|community/calendar|cloud-native-management/kanvas/design)/' --out .bench/js-budget.json
 
       # Runs even when the JS budget failed, so one run reports every broken budget.
       - name: Lighthouse CI (collect)
