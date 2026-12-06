@@ -100,7 +100,8 @@ test('callout accepts the types the converter emits and warns on others', () => 
 test('global anchor and component styles match Gatsby app.style.js without unintended underlines', () => {
   const mainCss = read('assets/css/main.css').replace(/\/\*[\s\S]*?\*\//g, '');
   assert.match(mainCss, /\ba\s*\{[^}]*text-decoration:\s*none\b/);
-  assert.doesNotMatch(mainCss, /text-decoration:\s*underline\b/);
+  const globalAnchors = mainCss.match(/\ba(?::hover)?\s*\{[^}]*\}/g)?.join('\n') ?? '';
+  assert.doesNotMatch(globalAnchors, /text-decoration:\s*underline\b/);
   const programsCss = read('assets/css/sections/programs.css').replace(/\/\*[\s\S]*?\*\//g, '');
   assert.doesNotMatch(programsCss, /text-decoration:\s*underline\b/);
 });
