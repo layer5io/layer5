@@ -1,13 +1,12 @@
 # Internal link targets that are 404 on the live Gatsby site too (checked with curl -L on 2026-12-04).
 # They come from the source content; check-links reports them without failing. ONLY SHRINKS: fix the link in the
 # Gatsby/Hugo content, then delete the line.
-/community/members/anita-ihuman/
-/community/members/uzair-shaikh/
-/community/members/rudraksh-pareek/
-/community/members/saraj-krishna-singh/
-/community/members/yash-vilas-mahakal/
-/blog/open-source/open-source-maintenance-ai-contributors/   # a draft post (published: false)
-/company/news/layer5-joins-docker-extension-program-bringing-kubernetes-and-service-mesh-management-to-docker-with-meshery/
+/community/members/anita-ihuman/                                                                                     # no member profile on master or Hugo (4 converted pages)
+/community/members/uzair-shaikh/                                                                                     # no member profile on master or Hugo (gsoc-2024, lfx-2024)
+/community/members/rudraksh-pareek/                                                                                  # no member profile on master or Hugo (2021-09-01-announcing-fall-interns)
+/community/members/yash-vilas-mahakal/                                                                               # no member profile on master or Hugo (data/community/tutorials.yaml)
+/blog/open-source/open-source-maintenance-ai-contributors/                                                           # unpublished draft post (published: false / draft: true)
+/company/news/layer5-joins-docker-extension-program-bringing-kubernetes-and-service-mesh-management-to-docker-with-meshery/  # source typo on master (published slug uses kubernetes-management)
 # Historical static archives in ../static/mail/ (mounted verbatim for parity; all 404 on live layer5.io):
 /community/newcomer/
 /service-mesh-management/kanvas/
