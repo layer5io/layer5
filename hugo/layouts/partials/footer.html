@@ -51,8 +51,11 @@
         <ul class="plain footer-inline">
           {{- /* Live links every page to its source. Pages without a source file (taxonomy terms, generated lists)
                  fall back to the Hugo layouts that render them. */}}
+          {{- $editCfg := site.Params.edit | default dict -}}
+          {{- $editBranch := $editCfg.branch | default "master" -}}
+          {{- $layoutsDir := trim ($editCfg.layouts_dir | default "hugo/layouts") "/" -}}
           {{- $edit := partial "edit-link.html" (dict "page" . "text" "Edit This Page" "class" "footer-edit") -}}
-          <li>{{ with $edit }}{{ . }}{{ else }}<a class="footer-edit" href="{{ $repo }}/tree/master/hugo/layouts" target="_blank" rel="noopener noreferrer">Edit This Page</a>{{ end }}</li>
+          <li>{{ with $edit }}{{ . }}{{ else }}<a class="footer-edit" href="{{ $repo }}/tree/{{ $editBranch }}/{{ $layoutsDir }}" target="_blank" rel="noopener noreferrer">Edit This Page</a>{{ end }}</li>
           {{- range $f.misc -}}
           <li>{{ if .status }}<a class="status-link" href="{{ partial "functions/href.html" .path }}" target="_blank" rel="noopener noreferrer">{{ .name }} <span class="pulse-icon" aria-hidden="true"></span><span class="sr-only"> (opens in a new tab)</span></a>{{ else }}{{ partial "nav-link.html" (dict "item" . "origin" $origin "page" $page) }}{{ end }}</li>
           {{- end }}
