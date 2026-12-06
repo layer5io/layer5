@@ -9,7 +9,7 @@
 | **Documents Converted** | 1006 / 1006 |
 | **Excluded Collections** | `sistent` (138 files skipped) |
 | **Skipped Templates** | 11 |
-| **Files with Warnings** | **14** |
+| **Files with Warnings** | **11** |
 | **Unowned Warning Files** | **0** |
 | **Zero-Byte Assets Logged** | 4 |
 | **Asset Normalization Renames** | 26 |
@@ -21,18 +21,18 @@ Each file lists one primary owner; a file only becomes warning-free when all of 
 
 | Primary Owner Issue | Files | Scope / Focus |
 |---|---|---|
-| `#8402` | 9 | Content hand-fix backlog (wrapper indents, bare links, button props) |
+| `#8402` | 6 | Content hand-fix backlog (wrapper indents, bare links, button props) |
 | `#8456` | 4 | P3-07 Handbook bespoke components & data loops (`BadgeRow`, `Table`, `React.Fragment`, `Row/Col`, `mentorship-programs`, `recognition`, `repository-overview`) |
 | `#8401` | 1 | Imported assets backlog (`<img src={var}>`, `<CTA_FullWidth image={var}>`) |
-| **Total** | **14** | **100% accounted for (sum equals files with warnings)** |
+| **Total** | **11** | **100% accounted for (sum equals files with warnings)** |
 
 ## 3. Warnings Breakdown by Key
 
 | Warning Category | Occurrences | Primary Owner Issue | Description |
 |---|---|---|---|
 | `non-literal prop expression` | 42 | #8401 / #8402 | JSX expression props (e.g. `image={var}`, `$url={link}`) |
-| `bare-relative link` | 7 | #8402 | Links with bare-relative paths (e.g. `<Link to="newcomer">`) |
 | `zero-byte asset` | 4 | #8308 | Zero-byte SVG files in source integrations |
+| `bare-relative link` | 4 | #8402 | Links with bare-relative paths (e.g. `<Link to="newcomer">`) |
 | `unknown components` | 3 | Phase 3 | Components not yet mapped to Hugo shortcodes |
 | `duplicate alias` | 2 | #8402 | Manual review |
 | `external prop warning` | 1 | #8402 | Non-http(s) link marked with external prop |
@@ -60,9 +60,6 @@ Every warning file outside Sistent is tracked below with its primary owning issu
 | `handbook/repository-overview/index.mdx` | non-literal expression for "key" on <div><br>non-literal expression for "key" on <table><br>non-literal expression for "key" on <tbody><br>non-literal expression for "href" on <a><br>non-literal expression for "src" on <img><br><Link>: non-literal expression for "to"<br>non-literal expression for "href" on <a><br>non-literal expression for "key" on <div><br>non-literal expression for "key" on <table><br>non-literal expression for "key" on <tbody><br>non-literal expression for "class" on <tr><br>non-literal expression for "class" on <img><br>non-literal expression for "src" on <img><br><Link>: non-literal expression for "to"<br>non-literal expression for "href" on <a><br>unknown components: React.Fragment | `#8456` |
 | `news/2021/2021-06-18-5-lesser-known-but-extremely-powerful-Kubernetes-service-mesh-tools/index.mdx` | duplicate alias "/news/service-mesh-offers-promising-solution-for-cloud-native-networking/" also claimed by news/2020/2020-12-04-service-mesh-offers-promising-solution-for-cloud-native-networking/index.mdx | `#8402` |
 | `programs/gsoc-2023/index.mdx` | duplicate alias "/gsoc/2022/" also claimed by programs/gsoc-2022/index.mdx | `#8402` |
-| `programs/hacktoberfest-2020/index.mdx` | programs/hacktoberfest-2020/index.mdx: <Link> has bare-relative "to" value "newcomer" (<Link className="highlight" to="newcomer">); review manually | `#8402` |
-| `programs/hacktoberfest-2021/index.mdx` | programs/hacktoberfest-2021/index.mdx: <Link> has bare-relative "to" value "newcomer" (<Link className="highlight" to="newcomer">); review manually | `#8402` |
-| `programs/hacktoberfest-2022/index.mdx` | programs/hacktoberfest-2022/index.mdx: <Link> has bare-relative "to" value "newcomer" (<Link className="highlight" to="newcomer">); review manually | `#8402` |
 | `programs/lfx-2025/lfx-2025.mdx` | programs/lfx-2025/lfx-2025.mdx: <Link> has bare-relative "to" value "" (<Link to ="">); review manually<br>programs/lfx-2025/lfx-2025.mdx: <Link> has bare-relative "to" value "community/members/mia-grenell" (<Link to ="community/members/mia-grenell">); review manually<br>programs/lfx-2025/lfx-2025.mdx: <Link> has bare-relative "to" value "" (<Link to ="">); review manually | `#8402` |
 | `resources/articles/layer5-academy-vs-moocit/index.mdx` | no front matter found; generated a minimal one | `#8402` |
 | `resources/tutorials/docker-swarm/index.mdx` | resources/tutorials/docker-swarm/index.mdx: <Link> has bare-relative "to" value "../../articles/kubernetes/management-of-kubernetes" (<Link to="../../articles/kubernetes/management-of-kubernetes">); review manually | `#8402` |

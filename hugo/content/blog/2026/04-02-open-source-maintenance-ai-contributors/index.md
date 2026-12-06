@@ -85,7 +85,7 @@ Label bots that mark issues stale after 60 days of inactivity, and close them af
 
 GitHub Discussions is the right venue for "I want to get involved, where should I start?" - not Issues. Redirect those conversations there and point people to your contributor guide. It keeps your issue tracker clean and it routes newcomers toward the community context they need before they touch code.
 
-<img src="hero-image.jpg" className="image-center-shadow" alt="Five, the Layer5 mascot, navigating a constellation of open source contribution signals" />
+<img src="hero-image.jpg" class="image-center-shadow" alt="Five, the Layer5 mascot, navigating a constellation of open source contribution signals" />
 
 ## The AI-Assisted Contributor Who Does It Right
 
