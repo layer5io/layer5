@@ -2,5 +2,4 @@
 # Names come from COLLECTIONS in verify-urls.mjs; "pages" is everything else.
 # When a collection's Phase 3 issue closes, delete its line here in the same PR.
 # This list only ever shrinks: never add a collection back.
-files
 pages

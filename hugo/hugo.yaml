@@ -28,9 +28,23 @@ module:
         - "video/**"         # /cloud-native-management/meshery dashboard video
         - "blog/2024/11-05-what-is-the-kanvas-catalog/import-design-gif.gif"
         - "llms.txt"         # /llms.txt, same file as live (P5 SEO parity)
+        - "mail/**"          # /mail/*.html newsletter archives
+        - "favicon.ico"
+        - ".well-known/microsoft-identity-association.json"
         # og:image of hand-written pages (front matter `image:`, partials/seo.html), at their live URLs.
         - "images/Layer5-overview.svg"
         - "images/layer5-community-sign.webp"
+        - "images/landscape.webp"
+        - "images/layer5-image-hub.webp"
+        - "images/layer5-projects.webp"
+        - "images/layer5.webp"
+        - "images/lite/bookmarks.webp"
+        - "images/lite/poster.webp"
+        - "images/lite/smp-hero.webp"
+        - "images/meshmate-icon.webp"
+        - "images/new-badge.png"
+        - "images/servicemeshinterface-icon-color.webp"
+        - "images/smp-dark.webp"
     # Declaring any assets mount drops the default one, so assets/ is listed explicitly.
     - source: assets
       target: assets
@@ -123,6 +137,13 @@ params:
   not_found_title: "Merge conflict!"  # <title> of the 404 page (src/pages/404.js Head), partials/head.html
   theme_color: "#00b39f"              # <meta name="theme-color">, same as static/manifest.webmanifest
   repo: https://github.com/layer5io/layer5
+  edit:
+    # "Edit this page" targets (partials/edit-link.html, partials/footer.html). Pre-cutover defaults preserve
+    # master source links; at cutover set use_source_path: false (and content_dir/layouts_dir if hugo/ is promoted).
+    branch: master
+    content_dir: hugo/content
+    layouts_dir: hugo/layouts
+    use_source_path: true
   analytics:
     # Keep empty in source. The production deploy supplies HUGO_PARAMS_ANALYTICS_GTMID.
     gtmId: ""

@@ -7,3 +7,8 @@
 /community/members/yash-vilas-mahakal/                                                                               # no member profile on master or Hugo (data/community/tutorials.yaml)
 /blog/open-source/open-source-maintenance-ai-contributors/                                                           # unpublished draft post (published: false / draft: true)
 /company/news/layer5-joins-docker-extension-program-bringing-kubernetes-and-service-mesh-management-to-docker-with-meshery/  # source typo on master (published slug uses kubernetes-management)
+# Historical static archives in ../static/mail/ (mounted verbatim for parity; all 404 on live layer5.io):
+/community/newcomer/
+/service-mesh-management/kanvas/
+/community/members/darshan-narasimha/
+/MyF-/rKid/k8jy/lBpU/oQ/uia7fVhhS5/Ay9OAQ/fU/k_RQprUhA/

@@ -1028,7 +1028,7 @@ test('Link warns and preserves tag for bare-relative and non-literal `to` values
     '---',
     'title: "Bad Links"',
     '---',
-    '<Link to="newcomer">Newcomer</Link>',
+    '<Link to="getting-started">Getting Started</Link>',
     '<Link to="community/members/mia-grenell">Mia</Link>',
     '<Link to="">Empty</Link>',
     '<Link to="../../articles/kubernetes/management-of-kubernetes">K8s</Link>',
@@ -1037,13 +1037,30 @@ test('Link warns and preserves tag for bare-relative and non-literal `to` values
   const { output, stats } = convertFile(input, { slug: 'lfx-2025', file: rel });
   assert.equal(stats.warnings.length, 5);
   assert.ok(!stats.warnings.some((w) => w.includes('non-literal expression for "key"')));
-  assert.ok(stats.warnings.some((w) => w.includes(rel) && w.includes('bare-relative "to" value "newcomer"')));
+  assert.ok(stats.warnings.some((w) => w.includes(rel) && w.includes('bare-relative "to" value "getting-started"')));
   assert.ok(stats.warnings.some((w) => w.includes(rel) && w.includes('bare-relative "to" value "community/members/mia-grenell"')));
   assert.ok(stats.warnings.some((w) => w.includes(rel) && w.includes('bare-relative "to" value ""')));
   assert.ok(stats.warnings.some((w) => w.includes(rel) && w.includes('bare-relative "to" value "../../articles/kubernetes/management-of-kubernetes"')));
   assert.ok(stats.warnings.some((w) => w.includes('non-literal expression for "to"')));
-  assert.match(output, /<Link to="newcomer">Newcomer<\/Link>/);
+  assert.match(output, /<Link to="getting-started">Getting Started<\/Link>/);
   assert.match(output, /<Link to=\{link\[index\]\} key=\{index\}>Dynamic<\/Link>/);
+});
+
+test('Link converts newcomer alias, HTML trims href whitespace, and HTML renames className even alongside unresolved expr', () => {
+  const input = [
+    '---',
+    'title: "Markup Fixes"',
+    '---',
+    '<Link className="highlight" to="newcomer">new community member form</Link>',
+    '<a href=" https://lu.ma/z5sjbqws ">Register</a>',
+    '<img src={missingHero} className="image-center-shadow" alt="Hero" />',
+  ].join('\n');
+  const { output, stats } = convertFile(input, { slug: 'markup-fixes', file: 'programs/hacktoberfest-2020/index.mdx' });
+  assert.match(output, /\{\{< link to="\/newcomers\/" class="highlight" >\}\}new community member form\{\{< \/link >\}\}/);
+  assert.match(output, /<a href="https:\/\/lu\.ma\/z5sjbqws">Register<\/a>/);
+  assert.match(output, /<img src=\{missingHero\} class="image-center-shadow" alt="Hero" \/>/);
+  assert.equal(stats.warnings.length, 1);
+  assert.match(stats.warnings[0], /non-literal expression for "src" on <img>/);
 });
 
 
