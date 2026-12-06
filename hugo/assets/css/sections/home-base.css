@@ -317,9 +317,10 @@ main:has(> .g-page) { padding: 0; }
 .home-subscribe #mce-EMAIL:hover, .home-subscribe #mce-EMAIL:focus { border-color: var(--g-secondary); }
 .home-subscribe #mc-embedded-subscribe { margin: 1.5625rem .3125rem 0; background: linear-gradient(123deg, #00b39f 60%, #00b39f 100%); }
 .home-subscribe #mc-embedded-subscribe:hover { box-shadow: var(--g-shadow-btn) 0 2px 10px; }
-.home-subscribe .form-status { flex-basis: 100%; margin: .5rem 15px 0; font-size: 1rem; }
+.home-subscribe__email-cont { flex-wrap: wrap; }
+.home-subscribe .form-status { flex-basis: 100%; margin: 0 calc(15px + 1.5625rem); font-size: 1rem; text-align: left; }
 .home-subscribe .form-status:empty { display: none; }
-@media only screen and (max-width: 1050px) { .home-subscribe__email-cont { justify-content: center; } }
+@media only screen and (max-width: 1050px) { .home-subscribe__email-cont { justify-content: center; } .home-subscribe .form-status { margin: .75rem 15px 0; text-align: center; } }
 @media only screen and (max-width: 912px) {
   .home-subscribe form { padding: 0 1.875rem; }
   .home-subscribe .home-subscribe__title h2 { font-size: 1.75rem; line-height: 35px; margin: 1.5625rem 0; }
