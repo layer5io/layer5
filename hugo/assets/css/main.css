@@ -196,6 +196,15 @@ body {
   }
 }
 
+/* app.style.js: global custom scrollbar (green in dark mode, charcoal in light mode) */
+::-webkit-scrollbar { width: 0.5rem; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-scrollbar); border-radius: 0.3rem; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: var(--color-scrollbar) var(--color-bg); }
+}
+
 img, picture, svg { max-width: 100%; height: auto; display: block; }
 
 /* app.style.js: links carry no underline by default or on hover; components opt in explicitly. */
