@@ -14,12 +14,19 @@
     syncToggle();
   });
 
-  /* Sticky header: live adds a shadow once the page scrolls past 50px. */
+  /* Sticky header & floating scroll-to-top button. */
   const header = $('[data-site-header]');
-  if (header) {
-    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 50);
+  const topBtn = $('[data-scroll-top]');
+  if (header || topBtn) {
+    const onScroll = () => {
+      header?.classList.toggle('is-scrolled', window.scrollY > 50);
+      if (topBtn) topBtn.hidden = window.scrollY <= 0;
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+    topBtn?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
   }
 
   /* Header mega-menu (desktop): hover or click opens, Escape/outside click/focus-out closes.
