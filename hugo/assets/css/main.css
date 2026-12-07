@@ -1313,6 +1313,9 @@ textarea:focus {
 .scroll-to-top:hover {
   background-color: var(--color-brand-strong);
 }
+:where(html[data-theme="dark"]) .scroll-to-top:hover {
+  color: var(--on-accent);
+}
 .scroll-to-top:focus-visible {
   outline: 3px solid var(--color-brand-strong);
   outline-offset: 2px;
