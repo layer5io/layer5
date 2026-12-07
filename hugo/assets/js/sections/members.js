@@ -42,7 +42,15 @@
   const matches = (el, v) => v === 'all' || (statuses.has(v) ? el.dataset.filterStatus === v : el.dataset.filterTags.split(' ').includes(v));
 
   const render = () => {
-    values.replaceChildren(...selected.map(chip));
+    if (selected.length) {
+      values.replaceChildren(...selected.map(chip));
+    } else {
+      const ph = document.createElement('li');
+      ph.className = 'members-filter__placeholder';
+      ph.setAttribute('aria-hidden', 'true');
+      ph.textContent = 'Select...';
+      values.replaceChildren(ph);
+    }
     options.forEach((o) => { o.hidden = selected.includes(o.dataset.filterOption); });
     clear.hidden = selected.length === 0;
     let n = 0;

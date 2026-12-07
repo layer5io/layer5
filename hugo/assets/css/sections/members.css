@@ -37,6 +37,7 @@
 .members-filter__control:hover { border-color: #b3b3b3; }
 .members-filter.is-open .members-filter__control { border-color: #00b39f; box-shadow: 0 0 0 1px #00b39f; }
 .members-filter__values { display: flex; flex-wrap: wrap; flex: 1; gap: 2px 0; align-items: center; min-height: 34px; }
+.members-filter__placeholder { padding-inline: 2px; color: #808080; font-size: 1rem; line-height: 1.5; user-select: none; }
 .members-filter__value { display: flex; align-items: center; margin-left: 5px; padding-left: 28px; background: #f8f8f8 var(--icon, none) no-repeat 8px center / 20px; border-radius: 2px; font-size: 1rem; line-height: 1; }
 .members-filter__value--noicon { padding-left: 8px; }
 .members-filter__value-label { padding: 9px 6px 9px 3px; color: #333; white-space: nowrap; }
