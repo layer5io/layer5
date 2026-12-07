@@ -21,7 +21,8 @@ const DataWrapper = (WrappedComponent) => {
             id
             frontmatter {
               title
-              date
+              # Fetch ISO 8601 date for client-side "Recent" sorting in Resources-grid/index.js
+              date(formatString: "YYYY-MM-DDTHH:mm:ssZ")
               type
               eurl
               technology
