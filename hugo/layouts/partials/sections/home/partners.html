@@ -1,9 +1,10 @@
 {{- /* sections/home/partners.html — "Engaging and collaborating with" (Gatsby: src/sections/Home/Partners-home).
-       Data: data/home/partners.yaml. Gatsby autoplays a react-slick carousel below 1400px; this renders its static
+       Data: data/home/partners.yaml. Gatsby runs a react-slick carousel (initialSlide 1, centerMode, variableWidth,
+       autoplaySpeed 1500) at 1401px and above, and "unslick"s it to a static wrapped grid below; this renders its static
        first state (one row, starting at the second logo like initialSlide: 1, by CSS order until the carousel island
-       moves the first logo to the end). The island autoplays it (1.5 s, infinite) below 1400px. */ -}}
+       moves the first logo to the end). The island autoplays it (1.5 s, infinite) at 1401px and above. */ -}}
 {{- partial "island.html" (dict "page" . "name" "carousel") -}}
-<section class="home-partners" data-carousel="scroll" data-carousel-media="(max-width: 1399px)" data-carousel-loop data-carousel-start="1" data-carousel-autoplay="1500" data-carousel-label="Engaging and collaborating with">
+<section class="home-partners" data-carousel="scroll" data-carousel-media="(min-width: 1401px)" data-carousel-loop data-carousel-start="1" data-carousel-autoplay="1500" data-carousel-label="Engaging and collaborating with">
   <div class="g-container">
     <div class="g-row">
       <div class="g-title g-title--left home-partners__title">

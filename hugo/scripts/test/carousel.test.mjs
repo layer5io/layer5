@@ -75,7 +75,7 @@ test('every data-carousel root is declared with the carousel island and is confi
     const includers = files.filter((g) => read(g).includes(`"${name}.html"`) || read(g).includes(`"${name}"`));
     assert.ok(declares(src) || includers.some((g) => declares(read(g))), `${f}: no {{ partial "island.html" (dict … "name" "carousel") }}`);
   }
-  assert.ok(all.includes('data-carousel-media="(max-width: 1399px)"'), 'home partners only slide below 1400px (unslick)');
+  assert.ok(all.includes('data-carousel-media="(min-width: 1401px)"'), 'home partners slide at 1401px and above (Gatsby carousel, unslick below)');
 });
 
 test('no Phase 3 stand-in sliders are left (one carousel implementation)', () => {

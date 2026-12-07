@@ -250,13 +250,13 @@ main:has(> .g-page) { padding: 0; }
 }
 .home-partners__card[href]:hover .home-partners__img { opacity: 1; }
 .home-partners__card[href*="VMware"]:hover .home-partners__img { filter: brightness(10%); }
-@media (max-width: 1399px) {
+@media (max-width: 1400px) {
+  /* Gatsby "unslick"s the carousel below 1401px: a static wrapped grid, in data order. */
+  .home-partners__slider { flex-wrap: wrap; justify-content: center; }
+}
+@media (min-width: 1401px) {
   /* Static first state of the carousel: initialSlide 1, so the first logo moves to the end. */
   .home-partners:not(.c-ready) .home-partners__card:first-child { order: 1; }
-}
-@media (min-width: 1400px) {
-  .home-partners__slider { justify-content: center; }
-  .home-partners__card { flex: 0 1 auto; flex-shrink: 3; }
 }
 @media (max-width: 800px) { .home-partners .home-partners__img { min-width: 5.5rem; } }
 @media only screen and (max-width: 575px) { .home-partners { margin: 2rem auto; } }
