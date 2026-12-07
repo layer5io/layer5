@@ -25,7 +25,7 @@
 /* ---------- collection card (partials/post-card.html; also used in main.css .grid lists) */
 .l5-card {
   position: relative; display: flex; flex-direction: column; min-height: 23rem; margin-bottom: 2rem; border-radius: .5rem;
-  background-color: var(--color-surface); box-shadow: var(--shadow-card); transition: box-shadow var(--ease-theme);
+  background-color: var(--color-surface); box-shadow: var(--shadow-card); cursor: var(--l5-card-cursor, auto); transition: box-shadow var(--ease-theme);
 }
 .l5-card:hover { box-shadow: 0 2px 15px 4px color-mix(in srgb, var(--color-text) 10%, transparent); }
 /* Card.style.js dark values: green00D3A9ToBlackTwo shadow, whiteNineToBlackOne hover glow. */
@@ -47,7 +47,7 @@
 .l5-card__meta p { flex: auto; overflow: hidden; margin: 0 0 1rem; text-overflow: ellipsis; white-space: nowrap; }
 .l5-card__meta .l5-card__author, .l5-card__meta .l5-card__type { text-align: end; }
 .l5-card__more { display: flex; align-items: center; }
-.l5-card__readmore, .l5-card__external { display: flex; flex: auto; align-items: center; color: color-mix(in srgb, var(--color-text) 40%, transparent); text-decoration: none; transition: color var(--ease-theme); }
+.l5-card__readmore, .l5-card__external { display: flex; flex: auto; align-items: center; color: color-mix(in srgb, var(--color-text) 40%, transparent); text-decoration: none; cursor: inherit; transition: color var(--ease-theme); }
 .l5-card__readmore::after { content: ""; position: absolute; inset: 0; margin: 0 1rem 2rem; }
 .l5-card__external { position: relative; z-index: 1; justify-content: flex-end; }
 .l5-card__readmore svg, .l5-card__external svg { transition: all .3s; }
