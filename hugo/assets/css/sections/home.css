@@ -265,14 +265,19 @@
   background: transparent; font-size: 1.5rem; color: var(--home-search-icon); cursor: pointer; display: inline-flex; align-items: center;
 }
 .honeycomb__chips-wrap { position: relative; margin: 0 2.6rem; }
+.home-integrations--searching .honeycomb__chips-wrap { display: none; }
 .honeycomb__chips {
   list-style: none; margin: 0; padding: .2rem 0 0; display: flex; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth;
 }
 .honeycomb__chips::-webkit-scrollbar { display: none; }
+.home-integrations .honeycomb__chips > li { flex: none; }
 .home-integrations .honeycomb__chips .items {
-  flex: none; margin: 0 .5rem 1rem; background-color: var(--home-chip-bg); padding: .625rem 1.5625rem; border-radius: .625rem;
-  text-transform: uppercase; color: var(--g-text); font-size: .875rem; line-height: 28px; white-space: nowrap;
+  display: inline-block; margin: 0 .5rem 1rem; border: 0; background-color: var(--home-chip-bg); padding: .625rem 1.5625rem; border-radius: .625rem;
+  font-family: inherit; text-transform: uppercase; color: var(--g-text); font-size: .875rem; line-height: 28px; white-space: nowrap;
+  cursor: pointer; transition: opacity .1s ease-in-out, box-shadow .1s ease-in-out;
 }
+.home-integrations .honeycomb__chips .items:hover { opacity: .8; box-shadow: 0 0 6px -2px rgb(60 73 79); }
+.home-integrations .honeycomb__chips .items:focus-visible { outline: 3px solid var(--color-brand-strong); outline-offset: 2px; }
 .home-integrations .honeycomb__chips .items.selected { background-color: #1e2117; color: #fff; }
 .honeycomb__arrow {
   position: absolute; top: 1.5rem; transform: translateY(-50%); width: 2rem; height: 3rem; padding: 0; border: 0; background: none;
@@ -322,6 +327,9 @@
   content: ""; background: var(--g-surface); margin: 0 0 0 4px; height: 95%; width: 95%; position: absolute; left: 0; z-index: -1;
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
 }
+.honeycomb__empty { margin: 3rem auto; text-align: center; }
+.honeycomb__empty-title { margin-bottom: .25rem; font-size: 1.5rem; font-weight: 600; }
+.honeycomb__empty[hidden] { display: none; }
 .home-integrations__see-all { margin-top: 20px; }
 .home-integrations__see-all .g-btn:hover { color: #000; }
 

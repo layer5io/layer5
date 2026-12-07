@@ -93,9 +93,12 @@
     track.addEventListener('scroll', arrows, { passive: true });
 
     if (!grid.hasAttribute('data-ig-related')) {
-      const want = new URLSearchParams(location.search).get('category');
+      const params = new URLSearchParams(location.search);
+      const want = params.get('category');
       const chip = want && chips.find((c) => c.dataset.igCat === want);
       if (chip) { selected = new Set([want]); chip.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+      const q = params.get('q');
+      if (q && input) input.value = q;
     }
 
     apply();

@@ -32,7 +32,7 @@
 /* ---------- card (src/components/Card) */
 .rn-card {
   position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 23rem; margin-bottom: 2rem;
-  border-radius: .5rem; background-color: var(--color-surface); box-shadow: var(--rn-card-shadow);
+  border-radius: .5rem; background-color: var(--color-surface); box-shadow: var(--rn-card-shadow); cursor: var(--l5-card-cursor, auto);
   transition: box-shadow var(--ease-theme), background-color var(--ease-theme);
 }
 .rn-card[hidden] { display: none; }
@@ -53,7 +53,7 @@
 .rn-card__meta p { flex: auto; overflow: hidden; margin: 0; color: var(--rn-meta); font-size: .9rem; font-weight: 400; white-space: nowrap; text-overflow: ellipsis; }
 .rn-card__meta .rn-card__author, .rn-card__meta .rn-card__type { text-align: end; }
 .rn-card__more { display: flex; justify-content: flex-start; }
-.rn-card__readmore, .rn-card__external { display: flex; flex: auto; align-items: center; color: var(--rn-faint); text-decoration: none; transition: color var(--ease-theme); }
+.rn-card__readmore, .rn-card__external { display: flex; flex: auto; align-items: center; color: var(--rn-faint); text-decoration: none; cursor: inherit; transition: color var(--ease-theme); }
 .rn-card__readmore::after { content: ""; position: absolute; inset: 0; margin: 0 1rem 2rem; }
 .rn-card__readmore svg { transition: all .3s; }
 .rn-card:hover .rn-card__readmore { color: var(--rn-accent); }

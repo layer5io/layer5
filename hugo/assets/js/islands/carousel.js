@@ -29,7 +29,7 @@
    data-carousel-click                clicking a slide, or Enter / Space on the deck, shows the next one (pop-out decks)
    Existing controls inside the root: [data-carousel-prev], [data-carousel-next], [data-carousel-dot] (in order). */
 import { $$, reducedMotion } from './lib/dom.js';
-import { stops, nearest, step, stackOffset, ms } from './lib/carousel-core.mjs';
+import { stops, nearest, step, stackOffset, ms, easeInOutCubic } from './lib/carousel-core.mjs';
 
 const mq = (q) => !q || window.matchMedia(q).matches;
 let uid = 0;
@@ -205,22 +205,65 @@ function carousel(root) {
     update();
   };
 
-  /* Scroll mode with loop: move the slide at one end to the other end, keeping the view still. */
+  /* Scroll mode with loop: move the slide at one end to the other end using an anchor delta so variable-width tracks
+     stay pixel-aligned, with scroll-snap temporarily paused to prevent browser jump/cancel glitches. */
+  let tweenRaf = 0;
+  const cancelScroll = () => {
+    if (tweenRaf) { cancelAnimationFrame(tweenRaf); tweenRaf = 0; }
+    track.style.scrollSnapType = '';
+  };
   const rotate = (dir) => {
     const els = measure();
-    const pitch = pitchCache;
+    if (els.length < 2) return;
+    const anchor = els[dir > 0 ? 1 : 0];
+    const before = anchor.getBoundingClientRect().left;
+    const prevSnap = track.style.scrollSnapType;
+    track.style.scrollSnapType = 'none';
     const keep = document.activeElement;
-    if (dir > 0) { track.append(els[0]); track.scrollLeft -= pitch; } else { track.prepend(els[els.length - 1]); track.scrollLeft += pitch; }
+    if (dir > 0) track.append(els[0]);
+    else track.prepend(els[els.length - 1]);
+    const delta = anchor.getBoundingClientRect().left - before;
+    if (delta) track.scrollLeft += delta;
     if (keep && keep !== document.activeElement && root.contains(keep)) keep.focus({ preventScroll: true });
+    track.style.scrollSnapType = prevSnap;
     measure();
   };
-  const scrollTo = (t) => track.scrollTo({ left: t, behavior });
+  const scrollTo = (t) => {
+    cancelScroll();
+    if (rm) { track.scrollTo({ left: t, behavior: 'auto' }); return; }
+    const from = track.scrollLeft;
+    const dist = t - from;
+    if (Math.abs(dist) < 1) return;
+    const duration = ms(opt('speed')) || 500;
+    const t0 = performance.now();
+    track.style.scrollSnapType = 'none';
+    const frame = (now) => {
+      const p = Math.min(1, (now - t0) / duration);
+      track.scrollLeft = from + dist * easeInOutCubic(p);
+      if (p < 1) { tweenRaf = requestAnimationFrame(frame); }
+      else { tweenRaf = 0; track.style.scrollSnapType = ''; update(); }
+    };
+    tweenRaf = requestAnimationFrame(frame);
+  };
 
   function move(delta, auto) {
     if (scroll) {
-      measure();
+      cancelScroll();
+      let els = measure();
       let k = scrollIndex();
-      if (loop && ((delta > 0 && k === list.length - 1) || (delta < 0 && k === 0))) { rotate(delta); k = scrollIndex(); }
+      if (loop && delta > 0) {
+        const trLeft = track.getBoundingClientRect().left;
+        let guard = 0;
+        while (guard < n && (k === list.length - 1 || (k > 0 && els[0].getBoundingClientRect().right <= trLeft + 1))) {
+          rotate(1);
+          els = measure();
+          k = scrollIndex();
+          guard += 1;
+        }
+      } else if (loop && delta < 0 && k === 0) {
+        rotate(-1);
+        k = scrollIndex();
+      }
       const t = step(k, delta, list.length, false);
       if (t === k && auto && has('rewind')) scrollTo(0);
       else scrollTo(list[t].t);
@@ -299,7 +342,7 @@ function carousel(root) {
   /* ---- Autoplay ---- */
   const delay = rm ? 0 : ms(opt('autoplay'));
   let stopped = false; let hover = false; let focus = false; let touched = 0; let visible = true;
-  function interact() { touched = Date.now(); if (has('stop-on-interact')) stopped = true; }
+  function interact() { cancelScroll(); touched = Date.now(); if (has('stop-on-interact')) stopped = true; }
   if (delay) {
     root.addEventListener('mouseenter', () => { hover = true; });
     root.addEventListener('mouseleave', () => { hover = false; });
