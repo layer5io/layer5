@@ -112,6 +112,13 @@ test('pricing currency dropdown options set explicit dark/light surface and text
   assert.match(pricingCss, /\[data-theme="dark"\] \.pricing-currency select option\s*\{[^}]*background-color:[^}]*color:/);
 });
 
+test('global scrollbar uses app.style.js tokens and members filter shows Select... placeholder when empty', () => {
+  const mainCss = read('assets/css/main.css');
+  assert.match(mainCss, /::-webkit-scrollbar-thumb\s*\{[^}]*var\(--color-scrollbar\)/);
+  assert.match(read('layouts/partials/sections/members/filter.html'), /members-filter__placeholder[\s\S]*Select\.\.\./);
+  assert.match(read('assets/js/sections/members.js'), /Select\.\.\./);
+});
+
 test('built gallery and Gatsby-style event pagers (HUGO_PUBLIC)', { skip: !process.env.HUGO_PUBLIC }, () => {
   const pub = process.env.HUGO_PUBLIC;
   const html = fs.readFileSync(path.join(pub, 'migration/shortcodes/index.html'), 'utf8');

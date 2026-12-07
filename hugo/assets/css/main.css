@@ -196,6 +196,15 @@ body {
   }
 }
 
+/* app.style.js: global custom scrollbar (green in dark mode, charcoal in light mode) */
+::-webkit-scrollbar { width: 0.5rem; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-scrollbar); border-radius: 0.3rem; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: var(--color-scrollbar) var(--color-bg); }
+}
+
 img, picture, svg { max-width: 100%; height: auto; display: block; }
 
 /* app.style.js: links carry no underline by default or on hover; components opt in explicitly. */
@@ -1280,6 +1289,51 @@ textarea:focus {
 }
 .not-found__link-card h3 {
   font-size: 1.125rem;
+}
+
+/* ==========================================================================
+   Scroll to Top (Gatsby: src/components/Scrolltotop-button)
+   ========================================================================== */
+.scroll-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-active);
+  color: #ffffff;
+  box-shadow: 0 2px 5px 0 rgb(0 0 0 / 0.26);
+  cursor: pointer;
+  animation: scroll-to-top-in 250ms ease-out;
+}
+.scroll-to-top[hidden] {
+  display: none;
+}
+.scroll-to-top:hover {
+  background-color: var(--color-brand-strong);
+}
+:where(html[data-theme="dark"]) .scroll-to-top:hover {
+  color: var(--on-accent);
+}
+.scroll-to-top:focus-visible {
+  outline: 3px solid var(--color-brand-strong);
+  outline-offset: 2px;
+}
+@keyframes scroll-to-top-in {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 /* ==========================================================================
