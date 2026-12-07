@@ -106,6 +106,19 @@ test('global anchor and component styles match Gatsby app.style.js without unint
   assert.doesNotMatch(programsCss, /text-decoration:\s*underline\b/);
 });
 
+test('secondary buttons hover to Caribbean Green (--color-brand) with accessible contrast', () => {
+  const mainCss = read('assets/css/main.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  const baseRule = /\.btn-secondary,\s*\.btn--secondary,\s*\.btn-brand,\s*\.btn--brand\s*\{([^}]*)\}/.exec(mainCss);
+  assert.ok(baseRule, 'missing .btn-secondary base rule in main.css');
+  assert.match(baseRule[1], /background-color:\s*var\(--color-brand-strong\)/);
+
+  const hoverRule = /\.btn-secondary:hover,\s*\.btn--secondary:hover,\s*\.btn-brand:hover,\s*\.btn--brand:hover\s*\{([^}]*)\}/.exec(mainCss);
+  assert.ok(hoverRule, 'missing .btn-secondary:hover rule in main.css');
+  assert.match(hoverRule[1], /background-color:\s*var\(--color-brand\)/);
+  assert.match(hoverRule[1], /color:\s*var\(--on-accent\)/);
+  assert.match(hoverRule[1], /box-shadow:\s*var\(--shadow-button-hover\)/);
+});
+
 test('built gallery and Gatsby-style event pagers (HUGO_PUBLIC)', { skip: !process.env.HUGO_PUBLIC }, () => {
   const pub = process.env.HUGO_PUBLIC;
   const html = fs.readFileSync(path.join(pub, 'migration/shortcodes/index.html'), 'utf8');
