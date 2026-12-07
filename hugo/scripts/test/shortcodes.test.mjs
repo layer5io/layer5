@@ -106,6 +106,11 @@ test('global anchor and component styles match Gatsby app.style.js without unint
   assert.doesNotMatch(programsCss, /text-decoration:\s*underline\b/);
 });
 
+test('footer X (Twitter) social icon inverts to white on hover against black footer', () => {
+  const mainCss = read('assets/css/main.css');
+  assert.match(mainCss, /\.footer-social__twitter:hover[^{]*\{[^}]*filter:\s*grayscale\(0\)\s*invert\(1\)/);
+});
+
 test('pricing currency dropdown options set explicit dark/light surface and text colors', () => {
   const pricingCss = read('assets/css/sections/pricing.css');
   assert.match(pricingCss, /\.pricing-currency select option\s*\{[^}]*background-color:[^}]*color:/);
