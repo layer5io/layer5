@@ -111,13 +111,40 @@ test('footer X (Twitter) social icon inverts to white on hover against black foo
   assert.match(mainCss, /\.footer-social__twitter:hover[^{]*\{[^}]*filter:\s*grayscale\(0\)\s*invert\(1\)/);
 });
 
+test('pricing currency dropdown options set explicit dark/light surface and text colors', () => {
+  const pricingCss = read('assets/css/sections/pricing.css');
+  assert.match(pricingCss, /\.pricing-currency select option\s*\{[^}]*background-color:[^}]*color:/);
+  assert.match(pricingCss, /\[data-theme="dark"\] \.pricing-currency select option\s*\{[^}]*background-color:[^}]*color:/);
+});
+
+test('secondary button rest and hover match Gatsby $secondary and caribbeanGreenColor', () => {
+  const mainCss = read('assets/css/main.css');
+  const rest = /\.btn-secondary[^{]*\{([^}]*)\}/.exec(mainCss);
+  assert.ok(rest, 'missing .btn-secondary rule in main.css');
+  assert.match(rest[1], /background-color:\s*#00b39f/);
+  const m = /\.btn-secondary:hover[^}]*\{([^}]*)\}/.exec(mainCss);
+  assert.ok(m, 'missing .btn-secondary:hover rule in main.css');
+  assert.match(m[1], /background-color:\s*var\(--color-brand\)/);
+  assert.doesNotMatch(m[1], /var\(--color-active\)/);
+});
+
+test('collection and mega-menu cards apply the custom You hover cursor', () => {
+  const head = read('layouts/partials/head.html');
+  assert.match(head, /images\/home\/features\/cursor\.svg/);
+  assert.match(head, /--l5-card-cursor:\s*url\(/);
+  assert.match(read('assets/css/layouts.css'), /\.l5-card\s*\{[^}]*cursor:\s*var\(--l5-card-cursor/);
+  assert.match(read('assets/css/layouts.css'), /\.l5-card__readmore[\s\S]*?cursor:\s*inherit/);
+  assert.match(read('assets/css/sections/resources.css'), /\.rn-card\s*\{[^}]*cursor:\s*var\(--l5-card-cursor/);
+  assert.match(read('assets/css/sections/resources.css'), /\.rn-card__readmore[\s\S]*?cursor:\s*inherit/);
+  assert.match(read('assets/css/main.css'), /\.mega__post\s*\{[^}]*cursor:\s*var\(--l5-card-cursor/);
+});
+
 test('global scrollbar uses app.style.js tokens and members filter shows Select... placeholder when empty', () => {
   const mainCss = read('assets/css/main.css');
   assert.match(mainCss, /::-webkit-scrollbar-thumb\s*\{[^}]*var\(--color-scrollbar\)/);
   assert.match(read('layouts/partials/sections/members/filter.html'), /members-filter__placeholder[\s\S]*Select\.\.\./);
   assert.match(read('assets/js/sections/members.js'), /Select\.\.\./);
 });
-
 test('built gallery and Gatsby-style event pagers (HUGO_PUBLIC)', { skip: !process.env.HUGO_PUBLIC }, () => {
   const pub = process.env.HUGO_PUBLIC;
   const html = fs.readFileSync(path.join(pub, 'migration/shortcodes/index.html'), 'utf8');

@@ -23,15 +23,15 @@
 .pa-field.is-filled .pa-field__value { padding: 8px 0; }
 .pa-field__arrow { flex: none; }
 .pa-field.is-open .pa-field__arrow { transform: rotate(180deg); }
-.pa-menu { position: absolute; top: calc(100% + 1px); left: 0; z-index: 20; width: 100%; max-height: 50vh; margin: 0; padding: 8px 0; overflow: auto; border-radius: 4px; background: var(--pa-menu); list-style: none; box-shadow: 0 5px 5px -3px rgba(0, 0, 0, .2), 0 8px 10px 1px rgba(0, 0, 0, .14), 0 3px 14px 2px rgba(0, 0, 0, .12); outline: none; }
-[data-theme="dark"] .pa-menu { background-image: linear-gradient(rgba(255, 255, 255, .12), rgba(255, 255, 255, .12)); }
+.pa-menu { position: absolute; top: calc(100% + 1px); left: 0; z-index: 20; width: 100%; max-height: 50vh; margin: 0; padding: 8px 0; overflow: auto; border-radius: 4px; background: var(--pa-menu); color: var(--pa-text); list-style: none; box-shadow: 0 5px 5px -3px rgba(0, 0, 0, .2), 0 8px 10px 1px rgba(0, 0, 0, .14), 0 3px 14px 2px rgba(0, 0, 0, .12); outline: none; }
+[data-theme="dark"] .pa-menu { border: 1px solid rgba(255, 255, 255, .12); background-image: linear-gradient(rgba(255, 255, 255, .12), rgba(255, 255, 255, .12)); }
 .pa-option { display: flex; gap: 16px; align-items: center; min-height: 72px; padding: 14px 16px; cursor: pointer; }
 .pa-option.is-active { background: var(--pa-hover); }
 .pa-option[aria-selected="true"] { background: var(--pa-active); }
 .pa-icon { flex: none; width: 24px; height: 24px; fill: currentColor; }
 .pa-icon--academy { width: 32px; height: 32px; fill: var(--pr-teal); }
 .pa-option__text { display: block; min-width: 0; color: var(--pa-muted); font-style: italic; }
-.pa-option__name { display: block; overflow: hidden; font-size: 1rem; font-weight: 500; line-height: 24px; white-space: nowrap; text-overflow: ellipsis; }
+.pa-option__name { display: block; overflow: hidden; color: var(--pa-strong); font-size: 1rem; font-weight: 500; line-height: 24px; white-space: nowrap; text-overflow: ellipsis; }
 .pa-option__desc { display: block; overflow: hidden; font-size: .875rem; line-height: 20px; text-overflow: ellipsis; }
 .pa-option__desc:empty { display: none; }
 /* Academy features */

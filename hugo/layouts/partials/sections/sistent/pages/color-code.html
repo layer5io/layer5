@@ -3,7 +3,7 @@
   each <!-- sp-table:KEY --> marker replaced by the table for data/sistent/pages/color.yaml KEY. Live renders these
   with Sistent Table inside SistentThemeProvider; here they are plain HTML and the theme values are CSS (sistent-pages.css).
 */ -}}
-{{- $data := site.Data.sistent.pages.color -}}
+{{- $data := hugo.Data.sistent.pages.color -}}
 {{- $primitive := slice "brand_colors" "greyscale_colors" "function_colors" -}}
 {{- $html := string (partial "content.html" .) -}}
 {{- range $key, $rows := $data -}}

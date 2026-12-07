@@ -73,7 +73,10 @@ function main() {
   const out = all('--out')[0] || '.bench/url-inventory.json';
   const read = (p) => fs.readFileSync(p, 'utf8');
   const sources = {};
-  const add = (name, urls) => { (sources[name] ||= []).push(...urls); };
+  const add = (name, urls) => {
+    const list = (sources[name] ||= []);
+    for (const u of urls) if (u) list.push(u);
+  };
 
   for (const f of all('--gatsby-files')) add('gatsby-public', read(f).split('\n').map(urlForFile));
   for (const d of all('--gatsby-public')) add('gatsby-public', filesUnder(d).map(urlForFile));
