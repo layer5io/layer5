@@ -2,7 +2,7 @@
      overview, guidance and code pages sorted by component slug. Pages outside that list get no buttons, as on live. */ -}}
 {{- $order := dict "overview" 1 "guidance" 2 "code" 3 -}}
 {{- $routes := slice -}}
-{{- range site.Data.sistent.nav.pager }}{{ $routes = $routes | append (partial "functions/rel.html" .) }}{{ end -}}
+{{- range hugo.Data.sistent.nav.pager }}{{ $routes = $routes | append (partial "functions/rel.html" .) }}{{ end -}}
 {{- $comp := slice -}}
 {{- range $pg := where site.Pages "Params.sistent.group" "components" -}}
   {{- $p := $pg.Params.sistent -}}

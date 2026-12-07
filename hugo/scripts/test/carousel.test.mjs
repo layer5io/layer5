@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { stops, nearest, step, stackOffset, ms } from '../../assets/js/islands/lib/carousel-core.mjs';
+import { stops, nearest, step, stackOffset, ms, easeInOutCubic } from '../../assets/js/islands/lib/carousel-core.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -51,6 +51,16 @@ test('ms: only whole milliseconds turn autoplay on', () => {
   assert.equal(ms(''), 0);
   assert.equal(ms(null), 0);
   assert.equal(ms('2s'), 0);
+});
+
+test('easeInOutCubic: smooth endpoints and midpoint symmetry', () => {
+  assert.equal(easeInOutCubic(-0.5), 0);
+  assert.equal(easeInOutCubic(0), 0);
+  assert.equal(easeInOutCubic(0.5), 0.5);
+  assert.equal(easeInOutCubic(1), 1);
+  assert.equal(easeInOutCubic(1.5), 1);
+  assert.ok(easeInOutCubic(0.25) < 0.25);
+  assert.ok(easeInOutCubic(0.75) > 0.75);
 });
 
 test('every data-carousel root is declared with the carousel island and is configured validly', () => {

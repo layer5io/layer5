@@ -69,3 +69,11 @@ test('every sistent-demo name on the hand-written pages is exported by a pages-*
   }
   assert.ok(n >= 15, `found ${n} demos`);
 });
+
+test('layouts use hugo.Data instead of deprecated site.Data / .Site.Data', () => {
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+  for (const f of walk(path.join(root, 'layouts')).filter((p) => p.endsWith('.html'))) {
+    const src = fs.readFileSync(f, 'utf8');
+    assert.doesNotMatch(src, /(?:^|[^$\w])(?:\.Site|site)\.Data\b/m, `${path.relative(root, f)} uses deprecated site.Data/.Site.Data; use hugo.Data`);
+  }
+});

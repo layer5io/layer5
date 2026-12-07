@@ -196,6 +196,15 @@ body {
   }
 }
 
+/* app.style.js: global custom scrollbar (green in dark mode, charcoal in light mode) */
+::-webkit-scrollbar { width: 0.5rem; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-scrollbar); border-radius: 0.3rem; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: var(--color-scrollbar) var(--color-bg); }
+}
+
 img, picture, svg { max-width: 100%; height: auto; display: block; }
 
 /* app.style.js: links carry no underline by default or on hover; components opt in explicitly. */
@@ -353,7 +362,7 @@ html[data-theme="dark"] .mega { --mega-ink: #ffffff; --mega-bg: #121212; --mega-
 .mega__post {
   display: flex; flex-direction: column; align-self: center; justify-self: center; max-width: calc(100% - 40px); min-height: 300px;
   padding: 1rem 1rem 0; overflow: hidden; color: var(--menu-color); font-size: 15px; line-height: 1.5rem; text-decoration: none;
-  border-radius: 1rem; transition: box-shadow .3s;
+  border-radius: 1rem; cursor: var(--l5-card-cursor, auto); transition: box-shadow .3s;
 }
 .mega__post:hover { box-shadow: var(--mega-lift); text-decoration: none; }
 .mega__thumb { display: block; height: 160px; max-width: 100%; margin: 0 auto; overflow: hidden; border-radius: 10px; }
@@ -542,14 +551,14 @@ kbd { font: .75rem var(--mono); border: 1px solid var(--color-border); border-ra
   text-decoration: none;
 }
 
-/* Secondary variant (Caribbean Green) */
+/* Secondary variant (Gatsby $secondary: #00B39F -> Caribbean Green #00D3A9 on hover) */
 .btn-secondary, .btn--secondary, .btn-brand, .btn--brand {
-  background-color: var(--color-brand);
-  color: var(--on-accent);
+  background-color: #00b39f;
+  color: #ffffff;
   border-color: transparent;
 }
 .btn-secondary:hover, .btn--secondary:hover, .btn-brand:hover, .btn--brand:hover {
-  background-color: var(--color-active);
+  background-color: var(--color-brand);
   color: #ffffff;
   box-shadow: var(--shadow-button-hover);
   text-decoration: none;
@@ -824,6 +833,9 @@ th { color: var(--muted); font-weight: 600; }
 .footer-social { display: flex; flex-wrap: wrap; justify-content: flex-end; }
 .footer-social a { display: block; width: 32px; margin: 0 .3rem; filter: grayscale(1) invert(.25); transition: filter .2s; }
 .footer-social a:hover { filter: none; }
+.footer-social .footer-social__twitter { filter: grayscale(1) invert(.5); }
+.footer-social .footer-social__twitter:hover,
+.footer-social .footer-social__twitter:focus-visible { filter: grayscale(0) invert(1); }
 .footer-social .footer-social__github { filter: grayscale(1.5) invert(.38); }
 .footer-social .footer-social__github:hover { filter: grayscale(0) invert(1); }
 .footer-social .footer-social__mail_keppel img { padding: .1rem; border-radius: .25rem; }
@@ -1280,6 +1292,51 @@ textarea:focus {
 }
 .not-found__link-card h3 {
   font-size: 1.125rem;
+}
+
+/* ==========================================================================
+   Scroll to Top (Gatsby: src/components/Scrolltotop-button)
+   ========================================================================== */
+.scroll-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-active);
+  color: #ffffff;
+  box-shadow: 0 2px 5px 0 rgb(0 0 0 / 0.26);
+  cursor: pointer;
+  animation: scroll-to-top-in 250ms ease-out;
+}
+.scroll-to-top[hidden] {
+  display: none;
+}
+.scroll-to-top:hover {
+  background-color: var(--color-brand-strong);
+}
+:where(html[data-theme="dark"]) .scroll-to-top:hover {
+  color: var(--on-accent);
+}
+.scroll-to-top:focus-visible {
+  outline: 3px solid var(--color-brand-strong);
+  outline-offset: 2px;
+}
+@keyframes scroll-to-top-in {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 /* ==========================================================================
