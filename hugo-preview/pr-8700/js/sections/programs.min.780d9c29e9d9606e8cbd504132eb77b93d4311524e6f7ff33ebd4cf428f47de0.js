@@ -1,0 +1,1 @@
+document.querySelectorAll("[data-program-select]").forEach(e=>{e.addEventListener("change",()=>{e.value&&window.location.assign(e.value)})})
