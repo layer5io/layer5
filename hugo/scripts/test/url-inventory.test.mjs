@@ -52,3 +52,19 @@ test('CLI: LIVE_FILES (feeds, sitemap index, llms.txt, robots.txt) are always li
   assert.deepEqual(inv.urls.find((r) => r.url === '/blog/feed.xml').sources, ['live-file', 'sitemap']);
   for (const f of ['/llms.txt', '/robots.txt', '/sitemap-index.xml']) assert.ok(inv.urls.some((r) => r.url === f), f);
 });
+
+test('CLI: large --gatsby-files lists do not overflow the call stack', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'l5-inv-large-'));
+  try {
+    const lines = Array.from({ length: 200000 }, (_, i) => (i < 5 ? `page-${i}/index.html` : `hugo-preview/pr-1/f-${i}.html`));
+    const filesTxt = path.join(dir, 'gatsby-files.txt');
+    const out = path.join(dir, 'inv.json');
+    fs.writeFileSync(filesTxt, lines.join('\n'));
+    const script = path.join(path.dirname(fileURLToPath(import.meta.url)), '../url-inventory.mjs');
+    execFileSync(process.execPath, [script, '--gatsby-files', filesTxt, '--out', out]);
+    const inv = JSON.parse(fs.readFileSync(out, 'utf8'));
+    assert.equal(inv.sources['gatsby-public'], 5);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
