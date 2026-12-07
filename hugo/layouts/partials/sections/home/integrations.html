@@ -1,32 +1,48 @@
 {{- /* sections/home/integrations.html — "390+ Built-In Integrations" teaser (Gatsby: src/sections/Meshery/Meshery-integrations
        with count=13 on "/"). Data: data/home/integrations.yaml + the content/integrations/ bundles. Renders the static
-       first state ("All" selected, 13 hexagons); live search and category filtering are Phase 4
-       (data-island="integrations-grid"). The search box submits to the full catalog. */ -}}
+       first state ("All" selected, 13 hexagons); live search and category filtering run via the integrations-grid
+       island (assets/js/islands/integrations-grid.js) using a fingerprinted JSON index loaded on first interaction.
+       Without JS, the search box submits to the full catalog (?q=). */ -}}
 {{- $d := hugo.Data.home.integrations -}}
 {{- $all := where (where site.RegularPages "Section" "integrations") "Params.published" "!=" false -}}
 {{- $total := len $all -}}
 {{- $catalog := $d.see_all_url | partial "functions/rel.html" -}}
-<div class="home-integrations" data-island="integrations-grid">
+{{- $index := slice -}}
+{{- range $all -}}
+  {{- $p := . -}}
+  {{- $icon := partial "sections/integrations/icon.html" (dict "page" $p "src" $p.Params.integrationIcon) -}}
+  {{- $dark := "" -}}
+  {{- if in $d.dark_logo_slugs (path.Base (strings.TrimSuffix "/" $p.RelPermalink)) -}}
+    {{- $dark = partial "sections/integrations/icon.html" (dict "page" $p "src" $p.Params.darkModeIntegrationIcon) -}}
+  {{- end -}}
+  {{- $item := dict "t" $p.Title "c" $p.Params.category "u" $p.RelPermalink "i" $icon -}}
+  {{- if and $dark (ne $dark $icon) }}{{ $item = merge $item (dict "d" $dark) }}{{ end -}}
+  {{- if eq (printf "%v" $p.Params.status) "InProgress" }}{{ $item = merge $item (dict "x" true) }}{{ end -}}
+  {{- $index = $index | append $item -}}
+{{- end -}}
+{{- $dataRes := resources.FromString "data/home-integrations.json" ($index | jsonify) | fingerprint -}}
+{{- partial "island.html" (dict "page" . "name" "integrations-grid") -}}
+<div class="home-integrations" data-island="integrations-grid" data-src="{{ $dataRes.RelPermalink }}" data-limit="13">
   <div class="honeycomb">
     <div class="honeycomb__heading">
       <h2 class="honeycomb__title">{{ mul (math.Ceil (div (float $total) 10)) 10 | int }}{{ $d.heading_suffix }}</h2>
       <p class="honeycomb__subtitle">{{ $d.subheading }}</p>
     </div>
-    <form class="search-box integration-search" role="search" action="{{ partial "functions/href.html" $catalog }}" method="get">
-      <input id="integration-search" name="q" type="text" placeholder="Search..." aria-label="Search integrations" autocomplete="off">
+    <form class="search-box integration-search" role="search" action="{{ partial "functions/href.html" $catalog }}" method="get" data-ig-search-form>
+      <input id="integration-search" name="q" type="text" placeholder="Search..." aria-label="Search integrations" autocomplete="off" data-ig-search>
       <button type="submit" aria-label="Search">{{ partial "sections/home/icon.html" "search" }}</button>
     </form>
     <div class="honeycomb__chips-wrap">
       <button class="honeycomb__arrow honeycomb__arrow--prev" type="button" aria-label="Scroll categories left" data-scroll-target="home-integration-chips" data-scroll-dir="-1" disabled>&lsaquo;</button>
       <ul class="honeycomb__chips" id="home-integration-chips" aria-label="Integration categories" tabindex="0">
-        <li class="items selected" aria-current="true">All ({{ $total }})</li>
+        <li><button type="button" class="items selected" data-ig-cat="" aria-pressed="true">All ({{ $total }})</button></li>
         {{- range $d.categories }}
-        <li class="items">{{ . }} ({{ len (where $all "Params.category" .) }})</li>
+        <li><button type="button" class="items" data-ig-cat="{{ . }}" aria-pressed="false">{{ . }} ({{ len (where $all "Params.category" .) }})</button></li>
         {{- end }}
       </ul>
       <button class="honeycomb__arrow honeycomb__arrow--next" type="button" aria-label="Scroll categories right" data-scroll-target="home-integration-chips" data-scroll-dir="1">&rsaquo;</button>
     </div>
-    <ul class="honeycomb__grid">
+    <ul class="honeycomb__grid" data-ig-honeycomb>
       {{- range $d.featured }}
       {{- $p := site.GetPage (printf "/integrations/%s" .) }}
       {{- with $p }}
@@ -49,6 +65,10 @@
       {{- end }}
       {{- end }}
     </ul>
+    <div class="honeycomb__empty" data-ig-empty hidden>
+      <p class="honeycomb__empty-title">No matching integrations</p>
+      <p>Try searching again.</p>
+    </div>
   </div>
   <div class="home-integrations__see-all">
     <a class="g-btn g-btn--primary" href="{{ partial "functions/href.html" $catalog }}">See All</a>
