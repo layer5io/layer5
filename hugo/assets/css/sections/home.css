@@ -265,7 +265,7 @@
   background: transparent; font-size: 1.5rem; color: var(--home-search-icon); cursor: pointer; display: inline-flex; align-items: center;
 }
 .honeycomb__chips-wrap { position: relative; margin: 0 2.6rem; }
-.home-integrations--searching .honeycomb__chips-wrap { visibility: hidden; }
+.home-integrations--searching .honeycomb__chips-wrap { display: none; }
 .honeycomb__chips {
   list-style: none; margin: 0; padding: .2rem 0 0; display: flex; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth;
 }
@@ -274,7 +274,7 @@
 .home-integrations .honeycomb__chips .items {
   display: inline-block; margin: 0 .5rem 1rem; border: 0; background-color: var(--home-chip-bg); padding: .625rem 1.5625rem; border-radius: .625rem;
   font-family: inherit; text-transform: uppercase; color: var(--g-text); font-size: .875rem; line-height: 28px; white-space: nowrap;
-  cursor: pointer; transition: all .1s ease-in-out;
+  cursor: pointer; transition: opacity .1s ease-in-out, box-shadow .1s ease-in-out;
 }
 .home-integrations .honeycomb__chips .items:hover { opacity: .8; box-shadow: 0 0 6px -2px rgb(60 73 79); }
 .home-integrations .honeycomb__chips .items:focus-visible { outline: 3px solid var(--color-brand-strong); outline-offset: 2px; }

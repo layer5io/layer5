@@ -59,3 +59,9 @@ test('full integrations page script honors both ?category= and ?q= query paramet
   assert.match(js, /params\.get\('category'\)/);
   assert.match(js, /params\.get\('q'\)/);
 });
+
+test('homepage integrations island surfaces fetch errors in the notice slot', () => {
+  const island = read('assets/js/islands/integrations-grid.js');
+  assert.match(island, /Unable to load integrations/);
+  assert.match(island, /setAttribute\('role', isError \? 'alert' : 'status'\)/);
+});

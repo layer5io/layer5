@@ -77,9 +77,25 @@ document.querySelectorAll('[data-island="integrations-grid"]').forEach((root) =>
   if (!ul || !src) return;
 
   const initialItems = [...ul.children];
+  const emptyTitle = empty?.querySelector('.honeycomb__empty-title');
+  const emptyBody = emptyTitle?.nextElementSibling;
+  const defaultEmptyTitle = emptyTitle?.textContent || 'No matching integrations';
+  const defaultEmptyBody = emptyBody?.textContent || 'Try searching again.';
   let selected = new Set();
   let dataPromise = null;
   let renderSeq = 0;
+
+  const showNotice = (visible, { isError = false } = {}) => {
+    if (!empty) return;
+    empty.hidden = !visible;
+    if (!visible) {
+      empty.removeAttribute('role');
+      return;
+    }
+    empty.setAttribute('role', isError ? 'alert' : 'status');
+    if (emptyTitle) emptyTitle.textContent = isError ? 'Unable to load integrations' : defaultEmptyTitle;
+    if (emptyBody) emptyBody.textContent = isError ? 'Please try again.' : defaultEmptyBody;
+  };
 
   const loadData = () => {
     if (!dataPromise) {
@@ -110,17 +126,23 @@ document.querySelectorAll('[data-island="integrations-grid"]').forEach((root) =>
 
     if (!q && selected.size === 0) {
       ul.replaceChildren(...initialItems);
-      if (empty) empty.hidden = true;
+      showNotice(false);
       layoutHoneycomb(ul);
       return;
     }
 
     const items = await loadData();
-    if (!items || seq !== renderSeq) return;
+    if (seq !== renderSeq) return;
+    if (!items) {
+      ul.replaceChildren();
+      layoutHoneycomb(ul);
+      showNotice(true, { isError: true });
+      return;
+    }
 
     const results = filterIntegrations(items, { query: q, selected, limit });
     ul.replaceChildren(...results.map(makeHexItem));
-    if (empty) empty.hidden = results.length > 0;
+    showNotice(results.length === 0);
     layoutHoneycomb(ul);
   };
 
