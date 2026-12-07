@@ -12,10 +12,10 @@ const NavigationWrap = styled.header`
   font-family: "Qanelas Soft", "Open Sans", sans-serif;
 
   .nav-container {
-    // display: flex;
-    // align-items:center;
-    // width:100%;
-    // min-width:0;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
     @media (min-width: 912px) and (max-width: 992px) {
       // max-width: 850px;
     }
@@ -25,7 +25,7 @@ const NavigationWrap = styled.header`
     position: relative;
     display: flex;
     align-items: center;
-    // max-height: 50px;
+    max-height: 50px;
 
     #signup {
       margin-right: 10px;
