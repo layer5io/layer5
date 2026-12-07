@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{- with resources.Get "images/home/features/cursor.svg" }}
 {{- $cardCursor := . | resources.Fingerprint }}
+{{/* Inline style (not a CSS file) so the fingerprinted cursor URL resolves under subpath previews. */}}
 <style>:root { --l5-card-cursor: url("{{ $cardCursor.RelPermalink }}"), auto; }</style>
 {{- end }}
 {{ $quotesCss := resources.Get "css/quotes-callouts.css" | resources.Minify | resources.Fingerprint }}
