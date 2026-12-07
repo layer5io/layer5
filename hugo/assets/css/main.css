@@ -353,7 +353,7 @@ html[data-theme="dark"] .mega { --mega-ink: #ffffff; --mega-bg: #121212; --mega-
 .mega__post {
   display: flex; flex-direction: column; align-self: center; justify-self: center; max-width: calc(100% - 40px); min-height: 300px;
   padding: 1rem 1rem 0; overflow: hidden; color: var(--menu-color); font-size: 15px; line-height: 1.5rem; text-decoration: none;
-  border-radius: 1rem; transition: box-shadow .3s;
+  border-radius: 1rem; cursor: var(--l5-card-cursor, auto); transition: box-shadow .3s;
 }
 .mega__post:hover { box-shadow: var(--mega-lift); text-decoration: none; }
 .mega__thumb { display: block; height: 160px; max-width: 100%; margin: 0 auto; overflow: hidden; border-radius: 10px; }

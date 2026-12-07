@@ -106,6 +106,17 @@ test('global anchor and component styles match Gatsby app.style.js without unint
   assert.doesNotMatch(programsCss, /text-decoration:\s*underline\b/);
 });
 
+test('collection and mega-menu cards apply the custom You hover cursor', () => {
+  const head = read('layouts/partials/head.html');
+  assert.match(head, /images\/home\/features\/cursor\.svg/);
+  assert.match(head, /--l5-card-cursor:\s*url\(/);
+  assert.match(read('assets/css/layouts.css'), /\.l5-card\s*\{[^}]*cursor:\s*var\(--l5-card-cursor/);
+  assert.match(read('assets/css/layouts.css'), /\.l5-card__readmore[\s\S]*?cursor:\s*inherit/);
+  assert.match(read('assets/css/sections/resources.css'), /\.rn-card\s*\{[^}]*cursor:\s*var\(--l5-card-cursor/);
+  assert.match(read('assets/css/sections/resources.css'), /\.rn-card__readmore[\s\S]*?cursor:\s*inherit/);
+  assert.match(read('assets/css/main.css'), /\.mega__post\s*\{[^}]*cursor:\s*var\(--l5-card-cursor/);
+});
+
 test('built gallery and Gatsby-style event pagers (HUGO_PUBLIC)', { skip: !process.env.HUGO_PUBLIC }, () => {
   const pub = process.env.HUGO_PUBLIC;
   const html = fs.readFileSync(path.join(pub, 'migration/shortcodes/index.html'), 'utf8');

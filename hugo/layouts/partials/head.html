@@ -21,6 +21,10 @@
 <link rel="preload" href="{{ "fonts/qanelas-soft/QanelasSoftSemiBold.woff2" | partial "functions/rel.html" }}" as="font" type="font/woff2" crossorigin>
 {{ $css := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- with resources.Get "images/home/features/cursor.svg" }}
+{{- $cardCursor := . | resources.Fingerprint }}
+<style>:root { --l5-card-cursor: url("{{ $cardCursor.RelPermalink }}"), auto; }</style>
+{{- end }}
 {{ $quotesCss := resources.Get "css/quotes-callouts.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $quotesCss.RelPermalink }}" integrity="{{ $quotesCss.Data.Integrity }}">
 {{ $collectionsCss := resources.Get "css/collections.css" | resources.Minify | resources.Fingerprint }}
