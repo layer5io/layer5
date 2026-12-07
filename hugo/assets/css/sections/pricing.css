@@ -132,7 +132,8 @@ main:has(> .osp-page) { padding-block: 0; }
   line-height: 1.4375em;
   cursor: pointer;
 }
-.pricing-currency select option { color: #000000; }
+.pricing-currency select option { background-color: #ffffff; color: #000000; }
+[data-theme="dark"] .pricing-currency select option { background-color: #212121; color: #ffffff; }
 
 /* Monthly / Yearly toggle (PricingAddons/styles.js toggleButtonStyles + index.js custom overrides) */
 .period-toggle {

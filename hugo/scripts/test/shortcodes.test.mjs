@@ -106,6 +106,12 @@ test('global anchor and component styles match Gatsby app.style.js without unint
   assert.doesNotMatch(programsCss, /text-decoration:\s*underline\b/);
 });
 
+test('pricing currency dropdown options set explicit dark/light surface and text colors', () => {
+  const pricingCss = read('assets/css/sections/pricing.css');
+  assert.match(pricingCss, /\.pricing-currency select option\s*\{[^}]*background-color:[^}]*color:/);
+  assert.match(pricingCss, /\[data-theme="dark"\] \.pricing-currency select option\s*\{[^}]*background-color:[^}]*color:/);
+});
+
 test('built gallery and Gatsby-style event pagers (HUGO_PUBLIC)', { skip: !process.env.HUGO_PUBLIC }, () => {
   const pub = process.env.HUGO_PUBLIC;
   const html = fs.readFileSync(path.join(pub, 'migration/shortcodes/index.html'), 'utf8');
