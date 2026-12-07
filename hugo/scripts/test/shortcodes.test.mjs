@@ -106,6 +106,11 @@ test('global anchor and component styles match Gatsby app.style.js without unint
   assert.doesNotMatch(programsCss, /text-decoration:\s*underline\b/);
 });
 
+test('footer X (Twitter) social icon inverts to white on hover against black footer', () => {
+  const mainCss = read('assets/css/main.css');
+  assert.match(mainCss, /\.footer-social__twitter:hover[\s\S]*?filter:\s*grayscale\(0\)\s*invert\(1\)/);
+});
+
 test('built gallery and Gatsby-style event pagers (HUGO_PUBLIC)', { skip: !process.env.HUGO_PUBLIC }, () => {
   const pub = process.env.HUGO_PUBLIC;
   const html = fs.readFileSync(path.join(pub, 'migration/shortcodes/index.html'), 'utf8');

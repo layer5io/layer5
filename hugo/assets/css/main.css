@@ -824,6 +824,9 @@ th { color: var(--muted); font-weight: 600; }
 .footer-social { display: flex; flex-wrap: wrap; justify-content: flex-end; }
 .footer-social a { display: block; width: 32px; margin: 0 .3rem; filter: grayscale(1) invert(.25); transition: filter .2s; }
 .footer-social a:hover { filter: none; }
+.footer-social .footer-social__twitter { filter: grayscale(1) invert(.5); }
+.footer-social .footer-social__twitter:hover,
+.footer-social .footer-social__twitter:focus-visible { filter: grayscale(0) invert(1); }
 .footer-social .footer-social__github { filter: grayscale(1.5) invert(.38); }
 .footer-social .footer-social__github:hover { filter: grayscale(0) invert(1); }
 .footer-social .footer-social__mail_keppel img { padding: .1rem; border-radius: .25rem; }
