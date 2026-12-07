@@ -106,6 +106,14 @@ test('global anchor and component styles match Gatsby app.style.js without unint
   assert.doesNotMatch(programsCss, /text-decoration:\s*underline\b/);
 });
 
+test('secondary button hover matches Gatsby caribbeanGreenColor instead of dark active slate', () => {
+  const mainCss = read('assets/css/main.css');
+  const m = /\.btn-secondary:hover[^}]*\{([^}]*)\}/.exec(mainCss);
+  assert.ok(m, 'missing .btn-secondary:hover rule in main.css');
+  assert.match(m[1], /background-color:\s*var\(--color-brand\)/);
+  assert.doesNotMatch(m[1], /var\(--color-active\)/);
+});
+
 test('built gallery and Gatsby-style event pagers (HUGO_PUBLIC)', { skip: !process.env.HUGO_PUBLIC }, () => {
   const pub = process.env.HUGO_PUBLIC;
   const html = fs.readFileSync(path.join(pub, 'migration/shortcodes/index.html'), 'utf8');
