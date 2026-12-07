@@ -551,15 +551,18 @@ kbd { font: .75rem var(--mono); border: 1px solid var(--color-border); border-ra
   text-decoration: none;
 }
 
-/* Secondary variant (Caribbean Green) */
+/* Secondary variant (green action -> Caribbean Green on hover, matching Gatsby $secondary) */
 .btn-secondary, .btn--secondary, .btn-brand, .btn--brand {
-  background-color: var(--color-brand);
-  color: var(--on-accent);
+  background-color: var(--color-brand-strong);
+  color: #ffffff;
   border-color: transparent;
 }
+:where(html[data-theme="dark"]) :is(.btn-secondary, .btn--secondary, .btn-brand, .btn--brand) {
+  color: var(--on-accent);
+}
 .btn-secondary:hover, .btn--secondary:hover, .btn-brand:hover, .btn--brand:hover {
-  background-color: var(--color-active);
-  color: #ffffff;
+  background-color: var(--color-brand);
+  color: var(--on-accent);
   box-shadow: var(--shadow-button-hover);
   text-decoration: none;
 }
