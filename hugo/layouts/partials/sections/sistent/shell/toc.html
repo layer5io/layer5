@@ -3,7 +3,7 @@
   page is in that group (as live). Under 751px the list collapses behind the chevron button; the sistent/toc island
   wires the button (without JS the list stays visible) and keeps the list's scroll position like live.
 */ -}}
-{{- $nav := site.Data.sistent.nav -}}
+{{- $nav := hugo.Data.sistent.nav -}}
 {{- $s := .Params.sistent | default dict -}}
 {{- $path := .RelPermalink -}}
 {{- $components := where (where site.Pages "Params.sistent.group" "components") "Params.sistent.tab" "overview" -}}
