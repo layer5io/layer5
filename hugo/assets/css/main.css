@@ -349,8 +349,7 @@ html[data-theme="dark"] .mega { --mega-ink: #ffffff; --mega-bg: #121212; --mega-
 .mega__list, .mega__sub, .mega__actions { list-style: none; margin: 0; padding: 0; }
 .mega__group, .mega__sub li { padding-top: 5px; }
 .mega__link { display: block; font-size: 15px; line-height: 1.5rem; color: var(--menu-color); text-decoration: none; transition: color var(--ease-theme); }
-.mega__sub .mega__link { padding: 0 20px; } /* live: nested links keep nav a's 20px side padding */
-.mega__sub .mega__link { animation: mega-indent .8s cubic-bezier(.2, .8, .2, 1) both; }
+.mega__sub .mega__link { padding: 0 20px; animation: mega-indent .8s cubic-bezier(.2, .8, .2, 1) both; } /* live: nested links keep nav a's 20px side padding */
 .mega__title:hover, .mega__link:hover, .mega__link[aria-current="page"] { color: var(--menu-hover); text-decoration: none; }
 .mega__list { margin-bottom: auto; }
 .mega__actions { margin-top: 10px; }
