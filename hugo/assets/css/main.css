@@ -198,16 +198,14 @@ body {
 
 img, picture, svg { max-width: 100%; height: auto; display: block; }
 
+/* app.style.js: links carry no underline by default or on hover; components opt in explicitly. */
 a {
   color: var(--color-link);
-  text-underline-offset: .18em;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 a:hover {
   color: var(--color-primary);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
 }
 
 :focus-visible {
@@ -694,7 +692,6 @@ kbd { font: .75rem var(--mono); border: 1px solid var(--color-border); border-ra
 }
 .card__body h3 a:hover, .card__title a:hover {
   color: var(--color-link);
-  text-decoration: underline;
 }
 
 .card__text {
@@ -1130,7 +1127,6 @@ textarea:focus {
 .position-apply__heading h5 { margin: 0; font-size: 1.25rem; font-weight: 600; color: var(--color-text); }
 .position-apply p { margin: 0; color: var(--color-text); }
 .position-apply a { color: var(--color-link); text-decoration: none; font-weight: 600; }
-.position-apply a:hover { text-decoration: underline; }
 
 .lfx-page-nav { position: sticky; top: 6rem; width: 250px; flex: 0 0 250px; height: fit-content; z-index: 10; margin-bottom: 2rem; }
 .lfx-page-nav__card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: 0 2px 8px rgb(0 0 0 / 0.1); padding: 1rem; }
@@ -1138,7 +1134,7 @@ textarea:focus {
 .lfx-page-nav__list ul { list-style: none !important; margin: 0; padding-left: 0.5rem; }
 .lfx-page-nav__list li { list-style: none !important; margin-bottom: 0.5rem; }
 .lfx-page-nav__list a { display: block; font-size: 0.875rem; color: var(--color-text); text-decoration: none; }
-.lfx-page-nav__list a:hover { color: var(--color-link); text-decoration: underline; }
+.lfx-page-nav__list a:hover { color: var(--color-link); }
 @media (max-width: 56.25rem) { .lfx-page-nav { display: none; } }
 
 /* ==========================================================================
