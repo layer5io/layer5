@@ -3,7 +3,7 @@
   .Content with <!-- sp-table:primitive --> and <!-- sp-table:semantic --> replaced by tables from
   data/sistent/pages/typography.yaml.
 */ -}}
-{{- $d := site.Data.sistent.pages.typography -}}
+{{- $d := hugo.Data.sistent.pages.typography -}}
 {{- $html := string (partial "content.html" .) -}}
 {{- $html = replace $html "<!-- sp-table:primitive -->" (partial "sections/sistent/pages/typography-table.html" (dict "kind" "primitive" "rows" $d.primitive)) -}}
 {{- $html = replace $html "<!-- sp-table:semantic -->" (partial "sections/sistent/pages/typography-table.html" (dict "kind" "semantic" "rows" $d.semantic)) -}}
