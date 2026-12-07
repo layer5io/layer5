@@ -65,6 +65,7 @@ test('CLI: large --gatsby-files lists do not overflow the call stack', () => {
     const inv = JSON.parse(fs.readFileSync(out, 'utf8'));
     assert.equal(inv.sources['gatsby-public'], 5);
     assert.ok(inv.urls.every((r) => r.url), 'inventory holds no null URLs');
+    assert.ok(inv.urls.every((r) => r.url), 'inventory holds no null URLs');
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
