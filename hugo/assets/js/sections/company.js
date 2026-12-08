@@ -85,4 +85,46 @@
     renderSubs();
     apply();
   });
+
+  // Smooth open/close animation for FAQ <details> accordions (Gatsby AccordionBodyWrapper).
+  const rmQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const closeTimers = new WeakMap();
+  const closeItem = (item) => {
+    if (!item.open || item.classList.contains('is-closing')) return;
+    const body = item.querySelector('.faq__body');
+    item.classList.add('is-closing');
+    const finish = () => {
+      clearTimeout(closeTimers.get(item));
+      item.open = false;
+      item.classList.remove('is-closing');
+    };
+    if (!body || rmQuery.matches) { finish(); return; }
+    const onEnd = (e) => {
+      if (e.target !== body || e.propertyName !== 'grid-template-rows') return;
+      body.removeEventListener('transitionend', onEnd);
+      finish();
+    };
+    body.addEventListener('transitionend', onEnd);
+    closeTimers.set(item, setTimeout(() => {
+      body.removeEventListener('transitionend', onEnd);
+      finish();
+    }, 450));
+  };
+  const openItem = (item) => {
+    clearTimeout(closeTimers.get(item));
+    root.querySelectorAll('.faq__item[open]').forEach((other) => { if (other !== item) closeItem(other); });
+    if (rmQuery.matches) { item.classList.remove('is-closing'); item.open = true; return; }
+    item.classList.add('is-closing');
+    item.open = true;
+    void item.offsetHeight;
+    item.classList.remove('is-closing');
+  };
+  root.addEventListener('click', (e) => {
+    const summary = e.target.closest('.faq__item > summary');
+    if (!summary || rmQuery.matches) return;
+    e.preventDefault();
+    const item = summary.parentElement;
+    if (item.open && !item.classList.contains('is-closing')) closeItem(item);
+    else openItem(item);
+  });
 })();
