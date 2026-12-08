@@ -135,14 +135,21 @@ export const WorkshopPageWrapper = styled.div`
     display: flex;
     align-items: center;
     padding: 0.25rem 0.75rem;
-    background-color: whitesmoke;
+    background-color: ${(props) => props.theme.grey3C3C3CToGreyF1F1F1};
+    color: ${(props) => props.theme.primaryColor};
+    border: 1px solid transparent;
     margin-right: 0.5rem;
     border-radius: 0.3rem;
-    box-shadow: 0rem 0.0625rem 0.1875rem rgba(0, 0, 0, 0.1);
+    box-shadow: 0rem 0.0625rem 0.1875rem
+      ${(props) => props.theme.whiteOneFiveToBlackOneFive};
     transition: 0.25s ease-in-out all;
 
     &:hover {
-      color: ${(props) => props.theme.primaryLightColorTwo};
+      color: ${(props) => props.theme.green00D3A9ToGreen3C494F};
+      background-color: ${(props) => props.theme.grey313131ToGreenC9FCF6};
+      border-color: ${(props) => props.theme.secondaryColor};
+      box-shadow: 0rem 0.25rem 0.75rem
+        ${(props) => props.theme.whiteOneFiveToBlackOneFive};
       img {
         filter: none;
       }
