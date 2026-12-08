@@ -767,9 +767,9 @@
 .cnm--kanvas .kanvas-platform__panel-title[hidden] { display: none; }
 .cnm--kanvas .kanvas-platform__panel-title {
   margin: 2rem 0 0;
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 600;
-  line-height: 28px;
+  line-height: 1.75rem;
   text-transform: uppercase;
   color: var(--kv-text);
 }
