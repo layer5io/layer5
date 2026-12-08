@@ -1,13 +1,26 @@
 {{- /* Gatsby src/sections/Kanvas/kanvas-platform.js (Platform): "Choose Your Deployment Model".
-     Desktop: the two slanted blocks; ≤768px: the Features-carousel (first slide static). Data: data/kanvas/platform.yaml. */ -}}
+     Desktop: the two slanted blocks; ≤768px: Self-Hosted / Cloud tabs (WAI-ARIA tabs, run by assets/js/sections/kanvas.js)
+     instead of Gatsby's auto-rotating carousel, so both options stay visible (#8679). Without JS the tab list stays
+     hidden and both panels show, each with its own heading. Data: data/kanvas/platform.yaml. */ -}}
 {{- $items := hugo.Data.kanvas.platform -}}
 <section class="kanvas-platform" aria-labelledby="kanvas-platform-title">
   <h2 class="kanvas-platform__heading" id="kanvas-platform-title">Choose Your Deployment Model</h2>
   <p class="kanvas-platform__caption">Get Kanvas where you need it.</p>
-  <div class="kanvas-platform__mobile">
-    {{- $slides := slice }}
-    {{- range $items }}{{ $slides = $slides | append (dict "title" .carousel_title "description" .description "image" .image "alt" .alt "url" (.carousel_url | default .url)) }}{{ end }}
-    {{ partial "sections/kanvas/features-carousel.html" (dict "page" . "heading" "" "features" $slides) }}
+  <div class="kanvas-platform__mobile" data-kanvas-tabs>
+    <div class="kanvas-platform__tablist" role="tablist" aria-label="Deployment model" hidden>
+      {{- range $i, $p := $items }}
+      <button type="button" class="kanvas-platform__tab" role="tab" id="kanvas-platform-tab-{{ $i }}" aria-controls="kanvas-platform-panel-{{ $i }}" aria-selected="{{ cond (eq $i 0) "true" "false" }}"{{ if $i }} tabindex="-1"{{ end }}>{{ $p.title }}</button>
+      {{- end }}
+    </div>
+    {{- range $i, $p := $items }}
+    <div class="kanvas-platform__panel" role="tabpanel" id="kanvas-platform-panel-{{ $i }}" aria-labelledby="kanvas-platform-tab-{{ $i }}" tabindex="0">
+      <h3 class="kanvas-platform__panel-title" data-kanvas-tabs-title>{{ $p.title }}</h3>
+      <p>{{ $p.description }}</p>
+      <a href="{{ partial "functions/href.html" ($p.carousel_url | default $p.url) }}">
+        {{- partial "image.html" (dict "src" $p.image "alt" $p.alt "sizes" "(max-width: 768px) 100vw, 720px") -}}
+      </a>
+    </div>
+    {{- end }}
   </div>
   <div class="kanvas-platform__blocks">
     {{- range $i, $p := $items }}
