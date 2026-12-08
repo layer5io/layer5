@@ -235,16 +235,17 @@ main:has(> .osp-page) { padding-block: 0; }
   line-height: normal;
   text-align: center;
 }
-.price-container { transform: scale(1.15); }
+.price-container { max-width: 100%; }
 .price-container .price {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
+  row-gap: 0.2rem;
   font-weight: bold;
-  white-space: nowrap;
   color: var(--pr-primary);
 }
-.price-container .price-amount { font-size: 2.5rem; color: var(--pr-primary); }
+.price-container .price-amount { font-size: clamp(1.45rem, 2.1vw, 2.35rem); color: var(--pr-primary); }
 .price-container .price-amount > sup { font-size: 1rem; font-weight: 200; }
 .price-container .currency { font-size: 0.65rem; font-weight: normal; }
 .price-container .price-per {
