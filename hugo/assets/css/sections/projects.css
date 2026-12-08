@@ -257,6 +257,7 @@
 .so-special__carousel { position: relative; width: 65%; margin-bottom: 3rem; --pj-slides: 3; }
 .so-special__track {
   display: flex;
+  align-items: stretch;
   gap: 0;
   margin: 0;
   padding: 0;
@@ -267,10 +268,13 @@
   scrollbar-width: none;
 }
 .so-special__track::-webkit-scrollbar { display: none; }
-.so-special__slide { flex: 0 0 calc(100% / var(--pj-slides)); scroll-snap-align: start; height: 30rem; margin: 1rem 0; padding: 0 0.6rem; box-sizing: border-box; }
+.so-special__slide { flex: 0 0 calc(100% / var(--pj-slides)); display: flex; min-width: 0; scroll-snap-align: start; height: auto; margin: 1rem 0; padding: 0 0.6rem; box-sizing: border-box; }
 .so-special__card {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   height: 100%;
+  min-height: 22.5rem;
   text-align: center;
   border-radius: 1rem;
   overflow: hidden;
@@ -292,10 +296,10 @@
   .so-special__card:hover,
   .so-special__card:focus-visible { transform: none; }
 }
-.so-special__img { display: block; height: 17rem; width: 100%; overflow: hidden; border-radius: 1rem 1rem 0 0; }
-.so-special__img img { height: 17rem; width: 100%; display: block; margin: auto; object-fit: cover; object-position: center; }
+.so-special__img { display: block; height: 9.5rem; width: 100%; flex-shrink: 0; overflow: hidden; border-radius: 1rem 1rem 0 0; }
+.so-special__img img { height: 100%; width: 100%; max-width: 100%; max-height: 100%; border-radius: 1rem 1rem 0 0; display: block; margin: 0; object-fit: cover; object-position: center; }
 .so-special__img .themed-img { display: contents; }
-.so-special__para { display: block; text-transform: capitalize; padding: 2rem 1rem 1rem; font-weight: 700; font-size: 1rem; line-height: 1.25; }
+.so-special__para { flex: 1; display: flex; align-items: center; justify-content: center; text-transform: capitalize; padding: 1rem; font-weight: 700; font-size: 1rem; line-height: 1.35; }
 .slider-arrow {
   position: absolute;
   top: 50%;
@@ -333,6 +337,12 @@
 }
 @media (max-width: 62rem) { .pj .so-special__title { font-size: 2.125rem; } }
 @media (max-width: 500px) { .so-special__head { padding: 0.5rem 0; } }
+@media (max-width: 300px) {
+  .so-special__slide { margin: 0; }
+  .so-special__card { min-height: 20rem; }
+  .so-special__img { height: 8.5rem; }
+  .so-special__para { padding: 0.75rem 0.5rem; }
+}
 
 /* --------------------------------------------------------------------------
    Subscribe band (Gatsby: src/sections/subscribe/subscribe.js)
