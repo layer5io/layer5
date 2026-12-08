@@ -36,7 +36,7 @@
 @media (max-width: 767px) { .cnm--kanvas-collaborate .kc-banner h4 { max-width: 100%; } .kc-banner__transition { max-width: 100%; } }
 @media (max-width: 500px) { .cnm--kanvas-collaborate .kc-banner h4 { max-width: 100%; font-size: 1rem; } }
 .kc-banner__transition { position: relative; max-width: 70%; margin: 10% 0 0; }
-.kc-banner-wrap { overflow-x: hidden; }
+.kc-banner-wrap { overflow: clip; }
 .cnm--kanvas-collaborate .kc-banner__canvas { display: block; }
 .cnm--kanvas-collaborate .kc-banner__piece {
   position: absolute;
@@ -48,7 +48,7 @@
 .cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(2) .kc-banner__piece { transform: translate(-45%, 0); }
 .cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(3) .kc-banner__piece { transform: translate(40%, -30%); }
 .cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(4) .kc-banner__piece { transform: translate(45%, 35%); }
-.cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(5) .kc-banner__piece { transform: translate(0, 40%); }
+.cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(5) .kc-banner__piece { transform: translate(-38%, 12%); }
 .cnm--kanvas-collaborate .kc-banner__transition[data-animate] > .kc-banner__piece { opacity: 0; transition: opacity 0.5s ease 0.6s; }
 .cnm--kanvas-collaborate .kc-banner__transition[data-animate].is-visible .kc-banner__piece,
 .cnm--kanvas-collaborate .kc-banner__transition[data-animate]:hover .kc-banner__piece {
