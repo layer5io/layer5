@@ -194,6 +194,11 @@ main:has(> .learn-home) { padding-block: 0; }
 /* Like react-slick, the track is as tall as the tallest slide; only the active one is visible. */
 .learn-home .lh-feedback__slide { grid-area: 1 / 1; position: relative; margin: 0; padding: 5rem 3.5rem; }
 .learn-home .lh-feedback__slide:not(.is-active) { visibility: hidden; }
+.learn-home .lh-feedback__slide:not(.is-active) * { transition: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .learn-home .lh-feedback__slide.is-active { animation: lh-feedback-in .4s ease; }
+}
+@keyframes lh-feedback-in { from { opacity: 0; } to { opacity: 1; } }
 .learn-home .lh-feedback__quote {
   position: absolute;
   opacity: 0.04;
@@ -245,7 +250,8 @@ main:has(> .learn-home) { padding-block: 0; }
   font-size: 1.75rem;
 }
 .learn-home .lh-feedback__arrow:hover { background: var(--lh-green-light); }
-.learn-home .lh-feedback__arrow[hidden] { display: none; }
+.learn-home .lh-feedback__arrow[hidden],
+.learn-home .lh-feedback__arrow[aria-disabled="true"] { display: none; }
 .learn-home .lh-feedback__prev { left: 0; }
 .learn-home .lh-feedback__next { right: 0; }
 .learn-home .lh-feedback__dots { display: none; }
