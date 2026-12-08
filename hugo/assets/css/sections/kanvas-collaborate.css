@@ -70,7 +70,7 @@
 }
 .cnm--kanvas-collaborate .kc-row:not(.is-visible),
 .cnm--kanvas-collaborate .kc-work:not(.is-visible) {
-  transform: translateY(24px);
+  transform: translateY(60px) scale(0.97);
 }
 
 /* Feature rows */
