@@ -12,19 +12,21 @@
         {{ partial "button.html" (dict "text" "Reset Filters" "style" "secondary" "class" "faq__reset") }}
       </div>
       <div class="faq__filters" id="faq-filters" hidden>
-        <fieldset>
-          <legend class="faq__filter-title">Filter by Category</legend>
-          <div class="faq__options">
-            {{- range sort $cats }}
-            <label class="faq__option"><input type="checkbox" name="category" value="{{ . }}"> {{ . }}</label>
-            {{- end }}
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend class="faq__filter-title">Filter by Subcategory</legend>
-          <div class="faq__options" data-faq-subcategories></div>
-          <p class="faq__filter-message" data-faq-sub-message>Please select a category first to see relevant subcategories.</p>
-        </fieldset>
+        <div class="faq__filters-inner">
+          <fieldset>
+            <legend class="faq__filter-title">Filter by Category</legend>
+            <div class="faq__options">
+              {{- range sort $cats }}
+              <label class="faq__option"><input type="checkbox" name="category" value="{{ . }}"> {{ . }}</label>
+              {{- end }}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="faq__filter-title">Filter by Subcategory</legend>
+            <div class="faq__options" data-faq-subcategories></div>
+            <p class="faq__filter-message" data-faq-sub-message>Please select a category first to see relevant subcategories.</p>
+          </fieldset>
+        </div>
       </div>
       <div class="faq__summary" aria-live="polite"><p data-faq-count>Showing {{ len $faqs }} FAQs</p></div>
     </div>
