@@ -4,7 +4,7 @@
   (swap mode, declared by events/list.html) runs the dots, swipe, the arrow keys and the mouse wheel (Swiper Mousewheel).
 */ -}}
 {{- with . }}
-<div class="upcoming" data-island="events-upcoming" role="region" aria-roledescription="carousel" aria-label="Upcoming events" data-carousel="swap" data-carousel-slides=".upcoming__slide" data-carousel-wheel>
+<div class="upcoming" data-island="events-upcoming" role="region" aria-roledescription="carousel" aria-label="Upcoming events" data-carousel="swap" data-carousel-slides=".upcoming__slide" data-carousel-arrows>
   <div class="upcoming__slides">
     {{- range $i, $p := . }}
     <div class="upcoming__slide" id="upcoming-{{ $i }}" role="group" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ len $ }}"{{ if $i }} hidden{{ end }}>
