@@ -198,7 +198,7 @@ main:has(> .learn-home) { padding-block: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .learn-home .lh-feedback__slide.is-active { animation: lh-feedback-in .4s ease; }
 }
-@keyframes lh-feedback-in { from { opacity: 0; } }
+@keyframes lh-feedback-in { from { opacity: 0; } to { opacity: 1; } }
 .learn-home .lh-feedback__quote {
   position: absolute;
   opacity: 0.04;
