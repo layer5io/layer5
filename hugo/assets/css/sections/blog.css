@@ -39,7 +39,13 @@
 [data-theme="dark"] .blog-search #blog-search { border-color: #fff; }
 .blog-search #blog-search::-webkit-search-cancel-button { display: none; }
 .blog-search #blog-search:focus { border-color: #fff; outline: 3px solid var(--color-brand); outline-offset: 3px; box-shadow: rgb(100 100 111 / .2) 0 7px 29px 0; }
-.blog-search__icon { position: absolute; top: 0; right: 15px; display: flex; align-items: center; height: 100%; color: var(--color-text); pointer-events: none; }
+.blog-search__icon { position: absolute; top: 0; right: 15px; display: flex; align-items: center; height: 100%; padding: 0; border: 0; background: transparent; color: var(--color-text); cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .blog-cards > *:hover,
+  .blog-cards > * a:hover {
+    cursor: var(--l5-card-cursor, pointer);
+  }
+}
 
 .blog-page__empty { margin-top: 5rem; }
 .blog-cards { margin: 5rem auto 0; }
