@@ -268,13 +268,16 @@
 /* Blockquote / BlockquoteAlt as the blog shows them (src/reusecore/Blockquote): a speech bubble with a tail and the
    person under it; Alt is large Keppel text between two rules with a closing quote mark. Scoped to posts; the shared
    shortcode styles (quotes-callouts.css) stay the generic card for other pages. */
-.blog-post__content .blockquote {
+.blog-post__content .blockquote,
+html[data-theme="dark"] .blog-post__content .blockquote {
+  --blog-quote-border: #00d3a9;
   position: relative; max-width: 620px; margin: 10px auto 1rem; padding: 0 10px; border: 0; border-radius: 0; background: none;
 }
+html[data-theme="dark"] .blog-post__content .blockquote { --blog-quote-border: #2c2c2c; }
 .blog-post__content .blockquote:not(:has(.blockquote__cite)) { margin-bottom: 60px; }
 .blog-post__content .blockquote:not(.blockquote--alt) .blockquote__quote {
-  position: relative; margin: 0; padding: 20px; border: 2px solid #00d3a9; border-radius: 20px; color: var(--color-primary);
-  font-family: var(--font-heading); font-size: 1.25rem; font-weight: 400; line-height: 1.2;
+  position: relative; margin: 0; padding: 20px; border: 2px solid var(--blog-quote-border); border-radius: 20px; color: var(--color-primary);
+  font-family: var(--font-heading); font-size: 1.25rem; font-weight: 400; line-height: 1.2; transition: border-color var(--ease-theme);
 }
 @media (min-width: 600px) { .blog-post__content .blockquote:not(.blockquote--alt) .blockquote__quote { font-size: 1.5rem; } }
 .blog-post__content .blockquote:not(.blockquote--alt) .blockquote__quote p { margin: 0; }
@@ -284,7 +287,8 @@
 }
 .blog-post__content .blockquote:not(.blockquote--alt) .blockquote__quote::after {
   content: ""; position: absolute; bottom: -62px; left: 50px; z-index: 3; width: 60px; height: 62px;
-  border: 2px solid #00d3a9; border-bottom: none; border-left: none; border-radius: 0 50px 0 0;
+  border: 2px solid var(--blog-quote-border); border-bottom: none; border-left: none; border-radius: 0 50px 0 0;
+  transition: border-color var(--ease-theme);
 }
 .blog-post__content .blockquote:not(.blockquote--alt) .blockquote__cite {
   display: flex; flex-direction: column; margin: 0 0 0 140px; padding-top: 15px; color: var(--color-text); font-size: 1.25rem;
