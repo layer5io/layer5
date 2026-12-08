@@ -385,13 +385,18 @@ html[data-theme="dark"] .brand-page .project__block__inner:hover { box-shadow: 0
   background: #00b39f; color: #ffffff; transition: var(--ease-theme);
 }
 .faq__item summary::-webkit-details-marker { display: none; }
-.faq__item[open] summary { background: #8c8c8c; }
-[data-theme="dark"] .faq__item[open] summary { background: #1e2117; }
+.faq__item[open]:not(.is-closing) summary { background: #8c8c8c; }
+[data-theme="dark"] .faq__item[open]:not(.is-closing) summary { background: #1e2117; }
 .faq__question { flex: 1; font-size: 18px; font-weight: 700; line-height: normal; }
 /* Live: the chevron is absolutely placed, so the question text uses the full row width. */
 .faq__item summary svg { position: absolute; top: 50%; right: 1.5rem; width: 22px; height: 22px; transform: translateY(-50%); transition: transform .3s; }
-.faq__item[open] summary svg { transform: translateY(-50%) rotate(180deg); }
-.faq__answer { padding: 0 .625rem; }
+.faq__item[open]:not(.is-closing) summary svg { transform: translateY(-50%) rotate(180deg); }
+.faq__body { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s ease, opacity .25s ease; }
+.faq__item[open]:not(.is-closing) .faq__body { grid-template-rows: 1fr; opacity: 1; }
+.faq__answer { min-height: 0; overflow: hidden; padding: 0 .625rem; }
+@media (prefers-reduced-motion: reduce) {
+  .faq__item summary, .faq__item summary svg, .faq__body { transition: none; }
+}
 .faq__answer ul { margin: 1rem 0; padding-left: 40px; }
 .faq__answer p { margin: 0; font-size: 16px; font-weight: 300; text-align: initial; }
 .faq__button { text-align: center; margin-bottom: 1.25rem; }
