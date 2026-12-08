@@ -1,0 +1,1 @@
+(()=>{const e=document.querySelectorAll("[data-reveal]");if(!e.length)return;if(!("IntersectionObserver"in window)){e.forEach(e=>e.classList.add("fade-in"));return}const t=new IntersectionObserver(e=>{e.forEach(e=>e.target.classList.toggle("fade-in",e.isIntersecting))},{threshold:.1});e.forEach(e=>t.observe(e))})()
