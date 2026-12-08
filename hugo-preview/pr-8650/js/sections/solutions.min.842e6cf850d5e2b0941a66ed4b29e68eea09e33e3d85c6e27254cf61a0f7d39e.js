@@ -1,0 +1,1 @@
+(()=>{const e=document.querySelector("[data-hero-tilt]");if(!e||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;let t=!1;const n=()=>{t=!1,e.style.transform=e.getBoundingClientRect().top<=110?`rotateX(${-window.scrollY/50}deg)`:""};window.addEventListener("scroll",()=>{t||(t=!0,requestAnimationFrame(n))},{passive:!0})})()
