@@ -279,10 +279,11 @@
 @media (min-width: 600px) { .blog-post__content .blockquote:not(.blockquote--alt) .blockquote__quote { font-size: 1.5rem; } }
 .blog-post__content .blockquote:not(.blockquote--alt) .blockquote__quote p { margin: 0; }
 .blog-post__content .blockquote:not(.blockquote--alt) .blockquote__quote::before {
-  content: ""; position: absolute; bottom: -3px; left: 50px; z-index: 2; width: 80px; border: 6px solid var(--color-bg);
+  content: ""; position: absolute; bottom: -3px; left: 50px; z-index: 2; width: 80px; height: 4px; border: 0;
+  background-color: var(--color-bg); transition: background-color var(--ease-theme);
 }
 .blog-post__content .blockquote:not(.blockquote--alt) .blockquote__quote::after {
-  content: ""; position: absolute; bottom: -60px; left: 50px; z-index: 3; width: 60px; height: 60px;
+  content: ""; position: absolute; bottom: -62px; left: 50px; z-index: 3; width: 60px; height: 62px;
   border: 2px solid #00d3a9; border-bottom: none; border-left: none; border-radius: 0 50px 0 0;
 }
 .blog-post__content .blockquote:not(.blockquote--alt) .blockquote__cite {
