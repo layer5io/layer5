@@ -57,20 +57,20 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .cnm--kanvas-collaborate .kc-banner__transition[data-animate] .kc-banner__piece,
-  .cnm--kanvas-collaborate .kc-row,
-  .cnm--kanvas-collaborate .kc-work {
+  .cnm--kanvas-collaborate .kc-row__image,
+  .cnm--kanvas-collaborate .kc-work__image {
     transform: none !important;
     opacity: 1 !important;
     transition: none !important;
   }
 }
-.cnm--kanvas-collaborate .kc-row,
-.cnm--kanvas-collaborate .kc-work {
-  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease;
+.cnm--kanvas-collaborate .kc-row__image,
+.cnm--kanvas-collaborate .kc-work__image {
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.cnm--kanvas-collaborate .kc-row:not(.is-visible),
-.cnm--kanvas-collaborate .kc-work:not(.is-visible) {
-  transform: translateY(60px) scale(0.97);
+.cnm--kanvas-collaborate .kc-row:not(.is-visible) .kc-row__image,
+.cnm--kanvas-collaborate .kc-work:not(.is-visible) .kc-work__image {
+  transform: translateY(40px);
 }
 
 /* Feature rows */

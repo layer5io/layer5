@@ -32,14 +32,21 @@
   }, { threshold: 0.55 });
   io.observe(el);
 
-  const rows = document.querySelectorAll('.cnm--kanvas-collaborate .kc-row, .cnm--kanvas-collaborate .kc-work');
-  if (rows.length) {
-    const rowIo = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        entry.target.classList.toggle('is-visible', entry.isIntersecting);
-      });
-    }, { threshold: 0.05 });
-    rows.forEach((r) => rowIo.observe(r));
+  const initRows = () => {
+    const rows = document.querySelectorAll('.cnm--kanvas-collaborate .kc-row, .cnm--kanvas-collaborate .kc-work');
+    if (rows.length) {
+      const rowIo = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-visible', entry.isIntersecting);
+        });
+      }, { threshold: 0.05 });
+      rows.forEach((r) => rowIo.observe(r));
+    }
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initRows);
+  } else {
+    initRows();
   }
 })();
 </script>
