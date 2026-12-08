@@ -33,11 +33,45 @@
 .kc-banner h1 { position: relative; display: inline-block; }
 @media (min-width: 1400px) { .cnm--kanvas-collaborate .kc-banner h1 { font-size: 3.75rem; } }
 .cnm--kanvas-collaborate .kc-banner h4 { max-width: 40%; padding: 3% 0; color: var(--kc-muted); }
-@media (max-width: 767px) { .cnm--kanvas-collaborate .kc-banner h4 { max-width: 100%; } }
+@media (max-width: 767px) { .cnm--kanvas-collaborate .kc-banner h4 { max-width: 100%; } .kc-banner__transition { max-width: 100%; } }
 @media (max-width: 500px) { .cnm--kanvas-collaborate .kc-banner h4 { max-width: 100%; font-size: 1rem; } }
 .kc-banner__transition { position: relative; max-width: 70%; margin: 10% 0 0; }
+.kc-banner-wrap { overflow: clip; }
 .cnm--kanvas-collaborate .kc-banner__canvas { display: block; }
-.cnm--kanvas-collaborate .kc-banner__piece { position: absolute; top: 0; left: 0; }
+.cnm--kanvas-collaborate .kc-banner__piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.8s ease;
+}
+.cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(1) .kc-banner__piece { transform: translate(0, -35%); }
+.cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(2) .kc-banner__piece { transform: translate(-24%, 12%); }
+.cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(3) .kc-banner__piece { transform: translate(40%, -30%); }
+.cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(4) .kc-banner__piece { transform: translate(45%, 35%); }
+.cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(5) .kc-banner__piece { transform: translate(-38%, 12%); }
+.cnm--kanvas-collaborate .kc-banner__transition[data-animate] > .kc-banner__piece { opacity: 0; transition: opacity 0.5s ease 0.6s; }
+.cnm--kanvas-collaborate .kc-banner__transition[data-animate].is-visible .kc-banner__piece,
+.cnm--kanvas-collaborate .kc-banner__transition[data-animate]:hover .kc-banner__piece {
+  transform: translate(0, 0);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cnm--kanvas-collaborate .kc-banner__transition[data-animate] .kc-banner__piece,
+  .cnm--kanvas-collaborate .kc-row__image,
+  .cnm--kanvas-collaborate .kc-work__image {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+.cnm--kanvas-collaborate .kc-row__image,
+.cnm--kanvas-collaborate .kc-work__image {
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cnm--kanvas-collaborate .kc-row:not(.is-visible) .kc-row__image,
+.cnm--kanvas-collaborate .kc-work:not(.is-visible) .kc-work__image {
+  transform: translateY(40px);
+}
 
 /* Feature rows */
 .kc-team {
