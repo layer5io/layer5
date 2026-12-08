@@ -45,7 +45,7 @@
   transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.8s ease;
 }
 .cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(1) .kc-banner__piece { transform: translate(0, -35%); }
-.cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(2) .kc-banner__piece { transform: translate(-45%, 0); }
+.cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(2) .kc-banner__piece { transform: translate(-24%, 12%); }
 .cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(3) .kc-banner__piece { transform: translate(40%, -30%); }
 .cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(4) .kc-banner__piece { transform: translate(45%, 35%); }
 .cnm--kanvas-collaborate .kc-banner__transition[data-animate]:not(.is-visible):not(:hover) > div:nth-of-type(5) .kc-banner__piece { transform: translate(-38%, 12%); }
