@@ -111,7 +111,8 @@ export const WorkshopPageWrapper = styled.div`
       brightness(${(props) => props.theme.siteLinkBrightness});
     transition: 0.2s ease-in-out all;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: ${(props) => props.theme.keppelColor};
       filter: none;
     }
@@ -144,7 +145,8 @@ export const WorkshopPageWrapper = styled.div`
       ${(props) => props.theme.whiteOneFiveToBlackOneFive};
     transition: 0.25s ease-in-out all;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: ${(props) => props.theme.green00D3A9ToGreen3C494F};
       background-color: ${(props) => props.theme.grey313131ToGreenC9FCF6};
       border-color: ${(props) => props.theme.secondaryColor};

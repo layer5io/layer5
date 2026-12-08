@@ -71,7 +71,8 @@ const WorkshopSinglePageWrapper = styled.div`
       ${(props) => props.theme.whiteOneFiveToBlackOneFive};
     transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: ${(props) => props.theme.green00D3A9ToGreen3C494F};
       background-color: ${(props) => props.theme.grey313131ToGreenC9FCF6};
       border-color: ${(props) => props.theme.secondaryColor};
