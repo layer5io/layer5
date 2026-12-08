@@ -108,7 +108,7 @@
   display: block; width: 20rem; max-width: 100%; height: 18rem; margin: auto; padding: 5px; border-radius: 1rem;
   background: var(--car-program-bg); color: var(--color-text); text-decoration: none; transition: var(--ease-theme);
 }
-.program-card:hover, .program-card:focus-visible { box-shadow: 0 4px 20px 2px var(--car-shadow); }
+.program-card:hover, .program-card:focus-visible { box-shadow: 0 4px 20px 2px #e6e6e6; }
 .program-card--sub { width: 18rem; height: 13rem; }
 .program-card__icon { position: relative; display: flex; align-items: center; justify-content: center; width: 12rem; height: 12rem; margin: .7rem auto 1.5rem; }
 .program-card--sub .program-card__icon { width: 8rem; height: 8rem; }
