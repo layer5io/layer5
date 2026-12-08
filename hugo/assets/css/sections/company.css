@@ -400,7 +400,7 @@ html[data-theme="dark"] .brand-page .project__block__inner:hover { box-shadow: 0
 .faq__category[hidden], .faq__subcategory[hidden], .faq__item[hidden], .faq__empty[hidden] { display: none; }
 .faq__ask { text-align: center; }
 .faq__ask h2 { margin-bottom: 1rem; font-size: 2.125rem; font-weight: 600; letter-spacing: normal; }
-.faq__ask .btn { font-weight: 400; }
+.faq__ask .btn { font-weight: 400; margin-bottom: .75rem; }
 @media (max-width: 912px) { .faq__list { margin-bottom: 3.125rem; } }
 @media (max-width: 62rem) { .faq__category-name, .faq__ask h2 { font-size: 1.75rem; } }
 @media (max-width: 568px) {
