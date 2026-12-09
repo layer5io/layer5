@@ -98,7 +98,8 @@ main:has(> .osp-page) { padding-block: 0; }
   .pricing-headers__controls { flex-direction: column; gap: 1rem; }
 }
 
-/* Currency (MUI outlined Select, size small): the legend makes the notch in the border. */
+/* Currency (MUI outlined Select, size small): the legend cuts the notch in the border.
+   It needs a real line-height (0-height legends do not notch) and the same inset as the live site. */
 .pricing-currency {
   position: relative;
   min-width: 150px;
@@ -113,9 +114,9 @@ main:has(> .osp-page) { padding-block: 0; }
 .pricing-currency select:focus { outline: none; }
 .pricing-currency legend {
   padding: 0 6px;
-  margin-left: -1px;
+  margin-left: 9px;
   font-size: 0.75rem;
-  line-height: 1;
+  line-height: 1.4375em;
   color: #ffffff;
 }
 .pricing-currency select {
