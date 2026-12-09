@@ -122,13 +122,15 @@ function main() {
   }
   const oldUrls = invPath ? JSON.parse(fs.readFileSync(invPath, 'utf8')).urls.map((x) => x.url) : null;
   const redirectsPath = get('--redirects');
+  const preview = a.includes('--preview') || process.env.HUGO_ENV === 'preview';
+  const ignorePattern = get('--ignore') ? new RegExp(get('--ignore')) : (preview ? /\.(?:zip|pdf)$/i : null);
   console.log(`Comparing Gatsby URLs: ${invPath || oldPath}\nAgainst Hugo build:    ${[publicDir, newPath].filter(Boolean).join(' + ')}`);
   const r = compare({
     oldXml: oldPath ? fs.readFileSync(oldPath, 'utf8') : '', oldUrls,
     newXml: hasSitemap ? fs.readFileSync(newPath, 'utf8') : '',
     redirectsTxt: redirectsPath && fs.existsSync(redirectsPath) ? fs.readFileSync(redirectsPath, 'utf8') : '',
     ...(publicDir ? scanPublic(publicDir, oldUrls || locs(fs.readFileSync(oldPath, 'utf8'))) : {}),
-    ignore: get('--ignore') ? new RegExp(get('--ignore')) : null,
+    ignore: ignorePattern,
   });
   const allow = get('--allow') ? readAllowList(fs.readFileSync(get('--allow'), 'utf8')) : new Set();
   const rows = perCollection(r, allow);
