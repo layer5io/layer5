@@ -1,0 +1,82 @@
+name: Security Audit
+
+on:
+  pull_request:
+    branches: [ master ]
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/security-audit.yml
+  schedule:
+    - cron: "0 3 * * 1" # Mondays at 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  npm-audit:
+    name: npm audit (production dependencies)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 #v7.0.0
+        with:
+          node-version: "22"
+
+      - name: Audit production dependencies
+        env:
+          # Advisory by default. Set the repository variable NPM_AUDIT_ENFORCE=true
+          # (Settings > Secrets and variables > Actions > Variables) to fail the job
+          # when a critical advisory is found.
+          AUDIT_ENFORCE: ${{ vars.NPM_AUDIT_ENFORCE }}
+        run: |
+          set -uo pipefail
+
+          # Reads package-lock.json only, so no install step is needed.
+          npm audit --package-lock-only --omit=dev --json > audit.json || true
+
+          if jq -e '.error' audit.json > /dev/null; then
+            echo "::error title=npm audit::npm audit could not complete: $(jq -r '(.error.summary | select(. != "")) // .error.code // "unknown error"' audit.json)"
+            exit 1
+          fi
+
+          critical=$(jq '.metadata.vulnerabilities.critical // 0' audit.json)
+          high=$(jq '.metadata.vulnerabilities.high // 0' audit.json)
+          moderate=$(jq '.metadata.vulnerabilities.moderate // 0' audit.json)
+          low=$(jq '.metadata.vulnerabilities.low // 0' audit.json)
+
+          {
+            echo "### npm audit (production dependencies)"
+            echo
+            echo "| Severity | Count |"
+            echo "| --- | --- |"
+            echo "| critical | ${critical} |"
+            echo "| high | ${high} |"
+            echo "| moderate | ${moderate} |"
+            echo "| low | ${low} |"
+            if [ "${critical}" -gt 0 ]; then
+              echo
+              echo "**Critical advisories**"
+              echo
+              jq -r '.vulnerabilities | to_entries[] | select(.value.severity == "critical") | "- `\(.key)` (\(if .value.isDirect then "direct" else "transitive" end)), fix available: \(.value.fixAvailable | if type == "boolean" then tostring else "\(.name)@\(.version)" end)"' audit.json
+            fi
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+          if [ "${critical}" -gt 0 ]; then
+            echo "::warning title=npm audit::${critical} critical vulnerabilities in production dependencies"
+            if [ "${AUDIT_ENFORCE:-false}" = "true" ]; then
+              exit 1
+            fi
+          fi
