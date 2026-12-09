@@ -141,7 +141,7 @@ const CommunityPage = () => {
               </div>
 
               <Col className="content">
-                <h3 className="subtitle">Your Achievements, Recognized</h3>
+                <p className="subtitle">Your Achievements, Recognized</p>
                 <h2 className="section-title">Layer5 Recognition Program</h2>
                 <p>
                   The <strong>Layer5 Recognition Program</strong> is more than a
@@ -169,9 +169,7 @@ const CommunityPage = () => {
         <Container>
           <Row className="meshmate" $Vcenter>
             <Col className="content" $sm={12} $lg={6}>
-              <h3 className="onboarding">
-                An onboarding and mentoring program
-              </h3>
+              <p className="onboarding">An onboarding and mentoring program</p>
               <h2 className="section-title">Layer5 MeshMates</h2>
               <p>
                 The Layer5 community is growing at a tremendous rate. We value

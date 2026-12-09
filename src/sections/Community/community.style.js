@@ -153,10 +153,17 @@ const CommunitySectionWrapper = styled.div`
       h4 {
         margin: 1rem auto 1rem auto;
       }
-      h3.onboarding {
+      p.onboarding {
         margin: 0.5rem auto 0.5rem auto;
         font-size: 1.75rem;
         font-weight: 500;
+        color: ${(props) => props.theme.tertiaryColor};
+        font-family: "Qanelas Soft", sans-serif;
+        line-height: normal;
+        transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        @media (max-width: 62rem) {
+          font-size: 1.5rem;
+        }
       }
       @media (max-width: 62rem) {
         text-align: center;
@@ -344,11 +351,17 @@ const CommunitySectionWrapper = styled.div`
         }
       }
       .content {
-        h3.subtitle {
+        p.subtitle {
           margin: 0.5rem auto;
           font-size: 1.75rem;
           font-weight: 500;
           color: ${(props) => props.theme.primaryColor};
+          font-family: "Qanelas Soft", sans-serif;
+          line-height: normal;
+          transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+          @media (max-width: 62rem) {
+            font-size: 1.5rem;
+          }
         }
       }
     }
