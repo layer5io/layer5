@@ -8,7 +8,7 @@
       <h4>Designer and Operator live side-by-side, so all design work, from ideation to operation, can be found in one place.</h4>
       <a class="cnm-btn cnm-btn--primary" href="https://kanvas.new/" target="_blank" rel="noreferrer">Start Collaborating</a>
     </div>
-    <div class="kc-banner__transition" role="img" aria-label="A Kanvas design assembling: Ingress Gateway, Service Interface, Kubernetes Service, Pod and Prometheus Operator connected by arrows">
+    <div class="kc-banner__transition" data-animate role="img" aria-label="A Kanvas design assembling: Ingress Gateway, Service Interface, Kubernetes Service, Pod and Prometheus Operator connected by arrows">
       {{ partial "image.html" (dict "src" (print $b "empty-light.svg") "dark" (print $b "empty-dark.svg") "decorative" true "class" "kc-banner__canvas") }}
       {{- range slice "service-interface" "ingress-gateway" "kubernetes" "pod" "prometheus" }}
       <div>{{ partial "image.html" (dict "src" (printf "%s%s-partial.svg" $b .) "dark" (printf "%s%s-partial-dark.svg" $b .) "decorative" true "class" "kc-banner__piece") }}</div>
@@ -17,3 +17,36 @@
     </div>
   </div>
 </div>
+<script>
+(() => {
+  const el = document.querySelector('.kc-banner__transition[data-animate]');
+  if (!el) return;
+  if (!('IntersectionObserver' in window)) {
+    el.classList.add('is-visible');
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      el.classList.toggle('is-visible', entry.isIntersecting);
+    });
+  }, { threshold: 0.55 });
+  io.observe(el);
+
+  const initRows = () => {
+    const rows = document.querySelectorAll('.cnm--kanvas-collaborate .kc-row, .cnm--kanvas-collaborate .kc-work');
+    if (rows.length) {
+      const rowIo = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-visible', entry.isIntersecting);
+        });
+      }, { threshold: 0.05 });
+      rows.forEach((r) => rowIo.observe(r));
+    }
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initRows);
+  } else {
+    initRows();
+  }
+})();
+</script>

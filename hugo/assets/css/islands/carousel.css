@@ -2,7 +2,7 @@
    Slide widths stay in each section's CSS; the few instance rules for the controls the island creates are at the end. */
 :where([data-carousel]) { position: relative; }
 [data-carousel="scroll"] [data-carousel-track] {
-  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: auto;
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: auto;
   scrollbar-width: none;
 }
 [data-carousel="scroll"] [data-carousel-track]::-webkit-scrollbar { display: none; }

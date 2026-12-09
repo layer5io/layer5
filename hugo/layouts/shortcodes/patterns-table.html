@@ -1,19 +1,43 @@
+{{- $cats := slice -}}
+{{- range hugo.Data.service_mesh_patterns -}}
+  {{- if and (ne .subheading "bold") .category -}}
+    {{- $cats = $cats | append .category -}}
+  {{- end -}}
+{{- end -}}
+{{- $cats = $cats | uniq -}}
 <div class="patterns-table-wrapper">
-  <table class="patterns-table">
+  <table class="patterns-table" data-patterns-table>
     <thead>
       <tr>
-        <th>Service Mesh Pattern</th>
-        <th>Category</th>
+        <th scope="col">
+          <button type="button" class="patterns-table__sort-btn" data-patterns-sort aria-label="Sort Service Mesh Pattern alphabetically">
+            <span>Service Mesh Pattern</span>
+            <span class="patterns-table__sort-icon" aria-hidden="true">&#x2304;</span>
+          </button>
+        </th>
+        <th scope="col">
+          <div class="patterns-table__filter-wrap">
+            <label for="patterns-category-filter">Category</label>
+            <select id="patterns-category-filter" class="patterns-table__filter" data-patterns-filter>
+              <option value="all">All</option>
+              {{- range $cats }}
+              <option value="{{ . }}">{{ . }}</option>
+              {{- end }}
+            </select>
+          </div>
+        </th>
       </tr>
     </thead>
     <tbody>
+      {{- $areaIdx := 0 -}}
       {{- range hugo.Data.service_mesh_patterns }}
         {{- if eq .subheading "bold" }}
-          <tr class="patterns-table__area-row">
+          {{- $areaIdx = add $areaIdx 1 -}}
+          <tr class="patterns-table__area-row" data-area="{{ $areaIdx }}">
             <th colspan="2" class="patterns-table__area-heading">{{ .service_mesh_pattern }}</th>
           </tr>
         {{- else }}
-          <tr>
+          <tr data-area="{{ $areaIdx }}" data-pattern="{{ .service_mesh_pattern }}" data-category="{{ .category }}">
             <td>{{ .service_mesh_pattern }}</td>
             <td>{{ .category }}</td>
           </tr>
@@ -22,4 +46,56 @@
     </tbody>
   </table>
 </div>
+<script>
+(() => {
+  const table = document.querySelector('[data-patterns-table]');
+  if (!table) return;
+  const tbody = table.querySelector('tbody');
+  const sortBtn = table.querySelector('[data-patterns-sort]');
+  const sortIcon = sortBtn && sortBtn.querySelector('.patterns-table__sort-icon');
+  const filterSelect = table.querySelector('[data-patterns-filter]');
+  let sortDir = null;
+
+  if (sortBtn) {
+    sortBtn.addEventListener('click', () => {
+      sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      sortBtn.setAttribute('aria-sort', sortDir === 'asc' ? 'ascending' : 'descending');
+      if (sortIcon) sortIcon.textContent = sortDir === 'asc' ? '\u2303' : '\u2304';
+
+      const areaRows = Array.from(tbody.querySelectorAll('tr.patterns-table__area-row'));
+      areaRows.forEach((areaRow) => {
+        const area = areaRow.dataset.area;
+        const rows = Array.from(tbody.querySelectorAll(`tr[data-area="${area}"]:not(.patterns-table__area-row)`));
+        rows.sort((a, b) => {
+          const cmp = (a.dataset.pattern || '').localeCompare(b.dataset.pattern || '', undefined, { sensitivity: 'base' });
+          return sortDir === 'asc' ? cmp : -cmp;
+        });
+        let anchor = areaRow;
+        rows.forEach((row) => {
+          anchor.after(row);
+          anchor = row;
+        });
+      });
+    });
+  }
+
+  if (filterSelect) {
+    filterSelect.addEventListener('change', () => {
+      const selected = filterSelect.value;
+      const areaRows = Array.from(tbody.querySelectorAll('tr.patterns-table__area-row'));
+      areaRows.forEach((areaRow) => {
+        const area = areaRow.dataset.area;
+        const rows = Array.from(tbody.querySelectorAll(`tr[data-area="${area}"]:not(.patterns-table__area-row)`));
+        let visibleCount = 0;
+        rows.forEach((row) => {
+          const match = selected === 'all' || row.dataset.category === selected;
+          row.hidden = !match;
+          if (match) visibleCount++;
+        });
+        areaRow.hidden = visibleCount === 0;
+      });
+    });
+  }
+})();
+</script>
 
