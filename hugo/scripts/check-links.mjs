@@ -47,12 +47,15 @@ export const internalRefs = (html) => [
 export const lycheeIgnore = (urls) => [...urls].sort()
   .map((u) => `${u.replace(/\/$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') || ''}/?$`);
 
-export function checkLinks({ pages, has, allow = new Set(), live = null }) {
+export const PREVIEW_EXCLUDED = /\.(?:zip|pdf)$/i;
+
+export function checkLinks({ pages, has, allow = new Set(), live = null, ignore = null }) {
   const broken = new Map(), pending = new Map();
   let refs = 0;
   for (const [page, html] of pages) {
     for (const url of new Set(internalRefs(html))) {
       refs++;
+      if (ignore && ignore.test(url)) continue;
       if (has(url)) continue;
       const known = allow.has(collectionOf(url)) && (!live || live.has(url));
       const bucket = known ? pending : broken;
@@ -81,7 +84,8 @@ function main() {
   const pages = (function* () { for (const f of htmlFiles(pub)) yield ['/' + path.relative(pub, f).split(path.sep).join('/'), fs.readFileSync(f, 'utf8')]; })();
   const cache = new Map();
   const has = (u) => (cache.has(u) ? cache.get(u) : cache.set(u, served(pub, u)).get(u));
-  const r = checkLinks({ pages, has, allow, live });
+  const preview = a.includes('--preview') || process.env.HUGO_ENV === 'preview';
+  const r = checkLinks({ pages, has, allow, live, ignore: preview ? PREVIEW_EXCLUDED : null });
   const knownPath = get('--known', 'scripts/check-links.known');
   const known = fs.existsSync(knownPath)
     ? new Set(fs.readFileSync(knownPath, 'utf8').split('\n').map((l) => l.replace(/#.*/, '').trim()).filter(Boolean).map(norm))
