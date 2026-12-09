@@ -161,9 +161,6 @@ const CommunitySectionWrapper = styled.div`
         font-family: "Qanelas Soft", sans-serif;
         line-height: normal;
         transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-        @media (max-width: 62rem) {
-          font-size: 1.5rem;
-        }
       }
       @media (max-width: 62rem) {
         text-align: center;
@@ -359,9 +356,6 @@ const CommunitySectionWrapper = styled.div`
           font-family: "Qanelas Soft", sans-serif;
           line-height: normal;
           transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-          @media (max-width: 62rem) {
-            font-size: 1.5rem;
-          }
         }
       }
     }
