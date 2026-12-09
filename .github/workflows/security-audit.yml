@@ -45,10 +45,29 @@ jobs:
           set -uo pipefail
 
           # Reads package-lock.json only, so no install step is needed.
-          npm audit --package-lock-only --omit=dev --json > audit.json || true
+          audit_status=0
+          npm audit --package-lock-only --omit=dev --json > audit.json || audit_status=$?
 
-          if jq -e '.error' audit.json > /dev/null; then
+          if ! jq -e 'type == "object"' audit.json > /dev/null 2>&1; then
+            echo "::error title=npm audit::npm audit could not complete: invalid or empty JSON output"
+            exit 1
+          fi
+
+          if jq -e '.error' audit.json > /dev/null 2>&1; then
             echo "::error title=npm audit::npm audit could not complete: $(jq -r '(.error.summary | select(. != "")) // .error.code // "unknown error"' audit.json)"
+            exit 1
+          fi
+
+          if ! jq -e '
+            (.metadata | type == "object") and
+            (.metadata.vulnerabilities | type == "object") and
+            ([.metadata.vulnerabilities.critical,
+              .metadata.vulnerabilities.high,
+              .metadata.vulnerabilities.moderate,
+              .metadata.vulnerabilities.low]
+              | all(.[]; type == "number" and floor == . and . >= 0))
+          ' audit.json > /dev/null; then
+            echo "::error title=npm audit::npm audit returned a malformed vulnerabilities report"
             exit 1
           fi
 
