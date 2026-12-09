@@ -5,7 +5,7 @@ export const Field = styled.label`
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  width: 120px;
+  width: 140px;
   min-width: 0;
 
   select {

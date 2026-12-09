@@ -1,41 +1,51 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Card from "../../../components/Card";
 import { Row, Col } from "../../../reusecore/Layout";
 import Pagination from "./paginate";
 import SearchBox from "../../../reusecore/Search";
 import SortBox from "./sortbox";
 import EmptyResources from "../Resources-error/emptyStateTemplate";
+import { sortResources, paginateResources } from "../../../utils/resource-sort";
 
 import { ResourcePageWrapper } from "./resourceGrid.style";
 
 const sortOptions = [
+  { value: "relevance", label: "Relevance" },
   { value: "recent", label: "Recent" },
+  { value: "oldest", label: "Oldest" },
   { value: "az", label: "A-Z" },
   { value: "za", label: "Z-A" },
 ];
 const ResourceGrid = (props) => {
-  const [sortBy, setSortBy] = useState("recent");
+  const query = (props.searchQuery || "").trim();
+  const hasQuery = Boolean(query);
+  // A manual choice only lasts until the query changes. Otherwise fall back
+  // to the default: search ranking while searching, newest first when not.
+  const [choice, setChoice] = useState(null);
+  useEffect(() => {
+    setChoice(null);
+  }, [query]);
+  const sortBy =
+    choice && choice.query === query
+      ? choice.value
+      : hasQuery
+        ? "relevance"
+        : "recent";
   const handleSortByChange = (value) => {
-    setSortBy(value);
+    setChoice({ value, query });
     props.setCurrentPage(1);
   };
-  const sortedData = [...props.data].sort((a, b) => {
-    const titleA = a.frontmatter?.title ?? "";
-    const titleB = b.frontmatter?.title ?? "";
-    const dateA = new Date(a.frontmatter?.date).getTime() || 0;
-    const dateB = new Date(b.frontmatter?.date).getTime() || 0;
-    if (sortBy === "az") return titleA.localeCompare(titleB);
-    if (sortBy === "za") return titleB.localeCompare(titleA);
-    return dateB - dateA;
-  });
+  const options = sortOptions.map((option) =>
+    option.value === "relevance" ? { ...option, disabled: !hasQuery } : option,
+  );
 
   // Get current posts
-  const indexOfLastPost = props.currentPage * props.postsPerPage;
-  const indexOfFirstPost = indexOfLastPost - props.postsPerPage;
-  const searchedResource =
-    props.postsPerPage > 0
-      ? sortedData.slice(indexOfFirstPost, indexOfLastPost)
-      : sortedData;
+  const sortedData = sortResources(props.data, sortBy);
+  const searchedResource = paginateResources(
+    sortedData,
+    props.currentPage,
+    props.postsPerPage,
+  );
 
   const paginate = (pageNumber) => {
     props.setCurrentPage(pageNumber);
@@ -55,7 +65,7 @@ const ResourceGrid = (props) => {
               id="resource-sort"
               value={sortBy}
               onChange={handleSortByChange}
-              options={sortOptions}
+              options={options}
             />
           </div>
           <div className="searchBox">
