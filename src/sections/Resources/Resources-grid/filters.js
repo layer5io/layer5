@@ -259,9 +259,9 @@ const Navigation = (props) => {
       <div className="sort-by">
         <SortBox
           id="resource-sort-small"
-          // value={sortBy}
-          // onChange={handleSortByChange}
-          options={sortOptions}
+          value={props.sortBy}
+          onChange={props.handleSortByChange}
+          options={props.sortOptions}
         />
       </div>
 </div>
