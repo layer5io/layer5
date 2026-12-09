@@ -32,9 +32,9 @@ export const repo_data = [
         image: five,
         site: "https://layer5.io/",
         language: "Gatsby",
-        maintainers_name: ["Rajesh Nagarajan", "Rian Cteulp"],
+        maintainers_name: ["Saurabh Raghuvanshi", "Rian Cteulp"],
         link: [
-          "https://layer5.io/community/members/rajesh-nagarajan",
+          "https://layer5.io/community/members/saurabh-raghuvanshi",
           "https://layer5.io/community/members/rian-cteulp",
         ],
         repository: "https://github.com/layer5io/layer5",
@@ -445,6 +445,16 @@ export const repo_data = [
         description:
           "A Kubectl Kanvas Snapshot is a native kubectl plugin designed to conveniently create a visual snapshot of the combination of multiple Kubernetes manifest files.",
         repository: "https://github.com/meshery/kubectl-kanvas-snapshot",
+      },
+      {
+        project: "mesheryctl-axi",
+        image: meshery,
+        language: "TypeScript",
+        maintainers_name: ["Yi Nuo", "Shiekh Mohammad"],
+        link:["", ""],
+        description:
+          "Agent-ergonomic AXI wrapper around mesheryctl with token-efficient TOON output.",
+        repository: "https://github.com/meshery-extensions/mesheryctl-axi",
       },
     ],
   },

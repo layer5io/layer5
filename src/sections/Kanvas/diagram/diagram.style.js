@@ -36,7 +36,7 @@ top: calc(39vh - 249px);
     @media (max-width: 1200px) {
       width: 50%;
     }
-    @media (max-width: 767px) {
+    @media (max-width: 991px) {
      width: 40%;
      padding-left: 0;
      max-height: 400px;
@@ -111,7 +111,7 @@ top: calc(39vh - 249px);
   @media (max-width: 992px) {
      min-height: 14rem !important;
     }
-  @media (max-width: 767px) {
+  @media (max-width: 991px) {
      min-height: 25rem !important;
      padding-left: 0;
      max-height: 400px;
