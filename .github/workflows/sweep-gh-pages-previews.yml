@@ -1,0 +1,151 @@
+name: Sweep Stale gh-pages Previews
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: sweep-gh-pages-previews
+  cancel-in-progress: false
+
+env:
+  MAX_AGE_DAYS: 14
+
+jobs:
+  sweep:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@9af89fc71515a100421586dfdb3dc9c984fbf411 # v2.19.4
+        with:
+          egress-policy: audit
+
+      - name: Checkout gh-pages preview directories
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          fetch-depth: 0
+          persist-credentials: true
+          sparse-checkout: |
+            pr-preview
+            hugo-preview
+          path: gh-pages-sweep
+
+      - name: Identify stale or closed PR previews
+        id: scan
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
+        env:
+          MAX_AGE_DAYS: ${{ env.MAX_AGE_DAYS }}
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const { execFileSync } = require('child_process');
+
+            const repoDir = path.join(process.cwd(), 'gh-pages-sweep');
+            const maxAgeSeconds = Number(process.env.MAX_AGE_DAYS) * 86400;
+            const now = Math.floor(Date.now() / 1000);
+            const toRemove = [];
+
+            for (const umbrella of ['pr-preview', 'hugo-preview']) {
+              const dir = path.join(repoDir, umbrella);
+              if (!fs.existsSync(dir)) continue;
+
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                if (!entry.isDirectory() || !entry.name.startsWith('pr-')) continue;
+                const prNumber = Number(entry.name.slice(3));
+                if (!Number.isInteger(prNumber)) continue;
+
+                const relPath = `${umbrella}/${entry.name}`;
+                const fullPath = path.join(dir, entry.name);
+
+                // Remove CNAME-only orphan stubs immediately.
+                const files = execFileSync('find', [fullPath, '-type', 'f'], { encoding: 'utf8' })
+                  .trim().split('\n').filter(Boolean);
+                if (files.length === 1 && path.basename(files[0]) === 'CNAME') {
+                  toRemove.push({ relPath, reason: 'CNAME-only orphan stub' });
+                  continue;
+                }
+
+                // Check age against MAX_AGE_DAYS.
+                const tsOut = execFileSync('git', ['-C', repoDir, 'log', '-1', '--format=%ct', '--', relPath], { encoding: 'utf8' }).trim();
+                const ts = Number(tsOut) || 0;
+                if (ts > 0 && now - ts > maxAgeSeconds) {
+                  toRemove.push({ relPath, reason: `older than ${process.env.MAX_AGE_DAYS} days` });
+                  continue;
+                }
+
+                // Remove previews belonging to closed/merged PRs.
+                try {
+                  const { data: pr } = await github.rest.pulls.get({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    pull_number: prNumber,
+                  });
+                  if (pr.state === 'closed') {
+                    toRemove.push({ relPath, reason: 'PR is closed/merged' });
+                  }
+                } catch (err) {
+                  if (err.status === 404) {
+                    toRemove.push({ relPath, reason: 'PR not found' });
+                  } else {
+                    core.warning(`Could not query PR #${prNumber}: ${err.message}`);
+                  }
+                }
+              }
+            }
+
+            core.info(`Found ${toRemove.length} preview(s) to remove: ${JSON.stringify(toRemove)}`);
+            core.setOutput('targets', JSON.stringify(toRemove));
+
+      - name: Remove stale previews from gh-pages
+        if: steps.scan.outputs.targets != '[]'
+        env:
+          TARGETS_JSON: ${{ steps.scan.outputs.targets }}
+        run: |
+          cd gh-pages-sweep
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          mapfile -t targets < <(jq -r '.[].relPath' <<< "$TARGETS_JSON")
+          if [ "${#targets[@]}" -eq 0 ]; then
+            exit 0
+          fi
+
+          attempts=5
+          for attempt in $(seq 1 "$attempts"); do
+            git fetch --quiet origin gh-pages
+            git reset --quiet --hard FETCH_HEAD
+
+            changed=0
+            for rel in "${targets[@]}"; do
+              if [ -d "$rel" ]; then
+                rm -rf "$rel"
+                changed=1
+              fi
+            done
+
+            if [ "$changed" -eq 0 ] || git diff --quiet -- pr-preview hugo-preview; then
+              echo "Nothing to remove."
+              exit 0
+            fi
+
+            git add -A pr-preview hugo-preview
+            git commit --quiet -m "chore(gh-pages): sweep stale/closed PR previews (refs #8746)"
+
+            if git push origin HEAD:gh-pages; then
+              echo "Swept ${#targets[@]} stale preview(s)."
+              exit 0
+            fi
+
+            echo "Sweep push lost race (attempt ${attempt}/${attempts}); retrying..."
+            sleep "$(( attempt * 5 + RANDOM % 5 ))"
+          done
+
+          echo "::error::Failed to push gh-pages preview sweep after ${attempts} attempts."
+          exit 1
