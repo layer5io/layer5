@@ -73,10 +73,9 @@ jobs:
                   const relPath = `${umbrella}/${entry.name}`;
                   const fullPath = path.join(dir, entry.name);
 
-                  // Remove CNAME-only orphan stubs immediately.
-                  const files = execFileSync('find', [fullPath, '-type', 'f'], { encoding: 'utf8' })
-                    .trim().split('\n').filter(Boolean);
-                  if (files.length === 1 && path.basename(files[0]) === 'CNAME') {
+                  // Remove CNAME-only orphan stubs immediately (without buffering full directory trees).
+                  const rootEntries = fs.readdirSync(fullPath, { withFileTypes: true });
+                  if (rootEntries.length === 1 && rootEntries[0].isFile() && rootEntries[0].name === 'CNAME') {
                     toRemove.push({ relPath, reason: 'CNAME-only orphan stub' });
                     continue;
                   }
