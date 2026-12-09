@@ -1,7 +1,24 @@
 import styled from "styled-components";
 
 export const ResourceNavigationWrapper = styled.div`
-
+  .main-container{
+    display: flex;
+    flex-direction:column;
+   }
+  .sort-by{
+      display:none;
+    }
+   @media screen and (max-width:990px){
+     .main-container{
+      flex-direction: row;
+      justify-content: space-between;
+      width: 100%
+     }
+     .sort-by{
+      display:flex;
+      min-width:0;
+     }
+   } 
   .heading{
     margin-bottom:1rem;
     font-size: 1.5rem;
@@ -87,7 +104,7 @@ export const ResourceNavigationWrapper = styled.div`
     }
   }
 
-label {
+.list label {
         display: block;
         padding-left: 15px;
         margin-top: 1px;

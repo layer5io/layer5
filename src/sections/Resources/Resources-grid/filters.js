@@ -5,10 +5,15 @@ import { IoClose } from "@react-icons/all-files/io5/IoClose";
 import { FiFilter } from "@react-icons/all-files/fi/FiFilter";
 import { options } from "./options";
 import { graphql, useStaticQuery } from "gatsby";
+import SortBox from "./sortbox";
 
 
 import ResourceNavigationWrapper from "./filters.style";
-
+  const sortOptions = [
+  { value: "recent", label: "Recent" },
+  { value: "az", label: "A-Z" },
+  { value: "za", label: "Z-A" },
+];
 const Navigation = (props) => {
 
   const counting = useStaticQuery(
@@ -67,6 +72,7 @@ const Navigation = (props) => {
 
   return (
     <ResourceNavigationWrapper>
+      <div className="main-container">
       <div className="filter">
         <div className="heading">
           <div className="filter-menu-icon">
@@ -250,7 +256,15 @@ const Navigation = (props) => {
 
 
       </div>
-
+      <div className="sort-by">
+        <SortBox
+          id="resource-sort-small"
+          // value={sortBy}
+          // onChange={handleSortByChange}
+          options={sortOptions}
+        />
+      </div>
+</div>
     </ResourceNavigationWrapper>
   );
 };

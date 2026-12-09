@@ -20,7 +20,7 @@ export const ResourcePageWrapper = styled.div`
       min-width: 0;
     }   
       
-   @media screen and (min-width: 990px){
+   @media screen and (min-width: 991px){
     .sort-by {
       display: flex;
       flex: 0 0 30%;
