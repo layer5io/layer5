@@ -109,11 +109,13 @@ main:has(> .osp-page) { padding-block: 0; }
   color: #ffffff;
 }
 .pricing-currency:hover { border-color: var(--pr-teal); }
+.pricing-currency:focus-within { border-color: var(--pr-teal); }
+.pricing-currency select:focus { outline: none; }
 .pricing-currency legend {
-  padding: 0 5px;
+  padding: 0 6px;
   margin-left: -1px;
   font-size: 0.75rem;
-  line-height: 0;
+  line-height: 1;
   color: #ffffff;
 }
 .pricing-currency select {
