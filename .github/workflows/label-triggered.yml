@@ -56,6 +56,7 @@ jobs:
         with:
           method: chat.postMessage
           token: ${{ secrets.SLACK_BOT_TOKEN }}
+          errors: true
           payload: |
             channel: CF9RK4H89
             text: "An invitation to join the layer5io GitHub org has been sent"
