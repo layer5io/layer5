@@ -89,6 +89,7 @@
     "gbimage-bridge": "^0.2.2",
     "gsap": "^3.12.2",
     "js-search": "^2.0.0",
+    "js-yaml": "^4.3.3",
     "lodash": "^4.17.21",
     "prism-react-renderer": "^2.0.6",
     "prop-types": "^15.8.1",

@@ -75,18 +75,23 @@ const ResourceGrid = (props) => {
             />
           )}
 
-          {searchedResource.map(({ id, frontmatter, fields }) => (
-            <Col key={id} $xs={12} $sm={6} $xl={4}>
-              <Card
-                frontmatter={frontmatter}
-                fields={fields}
-                fitContainer={
-                  frontmatter.type === "Article" ||
-                  frontmatter.type === "Comparison"
-                }
-              />
-            </Col>
-          ))}
+          {searchedResource.map(({ id, frontmatter, fields }) => {
+            // Keep date out of Card props so the ISO sort timestamp is not rendered on cards
+            const cardFrontmatter = { ...frontmatter };
+            delete cardFrontmatter.date;
+            return (
+              <Col key={id} $xs={12} $sm={6} $xl={4}>
+                <Card
+                  frontmatter={cardFrontmatter}
+                  fields={fields}
+                  fitContainer={
+                    cardFrontmatter.type === "Article" ||
+                    cardFrontmatter.type === "Comparison"
+                  }
+                />
+              </Col>
+            );
+          })}
         </Row>
       </div>
       {searchedResource.length > 0 && (
