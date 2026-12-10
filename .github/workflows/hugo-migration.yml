@@ -2,12 +2,12 @@ name: hugo-migration
 
 on:
   push:
-    branches: [hugo]
+    branches: [master]
     paths:
       - 'hugo/**'
       - '.github/workflows/hugo-migration.yml'
   pull_request:
-    branches: [hugo]
+    branches: [master]
     paths:
       - 'hugo/**'
       - '.github/workflows/hugo-migration.yml'
