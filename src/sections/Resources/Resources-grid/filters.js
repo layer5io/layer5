@@ -9,11 +9,6 @@ import SortBox from "./sortbox";
 
 
 import ResourceNavigationWrapper from "./filters.style";
-  const sortOptions = [
-  { value: "recent", label: "Recent" },
-  { value: "az", label: "A-Z" },
-  { value: "za", label: "Z-A" },
-];
 const Navigation = (props) => {
 
   const counting = useStaticQuery(
