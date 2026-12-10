@@ -16,6 +16,7 @@ export const ResourceNavigationWrapper = styled.div`
      }
      .sort-by{
       display:flex;
+      align-self:flex-start;
       min-width:0;
      }
    } 
