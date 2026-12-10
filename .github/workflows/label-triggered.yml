@@ -52,11 +52,12 @@ jobs:
           echo "URL=${{steps.set-url.outputs.result}}" >> $GITHUB_ENV
           echo "ISSUE=${{steps.set-url.outputs.url}}" >> $GITHUB_ENV
       - name: Notify slack
-        env:
-          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-        uses: pullreminders/slack-action@master
+        uses: slackapi/slack-github-action@v2.1.1
         with:
-          args: '{\"channel\":\"CF9RK4H89\",\"text\":\"An invitation to join the layer5io GitHub org has been sent\"}'
-          # to the author of: ${{env.URL}}\"}'
+          method: chat.postMessage
+          token: ${{ secrets.SLACK_BOT_TOKEN }}
+          payload: |
+            channel: CF9RK4H89
+            text: "An invitation to join the layer5io GitHub org has been sent"
 
 
