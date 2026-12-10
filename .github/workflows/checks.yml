@@ -5,6 +5,9 @@ on:
     types: [opened, synchronize, reopened]
 
 
+permissions:
+  contents: read
+
 jobs:
   checks:
     runs-on: ubuntu-latest
