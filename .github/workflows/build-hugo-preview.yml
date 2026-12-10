@@ -2,12 +2,12 @@ name: Build Hugo PR Preview
 
 on:
   pull_request:
-    branches: [hugo]
+    branches: [master, hugo]
     types: [opened, synchronize, reopened, closed]
     paths:
       - 'hugo/**'
       - '.github/workflows/build-hugo-preview.yml'
-      - '.github/workflows/deploy-hugo-preview.yml'
+      - '.github/workflows/deploy-site-preview.yml'
 
 permissions:
   contents: read

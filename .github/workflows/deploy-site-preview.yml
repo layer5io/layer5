@@ -2,7 +2,7 @@ name: Site Preview Post-Build
 
 on:
   workflow_run:
-    workflows: ["Build PR Preview"]
+    workflows: ["Build Hugo PR Preview"]
     types: [completed]
 
 permissions:
@@ -15,7 +15,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PREVIEW_RETENTION_LIMIT: 3
+  # Decoupled from production Pages artifact (#8751); retention limits from #8749.
+  PREVIEW_RETENTION_LIMIT: 2
+  PREVIEW_DIR: hugo-preview
 
 jobs:
   manage-preview:
@@ -38,7 +40,7 @@ jobs:
       - name: Download Artifact
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: pr-preview
+          name: hugo-pr-preview
           path: temp-artifact
           merge-multiple: true
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -70,11 +72,11 @@ jobs:
       - name: Deploy PR preview
         id: preview
         if: steps.meta.outputs.action != 'closed'
-        uses: rossjrw/pr-preview-action@ffa7509e91a3ec8dfc2e5536c4d5c1acdf7a6de9 # v1.8.1
+        uses: rossjrw/hugo-preview-action@ffa7509e91a3ec8dfc2e5536c4d5c1acdf7a6de9 # v1.8.1
         with:
           source-dir: ./temp-artifact/public
           preview-branch: gh-pages
-          umbrella-dir: pr-preview
+          umbrella-dir: hugo-preview
           pr-number: ${{ steps.meta.outputs.pr_number }}
           # Without this the action computes layer5.github.io/<repo>, which is not
           # where the CNAME serves from.
@@ -88,17 +90,17 @@ jobs:
         if: steps.meta.outputs.action != 'closed'
         uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
         with:
-          header: pr-preview
+          header: hugo-preview
           number: ${{ steps.meta.outputs.pr_number }}
           message: |
-            🚀 Preview deployment: https://layer5.io/pr-preview/pr-${{ steps.meta.outputs.pr_number }}/
+            🚀 Preview deployment: https://layer5.io/hugo-preview/pr-${{ steps.meta.outputs.pr_number }}/
 
       - name: Cleanup PR preview on close
         if: steps.meta.outputs.action == 'closed'
-        uses: rossjrw/pr-preview-action@ffa7509e91a3ec8dfc2e5536c4d5c1acdf7a6de9 # v1.8.1
+        uses: rossjrw/hugo-preview-action@ffa7509e91a3ec8dfc2e5536c4d5c1acdf7a6de9 # v1.8.1
         with:
           preview-branch: gh-pages
-          umbrella-dir: pr-preview
+          umbrella-dir: hugo-preview
           pr-number: ${{ steps.meta.outputs.pr_number }}
           pages-base-url: layer5.io
           action: remove
@@ -107,7 +109,7 @@ jobs:
         if: steps.meta.outputs.action == 'closed'
         uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
         with:
-          header: pr-preview
+          header: hugo-preview
           number: ${{ steps.meta.outputs.pr_number }}
           message: |
             Preview removed because the pull request was closed.
@@ -136,7 +138,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: true # required: the prune step pushes to gh-pages
           sparse-checkout: |
-            pr-preview
+            hugo-preview
           path: gh-pages-maintenance
 
       - name: Prune old PR previews
@@ -170,13 +172,13 @@ jobs:
           for attempt in $(seq 1 "$attempts"); do
             git fetch --quiet origin gh-pages
             git reset --quiet --hard FETCH_HEAD
-            mkdir -p pr-preview
+            mkdir -p hugo-preview
 
             mapfile -t previews < <(
               while IFS= read -r preview; do
-                timestamp="$(git log -1 --format=%ct -- "pr-preview/$preview" 2>/dev/null || echo 0)"
+                timestamp="$(git log -1 --format=%ct -- "hugo-preview/$preview" 2>/dev/null || echo 0)"
                 printf '%s %s\n' "$timestamp" "$preview"
-              done < <(find pr-preview -mindepth 1 -maxdepth 1 -type d -name 'pr-*' -printf '%f\n') \
+              done < <(find hugo-preview -mindepth 1 -maxdepth 1 -type d -name 'pr-*' -printf '%f\n') \
                 | sort -nr \
                 | awk '{print $2}'
             )
@@ -184,18 +186,18 @@ jobs:
             removed_prs=()
             if (( ${#previews[@]} > PREVIEW_RETENTION_LIMIT )); then
               for preview in "${previews[@]:PREVIEW_RETENTION_LIMIT}"; do
-                rm -rf "pr-preview/$preview"
+                rm -rf "hugo-preview/$preview"
                 removed_prs+=("${preview#pr-}")
               done
             fi
 
             # Within the retention limit, or another run already pruned: done.
-            if git diff --quiet -- pr-preview; then
+            if git diff --quiet -- hugo-preview; then
               outcome="noop"
               break
             fi
 
-            git add pr-preview
+            git add hugo-preview
             git commit --quiet -m "Prune old PR previews"
 
             if git push origin HEAD:gh-pages; then
@@ -233,7 +235,7 @@ jobs:
           script: |
             const removedPrs = JSON.parse(process.env.REMOVED_PRS_JSON);
             const retentionLimit = process.env.PREVIEW_RETENTION_LIMIT;
-            const header = "pr-preview";
+            const header = "hugo-preview";
             const marker = `<!-- Sticky Pull Request Comment${header} -->`;
 
             for (const prNumber of removedPrs) {
