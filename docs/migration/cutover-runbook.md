@@ -1,0 +1,59 @@
+# Hugo Cutover Runbook
+
+## 1. Workflow Inventory & Disposition
+
+| Workflow File | Branch (`M`=`master`, `H`=`hugo`) | Classification | Cutover Action |
+| --- | --- | --- | --- |
+| `build-and-deploy-site.yml` | `M`, `H` | Gatsby -> **Hugo** | Switched to build `hugo/` (`0.162.1`), inject `HUGO_PARAMS_ANALYTICS_GTMID`, run Pagefind, and deploy via `actions/upload-pages-artifact` + `actions/deploy-pages` (decoupled from `gh-pages`). |
+| `build-hugo-preview.yml` | `H` | Hugo-specific | Promoted to `branches: [master, hugo]` with `--environment preview` (excludes `.zip`/`.pdf` per `#8750`, emits `noindex`). |
+| `deploy-site-preview.yml` | `M`, `H` | Shared / Hugo preview | Updated to consume `Build Hugo PR Preview`, use `hugo-preview` dir, and enforce `PREVIEW_RETENTION_LIMIT: 2` (`#8749`). |
+| `build-site-preview.yaml` | `M`, `H` | Gatsby-only | **Removed** (replaced by `build-hugo-preview.yml`). |
+| `deploy-hugo-preview.yml` | `M` | Transition-only | **Retire post-cutover** once `build-hugo-preview.yml` + `deploy-site-preview.yml` handle `master` PRs. |
+| `sweep-gh-pages-previews.yml` | `M` | Shared (`gh-pages`) | Keep while `gh-pages` hosts PR previews (`#8749`); retire if previews move to a separate repo/provider (`#8751`). |
+| `checks.yml` | `M`, `H` | Gatsby -> **Hugo** | Switched to Hugo unit tests (`scripts/test/*.test.mjs`), `hugo --minify --gc`, and `scripts/check-links.mjs`. |
+| `lighthouseci.yml` | `M`, `H` | Gatsby-only | **Removed** (replaced by `hugo-lighthouse.yml`). |
+| `hugo-lighthouse.yml` | `H` | Hugo-specific | Promoted `branches: [master]`; runs `scripts/js-budget.mjs` + LHCI budgets. |
+| `hugo-migration.yml` | `H` | Hugo-specific | Promoted `branches: [master]`; runs `generate-converter-report.mjs`, `check-idempotency.mjs`, `ci-summary.mjs`, `check-redirects.mjs`, `js-budget.mjs`, `head-diff.mjs`, `check-links.mjs`, `url-inventory.mjs`. |
+| `hugo-external-links.yml` | `H` | Hugo-specific | Dropped `ref: hugo` so weekly cron checks `master`. |
+| `hugo-visual-diff.yml` | `H` | Hugo-specific | Keep manual/scheduled for post-cutover visual spot checks (`scripts/visual-diff.mjs`). |
+| `broken-link-check.yml` | `M` | Gatsby-only | **Obsolete** (replaced by `hugo-external-links.yml` + `hugo-migration.yml`). |
+| `security-audit.yml` | `M` | Gatsby/Node | Audit/update to target `hugo/package-lock.json` or retire if root `package.json` is archived. |
+| `copilot-pr-handler.yml`, `feature-list.yml`, `label-commenter.yml`, `label-triggered.yml`, `labeler.yml`, `slack.yml` | `M`, `H` | Shared | Keep unchanged. |
+
+## 2. Branch Strategy
+1. **Preserve Gatsby history before cutover:** Create an annotated tag on the final Gatsby `master` commit:
+   `git tag -a gatsby-final-2026-12 -m "Final Gatsby production state prior to Hugo cutover" && git push origin gatsby-final-2026-12`
+   (Optionally create an `archive/gatsby-master` branch if contributors need a mutable reference.)
+2. **Promote `hugo` -> `master`:** Open a PR from `hugo` (including `chore/hugo-cutover-readiness` workflow changes) into `master` (or fast-forward/merge commit on `master` with maintainer approval). Keep `hugo/` as the subdirectory on `master` initially so `hugo/hugo.yaml` (`edit.content_dir: hugo/content`, `layouts_dir: hugo/layouts`) and all workflow `working-directory: hugo` paths remain intact without a risky root-move during cutover.
+3. **Pages deployment source:** Switch GitHub repo *Settings -> Pages -> Source* from `Deploy from a branch (gh-pages)` to `GitHub Actions` so `build-and-deploy-site.yml` deploys only `hugo/public` (~650 MiB) via `actions/deploy-pages` (`#8751`).
+
+## 3. Cutover-Day Runbook
+
+| Step | Action | Owner | Est. Duration | Verification Command / Check |
+| --- | --- | --- | ---: | --- |
+| **1** | Freeze merges to `master` and `hugo`; confirm no in-flight `pages-deployment` workflow runs. | `[Release Lead]` | 2 min | `gh run list --workflow build-and-deploy-site.yml --limit 3` |
+| **2** | Tag final Gatsby `master` commit (`gatsby-final-2026-12`) and push tag. | `[Release Lead]` | 1 min | `git ls-remote --tags origin gatsby-final-2026-12` |
+| **3** | Set repo variable `GTM_ID=GTM-PS26QB9` (if not using default) in *Settings -> Secrets and variables -> Actions -> Variables*. | `[Repo Admin]` | 1 min | `gh variable list \| grep GTM_ID` |
+| **4** | Merge `chore/hugo-cutover-readiness` into `hugo`, then merge `hugo` PR into `master`. | `[Maintainer]` | 3 min | `git log -1 origin/master --oneline` |
+| **5** | Switch *Settings -> Pages -> Source* to **GitHub Actions**. | `[Repo Admin]` | 1 min | Confirm Pages UI shows "GitHub Actions". |
+| **6** | Trigger/watch `Deploy Hugo site to Pages` (`build-and-deploy-site.yml`) on `master`. | `[Release Lead]` | 4 min | `gh run watch` -> exit 0, artifact `< 1 GB`, `deploy-pages` green. |
+| **7** | Verify live `https://layer5.io/` HTTP 200, `robots.txt` (`Allow: /`), no `noindex`, Pagefind search works, and GTM loads after cookie Accept. | `[QA / SEO Owner]` | 3 min | `curl -sI https://layer5.io/ \| head -n 1` and `curl -s https://layer5.io/robots.txt` |
+| **8** | Resubmit `https://layer5.io/sitemap-index.xml` in Google Search Console. | `[SEO Owner]` | 2 min | GSC Sitemaps shows `Success`. |
+
+## 4. Rollback Procedure (< 15 Minutes)
+If production shows broken rendering, missing pages, or analytics/SEO failure:
+1. **Option A — Instant Pages Branch Rollback (~2 min, zero build wait):**
+   - In GitHub *Settings -> Pages -> Source*, switch back from **GitHub Actions** to **Deploy from a branch -> `gh-pages` / `(root)`** (which still holds the last known-good Gatsby production build).
+   - Verify: `curl -sI https://layer5.io/ | head -n 1` returns `HTTP/2 200` and serves Gatsby HTML.
+2. **Option B — Revert `master` (~10 min):**
+   - Revert the cutover merge commit on `master`: `git revert -m 1 <merge-sha> && git push origin master` (or reset `master` to `gatsby-final-2026-12` if force-push is permitted).
+   - Re-enable Gatsby `build-and-deploy-site.yml` and wait for deploy.
+
+## 5. Fork Dry-Run Guide
+Test the entire cutover safely on a personal fork (`<your-user>/layer5`) before touching `layer5io/layer5`:
+1. Push `master`, `hugo`, and `chore/hugo-cutover-readiness` to your fork:
+   `git push fork origin/master:master origin/hugo:hugo chore/hugo-cutover-readiness:chore/hugo-cutover-readiness`
+2. On your fork, enable GitHub Actions and set *Settings -> Pages -> Source* to **GitHub Actions**.
+3. Merge `chore/hugo-cutover-readiness` -> `hugo` -> `master` on your fork.
+4. Watch `Deploy Hugo site to Pages` run on `fork/master` (note: replace `layer5.io` `CNAME` step or remove `CNAME` on fork if testing `https://<your-user>.github.io/layer5/`).
+5. Confirm `build-and-deploy-site.yml`, `checks.yml`, `build-hugo-preview.yml`, and `hugo-migration.yml` all pass on the fork.
