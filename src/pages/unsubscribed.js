@@ -7,7 +7,6 @@ const UnsubscribedSection = () => {
   return (
     <>
       <Unsubscribed />
-
     </>
   );
 };
