@@ -324,8 +324,7 @@ main:has(> .g-page) { padding: 0; }
 @media only screen and (max-width: 912px) {
   .home-subscribe form { padding: 0 1.875rem; }
   .home-subscribe .home-subscribe__title h2 { font-size: 1.75rem; line-height: 35px; margin: 1.5625rem 0; }
-  .home-subscribe #mce-EMAIL { height: 3.125rem; }
-  .home-subscribe #mc-embedded-subscribe { height: 3.125rem; }
+  .home-subscribe #mce-EMAIL, .home-subscribe #mc-embedded-subscribe { height: 3.125rem; }
 }
 @media only screen and (max-width: 568px) { .home-subscribe #mce-EMAIL { margin-bottom: 30px; } }
 @media only screen and (min-width: 768px) and (max-width: 800px) {
