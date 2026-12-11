@@ -8,17 +8,8 @@ export const ResourceNavigationWrapper = styled.div`
   .sort-by{
       display:none;
     }
-   @media screen and (max-width:990px){
-     .main-container{
-      flex-direction: row;
-      justify-content: space-between;
-      width: 100%
-     }
-     .sort-by{
-      display:flex;
-      align-self:flex-start;
-      min-width:0;
-     }
+   @media screen and (max-width:99px){
+
    } 
   .heading{
     margin-bottom:1rem;
@@ -243,6 +234,16 @@ input[type="checkbox"] {
       #filters-boxes{
         display : block
       }
+      .main-container{
+       flex-direction: row;
+       justify-content: space-between;
+       width: 100%
+      }
+      .sort-by{
+       display:flex;
+       align-self:flex-start;
+       min-width:0;
+      }  
     }
     @media only screen and (max-width: 575px) {
       margin-left: 0rem;

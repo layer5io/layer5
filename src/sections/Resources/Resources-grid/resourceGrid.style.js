@@ -22,7 +22,7 @@ export const ResourcePageWrapper = styled.div`
       min-width: 0;
      }      
 
-    @media only screen and (max-width: 990px) {
+    @media only screen and (max-width: 991px) {
      .sort-by{
       display:none
       }
