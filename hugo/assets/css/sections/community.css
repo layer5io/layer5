@@ -181,7 +181,7 @@ html[data-theme="dark"] .cm-meshmate-link:hover .cm-meshmate-link__icon { backgr
 .cm-callouts { display: flex; flex-direction: column; align-items: center; }
 @media (min-width: 768px) { .cm-callouts { flex-direction: row; justify-content: center; align-items: flex-start; gap: 6.4rem; } .cm-callouts .cm-callout { margin-inline: 0; } }
 .cm-callout {
-  display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 18rem; max-width: 100%; height: 20rem;
+  display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 18rem; max-width: 100%; min-height: 20rem;
   margin: 2.5rem auto 1rem; padding: 1.25rem; overflow: hidden; border-radius: 25px; background-color: #1e2117; color: #fff;
   text-align: center; text-decoration: none; transition: 450ms all;
 }
@@ -194,9 +194,9 @@ html[data-theme="dark"] .cm-meshmate-link:hover .cm-meshmate-link__icon { backgr
 @media (min-width: 768px) { .cm-callout { width: 23rem; } }
 @media (min-width: 1211px) { .cm-callout { width: 23.8rem; } }
 /* Live: the Adventures of Five card is the 18rem square Five-and-Friends card, not the wider Discuss card. */
-@media (min-width: 992px) { .cm-callout--five { width: 18rem; height: 18rem; } }
+@media (min-width: 992px) { .cm-callout--five { width: 18rem; min-height: 18rem; } }
 @media (min-width: 768px) and (max-width: 1211px) { .cm-callout__title { font-size: 25px; line-height: 35px; } .cm-callout__text { font-size: 15px; } }
-@media (min-width: 768px) and (max-width: 992px) { .cm-callout { width: 18rem; height: 18rem; } .cm-callout__title { font-size: 22px; line-height: 32px; } .cm-callout__text { font-size: 13px; line-height: 23px; } }
+@media (min-width: 768px) and (max-width: 992px) { .cm-callout { width: 18rem; min-height: 18rem; } .cm-callout__title { font-size: 22px; line-height: 32px; } .cm-callout__text { font-size: 13px; line-height: 23px; } }
 @media (max-width: 450px) { .cm-callout { padding: .5rem; } .cm-callout__title { font-size: 25px; } .cm-callout__text { font-size: 15px; } }
 
 /* ---------- /community/meshmates/ and /community/community-managers/ (meshmates.style.js, CommunityManagers/styles.js) */
