@@ -132,8 +132,6 @@ a.ig-hex:hover .ig-hex__title, a.ig-hex:focus-visible .ig-hex__title { height: a
 .ig-overview__content { display: flex; flex-direction: column; gap: .5rem; }
 .ig-overview__content p { margin: 0 0 1rem; line-height: 2rem; text-align: justify; }
 .ig-overview__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; }
-.ig-doc-link { display: inline-flex; align-items: center; gap: .5rem; color: var(--color-text); transition: padding .5s ease; }
-.ig-doc-link:hover { padding-right: 5px; color: var(--color-text); text-decoration: none; }
 @media (min-width: 700px) { .ig-overview__content { width: 35rem; } }
 @media (max-width: 700px) { .ig-overview { flex-direction: column-reverse; gap: 2rem; } }
 .ig-collection { max-width: 1200px; margin: 2rem auto; }
