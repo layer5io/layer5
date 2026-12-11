@@ -318,7 +318,7 @@
   transition: all 1s cubic-bezier(1, 0.82, 0.165, 1);
 }
 .hexagon .integration-content { text-align: center; align-items: center; max-width: 100%; height: 0; display: flex; flex-direction: column; justify-content: center; transition: all .5s linear; overflow: hidden; }
-.hexagon .title { max-width: 100%; line-height: 1.375rem; color: var(--g-white-black); font-size: 1.2rem; opacity: 0; font-weight: 600; overflow-wrap: anywhere; transition: .5s cubic-bezier(0.2, 0.8, 0.2, 1); padding: 10px; }
+.hexagon .title { box-sizing: border-box; max-width: 100%; line-height: 1.375rem; color: var(--g-white-black); font-size: 1.2rem; opacity: 0; font-weight: 600; overflow-wrap: anywhere; transition: .5s cubic-bezier(0.2, 0.8, 0.2, 1); padding: 10px; }
 @media (max-width: 767px) { .hexagon .title { font-size: 0.95rem; line-height: 1.15; padding: 4px; } }
 @media (max-width: 540px) { .hexagon .title { font-size: 0.7rem; line-height: 1.1; padding: 2px 4px; } }
 @media (max-width: 430px) { .hexagon .title { font-size: 0.625rem; line-height: 1.05; padding: 2px; } }
