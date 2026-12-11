@@ -11,7 +11,7 @@ import { Row, Col, Container } from "../../reusecore/Layout";
 import PageHeader from "../../reusecore/PageHeader";
 import RssFeedIcon from "../../assets/images/socialIcons/rss-sign.svg";
 
-  const sortOptions = [
+const sortOptions = [
   { value: "recent", label: "Recent" },
   { value: "az", label: "A-Z" },
   { value: "za", label: "Z-A" },

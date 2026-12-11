@@ -154,9 +154,9 @@ const ResourcesList = (props) => {
 
   return (
     <ResourcesGrid
-     sortOptions={props.sortOptions}
-     sortBy={props.sortBy}
-     handleSortByChange={props.handleSortByChange}
+      sortOptions={props.sortOptions}
+      sortBy={props.sortBy}
+      handleSortByChange={props.handleSortByChange}
       data={[...new Set(data)]}
       {...props}
       searchData={searchData}
