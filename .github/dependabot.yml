@@ -6,3 +6,7 @@ updates:
       interval: monthly
     reviewers:
 
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
