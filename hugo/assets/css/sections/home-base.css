@@ -180,7 +180,7 @@ main:has(> .g-page) { padding: 0; }
   color: #ffffff;
   background-color: #00b39f;
 }
-.g-btn:hover { color: #ffffff; background: var(--g-keppel); box-shadow: 0 2px 10px var(--g-shadow-btn); text-decoration: none; }
+.g-btn:hover { color: var(--on-accent); background: var(--g-keppel); box-shadow: 0 2px 10px var(--g-shadow-btn); text-decoration: none; }
 .g-btn:active { box-shadow: 0 2px 10px var(--g-shadow-btn-active); transform: scale(0.98); }
 .g-btn:focus-visible { outline: 3px solid var(--g-secondary); outline-offset: 3px; }
 .g-btn .icon-left { margin-right: 8px; flex: none; }
