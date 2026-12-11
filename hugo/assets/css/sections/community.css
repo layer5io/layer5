@@ -193,7 +193,7 @@ html[data-theme="dark"] .cm-meshmate-link:hover .cm-meshmate-link__icon { backgr
 .cm-callout__five { width: 100%; margin-top: 1rem; }
 @media (min-width: 768px) { .cm-callout { width: 23rem; } }
 @media (min-width: 1211px) { .cm-callout { width: 23.8rem; } }
-/* Live: the Adventures of Five card is the 18rem square Five-and-Friends card, not the wider Discuss card. */
+/* Live: the Adventures of Five card is the at least 18rem tall, grows with its content Five-and-Friends card, not the wider Discuss card. */
 @media (min-width: 992px) { .cm-callout--five { width: 18rem; min-height: 18rem; } }
 @media (min-width: 768px) and (max-width: 1211px) { .cm-callout__title { font-size: 25px; line-height: 35px; } .cm-callout__text { font-size: 15px; } }
 @media (min-width: 768px) and (max-width: 992px) { .cm-callout { width: 18rem; min-height: 18rem; } .cm-callout__title { font-size: 22px; line-height: 32px; } .cm-callout__text { font-size: 13px; line-height: 23px; } }
