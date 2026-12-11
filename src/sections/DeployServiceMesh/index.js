@@ -62,6 +62,28 @@ const RangeSlider = memo(
   },
 );
 
+const Progress = memo(({ done }) => {
+  const [style, setStyle] = useState({});
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const newStyle = {
+        opacity: 1,
+        width: `${done}%`
+      };
+
+      setStyle(newStyle);
+    }, 200);
+
+    return () => clearTimeout(timer);
+  }, [done]);
+
+  return (
+    <div className="progress">
+      <div className="progress-done" style={style} />
+  );
+});
+
 const ServiceMesh = () => {
   const { status, message, submit } = useMarketingForm("questionnaire");
   const [companyWebsite, setCompanyWebsite] = useState("");
@@ -273,24 +295,6 @@ const ServiceMesh = () => {
     if (event.key === "Enter") {
       expand();
     }
-  };
-  const Progress = ({ done }) => {
-    const [style, setStyle] = React.useState({});
-
-    setTimeout(() => {
-      const newStyle = {
-        opacity: 1,
-        width: `${done}%`,
-      };
-
-      setStyle(newStyle);
-    }, 200);
-
-    return (
-      <div className="progress">
-        <div className="progress-done" style={style}></div>
-      </div>
-    );
   };
 
   return (
