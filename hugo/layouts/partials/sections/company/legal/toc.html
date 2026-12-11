@@ -1,6 +1,7 @@
 {{- /* Legal side navigation (Gatsby src/components/legal-navigation/index.js). Items: data/company/legal.yaml nav.
      Below 751px the list collapses behind a toggle button (assets/js/sections/legal.js). */ -}}
-{{- $here := strings.TrimSuffix "/" .RelPermalink -}}
+{{- $here := strings.TrimPrefix site.Home.RelPermalink .RelPermalink -}}
+{{- $here = printf "/%s" (strings.TrimSuffix "/" $here) -}}
 <nav class="legal-toc" aria-label="Legal pages">
   <div class="legal-toc__head">
     <a class="legal-toc__back" href="{{ "/company/legal" | partial "functions/rel.html" }}">
