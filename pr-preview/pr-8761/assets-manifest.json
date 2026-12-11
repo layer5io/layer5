@@ -114,8 +114,8 @@
   "a9d9eb9c97236a9970cd5ce5d5bf5bd883d9affa.js": "a9d9eb9c97236a9970cd5ce5d5bf5bd883d9affa-1d7eac71df38c9104ea8.js",
   "aaa5778d.js": "aaa5778d-be9591914d3d49f86e12.js",
   "ac581ebe.js": "ac581ebe-d8f297aa0b7917a0edd2.js",
-  "app-e1ac63e0c9c2768668e3.js.LICENSE.txt": "app-e1ac63e0c9c2768668e3.js.LICENSE.txt",
-  "app.js": "app-e1ac63e0c9c2768668e3.js",
+  "app-0415cc6d61743c3131cd.js.LICENSE.txt": "app-0415cc6d61743c3131cd.js.LICENSE.txt",
+  "app.js": "app-0415cc6d61743c3131cd.js",
   "b5f6012b.js": "b5f6012b-0d788a08c9a6ff5be2b5.js",
   "b94c7d6e898e669bbfd99da21b2e9e67976b8f68.js": "b94c7d6e898e669bbfd99da21b2e9e67976b8f68-c41c7d24dd9cb777d7a6.js",
   "ba5828f4dac0658416d102e02536a23fbd61d3fb.js": "ba5828f4dac0658416d102e02536a23fbd61d3fb-cdabbaa6227abf90a5c7.js",
@@ -210,7 +210,7 @@
   "component---src-pages-projects-sistent-identity-typography-guidance-js.js": "component---src-pages-projects-sistent-identity-typography-guidance-js-3038296ef04d0880a2ea.js",
   "component---src-pages-projects-sistent-identity-typography-index-js.js": "component---src-pages-projects-sistent-identity-typography-index-js-486b52db70cb11f0f323.js",
   "component---src-pages-projects-sistent-index-js.js": "component---src-pages-projects-sistent-index-js-903881b05cf0cb5e8bb6.js",
-  "component---src-pages-resources-index-js.js": "component---src-pages-resources-index-js-7adf9f8fa465a3c6eda0.js",
+  "component---src-pages-resources-index-js.js": "component---src-pages-resources-index-js-99cde591750adeb9da54.js",
   "component---src-pages-service-mesh-landscape-js.js": "component---src-pages-service-mesh-landscape-js-ae5b0b5f7e6d4f99969c.js",
   "component---src-pages-solutions-architecture-diagram-index-js.js": "component---src-pages-solutions-architecture-diagram-index-js-eca55fe27e3e9debbbd3.js",
   "component---src-pages-solutions-cloud-native-deployments-by-diagram-index-js.js": "component---src-pages-solutions-cloud-native-deployments-by-diagram-index-js-945c7d2f727abc432ca5.js",
@@ -2171,5 +2171,5 @@
   "static/yash-sharma.webp": "static/yash-sharma-54aa26b6e5743f0557cfc76aa9797f2d.webp",
   "static/yogi.webp": "static/yogi-d00ca1cc48ab74938a23d4359ef3fb01.webp",
   "styles.css": "styles.2c08107efb9945a77c3f.css",
-  "webpack-runtime.js": "webpack-runtime-5cfc7f27b4f5bd80f25f.js"
+  "webpack-runtime.js": "webpack-runtime-f5450e984c2158b71ef7.js"
 }
