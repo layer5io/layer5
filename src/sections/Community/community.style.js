@@ -2,6 +2,13 @@ import styled from "styled-components";
 
 const CommunitySectionWrapper = styled.div`
     margin-bottom: 3.25rem;
+    h2.section-title{
+        font-size: 3.125rem;
+        font-weight: 700;
+        @media (max-width: 62rem) {
+            font-size: 2.125rem;
+        }
+    }
     .community-header{
         color: white;
         height: 35rem;
@@ -99,7 +106,7 @@ const CommunitySectionWrapper = styled.div`
                 margin: 0.5rem auto 0.5rem auto;
                 color: white;
             }
-            h1{
+            h2{
                 color: white;
                 margin: 1rem auto 1rem auto;
             }
@@ -118,7 +125,7 @@ const CommunitySectionWrapper = styled.div`
         }
         margin-top: 5rem;
         .content{
-            h1, h3, h4 {
+            h2, h3, h4, .onboarding, .subtitle {
                 transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
             }
             h3{
@@ -127,10 +134,12 @@ const CommunitySectionWrapper = styled.div`
             h4{
                 margin: 1rem auto 1rem auto;
             }
-            h1.onboarding{
+            p.onboarding{
                 margin: 0.5rem auto 0.5rem auto;
                 font-size: 1.75rem;
                 font-weight: 500;
+                line-height: normal;
+                color: ${props => props.theme.tertiaryColor};
             }
             @media (max-width: 62rem) {
               text-align:center;
@@ -219,7 +228,8 @@ const CommunitySectionWrapper = styled.div`
         margin: 5rem 0;
         padding: 2rem 0;
         .text{
-            h2{
+            h3{
+                margin: 0;
                 font-size: 1.75rem;
                 font-weight: 500;
             }
@@ -317,8 +327,9 @@ const CommunitySectionWrapper = styled.div`
         }
       }
       .content {
-        h1.subtitle {
+        p.subtitle {
           margin: 0.5rem auto;
+          line-height: normal;
           font-size: 1.75rem;
           font-weight: 500;
           color: ${(props) => props.theme.primaryColor};
