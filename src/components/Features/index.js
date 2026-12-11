@@ -124,7 +124,7 @@ const Features = (props) => {
             <img src={getPerson(props.cursor * 2 + 1)} alt="" />
           </SvgRandomWrapper>
           <Link to={props.redirectLink ? props.redirectLink : props.redirectLinkWithImage[0].redirect}>
-            <img src={props.imgLink} alt="image" />
+            <img src={props.imgLink} alt="image" width={877} height={476} />
           </Link>
         </ImageWrapper>
       ) : (
@@ -150,7 +150,7 @@ const Features = (props) => {
             <img src={getPerson(props.cursor * 2 + 1)} alt="" />
           </SvgRandomWrapper>
           <Link to={props.redirectLink ? props.redirectLink : props.redirectLinkWithImage[0].redirect}>
-            <img src={props.imgLink} alt="image" />
+            <img src={props.imgLink} alt="image" width={877} height={476} />
           </Link>
         </ImageWrapperTwo>
       )}
