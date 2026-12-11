@@ -26,8 +26,8 @@
       el.closest('a')?.setAttribute('aria-label', `Star Meshery on GitHub, ${n.toLocaleString('en')} stars`);
     };
     try {
-      const cached = sessionStorage.getItem(KEY);
-      if (cached) { render(Number(cached)); return; }
+      const cached = Number(sessionStorage.getItem(KEY));
+      if (Number.isFinite(cached) && cached > 0) { render(cached); return; }
     } catch (_) {}
     try {
       const res = await fetch('https://api.github.com/repos/meshery/meshery');
