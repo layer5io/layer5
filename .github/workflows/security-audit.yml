@@ -45,8 +45,7 @@ jobs:
           set -uo pipefail
 
           # Reads package-lock.json only, so no install step is needed.
-          audit_status=0
-          npm audit --package-lock-only --omit=dev --json > audit.json || audit_status=$?
+          npm audit --package-lock-only --omit=dev --json > audit.json || true
 
           if ! jq -e 'type == "object"' audit.json > /dev/null 2>&1; then
             echo "::error title=npm audit::npm audit could not complete: invalid or empty JSON output"
