@@ -312,13 +312,17 @@
 }
 .hexagon--inactive { background: #eeeeee; }
 [data-theme="dark"] .hexagon--inactive { background: #a0aaaa; }
-.hexagon .integration-container { display: flex; flex-direction: column; align-items: center; height: 100%; overflow: hidden; justify-content: center; position: absolute; }
+.hexagon .integration-container { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; padding: 0 8%; box-sizing: border-box; overflow: hidden; justify-content: center; position: absolute; inset: 0; }
 .hexagon .integration-icon {
   width: calc(var(--hex-size) * 0.4667); height: calc(var(--hex-size) * 0.4667); flex-shrink: 0; object-fit: contain; opacity: 1;
   transition: all 1s cubic-bezier(1, 0.82, 0.165, 1);
 }
-.hexagon .integration-content { text-align: center; align-items: center; height: 0; display: flex; flex-direction: column; justify-content: center; transition: all .5s linear; overflow: hidden; }
-.hexagon .title { line-height: 1.375rem; color: var(--g-white-black); font-size: 1.2rem; opacity: 0; font-weight: 600; transition: .5s cubic-bezier(0.2, 0.8, 0.2, 1); padding: 10px; }
+.hexagon .integration-content { text-align: center; align-items: center; max-width: 100%; height: 0; display: flex; flex-direction: column; justify-content: center; transition: all .5s linear; overflow: hidden; }
+.hexagon .title { max-width: 100%; line-height: 1.375rem; color: var(--g-white-black); font-size: 1.2rem; opacity: 0; font-weight: 600; overflow-wrap: anywhere; transition: .5s cubic-bezier(0.2, 0.8, 0.2, 1); padding: 10px; }
+@media (max-width: 767px) { .hexagon .title { font-size: 0.95rem; line-height: 1.15; padding: 4px; } }
+@media (max-width: 540px) { .hexagon .title { font-size: 0.7rem; line-height: 1.1; padding: 2px 4px; } }
+@media (max-width: 430px) { .hexagon .title { font-size: 0.625rem; line-height: 1.05; padding: 2px; } }
+@media (max-width: 340px) { .hexagon .title { font-size: 0.5625rem; line-height: 1.05; padding: 1px; } }
 .hexagon:hover { background: #00d3a9; }
 .hexagon:hover .integration-icon { height: 0; opacity: 0; transition: all .5s cubic-bezier(0.075, 0.82, 0.165, 1); }
 .hexagon:hover .integration-content { opacity: 1; height: 100%; transition: all .5s cubic-bezier(0.075, 0.82, 0.165, 1); }

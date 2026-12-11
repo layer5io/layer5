@@ -79,13 +79,29 @@
 .ig-honeycomb li[hidden] { display: none; }
 .ig-hex { position: relative; display: flex; align-items: center; justify-content: center; height: 100%; padding: .625rem; background: var(--ig-hex-bg); clip-path: polygon(0% 25%, 0% 75%, 50% 100%, 100% 75%, 100% 25%, 50% 0%); transform: translateZ(0); transition: .8s cubic-bezier(.2, .8, .2, 1); text-decoration: none; }
 .ig-hex--inactive { background: var(--ig-inactive-bg); }
-.ig-hex__inner { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; overflow: hidden; }
+.ig-hex__inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 0 8%; box-sizing: border-box; overflow: hidden; }
 .ig-hex__icon { flex-shrink: 0; width: calc(var(--hex-size) * 0.4667); height: calc(var(--hex-size) * 0.4667); object-fit: contain; opacity: 1; transition: all 1s cubic-bezier(1, .82, .165, 1); }
-.ig-hex__title { display: block; height: 0; overflow: hidden; padding: 0 10px; color: var(--ig-hex-title); font-family: var(--font-heading); font-size: 1.2rem; font-weight: 600; line-height: 1.375rem; text-align: center; opacity: 0; transition: .5s cubic-bezier(.2, .8, .2, 1); }
+.ig-hex__title { display: block; max-width: 100%; height: 0; overflow: hidden; padding: 0 10px; color: var(--ig-hex-title); font-family: var(--font-heading); font-size: 1.2rem; font-weight: 600; line-height: 1.375rem; text-align: center; overflow-wrap: anywhere; opacity: 0; transition: .5s cubic-bezier(.2, .8, .2, 1); }
 a.ig-hex:hover, a.ig-hex:focus-visible { background: #00d3a9; text-decoration: none; outline: none; }
 a.ig-hex:hover::after, a.ig-hex:focus-visible::after { content: ""; position: absolute; left: 0; z-index: -1; width: 95%; height: 95%; margin: 0 0 0 4px; background: var(--ig-hex-hover-inner); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
 a.ig-hex:hover .ig-hex__icon, a.ig-hex:focus-visible .ig-hex__icon { height: 0; opacity: 0; transition: all .5s cubic-bezier(.075, .82, .165, 1); }
 a.ig-hex:hover .ig-hex__title, a.ig-hex:focus-visible .ig-hex__title { height: auto; padding: 10px; opacity: 1; }
+@media (max-width: 767px) {
+  .ig-hex__title { font-size: 0.95rem; line-height: 1.15; }
+  a.ig-hex:hover .ig-hex__title, a.ig-hex:focus-visible .ig-hex__title { padding: 4px; }
+}
+@media (max-width: 540px) {
+  .ig-hex__title { font-size: 0.7rem; line-height: 1.1; }
+  a.ig-hex:hover .ig-hex__title, a.ig-hex:focus-visible .ig-hex__title { padding: 2px 4px; }
+}
+@media (max-width: 430px) {
+  .ig-hex__title { font-size: 0.625rem; line-height: 1.05; }
+  a.ig-hex:hover .ig-hex__title, a.ig-hex:focus-visible .ig-hex__title { padding: 2px; }
+}
+@media (max-width: 340px) {
+  .ig-hex__title { font-size: 0.5625rem; line-height: 1.05; }
+  a.ig-hex:hover .ig-hex__title, a.ig-hex:focus-visible .ig-hex__title { padding: 1px; }
+}
 .ig-empty { margin: 3rem auto; text-align: center; }
 .ig-empty__title { margin-bottom: .25rem; font-size: 1.5rem; font-weight: 600; }
 .ig-empty[hidden] { display: none; }
