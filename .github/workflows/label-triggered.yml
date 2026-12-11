@@ -17,15 +17,6 @@ permissions:
   pull-requests: write
 
 jobs:
-  comment:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
-        with:
-          ref: master
-      - name: Label Commenter
-        uses: peaceiris/actions-label-commenter@v1
-
   automate_invite:
     if: contains(github.event.issue.labels.*.name, 'issue/invite')
     runs-on: ubuntu-latest
