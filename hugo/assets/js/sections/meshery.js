@@ -15,4 +15,28 @@
       show(panels, idx);
     }));
   });
+
+    // "Star the Repository" CTA: show the live GitHub star count.
+  // Stays hidden if the request fails (offline, rate-limited, blocked).
+  document.querySelectorAll('[data-star-count]').forEach(async (el) => {
+    const KEY = 'meshery-star-count';
+    const render = (n) => {
+      el.textContent = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
+      el.hidden = false;
+      el.closest('a')?.setAttribute('aria-label', `Star Meshery on GitHub, ${n.toLocaleString('en')} stars`);
+    };
+    try {
+      const cached = sessionStorage.getItem(KEY);
+      if (cached) { render(Number(cached)); return; }
+    } catch (_) {}
+    try {
+      const res = await fetch('https://api.github.com/repos/meshery/meshery');
+      if (!res.ok) return;
+      const { stargazers_count: n } = await res.json();
+      if (typeof n !== 'number') return;
+      render(n);
+      try { sessionStorage.setItem(KEY, String(n)); } catch (_) {}
+    } catch (_) { /* leave the count hidden */ }
+  }); 
+
 })();
