@@ -36,7 +36,7 @@
       <div class="ig-overview__actions">
         {{ partial "button.html" (dict "url" "/cloud-native-management/meshery/getting-started" "text" "Get Started" "style" "primary" "class" "ig-btn") }}
         {{- with .Params.docURL }}
-        {{ partial "button.html" (dict "url" . "text" "See Documentation" "style" "secondary" "class" "ig-btn") }}
+        {{ partial "button.html" (dict "url" . "text" "See Documentation" "style" "secondary" "class" "ig-btn" "aria_label" (printf "See Documentation for %s" $.Title)) }}
         {{- end }}
       </div>
     </div>
