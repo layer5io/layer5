@@ -81,7 +81,6 @@ const Progress = memo(({ done }) => {
   return (
     <div className="progress">
       <div className="progress-done" style={style} />
-    </div>
   );
 });
 
