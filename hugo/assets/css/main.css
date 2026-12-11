@@ -532,7 +532,7 @@ kbd { font: .75rem var(--mono); border: 1px solid var(--color-border); border-ra
   color: var(--on-accent);
 }
 .btn:hover {
-  background-color: var(--color-active);
+  background-color: var(--color-brand);
   color: #ffffff;
   box-shadow: var(--shadow-button-hover);
   text-decoration: none;
