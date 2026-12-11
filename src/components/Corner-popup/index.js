@@ -35,6 +35,8 @@ const CornerPopup = () => {
                 className="popup-image"
                 src={popupImageSmall}
                 alt="Explore Meshery's cloud native playground"
+                width={416}
+                height={416}
               />
             </a>
             <Button $primary className="explore-playground-button" title="Access Playground" $url="https://play.meshery.io/" $external={true}/>
