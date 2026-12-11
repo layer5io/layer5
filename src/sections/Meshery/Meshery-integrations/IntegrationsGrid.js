@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link, useStaticQuery, graphql } from "gatsby";
 import { HoneycombGrid, IntegrationSlider } from "./Integration.style";
 import useDataList from "../../../utils/usedataList";
+import { integrationTitleField, integrationDocumentId } from "./integration-search-fields";
 import SearchBox from "../../../reusecore/Search";
 import EmptyResources from "../../Resources/Resources-error/emptyStateTemplate";
 import { Honeycomb, Hexagon } from "./Honeycomb/Honeycomb";
@@ -114,12 +115,14 @@ const IntegrationsGrid = ({ category, count }) => {
   };
 
   const [searchQuery, setSearchQuery] = useState("");
+  // Titles can repeat across integrations, so use the unique slug as the
+  // search document ID. Matching still uses frontmatter.title.
   const { queryResults, searchData } = useDataList(
     data.allMdx.nodes,
     setSearchQuery,
     searchQuery,
-    ["frontmatter", "title"],
-    ["frontmatter", "title"],
+    integrationTitleField,
+    integrationDocumentId,
   );
   const [activeIntegrationList, setIntegrationList] = useState([]);
   const [hideFilter, setHideFilter] = useState(false);
@@ -274,6 +277,9 @@ const IntegrationsGrid = ({ category, count }) => {
         setHideFilter={setHideFilter}
         classnames={["integration-search"]}
         focusSearch={false}
+        ariaLabel="Search integrations"
+        id="integration-search"
+        name="integration-search"
       />
 
       <section style={{ margin: "0 2.6rem" }}>

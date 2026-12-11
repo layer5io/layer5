@@ -8,6 +8,9 @@ on:
     #   - "*.md"
     #   - "*.github/**"
 
+permissions:
+  contents: read
+
 jobs:
   lighthouseci:
     runs-on: ubuntu-latest
