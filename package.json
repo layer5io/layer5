@@ -28,7 +28,7 @@
     "lint": "eslint --fix .",
     "checklint": "eslint .",
     "check:contributing-versions": "node .github/scripts/check-contributing-versions.cjs",
-    "test:unit": "node --test src/sections/Kanvas/Kanvas-visualize/observe-feature-cards.node-test.js src/utils/build-collections.test.js src/utils/page-path-guard.test.js src/utils/resources-url.test.js src/components/MarketingForm/client.node-test.js src/sections/Meshery/Meshery-integrations/integration-search-fields.test.js",
+    "test:unit": "node --test src/sections/Kanvas/Kanvas-visualize/observe-feature-cards.node-test.js src/utils/build-collections.test.js src/utils/page-path-guard.test.js src/utils/resources-url.test.js src/components/MarketingForm/client.node-test.js src/sections/Meshery/Meshery-integrations/integration-search-fields.test.js .github/scripts/label-commenter.test.cjs",
     "pretest": "eslint --ignore-path .gitignore .",
     "deploy": "gatsby build && gh-pages -d public -b master",
     "noIndex": "gatsby build && echo 'User-agent: *\nDisallow: /' > public/robots.txt",
