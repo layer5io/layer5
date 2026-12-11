@@ -27,6 +27,52 @@
 }
 .mshr .mshr-banner-btn .cnm-btn__icon{ margin-right: 0.625rem; }
 .mshr .mshr-align-btn{ bottom: -12px; background-color: var(--mshr-highlight); }
+
+/* "Star the Repository" CTA: notched ribbon, not a rounded rectangle */
+.mshr .mshr-star-cta{
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  padding: 0.9rem 2.75rem 0.9rem 1.5rem;
+  color: var(--mshr-black-white);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.20s ease, filter 0.10s ease;
+}
+.mshr .mshr-star-cta::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-brand-strong);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%);
+}
+.mshr .mshr-star-cta__icon{ flex: none; transition: transform 0.4s ease; }
+.mshr .mshr-star-cta__count{
+  padding-left: 0.75rem;
+  border-left: 1px solid currentColor;
+  font-variant-numeric: tabular-nums;
+}
+.mshr .mshr-star-cta:hover,
+.mshr .mshr-star-cta:focus-visible{
+  transform: translateY(-1px);
+  filter: brightness(1) drop-shadow(0 2px 4px color-mix(in srgb, var(--mshr-white-black) 50%, transparent));
+  color: var(--mshr-black-white);
+}
+.mshr .mshr-star-cta:hover .mshr-star-cta__icon{ transform: rotate(72deg) scale(1.2); }
+.mshr .mshr-star-cta:focus-visible{ outline: 2px solid var(--mshr-white-black); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .mshr .mshr-star-cta, .mshr .mshr-star-cta__icon{ transition: none; }
+  .mshr .mshr-star-cta:hover, .mshr .mshr-star-cta:focus-visible{ transform: none; }
+  .mshr .mshr-star-cta:hover .mshr-star-cta__icon{ transform: none; }
+}
+@media (max-width: 450px) {
+  .mshr .mshr-star-cta{ font-size: 0.9rem; padding: 0.75rem 2.25rem 0.75rem 1rem; }
+}
+
 .mshr .mshr-hero-img{ text-align: center; padding: 5rem 2rem 6rem 2rem; }
 .mshr .mshr-video{ display: block; border-radius: 1rem; width: 100%; margin-inline: auto; }
 
