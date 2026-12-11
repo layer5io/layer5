@@ -53,4 +53,16 @@ export const Field = styled.label`
     pointer-events: none;
     transition: color 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
+  
+  @media only screen and (max-width:991px){
+    width: 100px;
+    select{
+     padding: 10px 2rem 10px 10px;
+    }
+    .sort-chevron {
+     right: 8px;
+     width: 0.9rem;
+     height: 0.9rem;
+  }
+  }
 `;

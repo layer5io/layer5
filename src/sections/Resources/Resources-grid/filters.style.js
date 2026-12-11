@@ -8,9 +8,6 @@ export const ResourceNavigationWrapper = styled.div`
   .sort-by{
       display:none;
     }
-   @media screen and (max-width:99px){
-
-   } 
   .heading{
     margin-bottom:1rem;
     font-size: 1.5rem;
@@ -216,9 +213,14 @@ input[type="checkbox"] {
       }
       .heading{
         display: flex;
-        justify-content: space-between;
-        border: none;
+        align-items: center;
+        gap: 0.5rem;
+        border: none;   
       }
+      .heading-name .clear-filters-btn {
+        float: none;
+        white-space: nowrap;
+      }  
       .heading-name>strong{
         display : none;
       }
@@ -242,6 +244,7 @@ input[type="checkbox"] {
       .sort-by{
        display:flex;
        align-self:flex-start;
+       flex: 0 0 auto;
        min-width:0;
       }  
     }
@@ -275,6 +278,11 @@ input[type="checkbox"] {
         height: 1.2rem;
       }
      }
+    @media only screen and (max-width: 360px){
+      .main-container{
+        justify-content:space-around;
+      }
+    }
            
 `;
 
