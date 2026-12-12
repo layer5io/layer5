@@ -4,6 +4,8 @@ on:
     branches: [ master ]
     types: [opened, synchronize, reopened]
 
+permissions:
+  contents: read
 
 jobs:
   checks:

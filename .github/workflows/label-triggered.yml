@@ -17,15 +17,6 @@ permissions:
   pull-requests: write
 
 jobs:
-  comment:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
-        with:
-          ref: master
-      - name: Label Commenter
-        uses: peaceiris/actions-label-commenter@v1
-
   automate_invite:
     if: contains(github.event.issue.labels.*.name, 'issue/invite')
     runs-on: ubuntu-latest
@@ -52,11 +43,13 @@ jobs:
           echo "URL=${{steps.set-url.outputs.result}}" >> $GITHUB_ENV
           echo "ISSUE=${{steps.set-url.outputs.url}}" >> $GITHUB_ENV
       - name: Notify slack
-        env:
-          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-        uses: pullreminders/slack-action@master
+        uses: slackapi/slack-github-action@v2.1.1
         with:
-          args: '{\"channel\":\"CF9RK4H89\",\"text\":\"An invitation to join the layer5io GitHub org has been sent\"}'
-          # to the author of: ${{env.URL}}\"}'
+          method: chat.postMessage
+          token: ${{ secrets.SLACK_BOT_TOKEN }}
+          errors: true
+          payload: |
+            channel: CF9RK4H89
+            text: "An invitation to join the layer5io GitHub org has been sent"
 
 
