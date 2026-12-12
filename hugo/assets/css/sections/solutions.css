@@ -139,8 +139,7 @@
   filter: invert(85%) sepia(6%) saturate(66%) hue-rotate(341deg) brightness(88%) contrast(78%);
 }
 .sol-page .sol-smf__quote { margin-bottom: 4rem; font-size: 20px; font-style: italic; }
-.sol-page .sol-smf__btn { padding-right: 3rem; text-align: center; }
-.sol-page .sol-smf__btn:hover { color: #fff; }
+.sol-page .sol-smf__btn { padding: 14px; line-height: normal; text-align: center; }
 .sol-smf__btn .icon-right { margin-left: 8px; }
 
 /* ==========================================================================
