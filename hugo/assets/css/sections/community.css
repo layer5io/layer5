@@ -204,7 +204,7 @@ html[data-theme="dark"] .cm-meshmate-link:hover .cm-meshmate-link__icon { backgr
 .cm-meshmates__kicker { margin: 2.5rem 0 0 !important; font-size: 1.25rem; font-weight: 600; line-height: normal; color: var(--color-heading); }
 .cm-meshmates__hero h1 { font-size: 3.125rem; font-weight: 700; }
 .cm-meshmates__lead { margin: 1.875rem auto 1rem !important; }
-.cm-meshmates__logo { display: flex; justify-content: center; background-color: var(--cm-tint); border-bottom-left-radius: 4.375rem; border-bottom-right-radius: 4.375rem; }
+.cm-meshmates__logo { display: flex; justify-content: center; background-color: var(--cm-tint); border-radius: 4.375rem; overflow: clip; }
 .cm-meshmates__logo svg { height: 25rem; max-width: 100%; min-width: 0; width: auto; }
 @media (max-width: 991px) { .cm-meshmates__hero { flex-wrap: wrap; } }
 @media (max-width: 62rem) { .cm-meshmates__hero h1 { font-size: 2.125rem; } }

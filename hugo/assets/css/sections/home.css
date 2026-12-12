@@ -219,7 +219,7 @@
 .home-cnm .home-cnm__description p { color: #fafafa; }
 .home-cnm__svg-bg { position: absolute; top: 0; right: 0; overflow: hidden; height: 20rem; width: 15rem; }
 .home-cnm__svg-bg img { filter: brightness(1.3); transform: scale(2); transform-origin: 0 0; max-width: none; }
-.home-cnm .home-cnm__join .g-btn:hover { color: #fff; box-shadow: rgb(0 0 0 / 60%) 0 2px 10px; background: var(--color-active); }
+.home-cnm .home-cnm__join .g-btn:hover { color: var(--on-accent); box-shadow: var(--shadow-button-hover); background: var(--g-keppel); }
 .home-cnm__video { width: 100%; aspect-ratio: 16 / 9; box-shadow: -0.25rem 0.25rem 1.25rem rgba(0, 0, 0, 0.25); display: flex; align-items: center; justify-content: center; }
 .home-cnm__video .home-cnm__img {
   display: block; width: 100%; max-width: 100%; height: auto; object-fit: cover;
@@ -312,13 +312,17 @@
 }
 .hexagon--inactive { background: #eeeeee; }
 [data-theme="dark"] .hexagon--inactive { background: #a0aaaa; }
-.hexagon .integration-container { display: flex; flex-direction: column; align-items: center; height: 100%; overflow: hidden; justify-content: center; position: absolute; }
+.hexagon .integration-container { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; padding: 0 8%; box-sizing: border-box; overflow: hidden; justify-content: center; position: absolute; inset: 0; }
 .hexagon .integration-icon {
   width: calc(var(--hex-size) * 0.4667); height: calc(var(--hex-size) * 0.4667); flex-shrink: 0; object-fit: contain; opacity: 1;
   transition: all 1s cubic-bezier(1, 0.82, 0.165, 1);
 }
-.hexagon .integration-content { text-align: center; align-items: center; height: 0; display: flex; flex-direction: column; justify-content: center; transition: all .5s linear; overflow: hidden; }
-.hexagon .title { line-height: 1.375rem; color: var(--g-white-black); font-size: 1.2rem; opacity: 0; font-weight: 600; transition: .5s cubic-bezier(0.2, 0.8, 0.2, 1); padding: 10px; }
+.hexagon .integration-content { text-align: center; align-items: center; max-width: 100%; height: 0; display: flex; flex-direction: column; justify-content: center; transition: all .5s linear; overflow: hidden; }
+.hexagon .title { box-sizing: border-box; max-width: 100%; line-height: 1.375rem; color: var(--g-white-black); font-size: 1.2rem; opacity: 0; font-weight: 600; overflow-wrap: anywhere; transition: .5s cubic-bezier(0.2, 0.8, 0.2, 1); padding: 10px; }
+@media (max-width: 767px) { .hexagon .title { font-size: 0.95rem; line-height: 1.15; padding: 4px; } }
+@media (max-width: 540px) { .hexagon .title { font-size: 0.7rem; line-height: 1.1; padding: 2px 4px; } }
+@media (max-width: 430px) { .hexagon .title { font-size: 0.625rem; line-height: 1.05; padding: 2px; } }
+@media (max-width: 340px) { .hexagon .title { font-size: 0.5625rem; line-height: 1.05; padding: 1px; } }
 .hexagon:hover { background: #00d3a9; }
 .hexagon:hover .integration-icon { height: 0; opacity: 0; transition: all .5s cubic-bezier(0.075, 0.82, 0.165, 1); }
 .hexagon:hover .integration-content { opacity: 1; height: 100%; transition: all .5s cubic-bezier(0.075, 0.82, 0.165, 1); }
