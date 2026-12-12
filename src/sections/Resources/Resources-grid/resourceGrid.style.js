@@ -15,12 +15,12 @@ export const ResourcePageWrapper = styled.div`
     .searchBox {
       flex: 0 0 50%;
       min-width: 0;
-    }   
+    }
     .sort-by {
       display: flex;
       flex: 0 0 30%;
       min-width: 0;
-     }      
+     }
 
     @media only screen and (max-width: 991px) {
      .sort-by{
