@@ -204,6 +204,7 @@ module.exports = [
       "**/package-lock.json",
       "**/static/",
       "content-learn/**/index.mdx",
+      "**/jsconfig.json",
     ],
   },
 ];

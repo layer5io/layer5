@@ -1079,7 +1079,7 @@ test('Wrappers unwrap all 8 collection wrappers, dedent common indent, and prese
   const { output, stats } = convertFile(input, { slug: 'swe', file: 'careers/software-engineer/index.mdx' });
   assert.equal(stats.warnings.length, 0);
   assert.doesNotMatch(output, /CareerWrapper/);
-  assert.match(output, /\n<div class="body-sections">\n  <h3>Responsibilities<\/h3>\n  \[Programs\]\(\/careers\/programs\)\n<\/div>\n/);
+  assert.match(output, /\n<div class="body-sections">\n {2}<h3>Responsibilities<\/h3>\n {2}\[Programs\]\(\/careers\/programs\)\n<\/div>\n/);
 
   const withFence = [
     '---',
@@ -1096,7 +1096,7 @@ test('Wrappers unwrap all 8 collection wrappers, dedent common indent, and prese
   const res = convertFile(withFence, { slug: 'fence', file: 'blog/post/index.mdx' });
   assert.equal(res.stats.warnings.length, 0);
   assert.doesNotMatch(res.output, /BlogWrapper/);
-  assert.match(res.output, /\nIntro text\.\n```bash\n    indented_inside_fence\n```\nOutro text\.\n/);
+  assert.match(res.output, /\nIntro text\.\n```bash\n {4}indented_inside_fence\n```\nOutro text\.\n/);
 });
 
 
@@ -1117,7 +1117,7 @@ test('Wrappers do not let a shorter fence run close a longer fenced block when d
   const { output, stats } = convertFile(input, { slug: 'long-fence', file: 'blog/post/index.mdx' });
   assert.equal(stats.warnings.length, 0);
   assert.doesNotMatch(output, /BlogWrapper/);
-  assert.match(output, /\nIntro text\.\n````md\n    ```nested\n        deeply indented\n````\nOutro text\.\n/);
+  assert.match(output, /\nIntro text\.\n````md\n {4}```nested\n {8}deeply indented\n````\nOutro text\.\n/);
 });
 
 
@@ -1171,10 +1171,10 @@ test('Wrappers dedent mixed 0-space and 4+ space lines safely without indented c
   assert.doesNotMatch(output, /<BlogWrapper>/);
   assert.match(output, /^<h4 class="date">October 04 to 09, 2021<\/h4>$/m);
   assert.match(output, /^<div class="intro">$/m);
-  assert.match(output, /^  Nested HTML text$/m);
-  assert.match(output, /^  \* Nested item$/m);
-  assert.match(output, /^  Continuation paragraph$/m);
-  assert.match(output, /^    indentedKey: true$/m);
+  assert.match(output, /^ {2}Nested HTML text$/m);
+  assert.match(output, /^ {2}\* Nested item$/m);
+  assert.match(output, /^ {2}Continuation paragraph$/m);
+  assert.match(output, /^ {4}indentedKey: true$/m);
   assert.match(output, /\[link\]\(\/blog\)/);
 });
 
@@ -1191,7 +1191,7 @@ test('CodeBlock converts self-closing code or codeString attribute to fenced cod
     '<CodeBlock name="dynamic" code={basicCode} />',
   ].join('\n');
   const { output, stats } = convertFile(input, { slug: 'codeblock-test', file: 'sistent/components/accordion/code.mdx' });
-  assert.match(output, /```jsx\n<Accordion>\n  <Typography>Panel 1<\/Typography>\n<\/Accordion>\n```/);
+  assert.match(output, /```jsx\n<Accordion>\n {2}<Typography>Panel 1<\/Typography>\n<\/Accordion>\n```/);
   assert.match(output, /```bash\nmesheryctl system start\n```/);
   assert.match(output, /````jsx\nconst x = ```fence```;\n````/);
   assert.equal(stats.warnings.length, 1);
@@ -1531,7 +1531,7 @@ test('convertBody masks code fences so paired tags enclosing code blocks match t
   const { output, stats } = convertFile(input, { slug: 'fence-test', file: 'blog/fence-test/index.mdx' });
   assert.equal(stats.warnings.length, 0);
   assert.match(output, /\{\{< card >\}\}/);
-  assert.match(output, /```go\npackage main\nimport "fmt"\nfunc main\(\) \{\n    fmt\.Println\("hello world"\)\n\}\n```/);
+  assert.match(output, /```go\npackage main\nimport "fmt"\nfunc main\(\) \{\n {4}fmt\.Println\("hello world"\)\n\}\n```/);
   assert.match(output, /\{\{< \/card >\}\}/);
 
   // Idempotency check
@@ -1873,7 +1873,7 @@ test('Row/Col: nested Row inside Col, code fences untouched, indented content, n
   assert.match(output, /\{\{< col lg="12" >\}\}\n\s*\{\{< row >\}\}\n\s*\{\{< col >\}\}\n\s*Nested content with indentation\n\s*\{\{< \/col >\}\}\n\s*\{\{< \/row >\}\}\n\s*\{\{< \/col >\}\}/);
 
   // Code fence untouched byte-for-byte
-  assert.match(output, /```jsx\n<Row>\n  <Col \$sm=\{12\}>Code fence Col<\/Col>\n<\/Row>\n```/);
+  assert.match(output, /```jsx\n<Row>\n {2}<Col \$sm=\{12\}>Code fence Col<\/Col>\n<\/Row>\n```/);
 
   // Non-literal props on Row and Col are flagged and preserved as-is
   const nonLiteralInput = [
@@ -1985,10 +1985,10 @@ test('redirect_from canonicalizes trailing slashes, deduplicates within a file, 
   const dest = outDir();
   const r = migrate({ src, dest });
   const aOut = fs.readFileSync(path.join(dest, 'blog/a/index.md'), 'utf8');
-  assert.match(aOut, /aliases:\n  - \/old\/path\/\n/);
+  assert.match(aOut, /aliases:\n {2}- \/old\/path\/\n/);
   assert.equal(aOut.match(/\/old\/path/g).length, 1);
   const cOut = fs.readFileSync(path.join(dest, 'blog/c/index.md'), 'utf8');
-  assert.match(cOut, /aliases:\n  - \/old\/path\/\n/);
+  assert.match(cOut, /aliases:\n {2}- \/old\/path\/\n/);
   assert.ok(r.warnings.some((w) => w.file.replace(/\\/g, '/') === 'blog/b/index.mdx' && /duplicate alias "\/old\/path\/"/.test(w.message)));
   assert.ok(r.warnings.some((w) => w.file.replace(/\\/g, '/') === 'blog/c/index.mdx' && /duplicate alias "\/old\/path\/"/.test(w.message)));
 });
@@ -2327,7 +2327,7 @@ test('sistent: exports move to the demo module, demo usages become placeholders,
   assert.deepEqual(r.exports.map((e) => e.name), ['Demo']);
   assert.match(r.exports[0].code, /return <Box>Don't \{x\}<\/Box>;\n\};$/);
   assert.equal(r.inline.length, 1);
-  assert.match(r.inline[0].code, /^export const InlineOverview1 = \(\) => \(\n  <ThemeWrapper>/);
+  assert.match(r.inline[0].code, /^export const InlineOverview1 = \(\) => \(\n {2}<ThemeWrapper>/);
   assert.match(r.body, /<div class="showcase">\n<div class="items">\n\{\{< sistent-demo name="Demo" \/>\}\}\n<\/div>\n<\/div>/);
   assert.match(r.body, /<div class="row image-container">\n\{\{< sistent-demo name="InlineOverview1" \/>\}\}\n<\/div>/);
   assert.doesNotMatch(r.body, /^(import|export) /m);
