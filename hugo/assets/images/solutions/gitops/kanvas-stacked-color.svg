@@ -6,11 +6,7 @@
         fill: #00b39f;
       }
 
-      .cls-2 {
-        fill: #00d3a9;
-      }
-
-      .cls-3 {
+      .cls-2, .cls-3 {
         fill: #00d3a9;
       }
 
