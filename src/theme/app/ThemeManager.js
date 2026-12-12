@@ -25,12 +25,13 @@ export const ThemeManagerContext = createContext(defaultState);
 // Safe check for browser environment
 const isBrowser = typeof window !== "undefined";
 
-const systemDarkModeSetting = () =>
-  isBrowser && window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+const systemLightModeSetting = () =>
+  isBrowser && window.matchMedia
+    ? window.matchMedia("(prefers-color-scheme: light)")
+    : null;
 
-const isDarkModeActive = () => {
-  return !!systemDarkModeSetting()?.matches;
-};
+const getSystemTheme = () =>
+  systemLightModeSetting()?.matches ? ThemeSetting.LIGHT : ThemeSetting.DARK;
 
 const applyThemeToDOM = (theme) => {
   if (!isBrowser) return;
@@ -43,54 +44,93 @@ const applyThemeToDOM = (theme) => {
 export const ThemeManagerProvider = (props) => {
   const [themeSetting, setThemeSetting] = useState(ThemeSetting.SYSTEM);
   const [didLoad, setDidLoad] = useState(false);
-  
   // Start light to match SSR; the mount effect below applies the real theme
   const [isDark, setIsDark] = useState(false);
+
+  const applyThemePreference = useCallback((preference) => {
+    const isSystem =
+      preference === null ||
+      preference === ThemeSetting.SYSTEM ||
+      (preference !== ThemeSetting.LIGHT && preference !== ThemeSetting.DARK);
+
+    const resolvedTheme = isSystem ? getSystemTheme() : preference;
+
+    setThemeSetting(isSystem ? ThemeSetting.SYSTEM : preference);
+    setIsDark(resolvedTheme === ThemeSetting.DARK);
+    applyThemeToDOM(resolvedTheme);
+  }, []);
 
   useEffect(() => {
     if (!isBrowser) return;
 
-    const root = window.document.documentElement;
-    const initialColorValue = (root.style.getPropertyValue("--initial-color-mode") || "").trim();
-    const actualTheme = window.__theme || initialColorValue || ThemeSetting.DARK;
-    
-    // Get stored theme from localStorage
     const storedTheme = localStorage.getItem(DarkThemeKey);
 
-    if (storedTheme && storedTheme !== ThemeSetting.SYSTEM) {
-      const isDarkTheme = storedTheme === ThemeSetting.DARK;
-      setIsDark(isDarkTheme);
-      setThemeSetting(storedTheme);
-      applyThemeToDOM(storedTheme);
-    } else if (actualTheme) {
-      setIsDark(actualTheme === ThemeSetting.DARK);
+    // When following the system preference, trust the pre-paint value
+    // from onRenderBody.js so the first React render matches what was painted.
+    if (
+      (storedTheme === null || storedTheme === ThemeSetting.SYSTEM) &&
+      window.__theme
+    ) {
       setThemeSetting(ThemeSetting.SYSTEM);
+      setIsDark(window.__theme === ThemeSetting.DARK);
+      applyThemeToDOM(window.__theme);
     } else {
-      // Fallback to system preference
-      const systemIsDark = isDarkModeActive();
-      setIsDark(systemIsDark);
-      const theme = systemIsDark ? ThemeSetting.DARK : ThemeSetting.LIGHT;
-      applyThemeToDOM(theme);
+      applyThemePreference(storedTheme);
     }
 
     setDidLoad(true);
-  }, []);
+  }, [applyThemePreference]);
 
-   // Listen to system color scheme changes only when on SYSTEM mode
+  // Listen to system color scheme changes only when on SYSTEM mode
   useEffect(() => {
     if (!isBrowser || themeSetting !== ThemeSetting.SYSTEM) return;
 
-    const darkModeMediaQuery = systemDarkModeSetting();
-    if (!darkModeMediaQuery) return;
+    const lightModeMediaQuery = systemLightModeSetting();
+    if (!lightModeMediaQuery) return;
 
-    const handleChange = (e) => {
-      setIsDark(e.matches);
-      applyThemeToDOM(e.matches ? ThemeSetting.DARK : ThemeSetting.LIGHT);
+    const handleChange = () => {
+      const storedTheme = localStorage.getItem(DarkThemeKey);
+
+      // Only follow OS changes when no explicit preference exists.
+      if (
+        storedTheme !== ThemeSetting.LIGHT &&
+        storedTheme !== ThemeSetting.DARK
+      ) {
+        applyThemePreference(storedTheme);
+      }
     };
 
-    darkModeMediaQuery.addEventListener("change", handleChange);
-    return () => darkModeMediaQuery.removeEventListener("change", handleChange);
-  }, [themeSetting]);
+    lightModeMediaQuery.addEventListener("change", handleChange);
+
+    // Reconcile immediately in case the system preference changed
+    // before the listener was registered.
+    handleChange();
+
+    return () => {
+      lightModeMediaQuery.removeEventListener("change", handleChange);
+    };
+  }, [themeSetting, applyThemePreference]);
+
+  useEffect(() => {
+    if (!isBrowser) return;
+
+    const handleStorageChange = (event) => {
+      // Ignore changes from sessionStorage or unrelated localStorage keys.
+      if (event.storageArea !== window.localStorage) return;
+      if (event.key !== DarkThemeKey && event.key !== null) return;
+
+      // Read the latest value instead of relying on a potentially stale event.
+      const currentPreference = localStorage.getItem(DarkThemeKey);
+
+      applyThemePreference(currentPreference);
+    };
+
+    window.addEventListener("storage", handleStorageChange);
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+    };
+  }, [applyThemePreference]);
 
   const toggleDark = useCallback(() => {
     if (!isBrowser) return;
@@ -98,11 +138,11 @@ export const ThemeManagerProvider = (props) => {
     const newIsDark = !isDark;
     const newTheme = newIsDark ? ThemeSetting.DARK : ThemeSetting.LIGHT;
 
-      // Update state
+    // Update state
     setIsDark(newIsDark);
     setThemeSetting(newTheme);
 
-     // Apply to DOM immediately
+    // Apply to DOM immediately
     applyThemeToDOM(newTheme);
 
     // Persist to localStorage
@@ -118,8 +158,8 @@ export const ThemeManagerProvider = (props) => {
 
       switch (setting) {
         case ThemeSetting.SYSTEM: {
-          newIsDark = isDarkModeActive();
-          themeToApply = newIsDark ? ThemeSetting.DARK : ThemeSetting.LIGHT;
+          themeToApply = getSystemTheme();
+          newIsDark = themeToApply === ThemeSetting.DARK;
           break;
         }
         case ThemeSetting.LIGHT:
@@ -134,14 +174,14 @@ export const ThemeManagerProvider = (props) => {
           return;
       }
 
-        // Update state
+      // Update state
       setIsDark(newIsDark);
       setThemeSetting(setting);
 
       // Apply to DOM immediately
       applyThemeToDOM(themeToApply);
 
-       // Persist to localStorage
+      // Persist to localStorage
       localStorage.setItem(DarkThemeKey, setting);
     },
     [isDark]
