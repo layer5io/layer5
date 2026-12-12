@@ -379,7 +379,7 @@
   color: var(--sol-fg);
 }
 .cnm--cnm-solutions .sol-qa__list { display: flex; flex-direction: column; gap: 1rem; }
-.cnm--cnm-solutions .sol-qa__item { overflow: hidden; border-radius: 12px; background: #3d4f57; transition: all 0.3s ease; }
+.cnm--cnm-solutions .sol-qa__item { overflow: hidden; border-radius: 12px; background: #3d4f57; }
 .cnm--cnm-solutions .sol-qa__q {
   display: flex;
   align-items: center;
@@ -402,7 +402,7 @@
   font-size: 1.2rem;
   font-weight: 300;
   color: #ffffff;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease;
 }
 .cnm--cnm-solutions .sol-qa__icon::before { content: "+"; }
 .cnm--cnm-solutions .sol-qa__item[open]:not(.is-closing) .sol-qa__q h3,
@@ -435,7 +435,6 @@
   .cnm--cnm-solutions .sol-qa__item[open]:not(.is-closing) .sol-qa__a { padding-bottom: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cnm--cnm-solutions .sol-qa__item,
   .cnm--cnm-solutions .sol-qa__q h3,
   .cnm--cnm-solutions .sol-qa__icon,
   .cnm--cnm-solutions .sol-qa__a { transition: none; }
