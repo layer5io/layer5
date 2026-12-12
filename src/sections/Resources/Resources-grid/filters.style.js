@@ -1,7 +1,13 @@
 import styled from "styled-components";
 
 export const ResourceNavigationWrapper = styled.div`
-
+  .main-container{
+    display: flex;
+    flex-direction:column;
+   }
+  .sort-by{
+      display:none;
+    }
   .heading{
     margin-bottom:1rem;
     font-size: 1.5rem;
@@ -20,8 +26,8 @@ export const ResourceNavigationWrapper = styled.div`
 
       .clear-icon{
         vertical-align: middle;
-        width: 1rem; 
-        height: 1rem; 
+        width: 1rem;
+        height: 1rem;
       }
 
       &:hover{
@@ -55,8 +61,8 @@ export const ResourceNavigationWrapper = styled.div`
   }
 
   .filter-icon{
-    width: 1.2rem; 
-    height: 1.2rem; 
+    width: 1.2rem;
+    height: 1.2rem;
     cursor: pointer;
     margin : 0.2rem;
   }
@@ -87,12 +93,12 @@ export const ResourceNavigationWrapper = styled.div`
     }
   }
 
-label {
+.list label {
         display: block;
         padding-left: 15px;
         margin-top: 1px;
         vertical-align: bottom;
-        text-indent: -15px; 
+        text-indent: -15px;
         }
 input {
         width: 22px;
@@ -116,22 +122,22 @@ input[type="checkbox"] {
             flex-direction:column;
             white-space: nowrap;
           }
-        
+
           .ul{
             display: flex;
             flex-direction: column;
             margin-top: 1rem;
             list-style: none;
           }
-        
+
           .total{
             float: right;
             color: ${props => props.theme.grey737373ToGreyB3B3B3};
             transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 
             &:hover{
-                  color: ${props => props.theme.secondaryColor}; 
-                  border-color: ${props => props.theme.secondaryColor}; 
+                  color: ${props => props.theme.secondaryColor};
+                  border-color: ${props => props.theme.secondaryColor};
                   cursor: pointer;
           }
           }
@@ -146,10 +152,10 @@ input[type="checkbox"] {
             margin-bottom: 2rem;
             transition:all .4s !important;
            }
-        
+
           .menu-icon{
-            width: 1.5rem; 
-            height: 1.5rem; 
+            width: 1.5rem;
+            height: 1.5rem;
             cursor: pointer;
             float: right;
             vertical-align: bottom;
@@ -176,14 +182,14 @@ input[type="checkbox"] {
                     border-radius: 4px;
                 }
             }
-         
+
             .ul{
              opacity:0;
              height:0;
              transition:none;
              visibility:hidden;
             }
-         
+
             .ul-open{
              visibility:visible;
             }
@@ -199,7 +205,7 @@ input[type="checkbox"] {
         margin : 0 1rem;
       }
       .filter-close{
-        width: 1.2rem; 
+        width: 1.2rem;
         height: 1.2rem;
       }
       .filters-boxes{
@@ -207,8 +213,13 @@ input[type="checkbox"] {
       }
       .heading{
         display: flex;
-        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
         border: none;
+      }
+      .heading-name .clear-filters-btn {
+        float: none;
+        white-space: nowrap;
       }
       .heading-name>strong{
         display : none;
@@ -224,6 +235,17 @@ input[type="checkbox"] {
       }
       #filters-boxes{
         display : block
+      }
+      .main-container{
+       flex-direction: row;
+       justify-content: space-between;
+       width: 100%
+      }
+      .sort-by{
+       display:flex;
+       align-self:flex-start;
+       flex: 0 0 auto;
+       min-width:0;
       }
     }
     @media only screen and (max-width: 575px) {
@@ -250,13 +272,18 @@ input[type="checkbox"] {
       .clear-enabled{
         font-size: 0.5rem;
       }
-      
+
       .filter-close{
-        width: 1.2rem; 
+        width: 1.2rem;
         height: 1.2rem;
       }
      }
-           
+    @media only screen and (max-width: 360px){
+      .main-container{
+        justify-content:space-around;
+      }
+    }
+
 `;
 
 export default ResourceNavigationWrapper;
