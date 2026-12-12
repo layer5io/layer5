@@ -145,6 +145,47 @@ module.exports = [
     },
   },
   {
+    files: ["hugo/assets/js/**/*.{js,mjs,jsx}"],
+    languageOptions: {
+      ecmaVersion: "latest",
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+      },
+      parserOptions: {
+        requireConfigFile: false,
+        babelOptions: {
+          parserOpts: {
+            plugins: ["jsx"],
+          },
+        },
+      },
+    },
+    rules: {
+      quotes: ["error", "single", { avoidEscape: true }],
+      indent: ["error", 2, { SwitchCase: 1 }],
+      "brace-style": ["error", "1tbs", { allowSingleLine: true }],
+      "no-empty": ["error", { allowEmptyCatch: true }],
+      "no-unused-vars": [
+        "warn",
+        {
+          varsIgnorePattern: "React",
+          caughtErrors: "none",
+          ignoreRestSiblings: true,
+        },
+      ],
+    },
+  },
+  {
+    files: [
+      "hugo/assets/js/islands/sistent/**/*.jsx",
+      "hugo/assets/js/islands/sistent/shims/*.js",
+    ],
+    rules: {
+      quotes: ["error", "double", { avoidEscape: true }],
+    },
+  },
+  {
     // Local Gatsby plugins under plugins/ carry their own package.json, which
     // is a package boundary Babel will not look past, so it never finds the
     // root .babelrc. They are plain CommonJS with no JSX, so parsing them
@@ -188,7 +229,8 @@ module.exports = [
       "src/utils/",
       "**/.cache/",
       "**/.github/",
-      "**/assets/",
+      "assets/",
+      "**/assets/images/",
       "**/public/",
       "**/.babelrc",
       "**/.env.development",
@@ -203,6 +245,7 @@ module.exports = [
       "**/package-lock.json",
       "**/static/",
       "content-learn/**/index.mdx",
+      "**/jsconfig.json",
     ],
   },
 ];

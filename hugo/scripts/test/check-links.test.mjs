@@ -74,7 +74,7 @@ test('CLI: --known targets (404 on live too) are reported but do not fail; stale
   const known = path.join(dir, 'known');
   fs.writeFileSync(known, '# comment\n/gone\n/old-entry/\n');
   const out = execFileSync(process.execPath, [script, '--public', pub, '--allow', path.join(dir, 'none'), '--known', known], { encoding: 'utf8' });
-  assert.match(out, /known \(404 on live too\): 1  BROKEN: 0/);
+  assert.match(out, /known \(404 on live too\): 1 {2}BROKEN: 0/);
   assert.match(out, /Known broken[\s\S]*\/gone\//);
   assert.match(out, /Stale [\s\S]*\/old-entry\//);
   assert.match(out, /OK: no broken internal links/);

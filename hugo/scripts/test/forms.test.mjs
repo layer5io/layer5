@@ -26,11 +26,11 @@ const forms = Object.fromEntries(formNames.map((n) => {
   return [n, { src, type: top('type'), shape: top('shape'), extends: top('extends'), order, names }];
 }));
 const hugoYaml = read('hugo.yaml');
-const formsBlock = /^  forms:\n((?:    .*\n|\s*\n)+)/m.exec(hugoYaml)[1];
+const formsBlock = /^ {2}forms:\n((?: {4}.*\n|\s*\n)+)/m.exec(hugoYaml)[1];
 const params = {
-  base: /^    base: *"([^"]*)"/m.exec(formsBlock)?.[1],
-  preferences: /^    preferences: *(\S+)/m.exec(formsBlock)?.[1],
-  paths: Object.fromEntries([...formsBlock.matchAll(/^      ([\w-]+): *(\S+)/gm)].map((m) => [m[1], m[2]])),
+  base: /^ {4}base: *"([^"]*)"/m.exec(formsBlock)?.[1],
+  preferences: /^ {4}preferences: *(\S+)/m.exec(formsBlock)?.[1],
+  paths: Object.fromEntries([...formsBlock.matchAll(/^ {6}([\w-]+): *(\S+)/gm)].map((m) => [m[1], m[2]])),
 };
 
 /* Gatsby buildMarketingRequest(type, values) for each form, from master's client.js. */

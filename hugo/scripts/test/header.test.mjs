@@ -12,19 +12,19 @@ const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 // each top-level menu's name, whether it has items, its aside type and the aside's flow-mapping cards.
 function readNav(text) {
   const body = text.slice(text.indexOf('\nmenus:\n'));
-  const blocks = body.split(/\n  - name: /).slice(1).map((b) => b.split(/\n(?=\S)/)[0]);
+  const blocks = body.split(/\n {2}- name: /).slice(1).map((b) => b.split(/\n(?=\S)/)[0]);
   const field = (src, k) => /^\s*([^,}]+)/.exec(src.split(`${k}:`)[1] ?? '')?.[1].trim().replace(/^"|"$/g, '');
   return {
     menus: blocks.map((b) => {
       const name = b.split('\n')[0].trim();
-      const asideSrc = /\n    aside:(.*(?:\n {6,}.*)*)/.exec(b)?.[1];
+      const asideSrc = /\n {4}aside:(.*(?:\n {6,}.*)*)/.exec(b)?.[1];
       const aside = asideSrc && {
         type: /type: (\w+)/.exec(asideSrc)?.[1],
         cards: [...asideSrc.matchAll(/^\s*- \{(.*)\}\s*$/gm)].map(([, c]) => ({
           title: /title: "([^"]*)"/.exec(c)?.[1] ?? field(c, 'title'), path: field(c, 'path'), image: field(c, 'image'), dark: field(c, 'dark'),
         })),
       };
-      return { name, items: /\n    items:/.test(b) ? true : undefined, aside };
+      return { name, items: /\n {4}items:/.test(b) ? true : undefined, aside };
     }),
   };
 }

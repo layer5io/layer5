@@ -245,7 +245,7 @@ function isStatic(node) {
 /** Evaluate a JS expression against the page's data exports (template literals, arrays, objects of strings). */
 function evaluate(expr, scope) {
   const names = Object.keys(scope).filter((n) => new RegExp(`(?<![\\w$])${n.replace(/\$/g, '\\$')}(?![\\w$])`).test(expr));
-  // eslint-disable-next-line no-new-func
+   
   return Function(...names, `"use strict"; return (${expr});`)(...names.map((n) => scope[n]()));
 }
 

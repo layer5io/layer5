@@ -12,7 +12,7 @@ const repoRoot = path.resolve(hugoRoot, '..');
 
 function readEditConfig() {
   const src = fs.readFileSync(path.join(hugoRoot, 'hugo.yaml'), 'utf8');
-  const block = /\n  edit:\n((?:    .*\n?)*)/.exec(src)?.[1] ?? '';
+  const block = /\n {2}edit:\n((?: {4}.*\n?)*)/.exec(src)?.[1] ?? '';
   const val = (key) => {
     const m = new RegExp(`^\\s{4}${key}:\\s*(.+)$`, 'm').exec(block);
     return m ? m[1].replace(/#.*$/, '').trim().replace(/^["']|["']$/g, '') : undefined;
