@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { withPrefix } from "gatsby";
+import loadable from "@loadable/component";
 // import { Link } from "gatsby";
 
 import { Container, Row, Col } from "../../../reusecore/Layout";
@@ -7,7 +8,10 @@ import SectionTitle from "../../../reusecore/SectionTitle";
 import Button from "../../../reusecore/Button";
 import VintageBox from "../../../reusecore/VintageBox";
 import BGImg from "../../../components/BGImage";
-import ReactPlayer from "react-player/youtube";
+// The YouTube player is large and is not needed until the user clicks play.
+const ReactPlayer = loadable(() => import("react-player/youtube"), {
+  ssr: false,
+});
 // import mesheryPlayground from "./meshery-playground-kanvas.png";
 import videoThumbnail from "./meshery-infrastructure-as-diagram.webp";
 
@@ -18,46 +22,43 @@ import playIcon from "../../../assets/images/homePage-images/play-button.webp";
 import Banner1SectionWrapper from "./banner4.style";
 
 // import kanvasVideo from "../../../assets/video/meshery/kanvas/kanvas-short-consul.mp4";
-import useHasMounted from "../../../utils/useHasMounted";
 
 const heroImageSrc = withPrefix("/images/lite/poster.webp");
 
+// 1x1 transparent GIF. Narrow screens hide the video column, so the <picture>
+// below gives them this fallback and they do not download the poster.
+const emptyImage =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
 const Banner1 = (props) => {
-  const [videoReady, setVideoReady] = useState(false);
-  const thumbnailRef = useRef(null);
+  const [showPlayer, setShowPlayer] = useState(false);
+  const videoWrapperRef = useRef(null);
+  const posterRef = useRef(null);
+  // Start the player chunk download on hover, so the click does not wait for it.
+  const preloadPlayer = () => ReactPlayer.preload();
 
-  const hasMounted = useHasMounted();
-
-  // Set video as ready immediately after mount to avoid loading message
+  // After the click, move focus into the player, so Tab reaches its controls.
+  // The poster is now tabIndex -1 and comes after the player in the DOM.
   useEffect(() => {
-    if (hasMounted) {
-      // Force the video to be marked as ready after a short delay
-      // This ensures that even if events don't fire, the loading message will disappear
-      const timer = setTimeout(() => {
-        setVideoReady(true);
-      }, 1000);
-
-      // Preload the thumbnail
-      const img = new Image();
-      img.src = videoThumbnail;
-      img.onload = () => {
-        // Mark video as ready when thumbnail loads
-        setVideoReady(true);
-      };
-
-      return () => clearTimeout(timer);
-    }
-  }, [hasMounted]);
-
-  // Multiple handlers to ensure the video gets marked as ready
-  const handleVideoReady = () => {
-    setVideoReady(true);
-  };
-
-  const handleThumbnailClick = () => {
-    // Set ready when user clicks on thumbnail
-    setVideoReady(true);
-  };
+    if (!showPlayer) return undefined;
+    let attempts = 0;
+    const timer = window.setInterval(() => {
+      const active = document.activeElement;
+      // Stop if the user moved focus somewhere else.
+      if (active && active !== posterRef.current && active !== document.body) {
+        window.clearInterval(timer);
+        return;
+      }
+      const iframe = videoWrapperRef.current?.querySelector("iframe");
+      if (iframe) {
+        iframe.focus({ preventScroll: true });
+        window.clearInterval(timer);
+        return;
+      }
+      if (++attempts >= 100) window.clearInterval(timer);
+    }, 100);
+    return () => window.clearInterval(timer);
+  }, [showPlayer]);
 
   return (
     <Banner1SectionWrapper {...props}>
@@ -87,37 +88,16 @@ const Banner1 = (props) => {
               </span>
             </Container>
           </Col>
-          {hasMounted && window.innerWidth > 760 && (
-            <Col $sm={4} $lg={6} className="section-title-wrapper video-col">
-              <div
-                className={`video-wrapper ${videoReady ? "video-loaded" : ""}`}
-                ref={thumbnailRef}
-                onClick={handleThumbnailClick}
-              >
+          <Col $sm={4} $lg={6} className="section-title-wrapper video-col">
+            <div className="video-wrapper video-loaded" ref={videoWrapperRef}>
+              {showPlayer && (
                 <ReactPlayer
                   url="https://youtu.be/034nVaQUyME?si=Yya8m6i7JUoSdZm4"
                   playing
                   controls
-                  light={videoThumbnail}
-                  playIcon={
-                    <img
-                      src={playIcon}
-                      className="playBtn"
-                      loading="eager"
-                      alt="Play"
-                      role="button"
-                      aria-label="Play"
-                      style={{ fontSize: "24px" }}
-                    />
-                  }
                   width="100%"
                   height="100%"
                   className="embedVideo"
-                  onReady={handleVideoReady}
-                  onStart={handleVideoReady}
-                  onPlay={handleVideoReady}
-                  onBufferEnd={handleVideoReady}
-                  onClickPreview={handleVideoReady}
                   config={{
                     youtube: {
                       playerVars: {
@@ -127,9 +107,42 @@ const Banner1 = (props) => {
                     }
                   }}
                 />
-              </div>
-            </Col>
-          )}
+              )}
+              {/* The poster stays mounted under the player, so the box is not
+                  blank while the player chunk and the video load. */}
+              <button
+                type="button"
+                ref={posterRef}
+                className={`video-poster${showPlayer ? " behind-player" : ""}`}
+                aria-label="Play video: Meshery infrastructure as diagram"
+                tabIndex={showPlayer ? -1 : undefined}
+                onMouseEnter={preloadPlayer}
+                onFocus={preloadPlayer}
+                onClick={() => setShowPlayer(true)}
+              >
+                {/* Only wide viewports show this column, so only they fetch
+                    the poster. The <source> keeps the fetch in the HTML, so
+                    it still starts before hydration. */}
+                <picture>
+                  <source media="(min-width: 768px)" srcSet={videoThumbnail} />
+                  <img
+                    className="video-poster-img"
+                    src={emptyImage}
+                    alt="Meshery infrastructure as diagram video preview"
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
+                  />
+                </picture>
+                <img
+                  src={playIcon}
+                  className="playBtn"
+                  alt=""
+                  loading="eager"
+                />
+              </button>
+            </div>
+          </Col>
         </Row>
       </BGImg>
     </Banner1SectionWrapper>
