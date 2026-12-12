@@ -86,16 +86,16 @@
 /* Subtotal / total panel (MUI Paper) */
 .pa-summary { max-width: 600px; margin: 16px auto 0; padding: 20px; border: 1px solid var(--pr-teal); border-radius: 8px; background-image: linear-gradient(135deg, rgba(0, 179, 159, .08) 0%, rgba(0, 179, 159, .12) 100%); color: var(--pa-text); font-family: "Qanelas Soft", "Open Sans", sans-serif; line-height: 24px; box-shadow: 0 2px 1px -1px rgba(0, 0, 0, .2), 0 1px 1px 0 rgba(0, 0, 0, .14), 0 1px 3px 0 rgba(0, 0, 0, .12); }
 @media (max-width: 632px) { .pa-summary { margin-inline: 16px; } }
-.pa-summary__head, .pa-summary__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pa-summary__head, .pa-summary__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .pa-summary__head { margin-bottom: 12px; color: var(--pa-muted); font-size: 12px; font-weight: 300; line-height: 19.2px; text-transform: uppercase; }
 .pa-summary__rows { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
 .pa-summary__row > :first-child { margin-left: 4px; }
-.pa-summary__amt { margin-right: 4px; font-weight: 500; white-space: nowrap; }
+.pa-summary__amt { margin-left: auto; margin-right: 4px; font-weight: 500; white-space: nowrap; }
 .pa-summary__users { display: flex; align-items: center; margin: 0; font-weight: 400; white-space: nowrap; }
 .pricing-addons .pa-summary__users input:not(#_) { flex: none; width: 65px; max-width: 65px; height: 31px; margin-left: 8px; padding: 4px 0 4px 1.6px; border: 1px solid var(--pa-input); border-radius: 4px; background: transparent; color: inherit; font: inherit; text-align: center; }
 .pricing-addons .pa-summary__users input:not(#_):focus { border-color: var(--pr-teal); outline: none; box-shadow: inset 0 0 0 1px var(--pr-teal); }
 .pa-summary__caption { color: var(--pa-muted); font-size: 12px; font-weight: 300; line-height: 18px; text-transform: uppercase; align-self: flex-start; }
-.pa-summary__total { color: var(--pa-strong); font-size: 34px; font-weight: 700; line-height: 42px; }
+.pa-summary__total { color: var(--pa-strong); font-size: clamp(1.5rem, 6vw, 2.125rem); font-weight: 700; line-height: 1.25; }
 .pa-summary__per { font-size: 16px; font-weight: 400; }
 .pa-summary__cta { display: flex; justify-content: center; margin-top: 8px; }
 .pa-summary__btn.btn { min-width: 170px; padding: 14px; font-weight: 400; }
