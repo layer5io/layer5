@@ -13,8 +13,11 @@ const NavigationWrap = styled.header`
 
   .nav-container {
     display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
     @media (min-width: 912px) and (max-width: 992px) {
-      max-width: 850px;
+      // max-width: 850px;
     }
   }
   .meshery-cta {
@@ -22,8 +25,6 @@ const NavigationWrap = styled.header`
     position: relative;
     display: flex;
     align-items: center;
-    right: -4.5rem;
-    top: 1.5rem;
     max-height: 50px;
 
     #signup {
@@ -82,20 +83,20 @@ const NavigationWrap = styled.header`
     }
 
     @media screen and (max-width: 1550px) {
-      position: relative;
-      right: -4rem;
-      top: 1.5rem;
+      // position: relative;
+      // right: -4rem;
+      // top: 1.5rem;
     }
     @media screen and (max-width: 1275px) {
-      right: -1.95rem;
+      // right: -1.95rem;
       .dark-theme-toggle {
-        margin-left: 0.5em;
+        // margin-left: 0.5em;
       }
     }
     @media screen and (max-width: 1215px) {
       right: -1.5rem;
       .dark-theme-toggle {
-        margin-left: 0.5em;
+        // margin-left: 0.5em;
       }
       .dropDown {
         margin-left: 3rem;
@@ -119,8 +120,7 @@ const NavigationWrap = styled.header`
         margin-bottom: 3em;
       }
       .dark-theme-toggle {
-        margin-left: 0.5em;
-        margin-bottom: 3em;
+        // margin-bottom: 1rem;
       }
       .dropDown-content {
         left: -3rem;
@@ -153,7 +153,7 @@ const NavigationWrap = styled.header`
     border-radius: 50px;
     top: 100%;
     left: 0;
-    width: 120%;
+    width: 100%;
     display: block;
     box-shadow: 0px 5px 10px 1px rgba(0, 179, 159, 0.5);
     animation: bobbleout ease 0.18s forwards;
@@ -496,7 +496,7 @@ const NavigationWrap = styled.header`
   }
   @media only screen and (min-width: 912px) and (max-width: 992px) {
     .nav {
-      margin-left: 1.375rem;
+      // margin-left: 1.375rem;
     }
     #book-a-demo,
     #get-started-2 {
@@ -504,8 +504,8 @@ const NavigationWrap = styled.header`
     }
   }
   @media only screen and (max-width: 1100px) {
-    height: auto;
-    min-height: 50px;
+    // height: auto;
+    // min-height: 50px;
     padding: 15px 20px;
     .nav {
       margin-top: 7px;
@@ -555,7 +555,8 @@ const NavigationWrap = styled.header`
       max-height: 400px;
       overflow-y: scroll;
       scrollbar-width: thin;
-      scrollbar-color: ${(props) => props.theme.scrollbarColor} ${(props) => props.theme.body};
+      scrollbar-color: ${(props) => props.theme.scrollbarColor}
+        ${(props) => props.theme.body};
       transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     .mobile-dropdown::-webkit-scrollbar {
@@ -656,8 +657,8 @@ const NavigationWrap = styled.header`
       padding-top: 0.4rem;
     }
     .mobile-nested-menu {
-       font-size: 1.1rem;
-       margin-left: 1rem;
+      font-size: 1.1rem;
+      margin-left: 1rem;
     }
   }
 
@@ -770,9 +771,9 @@ const NavigationWrap = styled.header`
     }
   }
   .dark-theme-toggle {
-    /* margin-left: 2rem; */
     visibility: ${(props) =>
-  typeof props.theme.DarkTheme === "boolean" ? "visible" : "hidden"};
+      typeof props.theme.DarkTheme === "boolean" ? "visible" : "hidden"};
+    margin-bottom: 8px;
   }
 
   .toggle {
@@ -794,7 +795,8 @@ const NavigationWrap = styled.header`
     --offset-diagonal: calc(var(--size) * 0.45);
     transform: scale(0.75);
     color: #3c494f;
-    box-shadow: inset 0 0 0 var(--size),
+    box-shadow:
+      inset 0 0 0 var(--size),
       calc(var(--offset-orthogonal) * -1) 0 0 var(--ray-size),
       var(--offset-orthogonal) 0 0 var(--ray-size),
       0 calc(var(--offset-orthogonal) * -1) 0 var(--ray-size),

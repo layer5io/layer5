@@ -491,111 +491,112 @@ const Navigation = () => {
               blogData={data}
             />
           </nav>
-        </div>
-        <div className="meshery-cta">
-          {userData ? (
-            <div className="dropDown" ref={accountDropdownRef}>
-              <button
-                className="avatar-container"
-                style={{
-                  backgroundImage: `url(${userData.avatarUrl})`,
-                  backgroundSize: "cover",
-                }}
-                onClick={() => setDropDown((prev) => !prev)}
-              >
-                {!userData.avatarUrl && (
-                  <DefaultAvatar className="default_avatar" />
-                )}
-              </button>
-              <div
-                className={"dropDown-content"}
-                style={{ display: `${dropDown ? "block" : "none"}` }}
-              >
-                <a
-                  rel="noreferrer"
-                  target="_blank"
-                  className="drop-item"
-                  href={`https://cloud.layer5.io/user/${userData.id}`}
-                >
-                  <div className="drop-item-icon">
-                    <CloudIcon />
-                  </div>
-                  Cloud
-                </a>
-                <a
-                  rel="noreferrer"
-                  className="drop-item"
-                  href="https://playground.meshery.io/extension/meshmap?mode=visualize&view=default"
-                  target="_blank"
-                >
-                  <div className="drop-item-icon">
-                    <KanvasIcon />
-                  </div>
-                  Kanvas
-                </a>
-                <a
-                  rel="noreferrer"
-                  className="drop-item"
-                  href="https://playground.meshery.io"
-                  target="_blank"
-                >
-                  <div className="drop-item-icon">
-                    <MesheryIcon />
-                  </div>
-                  Playground
-                </a>
-                <a
-                  onClick={() => {
-                    removeCookie("provider_token");
-                    // Open logout API link in a new tab
-                    window.open("https://cloud.layer5.io/logout", "_blank");
 
-                    // Refresh the current page
-                    window.location.reload();
+          <div className="meshery-cta">
+            {userData ? (
+              <div className="dropDown" ref={accountDropdownRef}>
+                <button
+                  className="avatar-container"
+                  style={{
+                    backgroundImage: `url(${userData.avatarUrl})`,
+                    backgroundSize: "cover",
                   }}
-                  rel="noreferrer"
-                  className="drop-item"
+                  onClick={() => setDropDown((prev) => !prev)}
                 >
-                  <div className="drop-item-icon">
-                    <LogoutIcon />
-                  </div>
-                  Logout
-                </a>
+                  {!userData.avatarUrl && (
+                    <DefaultAvatar className="default_avatar" />
+                  )}
+                </button>
+                <div
+                  className={"dropDown-content"}
+                  style={{ display: `${dropDown ? "block" : "none"}` }}
+                >
+                  <a
+                    rel="noreferrer"
+                    target="_blank"
+                    className="drop-item"
+                    href={`https://cloud.layer5.io/user/${userData.id}`}
+                  >
+                    <div className="drop-item-icon">
+                      <CloudIcon />
+                    </div>
+                    Cloud
+                  </a>
+                  <a
+                    rel="noreferrer"
+                    className="drop-item"
+                    href="https://playground.meshery.io/extension/meshmap?mode=visualize&view=default"
+                    target="_blank"
+                  >
+                    <div className="drop-item-icon">
+                      <KanvasIcon />
+                    </div>
+                    Kanvas
+                  </a>
+                  <a
+                    rel="noreferrer"
+                    className="drop-item"
+                    href="https://playground.meshery.io"
+                    target="_blank"
+                  >
+                    <div className="drop-item-icon">
+                      <MesheryIcon />
+                    </div>
+                    Playground
+                  </a>
+                  <a
+                    onClick={() => {
+                      removeCookie("provider_token");
+                      // Open logout API link in a new tab
+                      window.open("https://cloud.layer5.io/logout", "_blank");
+
+                      // Refresh the current page
+                      window.location.reload();
+                    }}
+                    rel="noreferrer"
+                    className="drop-item"
+                  >
+                    <div className="drop-item-icon">
+                      <LogoutIcon />
+                    </div>
+                    Logout
+                  </a>
+                </div>
               </div>
+            ) : (
+              <Button
+                id="get-started-2"
+                aria-label="Signup for Layer5 Cloud"
+                $secondary
+                className="banner-btn two"
+                $external={true}
+                title="Get Started"
+                $url="https://cloud.layer5.io/login"
+              />
+            )}
+            {/* <Button id="book-a-demo" aria-label="Book a demo" secondary className="banner-btn book-a-demo" external={true} title="Book a demo" url="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3pmcApaDP4xd8hvG5fy8ylxuFxD3akIRc5vpWJ60q-HemQi80SFFAVftbiIsq9pgiA2o8yvU56?gv=true" /> */}
+            {!userData && (
+              <Button
+                id="book-a-demo"
+                aria-label="Meshery Playground"
+                $secondary
+                className="banner-btn book-a-demo"
+                $external={true}
+                title="Playground"
+                alt="Meshery Playground"
+                $url="https://playground.meshery.io"
+              />
+            )}
+            <div className="dark-theme-toggle">
+              <input
+                id="toggle"
+                className="toggle"
+                type="checkbox"
+                aria-label="toggle-dark-mode"
+                onChange={themeToggler}
+                checked={!isDark}
+              />
             </div>
-          ) : (
-            <Button
-              id="get-started-2"
-              aria-label="Signup for Layer5 Cloud"
-              $secondary
-              className="banner-btn two"
-              $external={true}
-              title="Get Started"
-              $url="https://cloud.layer5.io/login"
-            />
-          )}
-          {/* <Button id="book-a-demo" aria-label="Book a demo" secondary className="banner-btn book-a-demo" external={true} title="Book a demo" url="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3pmcApaDP4xd8hvG5fy8ylxuFxD3akIRc5vpWJ60q-HemQi80SFFAVftbiIsq9pgiA2o8yvU56?gv=true" /> */}
-          {!userData && (
-            <Button
-              id="book-a-demo"
-              aria-label="Meshery Playground"
-              $secondary
-              className="banner-btn book-a-demo"
-              $external={true}
-              title="Playground"
-              alt="Meshery Playground"
-              $url="https://playground.meshery.io"
-            />
-          )}
-          <div className="dark-theme-toggle">
-            <input
-              id="toggle"
-              className="toggle"
-              type="checkbox"
-              aria-label="toggle-dark-mode"
-              onChange={themeToggler}
-              checked={!isDark}
-            />
           </div>
         </div>
       </Container>
