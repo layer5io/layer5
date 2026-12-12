@@ -68,6 +68,43 @@ const Banner1SectionWrapper = styled.section`
         }
     }
     
+    /* Poster image shown before the player loads. It is a real <img> so the
+       browser can load it early. */
+    .video-poster {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        z-index: 2;
+
+        .video-poster-img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .playBtn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        &:hover {
+            .playBtn {
+                box-shadow: 0px 0px 16px 3px #00B39F;
+            }
+        }
+    }
+    
     .embedVideo {
         position: absolute !important;
         top: 0;
