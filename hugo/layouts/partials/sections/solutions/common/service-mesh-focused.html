@@ -22,7 +22,7 @@
       <div class="g-col g-col--xs-12 g-col--sm-6 g-col--lg-6">
         {{- partial "image.html" (dict "src" "blockquote/quote-left.svg" "decorative" true "class" "sol-smf__quote-icon") }}
         <p class="sol-smf__quote">{{ $d.quote }}</p>
-        <a class="g-btn g-btn--primary sol-smf__btn" href="{{ $d.url | strings.TrimPrefix "/" | partial "functions/rel.html" }}" title="Read Book">Read Book{{ (resources.Get "images/solutions/common/icons/arrow-right.svg").Content | partial "content.html" }}</a>
+        <a class="g-btn g-btn--primary sol-smf__btn" href="{{ $d.url | strings.TrimPrefix "/" | partial "functions/rel.html" }}">Read Book{{ (resources.Get "images/solutions/common/icons/arrow-right.svg").Content | partial "content.html" }}</a>
       </div>
     </div>
   </div>
