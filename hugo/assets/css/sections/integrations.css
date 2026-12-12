@@ -40,7 +40,7 @@
 .ig-btn { font-weight: 400; padding: 14px; }
 
 /* ---------- Grid: heading, search, category chips ---------- */
-.ig-grid { text-align: center; }
+.ig-grid { display: flow-root; text-align: center; }
 .ig-grid__heading { text-align: center; }
 .ig-grid__title { margin: 0; font-family: var(--font-heading); font-size: 3.125rem; font-weight: 700; line-height: 3.75rem; letter-spacing: 0; color: var(--color-heading); }
 .ig-grid__subtitle { margin: 0; font-family: var(--font-heading); font-size: 2.125rem; font-weight: 400; line-height: 1.15; letter-spacing: 0; color: var(--color-heading); }
@@ -107,7 +107,7 @@ a.ig-hex:hover .ig-hex__title, a.ig-hex:focus-visible .ig-hex__title { height: a
 .ig-empty[hidden] { display: none; }
 
 /* ---------- "Missing an Integration?" cards ---------- */
-.ig-cards { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 5rem; margin: 5rem 1rem; }
+.ig-cards { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; clear: both; gap: 5rem; margin: 2rem 1rem 5rem; }
 .ig-cards__card { display: flex; flex: 0 1 auto; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; max-width: 30rem; padding: 3.125rem; border: solid #00d3a9; border-width: 0 1px 1px 0; border-radius: 0 3.125rem 3.125rem; box-shadow: 0 4px 20px rgb(0 0 0 / 0.1); text-align: center; }
 .ig-cards__card h2 { margin: 0; }
 .ig-cards__card p { margin: 0 0 1rem; }
