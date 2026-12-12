@@ -24,13 +24,11 @@ function initializeCookieConsent() {
   let gtmLoaded = Boolean(document.querySelector('script[data-layer5-gtm]') || window.gtmDidInit);
 
   const storageGet = (key) => {
-    try { return window.localStorage.getItem(key); }
-    catch (_) { return null; }
+    try { return window.localStorage.getItem(key); } catch (_) { return null; }
   };
 
   const storageSet = (key, value) => {
-    try { window.localStorage.setItem(key, value); return true; }
-    catch (_) { return false; }
+    try { window.localStorage.setItem(key, value); return true; } catch (_) { return false; }
   };
 
   const currentConsent = () => (
