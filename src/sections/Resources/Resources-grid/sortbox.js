@@ -15,7 +15,11 @@ const SortBox = ({ id, value, onChange, options }) => {
         aria-label="sort resources"
       >
         {options.map((option) => (
-          <option key={option.value} value={option.value}>
+          <option
+            key={option.value}
+            value={option.value}
+            disabled={option.disabled}
+          >
             {option.label}
           </option>
         ))}
