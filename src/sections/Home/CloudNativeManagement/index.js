@@ -8,6 +8,8 @@ import playIcon from "../../../assets/images/homePage-images/play-button.webp";
 
 import BannerSectionWrapper from "./statement.style";
 import imgHero from "../../../assets/images/meshery-dashboard-hero-image.webp";
+import imgHero750 from "../../../assets/images/meshery-dashboard-hero-image-750w.webp";
+import imgHero1080 from "../../../assets/images/meshery-dashboard-hero-image-1080w.webp";
 
 // Defer loading react-player until the user hovers, touches, focuses, or clicks play.
 const ReactPlayer = loadable(() => import("react-player/youtube"), {
@@ -169,6 +171,8 @@ const BannerDefault = () => {
                 <img
                   className="imgHero"
                   src={imgHero}
+                  srcSet={`${imgHero750} 750w, ${imgHero1080} 1080w, ${imgHero} 1690w`}
+                  sizes="(max-width: 767px) 100vw, (max-width: 1200px) 60vw, (max-width: 1600px) 55vw, 49vw"
                   loading="lazy"
                   alt="kanvas designer"
                   width="100%"
