@@ -8,6 +8,7 @@ import SubscribeSection from "../../../sections/subscribe/subscribe";
 import Deployment from "./deployment.svg";
 import Initialization from "./initialization.svg";
 import OperatorLogo from "../../../assets/images/meshery-operator/meshery-operator.svg";
+import CaseStudyBanner from "../../../components/Case-study-banner";
 
 const MesheryOperatorPage = () => {
   return (
@@ -120,6 +121,7 @@ const MesheryOperatorPage = () => {
           </Container>
         </div>
       </MesheryOperatorWrapper>
+      <CaseStudyBanner caseStudy="tcs" />
       <SubscribeSection />
     </>
   );
