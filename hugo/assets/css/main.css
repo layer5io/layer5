@@ -394,7 +394,7 @@ html[data-theme="dark"] .mega { --mega-ink: #ffffff; --mega-bg: #121212; --mega-
 @keyframes kc-prometheus { from { opacity: 0; scale: .7; translate: -50% 30%; } }
 @keyframes kc-fade { from { opacity: 0; } }
 
-.tools { display: flex; align-items: center; flex: none; padding-top: 2px; margin-right: -4rem; }
+.tools { display: flex; align-items: center; flex: none; margin-right: 0; }
 .header-search { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: 0 16px 0 15px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--menu-color); cursor: pointer; transition: color .2s; }
 .header-search:hover { color: var(--menu-hover); }
 /* Gatsby reusecore Button ($secondary .banner-btn): Get Started filled, Playground text-only. */
@@ -410,7 +410,7 @@ html[data-theme="dark"] .btn-nav--primary:hover { box-shadow: 0 2px 10px rgb(255
 .btn-nav--ghost:hover { border-color: #00b39f; background-color: transparent; color: #00b39f; text-decoration: none; }
 .btn-nav--ghost:active { border-color: #00d3a9; color: #00d3a9; }
 .btn-nav[hidden] { display: none; }
-.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-top: 4px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
 .theme-toggle__icon {
   --size: 1.5rem; display: block; width: var(--size); height: var(--size); border-radius: 999px;
   color: #00b39f; box-shadow: inset calc(var(--size) * .33) calc(var(--size) * -.25) 0; transition: all .3s;
@@ -434,24 +434,23 @@ html:not([data-theme="dark"]) .theme-toggle__icon {
 .account__item { display: flex; align-items: center; gap: 1rem; width: 100%; padding: 12px 16px; border: 0; background: none; font: inherit; font-size: 15px; line-height: 1.5rem; color: var(--color-text); cursor: pointer; text-align: left; text-decoration: none; }
 .account__item:hover { color: var(--menu-hover); text-decoration: none; }
 
-/* 1101–1275px: live pulls the CTA group less far right and the bar tightens. */
-@media (max-width: 1275px) { .tools { margin-right: -1.95rem; } .header-search { margin: 0 4px; } .mega { width: 1041px; } } /* live's CTA group is 9px wider here */
-@media (max-width: 1215px) { .tools { margin-right: -1.5rem; } }
-@media (min-width: 1101px) and (max-width: 1199.98px) { .site-header__inner { max-width: 100%; } .nav__link { margin-inline: .75rem; } .tools { margin-right: 0; } }
+/* 1101–1275px: keep the bar compact without pushing .tools past the viewport edge. */
+@media (max-width: 1275px) { .header-search { margin: 0 4px; } .mega { width: 1041px; } } /* live's CTA group is 9px wider here */
+@media (min-width: 1101px) and (max-width: 1199.98px) { .site-header__inner { max-width: 100%; } .nav__link { margin-inline: .75rem; } }
 
 /* <= 1100px: menu button + floating card (Gatsby .mobile-dropdown). */
 @media (max-width: 1100px) {
   .site-header { padding: 15px 20px; }
   .site-header__inner { min-height: 50px; }
-  .brand { flex: 1 1 auto; margin-bottom: 3px; }
+  .brand { flex: 1 1 auto; }
   .brand__logo { width: 130px; }
-  .mobile-nav-toggle:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0 24px 2px 0; padding: 0; border: 0; background: transparent; color: var(--menu-color); cursor: pointer; transition: color var(--ease-theme); }
+  .mobile-nav-toggle:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0 20px 0 0; padding: 0; border: 0; background: transparent; color: var(--menu-color); cursor: pointer; transition: color var(--ease-theme); }
   .mobile-nav-toggle .icon-close, .mobile-nav-toggle[aria-expanded="true"] .icon-bars { display: none; }
   .mobile-nav-toggle[aria-expanded="true"] .icon-close { display: block; }
-  .tools { order: 3; margin-right: -16px; padding-top: 0; }
+  .tools { order: 3; margin-right: 0; }
   .tools .btn-nav, .header-search { display: none; }
   .account { margin: 0 .5rem 0 0; }
-  .theme-toggle { margin-top: 2px; }
+  .theme-toggle { margin-top: 0; }
   .nav {
     position: absolute; top: 60px; left: 10px; right: 10px; z-index: 40; display: block; margin: 0; padding: 10px 0 10px 15px;
     border-radius: 10px; background: var(--menu-card-bg); box-shadow: 0 5px 10px 1px rgb(0 179 159 / .5);
