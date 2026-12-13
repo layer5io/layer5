@@ -132,7 +132,7 @@
 .case-study-banner__side .themed-img img { width: auto; height: 85px; max-width: 100%; object-fit: contain; }
 .case-study-banner__side--right > img,
 .case-study-banner__side--right > .themed-img { max-width: 75%; }
-.case-study-banner__large:hover .case-study-banner__side { border-image: var(--csb-border-hover); border-image-slice: 1; }
+.case-study-banner__large:hover .case-study-banner__side, .case-study-banner:focus-visible .case-study-banner__side { border-image: var(--csb-border-hover); border-image-slice: 1; }
 .case-study-banner__large:hover .case-study-banner__side > img,
 .case-study-banner__large:hover .case-study-banner__side > .themed-img { transform: skewX(25deg) scale(1.4); }
 .case-study-banner__desc {
