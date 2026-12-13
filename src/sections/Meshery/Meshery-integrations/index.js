@@ -5,6 +5,7 @@ import FAQ from "../../General/Faq";
 import { IntegrationsWrapper } from "./Integration.style";
 import Card from "./Card";
 import { Location } from "@reach/router";
+import { withPrefix } from "gatsby";
 import Button from "../../../reusecore/Button";
 import CaseStudyBanner from "../../../components/Case-study-banner";
 
@@ -13,7 +14,7 @@ const Integrations = () => {
     <IntegrationsWrapper>
       <Location>
         {({ location }) => {
-          if (location.pathname !== "/") {
+          if (location.pathname !== withPrefix("/")) {
             return (
               <>
                 <IntegrationsGrid count={"All"} />
