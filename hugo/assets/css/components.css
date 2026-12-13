@@ -45,6 +45,7 @@
 .l5-cta__content h3 { margin: 0; }
 .l5-cta__content p { margin: .5rem 0 0; }
 .l5-cta__actions { display: flex; flex-direction: column; gap: .75rem; flex: 0 0 auto; }
+.l5-cta__actions .btn-primary, .l5-cta__actions .btn-primary:hover { color: var(--color-on-brand); }
 @media (max-width: 1200px) { .l5-cta__content { padding: 1rem; } }
 @media (max-width: 699px) {
   .l5-cta { flex-direction: column; width: 18rem; height: auto; border-radius: .25rem; }
