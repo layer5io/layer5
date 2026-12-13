@@ -155,7 +155,7 @@
 .blog-post__content h2 { margin: 0 0 1rem; font-size: 34px; font-weight: 600; line-height: normal; }
 .blog-post__content h3 { margin: .75rem 0; font-size: 28px; font-weight: 500; line-height: normal; }
 .blog-post__content h4 { margin: .75rem 0; line-height: 1.2; }
-.blog-post__content a { color: #00b39f; }
+.blog-post__content a:not(.btn) { color: #00b39f; }
 .blog-post__content img { margin-bottom: 1.5rem; }
 @media (max-width: 991.98px) {
   .blog-post, .blog-post__content { font-size: 16px; }
