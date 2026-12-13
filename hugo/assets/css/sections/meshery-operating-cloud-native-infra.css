@@ -105,7 +105,7 @@
   .mshr .mshr-data-card__col-1 h3 { font-size: 1.1rem; }
   .mshr .mshr-data-card__num { font-size: 1.5rem; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .mshr .mshr-data-card .cnm-row { flex-direction: column; gap: 1rem; }
   .mshr .mshr-data-card__col-1, .mshr .mshr-data-card__col-2 { flex: 0 0 100%; max-width: 100%; }
 }
