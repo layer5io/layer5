@@ -47,7 +47,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--color-brand-strong);
+  background: var(--cnm-secondary);
   clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%);
 }
 .mshr .mshr-star-cta__icon{ flex: none; transition: transform 0.4s ease; }
