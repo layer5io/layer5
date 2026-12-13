@@ -171,7 +171,7 @@
 }
 .feature-col__content { position: relative; padding: 2rem; transition: opacity .6s ease-out, transform .6s ease-out; }
 .feature-col__image { position: relative; transform: translate(170px, 0); transition: transform 1s ease 0s; height: 325px; }
-.feature-col__image > a > img, .feature-col__image > a > .themed-img > img { width: 100%; height: 100%; object-fit: contain; }
+.feature-col__image > a > img, .feature-col__image > a > .themed-img > img { width: 100%; height: auto; object-fit: contain; }
 .feature-col__image:hover { transform: translate(0, 0); }
 @media screen and (max-width: 968px) {
   .home-features__two-col { flex-direction: column; }
@@ -348,7 +348,7 @@
 }
 .corner-popup__close { position: absolute; top: 0; right: 0; cursor: pointer; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; color: var(--g-white-black); display: block; }
 .corner-popup__close svg { width: 100%; height: 100%; display: block; }
-.corner-popup .corner-popup__image { border: 1px solid var(--g-white-black); border-radius: 3%; display: block; }
+.corner-popup .corner-popup__image { max-width: 100%; height: auto; border: 1px solid var(--g-white-black); border-radius: 3%; display: block; }
 .corner-popup .corner-popup__btn { min-width: 140px; }
 @media only screen and (max-width: 1000px) { .corner-popup { max-width: 22rem; } }
 @media only screen and (max-width: 640px) {

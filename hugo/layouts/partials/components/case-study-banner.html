@@ -1,0 +1,67 @@
+{{- /* Reusable enterprise CaseStudyBanner partial (Gatsby: src/components/Case-study-banner).
+       Accepts a preset string ("hpe", "infor", "tcs") or a dict with "caseStudy".
+       Styles live globally in assets/css/components.css (.case-study-banner). */ -}}
+{{- $key := "hpe" -}}
+{{- if reflect.IsMap . -}}
+  {{- with .caseStudy }}{{ $key = lower . }}{{ end -}}
+{{- else if . -}}
+  {{- $key = lower . -}}
+{{- end -}}
+
+{{- $presets := dict
+  "hpe" (dict
+    "title" "Discover how HPE uses Meshery to manage SPIRE"
+    "href" "/resources/case-study/hpes-adoption-of-meshery-and-kanvas"
+    "leftSrc" "home/case-study/meshery-logo-light.svg"
+    "leftAlt" "Meshery Logo"
+    "rightSrc" "home/case-study/spire-color.svg"
+    "rightDark" ""
+    "rightAlt" "SPIRE Logo"
+    "mobileSrc" "home/case-study/meshery-and-hpe.svg"
+    "mobileAlt" "HPE Meshery Case Study"
+  )
+  "infor" (dict
+    "title" "Discover how Infor accelerates Platform Engineering with Meshery & Kanvas"
+    "href" "/resources/case-study/infors-adoption-of-meshery-and-kanvas"
+    "leftSrc" "solutions/platform-engineering/case-study/kanvas-icon-color.svg"
+    "leftAlt" "Kanvas Logo"
+    "rightSrc" "solutions/platform-engineering/case-study/infor-logo.svg"
+    "rightDark" ""
+    "rightAlt" "Infor Logo"
+    "mobileSrc" "solutions/platform-engineering/case-study/infor-meshery.svg"
+    "mobileAlt" "Infor Meshery Case Study"
+  )
+  "tcs" (dict
+    "title" "See how TCS Labs powers its Internal Developer Platform with Kanvas"
+    "href" "/resources/case-study/tcs-labs-adoption-of-meshery-and-kanvas"
+    "leftSrc" "cnm/case-study/kanvas-icon-color.svg"
+    "leftAlt" "Kanvas Logo"
+    "rightSrc" "cnm/case-study/tcs-labs-logo-dark.svg"
+    "rightDark" "cnm/case-study/tcs-labs-logo-light.svg"
+    "rightAlt" "TCS Labs Logo"
+    "mobileSrc" "cnm/case-study/tcs-labs-meshery.svg"
+    "mobileAlt" "TCS Labs Meshery Case Study"
+  )
+-}}
+{{- $p := index $presets $key | default (index $presets "hpe") -}}
+
+<a class="case-study-banner" href="{{ partial "functions/href.html" $p.href }}" aria-label="{{ $p.title }}">
+  <div class="case-study-banner__small">
+    <div class="case-study-banner__small-desc"><h2>{{ $p.title }}</h2></div>
+    <div class="case-study-banner__graphic">{{ partial "image.html" (dict "src" $p.mobileSrc "alt" $p.mobileAlt) }}</div>
+  </div>
+  <div class="case-study-banner__large">
+    <div class="case-study-banner__side case-study-banner__side--left">{{ partial "image.html" (dict "src" $p.leftSrc "alt" $p.leftAlt) }}</div>
+    <div class="case-study-banner__desc">
+      <h2>{{ $p.title }}</h2>
+      <div class="case-study-banner__ribbon"><span>Case Study</span></div>
+    </div>
+    <div class="case-study-banner__side case-study-banner__side--right">
+      {{- if $p.rightDark -}}
+        {{ partial "image.html" (dict "src" $p.rightSrc "dark" $p.rightDark "alt" $p.rightAlt) }}
+      {{- else -}}
+        {{ partial "image.html" (dict "src" $p.rightSrc "alt" $p.rightAlt) }}
+      {{- end -}}
+    </div>
+  </div>
+</a>
