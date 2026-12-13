@@ -6,6 +6,7 @@ import { IntegrationsWrapper } from "./Integration.style";
 import Card from "./Card";
 import { Location } from "@reach/router";
 import Button from "../../../reusecore/Button";
+import CaseStudyBanner from "../../../components/Case-study-banner";
 
 const Integrations = () => {
   return (
@@ -17,6 +18,7 @@ const Integrations = () => {
               <>
                 <IntegrationsGrid count={"All"} />
                 <Card />
+                <CaseStudyBanner caseStudy="hpe" />
                 <FAQ category={["Meshery"]} subcategory={["Integrations"]} />
               </>
             );
