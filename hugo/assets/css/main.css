@@ -450,7 +450,6 @@ html:not([data-theme="dark"]) .theme-toggle__icon {
   .tools { order: 3; margin-right: 0; }
   .tools .btn-nav, .header-search { display: none; }
   .account { margin: 0 .5rem 0 0; }
-  .theme-toggle { margin-top: 0; }
   .nav {
     position: absolute; top: 60px; left: 10px; right: 10px; z-index: 40; display: block; margin: 0; padding: 10px 0 10px 15px;
     border-radius: 10px; background: var(--menu-card-bg); box-shadow: 0 5px 10px 1px rgb(0 179 159 / .5);
