@@ -1,0 +1,43 @@
+# Preview environment overrides (--environment preview).
+# Excludes duplicated .zip and .pdf download archives (~131 MiB per preview) to keep
+# gh-pages PR previews smaller while production builds continue to include them.
+module:
+  mounts:
+    - source: static
+      target: static
+      excludeFiles:
+        - "**/*.zip"
+        - "**/*.pdf"
+    - source: ../static
+      target: static
+      excludeFiles:
+        - "**/*.zip"
+        - "**/*.pdf"
+      files:
+        - "fonts/**"
+        - "press/kits/**"
+        - "brand/**"
+        - "five/**"
+        - "video/**"
+        - "blog/2024/11-05-what-is-the-kanvas-catalog/import-design-gif.gif"
+        - "llms.txt"
+        - "mail/**"
+        - "favicon.ico"
+        - ".well-known/microsoft-identity-association.json"
+        - "images/Layer5-overview.svg"
+        - "images/layer5-community-sign.webp"
+        - "images/landscape.webp"
+        - "images/layer5-image-hub.webp"
+        - "images/layer5-projects.webp"
+        - "images/layer5.webp"
+        - "images/lite/bookmarks.webp"
+        - "images/lite/poster.webp"
+        - "images/lite/smp-hero.webp"
+        - "images/meshmate-icon.webp"
+        - "images/new-badge.png"
+        - "images/servicemeshinterface-icon-color.webp"
+        - "images/smp-dark.webp"
+    - source: assets
+      target: assets
+    - source: ../static/embed-test
+      target: assets/embed-test

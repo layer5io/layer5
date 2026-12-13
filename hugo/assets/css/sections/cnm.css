@@ -138,8 +138,8 @@ body.section-cloud-native-management .site-footer { margin-top: 0; }
   transition: 450ms all;
 }
 .cnm-btn:hover {
-  color: #ffffff;
-  background: var(--color-active);
+  color: var(--on-accent);
+  background: var(--cnm-keppel);
   box-shadow: 0 2px 10px var(--cnm-shadow-btn);
   text-decoration: none;
 }

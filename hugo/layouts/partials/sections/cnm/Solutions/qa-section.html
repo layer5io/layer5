@@ -1,10 +1,11 @@
-{{- /* Gatsby src/sections/Solutions/qa-section.js. The accordion is native <details> (one open at a time via name). */ -}}
+{{- /* Gatsby src/sections/Solutions/qa-section.js. The accordion uses native <details>; cnm-solutions.js keeps one
+       item open at a time while preserving Gatsby's expand/collapse transition. */ -}}
 <section class="sol-qa">
   <div class="sol-qa__inner">
     <h2 class="sol-qa__title">Some answers to more of your questions</h2>
     <div class="sol-qa__list">
       {{- range $i, $q := hugo.Data.cnm.solutions.qa }}
-      <details class="sol-qa__item" name="sol-qa"{{ if eq $i 0 }} open{{ end }}>
+      <details class="sol-qa__item"{{ if eq $i 0 }} open{{ end }}>
         <summary class="sol-qa__q"><h3>{{ $q.question }}</h3><span class="sol-qa__icon" aria-hidden="true"></span></summary>
         <div class="sol-qa__a">
           <ul>
