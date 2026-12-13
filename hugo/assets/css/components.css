@@ -106,7 +106,7 @@
   --csb-border-hover: linear-gradient(to left top, #00b39f, #ffffff 120%);
   --csb-desc: linear-gradient(122.25deg, #007d6e 26.92%, #195e4a 46.51%, #1f787d 74.85%);
   --csb-ribbon: rgb(235, 192, 23);
-  --csb-ribbon-ink: #ffffff;
+  --csb-ribbon-ink: #000000;
   --csb-ribbon-shadow: 0 3px 10px -5px #000;
 }
 [data-theme="dark"] {
