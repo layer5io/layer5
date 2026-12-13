@@ -444,7 +444,7 @@ html:not([data-theme="dark"]) .theme-toggle__icon {
   .site-header__inner { min-height: 50px; }
   .brand { flex: 1 1 auto; }
   .brand__logo { width: 130px; }
-  .mobile-nav-toggle:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0 20px 0 0; padding: 0; border: 0; background: transparent; color: var(--menu-color); cursor: pointer; transition: color var(--ease-theme); }
+  .mobile-nav-toggle:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0 24px 0 0; padding: 0; border: 0; background: transparent; color: var(--menu-color); cursor: pointer; transition: color var(--ease-theme); }
   .mobile-nav-toggle .icon-close, .mobile-nav-toggle[aria-expanded="true"] .icon-bars { display: none; }
   .mobile-nav-toggle[aria-expanded="true"] .icon-close { display: block; }
   .tools { order: 3; margin-right: 0; }
