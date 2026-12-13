@@ -178,7 +178,7 @@ html[data-theme="dark"] .cm-meshmate-link:hover .cm-meshmate-link__icon { backgr
 @media (max-width: 62rem) { .cm-join__body h2 { font-size: 2.125rem; } }
 
 /* ---------- Discuss + Adventures callouts */
-.cm-callouts { display: flex; flex-direction: column; align-items: center; }
+.cm-callouts { display: flex; flex-direction: column; align-items: center; padding-bottom: 12px; }
 @media (min-width: 768px) { .cm-callouts { flex-direction: row; justify-content: center; align-items: flex-start; gap: 6.4rem; } .cm-callouts .cm-callout { margin-inline: 0; } }
 .cm-callout {
   display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 18rem; max-width: 100%; min-height: 20rem;
@@ -190,7 +190,7 @@ html[data-theme="dark"] .cm-meshmate-link:hover .cm-meshmate-link__icon { backgr
 .cm-callout__text { display: block; padding: 0 3.125rem; font-size: 16px; line-height: 1.75; }
 .cm-callout__logo { display: inline-block; margin-top: 1rem; padding: .2em 1em; border: 2px solid #1e2117; }
 .cm-callout__discuss { width: 200px; }
-.cm-callout__five { width: 100%; margin-top: 1rem; }
+.cm-callout__five { width: 100%; max-width: 100%; height: auto; margin-top: 1rem; border-radius: 12px; object-fit: contain; }
 @media (min-width: 768px) { .cm-callout { width: 23rem; } }
 @media (min-width: 1211px) { .cm-callout { width: 23.8rem; } }
 /* Live: the Adventures of Five card is the at least 18rem tall, grows with its content Five-and-Friends card, not the wider Discuss card. */
