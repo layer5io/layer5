@@ -26,13 +26,18 @@
 @media (max-width: 767px) { .mshr .mshr-hmw__content { flex-direction: column; } }
 .mshr .mshr-hmw__diagram {
   margin-bottom: 150px;
-  width: 591px;
+  width: min(591px, 48%);
   max-width: 100%;
   flex: none;
   position: sticky;
   top: calc(50vh - 249px); /* stretched to the row height as in Gatsby, so the diagram stays beside the first features */
 }
 .mshr .mshr-hmw__diagram-img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) {
+  .mshr .mshr-hmw__content { flex-direction: column; }
+  .mshr .mshr-hmw__diagram { position: static; width: 100%; max-width: 480px; margin: 0 auto 2rem; }
+  .mshr .mshr-hmw__features { max-width: 100%; margin-left: 0; padding-left: 0; }
+}
 @media (max-width: 767px) { .mshr .mshr-hmw__diagram { display: none; } }
 .mshr .mshr-hmw__features { max-width: 470px; margin: 1em 0 1em 50px; padding: 0 0 50px 40px; list-style: none; }
 .mshr .mshr-hmw__features > li:first-child { padding-top: 60px; }
