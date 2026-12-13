@@ -33,7 +33,7 @@
 [data-theme="dark"] .l5-card:hover { box-shadow: 0 2px 15px 4px color-mix(in srgb, var(--color-text) 90%, transparent); }
 .l5-card__link { display: block; }
 .l5-card__thumb { overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border-radius: .5rem .5rem 0 0; flex-shrink: 0; }
-.l5-card__thumb img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .3s ease-in; }
+.l5-card__thumb img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; transition: transform .3s ease-in; }
 .l5-card:hover .l5-card__thumb img { transform: scale3d(1.1, 1.1, 1); }
 .l5-card__content { font-family: var(--font-heading); display: flex; flex: 1; flex-direction: column; justify-content: space-between; min-height: 10rem; padding: 1rem 2rem 1.5rem; }
 /* Card.style.js: 1.4rem regular title clamped to two lines, grey meta and "see more" that turns brand on hover. */
