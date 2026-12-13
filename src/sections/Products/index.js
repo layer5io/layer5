@@ -16,6 +16,7 @@ import PlanCard from "../../components/Pricing/PlanCard";
 import { Row } from "../../reusecore/Layout";
 import Reviews from "../Pricing/review-slider";
 import options from "../Pricing/generatePlans";
+import CaseStudyBanner from "../../components/Case-study-banner";
 
 
 const CardsData = [
@@ -163,6 +164,7 @@ const index = () => {
           </div>
         </div>
       </ProductsWrapper>
+      <CaseStudyBanner caseStudy="tcs" />
       <Reviews />
     </div>
   );
