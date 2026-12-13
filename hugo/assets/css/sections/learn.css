@@ -396,7 +396,7 @@
   position: relative; display: block; width: 100%; height: calc(100% - 1.25rem); margin-bottom: 1.25rem;
   background-color: var(--learn-path-card); border-radius: .3125rem; box-shadow: 0 .0625rem .3125rem rgb(0 0 0 / 0.2); transition: var(--ease-theme);
 }
-.l5-workshop-card:hover { box-shadow: 0 .0625rem .3125rem rgb(0 0 0 / 0.2), 0 .25rem 1rem rgb(0 0 0 / 0.15); }
+.l5-workshop-card:hover, .l5-workshop-card:focus-within { box-shadow: 0 .0625rem .3125rem rgb(0 0 0 / 0.2), 0 .25rem 1rem rgb(0 0 0 / 0.15); }
 .l5-workshop-card__toggle { position: absolute; inset: 0; z-index: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .l5-workshop-card__main { position: relative; margin-top: 1.25rem; border-top: .3125rem solid darkcyan; border-radius: .3125rem; pointer-events: none; }
 .l5-workshop-card__image { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background-color: #103230; }
