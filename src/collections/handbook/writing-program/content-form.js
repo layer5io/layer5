@@ -97,11 +97,10 @@ const ContentForm = () => {
                 Email Address <span className="required-sign">*</span>
               </label>
               <Field
-                type="text"
+                type="email"
                 className="text-field"
                 id="email"
                 name="email"
-                pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
                 required
               />
 
