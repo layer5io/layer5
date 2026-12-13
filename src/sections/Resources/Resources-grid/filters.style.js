@@ -199,6 +199,12 @@ input[type="checkbox"] {
       .filter-menu-icon{
         display: flex;
       }
+      .filter{
+        min-width:0;
+      }
+      .list ul{
+        white-space: wrap;
+      }
       .filter-menu-icon>span{
         font-size: 1.2rem;
         font-weight: 600;
