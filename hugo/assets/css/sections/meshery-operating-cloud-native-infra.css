@@ -101,8 +101,13 @@
 .mshr .mshr-data-card__num { font-family: "Qanelas Soft", sans-serif; font-size: 1.75rem; line-height: normal; font-weight: 700; color: var(--mshr-secondary); margin: 0; }
 .mshr .mshr-data-card__col-2 p:not(.mshr-data-card__num) { font-size: 16px; }
 @media (max-width: 62rem) {
+  .mshr .mshr-data-card { padding: 1.5rem; }
   .mshr .mshr-data-card__col-1 h3 { font-size: 1.1rem; }
   .mshr .mshr-data-card__num { font-size: 1.5rem; }
+}
+@media (max-width: 900px) {
+  .mshr .mshr-data-card .cnm-row { flex-direction: column; gap: 1rem; }
+  .mshr .mshr-data-card__col-1, .mshr .mshr-data-card__col-2 { flex: 0 0 100%; max-width: 100%; }
 }
 
 .mshr .mshr-specs__find { position: relative; }
