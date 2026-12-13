@@ -11,7 +11,7 @@
   --csb-side-right: #ffffff;
   --csb-border: linear-gradient(to right bottom, #00b39f, #fff 110%);
   --csb-border-hover: linear-gradient(to left top, #00b39f, #fff 120%);
-  --csb-desc: linear-gradient(122.25deg, #00b39f 26.92%, #195e4a 46.51%, #1f787d 74.85%);
+  --csb-desc: linear-gradient(122.25deg, #007d6e 26.92%, #195e4a 46.51%, #1f787d 74.85%);
   --csb-ribbon: rgb(235 192 23);
   background: var(--color-bg); /* theme.body: shows around the case study banner */
   overflow-x: hidden;

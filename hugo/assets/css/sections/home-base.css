@@ -219,7 +219,7 @@ main:has(> .g-page) { padding: 0; }
   --home-cs-side-right: #fff;            /* bannerGradientBackground2ToWhite */
   --home-cs-border: linear-gradient(to right bottom, #00b39f, #fff 110%);
   --home-cs-border-hover: linear-gradient(to left top, #00b39f, #fff 120%);
-  --home-cs-desc: linear-gradient(122.25deg, #00b39f 26.92%, #195e4a 46.51%, #1f787d 74.85%);
+  --home-cs-desc: linear-gradient(122.25deg, #007d6e 26.92%, #195e4a 46.51%, #1f787d 74.85%);
   --home-cs-ribbon: rgb(235, 192, 23);
 }
 [data-theme="dark"] .g-page {
