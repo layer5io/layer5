@@ -80,6 +80,7 @@ const EventForm = ({ form, title, submit_title, submit_body }) => {
               </label>
               <Field
                 type="email"
+                autoComplete="email"
                 className="text-field"
                 id="email"
                 name="email"

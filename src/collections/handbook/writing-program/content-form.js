@@ -98,6 +98,7 @@ const ContentForm = () => {
               </label>
               <Field
                 type="email"
+                autoComplete="email"
                 className="text-field"
                 id="email"
                 name="email"
