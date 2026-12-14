@@ -118,20 +118,20 @@
   --csb-ribbon: linear-gradient(#00d3a9 0%, #00b39f 100%);
   --csb-ribbon-ink: #000000;
 }
-.case-study-banner { display: block; text-decoration: none; }
+.case-study-banner { display: block; width: 100%; align-self: stretch; text-decoration: none; }
 .case-study-banner__large { display: flex; max-width: 100%; overflow: hidden; margin: 5% 0; }
 .case-study-banner__side {
-  display: flex; flex: 0 0 20%; text-align: center; justify-content: center; align-items: center; padding: 3%;
+  display: flex; flex: 0 0 20%; text-align: center; justify-content: center; align-items: center; padding: 3%; overflow: hidden;
   border: 2px solid transparent; border-image: var(--csb-border); border-image-slice: 1; transition: border .4s ease-in-out;
   transform: skewX(-25deg);
 }
 .case-study-banner__side--left { background: var(--csb-side-left); transform-origin: top right; }
 .case-study-banner__side--right { background: var(--csb-side-right); transform-origin: bottom left; }
-.case-study-banner__side > img,
-.case-study-banner__side > .themed-img { transition: transform .4s ease; transform: skewX(25deg); width: auto; height: 85px; max-width: 60%; object-fit: contain; }
-.case-study-banner__side .themed-img img { width: auto; height: 85px; max-width: 100%; object-fit: contain; }
-.case-study-banner__side--right > img,
-.case-study-banner__side--right > .themed-img { max-width: 75%; }
+.case-study-banner .case-study-banner__side > img,
+.case-study-banner .case-study-banner__side > .themed-img { transition: transform .4s ease; transform: skewX(25deg); width: auto; height: 85px; max-width: 60%; object-fit: contain; }
+.case-study-banner .case-study-banner__side .themed-img img { width: auto; height: 85px; max-width: 100%; object-fit: contain; }
+.case-study-banner .case-study-banner__side--right > img,
+.case-study-banner .case-study-banner__side--right > .themed-img { max-width: 75%; }
 .case-study-banner__large:hover .case-study-banner__side, .case-study-banner:focus-visible .case-study-banner__side { border-image: var(--csb-border-hover); border-image-slice: 1; }
 .case-study-banner__large:hover .case-study-banner__side > img,
 .case-study-banner__large:hover .case-study-banner__side > .themed-img { transform: skewX(25deg) scale(1.4); }
