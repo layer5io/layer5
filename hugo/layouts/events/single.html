@@ -3,11 +3,13 @@
   registration form (`register: true` and the event not over yet), the body, the speakers list (linked to member pages),
   "Join us at …" (event not over and `eurl` set), CTA_Bottom (Kanvas), LearnServiceMeshCTA and Subscribe.
   "Not over yet" is decided at build time, and assets/js/sections/events.js hides [data-event-until] blocks once the
-  event date has passed, like Gatsby's client-side check.
+  event cutoff passes, keeping date-only events active through the end of the UTC event day (matching Gatsby).
 */ -}}
 {{ define "main" }}
-{{- $upcoming := gt .Date now -}}
-{{- $until := .Date.Format "2006-01-02T15:04:05Z07:00" -}}
+{{- $isDateOnly := eq (.Date.UTC.Format "15:04:05") "00:00:00" -}}
+{{- $untilDate := cond $isDateOnly (.Date.UTC.AddDate 0 0 1) .Date -}}
+{{- $upcoming := gt $untilDate now -}}
+{{- $until := $untilDate.UTC.Format "2006-01-02T15:04:05Z07:00" -}}
 <div class="event-single">
   <header class="l5-page-header event-single__header">
     {{- if or .Params.thumbnail .Params.thumbnail_svg }}
