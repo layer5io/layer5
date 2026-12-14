@@ -15,7 +15,7 @@
           <p class="spe-header__desc">Deliver reliable self-service toolchains and workflows for all dev teams, at scale, with observability, security, and automation.</p>
           <div class="spe-header__buttons">
             <a class="g-btn g-btn--primary" href="https://kanvas.new" target="_blank" rel="noreferrer">Try Kanvas</a>
-            <span class="spe-header__doc"><a href="{{ "cloud-native-management/kanvas" | partial "functions/rel.html" }}">See Documentation</a>{{ (resources.Get "images/solutions/platform-engineering/icons/arrow-right.svg").Content | partial "content.html" }}</span>
+            {{ partial "button.html" (dict "url" "/cloud-native-management/kanvas" "text" "See Documentation" "style" "secondary" "class" "spe-header__doc-btn") }}
           </div>
         </div>
         <div class="g-col g-col--md-6 spe-header__image" data-island="lightbox">

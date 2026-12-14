@@ -14,10 +14,7 @@
 .spe .spe-header__title { color: var(--g-primary); padding-right: 80px; margin-bottom: 20px; font-size: 3.125rem; font-weight: 700; }
 .spe .spe-header__desc { color: var(--g-tertiary); font-weight: 400; font-size: 1.438rem; line-height: 2rem; padding-right: 80px; margin-bottom: 30px; }
 .spe-header__buttons { display: flex; gap: 2rem; flex-wrap: wrap; }
-.spe-header__doc { display: flex; gap: .5rem; align-items: center; color: var(--g-text); }
-.spe .spe-header__doc a { color: var(--g-text); transition: padding .5s ease; }
-.spe .spe-header__doc a:hover { padding-right: 5px; }
-.spe-header__doc svg { display: flex; margin: auto; }
+.spe-header__doc-btn { font-weight: 400; padding: 14px; }
 .spe .spe-header__image { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; cursor: zoom-in; }
 .spe-header__image img { width: 100%; max-width: 100%; height: auto; }
 @media screen and (max-width: 992px) {
