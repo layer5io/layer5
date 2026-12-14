@@ -27,6 +27,10 @@ test("accepts http and https image URLs including query strings and fragments", 
     validatePictureUrl("  https://cdn.example.com/v1.0/icon.svg?v=2#main  "),
     undefined,
   );
+  assert.equal(
+    validatePictureUrl("https://example.com/avatar.%70ng"),
+    undefined,
+  );
 });
 
 test("rejects non-image paths even when query strings or parent directories look like images", () => {
@@ -65,6 +69,10 @@ test("rejects data URIs case-insensitively and non-HTTP(S) schemes", () => {
     validatePictureUrl("not a url"),
     "Please enter a URL to an image file.",
   );
+  assert.equal(
+    validatePictureUrl("https://example.com/avatar.%E0%A4%A.png"),
+    "Please enter a URL to an image file.",
+  );
 });
 
 test("validates Google Drive links strictly on drive.google.com hostname", () => {
@@ -84,8 +92,16 @@ test("validates Google Drive links strictly on drive.google.com hostname", () =>
     ),
     undefined,
   );
+  assert.equal(
+    validatePictureUrl("https://drive.google.com/file/d/abc123/uc"),
+    undefined,
+  );
   assert.match(
     validatePictureUrl("https://drive.google.com/open?id=1"),
+    /direct Google Drive file link/,
+  );
+  assert.match(
+    validatePictureUrl("https://DRIVE.GOOGLE.COM/file/d/abc123?next=/view"),
     /direct Google Drive file link/,
   );
   assert.equal(

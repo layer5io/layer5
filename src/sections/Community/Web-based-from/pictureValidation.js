@@ -12,7 +12,7 @@ const INVALID_GOOGLE_DRIVE_ERROR =
 const INVALID_EXTENSION_ERROR =
   "URL must point to an image file (jpg, jpeg, png, svg, webp or gif).";
 
-const VALID_GOOGLE_DRIVE_PATH = /^\/file\/d\/[^/]+\/(?:view(?:\?|$)|uc\?)/;
+const VALID_GOOGLE_DRIVE_PATH = /^\/file\/d\/[^/]+\/(?:view|uc)$/;
 
 const validatePictureUrl = (value) => {
   if (typeof value !== "string") {
@@ -44,12 +44,19 @@ const validatePictureUrl = (value) => {
   }
 
   if (parsed.hostname.toLowerCase() === "drive.google.com") {
-    return VALID_GOOGLE_DRIVE_PATH.test(`${parsed.pathname}${parsed.search}`)
+    return VALID_GOOGLE_DRIVE_PATH.test(parsed.pathname)
       ? undefined
       : INVALID_GOOGLE_DRIVE_ERROR;
   }
 
-  const lastSegment = parsed.pathname.split("/").pop() || "";
+  const rawSegment = parsed.pathname.split("/").pop() || "";
+  let lastSegment;
+  try {
+    lastSegment = decodeURIComponent(rawSegment);
+  } catch {
+    return INVALID_URL_ERROR;
+  }
+
   const dotIndex = lastSegment.lastIndexOf(".");
   const extension =
     dotIndex > 0 ? lastSegment.slice(dotIndex + 1).toLowerCase() : "";
