@@ -117,7 +117,7 @@ test('islands are declared next to their hooks', () => {
     'layouts/page/solutions-platform-engineering.html': 'lightbox',
     'layouts/partials/sections/learn/learn-layer5/chapters.html': 'quiz',
     'layouts/page/kanvas.html': 'kanvas-feature-scroll',
-    'layouts/partials/sections/kanvas/kanvas-modes.html': 'kanvas-modes',
+    'layouts/partials/sections/kanvas/kanvas-modes.html': 'lightbox',
     'layouts/partials/sections/home/features.html': 'feature-cursors',
     'layouts/partials/sections/meshery/meshery-terminal.html': 'animated-terminal',
     'layouts/page/solutions-devrel.html': 'inline-quote',
