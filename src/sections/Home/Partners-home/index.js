@@ -50,6 +50,7 @@ const LazyPartnerImage = ({ partner }) => {
       className="partner-image"
       id={partner.name}
       loading={partner.imageSrc ? "eager" : "lazy"}
+      fetchPriority={partner.imageSrc ? "low" : undefined}
       decoding="async"
       src={
         imageSrc ||
