@@ -6,6 +6,7 @@ const {
   getExcludedCollections,
   isFullSiteBuild,
 } = require("./src/utils/build-collections");
+const { createNetlifyHeaders } = require("./src/utils/cache-headers");
 const rehypeFixDomNesting = require("./rehype-fix-dom-nesting");
 
 const isDevelopment = process.env.NODE_ENV === "development";
@@ -79,14 +80,9 @@ module.exports = {
     {
       resolve: "gatsby-plugin-netlify",
       options: {
-        headers: {
-          "/*": [
-            "X-Frame-Options: SAMEORIGIN",
-            "Content-Security-Policy: frame-ancestors 'self'",
-          ],
-        },
+        headers: createNetlifyHeaders(),
         mergeSecurityHeaders: true,
-        mergeCachingHeaders: true,
+        mergeCachingHeaders: false,
       },
     },
     ...(process.env.ANALYZE_BUNDLE
