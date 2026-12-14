@@ -49,6 +49,6 @@ describe("createNetlifyHeaders", () => {
   });
 
   it("keeps total rule count compact instead of emitting per-file entries", () => {
-    assert.ok(keys.length <= 20);
+    assert.equal(keys.length, 10);
   });
 });
