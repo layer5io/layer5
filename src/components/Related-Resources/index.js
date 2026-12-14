@@ -6,6 +6,8 @@ import Card from "../Card";
 import RelatedResourcesWrapper from "./relatedResources.style";
 import { Col } from "../../reusecore/Layout";
 import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "../../assets/css/slick-theme-lite.css";
 import useHasMounted from "../../utils/useHasMounted";
 
 const getSlidesToShow = () => {

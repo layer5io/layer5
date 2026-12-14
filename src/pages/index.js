@@ -22,7 +22,7 @@ const IndexPage = () => {
   return (
     <>
       <Banner />
-      <FeaturesContainer />
+      <FeaturesContainer fallback={<div style={{ minHeight: "100vh" }} aria-hidden="true" />} />
       <Partners />
       <CornerPopup/>
       {/* <ServiceMeshManagement /> */}
