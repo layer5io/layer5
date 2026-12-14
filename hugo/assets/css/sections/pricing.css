@@ -73,7 +73,6 @@ main:has(> .osp-page) { padding-block: 0; }
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  text-align: center;
   height: 22rem;
 }
 @media (min-width: 1400px) { .pricing-headers { height: 25rem; } }
@@ -102,8 +101,10 @@ main:has(> .osp-page) { padding-block: 0; }
    It needs a real line-height (0-height legends do not notch) and the same inset as the live site. */
 .pricing-currency {
   position: relative;
-  min-width: 150px;
-  margin: 0;
+  width: 140px;
+  min-width: 140px;
+  height: 54px;
+  margin: -8px 0 0;
   padding: 0 8px;
   border: 1px solid #ffffff;
   border-radius: 4px;
@@ -123,9 +124,9 @@ main:has(> .osp-page) { padding-block: 0; }
   appearance: none;
   -webkit-appearance: none;
   width: 100%;
-  margin: 0 -8px;
+  margin: -1px -8px 0;
   width: calc(100% + 16px);
-  padding: 8px 32px 8px 14px;
+  padding: 4.5px 32px 4.5px 14px;
   background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 7px center / 24px;
   border: 0;
   border-radius: 4px;
@@ -169,8 +170,9 @@ main:has(> .osp-page) { padding-block: 0; }
   background: transparent;
   border-color: #ffffff;
   padding: 6px;
-  height: auto;
-  min-height: 42px;
+  width: 140px;
+  height: 46px;
+  min-height: 46px;
   min-width: 50px;
 }
 .period-toggle--hero button { font-size: 1rem; line-height: 1.5; color: rgba(0, 0, 0, 0.87); }
