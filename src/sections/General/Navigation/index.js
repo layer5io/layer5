@@ -6,7 +6,6 @@ import { IoMdClose } from "@react-icons/all-files/io/IoMdClose";
 import Button from "../../../reusecore/Button";
 import { Container } from "../../../reusecore/Layout";
 import { useStyledDarkMode } from "../../../theme/app/useStyledDarkMode";
-import axios from "axios";
 // import smp_dark_text from "../../../assets/images/service-mesh-performance/stacked/smp-dark-text.svg";
 // import smp_light_text from "../../../assets/images/service-mesh-performance/stacked/smp-light-text.svg";
 import kanvas_color from "../../../assets/images/kanvas/icon-only/kanvas-icon-color.svg";
@@ -220,36 +219,40 @@ const Navigation = () => {
   }
   useEffect(() => {
     const CLOUD_USER_API = "https://cloud.layer5.io/api/identity/users/profile";
+    const token = getCookieValue("provider_token");
+    if (!token) {
+      // no token: don't proceed
+      return;
+    }
+
+    const controller = new AbortController();
     const fetchData = async () => {
       try {
-        const token = getCookieValue("provider_token");
-        if (!token) {
-          // no token: don't proceed
-          return;
-        }
-        const response = await axios.get(CLOUD_USER_API, {
+        const response = await fetch(CLOUD_USER_API, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
+          signal: controller.signal,
         });
 
+        if (response.status === 401) {
+          // unauthorized token
+          return;
+        }
         if (response.status !== 200) {
           throw new Error("Network response was not ok");
         }
 
-        const data = response.data;
+        const data = await response.json();
         setUserData(data);
-      } catch (error) {
-        if (error?.response?.status === 401) {
-          // unauthorized token
-        } else {
-          // only for debugging purposes, no need to log
-          //  console.error("There was a problem with your fetch operation:", error);
-        }
+      } catch {
+        // AbortError on unmount and other failures are both silent here:
+        // the nav simply stays in its signed-out state.
       }
     };
 
     fetchData();
+    return () => controller.abort();
   }, []);
   useEffect(() => {
     const outsideClickHandler = (e) => {
