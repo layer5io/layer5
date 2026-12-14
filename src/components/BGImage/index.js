@@ -7,7 +7,16 @@ const BGImg = ({ image, src, title, className, children }) => {
     <BGWrapper>
       <Content className={className}>{children}</Content>
       {src ? (
-        <FakeBGImgStatic loading="eager" src={src} title={title} alt="" />
+        <picture>
+          <source media="(max-width: 767px)" srcSet={src} />
+          <FakeBGImgStatic
+            loading="lazy"
+            decoding="async"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            title={title}
+            alt=""
+          />
+        </picture>
       ) : (
         <FakeBGImg loading="eager" placeholder="none" image={image} title={title} alt=""/>
       )}

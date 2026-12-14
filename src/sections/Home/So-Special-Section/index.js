@@ -1,6 +1,8 @@
 
 import React, { useLayoutEffect, useState, useRef } from "react";
 import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "../../../assets/css/slick-theme-lite.css";
 import SoSpecialWrapper from "./so-special-style";
 
 import Button from "../../../reusecore/Button";

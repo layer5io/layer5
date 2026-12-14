@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useStaticQuery, graphql } from "gatsby";
 import { HoneycombGrid, IntegrationSlider } from "./Integration.style";
+import "slick-carousel/slick/slick.css";
+import "../../../assets/css/slick-theme-lite.css";
 import useDataList from "../../../utils/usedataList";
 import { integrationTitleField, integrationDocumentId } from "./integration-search-fields";
 import SearchBox from "../../../reusecore/Search";

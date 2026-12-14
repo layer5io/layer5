@@ -4,6 +4,8 @@ import { graphql, useStaticQuery } from "gatsby";
 import PageHeader from "../../../reusecore/PageHeader";
 import { Link } from "gatsby";
 import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "../../../assets/css/slick-theme-lite.css";
 import { BooksPageWrapper } from "./BooksGrid.style";
 
 const BooksPage = ({ hide_path }) => {

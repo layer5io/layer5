@@ -1,6 +1,4 @@
 import "./fonts.css";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 
 export const disableCorePrefetching = () =>
   process.env.NODE_ENV === "development";
