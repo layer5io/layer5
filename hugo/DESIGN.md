@@ -89,25 +89,26 @@ Do not introduce additional brand colors. Semantic status colors are permitted f
 
 Components must use semantic tokens rather than hardcoded color values. The values below define the default light and dark themes.
 
-| Token                  | Light     | Dark      | Use                                          |
-| ---------------------- | --------- | --------- | -------------------------------------------- |
-| `--color-bg`           | `#FFFFFF` | `#121212` | Main page background                         |
-| `--color-bg-muted`     | `#EEEEEE` | `#212121` | Alternate section background                 |
-| `--color-surface`      | `#FFFFFF` | `#212121` | Cards and raised surfaces                    |
-| `--color-nav-bg`       | `#FFFFFF` | `#000000` | Navigation background                        |
-| `--color-text`         | `#000000` | `#FFFFFF` | Body text                                    |
-| `--color-heading`      | `#1E2117` | `#FFFFFF` | Headings                                     |
-| `--color-primary`      | `#3C494F` | `#FFFFFF` | Strong neutral UI and hover text             |
-| `--color-link`         | `#007A6B` | `#00D3A9` | Text links                                   |
-| `--color-brand`        | `#00D3A9` | `#00D3A9` | Brand accents                                |
-| `--color-brand-strong` | `#007A6B` | `#00B39F` | Accessible green actions and focus treatment |
-| `--color-active`       | `#3C494F` | `#3C494F` | Button hover and active background           |
-| `--color-highlight`    | `#EBC017` | `#EBC017` | Saffron CTA and highlights                   |
-| `--color-error`        | `#D32F2F` | `#FF6B6B` | Error states                                 |
-| `--color-success`      | `#237A57` | `#4CCB91` | Success states                               |
-| `--color-warning`      | `#7A5700` | `#EBC017` | Warning states                               |
-| `--color-scrollbar`    | `#3C494F` | `#00D3A9` | Scrollbar thumb                              |
-| `--color-border`       | `#D6D6D6` | `#424242` | Borders and dividers                         |
+| Token                     | Light     | Dark      | Use                                          |
+| ------------------------- | --------- | --------- | -------------------------------------------- |
+| `--color-bg`              | `#FFFFFF` | `#121212` | Main page background                         |
+| `--color-bg-muted`        | `#EEEEEE` | `#212121` | Alternate section background                 |
+| `--color-surface`         | `#FFFFFF` | `#212121` | Cards and raised surfaces                    |
+| `--color-nav-bg`          | `#FFFFFF` | `#000000` | Navigation background                        |
+| `--color-text`            | `#000000` | `#FFFFFF` | Body text                                    |
+| `--color-heading`         | `#1E2117` | `#FFFFFF` | Headings                                     |
+| `--color-primary`         | `#3C494F` | `#FFFFFF` | Strong neutral UI and hover text             |
+| `--color-link`            | `#007A6B` | `#00D3A9` | Text links                                   |
+| `--color-brand`           | `#00D3A9` | `#00D3A9` | Brand accents                                |
+| `--color-brand-strong`    | `#007A6B` | `#00B39F` | Accessible green actions and focus treatment |
+| `--color-active`          | `#3C494F` | `#3C494F` | Button hover and active background           |
+| `--color-highlight`       | `#EBC017` | `#EBC017` | Saffron CTA and highlights                   |
+| `--color-highlight-hover` | `#EAD07D` | `#EAD07D` | Saffron CTA hover background                 |
+| `--color-error`           | `#D32F2F` | `#FF6B6B` | Error states                                 |
+| `--color-success`         | `#237A57` | `#4CCB91` | Success states                               |
+| `--color-warning`         | `#7A5700` | `#EBC017` | Warning states                               |
+| `--color-scrollbar`       | `#3C494F` | `#00D3A9` | Scrollbar thumb                              |
+| `--color-border`          | `#D6D6D6` | `#424242` | Borders and dividers                         |
 
 The darker light-theme green `#007A6B` is used for text and controls where the brighter brand green does not meet contrast requirements. `#00D3A9` and `#00B39F` remain available for decorative brand use and dark-theme accents.
 
