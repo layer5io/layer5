@@ -104,6 +104,7 @@ main:has(> .osp-page) { padding-block: 0; }
   width: 140px;
   min-width: 140px;
   height: 54px;
+  /* 54px plus the -8px offset lines the fieldset up with the 46px hero toggle, legend notch included. */
   margin: -8px 0 0;
   padding: 0 8px;
   border: 1px solid #ffffff;
