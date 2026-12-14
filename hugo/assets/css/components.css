@@ -121,7 +121,7 @@
 .case-study-banner { display: block; width: 100%; align-self: stretch; text-decoration: none; }
 .case-study-banner__large { display: flex; max-width: 100%; overflow: hidden; margin: 5% 0; }
 .case-study-banner__side {
-  display: flex; flex: 0 0 20%; text-align: center; justify-content: center; align-items: center; padding: 3%; overflow: hidden;
+  display: flex; flex: 0 0 20%; text-align: center; justify-content: center; align-items: center; padding: 3%;
   border: 2px solid transparent; border-image: var(--csb-border); border-image-slice: 1; transition: border .4s ease-in-out;
   transform: skewX(-25deg);
 }
