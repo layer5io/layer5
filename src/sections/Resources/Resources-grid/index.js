@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import Card from "../../../components/Card";
 import { Row, Col } from "../../../reusecore/Layout";
 import Pagination from "./paginate";
@@ -8,24 +8,14 @@ import EmptyResources from "../Resources-error/emptyStateTemplate";
 
 import { ResourcePageWrapper } from "./resourceGrid.style";
 
-const sortOptions = [
-  { value: "recent", label: "Recent" },
-  { value: "az", label: "A-Z" },
-  { value: "za", label: "Z-A" },
-];
 const ResourceGrid = (props) => {
-  const [sortBy, setSortBy] = useState("recent");
-  const handleSortByChange = (value) => {
-    setSortBy(value);
-    props.setCurrentPage(1);
-  };
   const sortedData = [...props.data].sort((a, b) => {
     const titleA = a.frontmatter?.title ?? "";
     const titleB = b.frontmatter?.title ?? "";
     const dateA = new Date(a.frontmatter?.date).getTime() || 0;
     const dateB = new Date(b.frontmatter?.date).getTime() || 0;
-    if (sortBy === "az") return titleA.localeCompare(titleB);
-    if (sortBy === "za") return titleB.localeCompare(titleA);
+    if (props.sortBy === "az") return titleA.localeCompare(titleB);
+    if (props.sortBy === "za") return titleB.localeCompare(titleA);
     return dateB - dateA;
   });
 
@@ -53,9 +43,9 @@ const ResourceGrid = (props) => {
           <div className="sort-by">
             <SortBox
               id="resource-sort"
-              value={sortBy}
-              onChange={handleSortByChange}
-              options={sortOptions}
+              value={props.sortBy}
+              onChange={props.handleSortByChange}
+              options={props.sortOptions}
             />
           </div>
           <div className="searchBox">

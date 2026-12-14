@@ -10,7 +10,19 @@ import ServiceMeshFocused from "../../sections/Home/Service-mesh-focussed";
 import { Row, Col, Container } from "../../reusecore/Layout";
 import PageHeader from "../../reusecore/PageHeader";
 import RssFeedIcon from "../../assets/images/socialIcons/rss-sign.svg";
+
+const sortOptions = [
+  { value: "recent", label: "Recent" },
+  { value: "az", label: "A-Z" },
+  { value: "za", label: "Z-A" },
+];
 const MembersPage = ({ location }) => {
+  const [sortBy, setSortBy] = useState("recent");
+  const handleSortByChange = (value) => {
+    setSortBy(value);
+    setCurrentPage(1);
+  };
+
   const [filter, setFilter] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [postsPerPage] = useState(12);
@@ -61,10 +73,10 @@ const MembersPage = ({ location }) => {
         }}
         >
           <Col $xs={12} $lg={3}>
-            <ResourcesNavigation handleChange={handleChange} clear={clear} resources={filter} />
+            <ResourcesNavigation handleChange={handleChange} clear={clear} sortOptions={sortOptions} sortBy={sortBy} handleSortByChange={handleSortByChange} resources={filter} />
           </Col>
           <Col $xs={12} $lg={9}>
-            <ResourcesList location={location} resource={filter} currentPage={currentPage} postsPerPage={postsPerPage} setCurrentPage={setCurrentPage} />
+            <ResourcesList location={location} resource={filter} currentPage={currentPage} postsPerPage={postsPerPage} setCurrentPage={setCurrentPage} sortOptions={sortOptions} sortBy={sortBy} handleSortByChange={handleSortByChange} />
           </Col>
         </Row>
         <ServiceMeshFocused bookName={"service-mesh-patterns"} />
