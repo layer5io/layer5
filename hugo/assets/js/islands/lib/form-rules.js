@@ -52,6 +52,8 @@ const EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const ANON = /.*(?=.*@(?:duck\.com|protonmail\.com|anonaddy\.me|tuta\.io)).*/;
 const IMAGE_EXT = ['jpg', 'jpeg', 'png', 'webp', 'svg', 'gif'];
 
+const VALID_GOOGLE_DRIVE_PATH = /^\/file\/d\/[^/]+\/(?:view(?:\?|$)|uc\?)/;
+
 /* Custom rules (data-validate on a control), with Gatsby's messages. Each returns an error message or "". They run
    after the HTML5 checks (required, pattern, type, maxlength) pass for that control. */
 export const RULES = {
@@ -64,14 +66,21 @@ export const RULES = {
   'email-newcomer': (v) => (!v ? 'Required' : !EMAIL.test(v) ? 'Please enter a valid email address' : ''),
   /* Web-based-from validatePictureUrl */
   picture: (v) => {
-    if (!v) return '';
-    if (v.startsWith('data:')) return 'Data URIs are not allowed. Please provide a URL, starting with http:// or https:// to an image file.';
-    try { new URL(v); } catch (_) { return 'Please enter a URL to an image file.'; }
-    if (v.includes('drive.google.com')) {
-      return /drive\.google\.com\/file\/d\/.+\/(view|uc\?)/.test(v) ? ''
+    const trimmed = typeof v === 'string' ? v.trim() : '';
+    if (!trimmed) return '';
+    if (/^data:/i.test(trimmed)) return 'Data URIs are not allowed. Please provide a URL, starting with http:// or https:// to an image file.';
+    let parsed;
+    try { parsed = new URL(trimmed); } catch (_) { return 'Please enter a URL to an image file.'; }
+    if (parsed.protocol === 'data:') return 'Data URIs are not allowed. Please provide a URL, starting with http:// or https:// to an image file.';
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return 'Please enter a URL starting with http:// or https:// to an image file.';
+    if (parsed.hostname.toLowerCase() === 'drive.google.com') {
+      return VALID_GOOGLE_DRIVE_PATH.test(`${parsed.pathname}${parsed.search}`) ? ''
         : "Please provide a direct Google Drive file link. Right-click the file in Google Drive and select 'Get link' to get a shareable link that includes '/file/d/' in the URL.";
     }
-    return IMAGE_EXT.includes(v.split('.').pop().toLowerCase()) ? '' : 'URL must point to an image file (jpg, jpeg, png, svg, webp or gif).';
+    const lastSegment = parsed.pathname.split('/').pop() || '';
+    const dotIndex = lastSegment.lastIndexOf('.');
+    const ext = dotIndex > 0 ? lastSegment.slice(dotIndex + 1).toLowerCase() : '';
+    return IMAGE_EXT.includes(ext) ? '' : 'URL must point to an image file (jpg, jpeg, png, svg, webp or gif).';
   },
   /* content-form.js validateSlack / validateContent */
   slack: (v) => (v ? '' : 'Please fill in this field'),
