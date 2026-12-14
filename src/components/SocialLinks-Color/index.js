@@ -22,6 +22,7 @@ const SocialLinksColor = () => {
               href="https://discuss.meshery.io"
               target="_blank"
               rel="noreferrer"
+              aria-label="Layer5 Discussion Forum"
             >
               <img height="30px" src={forum_icon} alt="forum" loading="lazy" />
             </a>
@@ -32,12 +33,18 @@ const SocialLinksColor = () => {
               href="mailto:community@layer5.io"
               target="_blank"
               rel="noreferrer"
+              aria-label="Email Layer5 Community"
             >
               <img height="30px" src={mail_icon} alt="mail" loading="lazy" />
             </a>
           </HoverTooltip>
           <HoverTooltip title="Join Layer5 on Slack">
-            <a href="https://slack.layer5.io/" target="_blank" rel="noreferrer">
+            <a
+              href="https://slack.layer5.io/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Join Layer5 on Slack"
+            >
               <img
                 className="slack"
                 height="30px"
@@ -64,6 +71,7 @@ const SocialLinksColor = () => {
               href="https://bsky.app/profile/layer5.bsky.social"
               target="_blank"
               rel="noreferrer"
+              aria-label="Follow Layer5 on Bluesky"
             >
               <img
                 className="bluesky"
@@ -80,6 +88,7 @@ const SocialLinksColor = () => {
               target="_blank"
               rel="noreferrer"
               className="github"
+              aria-label="Layer5 on GitHub"
             >
               <img
                 height="30px"
@@ -94,6 +103,7 @@ const SocialLinksColor = () => {
               href="https://www.linkedin.com/company/layer5"
               target="_blank"
               rel="noreferrer"
+              aria-label="Layer5 on LinkedIn"
             >
               <img
                 className="linkedin"
@@ -110,6 +120,7 @@ const SocialLinksColor = () => {
               href="https://youtube.com/Layer5io?sub_confirmation=1"
               target="_blank"
               rel="noreferrer"
+              aria-label="Layer5 on YouTube"
             >
               <img
                 className="youtube"
@@ -126,6 +137,7 @@ const SocialLinksColor = () => {
               href="https://hub.docker.com/u/layer5/"
               target="_blank"
               rel="noreferrer"
+              aria-label="Layer5 on Docker Hub"
             >
               <img
                 className="docker"
