@@ -1,9 +1,9 @@
 import React from "react";
 import loadable from "@loadable/component";
 const IntegrationsGrid = loadable(() => import("./IntegrationsGrid"));
-import FAQ from "../../General/Faq";
+const FAQ = loadable(() => import("../../General/Faq"));
 import { IntegrationsWrapper } from "./Integration.style";
-import Card from "./Card";
+const Card = loadable(() => import("./Card"));
 import { Location } from "@reach/router";
 import { withPrefix } from "gatsby";
 import Button from "../../../reusecore/Button";
