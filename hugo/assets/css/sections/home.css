@@ -51,7 +51,7 @@
 .home-banner__buttons .g-vintage { margin: auto; display: flex; flex-direction: row; text-align: center; }
 .home-banner .home-banner__btn { margin: 0 .5rem; }
 .home-banner .home-banner__btn--two { background: var(--g-secondary); color: #fff; }
-.home-banner .home-banner__btn--two:hover { background: var(--g-keppel); }
+.home-banner .home-banner__btn--two:hover, .home-banner .home-banner__btn--two:focus-visible { background: var(--g-keppel); }
 .home-banner__video {
   position: relative; width: 90%; margin: auto; height: 0; padding-bottom: 50.625%; overflow: hidden;
   border-radius: 8px; background: var(--home-video-bg); box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
@@ -332,7 +332,7 @@
 .honeycomb__empty-title { margin-bottom: .25rem; font-size: 1.5rem; font-weight: 600; }
 .honeycomb__empty[hidden] { display: none; }
 .home-integrations__see-all { margin-top: 20px; }
-.home-integrations__see-all .g-btn:hover { color: #000; }
+.home-integrations__see-all .g-btn:hover, .home-integrations__see-all .g-btn:focus-visible { color: #000; }
 
 /* ==========================================================================
    Corner popup (src/components/Corner-popup)
