@@ -30,6 +30,22 @@ test("Gatsby GraphQL midnight UTC ISO date strings also stay active through end 
     true,
   );
   assert.equal(
+    isEventPassed("2026-06-18T00:00:00.000000Z", "2026-06-18T23:59:59.999Z"),
+    false,
+  );
+  assert.equal(
+    isEventPassed("2026-06-18T00:00:00.000000Z", "2026-06-19T00:00:00.000Z"),
+    true,
+  );
+  assert.equal(
+    isEventPassed(new Date("2026-06-18"), "2026-06-18T23:59:59.999Z"),
+    false,
+  );
+  assert.equal(
+    isEventPassed(new Date("2026-06-18"), "2026-06-19T00:00:00.000Z"),
+    true,
+  );
+  assert.equal(
     isEventPassed(" 2022-09-22 ", "2022-09-22T23:59:59.999Z"),
     false,
   );
@@ -55,6 +71,22 @@ test("explicit non-midnight timestamps stay exact on both sides of the boundary"
   );
   assert.equal(
     isEventPassed("2026-06-18T00:00:00-05:00", "2026-06-18T05:00:00.000Z"),
+    true,
+  );
+  assert.equal(
+    isEventPassed("2026-06-18T00:00:00.001Z", "2026-06-18T00:00:00.000Z"),
+    false,
+  );
+  assert.equal(
+    isEventPassed("2026-06-18T00:00:00.001Z", "2026-06-18T00:00:00.001Z"),
+    true,
+  );
+  assert.equal(
+    isEventPassed(new Date("2026-06-18T15:30:00Z"), "2026-06-18T15:29:59.999Z"),
+    false,
+  );
+  assert.equal(
+    isEventPassed(new Date("2026-06-18T15:30:00Z"), "2026-06-18T15:30:00.000Z"),
     true,
   );
 });

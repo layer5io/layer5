@@ -2,12 +2,15 @@
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DATE_ONLY_UTC_PATTERN =
-  /^(\d{4})-(\d{2})-(\d{2})(?:T00:00:00(?:\.000)?(?:Z|[+-]00:00))?$/;
+  /^(\d{4})-(\d{2})-(\d{2})(?:T00:00:00(?:\.0+)?(?:Z|[+-]00:00))?$/;
 
 const getEventCutoff = (dateValue) => {
   if (dateValue instanceof Date) {
     const ms = dateValue.getTime();
-    return Number.isNaN(ms) ? null : new Date(ms);
+    if (Number.isNaN(ms)) {
+      return null;
+    }
+    return new Date(ms % DAY_MS === 0 ? ms + DAY_MS : ms);
   }
 
   if (typeof dateValue !== "string") {
