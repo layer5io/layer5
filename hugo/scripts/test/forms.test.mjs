@@ -201,6 +201,7 @@ test('validation rules use the Gatsby messages', () => {
   assert.equal(RULES.picture('https://example.com/me.PNG'), '');
   assert.equal(RULES.picture('https://avatars.githubusercontent.com/u/12345.png?size=200'), '');
   assert.equal(RULES.picture('https://cdn.example.com/assets/photo.webp#avatar'), '');
+  assert.equal(RULES.picture('https://example.com/avatar.%70ng'), '');
   assert.equal(RULES.picture('https://example.com/profile?file=avatar.png'), 'URL must point to an image file (jpg, jpeg, png, svg, webp or gif).');
   assert.equal(RULES.picture('https://example.com/photo.png/profile'), 'URL must point to an image file (jpg, jpeg, png, svg, webp or gif).');
   assert.equal(RULES.picture('https://example.com/me.pdf'), 'URL must point to an image file (jpg, jpeg, png, svg, webp or gif).');
@@ -209,10 +210,13 @@ test('validation rules use the Gatsby messages', () => {
   assert.equal(RULES.picture('javascript:alert(1).png'), 'Please enter a URL starting with http:// or https:// to an image file.');
   assert.equal(RULES.picture('ftp://files.example.com/photo.png'), 'Please enter a URL starting with http:// or https:// to an image file.');
   assert.equal(RULES.picture('not a url'), 'Please enter a URL to an image file.');
+  assert.equal(RULES.picture('https://example.com/avatar.%E0%A4%A.png'), 'Please enter a URL to an image file.');
   assert.match(RULES.picture('https://drive.google.com/open?id=1'), /direct Google Drive file link/);
+  assert.match(RULES.picture('https://DRIVE.GOOGLE.COM/file/d/abc123?next=/view'), /direct Google Drive file link/);
   assert.equal(RULES.picture('https://drive.google.com/file/d/abc/view'), '');
   assert.equal(RULES.picture('https://drive.google.com/file/d/abc/view?usp=sharing'), '');
   assert.equal(RULES.picture('https://drive.google.com/file/d/abc/uc?export=download'), '');
+  assert.equal(RULES.picture('https://drive.google.com/file/d/abc/uc'), '');
   assert.equal(RULES.picture('https://evil.example/drive.google.com/file/d/abc/view'), 'URL must point to an image file (jpg, jpeg, png, svg, webp or gif).');
 });
 
