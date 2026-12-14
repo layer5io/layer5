@@ -175,8 +175,8 @@ const BannerDefault = () => {
                   sizes="(max-width: 767px) 100vw, (max-width: 1200px) 60vw, (max-width: 1600px) 55vw, 49vw"
                   loading="lazy"
                   alt="kanvas designer"
-                  width="100%"
-                  height="100%"
+                  width="1690"
+                  height="994"
                 />
                 <img
                   src={playIcon}

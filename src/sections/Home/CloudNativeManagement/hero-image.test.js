@@ -47,3 +47,13 @@ test("hero <img> offers all three widths through srcSet and sizes", () => {
   assert.match(component, /src=\{imgHero\}/);
   assert.match(component, /className="imgHero"/);
 });
+
+test("hero <img> declares the original WebP's intrinsic width and height", () => {
+  const img = component.match(/<img\s+className="imgHero"[\s\S]*?\/>/);
+  assert.ok(img, "hero <img className=\"imgHero\"> must exist");
+  const w = img[0].match(/\bwidth="(\d+)"/);
+  const h = img[0].match(/\bheight="(\d+)"/);
+  assert.ok(w && h, "width and height must be plain integers, not percentages");
+  const o = webpSize(original);
+  assert.deepEqual({ w: Number(w[1]), h: Number(h[1]) }, o);
+});
