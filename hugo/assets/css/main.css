@@ -64,6 +64,7 @@
   --color-brand-strong: #007a6b;
   --color-active: #3c494f;
   --color-highlight: #ebc017;
+  --color-highlight-hover: #ead07d;
   --color-error: #d32f2f;
   --color-success: #237a57;
   --color-warning: #7a5700;
@@ -139,6 +140,7 @@ html[data-theme="dark"],
   --color-brand-strong: #00b39f;
   --color-active: #3c494f;
   --color-highlight: #ebc017;
+  --color-highlight-hover: #ead07d;
   --color-error: #ff6b6b;
   --color-success: #4ccb91;
   --color-warning: #ebc017;
@@ -410,8 +412,8 @@ html[data-theme="dark"] .mega { --mega-ink: #ffffff; --mega-bg: #121212; --mega-
   white-space: nowrap; text-decoration: none; transition: all .45s;
 }
 .btn-nav--primary { border: 0; background-color: #00b39f; color: #ffffff; }
-.btn-nav--primary:hover { background-color: #00d3a9; color: #ffffff; box-shadow: 0 2px 10px rgb(0 0 0 / .4); text-decoration: none; }
-html[data-theme="dark"] .btn-nav--primary:hover { box-shadow: 0 2px 10px rgb(255 255 255 / .4); }
+.btn-nav--primary:hover, .btn-nav--primary:focus-visible { background-color: #00d3a9; color: #ffffff; box-shadow: 0 2px 10px rgb(0 0 0 / .4); text-decoration: none; }
+html[data-theme="dark"] .btn-nav--primary:hover, html[data-theme="dark"] .btn-nav--primary:focus-visible { box-shadow: 0 2px 10px rgb(255 255 255 / .4); }
 .btn-nav--ghost { border-radius: 4px; background-color: var(--color-bg); color: #00b39f; }
 .btn-nav--ghost:hover { border-color: #00b39f; background-color: transparent; color: #00b39f; text-decoration: none; }
 .btn-nav--ghost:active { border-color: #00d3a9; color: #00d3a9; }
@@ -531,17 +533,14 @@ kbd { font: .75rem var(--mono); border: 1px solid var(--color-border); border-ra
   transition: background-color 450ms ease, color 450ms ease, border-color 450ms ease, box-shadow 450ms ease, transform 150ms ease;
   user-select: none;
 }
-/* Dark theme: the default green action sits on Keppel; white on it is 2.64:1 (DESIGN.md §10.1).
-   :where() keeps specificity at (0,1,0): variants below (later) and .btn:hover (0,2,0) still win. */
-:where(html[data-theme="dark"]) .btn {
-  color: var(--on-accent);
-}
-.btn:hover {
+.btn:hover, .btn:focus-visible {
   background-color: var(--color-brand);
-  color: var(--on-accent);
+  color: var(--color-on-brand);
   box-shadow: var(--shadow-button-hover);
   text-decoration: none;
 }
+/* :where() keeps this dark-theme default low-specificity so button variants and state rules below can override it. */
+:where(html[data-theme="dark"]) .btn { color: var(--color-on-brand); }
 .btn:active {
   transform: scale(0.98);
   box-shadow: var(--shadow-button-hover);
@@ -553,8 +552,8 @@ kbd { font: .75rem var(--mono); border: 1px solid var(--color-border); border-ra
   color: #000000;
   border-color: transparent;
 }
-.btn-primary:hover, .btn--primary:hover {
-  background-color: var(--color-highlight);
+.btn-primary:hover, .btn--primary:hover, .btn-primary:focus-visible, .btn--primary:focus-visible {
+  background-color: var(--color-highlight-hover);
   color: #000000;
   box-shadow: var(--shadow-button-hover);
   text-decoration: none;
@@ -566,7 +565,8 @@ kbd { font: .75rem var(--mono); border: 1px solid var(--color-border); border-ra
   color: #ffffff;
   border-color: transparent;
 }
-.btn-secondary:hover, .btn--secondary:hover, .btn-brand:hover, .btn--brand:hover {
+.btn-secondary:hover, .btn--secondary:hover, .btn-brand:hover, .btn--brand:hover,
+.btn-secondary:focus-visible, .btn--secondary:focus-visible, .btn-brand:focus-visible, .btn--brand:focus-visible {
   background-color: var(--color-brand);
   color: #ffffff;
   box-shadow: var(--shadow-button-hover);
@@ -578,9 +578,7 @@ kbd { font: .75rem var(--mono); border: 1px solid var(--color-border); border-ra
   background-color: var(--color-brand-strong);
   color: #ffffff;
 }
-:where(html[data-theme="dark"]) :is(.btn-default, .btn--default) {
-  color: var(--on-accent);
-}
+:where(html[data-theme="dark"]) :is(.btn-default, .btn--default) { color: var(--color-on-brand); }
 
 /* Ghost / Surface variant */
 .btn-ghost, .btn--ghost {
@@ -880,7 +878,7 @@ th { color: var(--muted); font-weight: 600; }
 /* #id: outranks the global text-input rule (0,5,1) below. */
 .newsletter #mce-EMAIL-2 { width: 20rem; height: 3.5rem; margin-right: .25rem; padding: 1rem; border: 1px solid #ffffff; border-radius: .25rem; background-color: #000000; color: rgb(255 255 255 / .75); font-family: var(--font-heading); font-size: 13.3333px; line-height: normal; }
 .newsletter .btn { min-width: 170px; height: 3.5rem; padding: 14px; border: 0; border-radius: 5px; background: #00b39f; color: #ffffff; font-size: 16px; font-weight: 400; }
-.newsletter .btn:hover { background: #00d3a9; color: #ffffff; box-shadow: #ffffff 0 2px 10px; }
+.newsletter .btn:hover, .newsletter .btn:focus-visible { background: #00d3a9; color: #ffffff; box-shadow: var(--shadow-button-hover); }
 .newsletter .form-status:empty { display: none; }
 .newsletter .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
@@ -982,7 +980,7 @@ th { color: var(--muted); font-weight: 600; }
   color: #ffffff;
   background: #00b39f;
 }
-.cookie-consent__banner .btn-secondary:hover { background: #00d3a9; }
+.cookie-consent__banner .btn-secondary:hover, .cookie-consent__banner .btn-secondary:focus-visible { background: #00d3a9; }
 @media (max-width: 37.5rem) {
   .cookie-consent__banner { flex-direction: column; align-items: stretch; }
 }

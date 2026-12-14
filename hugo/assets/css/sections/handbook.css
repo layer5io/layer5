@@ -162,6 +162,8 @@ main:has(> .hb-page) { padding-block: 0; }
 .hb-content .project-title-icon { display: inline; width: 4%; transform: translate(0, 28%); }
 .hb-content .channels-list { padding-left: 40px; }
 .hb-content .channels-img { display: inline; height: 30px; width: auto; }
+.hb-content .channels-img--docker { fill: #101010; height: 22px; width: auto; aspect-ratio: 1251.74 / 754.67; flex: none; }
+html[data-theme="dark"] .hb-content .channels-img--docker { fill: #FFFDFA; }
 .hb-content .channels-para { display: flex; align-items: center; }
 .hb-content .codes { width: 75%; margin: 1rem 0; }
 @media (max-width: 768px) { .hb-content .codes { width: 100%; } }

@@ -26,18 +26,23 @@
 @media (max-width: 767px) { .mshr .mshr-hmw__content { flex-direction: column; } }
 .mshr .mshr-hmw__diagram {
   margin-bottom: 150px;
-  width: 591px;
+  width: min(591px, 48%);
   max-width: 100%;
   flex: none;
   position: sticky;
   top: calc(50vh - 249px); /* stretched to the row height as in Gatsby, so the diagram stays beside the first features */
 }
 .mshr .mshr-hmw__diagram-img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) {
+  .mshr .mshr-hmw__content { flex-direction: column; }
+  .mshr .mshr-hmw__diagram { position: static; width: 100%; max-width: 480px; margin: 0 auto 2rem; }
+  .mshr .mshr-hmw__content .mshr-hmw__features { max-width: 100%; margin-left: 0; padding-left: 0; }
+}
 @media (max-width: 767px) { .mshr .mshr-hmw__diagram { display: none; } }
 .mshr .mshr-hmw__features { max-width: 470px; margin: 1em 0 1em 50px; padding: 0 0 50px 40px; list-style: none; }
 .mshr .mshr-hmw__features > li:first-child { padding-top: 60px; }
-@media (max-width: 1120px) { .mshr .mshr-hmw__features { margin-left: 64px; } }
-@media (max-width: 1024px) { .mshr .mshr-hmw__features { margin-left: 40px; } }
+@media (max-width: 1120px) { .mshr .mshr-hmw__features { margin-left: 24px; padding-left: 16px; } }
+@media (max-width: 1024px) { .mshr .mshr-hmw__features { margin-left: 16px; padding-left: 8px; } }
 @media (max-width: 767px) { .mshr .mshr-hmw__features { margin-left: 0; } }
 @media (max-width: 500px) { .mshr .mshr-hmw__features { padding-left: 0; } }
 .mshr .mshr-hmw__feature { display: flex; }
@@ -96,8 +101,13 @@
 .mshr .mshr-data-card__num { font-family: "Qanelas Soft", sans-serif; font-size: 1.75rem; line-height: normal; font-weight: 700; color: var(--mshr-secondary); margin: 0; }
 .mshr .mshr-data-card__col-2 p:not(.mshr-data-card__num) { font-size: 16px; }
 @media (max-width: 62rem) {
+  .mshr .mshr-data-card { padding: 1.5rem; }
   .mshr .mshr-data-card__col-1 h3 { font-size: 1.1rem; }
   .mshr .mshr-data-card__num { font-size: 1.5rem; }
+}
+@media (max-width: 1024px) {
+  .mshr .mshr-data-card .cnm-row { flex-direction: column; gap: 1rem; }
+  .mshr .mshr-data-card__col-1, .mshr .mshr-data-card__col-2 { flex: 0 0 100%; max-width: 100%; }
 }
 
 .mshr .mshr-specs__find { position: relative; }
