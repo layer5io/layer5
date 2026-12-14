@@ -27,9 +27,9 @@ html[data-home-banner="4"] .home-rb--4 { display: block; }
 .home-rb .home-rb__title h1 span { font-weight: 700; color: var(--g-secondary, #00b39f); }
 .home-rb .g-btn { margin: 0 .5rem; line-height: normal; }
 .home-rb .home-rb__btn--one { background: var(--g-highlight, #ebc017); }
-.home-rb .home-rb__btn--one:hover { background: #ead07d; }
+.home-rb .home-rb__btn--one:hover, .home-rb .home-rb__btn--one:focus-visible { background: #ead07d; }
 .home-rb .home-rb__btn--two { background: var(--g-secondary, #00b39f); color: #fff; }
-.home-rb .home-rb__btn--two:hover { background: #00d3a9; }
+.home-rb .home-rb__btn--two:hover, .home-rb .home-rb__btn--two:focus-visible { background: #00d3a9; }
 
 /* Banner-1 (live banner2): centered title, Layer5 cards on the right */
 .home-rb--2 .home-rb__bg-svg { position: absolute; top: -10%; right: 0; width: 25%; height: auto; min-height: 150%; overflow: visible; }

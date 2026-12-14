@@ -22,8 +22,7 @@
 .mshr .mshr-desc-p{ font-size: 1.25rem; margin: 1.875rem 0 2.5rem 0; }
 .mshr .mshr-banner-btn{
   margin: 0 0.75rem 0 1rem;
-  color: var(--mshr-black-white);
-  transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: 450ms all;
 }
 .mshr .mshr-banner-btn .cnm-btn__icon{ margin-right: 0.625rem; }
 .mshr .mshr-align-btn{ bottom: -12px; background-color: var(--mshr-highlight); }
@@ -37,7 +36,7 @@
   gap: 0.75rem;
   margin-top: 1.75rem;
   padding: 0.9rem 2.75rem 0.9rem 1.5rem;
-  color: var(--mshr-black-white);
+  color: var(--color-on-brand);
   font-weight: 600;
   text-decoration: none;
   transition: transform 0.20s ease, filter 0.10s ease;
@@ -48,8 +47,11 @@
   inset: 0;
   z-index: -1;
   background: var(--cnm-secondary);
+  transition: background-color 450ms ease;
   clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%);
 }
+.mshr .mshr-star-cta:hover::before,
+.mshr .mshr-star-cta:focus-visible::before { background: var(--cnm-keppel); }
 .mshr .mshr-star-cta__icon{ flex: none; transition: transform 0.4s ease; }
 .mshr .mshr-star-cta__count{
   padding-left: 0.75rem;
@@ -60,7 +62,7 @@
 .mshr .mshr-star-cta:focus-visible{
   transform: translateY(-1px);
   filter: brightness(1) drop-shadow(0 2px 4px color-mix(in srgb, var(--mshr-white-black) 50%, transparent));
-  color: var(--mshr-black-white);
+  color: var(--color-on-brand);
 }
 .mshr .mshr-star-cta:hover .mshr-star-cta__icon{ transform: rotate(72deg) scale(1.2); }
 .mshr .mshr-star-cta:focus-visible{ outline: 2px solid var(--mshr-white-black); outline-offset: 4px; }
