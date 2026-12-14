@@ -9,20 +9,15 @@ import youtube_icon from "../../assets/images/socialIcons/youtube.svg";
 import docker_icon from "../../assets/images/socialIcons/docker.svg";
 import linkedin_icon from "../../assets/images/socialIcons/linkedin-light.svg";
 import bluesky_icon from "../../assets/images/socialIcons/bluesky.svg";
-import { CustomTooltip } from "@sistent/sistent";
+import HoverTooltip from "../HoverTooltip";
 import SocialLinksWrapper from "./sociallinkscolor.style";
-
-const tooltipProps = {
-  placement: "top",
-  variant: "small",
-};
 
 const SocialLinksColor = () => {
   return (
     <SocialLinksWrapper>
       <Col $xs={12}>
         <Row className="social_icons">
-          <CustomTooltip title="Layer5 Discussion Forum" {...tooltipProps}>
+          <HoverTooltip title="Layer5 Discussion Forum">
             <a
               href="https://discuss.meshery.io"
               target="_blank"
@@ -30,8 +25,8 @@ const SocialLinksColor = () => {
             >
               <img height="30px" src={forum_icon} alt="forum" loading="lazy" />
             </a>
-          </CustomTooltip>
-          <CustomTooltip title="Email Layer5 Community" {...tooltipProps}>
+          </HoverTooltip>
+          <HoverTooltip title="Email Layer5 Community">
             <a
               className="mail_icon"
               href="mailto:community@layer5.io"
@@ -40,8 +35,8 @@ const SocialLinksColor = () => {
             >
               <img height="30px" src={mail_icon} alt="mail" loading="lazy" />
             </a>
-          </CustomTooltip>
-          <CustomTooltip title="Join Layer5 on Slack" {...tooltipProps}>
+          </HoverTooltip>
+          <HoverTooltip title="Join Layer5 on Slack">
             <a href="https://slack.layer5.io/" target="_blank" rel="noreferrer">
               <img
                 className="slack"
@@ -51,8 +46,8 @@ const SocialLinksColor = () => {
                 loading="lazy"
               />
             </a>
-          </CustomTooltip>
-          <CustomTooltip title="Follow Layer5 on X (Twitter)" {...tooltipProps}>
+          </HoverTooltip>
+          <HoverTooltip title="Follow Layer5 on X (Twitter)">
             <a
               href="https://x.com/layer5"
               target="_blank"
@@ -62,8 +57,8 @@ const SocialLinksColor = () => {
             >
               <TwitterIcon />
             </a>
-          </CustomTooltip>
-          <CustomTooltip title="Follow Layer5 on Bluesky" {...tooltipProps}>
+          </HoverTooltip>
+          <HoverTooltip title="Follow Layer5 on Bluesky">
             <a
               className="bluesky_icon"
               href="https://bsky.app/profile/layer5.bsky.social"
@@ -78,8 +73,8 @@ const SocialLinksColor = () => {
                 loading="lazy"
               />
             </a>
-          </CustomTooltip>
-          <CustomTooltip title="Layer5 on GitHub" {...tooltipProps}>
+          </HoverTooltip>
+          <HoverTooltip title="Layer5 on GitHub">
             <a
               href="https://github.com/layer5io"
               target="_blank"
@@ -93,8 +88,8 @@ const SocialLinksColor = () => {
                 loading="lazy"
               />
             </a>
-          </CustomTooltip>
-          <CustomTooltip title="Layer5 on LinkedIn" {...tooltipProps}>
+          </HoverTooltip>
+          <HoverTooltip title="Layer5 on LinkedIn">
             <a
               href="https://www.linkedin.com/company/layer5"
               target="_blank"
@@ -108,8 +103,8 @@ const SocialLinksColor = () => {
                 loading="lazy"
               />
             </a>
-          </CustomTooltip>
-          <CustomTooltip title="Layer5 on YouTube" {...tooltipProps}>
+          </HoverTooltip>
+          <HoverTooltip title="Layer5 on YouTube">
             <a
               className="youtube_icon"
               href="https://youtube.com/Layer5io?sub_confirmation=1"
@@ -124,8 +119,8 @@ const SocialLinksColor = () => {
                 loading="lazy"
               />
             </a>
-          </CustomTooltip>
-          <CustomTooltip title="Layer5 on Docker Hub" {...tooltipProps}>
+          </HoverTooltip>
+          <HoverTooltip title="Layer5 on Docker Hub">
             <a
               className="docker_icon"
               href="https://hub.docker.com/u/layer5/"
@@ -140,7 +135,7 @@ const SocialLinksColor = () => {
                 loading="lazy"
               />
             </a>
-          </CustomTooltip>
+          </HoverTooltip>
         </Row>
       </Col>
     </SocialLinksWrapper>
