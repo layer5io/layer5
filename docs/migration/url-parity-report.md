@@ -25,11 +25,11 @@ All 11 content collections (`blog`: 188, `events`: 64, `handbook`: 18, `integrat
 ## Internal `<a href>` Crawl (Gatsby HTML -> Hugo)
 Crawled every `<a href>` across all 1,392 Gatsby HTML pages + 115 alias stubs:
 - **Unique normalized internal targets:** `902`
-- **Resolved in Hugo:** `719` (`703` HTTP 200 pages + `16` Hugo alias/meta-refresh stubs)
+- **Resolved in Hugo:** `886` (`870` HTTP 200 pages/assets + `16` Hugo alias/meta-refresh stubs)
+  - Includes all `167` Gatsby `gatsby-remark-images` `/static/<hash>.png|webp` lightbox `<a href>` targets (`33.87 MiB` total). Verified against live `https://layer5.io/static/...` (`167/167` returned HTTP `200`, `0` failed) and preserved verbatim in `hugo/static/static/` so Hugo serves them at their exact live URLs.
 - **Case mismatches:** `0`
-- **Broken in Hugo:** `183`
-  - `167` are Gatsby `gatsby-remark-images` lightbox `<a href="/static/<md5>.png|webp">` links pointing to Gatsby's hashed asset directory (Hugo serves processed images under `/images/...` and page bundles rather than `/static/<hash>`).
-  - `16` are non-`/static/` content/member/archive links (e.g., `/community/handbook/designer/`, `/community/members/anita-ihuman/`, `/community/members/saraj-krishna-singh/`, `/programs/hacktoberfest/2020/newcomer/`, `/service-mesh-management/kanvas/`). **All 16 already 404 on live Gatsby (`origin/gh-pages`)** — zero new broken-link regressions in Hugo.
+- **Broken in Hugo:** `16`
+  - All `16` are pre-existing broken content/member/archive links (e.g., `/community/handbook/designer/`, `/community/members/anita-ihuman/`, `/community/members/saraj-krishna-singh/`, `/programs/hacktoberfest/2020/newcomer/`, `/service-mesh-management/kanvas/`). **All 16 already 404 on live Gatsby (`origin/gh-pages`)** — zero new broken-link regressions in Hugo.
 - **Trailing-slash differences:** `709` raw Gatsby `<a href>` values omit the trailing `/` on non-file paths (e.g., `/blog/post` -> `/blog/post/`). GitHub Pages serves `dir/index.html` with a 301 trailing-slash redirect automatically, though canonicalizing internal links with `/` avoids the extra hop.
 - **Uppercase characters in raw hrefs:** `15` raw hrefs contain uppercase characters — all are downloadable `.pdf`/`.zip` files or Gatsby `/static/` image filenames, not page routes.
 - **Query-string internal hrefs:** `1` (`/resources?filter=Case%20Study`, pathname `/resources/` resolves 200 in Hugo).
