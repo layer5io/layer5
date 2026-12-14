@@ -237,9 +237,11 @@ test("fields carry the Gatsby validation attributes", () => {
   has("common", /validate: role/);
   has("common", /name: email,.*validate: email-lead/);
   has("event", /name: firstname,.*pattern: '\[A-Za-z\]\{1,32\}'/);
+  has("event", /name: email,.*type: email/);
   has("newcomers", /name: firstname,.*pattern: '\[A-Za-z\\s\]\{1,32\}', msg: Please fill-in this field/);
   has("newcomers", /name: picture,.*validate: picture/);
   has("newcomers", /name: interestToShareContribution,.*type: radio, required: true/);
+  has("content", /name: email,.*type: email/);
   has("content", /name: slack,.*validate: slack/);
   has("questionnaire", /name: email,.*validate: filled/);
 });

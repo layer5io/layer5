@@ -7,7 +7,7 @@ success: thanks
 shape: content
 group: form-group
 fields:
-  - { name: email, label: Email Address, required: true, autocomplete: email }
+  - { name: email, label: Email Address, type: email, required: true, autocomplete: email }
   - { name: name, label: Name, required: true, autocomplete: name }
   - { name: slack, label: "Are you a member of the Layer5 Slack Community?", star: true, type: radio, validate: slack,
       options: [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }] }
