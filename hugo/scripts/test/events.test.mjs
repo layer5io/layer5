@@ -27,7 +27,7 @@ function runEventsScript(elements, nowIso) {
 
 test('events/single.html advances date-only UTC midnight cutoffs by one day while keeping explicit timestamps exact', () => {
   assert.match(singleTemplate, /\$isDateOnly := eq \(\.Date\.UTC\.Format "15:04:05"\) "00:00:00"/);
-  assert.match(singleTemplate, /\$untilDate := cond \$isDateOnly \(\.Date\.AddDate 0 0 1\) \.Date/);
+  assert.match(singleTemplate, /\$untilDate := cond \$isDateOnly \(\.Date\.UTC\.AddDate 0 0 1\) \.Date/);
   assert.match(singleTemplate, /\$upcoming := gt \$untilDate now/);
   assert.match(singleTemplate, /\$until := \$untilDate\.UTC\.Format "2006-01-02T15:04:05Z07:00"/);
 });
