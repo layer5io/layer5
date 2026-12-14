@@ -33,6 +33,7 @@
 
 | Step | Action | Owner | Est. Duration | Verification Command / Check |
 | --- | --- | --- | ---: | --- |
+| **0 (Gate)** | **Pre-Cutover Walkthrough & Sign-Off:** Complete 5-browser walkthrough (Chrome, Firefox, Safari, Edge, mobile/Brave) on hosted Hugo preview (`#8656`) and obtain **Lee Calcote's explicit sign-off** on walkthrough + `MIGRATION_PLAN.md`. **Do not proceed past Step 0 without sign-off.** | `[Lee Calcote / QA]` | — | Sign-off recorded in tracking issue / PR `#8656`. |
 | **1** | Freeze merges to `master` and `hugo`; confirm no in-flight `pages-deployment` workflow runs. | `[Release Lead]` | 2 min | `gh run list --workflow build-and-deploy-site.yml --limit 3` |
 | **2** | Tag final Gatsby `master` commit (`gatsby-final-2026-12`) and push tag. | `[Release Lead]` | 1 min | `git ls-remote --tags origin gatsby-final-2026-12` |
 | **3** | Set repo variable `GTM_ID=GTM-PS26QB9` (if not using default) in *Settings -> Secrets and variables -> Actions -> Variables*. | `[Repo Admin]` | 1 min | `gh variable list \| grep GTM_ID` |
@@ -45,9 +46,13 @@
 ## 4. Proposed PR Preview Host After Pages Source Changes (`#8751`)
 Once `layer5io/layer5` switches GitHub Pages source from `gh-pages` to **GitHub Actions**, `gh-pages` is no longer served under `https://layer5.io/hugo-preview/pr-N/`.
 - **Recommended Host:** Dedicated preview repository `layer5io/layer5-previews` (GitHub Pages on `gh-pages` branch, served at `https://layer5io.github.io/layer5-previews/pr-<N>/` or custom subdomain `https://preview.layer5.io/pr-<N>/`).
-  - Update `PREVIEW_HOST` in `.github/workflows/build-hugo-preview.yml` (e.g., `preview.layer5.io` or `layer5io.github.io/layer5-previews`) so `--baseURL` and `scripts/check-base-path.mjs` match.
-  - Configure `deploy-site-preview.yml` (`rossjrw/pr-preview-action` + `PREVIEW_DEPLOY_TOKEN` secret/GitHub App) to push `pr-<N>/` into `layer5io/layer5-previews` with `PREVIEW_RETENTION_LIMIT: 2` (`#8749`) and `--environment preview` (`noindex` + `Disallow: /` + `.zip`/`.pdf` exclusion per `#8750`).
-- **Alternative Host:** Cloudflare Pages / Netlify per-PR preview deployments (`pr-<N>.layer5-preview.pages.dev`), which eliminate `gh-pages` history growth entirely.
+  - **What is needed to set it up:**
+    1. Create repository `layer5io/layer5-previews` with an initial `gh-pages` branch (empty `index.html` + `.nojekyll`).
+    2. In `layer5io/layer5-previews` *Settings -> Pages*, enable **Deploy from a branch -> `gh-pages` / `(root)`**. *(Optional: add `CNAME` `preview.layer5.io` and a DNS `CNAME` record `preview.layer5.io -> layer5io.github.io`.)*
+    3. Create a scoped GitHub App installation token or fine-grained PAT with `contents: write` on `layer5io/layer5-previews` and store it in `layer5io/layer5` as secret `PREVIEW_DEPLOY_TOKEN`.
+    4. Update `PREVIEW_HOST` in `.github/workflows/build-hugo-preview.yml` (to `preview.layer5.io` or `layer5io.github.io/layer5-previews`) so `--baseURL` and `scripts/check-base-path.mjs` match.
+    5. Update `.github/workflows/deploy-site-preview.yml` (`rossjrw/pr-preview-action` + cleanup step) to pass `repository: layer5io/layer5-previews` and `token: ${{ secrets.PREVIEW_DEPLOY_TOKEN }}`, keeping `PREVIEW_RETENTION_LIMIT: 2` (`#8749`) and `--environment preview` (`noindex` + `Disallow: /` + `.zip`/`.pdf` exclusion per `#8750`).
+- **Alternative Host:** Cloudflare Pages / Netlify per-PR preview deployments (`pr-<N>.layer5-preview.pages.dev`), which eliminate `gh-pages` history growth entirely (requires connecting the GitHub repo in the provider dashboard).
 
 ## 5. Rollback Procedure (< 15 Minutes) — UNTESTED
 > **Status:** **UNTESTED** (cannot be executed without modifying live `layer5io/layer5` Pages settings or `master`).
@@ -56,17 +61,20 @@ If production shows broken rendering, missing pages, or analytics/SEO failure:
 1. **Option A — Instant Pages Branch Rollback (~2 min, zero build wait):**
    - In GitHub *Settings -> Pages -> Source*, switch back from **GitHub Actions** to **Deploy from a branch -> `gh-pages` / `(root)`** (which still holds the last known-good Gatsby production build).
    - Verify: `curl -sI https://layer5.io/ | head -n 1` returns `HTTP/2 200` and serves Gatsby HTML.
-2. **Option B — Revert `master` (~10 min):**
+2. **Option B — Revert `master` and Restore Pages Source (~10 min):**
    - Revert the cutover merge commit on `master`: `git revert -m 1 <merge-sha> && git push origin master` (or reset `master` to `gatsby-final-2026-12` if force-push is permitted).
-   - Re-enable Gatsby `build-and-deploy-site.yml` and wait for deploy.
+   - In GitHub *Settings -> Pages -> Source*, switch back from **GitHub Actions** to **Deploy from a branch -> `gh-pages` / `(root)`** so Gatsby's `build-and-deploy-site.yml` (`JamesIves/github-pages-deploy-action` pushing to `gh-pages`) publishes to production again.
+   - Wait for the reverted `Deploy Gatsby site to Pages` run on `master` to finish, then verify `curl -sI https://layer5.io/ | head -n 1` returns `HTTP/2 200` and serves Gatsby HTML.
 
-## 6. Fork Dry-Run Guide — UNTESTED
+## 6. Fork Dry-Run Guide (with Rollback) — UNTESTED
 > **Status:** **UNTESTED** (`gh api repos/PARTH-TUSSLE/layer5/pages` returned `404 Not Found` — GitHub Pages is not enabled on the fork).
 
-Test the entire cutover safely on a personal fork (`<your-user>/layer5`) before touching `layer5io/layer5`:
-1. Push `master`, `hugo`, and `chore/hugo-cutover-readiness` to your fork:
-   `git push fork origin/master:master origin/hugo:hugo chore/hugo-cutover-readiness:chore/hugo-cutover-readiness`
-2. On your fork, enable GitHub Actions and set *Settings -> Pages -> Source* to **GitHub Actions**.
-3. Merge `chore/hugo-cutover-readiness` -> `hugo` -> `master` on your fork.
-4. Watch `Deploy Hugo site to Pages` run on `fork/master` (note: replace `layer5.io` `CNAME` step or remove `CNAME` on fork if testing `https://<your-user>.github.io/layer5/`).
-5. Confirm `build-and-deploy-site.yml`, `checks.yml`, `build-hugo-preview.yml`, and `hugo-migration.yml` all pass on the fork, and test Option A rollback on the fork.
+Test the entire cutover and both rollback paths safely on a personal fork (`<your-user>/layer5`) before touching `layer5io/layer5`:
+1. Push `master`, `hugo`, `gh-pages`, and `chore/hugo-cutover-readiness` to your fork:
+   `git push fork origin/master:master origin/hugo:hugo origin/gh-pages:gh-pages chore/hugo-cutover-readiness:chore/hugo-cutover-readiness`
+2. On your fork, enable GitHub Actions and set *Settings -> Pages -> Source* to **Deploy from a branch -> `gh-pages` / `(root)`** (mirroring current production). Verify `https://<your-user>.github.io/layer5/` serves Gatsby.
+3. Switch your fork's *Settings -> Pages -> Source* to **GitHub Actions** (Step 4).
+4. Merge `chore/hugo-cutover-readiness` -> `hugo` -> `master` on your fork (Step 5).
+5. Watch `Deploy Hugo site to Pages` run on `fork/master` (note: remove or override `CNAME` on the fork so GitHub Pages serves at `https://<your-user>.github.io/layer5/`), and confirm `checks.yml`, `build-hugo-preview.yml`, and `hugo-migration.yml` pass.
+6. **Dry-run Rollback Option A:** Switch fork *Settings -> Pages -> Source* back to **Deploy from a branch -> `gh-pages` / `(root)`** and verify the Gatsby site is restored.
+7. **Dry-run Rollback Option B:** Switch fork Pages Source back to **GitHub Actions** (verify Hugo), then run `git revert -m 1 <merge-sha> && git push fork master`, switch fork Pages Source to **Deploy from a branch -> `gh-pages` / `(root)`**, wait for `Deploy Gatsby site to Pages` to complete, and verify Gatsby is live again.
