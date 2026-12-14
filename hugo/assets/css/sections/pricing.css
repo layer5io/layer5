@@ -73,9 +73,8 @@ main:has(> .osp-page) { padding-block: 0; }
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 22rem;
+  height: 25rem;
 }
-@media (min-width: 1400px) { .pricing-headers { height: 25rem; } }
 @media (min-width: 2048px) { .pricing-headers { height: 30rem; } }
 .pricing-page .pricing-headers__title {
   margin: 2rem 0 1rem;
@@ -83,6 +82,8 @@ main:has(> .osp-page) { padding-block: 0; }
   font-size: 3.125rem;
   font-weight: 700;
   letter-spacing: normal;
+  padding: 0 1rem;
+  text-align: center;
 }
 @media (max-width: 62rem) { .pricing-page .pricing-headers__title { font-size: 2.125rem; } }
 .pricing-headers__controls {
@@ -92,8 +93,8 @@ main:has(> .osp-page) { padding-block: 0; }
   justify-content: flex-end;
   width: 85%;
 }
-@media (max-width: 383px) {
-  .pricing-headers { height: 27rem; }
+@media (max-width: 413px) {
+  .pricing-headers { height: 27rem; padding-bottom: 3rem;}
   .pricing-headers__controls { flex-direction: column; gap: 1rem; }
 }
 
