@@ -64,6 +64,7 @@
   --color-brand-strong: #007a6b;
   --color-active: #3c494f;
   --color-highlight: #ebc017;
+  --color-highlight-hover: #ead07d;
   --color-error: #d32f2f;
   --color-success: #237a57;
   --color-warning: #7a5700;
@@ -139,6 +140,7 @@ html[data-theme="dark"],
   --color-brand-strong: #00b39f;
   --color-active: #3c494f;
   --color-highlight: #ebc017;
+  --color-highlight-hover: #ead07d;
   --color-error: #ff6b6b;
   --color-success: #4ccb91;
   --color-warning: #ebc017;
@@ -554,7 +556,7 @@ kbd { font: .75rem var(--mono); border: 1px solid var(--color-border); border-ra
   border-color: transparent;
 }
 .btn-primary:hover, .btn--primary:hover {
-  background-color: var(--color-highlight);
+  background-color: var(--color-highlight-hover);
   color: #000000;
   box-shadow: var(--shadow-button-hover);
   text-decoration: none;
