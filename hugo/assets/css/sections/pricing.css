@@ -275,10 +275,9 @@ main:has(> .osp-page) { padding-block: 0; }
   line-height: normal;
   text-align: center;
   text-transform: capitalize;
-  transition: box-shadow 0.3s;
+  transition: background-color 450ms ease, color 450ms ease, box-shadow 450ms ease;
 }
-.price-button-link:hover { color: #ffffff; box-shadow: 0 2px 10px rgb(0 0 0 / 0.4); }
-[data-theme="dark"] .price-button-link:hover { box-shadow: 0 2px 10px rgb(255 255 255 / 0.4); }
+.price-button-link:hover { color: #ffffff; background: var(--color-brand); box-shadow: var(--shadow-button-hover); }
 .pricing-table .byline2 {
   margin-top: 1rem;
   color: #477e96;
@@ -558,14 +557,13 @@ main:has(> .osp-page) { padding-block: 0; }
   font-size: 1rem;
   line-height: normal;
   cursor: pointer;
-  transition: box-shadow 450ms ease;
+  transition: background-color 450ms ease, color 450ms ease, box-shadow 450ms ease;
 }
 .pricing-btn[hidden] { display: none; }
-.pricing-btn--primary { background: var(--pr-saffron); color: #000000; transition: background-color 450ms ease, color 450ms ease, box-shadow 450ms ease; }
-.pricing-btn--primary:hover { background: var(--color-highlight-hover); color: #000000; }
-.pricing-btn--secondary, .pricing-btn--secondary:hover { background: var(--pr-teal); color: #ffffff; }
-.pricing-btn:hover { box-shadow: 0 2px 10px rgb(0 0 0 / 0.4); }
-[data-theme="dark"] .pricing-btn:hover { box-shadow: 0 2px 10px rgb(255 255 255 / 0.4); }
+.pricing-btn--primary, .pricing-btn--primary:hover { background: var(--pr-saffron); color: #000000; }
+.pricing-btn--secondary { background: var(--pr-teal); color: #ffffff; }
+.pricing-btn--secondary:hover { background: var(--color-brand); color: #ffffff; }
+.pricing-btn:hover { box-shadow: var(--shadow-button-hover); }
 .pricing-faq__filters {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));

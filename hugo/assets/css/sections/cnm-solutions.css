@@ -103,7 +103,7 @@
 }
 .cnm--cnm-solutions .sol-banner__buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
 .cnm--cnm-solutions .sol-demo-btn,
-.cnm--cnm-solutions .sol-demo-btn:hover { font-size: 20px; font-weight: 600; color: var(--sol-bg); }
+.cnm--cnm-solutions .sol-demo-btn:hover { font-size: 20px; font-weight: 600; color: var(--color-on-brand); }
 .cnm--cnm-solutions .sol-banner__graphic {
   display: flex;
   flex: 1 1 50%;

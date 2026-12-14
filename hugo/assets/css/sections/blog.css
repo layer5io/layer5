@@ -76,7 +76,7 @@
 .blog-pager { display: flex; justify-content: center; align-items: center; gap: 1rem; margin: 3rem auto 4rem; }
 .blog-pager__btn { font-family: var(--font-heading); min-width: 130px; padding: .75rem 1.5rem; font-size: 1rem; font-weight: 400; transition: all .3s ease; }
 .blog-pager__btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
-.blog-pager__btn.btn-secondary:disabled:hover { background-color: var(--color-brand); color: var(--on-accent); }
+.blog-pager__btn.btn-secondary:disabled:hover { background-color: var(--color-brand); color: var(--color-on-brand); }
 @media (max-width: 768px) {
   .blog-pager { flex-direction: column; margin: 2rem auto 3rem; }
   .blog-pager__btn { min-width: 160px; padding: .75rem 1.75rem; }

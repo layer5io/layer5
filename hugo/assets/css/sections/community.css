@@ -437,6 +437,7 @@ html[data-theme="dark"] .cm-webform__form .required-sign { color: #ff6b6b; }
 .cm-osp__form .lead-form label { font-size: .95rem; font-weight: 600; }
 .cm-osp__form .lead-form input, .cm-osp__form .lead-form select, .cm-osp__form .lead-form textarea { border: 1px solid var(--color-text); border-radius: 10px; }
 .cm-osp__form .lead-form .btn { justify-self: center; margin-top: 1rem; background: #00b39f; color: #fff; }
+.cm-osp__form .lead-form .btn:hover { background: var(--color-brand); color: var(--color-on-brand); box-shadow: var(--shadow-button-hover); }
 .cm-webform__form label.form-name, .cm-webform__form legend.form-name { font-size: 1.125rem; }
 .cm-webform__form input.text-field { height: auto; padding: 1rem .5rem; border: 1px solid var(--color-text); border-radius: 10px; font-size: .9rem; }
 .cm-webform__group label { display: inline-flex; align-items: center; font-size: 1rem; }

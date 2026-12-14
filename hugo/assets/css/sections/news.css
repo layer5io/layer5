@@ -65,6 +65,7 @@
 .rn-press__card .rn-icon--mail { display: block; margin: 0 auto; padding: 0; }
 /* Gatsby's $secondary Button: brand green with white text. */
 .rn-press__card .btn-secondary, .rn-news-sidebar .btn-secondary { background: #00b39f; color: #fff; }
+.rn-press__card .btn-secondary:hover, .rn-news-sidebar .btn-secondary:hover { background: var(--color-brand); color: #fff; }
 .rn-press__five { height: 30px; width: auto; margin: 0 auto .5rem; display: inline-block; }
 @media (max-width: 768px) { .rn-press__card { height: auto; margin: 6% 15%; padding: 6% 10%; } }
 

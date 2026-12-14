@@ -533,17 +533,14 @@ kbd { font: .75rem var(--mono); border: 1px solid var(--color-border); border-ra
   transition: background-color 450ms ease, color 450ms ease, border-color 450ms ease, box-shadow 450ms ease, transform 150ms ease;
   user-select: none;
 }
-/* Dark theme: the default green action sits on Keppel; white on it is 2.64:1 (DESIGN.md §10.1).
-   :where() keeps specificity at (0,1,0): variants below (later) and .btn:hover (0,2,0) still win. */
-:where(html[data-theme="dark"]) .btn {
-  color: var(--on-accent);
-}
 .btn:hover {
   background-color: var(--color-brand);
-  color: var(--on-accent);
+  color: var(--color-on-brand);
   box-shadow: var(--shadow-button-hover);
   text-decoration: none;
 }
+/* Green actions retain white text in dark mode. */
+:where(html[data-theme="dark"]) .btn { color: var(--color-on-brand); }
 .btn:active {
   transform: scale(0.98);
   box-shadow: var(--shadow-button-hover);
@@ -580,9 +577,7 @@ kbd { font: .75rem var(--mono); border: 1px solid var(--color-border); border-ra
   background-color: var(--color-brand-strong);
   color: #ffffff;
 }
-:where(html[data-theme="dark"]) :is(.btn-default, .btn--default) {
-  color: var(--on-accent);
-}
+:where(html[data-theme="dark"]) :is(.btn-default, .btn--default) { color: var(--color-on-brand); }
 
 /* Ghost / Surface variant */
 .btn-ghost, .btn--ghost {
@@ -882,7 +877,7 @@ th { color: var(--muted); font-weight: 600; }
 /* #id: outranks the global text-input rule (0,5,1) below. */
 .newsletter #mce-EMAIL-2 { width: 20rem; height: 3.5rem; margin-right: .25rem; padding: 1rem; border: 1px solid #ffffff; border-radius: .25rem; background-color: #000000; color: rgb(255 255 255 / .75); font-family: var(--font-heading); font-size: 13.3333px; line-height: normal; }
 .newsletter .btn { min-width: 170px; height: 3.5rem; padding: 14px; border: 0; border-radius: 5px; background: #00b39f; color: #ffffff; font-size: 16px; font-weight: 400; }
-.newsletter .btn:hover { background: #00d3a9; color: #ffffff; box-shadow: #ffffff 0 2px 10px; }
+.newsletter .btn:hover { background: #00d3a9; color: #ffffff; box-shadow: var(--shadow-button-hover); }
 .newsletter .form-status:empty { display: none; }
 .newsletter .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 

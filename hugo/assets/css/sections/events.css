@@ -131,6 +131,7 @@
 [data-theme="dark"] #ev-sub-email { border-color: #fff; }
 #ev-sub-email:hover, #ev-sub-email:focus { border-color: var(--ev-accent); }
 .ev-subscribe .ev-subscribe__submit { margin: 1.5625rem .3125rem; background: #00b39f; color: #fff; font-weight: 400; }
+.ev-subscribe .ev-subscribe__submit:hover { background: var(--color-brand); color: var(--color-on-brand); box-shadow: var(--shadow-button-hover); }
 .ev-subscribe__fields .form-status { flex-basis: 100%; margin: 0 1.5625rem; }
 @media (max-width: 912px) {
   .ev-subscribe__form { padding: 0 1.875rem; }
