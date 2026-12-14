@@ -245,10 +245,9 @@ const Navigation = () => {
 
         const data = await response.json();
         setUserData(data);
-      } catch (error) {
-        if (error?.name !== "AbortError") {
-          // only for debugging purposes, no need to log
-        }
+      } catch {
+        // AbortError on unmount and other failures are both silent here:
+        // the nav simply stays in its signed-out state.
       }
     };
 
