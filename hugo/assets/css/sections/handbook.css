@@ -312,5 +312,3 @@ html[data-theme="dark"] .hb-content-form .required-sign { color: #ff6b6b; }
 .hb-content-form input.text-field { padding: .5rem !important; border: 1px solid var(--color-text) !important; border-radius: 10px !important; font-family: var(--font-heading) !important; font-size: .85rem !important; background: var(--color-bg) !important; }
 .hb-content-form input.text-field:focus { border: 2px solid #00b39f !important; outline: none !important; }
 .hb-content-form label.form-name, .hb-content-form legend.form-name { font-size: 1rem; color: var(--color-text); }
-.hb-content .channels-img--docker { fill: #101010; }
-html[data-theme="dark"] .hb-content .channels-img--docker { fill: #FFFDFA; }
