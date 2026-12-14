@@ -12,6 +12,12 @@
 }
 .cnm--kanvas-design img { display: inline; }
 .cnm--kanvas-design > .cnm-reviews { align-self: stretch; }
+.cnm--kanvas-design > .case-study-banner { align-self: stretch; width: 100%; }
+.cnm--kanvas-design .case-study-banner__side { overflow: hidden; }
+.cnm--kanvas-design .case-study-banner__side > img,
+.cnm--kanvas-design .case-study-banner__side > .themed-img { display: block; width: auto; height: 85px; max-width: 60%; }
+.cnm--kanvas-design .case-study-banner__side--right > img,
+.cnm--kanvas-design .case-study-banner__side--right > .themed-img { max-width: 75%; }
 
 /* Banner */
 .kd-banner {
