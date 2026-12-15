@@ -48,7 +48,7 @@
 .ig-search { position: relative; display: flex; width: 80vw; margin: 2.5rem auto; }
 @media (min-width: 768px) { .ig-search { width: 50vw; } }
 /* :is(#ids) outranks main.css's generic input:not(...)×5 rule. */
-.ig-search input:is(#integration-search, #ig-search-related) { flex-basis: 100%; width: 100%; padding: 15px; border: 1px solid var(--ig-search-border); border-radius: 5px; background: var(--ig-search-bg); color: var(--ig-search-text); font-family: var(--font-heading); font-size: 1.125rem; line-height: 28px; box-shadow: rgb(100 100 111 / 0.2) 0 3px 9px 0; }
+.ig-search input:is(#integration-search, #ig-search-related) { flex-basis: 100%; width: 100%; padding: 15px 48px 15px 15px; border: 1px solid var(--ig-search-border); border-radius: 5px; background: var(--ig-search-bg); color: var(--ig-search-text); font-family: var(--font-heading); font-size: 1.125rem; line-height: 28px; box-shadow: rgb(100 100 111 / 0.2) 0 3px 9px 0; }
 .ig-search input:is(#integration-search, #ig-search-related):focus { border-color: #fff; outline: none; box-shadow: rgb(100 100 111 / 0.2) 0 7px 29px 0; }
 .ig-search input:is(#integration-search, #ig-search-related):focus-visible { outline: 3px solid var(--color-brand-strong); outline-offset: 2px; }
 .ig-search input::placeholder { color: #757575; }
