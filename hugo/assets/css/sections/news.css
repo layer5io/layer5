@@ -49,13 +49,14 @@
 .rn-press__heading { display: flex; justify-content: center; }
 .rn-press h2 { max-width: 12rem; margin: 1rem 0 2rem; padding: 1rem 0; border-block: 4px solid #00b39f; text-align: center; }
 .rn-press h4, .rn-press h5 { margin-bottom: 20px; text-align: center; }
-.rn-press__row { display: grid; grid-template-columns: 1fr; gap: 0 30px; }
-@media (min-width: 768px) { .rn-press__row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rn-press__row { display: grid; grid-template-columns: 1fr; gap: 1.5rem 30px; }
+@media (min-width: 900px) { .rn-press__row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .rn-press__card {
-  display: block; height: 15rem; margin: 0; padding: 12% 6%; /* press.js has `margin 1rem 0 3rem` (no colon), so live has none */ border: 1px solid var(--rn-press-border); border-radius: 4%;
+  display: block; min-height: 15rem; margin: 0; padding: 2rem 1.25rem; border: 1px solid var(--rn-press-border); border-radius: 4%;
   background: var(--color-surface); color: var(--color-text); text-align: center; text-decoration: none;
   transition: box-shadow var(--ease-theme), background-color var(--ease-theme);
 }
+.rn-press__card .btn-secondary { max-width: 100%; padding: .65rem 1rem; white-space: normal; }
 .rn-press__card:hover { box-shadow: 0 2px 10px rgb(0 0 0 / .4); }
 .rn-press__card h5 { font-weight: 700; color: #00b39f; }
 .rn-press__card p { font-weight: 300; color: var(--color-text); }
@@ -68,7 +69,7 @@
 .rn-press__card .btn-secondary:hover, .rn-press__card .btn-secondary:focus-visible,
 .rn-news-sidebar .btn-secondary:hover, .rn-news-sidebar .btn-secondary:focus-visible { background: var(--color-brand); color: #fff; }
 .rn-press__five { height: 30px; width: auto; margin: 0 auto .5rem; display: inline-block; }
-@media (max-width: 768px) { .rn-press__card { height: auto; margin: 6% 15%; padding: 6% 10%; } }
+@media (max-width: 899px) { .rn-press__card { box-sizing: border-box; width: 100%; max-width: 24rem; margin: 0 auto; min-height: auto; padding: 2rem 1.5rem; } }
 
 /* ---------- single: body (lg 9 / md 8) + sidebar (lg 3 / md 4), then the source line and Latest News */
 .l5-article--news .prose { max-width: none; padding-block: 50px 0; }
