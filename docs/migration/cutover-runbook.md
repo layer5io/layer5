@@ -34,13 +34,13 @@
 | Step | Action | Owner | Est. Duration | Verification Command / Check |
 | --- | --- | --- | ---: | --- |
 | **0 (Gate)** | **Pre-Cutover Walkthrough & Sign-Off:** Complete 5-browser walkthrough (Chrome, Firefox, Safari, Edge, mobile/Brave) on hosted Hugo preview (`#8656`) and obtain **Lee Calcote's explicit sign-off** on walkthrough + `MIGRATION_PLAN.md`. **Do not proceed past Step 0 without sign-off.** | `[Lee Calcote / QA]` | — | Sign-off recorded in tracking issue / PR `#8656`. |
-| **1** | Freeze merges to `master` and `hugo`; confirm no in-flight `pages-deployment` workflow runs. | `[Release Lead]` | 2 min | `gh run list --workflow build-and-deploy-site.yml --limit 3` |
+| **1** | Freeze merges to `master` and `hugo`; confirm no in-flight `pages-deployment` workflow runs; **rerun `cutover-parity.mjs` right before cutover**. | `[Release Lead]` | 4 min | `gh run list --workflow build-and-deploy-site.yml --limit 3` and `node hugo/scripts/cutover-parity.mjs ...` |
 | **2** | Tag final Gatsby `master` commit (`gatsby-final-2026-12`) and push tag. | `[Release Lead]` | 1 min | `git ls-remote --tags origin gatsby-final-2026-12` |
 | **3** | Set repo variable `GTM_ID=GTM-PS26QB9` (if not using default) in *Settings -> Secrets and variables -> Actions -> Variables*. | `[Repo Admin]` | 1 min | `gh variable list \| grep GTM_ID` |
 | **4** | Switch *Settings -> Pages -> Source* to **GitHub Actions** (before merging to `master` so `push` deploy targets Actions Pages). | `[Repo Admin]` | 1 min | Confirm Pages UI shows "GitHub Actions". |
 | **5** | Merge `chore/hugo-cutover-readiness` into `hugo`, then merge `hugo` PR into `master`. | `[Maintainer]` | 3 min | `git log -1 origin/master --oneline` |
 | **6** | Watch the auto-triggered `Deploy Hugo site to Pages` (`build-and-deploy-site.yml`) run on `master` (or trigger via `workflow_dispatch`). | `[Release Lead]` | 4 min | `gh run watch` -> exit 0, artifact `< 1 GB`, `deploy-pages` green. |
-| **7** | Verify live `https://layer5.io/` HTTP 200, `robots.txt` (`Allow: /`), no `noindex`, Pagefind search works, and GTM loads after cookie Accept. | `[QA / SEO Owner]` | 3 min | `curl -sI https://layer5.io/ \| head -n 1` and `curl -s https://layer5.io/robots.txt` |
+| **7** | Verify live `https://layer5.io/` HTTP 200, `robots.txt` (`Allow: /`), no `noindex`, Pagefind search works, and **verify GTM (`GTM-PS26QB9`) + `page_view` fire on production** after cookie Accept (Tag Assistant / Network tab). | `[QA / SEO Owner]` | 3 min | `curl -sI https://layer5.io/ \| head -n 1` and `curl -s https://layer5.io/robots.txt` |
 | **8** | Resubmit `https://layer5.io/sitemap-index.xml` in Google Search Console. | `[SEO Owner]` | 2 min | GSC Sitemaps shows `Success`. |
 
 ## 4. Proposed PR Preview Host After Pages Source Changes (`#8751`)
@@ -55,7 +55,7 @@ Once `layer5io/layer5` switches GitHub Pages source from `gh-pages` to **GitHub 
 - **Alternative Host:** Cloudflare Pages / Netlify per-PR preview deployments (`pr-<N>.layer5-preview.pages.dev`), which eliminate `gh-pages` history growth entirely (requires connecting the GitHub repo in the provider dashboard).
 
 ## 5. Rollback Procedure (< 15 Minutes) — VERIFIED ON FORK
-> **Status:** **Verified** on `PARTH-TUSSLE/layer5` (2026-12-15): Option A (`pages-build-deployment` `49472593635`, `38s`), Option B (`Deploy Gatsby site to Pages` `49473261047`, `6m2s` + `pages-build-deployment` `49474080477`, `55s`).
+> **Status:** **Verified** on `PARTH-TUSSLE/layer5` (2026-12-15): Option A first pass ([`49472593635`](https://github.com/PARTH-TUSSLE/layer5/actions/runs/49472593635), `38s`), Option B rerun from Actions mode ([`49481363461`](https://github.com/PARTH-TUSSLE/layer5/actions/runs/49481363461) + [`49482194191`](https://github.com/PARTH-TUSSLE/layer5/actions/runs/49482194191)). **UNTESTED on fork:** custom-domain (`layer5.io`) + Enforce HTTPS check after Pages source switch.
 
 If production shows broken rendering, missing pages, or analytics/SEO failure:
 1. **Option A — Instant Pages Branch Rollback (~2 min, zero build wait):**
@@ -68,7 +68,7 @@ If production shows broken rendering, missing pages, or analytics/SEO failure:
    - **Important before retrying cutover:** Because `git revert -m 1 <merge-sha>` leaves the `hugo` branch commits in `master`'s ancestry, **you must revert the revert commit (`git revert <revert-sha>`) before attempting the cutover again** (otherwise re-merging `hugo` will be a no-op for already-merged commits).
 
 ## 6. Fork Dry-Run Guide (with Rollback) — VERIFIED ON FORK
-> **Status:** **Verified** on `PARTH-TUSSLE/layer5` (2026-12-15): Gatsby baseline (`49464950824` `4m49s` + `49465787919` `50s`), Hugo cutover (`49471049196` `6m45s`: `6m13s` build + `25s` deploy), Rollback Option A (`49472593635` `38s`), Rollback Option B (`49473261047` `6m2s` + `49474080477` `55s`). Caught and fixed `CONVERTER_REPORT.md` freshness check firing on `master` (`49471049176` -> fixed in `a23d35b24c2e`).
+> **Status:** **Verified** on `PARTH-TUSSLE/layer5` (2026-12-15): Gatsby baseline ([`49464950824`](https://github.com/PARTH-TUSSLE/layer5/actions/runs/49464950824) + [`49465787919`](https://github.com/PARTH-TUSSLE/layer5/actions/runs/49465787919)), Hugo cutover rerun ([`49479929254`](https://github.com/PARTH-TUSSLE/layer5/actions/runs/49479929254)) + `hugo-migration` ([`49479929231`](https://github.com/PARTH-TUSSLE/layer5/actions/runs/49479929231), [`49480347332`](https://github.com/PARTH-TUSSLE/layer5/actions/runs/49480347332)), `checks.yml` ([`49480347232`](https://github.com/PARTH-TUSSLE/layer5/actions/runs/49480347232)), `build-hugo-preview.yml` ([`49480347430`](https://github.com/PARTH-TUSSLE/layer5/actions/runs/49480347430), and [`49501156358`](https://github.com/PARTH-TUSSLE/layer5/actions/runs/49501156358) on PR into `hugo`), Option A first pass ([`49472593635`](https://github.com/PARTH-TUSSLE/layer5/actions/runs/49472593635)), Option B Actions-mode rerun ([`49481363461`](https://github.com/PARTH-TUSSLE/layer5/actions/runs/49481363461) + [`49482194191`](https://github.com/PARTH-TUSSLE/layer5/actions/runs/49482194191)). **UNTESTED on fork:** `layer5.io` custom-domain/HTTPS check.
 
 Test the entire cutover and both rollback paths safely on a personal fork (`<your-user>/layer5`) before touching `layer5io/layer5`:
 1. Push `master`, `hugo`, `gh-pages`, and `chore/hugo-cutover-readiness` to your fork:
