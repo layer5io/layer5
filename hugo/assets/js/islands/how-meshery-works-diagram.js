@@ -6,7 +6,7 @@
 import { $, $$, reducedMotion, whenVisible } from "./lib/dom.js";
 
 whenVisible(
-  '[data-island="how-meshery-works-diagram"]',
+  "[data-island=\"how-meshery-works-diagram\"]",
   async (box) => {
     if (reducedMotion() || !("IntersectionObserver" in window)) return;
     const img = $("img", box);

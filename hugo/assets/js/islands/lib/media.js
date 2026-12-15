@@ -28,7 +28,7 @@ export function largestSrc(srcset) {
 export function itemSource(img) {
   if (
     img.getAttribute("role") === "presentation" ||
-    img.closest('[aria-hidden="true"], button, dialog')
+    img.closest("[aria-hidden=\"true\"], button, dialog")
   )
     return null;
   const link = img.closest("a[href]");
@@ -89,8 +89,8 @@ export function framedLines(lines, frame) {
     if (left >= 0) {
       const code = Array.isArray(line.code)
         ? line.code[
-            Math.min(line.code.length - 1, Math.floor(left / line.frames))
-          ]
+          Math.min(line.code.length - 1, Math.floor(left / line.frames))
+        ]
         : line.code;
       out.push({
         code,

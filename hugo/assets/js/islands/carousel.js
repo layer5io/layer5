@@ -271,7 +271,7 @@ function carousel(root) {
     if (
       had &&
       document.activeElement &&
-      document.activeElement.closest('[aria-hidden="true"]')
+      document.activeElement.closest("[aria-hidden=\"true\"]")
     )
       root.focus({ preventScroll: true });
     update();

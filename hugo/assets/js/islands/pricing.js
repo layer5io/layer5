@@ -16,7 +16,7 @@ import {
 } from "./lib/pricing-calc.js";
 
 const page = $(".pricing-page");
-const root = $('[data-island="pricing-addons"]');
+const root = $("[data-island=\"pricing-addons\"]");
 const dataEl = root && $("[data-pa-data]", root);
 if (page && dataEl) init(JSON.parse(dataEl.textContent));
 
@@ -32,7 +32,7 @@ function init(data) {
   const q = (sel) => $(sel, root);
   const button = q("[data-pa-button]");
   const menu = q("[data-pa-menu]");
-  const options = $$('[role="option"]', menu);
+  const options = $$("[role=\"option\"]", menu);
   const field = button.parentElement;
   const academy = q("[data-pa-academy]");
   const slider = q("[data-pa-slider]");
@@ -117,11 +117,11 @@ function init(data) {
     } else if (e.key === "Escape" || e.key === "Tab") close(e.key === "Escape");
   });
   menu.addEventListener("click", (e) => {
-    const o = e.target.closest('[role="option"]');
+    const o = e.target.closest("[role=\"option\"]");
     if (o) choose(o);
   });
   menu.addEventListener("mousemove", (e) => {
-    const o = e.target.closest('[role="option"]');
+    const o = e.target.closest("[role=\"option\"]");
     if (o && !o.classList.contains("is-active")) focusOption(o);
   });
   document.addEventListener("click", (e) => {
@@ -188,19 +188,19 @@ function init(data) {
 
     const t = addonTotals(data, s);
     const suffix = s.yearly ? "/yearly" : "/monthly";
-    q('[data-pa-line="base"]').textContent = t.lines[0].label;
-    q('[data-pa-amt="base"]').textContent =
+    q("[data-pa-line=\"base\"]").textContent = t.lines[0].label;
+    q("[data-pa-amt=\"base\"]").textContent =
       money(t.lines[0].usd, s.cur) + suffix;
     const extra = t.lines[1];
-    q('[data-pa-row="practical"]').hidden = !extra;
+    q("[data-pa-row=\"practical\"]").hidden = !extra;
     if (extra) {
-      q('[data-pa-line="practical"]').textContent = extra.label;
-      q('[data-pa-amt="practical"]').textContent =
+      q("[data-pa-line=\"practical\"]").textContent = extra.label;
+      q("[data-pa-amt=\"practical\"]").textContent =
         money(extra.usd, s.cur) + suffix;
     }
-    q('[data-pa-amt="users"]').textContent =
+    q("[data-pa-amt=\"users\"]").textContent =
       money(t.enterprise, s.cur) + suffix;
-    q('[data-pa-amt="total"]').textContent = money(t.total, s.cur);
+    q("[data-pa-amt=\"total\"]").textContent = money(t.total, s.cur);
     q("[data-pa-per]").textContent = suffix;
     q("[data-pa-link]").href = t.link;
     q("[data-pa-disclaimer]").textContent = disclaimer(s.yearly);

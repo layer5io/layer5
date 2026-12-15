@@ -22,11 +22,11 @@ whenVisible("[data-calendar]", (el) => {
     buttonText: { today: "Today" },
     customButtons: calendarAdd
       ? {
-          addToCalendar: {
-            text: "Add To Your Calendar",
-            click: () => window.open(calendarAdd, "_blank", "noopener"),
-          },
-        }
+        addToCalendar: {
+          text: "Add To Your Calendar",
+          click: () => window.open(calendarAdd, "_blank", "noopener"),
+        },
+      }
       : {},
     headerToolbar: {
       left: "prev,next today",
@@ -42,7 +42,7 @@ whenVisible("[data-calendar]", (el) => {
     // a11y: FullCalendar's chevron spans are role="img" with no name; the button around them is already labeled.
     datesSet: () =>
       mount
-        .querySelectorAll('.fc-icon[role="img"]')
+        .querySelectorAll(".fc-icon[role=\"img\"]")
         .forEach((i) => i.setAttribute("aria-hidden", "true")),
   });
   cal.render();

@@ -3,7 +3,7 @@
    solutions-devrel-quotes.css; reduced motion keeps the swap but drops the transition (motion.css). */
 import { $$ } from "./lib/dom.js";
 
-const boxes = $$('[data-island="inline-quote"] .sq-quote__box');
+const boxes = $$("[data-island=\"inline-quote\"] .sq-quote__box");
 if (boxes.length && "IntersectionObserver" in window) {
   const io = new IntersectionObserver(
     (entries) =>

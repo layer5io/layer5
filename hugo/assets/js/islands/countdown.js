@@ -20,7 +20,7 @@ export function startCountdown(el, target, onDone, style = "dhms") {
   return () => clearInterval(id);
 }
 
-$$('[data-island="countdown"][datetime]').forEach((el) => {
+$$("[data-island=\"countdown\"][datetime]").forEach((el) => {
   const target = Date.parse(el.getAttribute("datetime"));
   if (!Number.isNaN(target)) startCountdown(el, target);
 });

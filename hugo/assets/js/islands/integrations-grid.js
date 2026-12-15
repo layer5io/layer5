@@ -70,7 +70,7 @@ function makeHexItem(item) {
 }
 
 document
-  .querySelectorAll('[data-island="integrations-grid"]')
+  .querySelectorAll("[data-island=\"integrations-grid\"]")
   .forEach((root) => {
     const ul = root.querySelector("[data-ig-honeycomb]");
     const chips = [...root.querySelectorAll("button[data-ig-cat]")];

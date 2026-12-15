@@ -31,14 +31,14 @@ const controlsOf = (scope) =>
   );
 const groupOf = (el) =>
   el.type === "radio" || el.type === "checkbox"
-    ? el.closest('fieldset, [role="group"]')
+    ? el.closest("fieldset, [role=\"group\"]")
     : null;
 const valueOf = (el) =>
   el.type === "radio"
     ? $$(
         `input[type="radio"][name="${CSS.escape(el.name)}"]:checked`,
         el.form,
-      )[0]?.value || ""
+    )[0]?.value || ""
     : el.value;
 let uid = 0;
 
@@ -115,7 +115,7 @@ function validate(form, scope) {
   let first = null;
   const seen = new Set();
   for (const el of controlsOf(scope)) {
-    if (el.closest('[hidden], .hp, [aria-hidden="true"]'))
+    if (el.closest("[hidden], .hp, [aria-hidden=\"true\"]"))
       continue; /* honeypot, collapsed steps */
     if (el.type === "radio" || (el.type === "checkbox" && groupOf(el))) {
       if (seen.has(el.name)) continue;
@@ -149,7 +149,7 @@ function liveRevalidate(form) {
 async function post(form) {
   const d = form.dataset;
   const status = $("[data-form-status]", form);
-  const submit = $$('[type="submit"]', form).filter(
+  const submit = $$("[type=\"submit\"]", form).filter(
     (b) => !b.closest("[hidden]"),
   );
   const order = (d.formOrder || "").split(/\s+/).filter(Boolean);
@@ -208,7 +208,7 @@ function succeed(form, result) {
     return;
   }
   if (d.formSuccess === "button") {
-    const button = $$('[type="submit"]', form).find(
+    const button = $$("[type=\"submit\"]", form).find(
       (b) => !b.closest("[hidden]"),
     );
     const done = $("[data-form-done]", form);
@@ -239,7 +239,7 @@ function steps(form) {
   const final = document.getElementById(form.dataset.formFinal);
   const timeline =
     $(`[data-form-timeline="${form.id}"]`) || $("[data-form-timeline]");
-  const role = $('input[name="role"]', form);
+  const role = $("input[name=\"role\"]", form);
   let at = Math.max(
     0,
     all.findIndex((s) => !s.hidden),

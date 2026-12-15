@@ -6,7 +6,7 @@
 import { $, $$, reducedMotion } from "./lib/dom.js";
 import { framedLines, scrollFrame } from "./lib/media.js";
 
-const root = $('[data-island="animated-terminal"]');
+const root = $("[data-island=\"animated-terminal\"]");
 let data = null;
 try {
   data = JSON.parse($("script[data-terminal-frames]", root).textContent);

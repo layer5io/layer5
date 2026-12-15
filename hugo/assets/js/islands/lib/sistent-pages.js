@@ -33,7 +33,7 @@ export async function copyText(str, doc = document, nav = navigator) {
     ta.setSelectionRange(0, ta.value.length);
     if (!doc.execCommand("copy"))
       throw new Error(
-        'document.execCommand("copy") was rejected by the browser',
+        "document.execCommand(\"copy\") was rejected by the browser",
       );
   } finally {
     doc.body.removeChild(ta);
