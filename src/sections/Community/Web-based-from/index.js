@@ -11,6 +11,7 @@ import {
   marketingPreferencesUrl,
   useMarketingForm,
 } from "../../../components/MarketingForm";
+import { validatePictureUrl } from "./pictureValidation";
 
 const validateEmail = (value) => {
   let error;
@@ -19,48 +20,6 @@ const validateEmail = (value) => {
     error = "Required";
   } else if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(value)) {
     error = "Please enter a valid email address";
-  }
-  return error;
-};
-
-const validatePictureUrl = (value) => {
-  let error;
-  if (value) {
-    if (value.startsWith("data:")) {
-      error =
-        "Data URIs are not allowed. Please provide a URL, starting with http:// or https:// to an image file.";
-    } else {
-      try {
-        new URL(value);
-        const isGoogleDrive = value.includes("drive.google.com");
-        const validGoogleDrivePattern =
-          /drive\.google\.com\/file\/d\/.+\/(view|uc\?)/;
-
-        if (isGoogleDrive) {
-          if (!validGoogleDrivePattern.test(value)) {
-            error =
-              "Please provide a direct Google Drive file link. Right-click the file in Google Drive and select 'Get link' to get a shareable link that includes '/file/d/' in the URL.";
-          }
-        } else {
-          const allowedImageExtensions = [
-            "jpg",
-            "jpeg",
-            "png",
-            "webp",
-            "svg",
-            "gif",
-          ];
-          const extension = value.split(".").pop().toLowerCase();
-          if (!allowedImageExtensions.includes(extension)) {
-            error =
-              "URL must point to an image file (jpg, jpeg, png, svg, webp or gif).";
-          }
-        }
-      } catch (err) {
-        console.error("Error in validatePictureUrl:", err);
-        return "Please enter a URL to an image file.";
-      }
-    }
   }
   return error;
 };

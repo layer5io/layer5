@@ -5,6 +5,7 @@ import PartnerItemWrapper from "./partnerSection.style";
 import { Link } from "gatsby";
 import { partners } from "./partners-home-data";
 import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
 
 const settings = {
   initialSlide: 1,
@@ -27,19 +28,30 @@ const settings = {
 };
 
 const LazyPartnerImage = ({ partner }) => {
-  const [imageSrc, setImageSrc] = useState("");
+  const [imageSrc, setImageSrc] = useState(partner.imageSrc || "");
 
   useEffect(() => {
-    partner.imageLink().then(module => {
-      setImageSrc(module.default);
+    if (partner.imageSrc || !partner.imageLink) {
+      return;
+    }
+    let isMounted = true;
+    partner.imageLink().then((module) => {
+      if (isMounted) {
+        setImageSrc(module.default);
+      }
     });
-  }, [partner.imageLink]);
+    return () => {
+      isMounted = false;
+    };
+  }, [partner.imageSrc, partner.imageLink]);
 
   return (
     <img
       className="partner-image"
       id={partner.name}
-      loading="lazy"
+      loading={partner.imageSrc ? "eager" : "lazy"}
+      fetchPriority={partner.imageSrc ? "low" : undefined}
+      decoding="async"
       src={
         imageSrc ||
         `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${partner.imageWidth}' height='${partner.imageHeight}'/%3E`
