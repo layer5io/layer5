@@ -141,7 +141,8 @@ a.ig-hex:hover .ig-hex__title, a.ig-hex:focus-visible .ig-hex__title { height: a
 @media (min-width: 600px) { .ig-components__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1025px) { .ig-components__grid { grid-template-columns: repeat(3, 1fr); } }
 .ig-components__item { display: flex; align-items: center; gap: 1rem; width: 100%; padding: .5rem 1rem; border-radius: .85rem; background: var(--ig-component-bg); }
-.ig-components__img { width: 80px; height: 80px; }
+.ig-components__img { flex-shrink: 0; width: 80px; height: 80px; }
+.ig-components__img .themed-img, .ig-components__img picture { display: block; width: 100%; height: 100%; }
 .ig-components__img img { width: 100%; height: 100%; object-fit: contain; }
 .ig-components__name { width: 100%; margin: 0; color: var(--color-text); font-size: .875rem; line-height: 1.1875rem; text-transform: uppercase; }
 .ig-catalog[hidden] { display: none; }
@@ -165,7 +166,7 @@ a.ig-hex:hover .ig-hex__title, a.ig-hex:focus-visible .ig-hex__title { height: a
 .ig-cat__body { display: flex; flex-direction: column; align-items: flex-start; margin-top: -1rem; padding: 0 1rem; }
 .ig-cat__name { position: relative; width: 100%; margin: 3rem 0 1.59rem; padding: 0 1rem; overflow: hidden; color: var(--ig-cat-fg); font: 700 1.125rem/1.5 "Qanelas Soft Regular", Roboto, Helvectica, Arial, sans-serif; text-overflow: ellipsis; text-transform: capitalize; white-space: nowrap; }
 .ig-cat__logo { display: flex; align-items: center; justify-content: center; width: 100%; padding: .5rem; border-radius: .5rem; background: var(--ig-cat-logo); }
-.ig-cat__logo img { display: block; width: 120px; height: 118px; }
+.ig-cat__logo img { display: block; width: 120px; height: 118px; object-fit: contain; }
 .ig-cat__stats { position: absolute; bottom: 0; left: 0; display: flex; justify-content: space-around; width: 100%; padding: .9rem .1rem; border-radius: 0 0 15px 15px; background: var(--ig-cat-foot); }
 .ig-cat__stat { display: flex; align-items: center; gap: 4px; padding: .1rem; color: rgb(26 26 26 / .8); }
 .ig-cat__stat svg { width: 18px; height: 18px; }

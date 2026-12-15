@@ -37,10 +37,6 @@
   .rn-news-filters__search .rn-search { width: 100%; }
 }
 .l5-grid-page--news .l5-card-grid, .rn-news-grid { margin-bottom: 5rem; }
-.l5-card-grid .rn-card__thumb { aspect-ratio: auto; height: 11.5rem; }
-.l5-card-grid .rn-card__thumb .themed-img, .l5-card-grid .rn-card__thumb > img { width: 80%; margin: auto; }
-.l5-card-grid .rn-card__thumb img { padding: 4px; }
-.l5-card-grid .rn-card__content { min-height: 10rem; }
 .rn-news-empty { margin: 0 0 5rem; }
 .rn-news-empty[hidden] { display: none; }
 
