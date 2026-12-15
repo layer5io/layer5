@@ -4,7 +4,7 @@ import { createWrapRootElement } from "./root-wrapper.shared";
 
 // Keep CodeBlock (prism-react-renderer) and MDX-only CTA components out of the
 // initial app bundle; pages without fenced code or CTAs never download or parse them.
-function createDeferredComponent(loader) {
+function createDeferredComponent(loader, defaultFallback = null) {
   let Loaded = null;
   const load = () => {
     if (Loaded) return Promise.resolve({ default: Loaded });
@@ -14,7 +14,7 @@ function createDeferredComponent(loader) {
     });
   };
   const LoadableComponent = loadable(load);
-  const Deferred = ({ fallback, ...props }) =>
+  const Deferred = ({ fallback = defaultFallback, ...props }) =>
     Loaded ? (
       <Loaded {...props} />
     ) : (
@@ -31,14 +31,36 @@ function createDeferredComponent(loader) {
 }
 
 const Code = createDeferredComponent(() => import("./src/components/CodeBlock"));
-const CTA_ImageOnly = createDeferredComponent(() =>
-  import("./src/components/Call-To-Actions/CTA_ImageOnly"),
+const CTA_ImageOnly = createDeferredComponent(
+  () => import("./src/components/Call-To-Actions/CTA_ImageOnly"),
+  <div
+    style={{
+      float: "right",
+      width: "20rem",
+      height: "15rem",
+      marginLeft: "0.5rem",
+    }}
+    aria-hidden="true"
+  />,
 );
-const CTA_FullWidth = createDeferredComponent(() =>
-  import("./src/components/Call-To-Actions/CTA_FullWidth"),
+const CTA_FullWidth = createDeferredComponent(
+  () => import("./src/components/Call-To-Actions/CTA_FullWidth"),
+  <div
+    style={{
+      width: "98%",
+      height: "16rem",
+      margin: "1.5rem auto",
+      padding: "1rem",
+    }}
+    aria-hidden="true"
+  />,
 );
-const CTA_Bottom = createDeferredComponent(() =>
-  import("./src/components/Call-To-Actions/CTA_Bottom"),
+const CTA_Bottom = createDeferredComponent(
+  () => import("./src/components/Call-To-Actions/CTA_Bottom"),
+  <div
+    style={{ width: "98%", height: "16rem", margin: "2rem auto 1.5rem" }}
+    aria-hidden="true"
+  />,
 );
 
 const DEFERRED_SELECTORS = [

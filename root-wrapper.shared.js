@@ -140,13 +140,13 @@ export const createWrapRootElement = ({
     img: OptimizedImage,
     code: InlineCode,
     CTA_ImageOnly: (props) => (
-      <CTA_ImageOnly data-mdx-defer="cta-imageonly" {...props} />
+      <CTA_ImageOnly {...props} data-mdx-defer="cta-imageonly" />
     ),
     CTA_FullWidth: (props) => (
-      <CTA_FullWidth data-mdx-defer="cta-fullwidth" {...props} />
+      <CTA_FullWidth {...props} data-mdx-defer="cta-fullwidth" />
     ),
     CTA_Bottom: (props) => (
-      <CTA_Bottom data-mdx-defer="cta-bottom" {...props} />
+      <CTA_Bottom {...props} data-mdx-defer="cta-bottom" />
     ),
   };
 
