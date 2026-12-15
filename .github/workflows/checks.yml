@@ -1,7 +1,7 @@
 name: Checks
 on:
   pull_request:
-    branches: [ master ]
+    branches: [ master, hugo ]
     types: [opened, synchronize, reopened]
 
 jobs:

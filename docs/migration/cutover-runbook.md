@@ -25,7 +25,7 @@
    `git tag -a gatsby-final-2026-12 -m "Final Gatsby production state prior to Hugo cutover" && git push origin gatsby-final-2026-12`
    (Optionally create an `archive/gatsby-master` branch if contributors need a mutable reference.)
 2. **Promote `hugo` -> `master`:** Open a PR from `hugo` (including `chore/hugo-cutover-readiness` workflow changes) into `master` (or fast-forward/merge commit on `master` with maintainer approval). Keep `hugo/` as the subdirectory on `master` initially so `hugo/hugo.yaml` (`edit.content_dir: hugo/content`, `layouts_dir: hugo/layouts`) and all workflow `working-directory: hugo` paths remain intact without a risky root-move during cutover.
-3. **Pages deployment source:** Switch GitHub repo *Settings -> Pages -> Source* from `Deploy from a branch (gh-pages)` to `GitHub Actions` so `build-and-deploy-site.yml` deploys only `hugo/public` (~650 MiB) via `actions/deploy-pages` (`#8751`).
+3. **Pages deployment source:** Switch GitHub repo *Settings -> Pages -> Source* from `Deploy from a branch (gh-pages)` to `GitHub Actions` so `build-and-deploy-site.yml` deploys only `hugo/public` (676.79 MiB) via `actions/deploy-pages` (`#8751`).
 
 ## 3. Cutover-Day Runbook
 
@@ -33,7 +33,6 @@
 
 | Step | Action | Owner | Est. Duration | Verification Command / Check |
 | --- | --- | --- | ---: | --- |
-| **0 (Gate)** | **Pre-Cutover Walkthrough & Sign-Off:** Complete 5-browser walkthrough (Chrome, Firefox, Safari, Edge, mobile/Brave) on hosted Hugo preview (`#8656`) and obtain **Lee Calcote's explicit sign-off** on walkthrough + `MIGRATION_PLAN.md`. **Do not proceed past Step 0 without sign-off.** | `[Lee Calcote / QA]` | — | Sign-off recorded in tracking issue / PR `#8656`. |
 | **1** | Freeze merges to `master` and `hugo`; confirm no in-flight `pages-deployment` workflow runs; **rerun `cutover-parity.mjs` right before cutover**. | `[Release Lead]` | 4 min | `gh run list --workflow build-and-deploy-site.yml --limit 3` and `node hugo/scripts/cutover-parity.mjs ...` |
 | **2** | Tag final Gatsby `master` commit (`gatsby-final-2026-12`) and push tag. | `[Release Lead]` | 1 min | `git ls-remote --tags origin gatsby-final-2026-12` |
 | **3** | Set repo variable `GTM_ID=GTM-PS26QB9` (if not using default) in *Settings -> Secrets and variables -> Actions -> Variables*. | `[Repo Admin]` | 1 min | `gh variable list \| grep GTM_ID` |

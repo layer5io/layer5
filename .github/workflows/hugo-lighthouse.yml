@@ -7,7 +7,7 @@ name: hugo-lighthouse
 # Gatsby vs Hugo scores are recorded in hugo/data/migration.json ("lighthouse").
 on:
   pull_request:
-    branches: [master]
+    branches: [master, hugo]
     paths:
       - 'hugo/**'
       - '.github/workflows/hugo-lighthouse.yml'

@@ -7,7 +7,7 @@ on:
       - 'hugo/**'
       - '.github/workflows/hugo-migration.yml'
   pull_request:
-    branches: [master]
+    branches: [master, hugo]
     paths:
       - 'hugo/**'
       - '.github/workflows/hugo-migration.yml'
