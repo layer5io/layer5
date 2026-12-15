@@ -280,11 +280,12 @@ test("newcomers github and twitter URL patterns compile under v/u flags and vali
     "https://www.github.com/Prakhar1Ojha/",
     "https://GitHub.com/Prakhar1Ojha",
     "HTTPS://WWW.GITHUB.COM/layer5-io/",
-    "https://github.com/user_name-1",
+    "https://github.com/user-name-1",
   ]) {
     assert.equal(matchesOptional(ghPattern, url), true, `github should accept ${url}`);
   }
   for (const url of [
+    "https://github.com/user_name-1",
     "https://github.com/foo^bar",
     "https://github.com/foo[bar]",
     "https://github.com/foo`bar",
