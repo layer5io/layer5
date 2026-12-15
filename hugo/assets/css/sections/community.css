@@ -178,10 +178,10 @@ html[data-theme="dark"] .cm-meshmate-link:hover .cm-meshmate-link__icon { backgr
 @media (max-width: 62rem) { .cm-join__body h2 { font-size: 2.125rem; } }
 
 /* ---------- Discuss + Adventures callouts */
-.cm-callouts { display: flex; flex-direction: column; align-items: center; }
+.cm-callouts { display: flex; flex-direction: column; align-items: center; padding-bottom: 12px; }
 @media (min-width: 768px) { .cm-callouts { flex-direction: row; justify-content: center; align-items: flex-start; gap: 6.4rem; } .cm-callouts .cm-callout { margin-inline: 0; } }
 .cm-callout {
-  display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 18rem; max-width: 100%; height: 20rem;
+  display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 18rem; max-width: 100%; min-height: 20rem;
   margin: 2.5rem auto 1rem; padding: 1.25rem; overflow: hidden; border-radius: 25px; background-color: #1e2117; color: #fff;
   text-align: center; text-decoration: none; transition: 450ms all;
 }
@@ -190,13 +190,13 @@ html[data-theme="dark"] .cm-meshmate-link:hover .cm-meshmate-link__icon { backgr
 .cm-callout__text { display: block; padding: 0 3.125rem; font-size: 16px; line-height: 1.75; }
 .cm-callout__logo { display: inline-block; margin-top: 1rem; padding: .2em 1em; border: 2px solid #1e2117; }
 .cm-callout__discuss { width: 200px; }
-.cm-callout__five { width: 100%; margin-top: 1rem; }
+.cm-callout__five { width: 100%; max-width: 100%; height: auto; margin-top: 1rem; border-radius: 12px; object-fit: contain; }
 @media (min-width: 768px) { .cm-callout { width: 23rem; } }
 @media (min-width: 1211px) { .cm-callout { width: 23.8rem; } }
-/* Live: the Adventures of Five card is the 18rem square Five-and-Friends card, not the wider Discuss card. */
-@media (min-width: 992px) { .cm-callout--five { width: 18rem; height: 18rem; } }
+/* Live: the Adventures of Five card is the at least 18rem tall, grows with its content Five-and-Friends card, not the wider Discuss card. */
+@media (min-width: 992px) { .cm-callout--five { width: 18rem; min-height: 18rem; } }
 @media (min-width: 768px) and (max-width: 1211px) { .cm-callout__title { font-size: 25px; line-height: 35px; } .cm-callout__text { font-size: 15px; } }
-@media (min-width: 768px) and (max-width: 992px) { .cm-callout { width: 18rem; height: 18rem; } .cm-callout__title { font-size: 22px; line-height: 32px; } .cm-callout__text { font-size: 13px; line-height: 23px; } }
+@media (min-width: 768px) and (max-width: 992px) { .cm-callout { width: 18rem; min-height: 18rem; } .cm-callout__title { font-size: 22px; line-height: 32px; } .cm-callout__text { font-size: 13px; line-height: 23px; } }
 @media (max-width: 450px) { .cm-callout { padding: .5rem; } .cm-callout__title { font-size: 25px; } .cm-callout__text { font-size: 15px; } }
 
 /* ---------- /community/meshmates/ and /community/community-managers/ (meshmates.style.js, CommunityManagers/styles.js) */
@@ -204,7 +204,7 @@ html[data-theme="dark"] .cm-meshmate-link:hover .cm-meshmate-link__icon { backgr
 .cm-meshmates__kicker { margin: 2.5rem 0 0 !important; font-size: 1.25rem; font-weight: 600; line-height: normal; color: var(--color-heading); }
 .cm-meshmates__hero h1 { font-size: 3.125rem; font-weight: 700; }
 .cm-meshmates__lead { margin: 1.875rem auto 1rem !important; }
-.cm-meshmates__logo { display: flex; justify-content: center; background-color: var(--cm-tint); border-bottom-left-radius: 4.375rem; border-bottom-right-radius: 4.375rem; }
+.cm-meshmates__logo { display: flex; justify-content: center; background-color: var(--cm-tint); border-radius: 4.375rem; overflow: clip; }
 .cm-meshmates__logo svg { height: 25rem; max-width: 100%; min-width: 0; width: auto; }
 @media (max-width: 991px) { .cm-meshmates__hero { flex-wrap: wrap; } }
 @media (max-width: 62rem) { .cm-meshmates__hero h1 { font-size: 2.125rem; } }
@@ -437,6 +437,7 @@ html[data-theme="dark"] .cm-webform__form .required-sign { color: #ff6b6b; }
 .cm-osp__form .lead-form label { font-size: .95rem; font-weight: 600; }
 .cm-osp__form .lead-form input, .cm-osp__form .lead-form select, .cm-osp__form .lead-form textarea { border: 1px solid var(--color-text); border-radius: 10px; }
 .cm-osp__form .lead-form .btn { justify-self: center; margin-top: 1rem; background: #00b39f; color: #fff; }
+.cm-osp__form .lead-form .btn:hover, .cm-osp__form .lead-form .btn:focus-visible { background: var(--color-brand); color: var(--color-on-brand); box-shadow: var(--shadow-button-hover); }
 .cm-webform__form label.form-name, .cm-webform__form legend.form-name { font-size: 1.125rem; }
 .cm-webform__form input.text-field { height: auto; padding: 1rem .5rem; border: 1px solid var(--color-text); border-radius: 10px; font-size: .9rem; }
 .cm-webform__group label { display: inline-flex; align-items: center; font-size: 1rem; }

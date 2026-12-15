@@ -95,7 +95,7 @@
 .members-about__btn { position: relative; z-index: 1; gap: 8px; margin: 1rem; padding: 14px; font-weight: 400; text-transform: capitalize; }
 .members-about__btn svg { width: 21px; height: 21px; }
 .members-about__btn.btn-secondary { background: var(--member-accent); color: #fff; }
-.members-about__btn.btn-secondary:hover { background: var(--color-brand); color: #fff; }
+.members-about__btn.btn-secondary:hover, .members-about__btn.btn-secondary:focus-visible { background: var(--color-brand); color: #fff; }
 @media (max-width: 991px) { .members-about__media .members-about__badge { margin-left: 0; } }
 @media (max-width: 767px) {
   .members-about { display: block; margin: 0 auto; }

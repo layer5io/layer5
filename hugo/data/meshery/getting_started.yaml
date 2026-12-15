@@ -23,7 +23,7 @@ steps:
       - { src: meshery/platforms/helm-icon-color.webp, alt: Meshery Helm Chart, link: "#platform-helm", platform: helm }
       - { src: meshery/platforms/wsl2.svg, alt: WSL2, link: "#platform-wsl2", platform: wsl2 }
       - { src: meshery/platforms/gke.svg, alt: GKE, link: "#platform-gke", platform: gke }
-      - { src: meshery/platforms/docker.svg, alt: Docker, link: "#platform-docker", platform: docker }
+      - { src: meshery/platforms/docker.svg, dark: meshery/platforms/docker_white.svg, alt: Docker, link: "#platform-docker", platform: docker }
     terminal:
       - { color: white, code: "Extracting mesheryctl-latest . . ." }
       - { color: gray, code: "Archive:  /Users/layer5/meshery.zip" }

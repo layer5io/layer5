@@ -41,6 +41,7 @@
       {{ partial "sections/kanvas/kanvas-platform.html" . }}
       {{ partial $quote (merge $q.ala (dict "image" (printf "kanvas/quotes/%s" $q.ala.image))) }}
     </div>
+    {{ partial "components/case-study-banner.html" "infor" }}
     {{ partial "sections/cnm/review-slider.html" . }}
     {{ partial "sections/kanvas/teaser-modal.html" (dict "title" "Kanvas Teaser") }}
   </div>

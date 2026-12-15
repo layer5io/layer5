@@ -111,11 +111,13 @@ main:has(> .hb-page) { padding-block: 0; }
   .hb-toc__toggle { display: inline-flex; }
   .hb-toc__check:not(:checked) ~ .hb-toc__list { display: none; }
   .hb-toc__check:checked ~ .hb-toc__list { margin-bottom: 2rem; }
-  .hb-main { margin: -4rem 0 0 2rem; padding: 0; }
-  .hb-page { font-size: 1rem; }
+  .hb-main { margin: -4rem 1.25rem 0; padding: 0; width: calc(100% - 2.5rem); min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .hb-content { width: 100%; max-width: 100%; overflow-x: hidden; }
+  .hb-page { font-size: 1rem; overflow-x: clip; }
 }
 
 /* ---------- content typography (HandbookWrapper + global Gatsby type scale) */
+.hb-main, .hb-container, .hb-content { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
 .hb-content h1, .hb-content h2, .hb-content h3, .hb-content h4, .hb-content h5, .hb-content h6 { margin: 0; line-height: normal; letter-spacing: normal; }
 .hb-content h2 { font-size: 2.125rem; font-weight: 600; padding-top: 1rem; }
 .hb-content h3 { font-size: 1.75rem; font-weight: 500; }
@@ -162,6 +164,8 @@ main:has(> .hb-page) { padding-block: 0; }
 .hb-content .project-title-icon { display: inline; width: 4%; transform: translate(0, 28%); }
 .hb-content .channels-list { padding-left: 40px; }
 .hb-content .channels-img { display: inline; height: 30px; width: auto; }
+.hb-content .channels-img--docker { fill: #101010; height: 22px; width: auto; aspect-ratio: 1251.74 / 754.67; flex: none; }
+html[data-theme="dark"] .hb-content .channels-img--docker { fill: #FFFDFA; }
 .hb-content .channels-para { display: flex; align-items: center; }
 .hb-content .codes { width: 75%; margin: 1rem 0; }
 @media (max-width: 768px) { .hb-content .codes { width: 100%; } }

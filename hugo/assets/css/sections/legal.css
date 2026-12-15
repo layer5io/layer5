@@ -105,7 +105,7 @@
 /* Trust Center */
 .community-home-subtitle { padding: 3rem 0 1.5rem; text-align: center; }
 .community-home-subtitle h2 { margin: 0; font-size: 1.75rem; font-weight: 500; letter-spacing: normal; line-height: normal; color: var(--color-heading); }
-.community-home-container { display: flex; flex-wrap: wrap; justify-content: center; padding: 1rem 0 4rem; max-width: 900px; margin: 0 auto; }
+.community-home-container { display: flex; flex-wrap: wrap; justify-content: center; padding: 1rem 0 4rem; max-width: 84rem; margin: 0 auto; }
 .handbook-card {
   position: relative; display: block; width: 100%; max-width: 25rem; height: 19rem; margin: 1rem; overflow: hidden;
   border-radius: 5px; box-shadow: 0 5px 10px var(--legal-card-shadow); text-decoration: none; isolation: isolate;

@@ -12,6 +12,13 @@
 }
 .cnm--kanvas-design img { display: inline; }
 .cnm--kanvas-design > .cnm-reviews { align-self: stretch; }
+.cnm--kanvas-design > .case-study-banner { align-self: stretch; width: 100%; }
+.cnm--kanvas-design .case-study-banner__side { overflow: hidden; }
+.cnm--kanvas-design .case-study-banner__side > img,
+.cnm--kanvas-design .case-study-banner__side > .themed-img,
+.cnm--kanvas-design .case-study-banner__side .themed-img img { display: block; width: auto; height: 85px; max-width: 60%; }
+.cnm--kanvas-design .case-study-banner__side--right > img,
+.cnm--kanvas-design .case-study-banner__side--right > .themed-img { max-width: 75%; }
 
 /* Banner */
 .kd-banner {
@@ -175,7 +182,7 @@
   font-size: 1.125rem;
 }
 .kd-popout__left { margin-bottom: 4rem; padding-inline: 6rem; text-align: center; }
-.kd-popout__right { position: relative; display: flex; justify-content: center; width: 100%; height: 450px; }
+.kd-popout__right { position: relative; isolation: isolate; display: flex; justify-content: center; width: 100%; height: 450px; }
 .kd-popout__card {
   --i: 0;
   position: absolute;

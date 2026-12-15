@@ -137,9 +137,9 @@ body.section-cloud-native-management .site-footer { margin-top: 0; }
   background-color: #00b39f;
   transition: 450ms all;
 }
-.cnm-btn:hover {
-  color: #ffffff;
-  background: var(--color-active);
+.cnm-btn:hover, .cnm-btn:focus-visible {
+  color: var(--color-on-brand);
+  background: var(--cnm-keppel);
   box-shadow: 0 2px 10px var(--cnm-shadow-btn);
   text-decoration: none;
 }
@@ -147,13 +147,13 @@ body.section-cloud-native-management .site-footer { margin-top: 0; }
 .cnm-btn:focus-visible { outline: 3px solid var(--cnm-secondary); outline-offset: 3px; }
 .cnm-btn__icon { width: 21px; height: 21px; margin-right: 8px; flex: none; fill: currentColor; }
 .cnm-btn--primary { color: #000000; background: var(--color-highlight); }
-.cnm-btn--primary:hover { color: #000000; background: var(--color-highlight); }
+.cnm-btn--primary:hover, .cnm-btn--primary:focus-visible { color: #000000; background: var(--color-highlight-hover); }
 .cnm-btn--primary:active { background: var(--color-highlight); }
 .cnm-btn--secondary { color: #ffffff; background: var(--cnm-secondary); }
-.cnm-btn--secondary:hover { color: #ffffff; background: var(--cnm-keppel); }
+.cnm-btn--secondary:hover, .cnm-btn--secondary:focus-visible { color: #ffffff; background: var(--cnm-keppel); }
 .cnm-btn--secondary:active { color: #326d62; background: var(--cnm-secondary); }
 .cnm-btn--outlined { background: transparent; border: 2px solid var(--cnm-white-black); color: var(--cnm-white-black); }
-.cnm-btn--outlined:hover { background: transparent; color: var(--cnm-white-black); }
+.cnm-btn--outlined:hover, .cnm-btn--outlined:focus-visible { background: transparent; color: var(--cnm-white-black); }
 
 /* Phase 4 island placeholders keep their first state visible. */
 [data-island] { position: relative; }

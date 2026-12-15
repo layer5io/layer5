@@ -14,8 +14,11 @@
       <video class="mshr-video" autoplay muted loop playsinline controls aria-label="Meshery dashboard demo">
         <source src="{{ partial "functions/href.html" "/video/meshery/dashboard.webm" }}" type="video/webm">
       </video>
-      <a class="cnm-btn cnm-btn--primary mshr-banner-btn mshr-align-btn" href="https://github.com/meshery/meshery" target="_blank" rel="noreferrer">
-        {{- partial "sections/meshery/icon.html" (dict "name" "github" "class" "cnm-btn__icon") -}}Star the Repository</a>
+      <a class="mshr-star-cta" href="https://github.com/meshery/meshery" target="_blank" rel="noreferrer" aria-label="Star Meshery on GitHub">
+        {{- partial "sections/meshery/icon.html" (dict "name" "star" "class" "mshr-star-cta__icon") -}}
+        <span class="mshr-star-cta__label">Star Meshery on GitHub</span>
+        <span class="mshr-star-cta__count" data-star-count hidden></span>
+      </a>
     </div>
   </div>
 </div>

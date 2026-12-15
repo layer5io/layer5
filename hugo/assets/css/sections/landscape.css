@@ -308,7 +308,7 @@ main:has(> .landscape-page) { padding-block: 0; }
 .landscape-subscribe input.subscribe-email:not(#ls-x):is(:hover, :focus) { border-color: #00b39f; }
 .landscape-subscribe .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .landscape-subscribe__btn.btn { min-width: 170px; margin: 1.5625rem .3125rem 0; padding: 14px; font-family: inherit; font-size: 1rem; font-weight: 400; line-height: normal; color: #fff; background: #00b39f; }
-.landscape-subscribe__btn.btn:hover { color: #fff; background: #00b39f; box-shadow: 0 2px 10px rgb(0 0 0 / .4); }
+.landscape-subscribe__btn.btn:hover, .landscape-subscribe__btn.btn:focus-visible { color: #fff; background: var(--color-brand); box-shadow: 0 2px 10px rgb(0 0 0 / .4); }
 .landscape-subscribe .form-status { margin: 0 1.5625rem; font-size: 1rem; }
 .landscape-subscribe .form-status:empty { display: none; }
 @media (max-width: 1050px) { .landscape-subscribe__fields { justify-content: center; } }
