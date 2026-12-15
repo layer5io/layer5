@@ -14,9 +14,19 @@ function createDeferredComponent(loader) {
     });
   };
   const LoadableComponent = loadable(load);
-  const Deferred = (props) =>
-    Loaded ? <Loaded {...props} /> : <LoadableComponent {...props} />;
-  Deferred.preload = load;
+  const Deferred = ({ fallback, ...props }) =>
+    Loaded ? (
+      <Loaded {...props} />
+    ) : (
+      <LoadableComponent fallback={fallback} {...props} />
+    );
+  Deferred.preload = (attempts = 3) =>
+    load().catch((err) => {
+      if (attempts <= 1) throw err;
+      return new Promise((resolve) => setTimeout(resolve, 250)).then(() =>
+        Deferred.preload(attempts - 1),
+      );
+    });
   return Deferred;
 }
 
@@ -51,7 +61,9 @@ export const preloadDeferredMdxComponents = () => {
       tasks.push(component.preload());
     }
   }
-  return tasks.length ? Promise.all(tasks).catch(() => {}) : undefined;
+  // Propagate fatal preload exhaustion so Gatsby keeps static SSR HTML intact
+  // rather than hydrating null over SSR-rendered code blocks or CTAs.
+  return tasks.length ? Promise.all(tasks) : undefined;
 };
 
 export const wrapRootElement = createWrapRootElement({

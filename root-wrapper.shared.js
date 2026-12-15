@@ -120,11 +120,17 @@ export const createWrapRootElement = ({
 
     // Drop only the newline the MDX compiler appends; trim() would also strip
     // meaningful indentation on the first line (e.g. a nested YAML snippet).
+    const trimmedCode = code.replace(/\r?\n$/, "");
     const language = child.props.className?.replace(/^language-/, "");
     return (
       <Code
-        codeString={code.replace(/\r?\n$/, "")}
+        codeString={trimmedCode}
         language={language || undefined}
+        fallback={
+          <pre>
+            <code>{trimmedCode}</code>
+          </pre>
+        }
       />
     );
   };
