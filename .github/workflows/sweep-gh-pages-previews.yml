@@ -80,29 +80,30 @@ jobs:
                     continue;
                   }
 
-                  // Check age against MAX_AGE_DAYS.
-                  const ts = Number(git('log', '-1', '--format=%ct', '--', relPath).trim()) || 0;
-                  if (ts > 0 && now - ts > maxAgeSeconds) {
-                    toRemove.push({ relPath, reason: `older than ${process.env.MAX_AGE_DAYS} days` });
-                    continue;
-                  }
-
-                  // Re-query PR state on every attempt so reopened PRs are never swept.
+                  // Re-query PR state first so open or reopened PRs are never swept by age.
+                  let prState = null;
                   try {
                     const { data: pr } = await github.rest.pulls.get({
                       owner: context.repo.owner,
                       repo: context.repo.repo,
                       pull_number: prNumber,
                     });
-                    if (pr.state === 'closed') {
-                      toRemove.push({ relPath, reason: 'PR is closed/merged' });
-                    }
+                    prState = pr.state;
                   } catch (err) {
                     if (err.status === 404) {
                       toRemove.push({ relPath, reason: 'PR not found' });
-                    } else {
-                      core.warning(`Could not query PR #${prNumber}: ${err.message}`);
+                      continue;
                     }
+                    core.warning(`Could not query PR #${prNumber}: ${err.message}`);
+                  }
+
+                  // Only apply age-based removal (and closed-PR cleanup) to closed PRs.
+                  if (prState === 'closed') {
+                    const ts = Number(git('log', '-1', '--format=%ct', '--', relPath).trim()) || 0;
+                    const reason = ts > 0 && now - ts > maxAgeSeconds
+                      ? `PR is closed/merged and older than ${process.env.MAX_AGE_DAYS} days`
+                      : 'PR is closed/merged';
+                    toRemove.push({ relPath, reason });
                   }
                 }
               }
