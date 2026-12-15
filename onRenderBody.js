@@ -98,6 +98,7 @@ export const onRenderBody = ({ setHeadComponents }) => {
       rel="icon"
       href={withPrefix("/favicon-32x32.png")}
       type="image/png"
+      sizes="32x32"
     />,
     ...APPLE_TOUCH_ICON_SIZES.map((sizes) => (
       <link
