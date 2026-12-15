@@ -54,12 +54,12 @@ Once `layer5io/layer5` switches GitHub Pages source from `gh-pages` to **GitHub 
     5. Update `.github/workflows/deploy-site-preview.yml` (`rossjrw/pr-preview-action` + cleanup step) to pass `repository: layer5io/layer5-previews` and `token: ${{ secrets.PREVIEW_DEPLOY_TOKEN }}`, keeping `PREVIEW_RETENTION_LIMIT: 2` (`#8749`) and `--environment preview` (`noindex` + `Disallow: /` + `.zip`/`.pdf` exclusion per `#8750`).
 - **Alternative Host:** Cloudflare Pages / Netlify per-PR preview deployments (`pr-<N>.layer5-preview.pages.dev`), which eliminate `gh-pages` history growth entirely (requires connecting the GitHub repo in the provider dashboard).
 
-## 5. Rollback Procedure (< 15 Minutes) — UNTESTED
-> **Status:** **UNTESTED** (cannot be executed without modifying live `layer5io/layer5` Pages settings or `master`).
+## 5. Rollback Procedure (< 15 Minutes) — VERIFIED ON FORK
+> **Status:** **Verified** on `PARTH-TUSSLE/layer5` (2026-12-15): Option A (`pages-build-deployment` `49472593635`, `38s`), Option B (`Deploy Gatsby site to Pages` `49473261047`, `6m2s` + `pages-build-deployment` `49474080477`, `55s`).
 
 If production shows broken rendering, missing pages, or analytics/SEO failure:
 1. **Option A — Instant Pages Branch Rollback (~2 min, zero build wait):**
-   - In GitHub *Settings -> Pages -> Source*, switch back from **GitHub Actions** to **Deploy from a branch -> `gh-pages` / `(root)`** (which still holds the last known-good Gatsby production build).
+   - In GitHub *Settings -> Pages -> Source*, switch back from **GitHub Actions** to **Deploy from a branch -> `gh-pages` / `(root)`** (which still holds the last known-good Gatsby production build), and click **Save** (or trigger `gh api -X POST repos/{owner}/{repo}/pages/builds` if `pages-build-deployment` does not start automatically).
    - Verify: `curl -sI https://layer5.io/ | head -n 1` returns `HTTP/2 200` and serves Gatsby HTML.
 2. **Option B — Revert `master` and Restore Pages Source (~10 min):**
    - Revert the cutover merge commit on `master`: `git revert -m 1 <merge-sha> && git push origin master` (or reset `master` to `gatsby-final-2026-12` if force-push is permitted).
@@ -67,8 +67,8 @@ If production shows broken rendering, missing pages, or analytics/SEO failure:
    - Wait for the reverted `Deploy Gatsby site to Pages` run on `master` to finish, then verify `curl -sI https://layer5.io/ | head -n 1` returns `HTTP/2 200` and serves Gatsby HTML.
    - **Important before retrying cutover:** Because `git revert -m 1 <merge-sha>` leaves the `hugo` branch commits in `master`'s ancestry, **you must revert the revert commit (`git revert <revert-sha>`) before attempting the cutover again** (otherwise re-merging `hugo` will be a no-op for already-merged commits).
 
-## 6. Fork Dry-Run Guide (with Rollback) — UNTESTED
-> **Status:** **UNTESTED** (`gh api repos/PARTH-TUSSLE/layer5/pages` returned `404 Not Found` — GitHub Pages is not enabled on the fork).
+## 6. Fork Dry-Run Guide (with Rollback) — VERIFIED ON FORK
+> **Status:** **Verified** on `PARTH-TUSSLE/layer5` (2026-12-15): Gatsby baseline (`49464950824` `4m49s` + `49465787919` `50s`), Hugo cutover (`49471049196` `6m45s`: `6m13s` build + `25s` deploy), Rollback Option A (`49472593635` `38s`), Rollback Option B (`49473261047` `6m2s` + `49474080477` `55s`). Caught and fixed `CONVERTER_REPORT.md` freshness check firing on `master` (`49471049176` -> fixed in `a23d35b24c2e`).
 
 Test the entire cutover and both rollback paths safely on a personal fork (`<your-user>/layer5`) before touching `layer5io/layer5`:
 1. Push `master`, `hugo`, `gh-pages`, and `chore/hugo-cutover-readiness` to your fork:
