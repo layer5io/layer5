@@ -75,7 +75,6 @@
     "gatsby-plugin-anchor-links": "^1.2.1",
     "gatsby-plugin-feed": "^5.16.0",
     "gatsby-plugin-image": "^3.16.0",
-    "gatsby-plugin-manifest": "^5.16.0",
     "gatsby-plugin-mdx": "^5.16.0",
     "gatsby-plugin-netlify": "^5.1.1",
     "gatsby-plugin-robots-txt": "^1.8.0",
