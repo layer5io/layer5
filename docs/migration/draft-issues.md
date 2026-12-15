@@ -75,4 +75,5 @@ The following cutover steps requested for the Gatsby -> Hugo migration are not y
   - [ ] Run Google Tag Assistant / GA4 Realtime verification (cookie consent gating + `GTM-PS26QB9`)
   - [ ] Complete +24h, +1w, and +4w GSC coverage/404/traffic parity checks
   - [ ] Retire `.github/workflows/deploy-hugo-preview.yml` in a follow-up PR on `master`
+  - [ ] Remove the `CONVERTER_REPORT.md` freshness check (`.github/workflows/hugo-migration.yml`) after cutover
   ```

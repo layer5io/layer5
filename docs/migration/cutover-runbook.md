@@ -59,12 +59,12 @@ Once `layer5io/layer5` switches GitHub Pages source from `gh-pages` to **GitHub 
 
 If production shows broken rendering, missing pages, or analytics/SEO failure:
 1. **Option A — Instant Pages Branch Rollback (~2 min, zero build wait):**
-   - In GitHub *Settings -> Pages -> Source*, switch back from **GitHub Actions** to **Deploy from a branch -> `gh-pages` / `(root)`** (which still holds the last known-good Gatsby production build), and click **Save** (or trigger `gh api -X POST repos/{owner}/{repo}/pages/builds` if `pages-build-deployment` does not start automatically).
-   - Verify: `curl -sI https://layer5.io/ | head -n 1` returns `HTTP/2 200` and serves Gatsby HTML.
+   - In GitHub *Settings -> Pages -> Source*, switch back from **GitHub Actions** to **Deploy from a branch -> `gh-pages` / `(root)`** (which serves `gh-pages` as of cutover time — the last known-good Gatsby production build), and click **Save** (or trigger `gh api -X POST repos/{owner}/{repo}/pages/builds` if `pages-build-deployment` does not start automatically).
+   - Verify: `curl -sI https://layer5.io/ | head -n 1` returns `HTTP/2 200`, serves Gatsby HTML, and GitHub Pages custom domain remains `layer5.io` with **Enforce HTTPS** enabled.
 2. **Option B — Revert `master` and Restore Pages Source (~10 min):**
    - Revert the cutover merge commit on `master`: `git revert -m 1 <merge-sha> && git push origin master` (or reset `master` to `gatsby-final-2026-12` if force-push is permitted).
-   - In GitHub *Settings -> Pages -> Source*, switch back from **GitHub Actions** to **Deploy from a branch -> `gh-pages` / `(root)`** so Gatsby's `build-and-deploy-site.yml` (`JamesIves/github-pages-deploy-action` pushing to `gh-pages`) publishes to production again.
-   - Wait for the reverted `Deploy Gatsby site to Pages` run on `master` to finish, then verify `curl -sI https://layer5.io/ | head -n 1` returns `HTTP/2 200` and serves Gatsby HTML.
+   - In GitHub *Settings -> Pages -> Source*, switch back from **GitHub Actions** to **Deploy from a branch -> `gh-pages` / `(root)`** so Gatsby's `build-and-deploy-site.yml` (`JamesIves/github-pages-deploy-action` pushing to `gh-pages`) publishes to production again, and trigger `gh api -X POST repos/{owner}/{repo}/pages/builds` (or click **Save**) if needed.
+   - Wait for the reverted `Deploy Gatsby site to Pages` run on `master` (and `pages-build-deployment`) to finish, then verify `curl -sI https://layer5.io/ | head -n 1` returns `HTTP/2 200`, serves Gatsby HTML, and GitHub Pages custom domain remains `layer5.io` with **Enforce HTTPS** enabled.
    - **Important before retrying cutover:** Because `git revert -m 1 <merge-sha>` leaves the `hugo` branch commits in `master`'s ancestry, **you must revert the revert commit (`git revert <revert-sha>`) before attempting the cutover again** (otherwise re-merging `hugo` will be a no-op for already-merged commits).
 
 ## 6. Fork Dry-Run Guide (with Rollback) — VERIFIED ON FORK
