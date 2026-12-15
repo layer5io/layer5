@@ -6,42 +6,91 @@ import Button from "../../../reusecore/Button";
 import svgBackground from "../../../assets/images/homePage-images/background.svg";
 import playIcon from "../../../assets/images/homePage-images/play-button.webp";
 
-// Defer loading react-player until the user hovers or clicks play.
+import BannerSectionWrapper from "./statement.style";
+import imgHero from "../../../assets/images/meshery-dashboard-hero-image.webp";
+
+// Defer loading react-player until the user hovers, touches, focuses, or clicks play.
 const ReactPlayer = loadable(() => import("react-player/youtube"), {
   ssr: false,
 });
 
-import BannerSectionWrapper from "./statement.style";
+class PlayerErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
 
-import imgHero from "../../../assets/images/meshery-dashboard-hero-image.webp";
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch() {
+    if (this.props.onError) {
+      this.props.onError();
+    }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return null;
+    }
+    return this.props.children;
+  }
+}
 
 const BannerDefault = () => {
   const [showPlayer, setShowPlayer] = useState(false);
   const videoWrapperRef = useRef(null);
   const posterRef = useRef(null);
 
-  // Preload the player chunk on hover or focus so clicks start immediately.
-  const preloadPlayer = () => ReactPlayer.preload();
+  // Preload the player chunk on hover, touch, or focus so clicks start quickly.
+  const preloadPlayer = () => {
+    Promise.resolve(ReactPlayer.preload()).catch(() => {});
+  };
 
-  // Move focus into the player iframe once mounted so keyboard Tab reaches controls.
+  const handlePlayerFailure = () => setShowPlayer(false);
+
+  // Move focus into the player iframe once mounted so keyboard Tab reaches controls,
+  // and restore the poster if the player fails to appear.
   useEffect(() => {
     if (!showPlayer) return undefined;
-    let attempts = 0;
-    const timer = window.setInterval(() => {
+    const wrapper = videoWrapperRef.current;
+    if (!wrapper) return undefined;
+
+    const focusIframe = () => {
+      const iframe = wrapper.querySelector("iframe");
+      if (!iframe) return false;
       const active = document.activeElement;
-      if (active && active !== posterRef.current && active !== document.body) {
-        window.clearInterval(timer);
-        return;
-      }
-      const iframe = videoWrapperRef.current?.querySelector("iframe");
-      if (iframe) {
+      if (!active || active === posterRef.current || active === document.body) {
         iframe.focus({ preventScroll: true });
-        window.clearInterval(timer);
-        return;
       }
-      if (++attempts >= 100) window.clearInterval(timer);
-    }, 100);
-    return () => window.clearInterval(timer);
+      return true;
+    };
+
+    if (focusIframe()) return undefined;
+
+    let observer;
+    const timeoutId = window.setTimeout(() => {
+      if (observer) observer.disconnect();
+      if (!wrapper.querySelector("iframe")) {
+        setShowPlayer(false);
+      }
+    }, 15000);
+
+    if (typeof MutationObserver !== "undefined") {
+      observer = new MutationObserver(() => {
+        if (focusIframe()) {
+          window.clearTimeout(timeoutId);
+          observer.disconnect();
+        }
+      });
+      observer.observe(wrapper, { childList: true, subtree: true });
+    }
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      if (observer) observer.disconnect();
+    };
   }, [showPlayer]);
 
   return (
@@ -92,14 +141,17 @@ const BannerDefault = () => {
           <Col $sm={12} $md={6} $lg={6} className="right-col">
             <div className="vidHero" ref={videoWrapperRef}>
               {showPlayer && (
-                <ReactPlayer
-                  url="https://youtu.be/qaoYRP3oLok"
-                  playing
-                  controls
-                  width="100%"
-                  height="100%"
-                  className="embedVideo"
-                />
+                <PlayerErrorBoundary onError={handlePlayerFailure}>
+                  <ReactPlayer
+                    url="https://youtu.be/qaoYRP3oLok"
+                    playing
+                    controls
+                    width="100%"
+                    height="100%"
+                    className="embedVideo"
+                    onError={handlePlayerFailure}
+                  />
+                </PlayerErrorBoundary>
               )}
               {/* Keep the poster mounted behind the player so the box stays filled
                   while the player chunk and YouTube iframe load. */}
@@ -110,6 +162,7 @@ const BannerDefault = () => {
                 aria-label="Play video: Kanvas designer"
                 tabIndex={showPlayer ? -1 : undefined}
                 onMouseEnter={preloadPlayer}
+                onTouchStart={preloadPlayer}
                 onFocus={preloadPlayer}
                 onClick={() => setShowPlayer(true)}
               >
