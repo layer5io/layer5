@@ -128,7 +128,7 @@ main:has(> .academy-page) { padding-block: 0; }
 }
 .academy-page .ac-features__left { text-align: center; margin-bottom: 4rem; padding-inline: 6rem; }
 .academy-page .ac-features__left h2 { font-size: 3.125rem; font-weight: 600; }
-.academy-page .ac-features__right { position: relative; width: 100%; height: 450px; display: flex; justify-content: center; }
+.academy-page .ac-features__right { position: relative; isolation: isolate; width: 100%; height: 450px; display: flex; justify-content: center; }
 .academy-page .ac-features img { border-radius: 10px; }
 @media (max-width: 62rem) { .academy-page .ac-features__left h2 { font-size: 2.125rem; } }
 @media (max-width: 999px) {
