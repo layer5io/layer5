@@ -36,7 +36,7 @@ test("GitHub pattern keeps field optional and accepts valid profile URLs", () =>
     "https://www.github.com/Prakhar1Ojha/",
     "https://GitHub.com/Prakhar1Ojha",
     "HTTPS://WWW.GITHUB.COM/layer5-io/",
-    "https://github.com/user_name-1",
+    "https://github.com/user-name-1",
   ]) {
     assert.equal(
       matchesOptionalHtmlPattern(GITHUB_PROFILE_URL_PATTERN, url),
@@ -46,9 +46,10 @@ test("GitHub pattern keeps field optional and accepts valid profile URLs", () =>
   }
 });
 
-test("GitHub pattern rejects A-z punctuation handles, unescaped-dot spoofing, and incomplete paths", () => {
+test("GitHub pattern rejects underscores, A-z punctuation handles, unescaped-dot spoofing, and incomplete paths", () => {
   const re = compileHtmlPattern(GITHUB_PROFILE_URL_PATTERN, "v");
   for (const url of [
+    "https://github.com/user_name-1",
     "https://github.com/foo^bar",
     "https://github.com/foo[bar]",
     "https://github.com/foo`bar",

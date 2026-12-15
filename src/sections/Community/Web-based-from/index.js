@@ -46,8 +46,8 @@ const MemberFormFour = ({
         Commonly asked questions about general engagement expectations and
         information focal to internship programs. See the{" "}
         <Link to="/community">Layer5 Community</Link> and{" "}
-        <Link to="/careers/programs">Open Source Internship Programs</Link> for
-        additional information.
+        <Link to="/careers/programs">Open Source Internship Programs</Link>{" "}
+        for additional information.
       </p>
       <Formik
         initialValues={{
@@ -75,14 +75,14 @@ const MemberFormFour = ({
             What can I expect from Layer5? What does Layer5 expect of me?
           </p>
           <p className="para label">
-            The Layer5 community expects you to get as much or more out of your
-            time than you give to the projects. We expect earnest effort from
-            its contributors. What “earnest effort” means is different for each
-            community member as all have different circumstances. Suffice to
-            say, the more you put into your efforts, the greater your reward
-            will be. Most community contributors stay with the project for many
-            months, if not indefinitely. Length of involvement is entirely up to
-            the individual community member.
+            The Layer5 community expects you to get as much or more out of
+            your time than you give to the projects. We expect earnest effort
+            from its contributors. What “earnest effort” means is different
+            for each community member as all have different circumstances.
+            Suffice to say, the more you put into your efforts, the greater
+            your reward will be. Most community contributors stay with the
+            project for many months, if not indefinitely. Length of
+            involvement is entirely up to the individual community member.
           </p>
           <label>
             <Field type="checkbox" name="expect" className="form-check" />
@@ -96,32 +96,37 @@ const MemberFormFour = ({
             We try to elevate the works of our contributors. All of our
             community members are proud of their work and so are we! We want
             their work and names to be recognized across our collective
-            technology industry. Be sure to follow and engage with these Twitter
-            accounts, YouTube, and LinkedIn accounts.
+            technology industry. Be sure to follow and engage with these
+            Twitter accounts, YouTube, and LinkedIn accounts.
           </p>
           <label>
-            <Field type="checkbox" name="highlighted" className="form-check" />
+            <Field
+              type="checkbox"
+              name="highlighted"
+              className="form-check"
+            />
             <span>Ok</span>
           </label>
           <p className="form-name">
-            Are community contributors paid? Are internships paid? What do I get
-            in return?
+            Are community contributors paid? Are internships paid? What do I
+            get in return?
           </p>
           <p className="para label">
             With few exceptions, generally community contributors and interns
             are not paid. Those that participate through Google Summer of Code
-            or LFX do receive a stipend at the culmination of their internship.
-            The largest return on time invested in the community for any
-            contributor is the knowledge, relationships, recognition, and
-            experience gained throughout their engagement. Their participation
-            affords them an opportunity to work with world-class engineers,
-            gives focus and purpose to their learning efforts on technologies
-            they otherwise may not understand, and exposes their work broadly to
-            the Cloud Native community. Letters of recommendation, mentorship
-            and coaching, introduction to engineers at globally-recognized
-            technology companies, potential contract or full-time work at
-            Layer5, public writing and speaking opportunities are all examples
-            of benefits those that participate can receive for their time spent.
+            or LFX do receive a stipend at the culmination of their
+            internship. The largest return on time invested in the community
+            for any contributor is the knowledge, relationships, recognition,
+            and experience gained throughout their engagement. Their
+            participation affords them an opportunity to work with world-class
+            engineers, gives focus and purpose to their learning efforts on
+            technologies they otherwise may not understand, and exposes their
+            work broadly to the Cloud Native community. Letters of
+            recommendation, mentorship and coaching, introduction to engineers
+            at globally-recognized technology companies, potential contract or
+            full-time work at Layer5, public writing and speaking
+            opportunities are all examples of benefits those that participate
+            can receive for their time spent.
           </p>
           <label>
             <Field type="checkbox" name="paid" className="form-check" />
@@ -132,11 +137,11 @@ const MemberFormFour = ({
             LinkedIn. Am I encouraged to do the same?
           </p>
           <p className="para label">
-            Yes! We welcome you to affiliate with the community and projects. We
-            consider this affiliation helpful in boosting your profile and
-            resume in context of job searches and overall in general. Be sure to
-            update your profile, and be social about your activities. We love to
-            highlight our members!
+            Yes! We welcome you to affiliate with the community and projects.
+            We consider this affiliation helpful in boosting your profile and
+            resume in context of job searches and overall in general. Be sure
+            to update your profile, and be social about your activities. We
+            love to highlight our members!
           </p>
           <label>
             <Field type="checkbox" name="affiliated" className="form-check" />
