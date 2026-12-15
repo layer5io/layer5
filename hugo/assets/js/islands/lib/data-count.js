@@ -2,7 +2,8 @@
    without React. Pure helpers (countAt, formatCount) are unit tested in scripts/test/data-widget.test.mjs. */
 
 /* countUp.js easeOutExpo: t elapsed ms, b start, c change, d duration ms. */
-export const easeOutExpo = (t, b, c, d) => (c * (-Math.pow(2, (-10 * t) / d) + 1) * 1024) / 1023 + b;
+export const easeOutExpo = (t, b, c, d) =>
+  (c * (-Math.pow(2, (-10 * t) / d) + 1) * 1024) / 1023 + b;
 
 /* Value shown `elapsed` ms into a count from `from` to `to` over `duration` ms. countUp.js "smart easing": a change
    larger than 999 runs linearly to within 333 of the end in the first half, then eases out over the second half. */
@@ -20,9 +21,12 @@ export function countAt(elapsed, from, to, duration) {
 }
 
 /* "161614" -> "161,614" (+ suffix), like CountUp with separator "," and no decimals. */
-export function formatCount(n, sep = '', suffix = '') {
-  const s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
-  return `${n < 0 ? '-' : ''}${s}${suffix}`;
+export function formatCount(n, sep = "", suffix = "") {
+  const s = String(Math.round(Math.abs(n))).replace(
+    /\B(?=(\d{3})+(?!\d))/g,
+    sep,
+  );
+  return `${n < 0 ? "-" : ""}${s}${suffix}`;
 }
 
 /* Animates el's text from `from` to `to`; returns a cancel function. onFrame(value) sees every frame's value. */

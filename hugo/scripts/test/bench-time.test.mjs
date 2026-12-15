@@ -1,6 +1,6 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { parseGnuTime, parseBsdTime, parseGoMemory, detectMethod } from '../bench.mjs';
+import test from "node:test";
+import assert from "node:assert/strict";
+import { parseGnuTime, parseBsdTime, parseGoMemory, detectMethod } from "../bench.mjs";
 
 const gnuSample = `
 	Command being timed: "hugo --contentDir .bench/content"
@@ -62,13 +62,13 @@ const bsdAlternativeSample = `
 268435456 maximum resident set size
 `;
 
-test('parseGnuTime: parses seconds and calculates MB from kbytes', () => {
+test("parseGnuTime: parses seconds and calculates MB from kbytes", () => {
   const res = parseGnuTime(gnuSample);
   assert.equal(res.build_seconds, 2.15);
   assert.equal(res.memory_mb, 212); // Math.round(217088 / 1024)
 });
 
-test('parseGnuTime: parses mm:ss and hh:mm:ss time formats', () => {
+test("parseGnuTime: parses mm:ss and hh:mm:ss time formats", () => {
   const resMin = parseGnuTime(gnuMinutesSample);
   assert.equal(resMin.build_seconds, 72.34);
   assert.equal(resMin.memory_mb, 100);
@@ -78,36 +78,36 @@ test('parseGnuTime: parses mm:ss and hh:mm:ss time formats', () => {
   assert.equal(resHour.memory_mb, 50);
 });
 
-test('parseGnuTime: throws on invalid output', () => {
-  assert.throws(() => parseGnuTime('random output without stats'), /missing elapsed time or max RSS/);
+test("parseGnuTime: throws on invalid output", () => {
+  assert.throws(() => parseGnuTime("random output without stats"), /missing elapsed time or max RSS/);
 });
 
-test('parseBsdTime: parses real time and calculates MB from bytes', () => {
+test("parseBsdTime: parses real time and calculates MB from bytes", () => {
   const res = parseBsdTime(bsdSample);
   assert.equal(res.build_seconds, 1.45);
   assert.equal(res.memory_mb, 207); // Math.round(217088000 / 1048576)
 });
 
-test('parseBsdTime: parses alternative whitespace and values', () => {
+test("parseBsdTime: parses alternative whitespace and values", () => {
   const res = parseBsdTime(bsdAlternativeSample);
   assert.equal(res.build_seconds, 12.34);
   assert.equal(res.memory_mb, 256); // 268435456 / 1048576 = 256
 });
 
-test('parseBsdTime: throws on invalid output', () => {
-  assert.throws(() => parseBsdTime('random output without stats'), /missing real time or max RSS/);
+test("parseBsdTime: throws on invalid output", () => {
+  assert.throws(() => parseBsdTime("random output without stats"), /missing real time or max RSS/);
 });
 
-test('parseGoMemory: extracts Sys MB from Hugo output', () => {
-  assert.equal(parseGoMemory('Sys = 120.9 MB\nAlloc = 75 MB'), 121);
-  assert.equal(parseGoMemory('No memory stats here'), 0);
+test("parseGoMemory: extracts Sys MB from Hugo output", () => {
+  assert.equal(parseGoMemory("Sys = 120.9 MB\nAlloc = 75 MB"), 121);
+  assert.equal(parseGoMemory("No memory stats here"), 0);
 });
 
-test('detectMethod: returns a valid method string for current platform', () => {
+test("detectMethod: returns a valid method string for current platform", () => {
   const method = detectMethod();
   assert.match(method, /^(gnu-time-max-rss|bsd-time-max-rss|go-printMemoryUsage-approx)$/);
-  if (process.platform === 'win32') {
-    assert.equal(method, 'go-printMemoryUsage-approx');
+  if (process.platform === "win32") {
+    assert.equal(method, "go-printMemoryUsage-approx");
   }
 });
 
