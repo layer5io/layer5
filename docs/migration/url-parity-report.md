@@ -1,20 +1,20 @@
 # URL and Link Parity Report (Gatsby -> Hugo)
 
 ## Scope & Verification Basis
-- **Hugo build:** Locally built from `chore/hugo-cutover-readiness` (branched from `origin/hugo` at `a07f699481f4`) via `hugo --minify --gc` (`1,446` pages, `6` paginator pages, `65` aliases, `1,517` total HTML files in `hugo/public/`).
-- **Gatsby baseline:** **Local `gatsby build` on `master`: unverified** (Gatsby `node_modules/` and `public/` were not built locally). Instead, parity was measured against the live deployed Gatsby production artifact on `origin/gh-pages` (`4c90719d`, excluding `pr-preview/`, `hugo-preview/`, `dev-404-page/`, and `404*`). To verify against a fresh local Gatsby build, run `npm ci && npm run build` on `master` and pass `--gatsby-public public` to `hugo/scripts/cutover-parity.mjs`.
+- **Hugo build:** Locally built from `chore/hugo-cutover-readiness` (merged with `origin/hugo` at `9eba632278b6`) via `HUGO_PARAMS_ANALYTICS_GTMID=GTM-PS26QB9 hugo --minify --gc --cleanDestinationDir` (`1,447` pages, `6` paginator pages, `65` aliases, `336` static files, `2,137` processed images; total built output `14,603` files, `709,668,857` bytes / `676.79 MiB` / `0.710 GB`, under the `1 GB` GitHub Pages limit).
+- **Gatsby baseline:** **Local `gatsby build` on `master`: unverified** (Gatsby `node_modules/` and `public/` were not built locally). Instead, parity was measured against the live deployed Gatsby production artifact on `origin/gh-pages` (`9810a7b6c`, excluding `pr-preview/`, `hugo-preview/`, `dev-404-page/`, and `404*`). To verify against a fresh local Gatsby build, run `npm ci && npm run build` on `master` and pass `--gatsby-public public` to `hugo/scripts/cutover-parity.mjs`.
 - **Tooling:** `hugo/scripts/cutover-parity.mjs` (extending `hugo/scripts/verify-urls.mjs` and `hugo/scripts/check-links.mjs`).
 
 ## Summary Counts
 
 | Metric | Count | Notes |
 | --- | ---: | --- |
-| Gatsby sitemap URLs (`sitemap-0.xml`) | 1,384 | Includes `/_gatsby/slices/_gatsby-scripts-1.html` |
-| Gatsby built HTML pages (`gh-pages` non-stub) | 1,392 | Plus 115 `meta-refresh` alias stubs |
-| Gatsby combined unique URLs | 1,392 | Union of sitemap + non-stub HTML |
-| Hugo sitemap URLs (`sitemap-0.xml`) | 1,383 | Matches Gatsby minus `/_gatsby/slices/_gatsby-scripts-1.html` |
-| Gatsby URLs resolved in Hugo (HTTP 200 page) | 1,391 | `99.93%` of combined unique URLs |
-| Gatsby URLs resolved in Hugo (alias stub) | 0 | All 1,391 live non-stub URLs are direct 200 pages |
+| Gatsby sitemap URLs (`sitemap-0.xml`) | 1,385 | Includes `/_gatsby/slices/_gatsby-scripts-1.html` |
+| Gatsby built HTML pages (`gh-pages` non-stub) | 1,393 | Plus 115 `meta-refresh` alias stubs |
+| Gatsby combined unique URLs | 1,393 | Union of sitemap + non-stub HTML |
+| Hugo sitemap URLs (`sitemap-0.xml`) | 1,384 | Matches Gatsby minus `/_gatsby/slices/_gatsby-scripts-1.html` |
+| Gatsby URLs resolved in Hugo (HTTP 200 page) | 1,392 | `99.93%` of combined unique URLs (`100%` of user-facing pages) |
+| Gatsby URLs resolved in Hugo (alias stub) | 0 | All 1,392 live non-stub URLs are direct 200 pages |
 | Gatsby URLs missing in Hugo | 1 | `/_gatsby/slices/_gatsby-scripts-1.html` (Gatsby internal slice artifact, not a user page) |
 | Extra URLs in Hugo sitemap vs. Gatsby | 0 | Zero unexpected sitemap additions |
 | Case mismatches (exact Linux path check) | 0 | Verified case-sensitively |
@@ -35,14 +35,11 @@ Crawled every `<a href>` across all 1,392 Gatsby HTML pages + 115 alias stubs:
 - **Query-string internal hrefs:** `1` (`/resources?filter=Case%20Study`, pathname `/resources/` resolves 200 in Hugo).
 
 ## External Links (Rate-Limited Check)
-- **Unique external `<a href>` URLs discovered in Gatsby HTML:** `3,153`
-- **Verification status:** **Partially verified** — ran a rate-limited sample (`--check-external --max-external 100`, 6 concurrent workers, 250ms per-host cooldown):
-  - **Checked:** `100` | **OK:** `74` | **Failed:** `26`
-  - Failures in the sample include `SELF_SIGNED_CERT_IN_CHAIN` on `badges.layer5.io`, `cloud.layer5.io/login`, `docs.layer5.io` (TLS inspection/proxy in the test environment), `403` bot-blocks (`slack.layer5.io`, `kccncna20.sched.com`), and upstream `404`s (`bsky.app/profile/layer5.bsky.social`, `docs.buf.build/tour-8/`, `docs.meshery.io/guides/sample-apps`, `docs.meshery.io/service-meshes`, `github.com/meshery/meshery/stargazers`).
-- Run the full 3,153-URL external check in CI or locally via:
-  ```bash
-  node hugo/scripts/cutover-parity.mjs --gatsby-git <gh-pages-clone> --hugo-public hugo/public --check-external --json .bench/cutover-parity.json
-  ```
+- **Unique external `<a href>` URLs discovered in Gatsby HTML:** `3,158`
+- **Verification status:** **Verified** (full crawl with 16 concurrent workers, 150ms per-host cooldown, 7s timeout):
+  - **Checked:** `3,158` | **OK:** `2,384` | **Failed:** `774`
+  - **Real HTTP failures (`687`):** `684` HTTP `404`, `1` HTTP `401`, `2` HTTP `999` (LinkedIn anti-bot).
+  - **Network / rate-limit / anti-bot failures (`87`):** `29` HTTP `403`, `11` HTTP `429`, `29` timeouts, `11` `ENOTFOUND`, `2` `ECONNREFUSED`, `1` `fetch failed`, `3` malformed credential-style URLs, `1` `invalid-url`.
 
 ## Redirect Map Format for GitHub Pages / Hugo
 GitHub Pages is static hosting and **ignores server-side redirect files** (`_redirects`, `.htaccess`, `nginx.conf`). Redirects must be emitted as static HTML `<meta http-equiv="refresh">` + `<link rel="canonical">` stub pages.
