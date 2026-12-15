@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-import fs from 'node:fs';
-import path from 'node:path';
-import os from 'node:os';
-import { fileURLToPath } from 'node:url';
-import { migrate } from './migrate-mdx.mjs';
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import { fileURLToPath } from "node:url";
+import { migrate } from "./migrate-mdx.mjs";
 
-function getAllFiles(dir, base = '') {
+function getAllFiles(dir, base = "") {
   const current = path.join(dir, base);
   if (!fs.existsSync(current)) return [];
   const entries = fs.readdirSync(current, { withFileTypes: true });
@@ -15,7 +15,7 @@ function getAllFiles(dir, base = '') {
     if (entry.isDirectory()) {
       files.push(...getAllFiles(dir, rel));
     } else {
-      files.push(rel.replace(/\\/g, '/'));
+      files.push(rel.replace(/\\/g, "/"));
     }
   }
   return files;
@@ -48,19 +48,19 @@ export function compareDirs(dirA, dirB) {
 }
 
 export function checkIdempotency(options = {}) {
-  const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-  const src = options.src || path.join(rootDir, 'src/collections');
-  const tmp1 = fs.mkdtempSync(path.join(os.tmpdir(), 'hugo-idemp-1-'));
-  const tmp2 = fs.mkdtempSync(path.join(os.tmpdir(), 'hugo-idemp-2-'));
+  const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+  const src = options.src || path.join(rootDir, "src/collections");
+  const tmp1 = fs.mkdtempSync(path.join(os.tmpdir(), "hugo-idemp-1-"));
+  const tmp2 = fs.mkdtempSync(path.join(os.tmpdir(), "hugo-idemp-2-"));
 
   try {
     console.log(`[idempotency] Run 1: converting ${src} -> ${tmp1}...`);
-    migrate({ src, dest: tmp1, dryRun: false, exclude: ['sistent'] });
+    migrate({ src, dest: tmp1, dryRun: false, exclude: ["sistent"] });
 
     console.log(`[idempotency] Run 2: converting ${tmp1} -> ${tmp2}...`);
-    migrate({ src: tmp1, dest: tmp2, dryRun: false, exclude: ['sistent'] });
+    migrate({ src: tmp1, dest: tmp2, dryRun: false, exclude: ["sistent"] });
 
-    console.log('[idempotency] Comparing output files byte-for-byte (bidirectional)...');
+    console.log("[idempotency] Comparing output files byte-for-byte (bidirectional)...");
     const diffs = compareDirs(tmp1, tmp2);
 
     if (diffs.length > 0) {
@@ -69,7 +69,7 @@ export function checkIdempotency(options = {}) {
       process.exit(1);
     }
 
-    console.log('[idempotency] SUCCESS: Conversion is 100% idempotent (0 byte differences).');
+    console.log("[idempotency] SUCCESS: Conversion is 100% idempotent (0 byte differences).");
   } finally {
     try {
       fs.rmSync(tmp1, { recursive: true, force: true });
@@ -77,18 +77,18 @@ export function checkIdempotency(options = {}) {
     } catch {}
   }
 
-  const learnSrc = options.learnSrc || path.join(rootDir, 'content-learn');
+  const learnSrc = options.learnSrc || path.join(rootDir, "content-learn");
   if (fs.existsSync(learnSrc)) {
-    const learnTmp1 = fs.mkdtempSync(path.join(os.tmpdir(), 'hugo-idemp-learn-1-'));
-    const learnTmp2 = fs.mkdtempSync(path.join(os.tmpdir(), 'hugo-idemp-learn-2-'));
+    const learnTmp1 = fs.mkdtempSync(path.join(os.tmpdir(), "hugo-idemp-learn-1-"));
+    const learnTmp2 = fs.mkdtempSync(path.join(os.tmpdir(), "hugo-idemp-learn-2-"));
     try {
       console.log(`[idempotency] Run 1 (content-learn): converting ${learnSrc} -> ${learnTmp1}...`);
-      migrate({ src: learnSrc, dest: learnTmp1, dryRun: false, collection: 'content-learn' });
+      migrate({ src: learnSrc, dest: learnTmp1, dryRun: false, collection: "content-learn" });
 
       console.log(`[idempotency] Run 2 (content-learn): converting ${learnTmp1} -> ${learnTmp2}...`);
-      migrate({ src: learnTmp1, dest: learnTmp2, dryRun: false, collection: 'content-learn' });
+      migrate({ src: learnTmp1, dest: learnTmp2, dryRun: false, collection: "content-learn" });
 
-      console.log('[idempotency] Comparing content-learn output files byte-for-byte (bidirectional)...');
+      console.log("[idempotency] Comparing content-learn output files byte-for-byte (bidirectional)...");
       const learnDiffs = compareDirs(learnTmp1, learnTmp2);
 
       if (learnDiffs.length > 0) {
@@ -97,7 +97,7 @@ export function checkIdempotency(options = {}) {
         process.exit(1);
       }
 
-      console.log('[idempotency] SUCCESS (content-learn): Conversion is 100% idempotent (0 byte differences).');
+      console.log("[idempotency] SUCCESS (content-learn): Conversion is 100% idempotent (0 byte differences).");
     } finally {
       try {
         fs.rmSync(learnTmp1, { recursive: true, force: true });

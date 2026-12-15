@@ -5,7 +5,7 @@
     - project: Layer5.io
       image: icons/5-light-bg.svg
       site: https://layer5.io/
-      language: Gatsby
+      language: Hugo
       maintainers_name:
         - Saurabh Raghuvanshi
         - Rian Cteulp

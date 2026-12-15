@@ -23,7 +23,12 @@ module.exports = [
     },
   },
   {
-    files: ["**/*.{js,jsx,ts,tsx}", "gatsby-*.js", "*.config.js"],
+    files: [
+      "**/*.{js,jsx,ts,tsx}",
+      "hugo/assets/js/**/*.{js,mjs,jsx}",
+      "hugo/scripts/**/*.{js,mjs,jsx}",
+      "hugo/*.cjs",
+    ],
     languageOptions: {
       globals: {
         ...globals.browser,
@@ -32,12 +37,18 @@ module.exports = [
       },
 
       parser: babelParser,
-      ecmaVersion: 2018,
+      ecmaVersion: "latest",
       sourceType: "module",
 
       parserOptions: {
         ecmaFeatures: {
           jsx: true,
+        },
+        requireConfigFile: false,
+        babelOptions: {
+          parserOpts: {
+            plugins: ["jsx", "typescript"],
+          },
         },
       },
     },
@@ -69,6 +80,8 @@ module.exports = [
       "brace-style": ["error", "1tbs"],
       "jsx-quotes": ["error", "prefer-double"],
       "keyword-spacing": "error",
+      "no-empty": ["error", { allowEmptyCatch: true }],
+      "no-control-regex": "off",
 
       "key-spacing": [
         "error",
@@ -188,7 +201,8 @@ module.exports = [
       "src/utils/",
       "**/.cache/",
       "**/.github/",
-      "**/assets/",
+      "assets/",
+      "**/assets/images/",
       "**/public/",
       "**/.babelrc",
       "**/.env.development",
@@ -203,6 +217,7 @@ module.exports = [
       "**/package-lock.json",
       "**/static/",
       "content-learn/**/index.mdx",
+      "**/jsconfig.json",
     ],
   },
 ];

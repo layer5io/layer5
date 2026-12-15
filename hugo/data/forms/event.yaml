@@ -7,6 +7,6 @@ order: [firstname, lastname, email, occupation, org, company_website, form]
 fields:
   - { name: firstname, id: first, label: First Name, required: true, maxlength: 32, pattern: '[A-Za-z]{1,32}', autocomplete: given-name }
   - { name: lastname, id: last, label: Last Name, required: true, maxlength: 32, pattern: '[A-Za-z]{1,32}', autocomplete: family-name }
-  - { name: email, label: Email Address, required: true, autocomplete: email }
+  - { name: email, label: Email Address, type: email, required: true, autocomplete: email }
   - { name: occupation, label: Occupation / Title, required: true, autocomplete: organization-title }
   - { name: org, label: Organization / Company / School, star: true, autocomplete: organization }
