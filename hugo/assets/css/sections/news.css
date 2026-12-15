@@ -69,7 +69,7 @@
 .rn-press__card .btn-secondary:hover, .rn-press__card .btn-secondary:focus-visible,
 .rn-news-sidebar .btn-secondary:hover, .rn-news-sidebar .btn-secondary:focus-visible { background: var(--color-brand); color: #fff; }
 .rn-press__five { height: 30px; width: auto; margin: 0 auto .5rem; display: inline-block; }
-@media (max-width: 899px) { .rn-press__card { width: 100%; max-width: 24rem; margin: 0 auto; min-height: auto; padding: 2rem 1.5rem; } }
+@media (max-width: 899px) { .rn-press__card { box-sizing: border-box; width: 100%; max-width: 24rem; margin: 0 auto; min-height: auto; padding: 2rem 1.5rem; } }
 
 /* ---------- single: body (lg 9 / md 8) + sidebar (lg 3 / md 4), then the source line and Latest News */
 .l5-article--news .prose { max-width: none; padding-block: 50px 0; }
