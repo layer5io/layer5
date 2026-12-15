@@ -15,7 +15,8 @@ const readsInner = (src) => /\.Inner\b/.test(src.replace(/\{\{-?\s*\/\*[\s\S]*?\
 test("copy button strips a leading \"$ \" on each line and trailing blank lines", () => {
   const src = read("assets/js/content.js");
   const start = src.indexOf("const copyText = ");
-  const end = src.indexOf("\n  window.l5CopyText = copyText", start);
+  const endOffset = start === -1 ? -1 : src.slice(start).search(/\n\s*window\.l5CopyText = copyText/);
+  const end = endOffset === -1 ? -1 : start + endOffset;
   assert.ok(start !== -1 && end !== -1, "copyText not found in content.js");
   const expression = src.slice(start, end).replace(/^const copyText = /, "");
   const copyText = new Function(`return ${expression}`)();
