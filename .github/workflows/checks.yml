@@ -33,6 +33,13 @@ jobs:
       - name: Install Hugo Node dependencies
         run: npm ci
 
+      - name: Install root ESLint dependencies
+        working-directory: .
+        run: npm ci --ignore-scripts
+
+      - name: Lint Hugo JS
+        run: npm run lint
+
       - name: Hugo script unit tests
         run: node --test "scripts/test/*.test.mjs"
 

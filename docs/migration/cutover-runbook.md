@@ -12,9 +12,9 @@
 | `sweep-gh-pages-previews.yml` | `M` | Shared (`gh-pages`) | Keep while `gh-pages` hosts PR previews (`#8749`); retire if previews move to a separate repo/provider (`#8751`). |
 | `checks.yml` | `M`, `H` | Gatsby -> **Hugo** | Switched to Hugo unit tests (`scripts/test/*.test.mjs`), `hugo --minify --gc`, and `scripts/check-links.mjs`. |
 | `lighthouseci.yml` | `M`, `H` | Gatsby-only | **Removed** (replaced by `hugo-lighthouse.yml`). |
-| `hugo-lighthouse.yml` | `H` | Hugo-specific | Promoted `branches: [master]`; runs `scripts/js-budget.mjs` + LHCI budgets. |
-| `hugo-migration.yml` | `H` | Hugo-specific | Promoted `branches: [master]`; runs `generate-converter-report.mjs`, `check-idempotency.mjs`, `ci-summary.mjs`, `check-redirects.mjs`, `js-budget.mjs`, `head-diff.mjs`, `check-links.mjs`, `url-inventory.mjs`. |
-| `hugo-external-links.yml` | `H` | Hugo-specific | Dropped `ref: hugo` so weekly cron checks `master`. |
+| `hugo-lighthouse.yml` | `H` | Hugo-specific | Added `master` alongside `hugo` in `pull_request.branches`; runs `scripts/js-budget.mjs` + LHCI budgets. |
+| `hugo-migration.yml` | `H` | Hugo-specific | Kept `[master, hugo]` on `push` and `pull_request`; runs `generate-converter-report.mjs`, `check-idempotency.mjs`, `ci-summary.mjs`, `check-redirects.mjs`, `js-budget.mjs`, `head-diff.mjs`, `check-links.mjs`, `url-inventory.mjs`. |
+| `hugo-external-links.yml` | `H` | Hugo-specific | Dropped `ref: hugo` so weekly cron checks `master` (note: scheduled runs use the default branch copy, so this only takes effect at cutover). |
 | `hugo-visual-diff.yml` | `H` | Hugo-specific | Keep manual/scheduled for post-cutover visual spot checks (`scripts/visual-diff.mjs`). |
 | `broken-link-check.yml` | `M` | Gatsby-only | **Obsolete** (replaced by `hugo-external-links.yml` + `hugo-migration.yml`). |
 | `security-audit.yml` | `M` | Gatsby/Node | Audit/update to target `hugo/package-lock.json` or retire if root `package.json` is archived. |
