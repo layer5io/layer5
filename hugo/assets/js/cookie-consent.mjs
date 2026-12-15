@@ -1,36 +1,42 @@
-export const CONSENT_KEY = 'cookie_consent';
+export const CONSENT_KEY = "cookie_consent";
 
 export function normalizeConsent(value) {
-  return value === 'accepted' || value === 'declined' ? value : null;
+  return value === "accepted" || value === "declined" ? value : null;
 }
 
 export function canLoadGtm({ isProduction, gtmId, consent }) {
   return Boolean(
     isProduction
-    && typeof gtmId === 'string'
+    && typeof gtmId === "string"
     && /^GTM-[A-Z0-9]+$/i.test(gtmId.trim())
-    && consent === 'accepted',
+    && consent === "accepted",
   );
 }
 
 function initializeCookieConsent() {
-  const root = document.querySelector('[data-cookie-consent-root]');
+  const root = document.querySelector("[data-cookie-consent-root]");
   if (!root) return;
 
-  const banner = root.querySelector('[data-cookie-banner]');
-  const isProduction = root.dataset.analyticsProduction === 'true';
-  const gtmId = root.dataset.gtmId || '';
+  const banner = root.querySelector("[data-cookie-banner]");
+  const isProduction = root.dataset.analyticsProduction === "true";
+  const gtmId = root.dataset.gtmId || "";
   let memoryConsent;
-  let gtmLoaded = Boolean(document.querySelector('script[data-layer5-gtm]') || window.gtmDidInit);
+  let gtmLoaded = Boolean(document.querySelector("script[data-layer5-gtm]") || window.gtmDidInit);
 
   const storageGet = (key) => {
-    try { return window.localStorage.getItem(key); }
-    catch (_) { return null; }
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
   };
 
   const storageSet = (key, value) => {
-    try { window.localStorage.setItem(key, value); return true; }
-    catch (_) { return false; }
+    try {
+      window.localStorage.setItem(key, value); return true;
+    } catch {
+      return false;
+    }
   };
 
   const currentConsent = () => (
@@ -50,11 +56,11 @@ function initializeCookieConsent() {
     gtmLoaded = true;
     window.gtmDidInit = true;
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
 
-    const script = document.createElement('script');
+    const script = document.createElement("script");
     script.async = true;
-    script.dataset.layer5Gtm = 'true';
+    script.dataset.layer5Gtm = "true";
     script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId.trim())}`;
     document.head.appendChild(script);
     return true;
@@ -74,33 +80,33 @@ function initializeCookieConsent() {
   const openPreferences = () => {
     if (!banner) return;
     banner.hidden = false;
-    window.setTimeout(() => banner.querySelector('button')?.focus(), 0);
+    window.setTimeout(() => banner.querySelector("button")?.focus(), 0);
   };
 
   const persistConsent = (consent) => {
     memoryConsent = consent;
     storageSet(CONSENT_KEY, consent);
-    window.dispatchEvent(new CustomEvent('cookie-consent-changed', { detail: consent }));
+    window.dispatchEvent(new CustomEvent("cookie-consent-changed", { detail: consent }));
     syncControls();
     syncGtm();
   };
 
-  root.querySelectorAll('[data-cookie-accept]').forEach((button) => {
-    button.addEventListener('click', () => persistConsent('accepted'));
+  root.querySelectorAll("[data-cookie-accept]").forEach((button) => {
+    button.addEventListener("click", () => persistConsent("accepted"));
   });
-  root.querySelectorAll('[data-cookie-reject]').forEach((button) => {
-    button.addEventListener('click', () => persistConsent('declined'));
+  root.querySelectorAll("[data-cookie-reject]").forEach((button) => {
+    button.addEventListener("click", () => persistConsent("declined"));
   });
-  document.addEventListener('click', (event) => {
-    const trigger = event.target.closest?.('[data-cookie-settings]');
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest?.("[data-cookie-settings]");
     if (!trigger) return;
     event.preventDefault();
     openPreferences();
   });
   // Keep the Gatsby footer event contract while Hugo's footer is migrated.
-  window.addEventListener('open-cookie-settings', openPreferences);
+  window.addEventListener("open-cookie-settings", openPreferences);
 
-  window.addEventListener('storage', (event) => {
+  window.addEventListener("storage", (event) => {
     if (event.key !== CONSENT_KEY) return;
     memoryConsent = undefined;
     syncControls();
@@ -122,7 +128,7 @@ function initializeCookieConsent() {
   syncGtm();
 }
 
-if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeCookieConsent, { once: true });
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initializeCookieConsent, { once: true });
   else initializeCookieConsent();
 }
