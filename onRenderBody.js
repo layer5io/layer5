@@ -1,4 +1,5 @@
 import React from "react";
+import { withPrefix } from "gatsby";
 import { DarkThemeKey, ThemeSetting } from "./src/theme/app/ThemeManager.js";
 import lighttheme, { darktheme } from "./src/theme/app/themeStyles";
 import QanelasSoftRegular from "./static/fonts/qanelas-soft/QanelasSoftRegular.woff2";
@@ -9,7 +10,7 @@ const themes = { light: lighttheme, dark: darktheme };
 const MagicScriptTag = (props) => {
   // FIX: Stringify the theme object outside the template literal to prevent syntax errors caused by unescaped quotes inside theme values.
   const themeJSON = JSON.stringify(props.theme);
-  
+
   // Injects CSS variables and theme state strictly before the first paint to prevent FOUC.
   const codeToRunOnClient = `
       (function() {
@@ -75,11 +76,37 @@ const MagicScriptTag = (props) => {
   return <script dangerouslySetInnerHTML={{ __html: codeToRunOnClient }} />;
 };
 
+const APPLE_TOUCH_ICON_SIZES = [
+  "48x48",
+  "72x72",
+  "96x96",
+  "144x144",
+  "192x192",
+  "256x256",
+  "384x384",
+  "512x512",
+];
+
 // FIX: Using setHeadComponents instead of setPreBodyComponents ensures the script runs
 // strictly in the <head>, blocking the first paint until the theme is applied and completely eliminating FOUC.
-export const onRenderBody = ( { setHeadComponents }) => {
+export const onRenderBody = ({ setHeadComponents }) => {
   setHeadComponents([
     <MagicScriptTag key="theme-injection" theme={themes} />,
+    <meta key="theme-color" name="theme-color" content="#00b39f" />,
+    <link
+      key="favicon-32x32"
+      rel="icon"
+      href={withPrefix("/favicon-32x32.png")}
+      type="image/png"
+    />,
+    ...APPLE_TOUCH_ICON_SIZES.map((sizes) => (
+      <link
+        key={`apple-touch-icon-${sizes}`}
+        rel="apple-touch-icon"
+        sizes={sizes}
+        href={withPrefix(`/icons/icon-${sizes}.png`)}
+      />
+    )),
     // Imported through webpack so the href matches the hashed URL fonts.css requests.
     ...[QanelasSoftRegular, QanelasSoftSemiBold].map((href) => (
       <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
