@@ -66,8 +66,9 @@
 @media (max-width: 600px) { .sol-uses__cards { flex-direction: column; } }
 
 .sol-use-card__inner { margin-bottom: 40px; height: 100%; }
-.sol-use-card__image { width: 100%; padding: 10px 10px 5px; border-radius: 0.5rem; border: 1px solid #a0aaaa; margin: 0 auto 10px; }
-.sol-use-card__image img { border-radius: 0.5rem; vertical-align: middle; }
+.sol-use-card__image { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; padding: 10px 10px 5px; border-radius: 0.5rem; border: 1px solid #a0aaaa; margin: 0 auto 10px; }
+.sol-use-card__image .themed-img, .sol-use-card__image picture { display: block; width: 100%; height: 100%; }
+.sol-use-card__image img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 0.5rem; vertical-align: middle; }
 .sol-use-card__info { margin-top: 1.5rem; }
 .sol-page .sol-use-card__title { font-weight: bold; font-size: 1.2rem; margin-bottom: 0.25rem; }
 .sol-use-card__desc { color: var(--sol-muted); }
