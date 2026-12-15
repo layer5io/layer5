@@ -105,7 +105,7 @@ test("islands load only through partials/island.html and render once from script
 test("the site bundle imports every top-level script", () => {
   const site = read("assets/js/site.js");
   for (const f of fs.readdirSync(path.join(root, "assets/js")).filter((n) => /\.m?js$/.test(n) && n !== "site.js")) {
-    assert.ok(site.includes(`'./${f}'`), `assets/js/${f} is not imported by assets/js/site.js`);
+    assert.ok(site.includes(`'./${f}'`) || site.includes(`"./${f}"`), `assets/js/${f} is not imported by assets/js/site.js`);
   }
 });
 

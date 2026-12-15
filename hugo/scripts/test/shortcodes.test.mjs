@@ -14,9 +14,11 @@ const readsInner = (src) => /\.Inner\b/.test(src.replace(/\{\{-?\s*\/\*[\s\S]*?\
 
 test("copy button strips a leading \"$ \" on each line and trailing blank lines", () => {
   const src = read("assets/js/content.js");
-  const m = /const copyText = (\(text\) => [^\n]+);/.exec(src);
-  assert.ok(m, "copyText not found in content.js");
-  const copyText = new Function(`return ${m[1]}`)();
+  const start = src.indexOf("const copyText = ");
+  const end = src.indexOf("\n  window.l5CopyText = copyText", start);
+  assert.ok(start !== -1 && end !== -1, "copyText not found in content.js");
+  const expression = src.slice(start, end).replace(/^const copyText = /, "");
+  const copyText = new Function(`return ${expression}`)();
   assert.equal(copyText("$ mesheryctl system start\n$ mesheryctl system check\n\n"), "mesheryctl system start\nmesheryctl system check");
   assert.equal(copyText("echo \"$ not a prompt\"\n  $ indented stays"), "echo \"$ not a prompt\"\n  $ indented stays");
   assert.equal(copyText("$no-space stays"), "$no-space stays");

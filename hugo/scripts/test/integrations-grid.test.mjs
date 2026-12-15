@@ -56,12 +56,12 @@ test("homepage integrations partial uses accessible button chips and declares th
 
 test("full integrations page script honors both ?category= and ?q= query parameters", () => {
   const js = read("assets/js/sections/integrations.js");
-  assert.match(js, /params\.get\('category'\)/);
-  assert.match(js, /params\.get\('q'\)/);
+  assert.match(js, /params\.get\(['"]category['"]\)/);
+  assert.match(js, /params\.get\(['"]q['"]\)/);
 });
 
 test("homepage integrations island surfaces fetch errors in the notice slot", () => {
   const island = read("assets/js/islands/integrations-grid.js");
   assert.match(island, /Unable to load integrations/);
-  assert.match(island, /setAttribute\('role', isError \? 'alert' : 'status'\)/);
+  assert.match(island, /setAttribute\(['"]role['"], isError \? ['"]alert['"] : ['"]status['"]\)/);
 });

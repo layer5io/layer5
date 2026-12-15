@@ -55,7 +55,9 @@ test("calendar: the shortcode passes the params.calendar feed config to the isla
   assert.doesNotMatch(sc, /"Section" "events"/);
   for (const a of ["data-calendar-id", "data-calendar-key", "data-calendar-add"]) assert.match(sc, new RegExp(a));
   const js = read("assets/js/islands/calendar.js");
-  for (const p of ["@fullcalendar/core", "@fullcalendar/daygrid", "@fullcalendar/interaction", "@fullcalendar/google-calendar"]) assert.match(js, new RegExp(`from '${p}'`));
+  for (const p of ["@fullcalendar/core", "@fullcalendar/daygrid", "@fullcalendar/interaction", "@fullcalendar/google-calendar"]) {
+    assert.ok(js.includes(`from '${p}'`) || js.includes(`from "${p}"`), `missing import for ${p}`);
+  }
   assert.match(js, /showNonCurrentDates: false/);
   assert.match(js, /contentHeight: 700/);
 });

@@ -69,9 +69,9 @@ test("panel cards use the Gatsby selection rules (featured posts, newest events)
 
 test("header script: disclosure buttons carry aria-expanded, Escape returns focus, touch taps open panels", () => {
   const js = read("assets/js/main.js");
-  assert.match(js, /btn\.setAttribute\('aria-expanded'/);
-  assert.match(js, /e\.key !== 'Escape'[\s\S]*?btn\.focus\(\)/);
-  assert.match(js, /pointerType !== 'mouse'[\s\S]*?touch && desktop\.matches && !isOpen\(\)/);
+  assert.match(js, /btn\.setAttribute\(['"]aria-expanded['"]/);
+  assert.match(js, /(?:e|event)\.key !== ['"]Escape['"][\s\S]*?btn\.focus\(\)/);
+  assert.match(js, /pointerType !== ['"]mouse['"][\s\S]*?touch && desktop\.matches && !isOpen\(\)/);
   const header = read("layouts/partials/header.html");
   assert.match(header, /data-menu-toggle aria-haspopup="true" aria-expanded="false" aria-controls="\{\{ \$panelId \}\}"/);
   assert.match(header, /class="mega" id="\{\{ \$panelId \}\}" data-menu-panel hidden/);
