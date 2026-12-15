@@ -65,6 +65,7 @@ If production shows broken rendering, missing pages, or analytics/SEO failure:
    - Revert the cutover merge commit on `master`: `git revert -m 1 <merge-sha> && git push origin master` (or reset `master` to `gatsby-final-2026-12` if force-push is permitted).
    - In GitHub *Settings -> Pages -> Source*, switch back from **GitHub Actions** to **Deploy from a branch -> `gh-pages` / `(root)`** so Gatsby's `build-and-deploy-site.yml` (`JamesIves/github-pages-deploy-action` pushing to `gh-pages`) publishes to production again.
    - Wait for the reverted `Deploy Gatsby site to Pages` run on `master` to finish, then verify `curl -sI https://layer5.io/ | head -n 1` returns `HTTP/2 200` and serves Gatsby HTML.
+   - **Important before retrying cutover:** Because `git revert -m 1 <merge-sha>` leaves the `hugo` branch commits in `master`'s ancestry, **you must revert the revert commit (`git revert <revert-sha>`) before attempting the cutover again** (otherwise re-merging `hugo` will be a no-op for already-merged commits).
 
 ## 6. Fork Dry-Run Guide (with Rollback) — UNTESTED
 > **Status:** **UNTESTED** (`gh api repos/PARTH-TUSSLE/layer5/pages` returned `404 Not Found` — GitHub Pages is not enabled on the fork).
