@@ -214,10 +214,7 @@ test("published: valid ISO date with trailing YAML comment converts to publishDa
 
 test("published: false does not overwrite existing draft: false", () => {
   const input = "---\ntitle: \"Existing Draft Test\"\ndraft: false\npublished: false\n---\nHello world\n";
-  const {
-    output,
-    // stats
-  } = convertFile(input, { slug: "test-draft" });
+  const { output } = convertFile(input, { slug: "test-draft" });
   assert.match(output, /draft: false/);
   const matches = output.match(/draft:/g);
   assert.equal(matches.length, 1);

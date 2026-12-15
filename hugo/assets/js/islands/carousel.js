@@ -53,7 +53,6 @@ function carousel(root) {
   const scroll = mode === "scroll";
   const loop = has("loop");
   const rm = reducedMotion();
-  // const behavior = rm ? "auto" : "smooth";
   const activeClass = opt("active-class");
   const stack = opt("stack") || "";
   const live = () => mq(opt("media"));
@@ -89,7 +88,6 @@ function carousel(root) {
   /* ---- State ---- */
   let cur = 0; // logical index of the current slide (swap/stack) or of the slide at the current stop (scroll)
   let list = [{ i: 0, t: 0 }];
-  // let pitchCache = 0;
 
   const domSlides = () =>
     opt("slides") ? $$(opt("slides"), root) : [...track.children];
@@ -104,7 +102,6 @@ function carousel(root) {
         ? start + r.width / 2 - track.clientWidth / 2
         : start;
     });
-    // pitchCache = targets.length > 1 ? targets[1] - targets[0] : 0;
     list = stops(targets, track.scrollWidth - track.clientWidth);
     return els;
   };

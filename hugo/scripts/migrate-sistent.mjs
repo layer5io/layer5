@@ -310,7 +310,6 @@ function dataScope(exportsList) {
  * @returns { body, exports: [{ name, code }], inline: [{ name, code }], imports: [parsed], demos: [names used] }
  */
 export function transformSistentBody(body, page, { warn = () => {}, known = new Set() } = {}) {
-  // const lines = body.split("\n");
   const exportsList = [];
   const importsList = [];
   // Pass 1: pull out imports and exports (outside code fences), so data exports are available to CodeBlock.

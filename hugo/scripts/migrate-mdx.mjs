@@ -649,7 +649,6 @@ function convertSegment(text, ctx) {
     }
     if (isHtml) {
       let tagChanged = false;
-      // let hasUnresolved = false;
       for (const a of tag.attrs) {
         if (ctx.collection !== "sistent" && Object.hasOwn(HTML_ATTR_RENAMES, a.key)) {
           a.key = HTML_ATTR_RENAMES[a.key];
@@ -663,7 +662,6 @@ function convertSegment(text, ctx) {
             tagChanged = true;
             continue;
           } else {
-            // hasUnresolved = true;
             ctx.warn(`non-literal expression for "style" on <${name}>`);
             continue;
           }
@@ -672,7 +670,6 @@ function convertSegment(text, ctx) {
           if (resolveImportedAssetAttr(a, ctx, name)) {
             tagChanged = true;
           } else {
-            // hasUnresolved = true;
             ctx.warn(`non-literal expression for "${a.key}" on <${name}>`);
           }
         } else if (ctx.collection !== "sistent" && (a.key === "src" || a.key === "href")) {
@@ -1866,7 +1863,6 @@ export function migrate({ src, dest, dryRun = false, exclude = [], only, execFil
       sourceText = rewriteAssetReferences(sourceText, dirRenames);
     }
 
-    // const isLeaf = (isIndexName && !isBranchIndex) || isPromotedLeaf;
     const route = routes.get(file);
     const { output, stats } = convertFile(sourceText, {
       slug, file: rel, collection, route: route?.existing ? undefined : route, sistent: { collector: sistentCollector, file },
