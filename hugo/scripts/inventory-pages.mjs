@@ -41,7 +41,6 @@
  * Needs Node >= 18 and @babel/parser, @babel/traverse, js-yaml (normally already in node_modules via
  * Gatsby; otherwise: npm i -D @babel/parser @babel/traverse js-yaml).
  */
-/* global process, console, fetch, URL, AbortSignal */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -140,7 +139,13 @@ const VIDEO_EXT = new Set([".mp4", ".webm", ".mov"]);
 const DATA_EXT = new Set([".json", ".yaml", ".yml", ".csv"]);
 const JSX_FEATURES = { form: "form", video: "video", iframe: "iframe", canvas: "canvas", script: "inline-script" };
 const rel = (abs) => path.relative(ROOT, abs).split(path.sep).join("/");
-const isFile = (f) => { try { return fs.statSync(f).isFile(); } catch { return false; } };
+const isFile = (f) => {
+  try {
+    return fs.statSync(f).isFile();
+  } catch {
+    return false;
+  }
+};
 const pkgName = (s) => (s.startsWith("@") ? s.split("/").slice(0, 2).join("/") : s.split("/")[0]);
 const featureForPackage = (p) => FEATURE_MAP.find(([re]) => re.test(p))?.[1] ?? null;
 const uniq = (list) => [...new Set(list)].sort();
@@ -202,7 +207,9 @@ function gqlRootFields(text) {
   let depth = 0, paren = 0, tok = "";
   for (let k = start; k < text.length; k++) {
     const ch = text[k];
-    if (/\w/.test(ch)) { tok += ch; continue; }
+    if (/\w/.test(ch)) {
+      tok += ch; continue;
+    }
     if (tok) {
       const next = text.slice(k).trimStart()[0] ?? "";
       if (depth === 1 && paren === 0 && /[({:]/.test(next) && !/^\d/.test(tok)) fields.add(tok);
@@ -229,12 +236,20 @@ function analyze(abs) {
   let ast;
   try {
     ast = parse(src, { sourceType: "unambiguous", plugins: ["jsx", ...(/\.tsx?$/.test(ext) ? ["typescript"] : [])] });
-  } catch (e) { res.error = e.message; return res; }
+  } catch (e) {
+    res.error = e.message; return res;
+  }
 
   traverse(ast, {
-    ImportDeclaration(p) { res.imports.push(p.node.source.value); },
-    ExportAllDeclaration(p) { res.imports.push(p.node.source.value); },
-    ExportNamedDeclaration(p) { if (p.node.source) res.imports.push(p.node.source.value); },
+    ImportDeclaration(p) {
+      res.imports.push(p.node.source.value);
+    },
+    ExportAllDeclaration(p) {
+      res.imports.push(p.node.source.value);
+    },
+    ExportNamedDeclaration(p) {
+      if (p.node.source) res.imports.push(p.node.source.value);
+    },
     CallExpression(p) {
       const c = p.node.callee, a0 = p.node.arguments[0];
       if (c.type === "Import" || c.name === "require") {
@@ -261,9 +276,15 @@ function analyze(abs) {
         res.graphql.push(fields.length ? `graphql: ${fields.join(", ")}` : "graphql");
       }
     },
-    StringLiteral(p) { res.text.push(p.node.value); if (p.node.value.includes("cloud.layer5.io")) res.features.push("cloud-layer5-api"); },
-    TemplateElement(p) { const v = p.node.value.cooked ?? ""; res.text.push(v); if (v.includes("cloud.layer5.io")) res.features.push("cloud-layer5-api"); },
-    JSXText(p) { res.text.push(p.node.value); },
+    StringLiteral(p) {
+      res.text.push(p.node.value); if (p.node.value.includes("cloud.layer5.io")) res.features.push("cloud-layer5-api");
+    },
+    TemplateElement(p) {
+      const v = p.node.value.cooked ?? ""; res.text.push(v); if (v.includes("cloud.layer5.io")) res.features.push("cloud-layer5-api");
+    },
+    JSXText(p) {
+      res.text.push(p.node.value);
+    },
   });
   return res;
 }
@@ -292,8 +313,9 @@ function signals(file) {
   const a = analyze(file);
   const features = [...a.features], data = [...a.graphql];
   for (const e of edges(file)) {
-    if (e.kind === "external") { const t = featureForPackage(e.pkg); if (t) features.push(t); }
-    else if (e.kind === "video") features.push("video-asset");
+    if (e.kind === "external") {
+      const t = featureForPackage(e.pkg); if (t) features.push(t);
+    } else if (e.kind === "video") features.push("video-asset");
     else if (e.kind === "data") data.push(`${e.dataType}: ${rel(e.file)}`);
   }
   const s = { features, data };
@@ -319,7 +341,9 @@ function explore(entry, stopAtSections) {
         if (!inComponent) out.components.add(o.name);
         queue.push([e.file, true]);
       } else if (o.kind === "section") {
-        if (stopAtSections && !inComponent) { out.sections.set(o.name, e.file); continue; }
+        if (stopAtSections && !inComponent) {
+          out.sections.set(o.name, e.file); continue;
+        }
         queue.push([e.file, inComponent]);
       } else queue.push([e.file, inComponent]);
     }
@@ -424,11 +448,15 @@ async function verifyLive(rows, base) {
       const r = targets[i++];
       try {
         const resp = await fetch(dataUrl(r.url), { signal: AbortSignal.timeout(15000) });
-        if (!resp.ok) { res.unreachable.push(`${r.url} (HTTP ${resp.status})`); continue; }
+        if (!resp.ok) {
+          res.unreachable.push(`${r.url} (HTTP ${resp.status})`); continue;
+        }
         const chunk = (await resp.json()).componentChunkName ?? "";
         if (squash(chunk.replace(/^component---/, "")) === squash(r.source)) res.ok++;
         else res.mismatch.push(`${r.url}: production serves ${chunk || "(none)"}, inventory says ${r.source}`);
-      } catch (e) { res.unreachable.push(`${r.url} (${e.name})`); }
+      } catch (e) {
+        res.unreachable.push(`${r.url} (${e.name})`);
+      }
     }
   }));
   return res;
@@ -462,8 +490,9 @@ async function main() {
       sections: d.sections, page_components: d.page_components,
       features: d.features, data: d.data,
     };
-    if (firstByUrl.has(url)) { row.duplicate_of = firstByUrl.get(url); duplicates.push(`${url}: ${row.source} vs ${row.duplicate_of}`); }
-    else firstByUrl.set(url, row.source);
+    if (firstByUrl.has(url)) {
+      row.duplicate_of = firstByUrl.get(url); duplicates.push(`${url}: ${row.source} vs ${row.duplicate_of}`);
+    } else firstByUrl.set(url, row.source);
     rows.push(row);
   }
 
@@ -494,7 +523,9 @@ async function main() {
   }
 
   const byPhase = {};
-  ordered.forEach((r) => { byPhase[r.phase3] = (byPhase[r.phase3] ?? 0) + 1; });
+  ordered.forEach((r) => {
+    byPhase[r.phase3] = (byPhase[r.phase3] ?? 0) + 1;
+  });
   const doc = {
     generated: new Date().toISOString().slice(0, 10),
     source: "generated by hugo/scripts/inventory-pages.mjs from src/pages (do not edit by hand)",
@@ -572,4 +603,6 @@ async function main() {
   }
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch((e) => {
+  console.error(e); process.exit(1);
+});

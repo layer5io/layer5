@@ -24,24 +24,24 @@
  * Dependencies: playwright-core (resolved from hugo/node_modules, NODE_PATH or --playwright <dir>) and a Chromium
  * (--chromium, $CHROMIUM_PATH, or Playwright's own download). PNG decoding, diffing and encoding are built in.
  */
-import fs from 'node:fs';
-import http from 'node:http';
-import path from 'node:path';
-import zlib from 'node:zlib';
-import { createRequire } from 'node:module';
-import { pathToFileURL } from 'node:url';
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import zlib from "node:zlib";
+import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
 
 /* Dynamic areas masked on every page. Each selector matches the widget on one side (Gatsby or Hugo markup);
    masking both sides paints the same box, so the widget's live state never counts as a difference. */
 export const DEFAULT_MASK = [
-  'video', 'iframe', 'canvas', 'lite-youtube',
+  "video", "iframe", "canvas", "lite-youtube",
   // calendars, countdowns, live counters (GitHub stars, Slack members), terminals, graphs
-  '.fc', '[data-island="calendar"]', '[data-island="countdown"]', '[data-count]',
-  '[data-island="cytoscape"]', '.mshr-steps__terminal', '.terminal-wrapper', '[class*="TerminalWrapper"]',
+  ".fc", "[data-island=\"calendar\"]", "[data-island=\"countdown\"]", "[data-count]",
+  "[data-island=\"cytoscape\"]", ".mshr-steps__terminal", ".terminal-wrapper", "[class*=\"TerminalWrapper\"]",
   // carousels and sliders (autoplay: the visible slide depends on timing)
-  '.slick-slider', '.swiper', '.swiper-container', '.react-multi-carousel-list',
-  '[data-island$="slider"]', '[data-island$="carousel"]', '[data-island$="swiper"]', '[data-carousel]', '[data-carousel-track]',
-].join(', ');
+  ".slick-slider", ".swiper", ".swiper-container", ".react-multi-carousel-list",
+  "[data-island$=\"slider\"]", "[data-island$=\"carousel\"]", "[data-island$=\"swiper\"]", "[data-carousel]", "[data-carousel-track]",
+].join(", ");
 
 /* CSS injected into both pages before the screenshot: no motion, no blinking caret, no smooth scrolling. */
 export const FREEZE_CSS = `*, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important;
@@ -65,17 +65,19 @@ export const IO_SHIM = `(() => {
    takes the rest of the line). Lines starting with "#" are comments. */
 export function parseUrlList(text) {
   const out = [];
-  for (const raw of text.split('\n')) {
+  for (const raw of text.split("\n")) {
     const line = raw.trim();
-    if (!line || line.startsWith('#')) continue;
+    if (!line || line.startsWith("#")) continue;
     const m = /^(\S+)(.*)$/.exec(line);
     const entry = { path: m[1] };
     let rest = m[2];
     const mask = /\bmask=(.*)$/.exec(rest);
-    if (mask) { entry.mask = mask[1].trim(); rest = rest.slice(0, mask.index); }
+    if (mask) {
+      entry.mask = mask[1].trim(); rest = rest.slice(0, mask.index);
+    }
     const th = /\bthreshold=([\d.]+)/.exec(rest);
     if (th) entry.threshold = Number(th[1]);
-    if (!entry.path.startsWith('/')) throw new Error(`visual-diff: URL must be root-relative: ${entry.path}`);
+    if (!entry.path.startsWith("/")) throw new Error(`visual-diff: URL must be root-relative: ${entry.path}`);
     out.push(entry);
   }
   return out;
@@ -95,15 +97,17 @@ const unquote = (s) => {
 export function parseApprovals(text) {
   const out = {};
   let cur = null;
-  for (const raw of text.split('\n')) {
-    const line = raw.replace(/\s+#.*$/, '').replace(/^#.*$/, '');
+  for (const raw of text.split("\n")) {
+    const line = raw.replace(/\s+#.*$/, "").replace(/^#.*$/, "");
     if (!line.trim()) continue;
     const top = /^(\S[^:]*|"[^"]+"|'[^']+'):\s*$/.exec(line);
-    if (top) { cur = out[unquote(top[1])] = {}; continue; }
+    if (top) {
+      cur = out[unquote(top[1])] = {}; continue;
+    }
     const kv = /^\s+([\w-]+):\s*(.*)$/.exec(line);
     if (!kv || !cur) throw new Error(`visual-diff: cannot parse approvals line: ${raw}`);
     const v = kv[2].trim();
-    cur[kv[1]] = v.startsWith('[') ? v.replace(/^\[|\]$/g, '').split(',').map(unquote).filter(Boolean) : unquote(v);
+    cur[kv[1]] = v.startsWith("[") ? v.replace(/^\[|\]$/g, "").split(",").map(unquote).filter(Boolean) : unquote(v);
   }
   return out;
 }
@@ -116,7 +120,7 @@ export function approvalFor(approvals, url, variant) {
   return a;
 }
 
-export const slug = (p) => p.replace(/^\/|\/$/g, '').replace(/[^\w-]+/g, '_') || 'home';
+export const slug = (p) => p.replace(/^\/|\/$/g, "").replace(/[^\w-]+/g, "_") || "home";
 
 /* ---------------------------------------------------------------- PNG codec (pure, 8-bit non-interlaced) */
 
@@ -133,18 +137,18 @@ function crc32(buf) {
 
 /* Decodes an 8-bit PNG (gray, gray+alpha, RGB or RGBA; what Chromium writes) to { width, height, data: RGBA }. */
 export function decodePng(buf) {
-  if (buf.readUInt32BE(0) !== 0x89504e47) throw new Error('not a PNG');
+  if (buf.readUInt32BE(0) !== 0x89504e47) throw new Error("not a PNG");
   let pos = 8; let width; let height; let depth; let type; let interlace;
   const idat = [];
   while (pos < buf.length) {
     const len = buf.readUInt32BE(pos);
-    const name = buf.toString('ascii', pos + 4, pos + 8);
+    const name = buf.toString("ascii", pos + 4, pos + 8);
     const body = buf.subarray(pos + 8, pos + 8 + len);
-    if (name === 'IHDR') {
+    if (name === "IHDR") {
       width = body.readUInt32BE(0); height = body.readUInt32BE(4);
       depth = body[8]; type = body[9]; interlace = body[12];
-    } else if (name === 'IDAT') idat.push(body);
-    else if (name === 'IEND') break;
+    } else if (name === "IDAT") idat.push(body);
+    else if (name === "IEND") break;
     pos += 12 + len;
   }
   const channels = { 0: 1, 2: 3, 4: 2, 6: 4 }[type];
@@ -164,7 +168,9 @@ export function decodePng(buf) {
       if (f === 1) v += a;
       else if (f === 2) v += b;
       else if (f === 3) v += (a + b) >> 1;
-      else if (f === 4) { const p = a + b - c; const pa = Math.abs(p - a); const pb = Math.abs(p - b); const pc = Math.abs(p - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
+      else if (f === 4) {
+        const p = a + b - c; const pa = Math.abs(p - a); const pb = Math.abs(p - b); const pc = Math.abs(p - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+      }
       px[dst + x] = v & 0xff;
     }
   }
@@ -189,14 +195,14 @@ export function encodePng({ width, height, data }) {
     }
   }
   const chunk = (name, body) => {
-    const head = Buffer.alloc(8); head.writeUInt32BE(body.length, 0); head.write(name, 4, 'ascii');
+    const head = Buffer.alloc(8); head.writeUInt32BE(body.length, 0); head.write(name, 4, "ascii");
     const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(Buffer.concat([head.subarray(4), body])), 0);
     return Buffer.concat([head, body, crc]);
   };
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(width, 0); ihdr.writeUInt32BE(height, 4); ihdr[8] = 8; ihdr[9] = 6;
-  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', ihdr),
-    chunk('IDAT', zlib.deflateSync(raw, { level: 6 })), chunk('IEND', Buffer.alloc(0))]);
+  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", ihdr),
+    chunk("IDAT", zlib.deflateSync(raw, { level: 6 })), chunk("IEND", Buffer.alloc(0))]);
 }
 
 /* ---------------------------------------------------------------- diff (pure) */
@@ -246,7 +252,9 @@ export function alignBands(a, b, { band = 64, maxShift = 256, buckets = 16 } = {
         for (let k = 0; k < buckets; k++) cost += Math.abs(sa[y * buckets + k] - sb[(y + off) * buckets + k]);
       }
       cost += Math.abs(off - prev) * 1e-3;
-      if (cost < bestCost) { bestCost = cost; best = off; }
+      if (cost < bestCost) {
+        bestCost = cost; best = off;
+      }
     }
     offsets.push(best);
     prev = best;
@@ -273,7 +281,9 @@ export function diffImages(a, b, { tolerance = 0.1, align = true, band = 64 } = 
       const o = (y * width + x) * 4;
       const inA = x < a.width && y < a.height;
       const inB = x < b.width && yb >= 0 && yb < b.height;
-      if (!inA || !inB) { diff++; out[o] = 255; out[o + 1] = 165; out[o + 2] = 0; out[o + 3] = 255; continue; }
+      if (!inA || !inB) {
+        diff++; out[o] = 255; out[o + 1] = 165; out[o + 2] = 0; out[o + 3] = 255; continue;
+      }
       const i = (y * a.width + x) * 4;
       let same = colorDelta(a.data, i, b.data, (yb * b.width + x) * 4) <= max;
       for (let dy = -1; !same && dy <= 1; dy++) {
@@ -285,7 +295,9 @@ export function diffImages(a, b, { tolerance = 0.1, align = true, band = 64 } = 
       if (same) {
         const g = 255 - (255 - (a.data[i] * 0.299 + a.data[i + 1] * 0.587 + a.data[i + 2] * 0.114)) * 0.15;
         out[o] = g; out[o + 1] = g; out[o + 2] = g; out[o + 3] = 255;
-      } else { diff++; out[o] = 230; out[o + 1] = 0; out[o + 2] = 0; out[o + 3] = 255; }
+      } else {
+        diff++; out[o] = 230; out[o + 1] = 0; out[o + 2] = 0; out[o + 3] = 255;
+      }
     }
   }
   return { score: diff / (width * height), diffPixels: diff, width, height, offsets, image: { width, height, data: out } };
@@ -293,39 +305,39 @@ export function diffImages(a, b, { tolerance = 0.1, align = true, band = 64 } = 
 
 /* Pass / approved / fail for one result. */
 export function verdict(score, threshold, approval) {
-  if (score <= threshold) return 'pass';
-  return approval ? 'approved' : 'fail';
+  if (score <= threshold) return "pass";
+  return approval ? "approved" : "fail";
 }
 
 /* ---------------------------------------------------------------- report (pure) */
 
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const pct = (x) => (x == null ? '—' : `${(x * 100).toFixed(2)}%`);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c]);
+const pct = (x) => (x == null ? "—" : `${(x * 100).toFixed(2)}%`);
 
 export function summaryMarkdown(results, { limit = 15 } = {}) {
   const sorted = [...results].sort((x, y) => (y.score ?? 2) - (x.score ?? 2));
   const count = (v) => results.filter((r) => r.verdict === v).length;
-  const lines = ['### Visual diff (live Gatsby vs Hugo)', '',
-    `${results.length} screenshots pairs: **${count('pass')} pass**, ${count('approved')} approved, **${count('fail')} fail**, ${count('error')} errors.`, '',
-    '| URL | variant | diff | height live / Hugo | verdict |', '|---|---|---:|---|---|'];
+  const lines = ["### Visual diff (live Gatsby vs Hugo)", "",
+    `${results.length} screenshots pairs: **${count("pass")} pass**, ${count("approved")} approved, **${count("fail")} fail**, ${count("error")} errors.`, "",
+    "| URL | variant | diff | height live / Hugo | verdict |", "|---|---|---:|---|---|"];
   for (const r of sorted.slice(0, limit)) {
-    lines.push(`| \`${r.url}\` | ${r.variant} | ${r.error ? 'error' : pct(r.score)} | ${r.liveHeight ?? '—'} / ${r.hugoHeight ?? '—'} | ${r.verdict}${r.approval ? ` (${r.approval.approved_by})` : ''} |`);
+    lines.push(`| \`${r.url}\` | ${r.variant} | ${r.error ? "error" : pct(r.score)} | ${r.liveHeight ?? "—"} / ${r.hugoHeight ?? "—"} | ${r.verdict}${r.approval ? ` (${r.approval.approved_by})` : ""} |`);
   }
-  return `${lines.join('\n')}\n`;
+  return `${lines.join("\n")}\n`;
 }
 
 export function renderReport(results, { live, threshold, generated }) {
   const sorted = [...results].sort((x, y) => (y.score ?? 2) - (x.score ?? 2));
   const rows = sorted.map((r, n) => `<tr class="${r.verdict}"><td><a href="#r${n}">${esc(r.url)}</a></td><td>${esc(r.variant)}</td>
-<td class="num">${r.error ? 'error' : pct(r.score)}</td><td class="num">${pct(r.threshold)}</td><td class="num">${r.liveHeight ?? '—'} / ${r.hugoHeight ?? '—'}</td>
-<td><span class="badge">${r.verdict}</span></td><td>${esc(r.approval?.approved_by ?? '')}</td></tr>`).join('\n');
+<td class="num">${r.error ? "error" : pct(r.score)}</td><td class="num">${pct(r.threshold)}</td><td class="num">${r.liveHeight ?? "—"} / ${r.hugoHeight ?? "—"}</td>
+<td><span class="badge">${r.verdict}</span></td><td>${esc(r.approval?.approved_by ?? "")}</td></tr>`).join("\n");
   const cards = sorted.map((r, n) => `<section id="r${n}" class="card ${r.verdict}">
-<h2><a href="${esc(live + r.url)}">${esc(r.url)}</a> · ${esc(r.variant)} · <span class="badge">${r.verdict}</span> ${r.error ? '' : `${pct(r.score)} (threshold ${pct(r.threshold)})`}</h2>
-<p>Approved by: <strong>${esc(r.approval?.approved_by || '—')}</strong>${r.approval?.note ? ` · ${esc(r.approval.note)}` : ''}${r.error ? ` · <span class="err">${esc(r.error)}</span>` : ''}</p>
-${r.error ? '' : `<div class="trio"><figure><figcaption>Live (Gatsby)</figcaption><img loading="lazy" src="${esc(r.images.live)}" alt="Live ${esc(r.url)} ${esc(r.variant)}"></figure>
+<h2><a href="${esc(live + r.url)}">${esc(r.url)}</a> · ${esc(r.variant)} · <span class="badge">${r.verdict}</span> ${r.error ? "" : `${pct(r.score)} (threshold ${pct(r.threshold)})`}</h2>
+<p>Approved by: <strong>${esc(r.approval?.approved_by || "—")}</strong>${r.approval?.note ? ` · ${esc(r.approval.note)}` : ""}${r.error ? ` · <span class="err">${esc(r.error)}</span>` : ""}</p>
+${r.error ? "" : `<div class="trio"><figure><figcaption>Live (Gatsby)</figcaption><img loading="lazy" src="${esc(r.images.live)}" alt="Live ${esc(r.url)} ${esc(r.variant)}"></figure>
 <figure><figcaption>Hugo</figcaption><img loading="lazy" src="${esc(r.images.hugo)}" alt="Hugo ${esc(r.url)} ${esc(r.variant)}"></figure>
 <figure><figcaption>Diff</figcaption><img loading="lazy" src="${esc(r.images.diff)}" alt="Diff ${esc(r.url)} ${esc(r.variant)}"></figure></div>`}
-</section>`).join('\n');
+</section>`).join("\n");
   const count = (v) => results.filter((r) => r.verdict === v).length;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visual diff report</title><style>
@@ -342,7 +354,7 @@ table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border-bottom:1px 
 figcaption{position:sticky;top:0;background:var(--bg);font-weight:600;padding:2px 4px}.err{color:var(--fail)}
 @media (max-width:700px){.trio{grid-template-columns:1fr}}</style></head><body>
 <h1>Visual diff: ${esc(live)} vs Hugo</h1>
-<p>${esc(generated)} · ${results.length} pairs · default threshold ${pct(threshold)} · ${count('pass')} pass · ${count('approved')} approved · ${count('fail')} fail · ${count('error')} errors.
+<p>${esc(generated)} · ${results.length} pairs · default threshold ${pct(threshold)} · ${count("pass")} pass · ${count("approved")} approved · ${count("fail")} fail · ${count("error")} errors.
 Red: pixels that differ. Orange: area only one page has (height or width differ). Pink boxes: masked dynamic areas.</p>
 <table><thead><tr><th>URL</th><th>variant</th><th class="num">diff</th><th class="num">threshold</th><th class="num">height live / Hugo</th><th>verdict</th><th>approved by</th></tr></thead>
 <tbody>${rows}</tbody></table>
@@ -353,43 +365,55 @@ ${cards}
 
 /* ---------------------------------------------------------------- browser work */
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.avif': 'image/avif',
-  '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.ico': 'image/x-icon', '.xml': 'application/xml', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json',
-  '.mp4': 'video/mp4', '.webm': 'video/webm', '.pdf': 'application/pdf', '.wasm': 'application/wasm' };
+const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json",
+  ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp", ".avif": "image/avif",
+  ".woff": "font/woff", ".woff2": "font/woff2", ".ttf": "font/ttf", ".ico": "image/x-icon", ".xml": "application/xml", ".txt": "text/plain", ".webmanifest": "application/manifest+json",
+  ".mp4": "video/mp4", ".webm": "video/webm", ".pdf": "application/pdf", ".wasm": "application/wasm" };
 
 /* Minimal static server for the Hugo public/ folder (directory → index.html, 404.html for misses). */
 function serve(dir) {
   const server = http.createServer((req, res) => {
-    let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
     let file = path.join(dir, p);
-    if (!file.startsWith(path.resolve(dir))) { res.writeHead(403).end(); return; }
-    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    if (!file.startsWith(path.resolve(dir))) {
+      res.writeHead(403).end(); return;
+    }
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
     let status = 200;
-    if (!fs.existsSync(file)) { file = path.join(dir, '404.html'); status = 404; p = '/404.html'; }
-    if (!fs.existsSync(file)) { res.writeHead(404).end(); return; }
-    res.writeHead(status, { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+    if (!fs.existsSync(file)) {
+      file = path.join(dir, "404.html"); status = 404; p = "/404.html";
+    }
+    if (!fs.existsSync(file)) {
+      res.writeHead(404).end(); return;
+    }
+    res.writeHead(status, { "content-type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream" });
     fs.createReadStream(file).pipe(res);
   });
-  return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
+  return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)));
 }
 
 function loadPlaywright(dir) {
-  const tries = [dir && path.join(dir, 'x.js'), path.join(process.cwd(), 'x.js'), import.meta.url].filter(Boolean);
+  const tries = [dir && path.join(dir, "x.js"), path.join(process.cwd(), "x.js"), import.meta.url].filter(Boolean);
   for (const from of tries) {
-    try { return createRequire(from)('playwright-core'); } catch (_) { /* next */ }
+    try {
+      return createRequire(from)("playwright-core");
+    } catch { /* next */ }
   }
-  throw new Error('visual-diff: playwright-core not found. `npm install --no-save playwright-core@1.58.2` (CI does) or pass --playwright <dir with node_modules>.');
+  throw new Error("visual-diff: playwright-core not found. `npm install --no-save playwright-core@1.58.2` (CI does) or pass --playwright <dir with node_modules>.");
 }
 
 async function shoot(browser, url, { width, theme, mask, maxHeight }) {
-  const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, reducedMotion: 'reduce', deviceScaleFactor: 1 });
-  await ctx.addInitScript((t) => { try { localStorage.setItem('theme', t); localStorage.setItem('cookie_consent', 'declined'); } catch (_) { /* private mode */ } }, theme);
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, reducedMotion: "reduce", deviceScaleFactor: 1 });
+  await ctx.addInitScript((t) => {
+    try {
+      localStorage.setItem("theme", t); localStorage.setItem("cookie_consent", "declined");
+    } catch { /* private mode */ }
+  }, theme);
   await ctx.addInitScript(IO_SHIM);
   const page = await ctx.newPage();
   try {
-    const res = await page.goto(url, { waitUntil: 'load', timeout: 60000 });
-    await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+    const res = await page.goto(url, { waitUntil: "load", timeout: 60000 });
+    await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
     await page.addStyleTag({ content: FREEZE_CSS });
     // Scroll through the page so lazy images and whenVisible islands load, then back to the top.
     await page.evaluate(async (cap) => {
@@ -400,12 +424,12 @@ async function shoot(browser, url, { width, theme, mask, maxHeight }) {
       }
       window.scrollTo(0, 0);
     }, maxHeight);
-    await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
+    await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
     await page.evaluate(() => document.fonts.ready).catch(() => {});
     await page.waitForTimeout(500);
     const full = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0));
     const height = Math.min(full, maxHeight);
-    const png = await page.screenshot({ fullPage: true, clip: { x: 0, y: 0, width, height }, mask: [page.locator(mask)], maskColor: '#FF00FF', animations: 'disabled', timeout: 60000 });
+    const png = await page.screenshot({ fullPage: true, clip: { x: 0, y: 0, width, height }, mask: [page.locator(mask)], maskColor: "#FF00FF", animations: "disabled", timeout: 60000 });
     return { png, status: res?.status() ?? 0, height: full };
   } finally {
     await ctx.close();
@@ -413,41 +437,45 @@ async function shoot(browser, url, { width, theme, mask, maxHeight }) {
 }
 
 async function main(argv) {
-  const get = (f, d) => { const i = argv.indexOf(f); return i < 0 ? d : argv[i + 1]; };
+  const get = (f, d) => {
+    const i = argv.indexOf(f); return i < 0 ? d : argv[i + 1];
+  };
   const here = path.dirname(new URL(import.meta.url).pathname);
-  const live = get('--live', 'https://layer5.io').replace(/\/$/, '');
-  const out = path.resolve(get('--out', '.bench/visual-diff'));
-  const threshold = Number(get('--threshold', 0.05));
-  const maxHeight = Number(get('--max-height', 8000));
-  const widths = get('--widths', '375,1280').split(',').map(Number);
-  const themes = get('--themes', 'light,dark').split(',');
-  const concurrency = Number(get('--concurrency', 4));
-  const only = get('--only');
-  let urls = parseUrlList(fs.readFileSync(get('--urls', path.join(here, 'visual-diff.urls')), 'utf8'));
-  if (only) urls = urls.filter((u) => only.split(',').includes(u.path));
-  const approvalsFile = get('--approvals', path.join(here, 'visual-diff.approvals.yaml'));
-  const approvals = fs.existsSync(approvalsFile) ? parseApprovals(fs.readFileSync(approvalsFile, 'utf8')) : {};
+  const live = get("--live", "https://layer5.io").replace(/\/$/, "");
+  const out = path.resolve(get("--out", ".bench/visual-diff"));
+  const threshold = Number(get("--threshold", 0.05));
+  const maxHeight = Number(get("--max-height", 8000));
+  const widths = get("--widths", "375,1280").split(",").map(Number);
+  const themes = get("--themes", "light,dark").split(",");
+  const concurrency = Number(get("--concurrency", 4));
+  const only = get("--only");
+  let urls = parseUrlList(fs.readFileSync(get("--urls", path.join(here, "visual-diff.urls")), "utf8"));
+  if (only) urls = urls.filter((u) => only.split(",").includes(u.path));
+  const approvalsFile = get("--approvals", path.join(here, "visual-diff.approvals.yaml"));
+  const approvals = fs.existsSync(approvalsFile) ? parseApprovals(fs.readFileSync(approvalsFile, "utf8")) : {};
 
-  let local = get('--local');
+  let local = get("--local");
   let server;
   if (!local) {
-    server = await serve(path.resolve(get('--public', 'public')));
+    server = await serve(path.resolve(get("--public", "public")));
     local = `http://127.0.0.1:${server.address().port}`;
   }
-  const { chromium } = loadPlaywright(get('--playwright'));
-  const exe = get('--chromium', process.env.CHROMIUM_PATH);
-  const launch = () => chromium.launch({ ...(exe ? { executablePath: exe } : {}), args: ['--no-sandbox', '--hide-scrollbars', '--font-render-hinting=none'] });
+  const { chromium } = loadPlaywright(get("--playwright"));
+  const exe = get("--chromium", process.env.CHROMIUM_PATH);
+  const launch = () => chromium.launch({ ...(exe ? { executablePath: exe } : {}), args: ["--no-sandbox", "--hide-scrollbars", "--font-render-hinting=none"] });
   // A crashed renderer can take the whole browser down; relaunch it (once per crash) so later pages still run.
   let browser = await launch();
   let relaunching = null;
   const current = async () => {
     if (!browser.isConnected()) {
-      relaunching ||= launch().then((b) => { browser = b; relaunching = null; return b; });
+      relaunching ||= launch().then((b) => {
+        browser = b; relaunching = null; return b;
+      });
       return relaunching;
     }
     return browser;
   };
-  fs.mkdirSync(path.join(out, 'img'), { recursive: true });
+  fs.mkdirSync(path.join(out, "img"), { recursive: true });
 
   const jobs = [];
   for (const u of urls) for (const width of widths) for (const theme of themes) jobs.push({ ...u, width, theme, variant: `${width}-${theme}` });
@@ -463,7 +491,9 @@ async function main(argv) {
       const r = { url: j.path, variant: j.variant, threshold: th, approval };
       try {
         const opts = { width: j.width, theme: j.theme, mask, maxHeight };
-        const pair = async () => { const br = await current(); return Promise.all([shoot(br, live + j.path, opts), shoot(br, local + j.path, opts)]); };
+        const pair = async () => {
+          const br = await current(); return Promise.all([shoot(br, live + j.path, opts), shoot(br, local + j.path, opts)]);
+        };
         // One retry: very tall pages occasionally crash the capture under load.
         const [a, b] = await pair().catch(pair);
         const d = diffImages(decodePng(a.png), decodePng(b.png));
@@ -472,12 +502,12 @@ async function main(argv) {
         fs.writeFileSync(path.join(out, images.hugo), b.png);
         fs.writeFileSync(path.join(out, images.diff), encodePng(d.image));
         Object.assign(r, { score: d.score, liveHeight: a.height, hugoHeight: b.height, liveStatus: a.status, hugoStatus: b.status, images });
-        r.verdict = b.status >= 400 ? 'fail' : verdict(d.score, th, approval);
+        r.verdict = b.status >= 400 ? "fail" : verdict(d.score, th, approval);
       } catch (e) {
-        Object.assign(r, { error: e.message.split('\n')[0], verdict: 'error' });
+        Object.assign(r, { error: e.message.split("\n")[0], verdict: "error" });
       }
       results.push(r);
-      console.error(`${String(results.length).padStart(4)}/${jobs.length} ${r.verdict.padEnd(8)} ${r.error ? 'error' : pct(r.score).padStart(7)} ${j.path} ${j.variant}`);
+      console.error(`${String(results.length).padStart(4)}/${jobs.length} ${r.verdict.padEnd(8)} ${r.error ? "error" : pct(r.score).padStart(7)} ${j.path} ${j.variant}`);
     }
   };
   await Promise.all(Array.from({ length: concurrency }, worker));
@@ -485,13 +515,13 @@ async function main(argv) {
   server?.close();
 
   const generated = new Date().toISOString();
-  fs.writeFileSync(path.join(out, 'results.json'), JSON.stringify({ generated, live, threshold, maxHeight, results }, null, 2));
-  fs.writeFileSync(path.join(out, 'index.html'), renderReport(results, { live, threshold, generated }));
+  fs.writeFileSync(path.join(out, "results.json"), JSON.stringify({ generated, live, threshold, maxHeight, results }, null, 2));
+  fs.writeFileSync(path.join(out, "index.html"), renderReport(results, { live, threshold, generated }));
   const md = summaryMarkdown(results);
   process.stdout.write(md);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${md}\n`);
-  console.error(`visual-diff: report at ${path.join(out, 'index.html')}`);
-  return argv.includes('--fail') && results.some((r) => r.verdict === 'fail' || r.verdict === 'error') ? 1 : 0;
+  console.error(`visual-diff: report at ${path.join(out, "index.html")}`);
+  return argv.includes("--fail") && results.some((r) => r.verdict === "fail" || r.verdict === "error") ? 1 : 0;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) process.exit(await main(process.argv.slice(2)));
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) process.exit(await main(process.argv.slice(2)));

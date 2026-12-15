@@ -17,17 +17,17 @@
  *   - the target is a page in the build, not another stub (no chains), unless it is external.
  * Exit 1 on any failure.
  */
-import fs from 'node:fs';
-import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { norm } from './verify-urls.mjs';
-import { redirectFrom } from './url-inventory.mjs';
-import { parseRedirectsYaml } from './generate-redirects.mjs';
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { norm } from "./verify-urls.mjs";
+import { redirectFrom } from "./url-inventory.mjs";
+import { parseRedirectsYaml } from "./generate-redirects.mjs";
 
 export const isExternal = (u) => /^https?:\/\//i.test(u) && !/^https?:\/\/(www\.)?layer5\.io(\/|$)/i.test(u);
 
 /** Normalize a redirect target: external URLs unchanged, same-site URLs to a root path with a trailing slash. */
-export const normTarget = (u) => (isExternal(u) ? u.replace(/\/$/, '') : norm(u));
+export const normTarget = (u) => (isExternal(u) ? u.replace(/\/$/, "") : norm(u));
 
 /** The refresh URL of a meta refresh stub, or null. Handles quoted (Gatsby) and unquoted/minified (Hugo) forms. */
 export function refreshTarget(html) {
@@ -36,15 +36,15 @@ export function refreshTarget(html) {
   const c = /content\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(meta[0]);
   if (!c) return null;
   const m = /url\s*=\s*['"]?([^'"\s]+)/i.exec(c[2] ?? c[3] ?? c[4]);
-  return m ? m[1].replace(/&amp;/g, '&') : null;
+  return m ? m[1].replace(/&amp;/g, "&") : null;
 }
 
 export const hasCanonical = (html) => /<link\b[^>]*rel\s*=\s*["']?canonical/i.test(html);
 export const hasNoindex = (html) => /<meta\b[^>]*name\s*=\s*["']?robots["']?[^>]*noindex/i.test(html);
 
 /** Every redirect source: [{ from, to?, source }]. `to` only for redirects.yaml entries. Duplicates kept. */
-export function collectSources({ yamlText = '', collections = [] }) {
-  const out = parseRedirectsYaml(yamlText).map((r) => ({ from: r.fromPath, to: r.toPath, source: 'redirects.yaml' }));
+export function collectSources({ yamlText = "", collections = [] }) {
+  const out = parseRedirectsYaml(yamlText).map((r) => ({ from: r.fromPath, to: r.toPath, source: "redirects.yaml" }));
   for (const { file, text } of collections) for (const from of redirectFrom(text)) out.push({ from, source: file });
   return out;
 }
@@ -52,8 +52,8 @@ export function collectSources({ yamlText = '', collections = [] }) {
 /** `<from> <to>` lines, `#` comments. Returns Map(norm(from) → normTarget(to)). */
 export function parseExpected(text) {
   const m = new Map();
-  for (const line of text.split('\n')) {
-    const l = line.replace(/\s#.*$/, '').replace(/^#.*$/, '').trim();
+  for (const line of text.split("\n")) {
+    const l = line.replace(/\s#.*$/, "").replace(/^#.*$/, "").trim();
     if (!l) continue;
     const [from, to] = l.split(/\s+/);
     m.set(norm(from), normTarget(to));
@@ -62,30 +62,36 @@ export function parseExpected(text) {
 }
 
 /** Strip the deploy base path (e.g. /hugo-preview/pr-1/) from a root-relative refresh URL. */
-export function stripBase(u, base = '/') {
+export function stripBase(u, base = "/") {
   if (isExternal(u)) return u;
-  let p = u.replace(/^https?:\/\/(www\.)?layer5\.io/i, '') || '/';
-  const b = base.endsWith('/') ? base : base + '/';
-  if (b !== '/' && p.startsWith(b)) p = '/' + p.slice(b.length);
+  let p = u.replace(/^https?:\/\/(www\.)?layer5\.io/i, "") || "/";
+  const b = base.endsWith("/") ? base : base + "/";
+  if (b !== "/" && p.startsWith(b)) p = "/" + p.slice(b.length);
   return p;
 }
 
 /**
  * expected: Map(from → to); read(relPath) → html or null for a built file. Returns { checked, ok, failures: [{from, why}] }.
  */
-export function checkBuild({ expected, read: readRel, base = '/' }) {
+export function checkBuild({ expected, read: readRel, base = "/" }) {
   const failures = [];
-  const read = (p) => readRel(p.replace(/^\/+/, ''));
-  const readUrl = (u) => (u.endsWith('/') ? read(u + 'index.html') : read(u) ?? read(u + '/index.html'));
+  const read = (p) => readRel(p.replace(/^\/+/, ""));
+  const readUrl = (u) => (u.endsWith("/") ? read(u + "index.html") : read(u) ?? read(u + "/index.html"));
   for (const [from, to] of expected) {
     const html = readUrl(from); // a file source such as /sitemap.xml is served as /sitemap.xml/index.html
-    if (html == null) { failures.push({ from, why: `no stub: ${from.endsWith('/') ? `${from}index.html` : `${from} or ${from}/index.html`} is missing` }); continue; }
+    if (html == null) {
+      failures.push({ from, why: `no stub: ${from.endsWith("/") ? `${from}index.html` : `${from} or ${from}/index.html`} is missing` }); continue;
+    }
     const raw = refreshTarget(html);
-    if (!raw) { failures.push({ from, why: 'not a redirect stub (no meta refresh): a page is built at this URL' }); continue; }
+    if (!raw) {
+      failures.push({ from, why: "not a redirect stub (no meta refresh): a page is built at this URL" }); continue;
+    }
     const got = normTarget(stripBase(raw, base));
-    if (got !== to) { failures.push({ from, why: `refreshes to ${got}, live ends at ${to}` }); continue; }
-    if (!hasCanonical(html)) failures.push({ from, why: 'stub has no canonical link' });
-    if (!hasNoindex(html)) failures.push({ from, why: 'stub has no robots noindex' });
+    if (got !== to) {
+      failures.push({ from, why: `refreshes to ${got}, live ends at ${to}` }); continue;
+    }
+    if (!hasCanonical(html)) failures.push({ from, why: "stub has no canonical link" });
+    if (!hasNoindex(html)) failures.push({ from, why: "stub has no robots noindex" });
     if (isExternal(to)) continue;
     const target = readUrl(to);
     if (target == null) failures.push({ from, why: `target ${to} is not built` });
@@ -102,10 +108,10 @@ function* mdFiles(dir) {
 }
 
 /** Follow the live site's stubs from one source to its final URL. */
-async function liveFinal(from, origin = 'https://layer5.io') {
+async function liveFinal(from, origin = "https://layer5.io") {
   let u = origin + encodeURI(from);
   for (let hop = 0; hop < 8; hop++) {
-    const res = await fetch(u, { redirect: 'follow', headers: { 'user-agent': 'layer5-hugo-redirect-parity' } });
+    const res = await fetch(u, { redirect: "follow", headers: { "user-agent": "layer5-hugo-redirect-parity" } });
     const to = refreshTarget(await res.text());
     if (!to) return res.ok ? new URL(res.url).pathname : null;
     const next = new URL(to, res.url);
@@ -116,42 +122,52 @@ async function liveFinal(from, origin = 'https://layer5.io') {
 }
 
 async function snapshot(get, all) {
-  const yamlPath = get('--yaml', '../src/utils/redirects.yaml');
-  const dirs = all('--collections');
+  const yamlPath = get("--yaml", "../src/utils/redirects.yaml");
+  const dirs = all("--collections");
   const collections = [];
-  for (const d of dirs.length ? dirs : ['../src/collections']) {
-    for (const f of mdFiles(d)) collections.push({ file: path.relative(process.cwd(), f), text: fs.readFileSync(f, 'utf8') });
+  for (const d of dirs.length ? dirs : ["../src/collections"]) {
+    for (const f of mdFiles(d)) collections.push({ file: path.relative(process.cwd(), f), text: fs.readFileSync(f, "utf8") });
   }
-  const sources = collectSources({ yamlText: fs.readFileSync(yamlPath, 'utf8'), collections });
+  const sources = collectSources({ yamlText: fs.readFileSync(yamlPath, "utf8"), collections });
   const rows = new Map();
   for (const s of sources) {
     const from = norm(s.from);
     if (rows.has(from)) continue;
     const to = await liveFinal(from);
     rows.set(from, { to, source: s.source });
-    process.stderr.write(to ? '.' : 'x');
+    process.stderr.write(to ? "." : "x");
   }
-  process.stderr.write('\n');
+  process.stderr.write("\n");
   const lines = [...rows].sort(([a], [b]) => a.localeCompare(b))
     .map(([from, r]) => (r.to ? `${from} ${normTarget(r.to)}` : `# ${from} (not a redirect on live)`));
-  const head = `# Redirect sources and the FINAL URL the live Gatsby site sends each to (after following stub chains).\n` +
+  const head = "# Redirect sources and the FINAL URL the live Gatsby site sends each to (after following stub chains).\n" +
     `# Generated by: node scripts/check-redirects.mjs --snapshot-live (${new Date().toISOString().slice(0, 10)}). Checked by\n` +
-    `# scripts/check-redirects.mjs --public <dir> (build) and scripts/test/redirects-parity.test.mjs (sources).\n`;
-  const out = get('--out', 'scripts/redirects.expected');
-  fs.writeFileSync(out, head + lines.join('\n') + '\n');
+    "# scripts/check-redirects.mjs --public <dir> (build) and scripts/test/redirects-parity.test.mjs (sources).\n";
+  const out = get("--out", "scripts/redirects.expected");
+  fs.writeFileSync(out, head + lines.join("\n") + "\n");
   console.log(`${rows.size} redirect sources (${sources.length} declarations) → ${out}`);
 }
 
 async function main() {
   const a = process.argv.slice(2);
-  const get = (f, d) => { const i = a.indexOf(f); return i < 0 ? d : a[i + 1]; };
+  const get = (f, d) => {
+    const i = a.indexOf(f); return i < 0 ? d : a[i + 1];
+  };
   const all = (f) => a.flatMap((x, i) => (x === f ? [a[i + 1]] : []));
-  if (a.includes('--snapshot-live')) return snapshot(get, all);
-  const pub = get('--public', 'public');
-  if (!fs.existsSync(pub)) { console.error(`No built site at ${pub}; run hugo first.`); process.exit(2); }
-  const expected = parseExpected(fs.readFileSync(get('--expected', 'scripts/redirects.expected'), 'utf8'));
-  const read = (rel) => { try { return fs.readFileSync(path.join(pub, rel), 'utf8'); } catch { return null; } };
-  const r = checkBuild({ expected, read, base: get('--base', '/') });
+  if (a.includes("--snapshot-live")) return snapshot(get, all);
+  const pub = get("--public", "public");
+  if (!fs.existsSync(pub)) {
+    console.error(`No built site at ${pub}; run hugo first.`); process.exit(2);
+  }
+  const expected = parseExpected(fs.readFileSync(get("--expected", "scripts/redirects.expected"), "utf8"));
+  const read = (rel) => {
+    try {
+      return fs.readFileSync(path.join(pub, rel), "utf8");
+    } catch {
+      return null;
+    }
+  };
+  const r = checkBuild({ expected, read, base: get("--base", "/") });
   console.log(`${r.checked} redirect sources checked  matching live: ${r.ok}  FAILED: ${r.checked - r.ok}`);
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Redirects\n${r.checked} sources · ${r.ok} match live · **FAILED: ${r.checked - r.ok}**\n\n`);
@@ -160,7 +176,7 @@ async function main() {
     for (const f of r.failures) console.log(`  ${f.from}  ${f.why}`);
     process.exit(1);
   }
-  console.log('OK: every redirect source resolves to the live target in one hop.');
+  console.log("OK: every redirect source resolves to the live target in one hop.");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

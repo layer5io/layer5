@@ -13,10 +13,10 @@
  * bundle was measured and agreed in P1-11); exit 1 when one is over. The Pagefind index size is reported when public/pagefind exists.
  * Markdown goes to stdout and, in CI, to $GITHUB_STEP_SUMMARY. Zero dependencies.
  */
-import fs from 'node:fs';
-import path from 'node:path';
-import zlib from 'node:zlib';
-import { pathToFileURL } from 'node:url';
+import fs from "node:fs";
+import path from "node:path";
+import zlib from "node:zlib";
+import { pathToFileURL } from "node:url";
 
 /* Local scripts of one HTML page: [{ src, island }] ("island" = name from data-island-script, else null). */
 export function pageScripts(html) {
@@ -31,9 +31,9 @@ export function pageScripts(html) {
 }
 
 /* Path of a script src inside publicDir. src is root-relative and may carry the site's base path (PR previews). */
-export function scriptFile(publicDir, src, basePath = '/') {
+export function scriptFile(publicDir, src, basePath = "/") {
   let p = src.split(/[?#]/)[0];
-  if (basePath !== '/' && p.startsWith(basePath)) p = `/${p.slice(basePath.length)}`;
+  if (basePath !== "/" && p.startsWith(basePath)) p = `/${p.slice(basePath.length)}`;
   return path.join(publicDir, decodeURIComponent(p));
 }
 
@@ -43,10 +43,10 @@ export function gzipSize(file) {
   return gzipCache.get(file);
 }
 
-export function measurePage(publicDir, url, basePath = '/') {
-  const file = path.join(publicDir, url.replace(/^\//, ''), url.endsWith('/') ? 'index.html' : '');
+export function measurePage(publicDir, url, basePath = "/") {
+  const file = path.join(publicDir, url.replace(/^\//, ""), url.endsWith("/") ? "index.html" : "");
   if (!fs.existsSync(file)) return { url, missing: true };
-  const scripts = pageScripts(fs.readFileSync(file, 'utf8')).map((s) => ({ ...s, gzip: gzipSize(scriptFile(publicDir, s.src, basePath)) }));
+  const scripts = pageScripts(fs.readFileSync(file, "utf8")).map((s) => ({ ...s, gzip: gzipSize(scriptFile(publicDir, s.src, basePath)) }));
   return {
     url,
     scripts: scripts.length,
@@ -56,7 +56,7 @@ export function measurePage(publicDir, url, basePath = '/') {
   };
 }
 
-export const SISTENT_EXEMPT = '^/projects/sistent/';
+export const SISTENT_EXEMPT = "^/projects/sistent/";
 
 /* Pages over the per-page JS budget (missing pages and exempt paths are skipped). */
 export function overPageBudget(pages, maxPage, exempt = SISTENT_EXEMPT) {
@@ -76,50 +76,56 @@ function dirBytes(dir) {
 const kb = (b) => `${(b / 1024).toFixed(1)} KB`;
 
 export function report({ pages, base, maxBase, pagefind, maxPage = null, over = [] }) {
-  const lines = ['### JavaScript per page (gzip)', '', '| URL | JS (gzip) | scripts | islands |', '|---|---:|---:|---|'];
+  const lines = ["### JavaScript per page (gzip)", "", "| URL | JS (gzip) | scripts | islands |", "|---|---:|---:|---|"];
   for (const p of pages) {
-    lines.push(p.missing ? `| \`${p.url}\` | not built | | |` : `| \`${p.url}\` | ${kb(p.gzip)} | ${p.scripts} | ${p.islands.join(', ') || '—'} |`);
+    lines.push(p.missing ? `| \`${p.url}\` | not built | | |` : `| \`${p.url}\` | ${kb(p.gzip)} | ${p.scripts} | ${p.islands.join(", ") || "—"} |`);
   }
-  lines.push('', `Every page (no islands): **${kb(base)}** gzip, budget ${kb(maxBase)}: ${base <= maxBase ? 'OK' : '**over budget**'}.`);
+  lines.push("", `Every page (no islands): **${kb(base)}** gzip, budget ${kb(maxBase)}: ${base <= maxBase ? "OK" : "**over budget**"}.`);
   if (maxPage != null) {
-    lines.push('', `Per page (Sistent docs exempt): budget ${kb(maxPage)}: ${over.length ? `**over budget**: ${over.map((p) => `\`${p.url}\` ${kb(p.gzip)}`).join(', ')}` : 'OK'}.`);
+    lines.push("", `Per page (Sistent docs exempt): budget ${kb(maxPage)}: ${over.length ? `**over budget**: ${over.map((p) => `\`${p.url}\` ${kb(p.gzip)}`).join(", ")}` : "OK"}.`);
   }
-  if (pagefind != null) lines.push('', `Pagefind index: **${(pagefind / 1048576).toFixed(1)} MB** (\`public/pagefind\`).`);
-  return `${lines.join('\n')}\n`;
+  if (pagefind != null) lines.push("", `Pagefind index: **${(pagefind / 1048576).toFixed(1)} MB** (\`public/pagefind\`).`);
+  return `${lines.join("\n")}\n`;
 }
 
 function main(argv) {
-  const get = (f, d) => { const i = argv.indexOf(f); return i < 0 ? d : argv[i + 1]; };
-  const publicDir = get('--public', 'public');
-  const basePath = get('--base-path', '/');
-  const maxBase = Number(get('--max-base', 5120));
-  const maxPage = argv.includes('--max-page') ? Number(get('--max-page')) : null;
-  const exempt = get('--page-exempt', SISTENT_EXEMPT);
-  const urlsFile = get('--urls', new URL('./js-budget.urls', import.meta.url).pathname);
-  const urls = fs.readFileSync(urlsFile, 'utf8').split('\n').map((l) => l.replace(/#.*/, '').trim()).filter(Boolean);
+  const get = (f, d) => {
+    const i = argv.indexOf(f); return i < 0 ? d : argv[i + 1];
+  };
+  const publicDir = get("--public", "public");
+  const basePath = get("--base-path", "/");
+  const maxBase = Number(get("--max-base", 5120));
+  const maxPage = argv.includes("--max-page") ? Number(get("--max-page")) : null;
+  const exempt = get("--page-exempt", SISTENT_EXEMPT);
+  const urlsFile = get("--urls", new URL("./js-budget.urls", import.meta.url).pathname);
+  const urls = fs.readFileSync(urlsFile, "utf8").split("\n").map((l) => l.replace(/#.*/, "").trim()).filter(Boolean);
   const pages = urls.map((u) => measurePage(publicDir, u, basePath));
 
   // JS every page loads = the scripts a page with no islands and no section script ships. The 404 page is one.
-  const basePage = measurePage(publicDir, '/404.html', basePath);
+  const basePage = measurePage(publicDir, "/404.html", basePath);
   const base = basePage.missing ? 0 : basePage.gzip;
-  const pf = path.join(publicDir, 'pagefind');
+  const pf = path.join(publicDir, "pagefind");
   const pagefind = fs.existsSync(pf) ? dirBytes(pf) : null;
 
   const over = maxPage == null ? [] : overPageBudget(pages, maxPage, exempt);
   const md = report({ pages, base, maxBase, pagefind, maxPage, over });
   process.stdout.write(md);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${md}\n`);
-  const out = get('--out');
+  const out = get("--out");
   if (out) {
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, JSON.stringify({ pages, base, maxBase, maxPage, over: over.map((p) => p.url), pagefind }, null, 2));
   }
   const bad = pages.filter((p) => p.unresolved?.length);
-  for (const p of bad) console.error(`js-budget: ${p.url} loads scripts missing from ${publicDir}: ${p.unresolved.join(', ')}`);
-  if (basePage.missing) { console.error('js-budget: no 404.html to measure the every-page JS'); return 1; }
-  if (base > maxBase) { console.error(`js-budget: every-page JS is ${base} B gzip, over the ${maxBase} B budget`); return 1; }
+  for (const p of bad) console.error(`js-budget: ${p.url} loads scripts missing from ${publicDir}: ${p.unresolved.join(", ")}`);
+  if (basePage.missing) {
+    console.error("js-budget: no 404.html to measure the every-page JS"); return 1;
+  }
+  if (base > maxBase) {
+    console.error(`js-budget: every-page JS is ${base} B gzip, over the ${maxBase} B budget`); return 1;
+  }
   for (const p of over) console.error(`js-budget: ${p.url} loads ${p.gzip} B of JS gzip, over the ${maxPage} B per-page budget`);
   return bad.length || over.length ? 1 : 0;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) process.exit(main(process.argv.slice(2)));
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) process.exit(main(process.argv.slice(2)));

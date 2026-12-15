@@ -1,15 +1,15 @@
-import { spawnSync, execSync } from 'node:child_process';
-import { rmSync, readdirSync, writeFileSync, appendFileSync, existsSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { spawnSync, execSync } from "node:child_process";
+import { rmSync, readdirSync, writeFileSync, appendFileSync, existsSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 export function parseGnuTime(text) {
   const wallMatch = text.match(/Elapsed \(wall clock\).*?:\s*([\d:.]+)/i);
   const rssMatch = text.match(/Maximum resident set size \(kbytes\):\s*(\d+)/i);
   if (!wallMatch || !rssMatch) {
-    throw new Error('Failed to parse GNU time output: missing elapsed time or max RSS');
+    throw new Error("Failed to parse GNU time output: missing elapsed time or max RSS");
   }
-  const parts = wallMatch[1].trim().split(':').map(Number);
+  const parts = wallMatch[1].trim().split(":").map(Number);
   let secs = 0;
   for (const p of parts) {
     secs = secs * 60 + p;
@@ -25,7 +25,7 @@ export function parseBsdTime(text) {
   const realMatch = text.match(/\b([\d.]+)\s+real\b/i);
   const rssMatch = text.match(/\b(\d+)\s+maximum resident set size\b/i);
   if (!realMatch || !rssMatch) {
-    throw new Error('Failed to parse BSD time output: missing real time or max RSS');
+    throw new Error("Failed to parse BSD time output: missing real time or max RSS");
   }
   const secs = parseFloat(realMatch[1]);
   const bytes = parseInt(rssMatch[1], 10);
@@ -44,26 +44,26 @@ export function parseGoMemory(text) {
 }
 
 export function detectMethod() {
-  if (process.platform === 'linux') {
+  if (process.platform === "linux") {
     try {
-      if (existsSync('/usr/bin/time')) {
-        const check = spawnSync('/usr/bin/time', ['-v', 'true'], { stdio: 'ignore' });
+      if (existsSync("/usr/bin/time")) {
+        const check = spawnSync("/usr/bin/time", ["-v", "true"], { stdio: "ignore" });
         if (check.status === 0) {
-          return 'gnu-time-max-rss';
+          return "gnu-time-max-rss";
         }
       }
     } catch {}
-  } else if (process.platform === 'darwin') {
+  } else if (process.platform === "darwin") {
     try {
-      if (existsSync('/usr/bin/time')) {
-        const check = spawnSync('/usr/bin/time', ['-l', 'true'], { stdio: 'ignore' });
+      if (existsSync("/usr/bin/time")) {
+        const check = spawnSync("/usr/bin/time", ["-l", "true"], { stdio: "ignore" });
         if (check.status === 0) {
-          return 'bsd-time-max-rss';
+          return "bsd-time-max-rss";
         }
       }
     } catch {}
   }
-  return 'go-printMemoryUsage-approx';
+  return "go-printMemoryUsage-approx";
 }
 
 export function countIndexHtml(dir) {
@@ -74,7 +74,7 @@ export function countIndexHtml(dir) {
     const fullPath = join(dir, entry.name);
     if (entry.isDirectory()) {
       count += countIndexHtml(fullPath);
-    } else if (entry.name === 'index.html') {
+    } else if (entry.name === "index.html") {
       count++;
     }
   }
@@ -82,31 +82,31 @@ export function countIndexHtml(dir) {
 }
 
 export function runBenchmark() {
-  const pagesIn = process.env.PAGES || '1210';
+  const pagesIn = process.env.PAGES || "1210";
 
   // 1. Generate synthetic content
-  execSync(`node scripts/generate-synthetic-content.mjs --pages ${pagesIn} --out .bench/content`, { stdio: 'inherit' });
+  execSync(`node scripts/generate-synthetic-content.mjs --pages ${pagesIn} --out .bench/content`, { stdio: "inherit" });
 
   // 2. Clean. The bench uses its own resource dir so a cold run never deletes the site's resources/_gen
   //    (other builds, CI cache) and a dev server running next to it is unaffected.
-  rmSync('.bench/public', { recursive: true, force: true });
-  rmSync('.bench/resources', { recursive: true, force: true });
-  process.env.HUGO_RESOURCEDIR = '.bench/resources';
+  rmSync(".bench/public", { recursive: true, force: true });
+  rmSync(".bench/resources", { recursive: true, force: true });
+  process.env.HUGO_RESOURCEDIR = ".bench/resources";
 
   // 3. Detect method and run
   const method = detectMethod();
   let build_seconds = 0;
   let memory_mb = 0;
 
-  if (method === 'gnu-time-max-rss') {
-    const res = spawnSync('/usr/bin/time', [
-      '-v',
-      'hugo',
-      '--contentDir', '.bench/content',
-      '--destination', '.bench/public',
-      '--minify',
-      '--logLevel', 'warn'
-    ], { encoding: 'utf-8' });
+  if (method === "gnu-time-max-rss") {
+    const res = spawnSync("/usr/bin/time", [
+      "-v",
+      "hugo",
+      "--contentDir", ".bench/content",
+      "--destination", ".bench/public",
+      "--minify",
+      "--logLevel", "warn"
+    ], { encoding: "utf-8" });
 
     if (res.error) {
       console.error(res.error);
@@ -119,15 +119,15 @@ export function runBenchmark() {
     const parsed = parseGnuTime(res.stderr);
     build_seconds = parsed.build_seconds;
     memory_mb = parsed.memory_mb;
-  } else if (method === 'bsd-time-max-rss') {
-    const res = spawnSync('/usr/bin/time', [
-      '-l',
-      'hugo',
-      '--contentDir', '.bench/content',
-      '--destination', '.bench/public',
-      '--minify',
-      '--logLevel', 'warn'
-    ], { encoding: 'utf-8' });
+  } else if (method === "bsd-time-max-rss") {
+    const res = spawnSync("/usr/bin/time", [
+      "-l",
+      "hugo",
+      "--contentDir", ".bench/content",
+      "--destination", ".bench/public",
+      "--minify",
+      "--logLevel", "warn"
+    ], { encoding: "utf-8" });
 
     if (res.error) {
       console.error(res.error);
@@ -143,13 +143,13 @@ export function runBenchmark() {
   } else {
     // Fallback: Windows or where /usr/bin/time is not available
     const t0 = performance.now();
-    const res = spawnSync('hugo', [
-      '--contentDir', '.bench/content',
-      '--destination', '.bench/public',
-      '--minify',
-      '--logLevel', 'warn',
-      '--printMemoryUsage'
-    ], { encoding: 'utf-8' });
+    const res = spawnSync("hugo", [
+      "--contentDir", ".bench/content",
+      "--destination", ".bench/public",
+      "--minify",
+      "--logLevel", "warn",
+      "--printMemoryUsage"
+    ], { encoding: "utf-8" });
 
     const elapsedMs = performance.now() - t0;
     build_seconds = Number((elapsedMs / 1000).toFixed(2));
@@ -162,11 +162,11 @@ export function runBenchmark() {
       console.error(res.stderr || res.stdout);
       process.exit(res.status || 1);
     }
-    memory_mb = parseGoMemory(res.stdout + '\n' + res.stderr);
+    memory_mb = parseGoMemory(res.stdout + "\n" + res.stderr);
   }
 
-  const htmlPages = countIndexHtml('.bench/public');
-  const hugoVer = execSync('hugo version', { encoding: 'utf-8' }).trim().split(' ').slice(0, 2).join(' ');
+  const htmlPages = countIndexHtml(".bench/public");
+  const hugoVer = execSync("hugo version", { encoding: "utf-8" }).trim().split(" ").slice(0, 2).join(" ");
 
   const result = {
     pages_in: Number(pagesIn),
@@ -174,16 +174,16 @@ export function runBenchmark() {
     build_seconds: build_seconds,
     memory_mb: memory_mb,
     memory_method: method,
-    ...(method.endsWith('-max-rss')
+    ...(method.endsWith("-max-rss")
       ? { peak_rss_mb: memory_mb }
       : { approx_go_memory_mb: memory_mb }),
     hugo: hugoVer,
     os: process.platform
   };
 
-  writeFileSync('.bench/result.json', JSON.stringify(result) + '\n');
+  writeFileSync(".bench/result.json", JSON.stringify(result) + "\n");
 
-  const memLabel = method.endsWith('-max-rss')
+  const memLabel = method.endsWith("-max-rss")
     ? `peak RSS ${memory_mb} MB (${method})`
     : `approx Go memory ${memory_mb} MB (${method}, not peak RSS)`;
 

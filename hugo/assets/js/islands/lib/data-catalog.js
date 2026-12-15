@@ -8,10 +8,10 @@ export const catalogURL = (src, technology, size) =>
 
 /* API pattern -> the fields a card shows (same keys as data/integrations/catalog.yaml). */
 export const toDesign = (p) => ({
-  id: p.id || '',
-  name: p.name || '',
-  class: (p.catalogData && p.catalogData.contentClass) || '',
-  type: (p.catalogData && p.catalogData.type) || '',
+  id: p.id || "",
+  name: p.name || "",
+  class: (p.catalogData && p.catalogData.contentClass) || "",
+  type: (p.catalogData && p.catalogData.type) || "",
   d: p.downloadCount | 0,
   c: p.cloneCount | 0,
   v: p.viewCount | 0,
@@ -22,9 +22,9 @@ export const toDesign = (p) => ({
 /* Fills a cloned card element with design d; link is the catalog page prefix (params.cloud.catalog_design_url). */
 export function fillCard(card, d, link) {
   card.href = link + d.id;
-  card.querySelectorAll('[data-f]').forEach((el) => {
+  card.querySelectorAll("[data-f]").forEach((el) => {
     const k = el.dataset.f;
-    if (k === 'class') {
+    if (k === "class") {
       el.textContent = d.class;
       el.dataset.class = d.class;
       el.parentElement.hidden = !d.class;
