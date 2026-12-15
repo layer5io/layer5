@@ -246,6 +246,79 @@ test("fields carry the Gatsby validation attributes", () => {
   has("questionnaire", /name: email,.*validate: filled/);
 });
 
+test("newcomers github and twitter URL patterns compile under v/u flags and validate profile URLs", () => {
+  const newcomerSrc = forms.newcomers.src;
+  const fieldLine = (name) => {
+    const m = new RegExp(`^.*name: ${name},.*$`, "m").exec(newcomerSrc);
+    assert.ok(m, `missing ${name} field in data/forms/newcomers.yaml`);
+    return m[0];
+  };
+  const patternOf = (line) => {
+    const m = /pattern:\s*'([^']+)'/.exec(line);
+    assert.ok(m, `missing pattern in line: ${line}`);
+    return m[1];
+  };
+
+  const ghLine = fieldLine("github");
+  const twLine = fieldLine("twitter");
+  assert.doesNotMatch(ghLine, /\brequired:\s*true\b/, "github field must stay optional");
+  assert.doesNotMatch(twLine, /\brequired:\s*true\b/, "twitter field must stay optional");
+
+  const ghPattern = patternOf(ghLine);
+  const twPattern = patternOf(twLine);
+  for (const flag of ["v", "u"]) {
+    assert.doesNotThrow(() => new RegExp(`^(?:${ghPattern})$`, flag));
+    assert.doesNotThrow(() => new RegExp(`^(?:${twPattern})$`, flag));
+  }
+
+  const matchesOptional = (pat, val) => val === "" || new RegExp(`^(?:${pat})$`, "v").test(val);
+  for (const url of [
+    "",
+    "https://github.com/Prakhar1Ojha",
+    "http://github.com/Prakhar1Ojha",
+    "https://github.com/Prakhar1Ojha/",
+    "https://www.github.com/Prakhar1Ojha/",
+    "https://GitHub.com/Prakhar1Ojha",
+    "HTTPS://WWW.GITHUB.COM/layer5-io/",
+    "https://github.com/user_name-1",
+  ]) {
+    assert.equal(matchesOptional(ghPattern, url), true, `github should accept ${url}`);
+  }
+  for (const url of [
+    "https://github.com/foo^bar",
+    "https://github.com/foo[bar]",
+    "https://github.com/foo`bar",
+    "https://wwwXgithub.com/Prakhar1Ojha",
+    "https://githubXcom/Prakhar1Ojha",
+    "https://github.com/",
+    "https://github.com/layer5io/layer5",
+  ]) {
+    assert.equal(matchesOptional(ghPattern, url), false, `github should reject ${url}`);
+  }
+
+  for (const url of [
+    "",
+    "https://twitter.com/layer5",
+    "https://x.com/layer5",
+    "https://x.com/layer5/",
+    "https://twitter.com/layer5_io/",
+    "https://www.X.com/layer5",
+    "HTTPS://WWW.Twitter.COM/Layer5/",
+  ]) {
+    assert.equal(matchesOptional(twPattern, url), true, `twitter should accept ${url}`);
+  }
+  for (const url of [
+    "https://twitter.com/foo^bar",
+    "https://x.com/foo[bar]",
+    "https://wwwXtwitter.com/layer5",
+    "https://xXcom/layer5",
+    "https://x.com/",
+    "https://x.com/layer5/status/1",
+  ]) {
+    assert.equal(matchesOptional(twPattern, url), false, `twitter should reject ${url}`);
+  }
+});
+
 test("success and error messages match Gatsby", async () => {
   assert.equal(submissionMessage("footer-subscribe", {}), "Thanks for subscribing.");
   assert.equal(submissionMessage("community-call", {}), "Thanks. You are registered.");
