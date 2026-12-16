@@ -76,4 +76,8 @@ site-analyze:
 site-perf-budgets:
 	@echo "🏗️  Building site with gatsby-plugin-perf-budgets..."
 	@npx cross-env PERF_BUDGETS=true BUILD_FULL_SITE=$(or $(BUILD_FULL_SITE),false) LITE_BUILD_PROFILE=$(or $(LITE_BUILD_PROFILE),core) node scripts/run-gatsby.js build
-	@echo "Report written to public/_report.html. Run 'npm run serve' and open http://localhost:9000/_report.html"
+	@if [ -f public/_report.html ]; then \
+		echo "Report written to public/_report.html. Run 'npm run serve' and open http://localhost:9000/_report.html"; \
+	else \
+		echo "Report skipped, see the gatsby-plugin-perf-budgets warning above."; \
+	fi
