@@ -220,9 +220,15 @@ test("validation rules use the Gatsby messages", () => {
   assert.equal(RULES.picture("https://evil.example/drive.google.com/file/d/abc/view"), "URL must point to an image file (jpg, jpeg, png, svg, webp or gif).");
 });
 
-test("fieldError: HTML5 validity first (data-msg replaces the browser text), then the custom rule", () => {
+test("fieldError: HTML5 validity first (data-msg only when valueMissing), then the custom rule", () => {
   assert.equal(fieldError({ valid: false, validationMessage: "Fill out this field." }, ""), "Fill out this field.");
+  assert.equal(fieldError({ valid: false, valueMissing: true, validationMessage: "Fill out this field.", msg: "Please fill-in this field" }, ""), "Please fill-in this field");
+  assert.equal(fieldError({ valid: false, valueMissing: false, validationMessage: "Please enter an email address.", msg: "Please fill-in this field" }, "user@"), "Please enter an email address.");
+  assert.equal(fieldError({ valid: false, valueMissing: false, validationMessage: "Please match the requested format.", msg: "Please fill-in this field" }, "Jean-Luc"), "Please match the requested format.");
+  assert.equal(fieldError({ valid: false, valueMissing: false, validationMessage: "", msg: "Please fill-in this field" }, "user@"), "Please enter a valid value.");
+  assert.equal(fieldError({ valid: false, valueMissing: true, validationMessage: "", msg: "" }, ""), "Please fill in this field.");
   assert.equal(fieldError({ valid: false, validationMessage: "Fill out this field.", msg: "Please fill-in this field" }, ""), "Please fill-in this field");
+  assert.equal(fieldError({ valid: false, validationMessage: "Please enter an email address.", msg: "Please fill-in this field" }, "user@"), "Please enter an email address.");
   assert.equal(fieldError({ valid: true, rule: "role" }, ""), "Please select role as applicable");
   assert.equal(fieldError({ valid: true, rule: "role" }, "Sales"), "");
   assert.equal(fieldError({ valid: true }, "x"), "");
