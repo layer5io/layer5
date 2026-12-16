@@ -1,5 +1,5 @@
 diff --git a/node_modules/gatsby-plugin-perf-budgets/gatsby-node.js b/node_modules/gatsby-plugin-perf-budgets/gatsby-node.js
-index 9a703fc..afa24b0 100644
+index 9a703fc..40ff61a 100644
 --- a/node_modules/gatsby-plugin-perf-budgets/gatsby-node.js
 +++ b/node_modules/gatsby-plugin-perf-budgets/gatsby-node.js
 @@ -17,8 +17,6 @@ const { getViewerData } = require(`./lib/analyzer`);
@@ -53,9 +53,13 @@ index 9a703fc..afa24b0 100644
    const state = store.getState();
    const publicDir = path.join(state.program.directory, `public`);
  
-@@ -117,6 +120,23 @@ exports.onPostBuild = async ({ cache, store, reporter }) => {
+@@ -116,7 +119,23 @@ exports.onPostBuild = async ({ cache, store, reporter }) => {
+   //   })
    // );
  
++  const reportFilename = `_report.html`;
++  const unmeasured = [];
++
    const chunksDataByChunkName = data.reduce((acc, item) => {
 +    // The bundled acorn 7 parser cannot read some modern bundles, which then
 +    // come back without parsed or gzip sizes and break the report viewer.
@@ -66,18 +70,40 @@ index 9a703fc..afa24b0 100644
 +        item.parsedSize = content.length;
 +        item.gzipSize = gzipSize.sync(content);
 +      } catch (err) {
-+        reporter.warn(
-+          `[gatsby-plugin-perf-budgets] could not measure "${item.label}": ${err.message}`
-+        );
-+        item.parsedSize = 0;
-+        item.gzipSize = 0;
++        unmeasured.push(`"${item.label}": ${err.message}`);
 +      }
 +    }
 +
      acc[item.label] = {
        ...item,
        type: `module-chunk`,
-@@ -306,6 +326,5 @@ exports.onPostBuild = async ({ cache, store, reporter }) => {
+@@ -125,6 +144,16 @@ exports.onPostBuild = async ({ cache, store, reporter }) => {
+     return acc;
+   }, {});
+ 
++  // A report with missing or zero sizes would understate page totals, so skip
++  // it (without failing the build) when any chunk could not be measured.
++  if (unmeasured.length > 0) {
++    fs.removeSync(path.join(publicDir, reportFilename));
++    reporter.warn(
++      `[gatsby-plugin-perf-budgets] report not written, could not measure:\n${unmeasured.join(`\n`)}`
++    );
++    return;
++  }
++
+   const l = fs.readFileSync(
+     path.join(publicDir, `webpack.stats.json`),
+     `utf-8`
+@@ -244,8 +273,6 @@ exports.onPostBuild = async ({ cache, store, reporter }) => {
+ 
+   // const { assetsByChunkName } = ;
+ 
+-  const reportFilename = `_report.html`;
+-
+   // debugger;
+ 
+   await new Promise((resolve, reject) => {
+@@ -306,6 +333,5 @@ exports.onPostBuild = async ({ cache, store, reporter }) => {
  
    // debugger;
    // //
