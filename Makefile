@@ -71,3 +71,9 @@ features:
 site-analyze:
 	@echo "🏗️  Building site with webpack bundle analyzer..."
 	ANALYZE_BUNDLE=true npm run build
+
+## Build layer5.io with gatsby-plugin-perf-budgets and write a page resource report to public/_report.html (override: BUILD_FULL_SITE=true).
+site-perf-budgets:
+	@echo "🏗️  Building site with gatsby-plugin-perf-budgets..."
+	@npx cross-env PERF_BUDGETS=true BUILD_FULL_SITE=$(or $(BUILD_FULL_SITE),false) LITE_BUILD_PROFILE=$(or $(LITE_BUILD_PROFILE),core) node scripts/run-gatsby.js build
+	@echo "Report written to public/_report.html. Run 'npm run serve' and open http://localhost:9000/_report.html"

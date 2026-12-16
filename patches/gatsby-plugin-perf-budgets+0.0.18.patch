@@ -1,0 +1,78 @@
+diff --git a/node_modules/gatsby-plugin-perf-budgets/gatsby-node.js b/node_modules/gatsby-plugin-perf-budgets/gatsby-node.js
+index 9a703fc..fb374c9 100644
+--- a/node_modules/gatsby-plugin-perf-budgets/gatsby-node.js
++++ b/node_modules/gatsby-plugin-perf-budgets/gatsby-node.js
+@@ -17,8 +17,6 @@ const { getViewerData } = require(`./lib/analyzer`);
+ //   return `component---${kebabCase(name)}`;
+ // };
+ 
+-console.log(`test`);
+-
+ const fixedPagePath = (pagePath) => (pagePath === `/` ? `index` : pagePath);
+ 
+ const getFilePath = ({ publicDir }, pagePath) =>
+@@ -37,21 +35,26 @@ class GatsbyWebpackPerfBudgetPlugin {
+     // console.log("saving meeee");
+     compiler.hooks.done.tapAsync(this.plugin.name, (stats, done) => {
+       // console.log("saved meeee");
+-      this.opts.storeStats(stats.toJson()).then(done);
++      this.opts
++        .storeStats(stats.toJson({ source: false, reasons: false }))
++        .then(done);
+     });
+   }
+ }
+ 
+-const STATS_CACHE_KEY = `stats`;
++// Gatsby 5 stores cache entries in LMDB, which serializes them to a single
++// string. Webpack stats for a large site exceed V8's maximum string length,
++// so keep them in memory between onCreateWebpackConfig and onPostBuild.
++let webpackStats = null;
+ 
+-exports.onCreateWebpackConfig = ({ actions, stage, cache, reporter }) => {
++exports.onCreateWebpackConfig = ({ actions, stage, reporter }) => {
+   if (stage === `build-javascript`) {
+     reporter.info(`[gatsby-plugin-perf-budgets] hooking into webpack`);
+     actions.setWebpackConfig({
+       plugins: [
+         new GatsbyWebpackPerfBudgetPlugin({
+           storeStats: async (stats) => {
+-            cache.set(STATS_CACHE_KEY, stats);
++            webpackStats = stats;
+           },
+         }),
+       ],
+@@ -77,8 +80,8 @@ function escapeJson(json) {
+   return JSON.stringify(json).replace(/</gu, "\\u003c");
+ }
+ 
+-exports.onPostBuild = async ({ cache, store, reporter }) => {
+-  const stats = await cache.get(STATS_CACHE_KEY);
++exports.onPostBuild = async ({ store, reporter }) => {
++  const stats = webpackStats;
+   const state = store.getState();
+   const publicDir = path.join(state.program.directory, `public`);
+ 
+@@ -117,6 +120,15 @@ exports.onPostBuild = async ({ cache, store, reporter }) => {
+   // );
+ 
+   const chunksDataByChunkName = data.reduce((acc, item) => {
++    // The bundled acorn 7 parser cannot read some modern bundles, which then
++    // come back without parsed or gzip sizes and break the report viewer.
++    // Measure those files directly instead.
++    if (item.gzipSize === undefined) {
++      const content = fs.readFileSync(path.join(publicDir, item.label));
++      item.parsedSize = content.length;
++      item.gzipSize = gzipSize.sync(content);
++    }
++
+     acc[item.label] = {
+       ...item,
+       type: `module-chunk`,
+@@ -306,6 +318,5 @@ exports.onPostBuild = async ({ cache, store, reporter }) => {
+ 
+   // debugger;
+   // //
+-  await fs.outputJSON(`./public/_stats.json`, stats);
+   // console.log("written to file");
+ };
