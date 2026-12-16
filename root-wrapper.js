@@ -176,15 +176,22 @@ const CTA_Bottom = createDeferredComponent(
 
 const DEFERRED_SELECTORS = [
   [".prism-code, .show-code", Code],
-  ['[data-mdx-defer="cta-imageonly"]', CTA_ImageOnly],
-  ['[data-mdx-defer="cta-fullwidth"]', CTA_FullWidth],
-  ['[data-mdx-defer="cta-bottom"]', CTA_Bottom],
+  ["[data-mdx-defer='cta-imageonly']", CTA_ImageOnly],
+  ["[data-mdx-defer='cta-fullwidth']", CTA_FullWidth],
+  ["[data-mdx-defer='cta-bottom']", CTA_Bottom],
 ];
 
 function scheduleBoundedStartupRecovery() {
   if (typeof window === "undefined") return;
 
-  const triggerReload = () => window.location.reload();
+  const triggerReload = () => {
+    try {
+      window.sessionStorage.setItem(RELOAD_GUARD_KEY, String(Date.now()));
+    } catch {
+      // Ignore storage errors so connectivity-restored reloads still proceed.
+    }
+    window.location.reload();
+  };
 
   if (typeof navigator !== "undefined" && navigator.onLine === false) {
     window.addEventListener("online", triggerReload, { once: true });
@@ -204,7 +211,6 @@ function scheduleBoundedStartupRecovery() {
       window.addEventListener("online", triggerReload, { once: true });
       return;
     }
-    window.sessionStorage.setItem(RELOAD_GUARD_KEY, String(now));
   } catch {
     // Wait for connectivity recovery when storage is restricted instead of looping.
     window.addEventListener("online", triggerReload, { once: true });
