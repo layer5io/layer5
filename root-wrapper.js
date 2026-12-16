@@ -1,5 +1,6 @@
 import React from "react";
 import loadable from "@loadable/component";
+import styled from "styled-components";
 import { createWrapRootElement } from "./root-wrapper.shared";
 
 // Keep CodeBlock (prism-react-renderer) and MDX-only CTA components out of the
@@ -30,44 +31,61 @@ function createDeferredComponent(loader, defaultFallback = null) {
   return Deferred;
 }
 
-const Code = createDeferredComponent(() => import("./src/components/CodeBlock"));
+const CTA_ImageOnlyPlaceholder = styled.div`
+  float: right;
+  width: 20rem;
+  height: 15rem;
+  margin-left: 0.5rem;
+
+  @media screen and (max-width: 500px) {
+    float: none;
+    margin: 1.5rem auto;
+  }
+`;
+
+const CTA_FullWidthPlaceholder = styled.div`
+  width: 98%;
+  height: 16rem;
+  margin: 1.5rem auto;
+  padding: 1rem;
+
+  @media screen and (max-width: 699px) {
+    width: 18rem;
+    height: auto;
+  }
+`;
+
+const CTA_BottomPlaceholder = styled.div`
+  width: 98%;
+  height: 16rem;
+  margin: 2rem auto 1.5rem;
+
+  @media (max-width: 507px) {
+    height: auto;
+  }
+`;
+
+const Code = createDeferredComponent(
+  () => import("./src/components/CodeBlock"),
+);
 const CTA_ImageOnly = createDeferredComponent(
   () => import("./src/components/Call-To-Actions/CTA_ImageOnly"),
-  <div
-    style={{
-      float: "right",
-      width: "20rem",
-      height: "15rem",
-      marginLeft: "0.5rem",
-    }}
-    aria-hidden="true"
-  />,
+  <CTA_ImageOnlyPlaceholder aria-hidden="true" />,
 );
 const CTA_FullWidth = createDeferredComponent(
   () => import("./src/components/Call-To-Actions/CTA_FullWidth"),
-  <div
-    style={{
-      width: "98%",
-      height: "16rem",
-      margin: "1.5rem auto",
-      padding: "1rem",
-    }}
-    aria-hidden="true"
-  />,
+  <CTA_FullWidthPlaceholder aria-hidden="true" />,
 );
 const CTA_Bottom = createDeferredComponent(
   () => import("./src/components/Call-To-Actions/CTA_Bottom"),
-  <div
-    style={{ width: "98%", height: "16rem", margin: "2rem auto 1.5rem" }}
-    aria-hidden="true"
-  />,
+  <CTA_BottomPlaceholder aria-hidden="true" />,
 );
 
 const DEFERRED_SELECTORS = [
   [".prism-code, .show-code", Code],
-  ["[data-mdx-defer=\"cta-imageonly\"]", CTA_ImageOnly],
-  ["[data-mdx-defer=\"cta-fullwidth\"]", CTA_FullWidth],
-  ["[data-mdx-defer=\"cta-bottom\"]", CTA_Bottom],
+  ['[data-mdx-defer="cta-imageonly"]', CTA_ImageOnly],
+  ['[data-mdx-defer="cta-fullwidth"]', CTA_FullWidth],
+  ['[data-mdx-defer="cta-bottom"]', CTA_Bottom],
 ];
 
 /**
