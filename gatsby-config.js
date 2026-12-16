@@ -96,6 +96,7 @@ module.exports = {
           },
         ]
       : []),
+    ...(process.env.PERF_BUDGETS ? ["gatsby-plugin-perf-budgets"] : []),
     {
       resolve: "gatsby-plugin-sitemap",
       options: {
