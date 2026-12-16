@@ -133,10 +133,19 @@ export const RULES = {
     String(v).trim() ? "" : "Kindly fill all the required details",
 };
 
-/* The error for one control: its HTML5 validity first (data-msg replaces the browser text, like Gatsby's
-   setCustomValidity), then its custom rule. `value` is the control's value, or a radio group's checked value. */
-export function fieldError({ valid, validationMessage, msg, rule }, value) {
-  if (!valid) return msg || validationMessage || "Please fill in this field.";
+/* The error for one control: its HTML5 validity first (data-msg replaces the browser text when required input is
+   missing, matching Gatsby's handleRequiredEmailInvalid), then its custom rule. `value` is the control's value, or a
+   radio group's checked value. */
+export function fieldError(
+  { valid, valueMissing, validationMessage, msg, rule },
+  value,
+) {
+  if (!valid) {
+    const missing = valueMissing ?? (value == null || String(value) === "");
+    return (
+      (missing && msg) || validationMessage || "Please fill in this field."
+    );
+  }
   const check = rule && RULES[rule];
   return check ? check(value == null ? "" : String(value).trim()) : "";
 }
