@@ -31,7 +31,7 @@ const CTA_ImageOnlyWrapper = styled.div`
 
 const defaultURL = "https://slack.layer5.io";
 
-const CTA_ImageOnly = ({ alt, category, image, url, blend }, props) => {
+const CTA_ImageOnly = ({ alt, category, image, url, blend, ...props }) => {
   return (
     <CTA_ImageOnlyWrapper {...props}>
       { category ? (
