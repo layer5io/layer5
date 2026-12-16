@@ -3,31 +3,124 @@ import loadable from "@loadable/component";
 import styled from "styled-components";
 import { createWrapRootElement } from "./root-wrapper.shared";
 
+const RELOAD_GUARD_KEY = "layer5:mdx-preload-reload-at";
+const RELOAD_COOLDOWN_MS = 60_000;
+
+class DeferredErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+    this.handleOnline = this.handleOnline.bind(this);
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidMount() {
+    if (typeof window !== "undefined") {
+      window.addEventListener("online", this.handleOnline);
+    }
+  }
+
+  componentWillUnmount() {
+    if (typeof window !== "undefined") {
+      window.removeEventListener("online", this.handleOnline);
+    }
+  }
+
+  handleOnline() {
+    if (this.state.hasError && this.props.onRetry) {
+      this.setState({ hasError: false });
+      this.props.onRetry();
+    }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <>
+          {this.props.fallback}
+          {this.props.onRetry && (
+            <button
+              type="button"
+              onClick={() => {
+                this.setState({ hasError: false });
+                this.props.onRetry();
+              }}
+              style={{
+                marginTop: "0.5rem",
+                padding: "0.25rem 0.625rem",
+                fontSize: "0.875rem",
+                cursor: "pointer",
+              }}
+            >
+              Retry loading content
+            </button>
+          )}
+        </>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 // Keep CodeBlock (prism-react-renderer) and MDX-only CTA components out of the
 // initial app bundle; pages without fenced code or CTAs never download or parse them.
 function createDeferredComponent(loader, defaultFallback = null) {
   let Loaded = null;
-  const load = () => {
+  let inFlight = null;
+
+  const loadWithRetry = (attempts = 3) => {
     if (Loaded) return Promise.resolve({ default: Loaded });
-    return Promise.resolve(loader()).then((mod) => {
-      Loaded = mod.default || mod;
-      return mod;
-    });
+    if (inFlight) return inFlight;
+
+    const attemptLoad = (remaining) =>
+      Promise.resolve()
+        .then(() => loader())
+        .then((mod) => {
+          Loaded = mod.default || mod;
+          inFlight = null;
+          return mod;
+        })
+        .catch((err) => {
+          if (remaining <= 1) {
+            inFlight = null;
+            throw err;
+          }
+          return new Promise((resolve) => setTimeout(resolve, 250)).then(() =>
+            attemptLoad(remaining - 1),
+          );
+        });
+
+    inFlight = attemptLoad(attempts);
+    return inFlight;
   };
-  const LoadableComponent = loadable(load);
-  const Deferred = ({ fallback = defaultFallback, ...props }) =>
-    Loaded ? (
-      <Loaded {...props} />
-    ) : (
-      <LoadableComponent fallback={fallback} {...props} />
+
+  const InitialLoadable = loadable(() => loadWithRetry());
+  const Deferred = ({ fallback = defaultFallback, ...props }) => {
+    const [retryCount, setRetryCount] = React.useState(0);
+    const ActiveLoadable = React.useMemo(
+      () =>
+        retryCount === 0 ? InitialLoadable : loadable(() => loadWithRetry()),
+      [retryCount],
     );
-  Deferred.preload = (attempts = 3) =>
-    load().catch((err) => {
-      if (attempts <= 1) throw err;
-      return new Promise((resolve) => setTimeout(resolve, 250)).then(() =>
-        Deferred.preload(attempts - 1),
-      );
-    });
+
+    if (Loaded) {
+      return <Loaded {...props} />;
+    }
+
+    return (
+      <DeferredErrorBoundary
+        fallback={fallback}
+        onRetry={() => setRetryCount((count) => count + 1)}
+      >
+        <ActiveLoadable fallback={fallback} {...props} />
+      </DeferredErrorBoundary>
+    );
+  };
+
+  Deferred.preload = (attempts = 3) => loadWithRetry(attempts);
   return Deferred;
 }
 
@@ -88,6 +181,39 @@ const DEFERRED_SELECTORS = [
   ['[data-mdx-defer="cta-bottom"]', CTA_Bottom],
 ];
 
+function scheduleBoundedStartupRecovery() {
+  if (typeof window === "undefined") return;
+
+  const triggerReload = () => window.location.reload();
+
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    window.addEventListener("online", triggerReload, { once: true });
+    return;
+  }
+
+  try {
+    const now = Date.now();
+    const lastReloadAt = Number(
+      window.sessionStorage.getItem(RELOAD_GUARD_KEY) || 0,
+    );
+    if (
+      Number.isFinite(lastReloadAt) &&
+      now - lastReloadAt < RELOAD_COOLDOWN_MS
+    ) {
+      // Already reloaded recently; wait for connectivity recovery instead of looping.
+      window.addEventListener("online", triggerReload, { once: true });
+      return;
+    }
+    window.sessionStorage.setItem(RELOAD_GUARD_KEY, String(now));
+  } catch {
+    // Wait for connectivity recovery when storage is restricted instead of looping.
+    window.addEventListener("online", triggerReload, { once: true });
+    return;
+  }
+
+  triggerReload();
+}
+
 /**
  * Preloads only the deferred MDX chunks already present in SSR HTML before React
  * hydrates so static code blocks and CTAs hydrate without mismatch, while pages
@@ -101,9 +227,12 @@ export const preloadDeferredMdxComponents = () => {
       tasks.push(component.preload());
     }
   }
-  // Propagate fatal preload exhaustion so Gatsby keeps static SSR HTML intact
-  // rather than hydrating null over SSR-rendered code blocks or CTAs.
-  return tasks.length ? Promise.all(tasks) : undefined;
+  if (!tasks.length) return undefined;
+  return Promise.all(tasks).catch((err) => {
+    scheduleBoundedStartupRecovery();
+    // Keep rejecting so Gatsby does not hydrate unloaded placeholders over SSR HTML.
+    throw err;
+  });
 };
 
 export const wrapRootElement = createWrapRootElement({
