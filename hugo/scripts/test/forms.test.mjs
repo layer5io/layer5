@@ -225,7 +225,8 @@ test("fieldError: HTML5 validity first (data-msg only when valueMissing), then t
   assert.equal(fieldError({ valid: false, valueMissing: true, validationMessage: "Fill out this field.", msg: "Please fill-in this field" }, ""), "Please fill-in this field");
   assert.equal(fieldError({ valid: false, valueMissing: false, validationMessage: "Please enter an email address.", msg: "Please fill-in this field" }, "user@"), "Please enter an email address.");
   assert.equal(fieldError({ valid: false, valueMissing: false, validationMessage: "Please match the requested format.", msg: "Please fill-in this field" }, "Jean-Luc"), "Please match the requested format.");
-  assert.equal(fieldError({ valid: false, valueMissing: false, validationMessage: "", msg: "Please fill-in this field" }, "user@"), "Please fill in this field.");
+  assert.equal(fieldError({ valid: false, valueMissing: false, validationMessage: "", msg: "Please fill-in this field" }, "user@"), "Please enter a valid value.");
+  assert.equal(fieldError({ valid: false, valueMissing: true, validationMessage: "", msg: "" }, ""), "Please fill in this field.");
   assert.equal(fieldError({ valid: false, validationMessage: "Fill out this field.", msg: "Please fill-in this field" }, ""), "Please fill-in this field");
   assert.equal(fieldError({ valid: false, validationMessage: "Please enter an email address.", msg: "Please fill-in this field" }, "user@"), "Please enter an email address.");
   assert.equal(fieldError({ valid: true, rule: "role" }, ""), "Please select role as applicable");

@@ -142,9 +142,10 @@ export function fieldError(
 ) {
   if (!valid) {
     const missing = valueMissing ?? (value == null || String(value) === "");
-    return (
-      (missing && msg) || validationMessage || "Please fill in this field."
-    );
+    const fallback = missing
+      ? "Please fill in this field."
+      : "Please enter a valid value.";
+    return (missing && msg) || validationMessage || fallback;
   }
   const check = rule && RULES[rule];
   return check ? check(value == null ? "" : String(value).trim()) : "";
