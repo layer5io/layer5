@@ -9,6 +9,10 @@ import {
   MarketingStatus,
   useMarketingForm,
 } from "../../../components/MarketingForm";
+import {
+  clearCustomValidity,
+  handleRequiredEmailInvalid,
+} from "../../../components/ContactForm/emailValidation";
 import FooterWrapper from "./footer.style";
 import bubblesElement from "./images/bubbles-element.svg";
 
@@ -66,26 +70,71 @@ const Footer = ({ location }) => {
         );
       },
 
-      communityMember: function (path) {
-        if (path.startsWith("/community/members/")) {
-          const memberId = path.replace("/community/members/", "");
-          return `src/collections/members/${memberId}/index.mdx`;
-        }
-        return null;
-      },
     };
 
+    if (pathname.length > 1 && pathname.endsWith("/")) {
+      pathname = pathname.slice(0, -1);
+    }
+
+    // Some collections are served under a different URL prefix, and the
+    // slug in the URL does not always match the folder name in the
+    // collection, so link to the collection itself instead of guessing
+    // a file path that may not exist.
+    const collectionUrl = [
+      [
+        "/cloud-native-management/meshery/integrations/",
+        "src/collections/integrations",
+      ],
+      ["/community/events", "src/collections/events"],
+      ["/company/news/", "src/collections/news"],
+      ["/learn/kanvas-labs/", "src/collections/kanvas-labs"],
+      ["/learn/service-mesh-books/", "src/collections/service-mesh-books"],
+      ["/learn/workshops/", "src/collections/workshops"],
+    ];
+    const collection = collectionUrl.find(([prefix]) =>
+      pathname.startsWith(prefix),
+    );
+    if (collection) {
+      return `https://github.com/layer5io/layer5/tree/master/${collection[1]}`;
+    }
+
     if (pathname.startsWith("/community/handbook/")) {
-      const page = pathname.replace("/community/handbook/", "");
-      return `https://github.com/layer5io/layer5/blob/master/src/pages/community/handbook/${page}.js`;
+      return "https://github.com/layer5io/layer5/tree/master/src/collections/handbook";
+    }
+
+    if (pathname.startsWith("/community/members/")) {
+      return "https://github.com/layer5io/layer5/tree/master/src/collections/members";
+    }
+
+    // Pages that live in a folder of their own, so the file is index.js
+    // inside that folder rather than a file named after the page.
+    const indexPage = [
+      "/cloud-native-management/kanvas/collaborate",
+      "/cloud-native-management/kanvas/collaborate/peer-reviews",
+      "/cloud-native-management/solutions",
+      "/community/adventures-of-five-and-friends",
+      "/community/handbook",
+      "/company/legal",
+      "/pricing",
+      "/products",
+      "/products/academy",
+    ];
+    // The two GitOps subpages are flat files, not folders with an index.js.
+    const flatPage = [
+      "/solutions/gitops/performance-management",
+      "/solutions/gitops/snapshot",
+    ];
+    if (
+      indexPage.includes(pathname) ||
+      (pathname.startsWith("/solutions/") && !flatPage.includes(pathname))
+    ) {
+      return `https://github.com/layer5io/layer5/blob/master/src/pages${pathname}/index.js`;
     }
 
     return test.mdx(pathname)
       ? `https://github.com/layer5io/layer5/tree/master/${test.mdx(pathname)}`
       : test.learningPath(pathname)
         ? `https://github.com/layer5io/layer5/tree/master/${test.learningPath(pathname)}`
-        : test.communityMember(pathname)
-          ? `https://github.com/layer5io/layer5/blob/master/${test.communityMember(pathname)}`
           : `https://github.com/layer5io/layer5/blob/master/src/pages${
               pathname == "/" ? "" : pathname
             }${indexUrl.some((str) => pathname.endsWith(str)) ? "/index" : ""}.js`;
@@ -348,10 +397,8 @@ const Footer = ({ location }) => {
                       placeholder="Email Address"
                       name="EMAIL"
                       id="mce-EMAIL-2"
-                      onInvalid={(e) =>
-                        e.target.setCustomValidity("Please fill-in this field")
-                      }
-                      onInput={(e) => e.target.setCustomValidity("")}
+                      onInvalid={handleRequiredEmailInvalid}
+                      onInput={clearCustomValidity}
                       required
                     />
                     <MarketingHoneypot />
