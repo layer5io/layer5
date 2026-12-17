@@ -75,7 +75,7 @@ const PricingWrapper = styled.section`
     border-radius: 0.5rem;
   }
 
-  .toggle-container span {
+  .toggle-container .toggle-option {
     cursor: pointer;
     padding: 0.5rem 1rem;
     color: #fff;
@@ -83,6 +83,9 @@ const PricingWrapper = styled.section`
     transition:
       background-color 0.3s,
       color 0.3s;
+    background: none;
+    border: none;
+    font: inherit;
   }
 
   .toggle-container .active {
