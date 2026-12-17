@@ -9,10 +9,6 @@ import {
   MarketingStatus,
   useMarketingForm,
 } from "../../../components/MarketingForm";
-import {
-  clearCustomValidity,
-  handleRequiredEmailInvalid,
-} from "../../../components/ContactForm/emailValidation";
 import FooterWrapper from "./footer.style";
 import bubblesElement from "./images/bubbles-element.svg";
 
@@ -397,8 +393,10 @@ const Footer = ({ location }) => {
                       placeholder="Email Address"
                       name="EMAIL"
                       id="mce-EMAIL-2"
-                      onInvalid={handleRequiredEmailInvalid}
-                      onInput={clearCustomValidity}
+                      onInvalid={(e) =>
+                        e.target.setCustomValidity("Please fill-in this field")
+                      }
+                      onInput={(e) => e.target.setCustomValidity("")}
                       required
                     />
                     <MarketingHoneypot />
