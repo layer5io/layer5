@@ -9,10 +9,6 @@ import {
   MarketingStatus,
   useMarketingForm,
 } from "../../../components/MarketingForm";
-import {
-  clearCustomValidity,
-  handleRequiredEmailInvalid,
-} from "../../../components/ContactForm/emailValidation";
 import FooterWrapper from "./footer.style";
 import bubblesElement from "./images/bubbles-element.svg";
 
@@ -113,12 +109,21 @@ const Footer = ({ location }) => {
       "/cloud-native-management/kanvas/collaborate/peer-reviews",
       "/cloud-native-management/solutions",
       "/community/adventures-of-five-and-friends",
+      "/community/handbook",
       "/company/legal",
       "/pricing",
       "/products",
       "/products/academy",
     ];
-    if (indexPage.includes(pathname) || pathname.startsWith("/solutions/")) {
+    // The two GitOps subpages are flat files, not folders with an index.js.
+    const flatPage = [
+      "/solutions/gitops/performance-management",
+      "/solutions/gitops/snapshot",
+    ];
+    if (
+      indexPage.includes(pathname) ||
+      (pathname.startsWith("/solutions/") && !flatPage.includes(pathname))
+    ) {
       return `https://github.com/layer5io/layer5/blob/master/src/pages${pathname}/index.js`;
     }
 
@@ -388,8 +393,10 @@ const Footer = ({ location }) => {
                       placeholder="Email Address"
                       name="EMAIL"
                       id="mce-EMAIL-2"
-                      onInvalid={handleRequiredEmailInvalid}
-                      onInput={clearCustomValidity}
+                      onInvalid={(e) =>
+                        e.target.setCustomValidity("Please fill-in this field")
+                      }
+                      onInput={(e) => e.target.setCustomValidity("")}
                       required
                     />
                     <MarketingHoneypot />
