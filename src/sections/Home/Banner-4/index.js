@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { Component, useEffect, useRef, useState } from "react";
 import { withPrefix } from "gatsby";
 import loadable from "@loadable/component";
 // import { Link } from "gatsby";
@@ -30,17 +30,52 @@ const heroImageSrc = withPrefix("/images/lite/poster.webp");
 const emptyImage =
   "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
+// If the lazy player chunk fails to load, catch the error here. The banner
+// then shows the poster again, and the visitor can try to play again.
+class PlayerErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { failed: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error) {
+    this.props.onError(error);
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
 const Banner1 = (props) => {
   const [showPlayer, setShowPlayer] = useState(false);
+  const [playerReady, setPlayerReady] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const videoWrapperRef = useRef(null);
   const posterRef = useRef(null);
   // Start the player chunk download on hover, so the click does not wait for it.
   const preloadPlayer = () => ReactPlayer.preload();
 
-  // After the click, move focus into the player, so Tab reaches its controls.
-  // The poster is now tabIndex -1 and comes after the player in the DOM.
+  // If the player fails, show the poster again. A new click retries.
+  const failPlayer = () => {
+    setShowPlayer(false);
+    setPlayerReady(false);
+  };
+
+  const startPlayer = () => {
+    setAttempt((count) => count + 1);
+    setPlayerReady(false);
+    setShowPlayer(true);
+  };
+
+  // Move focus into the player only after it is ready for keyboard input.
+  // Until then the poster stays on top and in the Tab order.
   useEffect(() => {
-    if (!showPlayer) return undefined;
+    if (!playerReady) return undefined;
     let attempts = 0;
     const timer = window.setInterval(() => {
       const active = document.activeElement;
@@ -58,7 +93,7 @@ const Banner1 = (props) => {
       if (++attempts >= 100) window.clearInterval(timer);
     }, 100);
     return () => window.clearInterval(timer);
-  }, [showPlayer]);
+  }, [playerReady]);
 
   return (
     <Banner1SectionWrapper {...props}>
@@ -72,16 +107,25 @@ const Banner1 = (props) => {
                 $UniWidth="100%"
               >
                 <h1>Kubernetes is better with friends</h1>
-                <h2>
-                  Collaborate to innovate
-                </h2>
+                <h2>Collaborate to innovate</h2>
               </SectionTitle>
               <span className="vintage-box-container">
                 <VintageBox $right={true} $vintageOne={true}>
-                  <Button $primary className="banner-btn one" title="Learn about Kanvas" $url="/cloud-native-management/kanvas">
+                  <Button
+                    $primary
+                    className="banner-btn one"
+                    title="Learn about Kanvas"
+                    $url="/cloud-native-management/kanvas"
+                  >
                     <FaMapMarkedAlt size={21} className="icon-left" />
                   </Button>
-                  <Button $secondary className="banner-btn two" title="Open in Playground" $url="https://kanvas.new/" $external={true}>
+                  <Button
+                    $secondary
+                    className="banner-btn two"
+                    title="Open in Playground"
+                    $url="https://kanvas.new/"
+                    $external={true}
+                  >
                     <BsArrowUpRight size={21} className="icon-left" />
                   </Button>
                 </VintageBox>
@@ -91,34 +135,42 @@ const Banner1 = (props) => {
           <Col $sm={4} $lg={6} className="section-title-wrapper video-col">
             <div className="video-wrapper video-loaded" ref={videoWrapperRef}>
               {showPlayer && (
-                <ReactPlayer
-                  url="https://youtu.be/034nVaQUyME?si=Yya8m6i7JUoSdZm4"
-                  playing
-                  controls
-                  width="100%"
-                  height="100%"
-                  className="embedVideo"
-                  config={{
-                    youtube: {
-                      playerVars: {
-                        rel: 0,
-                        modestbranding: 1,
-                      }
-                    }
-                  }}
-                />
+                <PlayerErrorBoundary key={attempt} onError={failPlayer}>
+                  <ReactPlayer
+                    url="https://youtu.be/034nVaQUyME?si=Yya8m6i7JUoSdZm4"
+                    playing
+                    controls
+                    width="100%"
+                    height="100%"
+                    className="embedVideo"
+                    onReady={() => setPlayerReady(true)}
+                    onError={failPlayer}
+                    config={{
+                      youtube: {
+                        playerVars: {
+                          rel: 0,
+                          modestbranding: 1,
+                        },
+                      },
+                    }}
+                  />
+                </PlayerErrorBoundary>
               )}
               {/* The poster stays mounted under the player, so the box is not
                   blank while the player chunk and the video load. */}
               <button
                 type="button"
                 ref={posterRef}
-                className={`video-poster${showPlayer ? " behind-player" : ""}`}
-                aria-label="Play video: Meshery infrastructure as diagram"
-                tabIndex={showPlayer ? -1 : undefined}
+                className={`video-poster${playerReady ? " behind-player" : ""}`}
+                aria-label={
+                  showPlayer
+                    ? "Loading video. Click again to retry."
+                    : "Play video: Meshery infrastructure as diagram"
+                }
+                tabIndex={playerReady ? -1 : undefined}
                 onMouseEnter={preloadPlayer}
                 onFocus={preloadPlayer}
-                onClick={() => setShowPlayer(true)}
+                onClick={startPlayer}
               >
                 {/* Only wide viewports show this column, so only they fetch
                     the poster. The <source> keeps the fetch in the HTML, so
