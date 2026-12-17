@@ -109,3 +109,38 @@ test("ContactForm, CommonForm, and QuizModal render native type=email inputs", (
     /<Field[^>]*type="email"[^>]*id="email"[^>]*onInvalid=\{handleRequiredEmailInvalid\}/,
   );
 });
+
+test("Footer, subscribe bands, and CommunityCallCard wire required-only email validity handlers", () => {
+  const emailComponents = [
+    "src/sections/General/Footer/index.js",
+    "src/sections/subscribe/subscribe.js",
+    "src/sections/subscribe/SubscribeLearnPath.js",
+    "src/components/CommunityCallCard/index.js",
+  ];
+
+  for (const relPath of emailComponents) {
+    const activeSource = stripJsxComments(
+      fs.readFileSync(path.join(REPO_ROOT, relPath), "utf8"),
+    );
+    assert.match(
+      activeSource,
+      /<input[\s\S]*?type="email"[\s\S]*?required/,
+      `${relPath} must keep native type="email" required`,
+    );
+    assert.match(
+      activeSource,
+      /onInvalid=\{handleRequiredEmailInvalid\}/,
+      `${relPath} must use handleRequiredEmailInvalid`,
+    );
+    assert.match(
+      activeSource,
+      /onInput=\{clearCustomValidity\}/,
+      `${relPath} must use clearCustomValidity`,
+    );
+    assert.doesNotMatch(
+      activeSource,
+      /setCustomValidity\("Please fill-in this field"\)/,
+      `${relPath} must not unconditionally overwrite typeMismatch errors`,
+    );
+  }
+});
