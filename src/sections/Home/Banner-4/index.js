@@ -168,6 +168,7 @@ const Banner1 = (props) => {
                     : "Play video: Meshery infrastructure as diagram"
                 }
                 tabIndex={playerReady ? -1 : undefined}
+                aria-hidden={playerReady || undefined}
                 onMouseEnter={preloadPlayer}
                 onFocus={preloadPlayer}
                 onClick={startPlayer}
