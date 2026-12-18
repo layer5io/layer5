@@ -20,8 +20,8 @@ You can contribute to the Meshery project website redesign and creation of new v
 <div class="process">
   <div class="item">
     <p>If you're interested in the Layer5 Design Program, please submit your information to get started. <i>Don't know where to start? Don't worry, we have plenty of suggestions for you.</i></p>
+    <p><a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdB2NDhXN_Sn-w5_7dDelvcQN9BvfddLOTEYfnrpikc_uUatA/viewform" target="_blank" rel="noopener noreferrer">Layer5 UX Contributor Application</a></p>
 
-    {{< button style="primary" text="Layer5 UX Contributor Application" url="https://docs.google.com/forms/d/e/1FAIpQLSdB2NDhXN_Sn-w5_7dDelvcQN9BvfddLOTEYfnrpikc_uUatA/viewform" >}}
   </div>
   <div class="item">
     <p>Upon being accepted, you'll work with a coordinator on the content team to decide on a topic, develop a project plan, and discuss submission details.</p>
@@ -29,6 +29,7 @@ You can contribute to the Meshery project website redesign and creation of new v
 </div>
 
 ### Additional Resources
+
 - <a href="https://layer5.io/community/handbook/repository-overview#Frontend%20Projects">List of website maintainers</a>
 - <a href="https://github.com/layer5io/layer5/blob/master/CONTRIBUTING.md#adding-a-resource">Contributing to Layer5 Resources</a>
 - <a href="https://github.com/issues?q=is%3Aopen+is%3Aissue+archived%3Afalse+org%3Alayer5io+org%3Ameshery+org%3Aservice-mesh-performance+org%3Aservice-mesh-patterns+label%3Afigma">View open Design enhancing issues</a>
