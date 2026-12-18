@@ -179,10 +179,10 @@ const CommonForm = ({
               )}
               <Field
                 type="email"
+                autoComplete="email"
                 className="text-field"
                 id="email"
                 name="email"
-                pattern="([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$)"
                 required
               />
               <label htmlFor="occupation" className="form-name">

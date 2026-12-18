@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 const AdventuresWrapper = styled.div`
-    background-color:none;
+    background-color:transparent;
     padding: 1.5rem 0.625rem 1rem;
     overflow: hidden;
     h2{
@@ -32,12 +32,16 @@ const AdventuresWrapper = styled.div`
             margin: 0.15rem auto 0 ;
             max-width: 50rem;
             padding: 1.5rem 2rem 0rem 2rem;
-            background-color: none;
+            background-color: transparent;
             border-radius: 25px;
             .card {
+                width: 100%;
+                max-width: 23.8rem;
+                min-height: 20rem;
+                box-sizing: border-box;
                 -webkit-transition: 450ms all;
                 transition: 450ms all;
-                margin: auto;
+                margin: auto auto 1rem;
                 padding: 1.25rem;
                 background-color: #1E2117; 
                 border-radius: 25px;
@@ -55,6 +59,23 @@ const AdventuresWrapper = styled.div`
                     clear: both;
                     margin-bottom: 0rem;
                     margin-top: 1rem;
+                }
+                button {
+                    display: block;
+                    width: 100%;
+                    margin: 0.5rem auto 0;
+                    padding: 0;
+                    cursor: pointer;
+                }
+                .logo,
+                [data-gatsby-image-wrapper] {
+                    width: 100%;
+                    max-width: 100%;
+                    height: auto;
+                    border-radius: 12px;
+                }
+                img {
+                    object-fit: contain;
                 }
                 &:hover,
                 &:focus:not(:focus-visible) {
@@ -77,59 +98,52 @@ const AdventuresWrapper = styled.div`
         transition: color 0.25s,border-color 0.25s,transform 0.25s,box-shadow 0.25s;
         cursor: pointer;
     }
-    @media only screen and (min-width: 768px){
-        @media only screen and (min-width: 1211px){
-            .explain {
-                .cards {
-                    padding: 0;
-                    .card {
-                        height:20rem;
-                        width: 23.8rem;
-                    }  
-                }
+    @media only screen and (min-width: 1211px){
+        .explain {
+            .cards {
+                padding: 0;
             }
         }
-        @media only screen and (max-width: 1211px){
-            .explain {
-                .cards {
-                    padding: 0; 
-                        h2 {
-                            font-size: 25px;
-                            line-height: 35px;
-                        }
-                        p {
-                            font-size: 15px
-                        }
-                        .card{
-                            width:23rem;
-                            height:20rem;
-                        }
+    }
+
+    @media only screen and (min-width: 768px) and (max-width: 1211px){
+        .explain {
+            .cards {
+                padding: 0; 
+                    h2 {
+                        font-size: 25px;
+                        line-height: 35px;
+                    }
+                    p {
+                        font-size: 15px
+                    }
+                    .card{
+                        max-width:23rem;
                     }
                 }
             }
         }
+    }
        
-        @media only screen and (max-width: 992px){
-          
-            .explain {
-                .cards {
-                    padding: 0;
-                    .card {
-                        h2 {
-                            font-size: 22px;
-                            line-height: 32px;
-                        }
-                        p {
-                            font-size: 13px;
-                            line-height: 23px;
-                        }
-                        width:18rem;
-                        height:18rem;
+    @media only screen and (max-width: 992px){    
+        .explain {
+            .cards {
+                padding: 0;
+                .card {
+                    max-width:18rem;
+                    min-height:18rem;
+                    h2 {
+                        font-size: 22px;
+                        line-height: 32px;
                     }
+                    p {
+                        font-size: 13px;
+                        line-height: 23px;
+                    } 
                 }
-                button {
-                    padding: 0;
-                }
+            }
+            button {
+                padding: 0;
             }
         }
     }

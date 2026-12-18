@@ -243,27 +243,27 @@ const options = [
   color: `${obj.color}`,
   icon: obj.icon && `url(${obj.icon})`,
 }));
-const activeMember = {
-  label: (
-    <DropdownWrapper>
-      <div className="allOptions">Active</div>
-    </DropdownWrapper>
-  ),
-  value: "active",
-  color: lighttheme.linkColor,
-  isFixed: true,
-  icon: activeIcon && `url(${activeIcon})`,
-  className: "allOptions",
-};
+const memberStatuses = new Set(["active", "inactive", "all"]);
+const activeMember = options.find(({ value }) => value === "active");
+
 const MembersPage = () => {
   /**
    * state storing the currently selected categories.
    */
-  const [members, setMembers] = useState([activeMember]);
-  const handleChange = (value) => setMembers(value);
+  const [members, setMembers] = useState(activeMember ? [activeMember] : []);
+  const handleChange = (selection, { action, option }) => {
+    const selected = selection ?? [];
+    if (action === "select-option" && memberStatuses.has(option?.value)) {
+      setMembers(selected.filter(({ value }) =>
+        !memberStatuses.has(value) || value === option.value
+      ));
+      return;
+    }
+    setMembers(selected);
+  };
   return (
     <>
-      <Dropdown options={options} defaultOption={activeMember} handleChange={handleChange} />
+      <Dropdown options={options} members={members} handleChange={handleChange} />
       <MultipleMembers members={members} />
 
     </>

@@ -3,18 +3,29 @@ import Card from "../../../components/Card";
 import { Row, Col } from "../../../reusecore/Layout";
 import Pagination from "./paginate";
 import SearchBox from "../../../reusecore/Search";
+import SortBox from "./sortbox";
 import EmptyResources from "../Resources-error/emptyStateTemplate";
 
 import { ResourcePageWrapper } from "./resourceGrid.style";
 
 const ResourceGrid = (props) => {
+  const sortedData = [...props.data].sort((a, b) => {
+    const titleA = a.frontmatter?.title ?? "";
+    const titleB = b.frontmatter?.title ?? "";
+    const dateA = new Date(a.frontmatter?.date).getTime() || 0;
+    const dateB = new Date(b.frontmatter?.date).getTime() || 0;
+    if (props.sortBy === "az") return titleA.localeCompare(titleB);
+    if (props.sortBy === "za") return titleB.localeCompare(titleA);
+    return dateB - dateA;
+  });
+
   // Get current posts
   const indexOfLastPost = props.currentPage * props.postsPerPage;
   const indexOfFirstPost = indexOfLastPost - props.postsPerPage;
   const searchedResource =
     props.postsPerPage > 0
-      ? props.data.slice(indexOfFirstPost, indexOfLastPost)
-      : props.data;
+      ? sortedData.slice(indexOfFirstPost, indexOfLastPost)
+      : sortedData;
 
   const paginate = (pageNumber) => {
     props.setCurrentPage(pageNumber);
@@ -29,6 +40,14 @@ const ResourceGrid = (props) => {
     <ResourcePageWrapper>
       <div className="resource-grid-wrapper">
         <div className="search">
+          <div className="sort-by">
+            <SortBox
+              id="resource-sort"
+              value={props.sortBy}
+              onChange={props.handleSortByChange}
+              options={props.sortOptions}
+            />
+          </div>
           <div className="searchBox">
             <SearchBox
               searchQuery={props.searchQuery}
@@ -56,18 +75,23 @@ const ResourceGrid = (props) => {
             />
           )}
 
-          {searchedResource.map(({ id, frontmatter, fields }) => (
-            <Col key={id} $xs={12} $sm={6} $xl={4}>
-              <Card
-                frontmatter={frontmatter}
-                fields={fields}
-                fitContainer={
-                  frontmatter.type === "Article" ||
-                  frontmatter.type === "Comparison"
-                }
-              />
-            </Col>
-          ))}
+          {searchedResource.map(({ id, frontmatter, fields }) => {
+            // Keep date out of Card props so the ISO sort timestamp is not rendered on cards
+            const cardFrontmatter = { ...frontmatter };
+            delete cardFrontmatter.date;
+            return (
+              <Col key={id} $xs={12} $sm={6} $xl={4}>
+                <Card
+                  frontmatter={cardFrontmatter}
+                  fields={fields}
+                  fitContainer={
+                    cardFrontmatter.type === "Article" ||
+                    cardFrontmatter.type === "Comparison"
+                  }
+                />
+              </Col>
+            );
+          })}
         </Row>
       </div>
       {searchedResource.length > 0 && (
