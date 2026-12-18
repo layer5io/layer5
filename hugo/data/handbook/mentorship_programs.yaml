@@ -30,7 +30,7 @@
   imagePosition: first
 - id: 5
   name: CommunityBridge (Archived)
-  description: The Linux Foundation's CommunityBridge is building a healthy ecosystem around the open source software by funding projects, securing code, and connecting with talented developers. Layer5 participated in the  CommunityBridge's mentorship program starting in 2019.
+  description: The Linux Foundation's CommunityBridge is building a healthy ecosystem around the open source software by funding projects, securing code, and connecting with talented developers. Layer5 participated in the CommunityBridge's mentorship program starting in 2019.
   buttonLink: /programs/communitybridge
   image: logos/communitybridge_logo.svg
   inline: true
