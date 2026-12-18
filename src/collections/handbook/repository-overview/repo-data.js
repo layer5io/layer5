@@ -138,10 +138,7 @@ export const repo_data = [
         site: "https://play.meshery.io",
         language: "React.js",
         maintainers_name: ["Sangram Rath", "Saraj Krishna Singh"],
-        link: [
-          "#",
-          "https://layer5.io/community/members/saraj-krishna-singh",
-        ],
+        link: ["#", "https://layer5.io/community/members/saraj-krishna-singh"],
         repository: "https://github.com/meshery/play",
       },
       {
@@ -168,7 +165,11 @@ export const repo_data = [
         image: sistent,
         site: "https://github.com/layer5io/sistent",
         language: "React.js, Typescript",
-        maintainers_name: ["Antonette Caldwell", "Aabid Sofi", "Mericio Salazar"],
+        maintainers_name: [
+          "Antonette Caldwell",
+          "Aabid Sofi",
+          "Mericio Salazar",
+        ],
         link: [
           "https://layer5.io/community/members/antonette-caldwell",
           "https://layer5.io/community/members/aabid-sofi",
@@ -451,7 +452,7 @@ export const repo_data = [
         image: meshery,
         language: "TypeScript",
         maintainers_name: ["Yi Nuo", "Shiekh Mohammad"],
-        link:["", ""],
+        link: ["", ""],
         description:
           "Agent-ergonomic AXI wrapper around mesheryctl with token-efficient TOON output.",
         repository: "https://github.com/meshery-extensions/mesheryctl-axi",
@@ -603,6 +604,38 @@ export const repo_data = [
       },
     ],
   },
+  {
+    category: "Blowhorn Repos",
+    subdata: [
+      {
+        project: "Blowhorn MCP Server",
+        image: blowhorn,
+        language: "JavaScript, MCP",
+        maintainers_name: ["Lee Calcote", "Yi Nuo"],
+        link: [
+          "https://layer5.io/community/members/lee-calcote",
+          "https://layer5.io/community/members/yi-nuo",
+        ],
+        description:
+          "Connects AI assistants and MCP clients to Blowhorn's hosted MCP server, with OAuth sign-in, so agents can review and queue content and manage schedules. Also ships the Blowhorn plugin and skill for Claude Code.",
+        repository: "https://github.com/blowhorn-ai/blowhorn-mcp",
+      },
+      {
+        project: "Blowhorn Homebrew Tap",
+        image: blowhorn,
+        language: "Ruby, Homebrew",
+        maintainers_name: ["Lee Calcote", "Yi Nuo"],
+        link: [
+          "https://layer5.io/community/members/lee-calcote",
+          "https://layer5.io/community/members/yi-nuo",
+        ],
+        description:
+          "Homebrew formulae for the Tells CLI and the Blowhorn CLI, with a workflow that keeps the Tells formula current with npm releases.",
+        repository: "https://github.com/blowhorn-ai/homebrew-tap",
+      },
+    ],
+  },
+
   {
     category: "Meshery Adapter Repos",
     subdata: [
