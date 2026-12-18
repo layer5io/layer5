@@ -138,7 +138,10 @@ export const repo_data = [
         site: "https://play.meshery.io",
         language: "React.js",
         maintainers_name: ["Sangram Rath", "Saraj Krishna Singh"],
-        link: ["#", "https://layer5.io/community/members/saraj-krishna-singh"],
+        link: [
+          "#",
+          "https://layer5.io/community/members/saraj-krishna-singh",
+        ],
         repository: "https://github.com/meshery/play",
       },
       {
@@ -165,11 +168,7 @@ export const repo_data = [
         image: sistent,
         site: "https://github.com/layer5io/sistent",
         language: "React.js, Typescript",
-        maintainers_name: [
-          "Antonette Caldwell",
-          "Aabid Sofi",
-          "Mericio Salazar",
-        ],
+        maintainers_name: ["Antonette Caldwell", "Aabid Sofi", "Mericio Salazar"],
         link: [
           "https://layer5.io/community/members/antonette-caldwell",
           "https://layer5.io/community/members/aabid-sofi",
@@ -452,7 +451,7 @@ export const repo_data = [
         image: meshery,
         language: "TypeScript",
         maintainers_name: ["Yi Nuo", "Shiekh Mohammad"],
-        link: ["", ""],
+        link:["", ""],
         description:
           "Agent-ergonomic AXI wrapper around mesheryctl with token-efficient TOON output.",
         repository: "https://github.com/meshery-extensions/mesheryctl-axi",
