@@ -1,0 +1,33 @@
+{{- /* Render the current install command with the same JSX/Night Owl token groups as Gatsby's CodeBlock.
+       The text is derived from the data value so display and copy output cannot drift from hero.code. */ -}}
+{{- $highlighted := "" -}}
+{{- range $index, $field := findRE `\S+` . -}}
+  {{- if gt $index 0 }}{{ $highlighted = printf "%s " $highlighted }}{{ end -}}
+  {{- if eq $field "|" -}}
+    {{- $highlighted = printf `%s<span class="mshr-code__token--operator">%s</span>` $highlighted (htmlEscape $field) -}}
+  {{- else if hasPrefix $field "http" -}}
+    {{- $url := urls.Parse $field -}}
+    {{- $highlighted = printf `%s<span class="mshr-code__token--property">%s</span><span class="mshr-code__token--operator">://</span>` $highlighted (htmlEscape $url.Scheme) -}}
+    {{- range $hostIndex, $hostPart := split $url.Host "." -}}
+      {{- if gt $hostIndex 0 }}{{ $highlighted = printf `%s<span class="mshr-code__token--punctuation">.</span>` $highlighted }}{{ end -}}
+      {{- if eq $hostIndex 0 -}}
+        {{- $highlighted = printf "%s%s" $highlighted (htmlEscape $hostPart) -}}
+      {{- else -}}
+        {{- $highlighted = printf `%s<span class="mshr-code__token--property">%s</span>` $highlighted (htmlEscape $hostPart) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $url.Path -}}
+      {{- $highlighted = printf `%s<span class="mshr-code__token--operator">/</span>%s` $highlighted (strings.TrimPrefix "/" . | htmlEscape) -}}
+    {{- end -}}
+  {{- else if strings.Contains $field "=" -}}
+    {{- $assignment := split $field "=" -}}
+    {{- $highlighted = printf `%s<span class="mshr-code__token--constant">%s</span><span class="mshr-code__token--operator">=</span>%s` $highlighted (index $assignment 0 | htmlEscape) (index $assignment 1 | htmlEscape) -}}
+  {{- else if eq $field "-" -}}
+    {{- $highlighted = printf `%s<span class="mshr-code__token--operator">-</span>` $highlighted -}}
+  {{- else if hasPrefix $field "-" -}}
+    {{- $highlighted = printf `%s<span class="mshr-code__token--operator">-</span><span class="mshr-code__token--constant">%s</span>` $highlighted (strings.TrimPrefix "-" $field | htmlEscape) -}}
+  {{- else -}}
+    {{- $highlighted = printf "%s%s" $highlighted (htmlEscape $field) -}}
+  {{- end -}}
+{{- end -}}
+{{- $highlighted | safeHTML -}}
