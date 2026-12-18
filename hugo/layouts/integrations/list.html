@@ -8,7 +8,7 @@
 <div class="ig-page">
   {{ partial "sections/integrations/integrations-grid.html" (dict "all" $all "items" $all "category" "" "related" false) }}
   {{ partial "sections/integrations/card.html" . }}
-  {{ partial "components/case-study-banner.html" "hpe" }}
 </div>
+{{ partial "components/case-study-banner.html" "hpe" }}
 <div class="ig-faq">{{ partial "sections/company/faq/faq.html" . }}</div>
 {{ end }}
