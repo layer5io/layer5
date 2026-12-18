@@ -270,10 +270,10 @@ html[data-theme="dark"] .hb-content .channels-img--docker { fill: #FFFDFA; }
 .hb-content .listed rect { fill: var(--hb-callout); }
 .hb-content .listed path { stroke: #00b39f; }
 html[data-theme="dark"] .hb-content .listed path { stroke: #00d3a9; }
-.hb-col-md-6, .hb-col-lg-4 { flex: 0 0 100%; max-width: 100%; }
+.hb-col-md-6, .hb-col-lg-4 { flex: 0 0 100%; max-width: 100%; padding-inline: 15px; box-sizing: border-box; }
 @media (min-width: 768px) { .hb-col-md-6 { flex: 0 0 50%; max-width: 50%; } }
 @media (min-width: 992px) { .hb-col-lg-4 { flex: 0 0 33.333333%; max-width: 33.333333%; } }
-.hb-content .content_list { position: relative; display: flex; flex-wrap: wrap; width: 100%; margin-top: 1rem; }
+.hb-content .content_list { position: relative; display: flex; flex-wrap: wrap; width: calc(100% + 30px); margin-inline: -15px; margin-top: 1rem; }
 .hb-content .project-card { color: inherit; text-decoration: none; }
 .hb-content .content_type {
   display: flex; flex-direction: column; height: 220px; margin-bottom: 30px; padding: 8% 6%; border-radius: 4%; text-align: center;
