@@ -1,5 +1,6 @@
 {
   "1051a4c7.js": "1051a4c7-f75f63b9756c078ff7dc.js",
+  "10994-6bc445143223fa0d4523.js": "10994-6bc445143223fa0d4523.js",
   "11452-e932a03d5abb96d33dcf.js": "11452-e932a03d5abb96d33dcf.js",
   "18214-6e2315a14217bc1e0bac.js": "18214-6e2315a14217bc1e0bac.js",
   "18a8748d44ee9051b2d6abdb75a4637e062841c9.js": "18a8748d44ee9051b2d6abdb75a4637e062841c9-a6522d5772c0532f5a18.js",
@@ -50,7 +51,6 @@
   "58106b80725b84d6136b0696e26cb26c6f1c8cdd.js": "58106b80725b84d6136b0696e26cb26c6f1c8cdd-2becf302464e33559358.js",
   "58334-87ae8f8896971ffd8eb1.js": "58334-87ae8f8896971ffd8eb1.js",
   "58677c919b39186ab07e9ea04cd26a30386befbd.js": "58677c919b39186ab07e9ea04cd26a30386befbd-e9582f52aef0647cbe90.js",
-  "58741-eb77742282f9b9419728.js": "58741-eb77742282f9b9419728.js",
   "5b7605c1.js": "5b7605c1-49c24c53c3bee58e5b9c.js",
   "5bc000c8207f4c9923bf30b2e3f0677f02392fe6.js": "5bc000c8207f4c9923bf30b2e3f0677f02392fe6-c299ad84957decb4aad9.js",
   "5c646c2ea64439d8ceacf8ff33056e6a2c4069d7.js": "5c646c2ea64439d8ceacf8ff33056e6a2c4069d7-6339b3a01c1341906f98.js",
@@ -118,8 +118,8 @@
   "a7ae287b.js": "a7ae287b-a9109d8e4bd2592415a0.js",
   "aaa5778d.js": "aaa5778d-074ba5a31f5c7bdc0014.js",
   "ac581ebe.js": "ac581ebe-d8f297aa0b7917a0edd2.js",
-  "app-55c4db2b27cccf3ad89a.js.LICENSE.txt": "app-55c4db2b27cccf3ad89a.js.LICENSE.txt",
-  "app.js": "app-55c4db2b27cccf3ad89a.js",
+  "app-efe71326bb28b7218ad2.js.LICENSE.txt": "app-efe71326bb28b7218ad2.js.LICENSE.txt",
+  "app.js": "app-efe71326bb28b7218ad2.js",
   "b5f6012b.js": "b5f6012b-0d788a08c9a6ff5be2b5.js",
   "b94c7d6e898e669bbfd99da21b2e9e67976b8f68.js": "b94c7d6e898e669bbfd99da21b2e9e67976b8f68-c41c7d24dd9cb777d7a6.js",
   "ba5828f4dac0658416d102e02536a23fbd61d3fb.js": "ba5828f4dac0658416d102e02536a23fbd61d3fb-cdabbaa6227abf90a5c7.js",
@@ -188,7 +188,7 @@
   "component---src-pages-deploy-service-mesh-js.js": "component---src-pages-deploy-service-mesh-js-e84c9d2ea16336cf523e.js",
   "component---src-pages-docker-extension-meshery-js.js": "component---src-pages-docker-extension-meshery-js-b5b6506f1ac414b1cb76.js",
   "component---src-pages-embed-js.js": "component---src-pages-embed-js-50daa11f4a0cc9d1a6ae.js",
-  "component---src-pages-index-js.js": "component---src-pages-index-js-3e7ffce585cee1f8ace4.js",
+  "component---src-pages-index-js.js": "component---src-pages-index-js-9f4333aabb08fe929f05.js",
   "component---src-pages-learn-academy-js.js": "component---src-pages-learn-academy-js-a6884107f7ef3ab12fc1.js",
   "component---src-pages-learn-index-js.js": "component---src-pages-learn-index-js-7073ff89cfd25fede532.js",
   "component---src-pages-learn-kanvas-labs-js.js": "component---src-pages-learn-kanvas-labs-js-1d08212d89bb1d180c7d.js",
@@ -1901,6 +1901,8 @@
   "static/meshery-clients.webp": "static/meshery-clients-bc11d4e49ec98bedb3e45bbd79955951.webp",
   "static/meshery-contrib-stats.webp": "static/meshery-contrib-stats-cbcb67d680a68263297f3e347787c4dc.webp",
   "static/meshery-core-architecture.webp": "static/meshery-core-architecture-efe899bd78de8845a68ccf3b1ec3f9c7.webp",
+  "static/meshery-dashboard-hero-image-1080w.webp": "static/meshery-dashboard-hero-image-1080w-cb3438f0307682287fa0c1884e00a433.webp",
+  "static/meshery-dashboard-hero-image-750w.webp": "static/meshery-dashboard-hero-image-750w-593ef73363626b4535e9fd6e7cd10bad.webp",
   "static/meshery-dashboard-hero-image.svg": "static/meshery-dashboard-hero-image.1984069f.svg",
   "static/meshery-dashboard-hero-image.webp": "static/meshery-dashboard-hero-image-878aedcc0d55182e173e29782a63e2d0.webp",
   "static/meshery-database.svg": "static/meshery-database.0fdd2a1b.svg",
@@ -2186,5 +2188,5 @@
   "static/yash-sharma.webp": "static/yash-sharma-54aa26b6e5743f0557cfc76aa9797f2d.webp",
   "static/yogi.webp": "static/yogi-d00ca1cc48ab74938a23d4359ef3fb01.webp",
   "styles.css": "styles.2d41cb7c2e6b54f43ed1.css",
-  "webpack-runtime.js": "webpack-runtime-47f58b0efabfb4e9f40c.js"
+  "webpack-runtime.js": "webpack-runtime-02a0e94d7f9569969a2b.js"
 }
