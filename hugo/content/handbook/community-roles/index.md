@@ -204,17 +204,10 @@ Weekly:
 
 **Checklist before becoming a GitHub Czar**
 
-<input type="checkbox" name="github-czar-checklist-1" id="github-czar-checklist-1" />
-<label for="github-czar-checklist-1">Makes consistent contributions within the Layer5 community</label>
-
-<input type="checkbox" name="github-czar-checklist-2" id="github-czar-checklist-2" />
-<label for="github-czar-checklist-2">Has strong technical proficiency in software development and code review</label>
-
-<input type="checkbox" name="github-czar-checklist-3" id="github-czar-checklist-3" />
-<label for="github-czar-checklist-3">Understands GitHub workflows, issue triage, and pull request management</label>
-
-<input type="checkbox" name="github-czar-checklist-4" id="github-czar-checklist-4" />
-<label for="github-czar-checklist-4">Demonstrates good communication skills with technical and non-technical contributors</label>
-
-<input type="checkbox" name="github-czar-checklist-5" id="github-czar-checklist-5" />
-<label for="github-czar-checklist-5">Familiar with Layer5 contribution guidelines and community standards</label>
+<ul class="hb-role-checklist">
+  <li><input type="checkbox" name="github-czar-checklist-1" id="github-czar-checklist-1" /><label for="github-czar-checklist-1">Makes consistent contributions within the Layer5 community</label></li>
+  <li><input type="checkbox" name="github-czar-checklist-2" id="github-czar-checklist-2" /><label for="github-czar-checklist-2">Has strong technical proficiency in software development and code review</label></li>
+  <li><input type="checkbox" name="github-czar-checklist-3" id="github-czar-checklist-3" /><label for="github-czar-checklist-3">Understands GitHub workflows, issue triage, and pull request management</label></li>
+  <li><input type="checkbox" name="github-czar-checklist-4" id="github-czar-checklist-4" /><label for="github-czar-checklist-4">Demonstrates good communication skills with technical and non-technical contributors</label></li>
+  <li><input type="checkbox" name="github-czar-checklist-5" id="github-czar-checklist-5" /><label for="github-czar-checklist-5">Familiar with Layer5 contribution guidelines and community standards</label></li>
+</ul>
