@@ -150,7 +150,7 @@ main:has(> .hb-page) { padding-block: 0; }
   margin: 0 .5em .15em 0; border: .1em solid #000000; border-radius: .2em; background-color: #ffffff;
   vertical-align: bottom; color: transparent; transition: .8s cubic-bezier(.2, .8, .2, 1);
 }
-.hb-content input[type="checkbox"][id^="maintainer-checklist"] + label:active::before,
+.hb-content input[type="checkbox"][id^="maintainer-checklist-"] + label:active::before,
 .hb-content .hb-role-checklist input[type="checkbox"] + label:active::before { transform: scale(0); }
 .hb-content input[type="checkbox"][id^="maintainer-checklist-"]:checked + label::before,
 .hb-content .hb-role-checklist input[type="checkbox"]:checked + label::before {
