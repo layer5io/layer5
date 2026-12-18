@@ -1,10 +1,12 @@
 {{- /* sections/meshery/code-block.html — Gatsby src/components/CodeBlock (Night Owl panel, line numbers for multi-line
        code, Copy button wired in assets/js/sections/meshery-getting-started.js;
-       data-no-copy keeps assets/js/content.js from adding a second one). Context: (dict "code" "…" "class" "…") */ -}}
+       data-no-copy keeps assets/js/content.js from adding a second one). Context:
+       (dict "code" "…" "class" "…" "syntax" "jsx-install") */ -}}
 {{- $lines := split (strings.TrimRight "\n " .code) "\n" -}}
+{{- $syntax := .syntax | default "" -}}
 <div class="mshr-code{{ with .class }} {{ . }}{{ end }}" data-no-copy>
   <button type="button" class="mshr-code__copy" data-mshr-copy aria-live="polite">Copy</button>
   <pre class="mshr-code__pre"><code>
-    {{- range $i, $l := $lines }}<span class="mshr-code__line">{{ if gt (len $lines) 1 }}<span class="mshr-code__no" aria-hidden="true">{{ add $i 1 }}</span>{{ end }}<span class="mshr-code__text">{{ $l }}</span></span>{{ end -}}
+    {{- range $i, $l := $lines }}<span class="mshr-code__line">{{ if gt (len $lines) 1 }}<span class="mshr-code__no" aria-hidden="true">{{ add $i 1 }}</span>{{ end }}{{ if eq $syntax "jsx-install" }}<span class="mshr-code__text">curl <span class="mshr-code__token--operator">-</span><span class="mshr-code__token--constant">L</span> <span class="mshr-code__token--property">https</span><span class="mshr-code__token--operator">://</span>meshery<span class="mshr-code__token--punctuation">.</span><span class="mshr-code__token--property">io</span><span class="mshr-code__token--operator">/</span>install <span class="mshr-code__token--operator">|</span> <span class="mshr-code__token--constant">PLATFORM</span><span class="mshr-code__token--operator">=</span>kubernetes bash <span class="mshr-code__token--operator">-</span></span>{{ else }}<span class="mshr-code__text">{{ $l }}</span>{{ end }}</span>{{ end -}}
   </code></pre>
 </div>
