@@ -165,13 +165,15 @@
     apply();
     arrows();
 
-    new MutationObserver(() => requestAnimationFrame(() => layout(ul))).observe(
-      document.documentElement,
-      {
-        attributes: true,
-        attributeFilter: ["data-theme"],
-      },
-    );
+    new MutationObserver(() =>
+      requestAnimationFrame(() => {
+        layout(ul);
+        arrows();
+      }),
+    ).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
     let lastW = 0;
     new ResizeObserver(([e]) => {
       const w = Math.round(e.contentRect.width);
