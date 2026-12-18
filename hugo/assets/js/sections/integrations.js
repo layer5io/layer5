@@ -164,14 +164,26 @@
 
     apply();
     arrows();
-    let rt;
-    addEventListener("resize", () => {
-      clearTimeout(rt);
-      rt = setTimeout(() => {
+
+    new MutationObserver(() =>
+      requestAnimationFrame(() => {
         layout(ul);
         arrows();
-      }, 150);
+      }),
+    ).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
     });
+    let lastW = 0;
+    new ResizeObserver(([e]) => {
+      const w = Math.round(e.contentRect.width);
+      if (w !== lastW) {
+        lastW = w;
+        layout(ul);
+        arrows();
+      }
+    }).observe(ul);
+
     /* Lazy images do not change cell size, but web fonts can shift the grid's top; relayout once everything loaded. */
     addEventListener("load", () => layout(ul));
   });
