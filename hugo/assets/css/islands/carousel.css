@@ -85,6 +85,10 @@ html[data-theme="dark"] .c-arrow--slick { color: var(--c-arrow-dark, #ffffff); }
 .lh-feedback__arrow[aria-disabled="true"] { display: none; }
 /* Devrel picture sliders: slick-theme arrows in the heading color (white in dark mode). */
 .sdr-slider { --c-arrow: var(--color-heading); }
+/* Keep the 20px slick arrows inside the viewport on mobile widths (below 768px the container only has 15px side padding). */
+@media (max-width: 767px) {
+  .sdr-slider { --c-arrow-x: .25rem; padding-inline: 1.75rem; }
+}
 /* /community/ member pictures: the column's 3rem padding sits between the slider and its arrows. */
 .cm-landing__slider { --c-arrow-x: calc(3rem - 25px); }
 /* Swap carousels whose live slider keeps the tallest slide's height (react-slick / Swiper without adaptive height): the
