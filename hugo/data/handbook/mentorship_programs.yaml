@@ -22,15 +22,15 @@
   inline: true
   imagePosition: second
 - id: 4
-  name: MLH Fellowship Program
-  description: The MLH Fellowship is a 12-week internship alternative for students interested in becoming software engineers. Instead of an internship at a single company, you'll contribute to the type of Open Source projects that every company depends on. The programs pair fun, educational curriculum with practical experience that you can put on your resume right away. It's collaborative, remote, and happens under the guidance of expert mentors.Layer5, as an organization, participates in the program by submitting a project idea for contributors to work on and also provides mentorship during the time phase given.
+  name: MLH Fellowship Program (Archived)
+  description: The MLH Fellowship is a 12-week internship alternative for students interested in becoming software engineers. Instead of an internship at a single company, you'll contribute to the type of Open Source projects that every company depends on. The programs pair fun, educational curriculum with practical experience that you can put on your resume right away. It's collaborative, remote, and happens under the guidance of expert mentors.Layer5, as an organization, participated in the program by submitting a project idea for contributors to work on and also provided mentorship during the time phase given.
   buttonLink: /programs/mlh
   image: logos/mlh.svg
   inline: true
   imagePosition: first
 - id: 5
-  name: CommunityBridge
-  description: The Linux Foundation's CommunityBridge is building a healthy ecosystem around the open source software by funding projects, securing code, and connecting with talented developers. Layer5 has been participating in the  CommunityBridge's mentorship program since 2019.
+  name: CommunityBridge (Archived)
+  description: The Linux Foundation's CommunityBridge is building a healthy ecosystem around the open source software by funding projects, securing code, and connecting with talented developers. Layer5 participated in the CommunityBridge's mentorship program starting in 2019.
   buttonLink: /programs/communitybridge
   image: logos/communitybridge_logo.svg
   inline: true
