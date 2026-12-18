@@ -12,6 +12,10 @@ import {
   useMarketingForm,
 } from "../../../components/MarketingForm";
 import { validatePictureUrl } from "./pictureValidation";
+import {
+  GITHUB_PROFILE_URL_PATTERN,
+  TWITTER_PROFILE_URL_PATTERN,
+} from "./socialUrlPatterns";
 
 const validateEmail = (value) => {
   let error;
@@ -365,7 +369,7 @@ const WebBasedForm = () => {
                 className="text-field"
                 id="github"
                 name="github"
-                pattern="http(s?)(:\/\/)((www.)?)github.com(\/)([a-zA-z0-9\-_]+)"
+                pattern={GITHUB_PROFILE_URL_PATTERN}
               />
               <label htmlFor="twitter" className="form-name">
                 Twitter
@@ -376,7 +380,7 @@ const WebBasedForm = () => {
                 className="text-field"
                 id="twitter"
                 name="twitter"
-                pattern="http(s?)(:\/\/)((www.)?)(twitter|x).com(\/)([a-zA-z0-9\-_]+)"
+                pattern={TWITTER_PROFILE_URL_PATTERN}
               />
               <label htmlFor="linkedin" className="form-name">
                 Linkedin

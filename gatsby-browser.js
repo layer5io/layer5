@@ -67,5 +67,11 @@ window.addEventListener("storage", (event) => {
   }
 });
 
-export { wrapRootElement } from "./root-wrapper";
+import {
+  preloadDeferredMdxComponents,
+  wrapRootElement,
+} from "./root-wrapper";
+
+export const onClientEntry = () => preloadDeferredMdxComponents();
+export { wrapRootElement };
 export { wrapPageElement } from "./page-wrapper";

@@ -8,6 +8,10 @@ import {
   marketingPreferencesUrl,
   useMarketingForm,
 } from "../MarketingForm";
+import {
+  clearCustomValidity,
+  handleRequiredEmailInvalid,
+} from "../ContactForm/emailValidation";
 import hero from "./hero.webp";
 
 const CommunityCallCardWrapper = styled.div`
@@ -90,10 +94,8 @@ const CommunityCallCard = ({ hero_image }) => {
                   name="EMAIL"
                   id="mce-EMAIL"
                   required
-                  onInvalid={(e) =>
-                    e.target.setCustomValidity("Please fill-in this field")
-                  }
-                  onInput={(e) => e.target.setCustomValidity("")}
+                  onInvalid={handleRequiredEmailInvalid}
+                  onInput={clearCustomValidity}
                 />
               </Col>
               <Col $xs={3}>
