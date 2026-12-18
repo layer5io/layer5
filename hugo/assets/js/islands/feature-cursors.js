@@ -10,7 +10,7 @@ const spot = (box, el) => {
   return `translate(${Math.floor(Math.random() * maxX)}px, ${Math.floor(Math.random() * (maxY + 1))}px)`;
 };
 
-whenVisible('[data-island="feature-cursors"]', (box) => {
+whenVisible("[data-island=\"feature-cursors\"]", (box) => {
   const people = $$(".feature__person", box);
   if (!people.length) return;
   people.forEach((el) => {

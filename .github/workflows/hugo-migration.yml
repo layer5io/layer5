@@ -2,12 +2,12 @@ name: hugo-migration
 
 on:
   push:
-    branches: [hugo]
+    branches: [master, hugo]
     paths:
       - 'hugo/**'
       - '.github/workflows/hugo-migration.yml'
   pull_request:
-    branches: [hugo]
+    branches: [master, hugo]
     paths:
       - 'hugo/**'
       - '.github/workflows/hugo-migration.yml'
@@ -56,6 +56,7 @@ jobs:
         run: node --test "scripts/test/*.test.mjs"
 
       - name: Verify CONVERTER_REPORT is fresh
+        if: github.ref == 'refs/heads/hugo' || github.base_ref == 'hugo'
         run: |
           node scripts/generate-converter-report.mjs
           git diff --exit-code docs/CONVERTER_REPORT.md

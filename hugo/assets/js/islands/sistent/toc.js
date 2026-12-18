@@ -3,7 +3,7 @@
 // across pages (live: sessionStorage "sistent-toc-scroll").
 import { $ } from "../lib/dom.js";
 
-const toc = $('[data-island="sistent-toc"]');
+const toc = $("[data-island=\"sistent-toc\"]");
 if (toc) {
   const btn = $(".sistent-toc__toggle", toc);
   const list = $(".sistent-toc__list", toc);

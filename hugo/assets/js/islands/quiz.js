@@ -11,18 +11,18 @@ const TIME_LIMIT = 180000;
 const esc = (s) =>
   String(s).replace(
     /[&<>"]/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" })[c],
   );
 const ARROW_L =
-  '<svg viewBox="0 0 16 16" class="l5-quiz__icon" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>';
+  "<svg viewBox=\"0 0 16 16\" class=\"l5-quiz__icon\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z\"/></svg>";
 const ARROW_R =
-  '<svg viewBox="0 0 16 16" class="l5-quiz__icon" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/></svg>';
+  "<svg viewBox=\"0 0 16 16\" class=\"l5-quiz__icon\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z\"/></svg>";
 
 function mount(root) {
   let data;
   try {
     data = JSON.parse(
-      root.querySelector('script[type="application/json"]').textContent,
+      root.querySelector("script[type=\"application/json\"]").textContent,
     );
   } catch {
     return;
@@ -135,4 +135,4 @@ function mount(root) {
   });
 }
 
-$$('[data-island="quiz"]').forEach(mount);
+$$("[data-island=\"quiz\"]").forEach(mount);

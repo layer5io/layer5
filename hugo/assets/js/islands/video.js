@@ -22,7 +22,7 @@ function play(link) {
   frame.focus();
 }
 
-$$('a[data-island="video"][data-video-id]').forEach((link) => {
+$$("a[data-island=\"video\"][data-video-id]").forEach((link) => {
   link.addEventListener("click", (e) => {
     if (
       e.defaultPrevented ||

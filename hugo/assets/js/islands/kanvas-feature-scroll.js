@@ -105,4 +105,4 @@ function setup(sec) {
   apply();
 }
 
-$$('[data-island="kanvas-feature-scroll"]').forEach(setup);
+$$("[data-island=\"kanvas-feature-scroll\"]").forEach(setup);

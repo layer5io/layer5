@@ -99,11 +99,11 @@ function open(root, img) {
   dialog.classList.toggle("l5-lb--still", reducedMotion());
   dialog.querySelector(".l5-lb__thumbs").innerHTML = multi
     ? state.items
-        .map(
-          (it, i) =>
+      .map(
+        (it, i) =>
             `<button type="button" class="l5-lb__thumb" data-i="${i}" aria-label="Image ${i + 1}${it.alt ? `: ${it.alt.replace(/"/g, "&quot;")}` : ""}"><img src="${it.thumb}" alt="" loading="lazy"></button>`,
-        )
-        .join("")
+      )
+      .join("")
     : "";
   show(state.index);
   document.documentElement.classList.add("l5-lb-open");
@@ -111,7 +111,7 @@ function open(root, img) {
   dialog.querySelector(".l5-lb__close").focus();
 }
 
-$$('[data-island="lightbox"]').forEach((root) => {
+$$("[data-island=\"lightbox\"]").forEach((root) => {
   // Mark the openers: plain images become keyboard-focusable buttons-in-effect (Enter / Space open them).
   $$("img", root).forEach((img) => {
     if (!itemSource(img) || img.closest("a[href]")) return;

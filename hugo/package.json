@@ -4,6 +4,7 @@
   "description": "Build-time tooling, plus the npm packages that Hugo's js.Build bundles into page-scoped JS islands (assets/js/islands).",
   "scripts": {
     "test": "node --test \"scripts/test/*.test.mjs\"",
+    "lint": "cd .. && npx --no-install eslint hugo/assets/js",
     "migrate": "node scripts/migrate-mdx.mjs",
     "verify-urls": "node scripts/verify-urls.mjs",
     "index": "pagefind --site public"

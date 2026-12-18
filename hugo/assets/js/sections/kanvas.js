@@ -1,31 +1,31 @@
 // /cloud-native-management/kanvas/ — Gatsby TeaserModal: open the teaser video when the URL has ?teaser=play.
 (() => {
-  const dialog = document.querySelector("[data-kanvas-teaser]");
-  if (!dialog || typeof dialog.showModal !== "function") return;
-  const frame = dialog.querySelector("iframe");
-  const close = () => {
-    dialog.close();
-  };
-  dialog.addEventListener("close", () => {
-    if (frame) frame.removeAttribute("src");
-  });
-  dialog.addEventListener("click", (e) => {
-    if (e.target === dialog) close();
-  });
-  dialog
-    .querySelector("[data-kanvas-teaser-close]")
-    ?.addEventListener("click", close);
-  if (new URLSearchParams(window.location.search).get("teaser") === "play") {
-    if (frame && frame.dataset.src) frame.src = frame.dataset.src;
-    dialog.showModal();
-  }
+const dialog = document.querySelector("[data-kanvas-teaser]");
+if (!dialog || typeof dialog.showModal !== "function") return;
+const frame = dialog.querySelector("iframe");
+const close = () => {
+  dialog.close();
+};
+dialog.addEventListener("close", () => {
+  if (frame) frame.removeAttribute("src");
+});
+dialog.addEventListener("click", (e) => {
+  if (e.target === dialog) close();
+});
+dialog
+  .querySelector("[data-kanvas-teaser-close]")
+  ?.addEventListener("click", close);
+if (new URLSearchParams(window.location.search).get("teaser") === "play") {
+  if (frame && frame.dataset.src) frame.src = frame.dataset.src;
+  dialog.showModal();
+}
 })();
 
 // "Choose Your Deployment Model" on ≤768px: Self-Hosted / Cloud tabs (WAI-ARIA tabs, same pattern as landscape.js).
 // Without JS the tab list stays hidden and both panels show with their own headings.
 document.querySelectorAll("[data-kanvas-tabs]").forEach((box) => {
-  const list = box.querySelector('[role="tablist"]');
-  const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+  const list = box.querySelector("[role=\"tablist\"]");
+  const tabs = Array.from(list.querySelectorAll("[role=\"tab\"]"));
   const select = (tab, focus) => {
     tabs.forEach((t) => {
       const on = t === tab;

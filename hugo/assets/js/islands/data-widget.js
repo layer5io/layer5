@@ -103,7 +103,7 @@ function catalog(root) {
   load(size);
 }
 
-$$('[data-island="data-widget"]').forEach((root) => {
+$$("[data-island=\"data-widget\"]").forEach((root) => {
   if (root.dataset.widget === "catalog") catalog(root);
   else
     counters(root.matches("[data-count]") ? [root] : $$("[data-count]", root));

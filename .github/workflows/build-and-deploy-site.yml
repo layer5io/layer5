@@ -1,4 +1,4 @@
-name: Deploy Gatsby site to Pages
+name: Deploy Hugo site to Pages
 
 on:
   push:
@@ -6,41 +6,78 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: "pages-deployment"
   cancel-in-progress: true
 
-jobs:
-  deploy:
-    runs-on: ubuntu-24.04
+env:
+  HUGO_VERSION: "0.162.1"
 
+jobs:
+  build:
+    runs-on: ubuntu-24.04
     steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@9af89fc71515a100421586dfdb3dc9c984fbf411 # v2.19.4
+        with:
+          egress-policy: audit
+
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 #v7.0.0
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: "22"
+          cache: npm
+          cache-dependency-path: hugo/package-lock.json
 
-      - name: Install dependencies
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@2752ce1d29631191ea3f27c23495fa06139a5b78 # v3.2.1
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      - name: Setup Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
+      - name: Restore Hugo image cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: hugo/resources/_gen
+          key: hugo-gen-${{ env.HUGO_VERSION }}-${{ hashFiles('hugo/hugo.yaml', 'hugo/**/*.png', 'hugo/**/*.jpg', 'hugo/**/*.jpeg', 'hugo/**/*.webp', 'hugo/**/*.gif', 'hugo/**/*.svg') }}
+          restore-keys: hugo-gen-${{ env.HUGO_VERSION }}-
+
+      - name: Install Hugo Node dependencies
+        working-directory: hugo
         run: npm ci
 
-      - name: Build Gatsby site
+      - name: Build Hugo production site
+        working-directory: hugo
+        env:
+          HUGO_PARAMS_ANALYTICS_GTMID: ${{ vars.GTM_ID || 'GTM-PS26QB9' }}
         run: |
-          npm run build
+          hugo --minify --gc --logLevel warn --printPathWarnings
+          npx --no-install pagefind --site public
           echo "layer5.io" > public/CNAME
           touch public/.nojekyll
 
-      - name: Deploy to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@d92aa235d04922e8f08b40ce78cc5442fcfbfa2f #v4.8.0
+      - name: Upload Pages artifact (decoupled from PR previews)
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
-          folder: ./public
-          branch: gh-pages
-          clean: true
-          clean-exclude: |
-            pr-preview
-            .well-known
-          force: false
+          path: hugo/public
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
