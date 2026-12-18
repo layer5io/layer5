@@ -58,7 +58,7 @@
 /* list view: Card listView (25% thumbnail, author before date) */
 .blog-cards--list .l5-card { flex-direction: row; min-height: auto; }
 .blog-cards--list .l5-card__thumb {
-  display: flex; align-self: flex-start; justify-content: center; align-items: center; width: 25%; padding: .5rem;
+  display: flex; align-self: center; justify-content: center; align-items: center; width: 25%; padding: .5rem;
   border-radius: .5rem 0 0 .5rem;
 }
 .blog-cards--list .l5-card__thumb img { border-radius: .25rem; }
@@ -67,7 +67,7 @@
 .blog-cards--list .l5-card__meta .l5-card__author { text-align: start; }
 @media (max-width: 576px) {
   .blog-cards--list .l5-card { flex-direction: column; }
-  .blog-cards--list .l5-card__thumb { width: 100%; padding: 0; border-radius: .5rem .5rem 0 0; }
+  .blog-cards--list .l5-card__thumb { display: block; width: 100%; padding: 0; border-radius: .5rem .5rem 0 0; }
   .blog-cards--list .l5-card__thumb img { border-radius: 0; }
   .blog-cards--list .l5-card__content { width: 100%; padding: .75rem .5rem; }
 }

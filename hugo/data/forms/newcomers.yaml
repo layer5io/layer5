@@ -20,8 +20,8 @@ steps:
       - { name: email, label: Email Address, star: true, validate: email-newcomer, autocomplete: email }
       - { name: occupation, label: Occupation / Title, autocomplete: organization-title }
       - { name: org, label: Organization / Company / School, autocomplete: organization }
-      - { name: github, label: GitHub, type: url, placeholder: "https://github.com/", pattern: 'http(s?)(:\/\/)((www.)?)github.com(\/)([a-zA-z0-9\-_]+)' }
-      - { name: twitter, label: Twitter, type: url, placeholder: "https://twitter.com/", pattern: 'http(s?)(:\/\/)((www.)?)(twitter|x).com(\/)([a-zA-z0-9\-_]+)' }
+      - { name: github, label: GitHub, type: url, placeholder: "https://github.com/", pattern: '[Hh][Tt][Tt][Pp][Ss]?:\/\/(?:[Ww]{3}\.)?[Gg][Ii][Tt][Hh][Uu][Bb]\.[Cc][Oo][Mm]\/[A-Za-z0-9\-]+\/?' }
+      - { name: twitter, label: Twitter, type: url, placeholder: "https://twitter.com/", pattern: '[Hh][Tt][Tt][Pp][Ss]?:\/\/(?:[Ww]{3}\.)?(?:[Tt][Ww][Ii][Tt][Tt][Ee][Rr]|[Xx])\.[Cc][Oo][Mm]\/[A-Za-z0-9_]+\/?' }
       - { name: linkedin, label: Linkedin, type: url, placeholder: "https://www.linkedin.com/" }
       - { name: tshirtSize, label: T-shirt size, type: radio, stacked: true, options: [XS, S, M, L, XL, XXL] }
       - { name: picture, label: Picture, type: url, validate: picture, help: picture-help }

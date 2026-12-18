@@ -102,6 +102,7 @@ function errorOf(el) {
   return fieldError(
     {
       valid: el.validity.valid,
+      valueMissing: el.validity.valueMissing,
       validationMessage: el.validationMessage,
       msg: el.dataset.msg,
       rule: el.dataset.validate,

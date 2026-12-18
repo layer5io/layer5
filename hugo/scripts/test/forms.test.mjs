@@ -220,9 +220,15 @@ test("validation rules use the Gatsby messages", () => {
   assert.equal(RULES.picture("https://evil.example/drive.google.com/file/d/abc/view"), "URL must point to an image file (jpg, jpeg, png, svg, webp or gif).");
 });
 
-test("fieldError: HTML5 validity first (data-msg replaces the browser text), then the custom rule", () => {
+test("fieldError: HTML5 validity first (data-msg only when valueMissing), then the custom rule", () => {
   assert.equal(fieldError({ valid: false, validationMessage: "Fill out this field." }, ""), "Fill out this field.");
+  assert.equal(fieldError({ valid: false, valueMissing: true, validationMessage: "Fill out this field.", msg: "Please fill-in this field" }, ""), "Please fill-in this field");
+  assert.equal(fieldError({ valid: false, valueMissing: false, validationMessage: "Please enter an email address.", msg: "Please fill-in this field" }, "user@"), "Please enter an email address.");
+  assert.equal(fieldError({ valid: false, valueMissing: false, validationMessage: "Please match the requested format.", msg: "Please fill-in this field" }, "Jean-Luc"), "Please match the requested format.");
+  assert.equal(fieldError({ valid: false, valueMissing: false, validationMessage: "", msg: "Please fill-in this field" }, "user@"), "Please enter a valid value.");
+  assert.equal(fieldError({ valid: false, valueMissing: true, validationMessage: "", msg: "" }, ""), "Please fill in this field.");
   assert.equal(fieldError({ valid: false, validationMessage: "Fill out this field.", msg: "Please fill-in this field" }, ""), "Please fill-in this field");
+  assert.equal(fieldError({ valid: false, validationMessage: "Please enter an email address.", msg: "Please fill-in this field" }, "user@"), "Please enter an email address.");
   assert.equal(fieldError({ valid: true, rule: "role" }, ""), "Please select role as applicable");
   assert.equal(fieldError({ valid: true, rule: "role" }, "Sales"), "");
   assert.equal(fieldError({ valid: true }, "x"), "");
@@ -244,6 +250,80 @@ test("fields carry the Gatsby validation attributes", () => {
   has("content", /name: email,.*type: email/);
   has("content", /name: slack,.*validate: slack/);
   has("questionnaire", /name: email,.*validate: filled/);
+});
+
+test("newcomers github and twitter URL patterns compile under v/u flags and validate profile URLs", () => {
+  const newcomerSrc = forms.newcomers.src;
+  const fieldLine = (name) => {
+    const m = new RegExp(`^.*name: ${name},.*$`, "m").exec(newcomerSrc);
+    assert.ok(m, `missing ${name} field in data/forms/newcomers.yaml`);
+    return m[0];
+  };
+  const patternOf = (line) => {
+    const m = /pattern:\s*'([^']+)'/.exec(line);
+    assert.ok(m, `missing pattern in line: ${line}`);
+    return m[1];
+  };
+
+  const ghLine = fieldLine("github");
+  const twLine = fieldLine("twitter");
+  assert.doesNotMatch(ghLine, /\brequired:\s*true\b/, "github field must stay optional");
+  assert.doesNotMatch(twLine, /\brequired:\s*true\b/, "twitter field must stay optional");
+
+  const ghPattern = patternOf(ghLine);
+  const twPattern = patternOf(twLine);
+  for (const flag of ["v", "u"]) {
+    assert.doesNotThrow(() => new RegExp(`^(?:${ghPattern})$`, flag));
+    assert.doesNotThrow(() => new RegExp(`^(?:${twPattern})$`, flag));
+  }
+
+  const matchesOptional = (pat, val) => val === "" || new RegExp(`^(?:${pat})$`, "v").test(val);
+  for (const url of [
+    "",
+    "https://github.com/Prakhar1Ojha",
+    "http://github.com/Prakhar1Ojha",
+    "https://github.com/Prakhar1Ojha/",
+    "https://www.github.com/Prakhar1Ojha/",
+    "https://GitHub.com/Prakhar1Ojha",
+    "HTTPS://WWW.GITHUB.COM/layer5-io/",
+    "https://github.com/user-name-1",
+  ]) {
+    assert.equal(matchesOptional(ghPattern, url), true, `github should accept ${url}`);
+  }
+  for (const url of [
+    "https://github.com/user_name-1",
+    "https://github.com/foo^bar",
+    "https://github.com/foo[bar]",
+    "https://github.com/foo`bar",
+    "https://wwwXgithub.com/Prakhar1Ojha",
+    "https://githubXcom/Prakhar1Ojha",
+    "https://github.com/",
+    "https://github.com/layer5io/layer5",
+  ]) {
+    assert.equal(matchesOptional(ghPattern, url), false, `github should reject ${url}`);
+  }
+
+  for (const url of [
+    "",
+    "https://twitter.com/layer5",
+    "https://x.com/layer5",
+    "https://x.com/layer5/",
+    "https://twitter.com/layer5_io/",
+    "https://www.X.com/layer5",
+    "HTTPS://WWW.Twitter.COM/Layer5/",
+  ]) {
+    assert.equal(matchesOptional(twPattern, url), true, `twitter should accept ${url}`);
+  }
+  for (const url of [
+    "https://twitter.com/foo^bar",
+    "https://x.com/foo[bar]",
+    "https://wwwXtwitter.com/layer5",
+    "https://xXcom/layer5",
+    "https://x.com/",
+    "https://x.com/layer5/status/1",
+  ]) {
+    assert.equal(matchesOptional(twPattern, url), false, `twitter should reject ${url}`);
+  }
 });
 
 test("success and error messages match Gatsby", async () => {

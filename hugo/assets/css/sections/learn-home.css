@@ -114,12 +114,15 @@ main:has(> .learn-home) { padding-block: 0; }
   text-decoration: none;
 }
 .learn-home .lh-books__image {
+  flex-shrink: 0;
+  width: 18rem;
+  max-width: 100%;
   height: 12rem;
   margin: auto;
   text-align: center;
   filter: brightness(0.9);
 }
-.learn-home .lh-books__image img { max-width: 18rem; width: auto; height: 100%; }
+.learn-home .lh-books__image img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .learn-home .lh-books__details { padding: 0 1rem; margin: auto; }
 .learn-home .lh-books__details h3 { margin: 0.5rem 0; font-size: 2.125rem; font-weight: 600; color: var(--color-heading); }
 .learn-home .lh-books__details p { color: var(--color-text); }
@@ -168,12 +171,11 @@ main:has(> .learn-home) { padding-block: 0; }
 .learn-home .lh-workshops__cards { display: flex; flex-wrap: nowrap; }
 .learn-home .lh-workshops__cards { padding-inline: 0; }
 .learn-home .lh-workshops__card { position: relative; padding-inline: 15px; flex: 0 0 33.333333%; max-width: 33.333333%; margin: 1rem 0; }
-.learn-home .lh-workshops__thumb { display: block; height: 14rem; }
-.learn-home .lh-workshops__thumb img { height: 100%; width: auto; max-width: 100%; }
+.learn-home .lh-workshops__thumb { display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
+.learn-home .lh-workshops__thumb img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 @media (max-width: 1600px) { .learn-home .lh-workshops__wrapper { padding: 8rem 4.5rem; } }
 @media (max-width: 1400px) {
   .learn-home .lh-workshops__wrapper { padding: 6rem 3.5rem; }
-  .learn-home .lh-workshops__thumb { height: 13rem; }
 }
 @media (max-width: 1100px) and (min-width: 993px) {
   .learn-home .lh-workshops__intro h2 { font-size: 2.75rem; }
@@ -181,7 +183,6 @@ main:has(> .learn-home) { padding-block: 0; }
 @media (max-width: 950px) {
   .learn-home .lh-workshops__col { flex: 0 0 100%; max-width: 100%; text-align: center; }
   .learn-home .lh-workshops__card { flex: 0 0 50%; max-width: 50%; }
-  .learn-home .lh-workshops__thumb { height: 11rem; }
 }
 @media (max-width: 760px) { .learn-home .lh-workshops__cards { flex-wrap: wrap; } }
 @media (max-width: 768px) {
@@ -455,7 +456,7 @@ main:has(> .learn-home) { padding-block: 0; }
 .learn-home .lp-card__sub { padding: 0 1rem; position: absolute; bottom: 0; }
 .learn-home .lp-card__sub p { font-size: 1rem; color: var(--color-text); font-weight: 600; }
 .learn-home .lp-card__image { text-align: center; position: absolute; bottom: 0.1rem; right: 0.75rem; opacity: 0.2; }
-.learn-home .lp-card__image img { height: 8.5rem; width: 8.5rem; }
+.learn-home .lp-card__image img { height: 8.5rem; width: 8.5rem; object-fit: contain; object-position: bottom right; }
 @media (max-width: 1300px) { .learn-home .lp-card { margin: 1rem auto; } }
 @media (max-width: 62rem) { .learn-home .lp-card__head h3 { font-size: 1.5rem; } }
 @media (max-width: 500px) {
