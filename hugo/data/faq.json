@@ -79,7 +79,7 @@
     "category": "Layer5 Cloud",
     "subcategory": "Privacy",
     "answer": [
-      "Layer5 Cloud is hosted on AWS and Equinix data centers in US-based regions. If you need to know more about the data storage and compliance, please reach out to us at hello@layer5.io"
+      "Layer5 Cloud is hosted on AWS and Equinix data centers in US-based regions."
     ],
     "link": "https://layer5.io/company/legal/privacy",
     "linktext": "Privacy Policy"

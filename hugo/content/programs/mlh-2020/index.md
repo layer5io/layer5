@@ -5,6 +5,7 @@ darkthumbnail_svg: mlh-dark.svg
 permalink: "mlh/2020"
 program: "MLH Fellowship Program"
 programSlug: "mlh"
+archived: true
 slug: mlh-2020
 url: /programs/mlh/2020/
 ---
