@@ -1,23 +1,31 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-const useScrollPosition = () => {
+const useScrollPosition = (onScrollFrame) => {
   const [scrollPosition, setScrollPosition] = useState(0);
+  const scrollCallback = useRef(onScrollFrame);
+
+  useEffect(() => {
+    scrollCallback.current = onScrollFrame;
+  }, [onScrollFrame]);
 
   useEffect(() => {
     // Local, not state: this throttle flag must not trigger re-renders or
     // re-run the effect (which would re-attach the listener every frame).
-    let ticking = false;
+    let frame;
     const handleScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(() => {
+      if (frame === undefined) {
+        frame = window.requestAnimationFrame(() => {
+          frame = undefined;
           setScrollPosition(window.scrollY);
-          ticking = false;
+          scrollCallback.current();
         });
       }
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   return scrollPosition;

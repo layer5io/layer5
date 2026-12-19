@@ -48,18 +48,7 @@ const findVisibleStepIndex = (stepIds) =>
 
 const AnimatedStepsList = ({ terminalHeroState, steps }) => {
   const location = useLocation();
-  const scrollPosition = useScrollPosition();
   const [indicatorIndex, setIndicatorIndex] = useState(0);
-  const activeTerminalStateIndex =
-        scrollPosition <= 300 ? 0 : indicatorIndex + 1;
-  const terminalSteps = [terminalHeroState].concat(
-    steps.map((step) => step.terminal)
-  );
-  const currentFrame = calculateCurrentFrame(
-    terminalSteps,
-    activeTerminalStateIndex,
-    scrollPosition
-  );
 
   // Resolve IDs once so links, targets, and history always use the same value.
   const identifiedSteps = useMemo(
@@ -74,10 +63,20 @@ const AnimatedStepsList = ({ terminalHeroState, steps }) => {
   // Keep that re-render from taking the user's scroll position and focus.
   const stepIdsKey = JSON.stringify(identifiedSteps.map((step) => step.id));
 
-  useEffect(() => {
-    const visibleIndex = findVisibleStepIndex(JSON.parse(stepIdsKey));
+  const scrollPosition = useScrollPosition(() => {
+    const visibleIndex = findVisibleStepIndex(identifiedSteps.map((step) => step.id));
     if (visibleIndex !== -1) setIndicatorIndex(visibleIndex);
-  }, [scrollPosition, stepIdsKey]);
+  });
+  const activeTerminalStateIndex =
+        scrollPosition <= 300 ? 0 : indicatorIndex + 1;
+  const terminalSteps = [terminalHeroState].concat(
+    steps.map((step) => step.terminal)
+  );
+  const currentFrame = calculateCurrentFrame(
+    terminalSteps,
+    activeTerminalStateIndex,
+    scrollPosition
+  );
 
   const scrollToStep = (step, behavior) => {
     const element = document.getElementById(step.id);
