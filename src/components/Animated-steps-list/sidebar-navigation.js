@@ -1,5 +1,7 @@
 import { globalHistory } from "@gatsbyjs/reach-router";
 
+export const stepVisibilityThreshold = 0.4;
+
 let sidebarPushKey;
 
 globalHistory.listen(({ action, location }) => {
