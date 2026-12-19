@@ -129,6 +129,7 @@
 .case-study-banner__side--right { background: var(--csb-side-right); transform-origin: bottom left; }
 .case-study-banner .case-study-banner__side > img,
 .case-study-banner .case-study-banner__side > .themed-img { transition: transform .4s ease; transform: skewX(25deg); width: auto; height: 85px; max-width: 60%; object-fit: contain; }
+.case-study-banner .case-study-banner__side > .themed-img { display: flex; align-items: center; justify-content: center; }
 .case-study-banner .case-study-banner__side .themed-img img { width: auto; height: 85px; max-width: 100%; object-fit: contain; }
 .case-study-banner .case-study-banner__side--right > img,
 .case-study-banner .case-study-banner__side--right > .themed-img { max-width: 75%; }
