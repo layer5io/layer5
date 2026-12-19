@@ -467,6 +467,7 @@
   transform: skewX(25deg);
   transition: transform 0.4s ease;
 }
+.cnm--cnm-solutions .cnm-csb__side > .themed-img { display: flex; align-items: center; justify-content: center; }
 .cnm--cnm-solutions .cnm-csb__side .themed-img img { max-width: 100%; transform: none; }
 .cnm--cnm-solutions .cnm-csb__side--right img,
 .cnm--cnm-solutions .cnm-csb__side--right .themed-img { max-width: 75%; }
