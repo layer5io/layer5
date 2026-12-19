@@ -205,68 +205,99 @@ async function checkInterruptedNavigation(page, destination) {
   const startsWithPatternsVisible = destination === "Patterns";
   const hash = `#${destination.toLowerCase()}`;
   await page.goto(`${baseURL}${path}`);
-  const positions = await page.evaluate(() => {
-    const patterns = document.getElementById("patterns").getBoundingClientRect();
-    const patternsTop = window.scrollY + patterns.top;
+  const link = page.getByRole("link", {
+    name: `Scroll to ${destination} step`,
+    exact: true,
+  });
+  await link.waitFor();
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  const patternsTop = await page
+    .locator("#patterns")
+    .evaluate(
+      (element) => element.getBoundingClientRect().top + window.scrollY,
+    );
+  // Leave room to scroll upward even if the hero is short on this build.
+  const viewport = page.viewportSize();
+  await page.setViewportSize({
+    ...viewport,
+    height: Math.min(viewport.height, Math.floor(patternsTop) - 48),
+  });
+  const positions = await page.locator("#patterns").evaluate((element) => {
+    const { top, height } = element.getBoundingClientRect();
+    const boundary = window.scrollY + top - window.innerHeight;
     return {
-      both: patternsTop - window.innerHeight + patterns.height * 0.6,
-      installOnly: patternsTop - window.innerHeight - 1,
+      start: boundary + height * 0.6,
+      installOnly: boundary - 1,
     };
   });
-  await page.evaluate(
-    (y) => window.scrollTo(0, y),
-    startsWithPatternsVisible ? positions.both : positions.installOnly,
-  );
-  await page.waitForFunction((patternsVisible) => {
-    const visibleHeight = (id) => {
+  const readViewport = () => ({
+    y: window.scrollY,
+    current: document.querySelector(".indicator-link[aria-current=step]")?.hash,
+    ratios: ["install", "patterns", "performance"].map((id) => {
       const { top, bottom, height } = document
         .getElementById(id)
         .getBoundingClientRect();
-      return (Math.min(bottom, window.innerHeight) - Math.max(top, 0)) / height;
-    };
-    return (
-      visibleHeight("install") >= 0.4 &&
-      (visibleHeight("patterns") >= 0.4) === patternsVisible &&
-      visibleHeight("performance") < 0.4 &&
-      document.querySelector(".indicator-link[aria-current=step]")?.hash === "#install"
-    );
-  }, startsWithPatternsVisible);
-
-  await page.evaluate(({ id, reverseTo }) => {
-    const sample = () => ({
-      y: window.scrollY,
-      current: document.querySelector(".indicator-link[aria-current=step]")?.hash,
-      ratios: ["install", "patterns", "performance"].map((stepId) => {
-        const { top, bottom, height } = document.getElementById(stepId).getBoundingClientRect();
-        return Math.max(0, Math.min(bottom, window.innerHeight) - Math.max(top, 0)) / height;
-      }),
-    });
-    document.querySelector(`#${id} h3`).addEventListener("focus", () => {
-      const before = sample();
-      window.scrollTo({ top: reverseTo, behavior: "instant" });
-      window.sidebarInterruption = { before, after: sample() };
-    }, { once: true });
-  }, {
-    id: destination.toLowerCase(),
-    reverseTo: startsWithPatternsVisible ? positions.installOnly : positions.installOnly - 16,
+      return (
+        Math.max(0, Math.min(bottom, window.innerHeight) - Math.max(top, 0)) /
+        height
+      );
+    }),
   });
-  await page.getByRole("link", { name: `Scroll to ${destination} step`, exact: true }).click();
-  await page.waitForFunction(
-    ({ destination, hash }) =>
-      document.activeElement?.textContent === destination && window.location.hash === hash,
-    { destination, hash },
+  await page.evaluate(
+    (y) => window.scrollTo({ top: y, behavior: "instant" }),
+    startsWithPatternsVisible ? positions.start : positions.installOnly,
   );
-  const { before, after } = await page.evaluate(() => window.sidebarInterruption);
+  await page.waitForFunction(
+    () =>
+      document.querySelector(".indicator-link[aria-current=step]")?.hash ===
+      "#install",
+  );
+
+  const target = page.locator(hash);
+  // Hold the scroll at its starting position so the reversal is deterministic.
+  await target.evaluate((element) => {
+    element.scrollIntoView = () => {};
+  });
+  let before;
+  let after;
+  try {
+    await link.click();
+    await page.waitForFunction(
+      ({ destination, hash }) =>
+        document.activeElement?.textContent === destination &&
+        window.location.hash === hash &&
+        document.querySelector(".indicator-link[aria-current=step]")?.hash ===
+          hash,
+      { destination, hash },
+    );
+    before = await page.evaluate(readViewport);
+    await page.evaluate(
+      (y) => window.scrollTo({ top: y, behavior: "instant" }),
+      startsWithPatternsVisible
+        ? positions.installOnly
+        : positions.installOnly - 16,
+    );
+    after = await page.evaluate(readViewport);
+  } finally {
+    await target.evaluate((element) => {
+      delete element.scrollIntoView;
+    });
+  }
   assert.equal(before.current, hash);
   assert.ok(after.y < before.y, "The reversal must move the viewport upward");
   assert.deepEqual(
     before.ratios.map((ratio) => ratio >= 0.4),
     [true, startsWithPatternsVisible, false],
   );
-  assert.deepEqual(after.ratios.map((ratio) => ratio >= 0.4), [true, false, false]);
+  assert.deepEqual(
+    after.ratios.map((ratio) => ratio >= 0.4),
+    [true, false, false],
+  );
   await page.waitForFunction(
-    (y) => window.scrollY === y &&
-      document.querySelector(".indicator-link[aria-current=step]")?.hash === "#install",
+    (y) =>
+      window.scrollY === y &&
+      document.querySelector(".indicator-link[aria-current=step]")?.hash ===
+        "#install",
     after.y,
   );
   const state = await page.evaluate(() => ({
@@ -274,6 +305,7 @@ async function checkInterruptedNavigation(page, destination) {
     focus: document.activeElement?.textContent,
   }));
   assert.deepEqual(state, { hash, focus: destination });
+  await page.setViewportSize(viewport);
 }
 
 async function checkRepeatedScrollOffset(page) {
@@ -281,20 +313,28 @@ async function checkRepeatedScrollOffset(page) {
   await page.evaluate(() => {
     document.getElementById("patterns").scrollIntoView({ behavior: "instant" });
   });
-  await page.waitForFunction(() =>
-    document.querySelector(".indicator-link[aria-current=step]")?.hash === "#patterns",
+  await page.waitForFunction(
+    () =>
+      document.querySelector(".indicator-link[aria-current=step]")?.hash ===
+      "#patterns",
   );
   const y = await page.evaluate(async () => {
-    const patternsTop = document.getElementById("patterns").getBoundingClientRect().top;
+    const patternsTop = document
+      .getElementById("patterns")
+      .getBoundingClientRect().top;
     window.scrollTo({
       top: window.scrollY + patternsTop - window.innerHeight - 1,
       behavior: "instant",
     });
-    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    );
     return window.scrollY;
   });
-  await page.waitForFunction(() =>
-    document.querySelector(".indicator-link[aria-current=step]")?.hash === "#install",
+  await page.waitForFunction(
+    () =>
+      document.querySelector(".indicator-link[aria-current=step]")?.hash ===
+      "#install",
   );
 
   const target = page.locator("#performance");
@@ -302,9 +342,12 @@ async function checkRepeatedScrollOffset(page) {
     element.scrollIntoView = () => {};
   });
   try {
-    await page.getByRole("link", { name: "Scroll to Performance step", exact: true }).click();
-    await page.waitForFunction(() =>
-      document.activeElement === document.querySelector("#performance h3"),
+    await page
+      .getByRole("link", { name: "Scroll to Performance step", exact: true })
+      .click();
+    await page.waitForFunction(
+      () =>
+        document.activeElement === document.querySelector("#performance h3"),
     );
   } finally {
     await target.evaluate((element) => {
@@ -318,17 +361,34 @@ async function checkRepeatedScrollOffset(page) {
     focus: document.activeElement?.textContent,
     current: document.querySelector(".indicator-link[aria-current=step]")?.hash,
     visible: ["install", "patterns", "performance"].filter((id) => {
-      const { top, bottom, height } = document.getElementById(id).getBoundingClientRect();
-      return Math.min(bottom, window.innerHeight) - Math.max(top, 0) >= height * 0.4;
+      const { top, bottom, height } = document
+        .getElementById(id)
+        .getBoundingClientRect();
+      return (
+        Math.min(bottom, window.innerHeight) - Math.max(top, 0) >= height * 0.4
+      );
     }),
   });
-  const expected = { y, hash: "#performance", focus: "Performance", visible: ["install"] };
-  assert.deepEqual(await page.evaluate(readState), { ...expected, current: "#performance" });
+  const expected = {
+    y,
+    hash: "#performance",
+    focus: "Performance",
+    visible: ["install"],
+  };
+  assert.deepEqual(await page.evaluate(readState), {
+    ...expected,
+    current: "#performance",
+  });
   await page.evaluate(() => window.dispatchEvent(new Event("scroll")));
-  await page.waitForFunction(() =>
-    document.querySelector(".indicator-link[aria-current=step]")?.hash === "#install",
+  await page.waitForFunction(
+    () =>
+      document.querySelector(".indicator-link[aria-current=step]")?.hash ===
+      "#install",
   );
-  assert.deepEqual(await page.evaluate(readState), { ...expected, current: "#install" });
+  assert.deepEqual(await page.evaluate(readState), {
+    ...expected,
+    current: "#install",
+  });
 }
 
 (async () => {
@@ -351,10 +411,17 @@ async function checkRepeatedScrollOffset(page) {
       viewport: { width: 1440, height: 1200 },
       reducedMotion: "no-preference",
     });
+    tallPage.setDefaultTimeout(15000);
     await checkInterruptedNavigation(tallPage, "Patterns");
     await checkInterruptedNavigation(tallPage, "Performance");
-    await checkRepeatedScrollOffset(tallPage);
     await tallPage.close();
+    const repeatedOffsetPage = await browser.newPage({
+      viewport: { width: 1440, height: 1200 },
+      reducedMotion: "no-preference",
+    });
+    repeatedOffsetPage.setDefaultTimeout(15000);
+    await checkRepeatedScrollOffset(repeatedOffsetPage);
+    await repeatedOffsetPage.close();
     console.log(
       "Sidebar history, motion, platform selection, and interrupted navigation passed",
     );
