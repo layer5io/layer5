@@ -119,6 +119,8 @@ test("Community mega menu event thumbnails contain banners without cropping (#89
       : html.indexOf("id=nav-menu-resources");
     assert.ok(commStart !== -1 && resStart !== -1 && commStart < resStart);
     const commPanel = html.slice(commStart, resStart);
-    assert.equal((commPanel.match(/mega__thumb--event/g) || []).length, 2);
+    const cardCount = (commPanel.match(/class="?mega__post[\s">]/g) || []).length;
+    assert.ok(cardCount >= 1, "expected at least one Community mega menu card");
+    assert.equal((commPanel.match(/mega__thumb--event/g) || []).length, cardCount);
   }
 });
