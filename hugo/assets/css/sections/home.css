@@ -276,6 +276,11 @@
 .home-integrations .honeycomb__chips .items:hover { opacity: .8; box-shadow: 0 0 6px -2px rgb(60 73 79); }
 .home-integrations .honeycomb__chips .items:focus-visible { outline: 3px solid var(--color-brand-strong); outline-offset: 2px; }
 .home-integrations .honeycomb__chips .items.selected { background-color: #1e2117; color: #fff; }
+@media (max-width: 767px) {
+  .home-integrations .honeycomb__chips {scroll-snap-type: x mandatory;}
+  .home-integrations .honeycomb__chips > li { max-width: 100%; scroll-snap-align: start; }
+  .home-integrations .honeycomb__chips .items {white-space: normal;}
+}
 .honeycomb__arrow {
   position: absolute; top: 1.5rem; transform: translateY(-50%); width: 2rem; height: 3rem; padding: 0; border: 0; background: none;
   color: var(--g-white-black); font-size: 4rem; line-height: 0; cursor: pointer; transition: .8s cubic-bezier(0.2, 0.8, 0.2, 1);
