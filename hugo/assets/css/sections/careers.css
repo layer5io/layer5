@@ -72,19 +72,12 @@
 .opportunity__card:hover, .opportunity__card:focus-visible { box-shadow: 0 4px 20px 4px var(--car-shadow); }
 .opportunity__card:hover .opportunity__text, .opportunity__card:focus-visible .opportunity__text { width: 75%; transform: translateX(2%); text-align: left; }
 .opportunity__card:hover .opportunity__peek, .opportunity__card:focus-visible .opportunity__peek { visibility: visible; opacity: 1; transform: rotate(-2deg); }
+.opportunity__text h3,
+.opportunity__text p { transition: transform 0.7s ease-in-out; }
 .opportunity__card:hover .opportunity__text h3,
 .opportunity__card:focus-visible .opportunity__text h3,
 .opportunity__card:hover .opportunity__text p,
-.opportunity__card:focus-visible .opportunity__text p {
-  text-align: left;
-  transform: translateX(2%);
-}
-.opportunity__card:hover .opportunity__text h3,
-.opportunity__card:focus-visible .opportunity__text h3,
-.opportunity__card:hover .opportunity__text p,
-.opportunity__card:focus-visible .opportunity__text p {
-  transition: transform 0.7s ease-in-out;
-}
+.opportunity__card:focus-visible .opportunity__text p { transform: translateX(2%); }
 
 .internships__partners-title { margin: 0 0 1rem; font-size: 3.125rem; font-weight: 700; }
 @media (max-width: 62rem) { .internships__partners-title { font-size: 2.125rem; } }
