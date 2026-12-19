@@ -232,27 +232,42 @@ async function checkInterruptedNavigation(page, destination) {
     );
   }, startsWithPatternsVisible);
 
-  await page.evaluate((id) => {
-    const target = document.getElementById(id);
-    const scrollIntoView = target.scrollIntoView;
-    target.scrollIntoView = function (options) {
-      const y = window.scrollY;
-      scrollIntoView.call(this, options);
-      window.scrollTo({ top: y, behavior: "instant" });
-    };
-  }, destination.toLowerCase());
+  await page.evaluate(({ id, reverseTo }) => {
+    const sample = () => ({
+      y: window.scrollY,
+      current: document.querySelector(".indicator-link[aria-current=step]")?.hash,
+      ratios: ["install", "patterns", "performance"].map((stepId) => {
+        const { top, bottom, height } = document.getElementById(stepId).getBoundingClientRect();
+        return Math.max(0, Math.min(bottom, window.innerHeight) - Math.max(top, 0)) / height;
+      }),
+    });
+    document.querySelector(`#${id} h3`).addEventListener("focus", () => {
+      const before = sample();
+      window.scrollTo({ top: reverseTo, behavior: "instant" });
+      window.sidebarInterruption = { before, after: sample() };
+    }, { once: true });
+  }, {
+    id: destination.toLowerCase(),
+    reverseTo: startsWithPatternsVisible ? positions.installOnly : positions.installOnly - 16,
+  });
   await page.getByRole("link", { name: `Scroll to ${destination} step`, exact: true }).click();
   await page.waitForFunction(
     ({ destination, hash }) =>
       document.activeElement?.textContent === destination && window.location.hash === hash,
     { destination, hash },
   );
-  await page.evaluate(
-    (y) => window.scrollTo(0, y),
-    startsWithPatternsVisible ? positions.installOnly : positions.installOnly - 16,
+  const { before, after } = await page.evaluate(() => window.sidebarInterruption);
+  assert.equal(before.current, hash);
+  assert.ok(after.y < before.y, "The reversal must move the viewport upward");
+  assert.deepEqual(
+    before.ratios.map((ratio) => ratio >= 0.4),
+    [true, startsWithPatternsVisible, false],
   );
-  await page.waitForFunction(() =>
-    document.querySelector(".indicator-link[aria-current=step]")?.hash === "#install",
+  assert.deepEqual(after.ratios.map((ratio) => ratio >= 0.4), [true, false, false]);
+  await page.waitForFunction(
+    (y) => window.scrollY === y &&
+      document.querySelector(".indicator-link[aria-current=step]")?.hash === "#install",
+    after.y,
   );
   const state = await page.evaluate(() => ({
     hash: window.location.hash,
