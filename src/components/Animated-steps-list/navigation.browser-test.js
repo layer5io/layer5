@@ -276,6 +276,61 @@ async function checkInterruptedNavigation(page, destination) {
   assert.deepEqual(state, { hash, focus: destination });
 }
 
+async function checkRepeatedScrollOffset(page) {
+  await page.goto(`${baseURL}${path}`);
+  await page.evaluate(() => {
+    document.getElementById("patterns").scrollIntoView({ behavior: "instant" });
+  });
+  await page.waitForFunction(() =>
+    document.querySelector(".indicator-link[aria-current=step]")?.hash === "#patterns",
+  );
+  const y = await page.evaluate(async () => {
+    const patternsTop = document.getElementById("patterns").getBoundingClientRect().top;
+    window.scrollTo({
+      top: window.scrollY + patternsTop - window.innerHeight - 1,
+      behavior: "instant",
+    });
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    return window.scrollY;
+  });
+  await page.waitForFunction(() =>
+    document.querySelector(".indicator-link[aria-current=step]")?.hash === "#install",
+  );
+
+  const target = page.locator("#performance");
+  await target.evaluate((element) => {
+    element.scrollIntoView = () => {};
+  });
+  try {
+    await page.getByRole("link", { name: "Scroll to Performance step", exact: true }).click();
+    await page.waitForFunction(() =>
+      document.activeElement === document.querySelector("#performance h3"),
+    );
+  } finally {
+    await target.evaluate((element) => {
+      delete element.scrollIntoView;
+    });
+  }
+
+  const readState = () => ({
+    y: window.scrollY,
+    hash: window.location.hash,
+    focus: document.activeElement?.textContent,
+    current: document.querySelector(".indicator-link[aria-current=step]")?.hash,
+    visible: ["install", "patterns", "performance"].filter((id) => {
+      const { top, bottom, height } = document.getElementById(id).getBoundingClientRect();
+      return Math.min(bottom, window.innerHeight) - Math.max(top, 0) >= height * 0.4;
+    }),
+  });
+  const expected = { y, hash: "#performance", focus: "Performance", visible: ["install"] };
+  assert.deepEqual(await page.evaluate(readState), { ...expected, current: "#performance" });
+  await page.evaluate(() => window.dispatchEvent(new Event("scroll")));
+  await page.waitForFunction(() =>
+    document.querySelector(".indicator-link[aria-current=step]")?.hash === "#install",
+  );
+  assert.deepEqual(await page.evaluate(readState), { ...expected, current: "#install" });
+}
+
 (async () => {
   const browser = await chromium.launch({
     headless: true,
@@ -298,6 +353,7 @@ async function checkInterruptedNavigation(page, destination) {
     });
     await checkInterruptedNavigation(tallPage, "Patterns");
     await checkInterruptedNavigation(tallPage, "Performance");
+    await checkRepeatedScrollOffset(tallPage);
     await tallPage.close();
     console.log(
       "Sidebar history, motion, platform selection, and interrupted navigation passed",
