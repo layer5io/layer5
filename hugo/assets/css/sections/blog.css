@@ -131,7 +131,7 @@
 /* ---------- single post (Blog-single, PageHeader, author.js, BlogPostSignOff, Related-Posts) */
 .blog-post { padding-bottom: 4rem; }
 .blog-post::after { content: ""; display: table; clear: both; }
-.blog-post__header { margin-bottom: 2rem; padding: 0 1rem; text-align: center; }
+.blog-post__header { position: relative; z-index: 1; overflow: hidden; margin-bottom: 2rem; padding: 0 1rem; text-align: center; }
 .blog-post__header h1 { padding-top: 1.5rem; margin: 0; line-height: normal; }
 .blog-post__hero { min-height: 250px; }
 .blog-post__hero img { width: auto; max-width: min(100%, 500px); height: auto; object-fit: contain; }

@@ -38,6 +38,10 @@
 .mshr .mshr-code__pre code { display: block; font: inherit; color: inherit; background: none; padding: 0; }
 .mshr .mshr-code__line { display: block; height: 1.3em; white-space: pre; }
 .mshr .mshr-code__no { display: inline-block; width: 2em; user-select: none; opacity: 0.3; }
+.mshr .mshr-code__token--operator { color: var(--syntax-keyword); }
+.mshr .mshr-code__token--constant { color: var(--syntax-function); }
+.mshr .mshr-code__token--property { color: rgb(128 203 196); }
+.mshr .mshr-code__token--punctuation { color: var(--syntax-punctuation); }
 @media (hover: none) {
   .mshr .mshr-code__pre { margin-right: 4.5rem; }
 }
@@ -66,18 +70,26 @@
 .mshr .mshr-code__copy:focus-visible { outline: 2px solid #00d3a9; outline-offset: 2px; }
 
 /* ---- Hero (Animated-steps-list/hero) ---- */
-.mshr .mshr-gs-hero { padding: 4rem 0; }
-.mshr .mshr-gs-hero__content { max-width: 34rem; }
-.mshr .mshr-gs-hero h1 { margin-top: 1rem; line-height: 3.125rem; padding-bottom: 2rem; font-weight: 600; }
-.mshr .mshr-gs-hero__code .mshr-code__pre { display: flex; flex-direction: column; justify-content: center; height: 6rem; }
-.mshr .mshr-gs-hero__code .mshr-code__copy { top: 50%; transform: translateY(-50%); }
-.mshr .mshr-gs-hero__end { margin-top: 1rem; }
-@media (max-width: 1119px) { .mshr .mshr-gs-hero__content { max-width: 22rem; } }
-@media (max-width: 850px) {
-  .mshr .mshr-gs-hero__content { margin-inline: auto; max-width: 35rem; text-align: center; }
-  .mshr .mshr-gs-hero__code .mshr-code__pre { height: 4.5rem; }
+.mshr .mshr-gs-hero { padding: 4rem 0 3rem; }
+.mshr .mshr-gs-hero__content { width: 100%; max-width: 52rem; margin: 0 auto; text-align: center; }
+.mshr .mshr-gs-hero h1 { margin-top: 0; line-height: 1.2; padding-bottom: 1.5rem; font-weight: 600; text-wrap: balance; }
+.mshr .mshr-gs-hero__content > p { max-width: 44rem; margin: 0 auto 1.5rem; text-wrap: pretty; }
+.mshr .mshr-gs-hero__code { width: 100%; max-width: 50rem; margin: 0 auto; }
+.mshr .mshr-gs-hero__code .mshr-code__pre {
+  display: flex; flex-direction: column; justify-content: center; width: auto; min-height: 5.5rem; height: auto;
+  padding: 1rem 1.25rem; font-size: clamp(.78rem, .72rem + .28vw, .95rem); white-space: pre-wrap; overflow-wrap: break-word;
 }
-@media (max-width: 800px) { .mshr .mshr-gs-hero { padding: 1rem 0 2rem; } }
+.mshr .mshr-gs-hero__code .mshr-code__line { height: auto; min-width: 0; white-space: pre-wrap; overflow-wrap: break-word; }
+.mshr .mshr-gs-hero__code .mshr-code__copy { top: 50%; transform: translateY(-50%); }
+.mshr .mshr-gs-hero__content > .mshr-gs-hero__end { margin: 1.25rem auto 0; max-width: 44rem; }
+@media (hover: hover) { .mshr .mshr-gs-hero__code .mshr-code__pre { padding-right: 4.5rem; } }
+@media (max-width: 991px) {
+  .mshr .mshr-gs-hero__code .mshr-code__pre { min-height: 4.75rem; padding: .875rem 1rem; }
+}
+@media (max-width: 800px) { .mshr .mshr-gs-hero { padding: 2rem 0; } }
+@media (max-width: 480px) {
+  .mshr .mshr-gs-hero__code .mshr-code__pre { min-height: 4rem; padding: .75rem .25rem .75rem .75rem; overflow-wrap: anywhere; }
+}
 
 /* ---- Animated steps list ---- */
 .mshr .mshr-steps { display: flex; }

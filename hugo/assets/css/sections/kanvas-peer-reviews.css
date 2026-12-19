@@ -113,7 +113,6 @@
   --pr-card-w: 186px;
   display: flex;
   flex-wrap: nowrap;
-  margin-left: calc(50% - 3.5 * var(--pr-card-w));
 }
 .pr-partners__card { flex: none; display: flex; justify-content: center; width: var(--pr-card-w); }
 .pr-partners__inner { display: flex; height: 110px; padding: 5px; filter: var(--pr-invert); transition: all 0.2s ease-in-out; }
@@ -135,6 +134,7 @@
 @media (max-width: 575px) { .pr-partners { margin: 2rem auto; } }
 
 /* SeeYou */
+main:has(> .cnm--kanvas-peer-reviews) + .site-footer { position: relative; z-index: 1; }
 .pr-seeyou__inner {
   position: relative;
   display: flex;

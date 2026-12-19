@@ -7,7 +7,7 @@
   <div class="mshr-gs-hero__content">
     <h1>{{ $d.hero.title }}</h1>
     <p>{{ $d.hero.initial }}</p>
-    <div class="mshr-gs-hero__code">{{ partial "sections/meshery/code-block.html" (dict "code" $d.hero.code) }}</div>
+    <div class="mshr-gs-hero__code">{{ partial "sections/meshery/code-block.html" (dict "code" $d.hero.code "syntax" "jsx-install") }}</div>
     <p class="mshr-gs-hero__end">{{ $d.hero.end }}</p>
   </div>
 </div>
