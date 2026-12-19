@@ -1,6 +1,4 @@
 import "./fonts.css";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 
 export const disableCorePrefetching = () =>
   process.env.NODE_ENV === "development";
@@ -69,5 +67,11 @@ window.addEventListener("storage", (event) => {
   }
 });
 
-export { wrapRootElement } from "./root-wrapper";
+import {
+  preloadDeferredMdxComponents,
+  wrapRootElement,
+} from "./root-wrapper";
+
+export const onClientEntry = () => preloadDeferredMdxComponents();
+export { wrapRootElement };
 export { wrapPageElement } from "./page-wrapper";

@@ -7,6 +7,10 @@ import {
   MarketingStatus,
   useMarketingForm,
 } from "../../components/MarketingForm";
+import {
+  clearCustomValidity,
+  handleRequiredEmailInvalid,
+} from "../../components/ContactForm/emailValidation";
 import SubscribeWrapper from "./subscribe.style";
 
 const subscribe = ({ msg = "Layer5" }) => {
@@ -39,10 +43,8 @@ const subscribe = ({ msg = "Layer5" }) => {
                       name="EMAIL"
                       id="mce-EMAIL"
                       required
-                      onInvalid={(e) =>
-                        e.target.setCustomValidity("Please fill-in this field")
-                      }
-                      onInput={(e) => e.target.setCustomValidity("")}
+                      onInvalid={handleRequiredEmailInvalid}
+                      onInput={clearCustomValidity}
                     />
                   </Col>
                   <div>

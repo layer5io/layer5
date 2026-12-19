@@ -85,7 +85,7 @@ const CommunityPage = () => {
           <Row className="our-community-members_row">
             <Col className="community" $sm={12} $lg={6}>
               <h3>Jump in. The community is warm!</h3>
-              <h1>Our Community Members</h1>
+              <h2 className="section-title">Our Community Members</h2>
               <p>
                 With active members from around the globe, the Layer5 community
                 is a collection of diverse open source contributors, each of
@@ -141,8 +141,8 @@ const CommunityPage = () => {
               </div>
 
               <Col className="content">
-                <h1 className="subtitle">Your Achievements, Recognized</h1>
-                <h1>Layer5 Recognition Program</h1>
+                <p className="subtitle">Your Achievements, Recognized</p>
+                <h2 className="section-title">Layer5 Recognition Program</h2>
                 <p>
                   The <strong>Layer5 Recognition Program</strong> is more than a
                   badge. It's a testament to your skills, dedication, and impact
@@ -169,10 +169,8 @@ const CommunityPage = () => {
         <Container>
           <Row className="meshmate" $Vcenter>
             <Col className="content" $sm={12} $lg={6}>
-              <h1 className="onboarding">
-                An onboarding and mentoring program
-              </h1>
-              <h1>Layer5 MeshMates</h1>
+              <p className="onboarding">An onboarding and mentoring program</p>
+              <h2 className="section-title">Layer5 MeshMates</h2>
               <p>
                 The Layer5 community is growing at a tremendous rate. We value
                 our connections and that is what makes us unique. Whether it is
@@ -209,8 +207,8 @@ const CommunityPage = () => {
             </Col>
             <Col $xs={12} $lg={6} className="text">
               <div>
-                <h1>Newcomers Welcome!</h1>
-                <h2>Are you new to the community?</h2>
+                <h2 className="section-title">Newcomers Welcome!</h2>
+                <h3>Are you new to the community?</h3>
                 <p className="invitation">
                   Begin your journey by{" "}
                   <a href="https://slack.layer5.io">

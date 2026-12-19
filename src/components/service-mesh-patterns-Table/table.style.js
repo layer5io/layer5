@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const TableWrapper = styled.div`
-
+    clear:right;
     overflow: auto;
 
     table{

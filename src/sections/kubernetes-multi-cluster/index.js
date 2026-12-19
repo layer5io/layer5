@@ -8,6 +8,7 @@ import FeatureUseCard from "../../components/FeatureUseCard";
 import MultiClusterWrapper from "./kube.style";
 import Feature from "./features";
 import Reviews from "../Pricing/review-slider";
+import CaseStudyBanner from "../../components/Case-study-banner";
 
 const KubernetesMultiCluster = () => {
   let data = {
@@ -56,6 +57,7 @@ const KubernetesMultiCluster = () => {
           </div>
         </div>
       </Container>
+      <CaseStudyBanner caseStudy="hpe" />
       <Reviews/>
     </MultiClusterWrapper>
   );

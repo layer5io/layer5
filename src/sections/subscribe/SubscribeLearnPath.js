@@ -6,6 +6,10 @@ import {
   MarketingStatus,
   useMarketingForm,
 } from "../../components/MarketingForm";
+import {
+  clearCustomValidity,
+  handleRequiredEmailInvalid,
+} from "../../components/ContactForm/emailValidation";
 import SubscribeLearnWrapper from "./subscribeLearn.style";
 
 const SubscribeLearnPath = () => {
@@ -37,10 +41,8 @@ const SubscribeLearnPath = () => {
                   name="EMAIL"
                   id="mce-EMAIL"
                   required
-                  onInvalid={(e) =>
-                    e.target.setCustomValidity("Please fill-in this field")
-                  }
-                  onInput={(e) => e.target.setCustomValidity("")}
+                  onInvalid={handleRequiredEmailInvalid}
+                  onInput={clearCustomValidity}
                 />
                 <MarketingHoneypot />
                 <Button

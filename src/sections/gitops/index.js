@@ -11,6 +11,7 @@ import Github_Dark from "../../assets/images/socialIcons/github-dark.svg";
 import Github_Light from "../../assets/images/socialIcons/github-light.svg";
 import { ReactComponent as KanvasStack } from "../../assets/images/kanvas/stacked/kanvas-stacked-white.svg";
 import SquarePoint from "./SquarePoint";
+import CaseStudyBanner from "../../components/Case-study-banner";
 
 
 
@@ -114,6 +115,7 @@ const GitOpsPage = () => {
         </Row>
       </div>
 
+      <CaseStudyBanner caseStudy="tcs" />
       <div className="reviews-container" >
         <Reviews/>
       </div>

@@ -16,7 +16,7 @@ concurrency:
 
 env:
   PREVIEW_HOST: layer5.io
-  PREVIEW_RETENTION_LIMIT: 3
+  PREVIEW_RETENTION_LIMIT: 2
 
 defaults:
   run:
@@ -208,7 +208,6 @@ jobs:
 
       - name: Prune old Hugo PR previews
         id: prune-previews
-        continue-on-error: true
         run: |
           cd gh-pages-maintenance
           git config user.name "github-actions[bot]"
@@ -227,6 +226,13 @@ jobs:
             git fetch --quiet origin gh-pages
             git reset --quiet --hard FETCH_HEAD
             mkdir -p hugo-preview
+
+            # Remove orphan CNAME-only stub directories left by partial removals.
+            while IFS= read -r stub; do
+              if [ -f "hugo-preview/$stub/CNAME" ] && [ "$(find "hugo-preview/$stub" -type f | wc -l)" -eq 1 ]; then
+                rm -rf "hugo-preview/$stub"
+              fi
+            done < <(find hugo-preview -mindepth 1 -maxdepth 1 -type d -name 'pr-*' -printf '%f\n')
 
             mapfile -t previews < <(
               while IFS= read -r preview; do
@@ -263,8 +269,8 @@ jobs:
           done
 
           if [ -z "$outcome" ]; then
-            echo "::warning::Could not prune old Hugo PR previews after ${attempts} attempts; next run will retry."
-            removed_prs=()
+            echo "::error::Could not prune old Hugo PR previews after ${attempts} attempts."
+            exit 1
           fi
 
           if [ "${#removed_prs[@]}" -eq 0 ]; then

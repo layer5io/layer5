@@ -32,9 +32,9 @@ export const repo_data = [
         image: five,
         site: "https://layer5.io/",
         language: "Gatsby",
-        maintainers_name: ["Rajesh Nagarajan", "Rian Cteulp"],
+        maintainers_name: ["Saurabh Raghuvanshi", "Rian Cteulp"],
         link: [
-          "https://layer5.io/community/members/rajesh-nagarajan",
+          "https://layer5.io/community/members/saurabh-raghuvanshi",
           "https://layer5.io/community/members/rian-cteulp",
         ],
         repository: "https://github.com/layer5io/layer5",
@@ -446,6 +446,16 @@ export const repo_data = [
           "A Kubectl Kanvas Snapshot is a native kubectl plugin designed to conveniently create a visual snapshot of the combination of multiple Kubernetes manifest files.",
         repository: "https://github.com/meshery/kubectl-kanvas-snapshot",
       },
+      {
+        project: "mesheryctl-axi",
+        image: meshery,
+        language: "TypeScript",
+        maintainers_name: ["Yi Nuo", "Shiekh Mohammad"],
+        link:["", ""],
+        description:
+          "Agent-ergonomic AXI wrapper around mesheryctl with token-efficient TOON output.",
+        repository: "https://github.com/meshery-extensions/mesheryctl-axi",
+      },
     ],
   },
 
@@ -593,6 +603,38 @@ export const repo_data = [
       },
     ],
   },
+  {
+    category: "Blowhorn Repos",
+    subdata: [
+      {
+        project: "Blowhorn MCP Server",
+        image: blowhorn,
+        language: "JavaScript, MCP",
+        maintainers_name: ["Lee Calcote", "Yi Nuo"],
+        link: [
+          "https://layer5.io/community/members/lee-calcote",
+          "https://layer5.io/community/members/yi-nuo",
+        ],
+        description:
+          "Connects AI assistants and MCP clients to Blowhorn's hosted MCP server, with OAuth sign-in, so agents can review and queue content and manage schedules. Also ships the Blowhorn plugin and skill for Claude Code.",
+        repository: "https://github.com/blowhorn-ai/blowhorn-mcp",
+      },
+      {
+        project: "Blowhorn Homebrew Tap",
+        image: blowhorn,
+        language: "Ruby, Homebrew",
+        maintainers_name: ["Lee Calcote", "Yi Nuo"],
+        link: [
+          "https://layer5.io/community/members/lee-calcote",
+          "https://layer5.io/community/members/yi-nuo",
+        ],
+        description:
+          "Homebrew formulae for the Tells CLI and the Blowhorn CLI, with a workflow that keeps the Tells formula current with npm releases.",
+        repository: "https://github.com/blowhorn-ai/homebrew-tap",
+      },
+    ],
+  },
+
   {
     category: "Meshery Adapter Repos",
     subdata: [

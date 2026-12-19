@@ -8,6 +8,10 @@ import {
   MarketingStatus,
   useMarketingForm,
 } from "../MarketingForm";
+import {
+  clearCustomValidity,
+  handleRequiredEmailInvalid,
+} from "./emailValidation";
 
 const ContactForm = ({ embedded = false }) => {
   const [submit, setSubmit] = useState(false);
@@ -98,16 +102,14 @@ const ContactForm = ({ embedded = false }) => {
               Email Address <span className="required-sign">*</span>
             </label>
             <Field
-              type="text"
+              type="email"
+              autoComplete="email"
               className="text-field"
               id="email"
               name="email"
-              pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
               required
-              onInvalid={(e) =>
-                e.target.setCustomValidity("Please fill-in this field")
-              }
-              onInput={(e) => e.target.setCustomValidity("")}
+              onInvalid={handleRequiredEmailInvalid}
+              onInput={clearCustomValidity}
             />
             <label htmlFor="subject" className="form-name">
               Subject <span className="required-sign">*</span>
