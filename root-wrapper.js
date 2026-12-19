@@ -1,142 +1,249 @@
 import React from "react";
-import { MDXProvider } from "@mdx-js/react";
-import Code from "./src/components/CodeBlock";
-import CTA_ImageOnly from "./src/components/Call-To-Actions/CTA_ImageOnly";
-import CTA_FullWidth from "./src/components/Call-To-Actions/CTA_FullWidth";
-import CTA_Bottom from "./src/components/Call-To-Actions/CTA_Bottom";
-import { ContextWrapper } from "./context-wrapper";
-import { IoIosCopy } from "@react-icons/all-files/io/IoIosCopy";
-import { IoIosCheckmark } from "@react-icons/all-files/io/IoIosCheckmark";
-import SimpleReactLightbox from "simple-react-lightbox";
+import loadable from "@loadable/component";
+import styled from "styled-components";
+import { createWrapRootElement } from "./root-wrapper.shared";
 
-// Custom image component for better CLS scores.
-// The wrapper is a <span> rather than a <div>: Markdown images render inside a
-// <p>, and a block-level wrapper there is invalid HTML that the browser's
-// parser re-shapes, which breaks hydration.
-const OptimizedImage = (props) => {
-  return (
-    <span style={{ display: "block", width: "100%", height: "auto" }}>
-      <img
-        {...props}
-        width={props.width || "100%"}
-        height={props.height || "auto"}
-        style={{
-          objectFit: props.objectFit || "contain",
-          margin: "20px 0px",
-          ...props.style,
-        }}
-        loading="lazy"
-        alt={props.alt || "Blog content image"}
-      />
-    </span>
-  );
-};
+const RELOAD_GUARD_KEY = "layer5:mdx-preload-reload-at";
+const RELOAD_COOLDOWN_MS = 60_000;
 
-// Returns true only for commands like `npm install`, `npx skill install`
-// Returns false for paths like `~/.claude/skills/`, flags like `-sfn`
-const isCommand = (text) => {
-  const str = String(text).trim();
-  return !/^[~/.]/.test(str);
-};
-
-// Inline code component with copy-on-hover button
-const InlineCode = ({ children }) => {
-  const [copied, setCopied] = React.useState(false);
-  const [hovered, setHovered] = React.useState(false);
-  const codeRef = React.useRef(null);
-
-  const showCopyButton = isCommand(children);
-
-  const handleCopy = () => {
-    const text = codeRef.current?.textContent || children;
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  return (
-    <span
-      style={{
-        position: "relative",
-        display: "inline-flex",
-        alignItems: "center",
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      <code ref={codeRef}>{children}</code>
-      {showCopyButton && (
-        <span
-          style={{
-            display: "inline-block",
-            width: hovered ? "22px" : "0px",
-            marginLeft: hovered ? "4px" : "0px",
-            overflow: "hidden",
-            transition: "width 0.2s ease, margin 0.2s ease",
-            verticalAlign: "middle",
-          }}
-        >
-          <button
-            onClick={handleCopy}
-            title="Copy to clipboard"
-            style={{
-              background: "transparent",
-              border: "none",
-              cursor: "pointer",
-              padding: "2px 2px",
-              color: "inherit",
-              opacity: hovered ? 1 : 0,
-              transition: "opacity 0.2s ease",
-              borderRadius: "3px",
-              display: "flex",
-              alignItems: "center",
-            }}
-            aria-label="Copy to clipboard"
-          >
-            {copied ? <IoIosCheckmark size={16} /> : <IoIosCopy size={14} />}
-          </button>
-        </span>
-      )}
-    </span>
-  );
-};
-
-// A fenced code block compiles to <pre><code className="language-x">text</code></pre>.
-// MDX v1 tagged that child with `mdxType: "code"`; MDX v2+ does not, so matching
-// on it rendered every fenced block as nothing. Detect the shape instead, and
-// fall back to a plain <pre> rather than returning undefined.
-const FencedCode = ({ children, ...preProps }) => {
-  const child = React.Children.toArray(children)[0];
-  const code = React.isValidElement(child) ? child.props.children : undefined;
-
-  if (typeof code !== "string") {
-    return <pre {...preProps}>{children}</pre>;
+class DeferredErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+    this.handleOnline = this.handleOnline.bind(this);
   }
 
-  // Drop only the newline the MDX compiler appends; trim() would also strip
-  // meaningful indentation on the first line (e.g. a nested YAML snippet).
-  const language = child.props.className?.replace(/^language-/, "");
-  return (
-    <Code
-      codeString={code.replace(/\r?\n$/, "")}
-      language={language || undefined}
-    />
-  );
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidMount() {
+    if (typeof window !== "undefined") {
+      window.addEventListener("online", this.handleOnline);
+    }
+  }
+
+  componentWillUnmount() {
+    if (typeof window !== "undefined") {
+      window.removeEventListener("online", this.handleOnline);
+    }
+  }
+
+  handleOnline() {
+    if (this.state.hasError && this.props.onRetry) {
+      this.setState({ hasError: false });
+      this.props.onRetry();
+    }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <>
+          {this.props.fallback}
+          {this.props.onRetry && (
+            <button
+              type="button"
+              onClick={() => {
+                this.setState({ hasError: false });
+                this.props.onRetry();
+              }}
+              style={{
+                marginTop: "0.5rem",
+                padding: "0.25rem 0.625rem",
+                fontSize: "0.875rem",
+                cursor: "pointer",
+              }}
+            >
+              Retry loading content
+            </button>
+          )}
+        </>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+// Keep CodeBlock (prism-react-renderer) and MDX-only CTA components out of the
+// initial app bundle; pages without fenced code or CTAs never download or parse them.
+function createDeferredComponent(loader, defaultFallback = null) {
+  let Loaded = null;
+  let inFlight = null;
+
+  const loadWithRetry = (attempts = 3) => {
+    if (Loaded) return Promise.resolve({ default: Loaded });
+    if (inFlight) return inFlight;
+
+    const attemptLoad = (remaining) =>
+      Promise.resolve()
+        .then(() => loader())
+        .then((mod) => {
+          Loaded = mod.default || mod;
+          inFlight = null;
+          return mod;
+        })
+        .catch((err) => {
+          if (remaining <= 1) {
+            inFlight = null;
+            throw err;
+          }
+          return new Promise((resolve) => setTimeout(resolve, 250)).then(() =>
+            attemptLoad(remaining - 1),
+          );
+        });
+
+    inFlight = attemptLoad(attempts);
+    return inFlight;
+  };
+
+  const InitialLoadable = loadable(() => loadWithRetry());
+  const Deferred = ({ fallback = defaultFallback, ...props }) => {
+    const [retryCount, setRetryCount] = React.useState(0);
+    const ActiveLoadable = React.useMemo(
+      () =>
+        retryCount === 0 ? InitialLoadable : loadable(() => loadWithRetry()),
+      [retryCount],
+    );
+
+    if (Loaded) {
+      return <Loaded {...props} />;
+    }
+
+    return (
+      <DeferredErrorBoundary
+        fallback={fallback}
+        onRetry={() => setRetryCount((count) => count + 1)}
+      >
+        <ActiveLoadable fallback={fallback} {...props} />
+      </DeferredErrorBoundary>
+    );
+  };
+
+  Deferred.preload = (attempts = 3) => loadWithRetry(attempts);
+  return Deferred;
+}
+
+const CTA_ImageOnlyPlaceholder = styled.div`
+  float: right;
+  width: 20rem;
+  height: 15rem;
+  margin-left: 0.5rem;
+
+  @media screen and (max-width: 500px) {
+    float: none;
+    margin: 1.5rem auto;
+  }
+`;
+
+const CTA_FullWidthPlaceholder = styled.div`
+  width: 98%;
+  height: 16rem;
+  margin: 1.5rem auto;
+  padding: 1rem;
+
+  @media screen and (max-width: 699px) {
+    width: 18rem;
+    height: auto;
+  }
+`;
+
+const CTA_BottomPlaceholder = styled.div`
+  width: 98%;
+  height: 16rem;
+  margin: 2rem auto 1.5rem;
+
+  @media (max-width: 507px) {
+    height: auto;
+  }
+`;
+
+const Code = createDeferredComponent(
+  () => import("./src/components/CodeBlock"),
+);
+const CTA_ImageOnly = createDeferredComponent(
+  () => import("./src/components/Call-To-Actions/CTA_ImageOnly"),
+  <CTA_ImageOnlyPlaceholder aria-hidden="true" />,
+);
+const CTA_FullWidth = createDeferredComponent(
+  () => import("./src/components/Call-To-Actions/CTA_FullWidth"),
+  <CTA_FullWidthPlaceholder aria-hidden="true" />,
+);
+const CTA_Bottom = createDeferredComponent(
+  () => import("./src/components/Call-To-Actions/CTA_Bottom"),
+  <CTA_BottomPlaceholder aria-hidden="true" />,
+);
+
+const DEFERRED_SELECTORS = [
+  [".prism-code, .show-code", Code],
+  ["[data-mdx-defer='cta-imageonly']", CTA_ImageOnly],
+  ["[data-mdx-defer='cta-fullwidth']", CTA_FullWidth],
+  ["[data-mdx-defer='cta-bottom']", CTA_Bottom],
+];
+
+function scheduleBoundedStartupRecovery() {
+  if (typeof window === "undefined") return;
+
+  const triggerReload = () => {
+    try {
+      window.sessionStorage.setItem(RELOAD_GUARD_KEY, String(Date.now()));
+    } catch {
+      // Ignore storage errors so connectivity-restored reloads still proceed.
+    }
+    window.location.reload();
+  };
+
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    window.addEventListener("online", triggerReload, { once: true });
+    return;
+  }
+
+  try {
+    const now = Date.now();
+    const lastReloadAt = Number(
+      window.sessionStorage.getItem(RELOAD_GUARD_KEY) || 0,
+    );
+    if (
+      Number.isFinite(lastReloadAt) &&
+      now - lastReloadAt < RELOAD_COOLDOWN_MS
+    ) {
+      // Already reloaded recently; wait for connectivity recovery instead of looping.
+      window.addEventListener("online", triggerReload, { once: true });
+      return;
+    }
+  } catch {
+    // Wait for connectivity recovery when storage is restricted instead of looping.
+    window.addEventListener("online", triggerReload, { once: true });
+    return;
+  }
+
+  triggerReload();
+}
+
+/**
+ * Preloads only the deferred MDX chunks already present in SSR HTML before React
+ * hydrates so static code blocks and CTAs hydrate without mismatch, while pages
+ * without them pay zero download or parse cost.
+ */
+export const preloadDeferredMdxComponents = () => {
+  if (typeof document === "undefined") return undefined;
+  const tasks = [];
+  for (const [selector, component] of DEFERRED_SELECTORS) {
+    if (document.querySelector(selector)) {
+      tasks.push(component.preload());
+    }
+  }
+  if (!tasks.length) return undefined;
+  return Promise.all(tasks).catch((err) => {
+    scheduleBoundedStartupRecovery();
+    // Keep rejecting so Gatsby does not hydrate unloaded placeholders over SSR HTML.
+    throw err;
+  });
 };
 
-const components = {
-  pre: FencedCode,
-  img: OptimizedImage,
-  code: InlineCode,
+export const wrapRootElement = createWrapRootElement({
+  Code,
   CTA_ImageOnly,
   CTA_FullWidth,
   CTA_Bottom,
-};
-
-export const wrapRootElement = ({ element }) => (
-  <ContextWrapper>
-    <SimpleReactLightbox>
-      <MDXProvider components={components}>{element}</MDXProvider>
-    </SimpleReactLightbox>
-  </ContextWrapper>
-);
+});

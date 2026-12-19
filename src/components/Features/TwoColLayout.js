@@ -66,7 +66,7 @@ const TwoColLayout = ({ containerRefs, contentRefs }) => {
       <Container ref={(el) => (containerRefs.current[0] = el)}>
         <ImageWrapper>
           <Link to="/solutions/architecture-diagram">
-            <img src={isDark ? DiagrammingImageDark : DiagrammingImageLight} alt="image" />
+            <img src={isDark ? DiagrammingImageDark : DiagrammingImageLight} alt="Diagramming interface" width={877} height={476} loading="lazy" decoding="async" />
           </Link>
         </ImageWrapper>
         <ContentWrapper ref={(el) => (contentRefs.current[0] = el)}>
@@ -87,8 +87,8 @@ const TwoColLayout = ({ containerRefs, contentRefs }) => {
       </Container>
       <Container ref={(el) => (containerRefs.current[1] = el)}>
         <ImageWrapper>
-          <Link to="/orchestration-management">
-            <img src={isDark ? OrchestrationDark : OrchestrationLight} alt="image" />
+          <Link to="/solutions/orchestration-management">
+            <img src={isDark ? OrchestrationDark : OrchestrationLight} alt="Orchestration management" width={877} height={476} loading="lazy" decoding="async" />
           </Link>
         </ImageWrapper>
         <ContentWrapper ref={(el) => (contentRefs.current[1] = el)}>

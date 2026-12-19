@@ -22,7 +22,7 @@ const IndexPage = () => {
   return (
     <>
       <Banner />
-      <FeaturesContainer />
+      <FeaturesContainer fallback={<div style={{ minHeight: "100vh" }} aria-hidden="true" />} />
       <Partners />
       <CornerPopup/>
       {/* <ServiceMeshManagement /> */}
@@ -38,7 +38,7 @@ const IndexPage = () => {
       {/*<ContactCard />*/}
       {/* <SoSpecial  /> */}
       {/* <CloudNativeLeaders /> */}
-      <CaseStudyBanner/>
+      <CaseStudyBanner caseStudy="hpe" />
       {/* <ServiceMeshFocussed bookName={"enterprise-path"} /> */}
       {/* <EngineerEnabler /> */}
       <SubscribeSection />

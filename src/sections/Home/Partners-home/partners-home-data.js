@@ -1,9 +1,15 @@
-// Remove ALL static imports at the top - delete these lines completely
+import redhatLogo from "../../../assets/images/partners/redhat_black.svg";
+import exoscaleLogo from "../../../assets/images/partners/exoscale_black.svg";
+import intelLogo from "../../../assets/images/partners/intel-grey.svg";
+import utAustinLogo from "../../../assets/images/partners/ut-austin_black.svg";
+import citrixLogo from "../../../assets/images/partners/citrix.svg";
+import hashicorpLogo from "../../../assets/images/partners/hashicorp_vertical_black.svg";
+import hpeLogo from "../../../assets/images/partners/hpe_side_black.svg";
 
 export const partners = [
   {
     name: "Redhat",
-    imageLink: () => import("../../../assets/images/partners/redhat_black.svg"),
+    imageSrc: redhatLogo,
     imageRoute: "/partners#redhat",
     innerDivStyle: "partner__block__inner horizontal",
     imageHeight: 90,
@@ -11,15 +17,14 @@ export const partners = [
   },
   {
     name: "Exoscale",
-    imageLink: () => import("../../../assets/images/partners/exoscale_black.svg"),
-    imageRoute: "/partners#exoscale",
+    imageSrc: exoscaleLogo,
     innerDivStyle: "partner__block__inner",
     imageHeight: 130,
     imageWidth: 120,
   },
   {
     name: "Intel",
-    imageLink: () => import("../../../assets/images/partners/intel-grey.svg"),
+    imageSrc: intelLogo,
     imageRoute: "/partners#intel",
     innerDivStyle: "partner__block__inner",
     imageHeight: 533,
@@ -27,7 +32,7 @@ export const partners = [
   },
   {
     name: "University of Texas at Austin partnership with Layer5",
-    imageLink: () => import("../../../assets/images/partners/ut-austin_black.svg"),
+    imageSrc: utAustinLogo,
     imageRoute: "/partners#utaustin",
     innerDivStyle: "partner__block__inner horizontal",
     imageHeight: 78,
@@ -35,7 +40,7 @@ export const partners = [
   },
   {
     name: "Citrix",
-    imageLink: () => import("../../../assets/images/partners/citrix.svg"),
+    imageSrc: citrixLogo,
     imageRoute: "/partners#Citrix",
     innerDivStyle: "partner__block__inner",
     imageHeight: 144,
@@ -43,7 +48,7 @@ export const partners = [
   },
   {
     name: "Hashicorp partnership with Layer5",
-    imageLink: () => import("../../../assets/images/partners/hashicorp_vertical_black.svg"),
+    imageSrc: hashicorpLogo,
     imageRoute: "/company/news/layer5-and-hashicorp-launch-service-mesh-partnership",
     innerDivStyle: "partner__block__inner",
     imageHeight: 113,
@@ -51,16 +56,23 @@ export const partners = [
   },
   {
     name: "Hewlett-Packard Enterprise",
-    imageLink: () => import("../../../assets/images/partners/hpe_side_black.svg"),
-    imageRoute: "/partners#hpe",
+    imageSrc: hpeLogo,
+    imageRoute: "/resources/case-study/hpes-adoption-of-meshery-and-kanvas",
     innerDivStyle: "partner__block__inner",
     imageHeight: 69,
     imageWidth: 178,
   },
   {
+    name: "TCS Labs",
+    imageLink: () => import("../../../components/Case-study-banner/icons/tcs-labs-logo-dark.svg"),
+    imageRoute: "/resources/case-study/tcs-labs-adoption-of-meshery-and-kanvas",
+    innerDivStyle: "partner__block__inner",
+    imageHeight: 38,
+    imageWidth: 148,
+  },
+  {
     name: "National Institute of Technology Karnataka",
     imageLink: () => import("../../../assets/images/partners/nitk_black.svg"),
-    imageRoute: "/partners#nitk",
     innerDivStyle: "partner__block__inner",
     imageHeight: 433,
     imageWidth: 409,
@@ -68,7 +80,6 @@ export const partners = [
   {
     name: "Rackspace Technology",
     imageLink: () => import("../../../assets/images/partners/rackspace_black.svg"),
-    imageRoute: "/partners#rackspace",
     innerDivStyle: "partner__block__inner",
     imageHeight: 124,
     imageWidth: 400,
@@ -76,7 +87,6 @@ export const partners = [
   {
     name: "UEM",
     imageLink: () => import("../../../assets/images/partners/uem_black.svg"),
-    imageRoute: "/partners#uem",
     innerDivStyle: "partner__block__inner",
     imageHeight: 164,
     imageWidth: 302,
@@ -116,7 +126,6 @@ export const partners = [
   {
     name: "Citibank",
     imageLink: () => import("../../../assets/images/partners/citibank_black.svg"),
-    imageRoute: "/partners#citibank",
     innerDivStyle: "partner__block__inner ",
     imageHeight: 130,
     imageWidth: 120,
@@ -124,7 +133,6 @@ export const partners = [
   {
     name: "Aya Pay",
     imageLink: () => import("../../../assets/images/partners/aya_pay_black.svg"),
-    imageRoute: "/partners",
     innerDivStyle: "partner__block__inner ",
     imageHeight: 130,
     imageWidth: 120,

@@ -107,7 +107,7 @@ export const selectStyles = {
       color: "#00D3A8",
     },
   }),
-  multiValueLabel: (styles) => ({ ...styles, marginLeft: 20 }),
+  multiValueLabel: (styles, { data }) => ({ ...styles, marginLeft: data.icon ? 20 : 0 }),
   multiValue: (styles, { data }) =>
     // prettier-ignore
     data.value === "meshery-operator"

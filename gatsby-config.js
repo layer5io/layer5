@@ -6,6 +6,7 @@ const {
   getExcludedCollections,
   isFullSiteBuild,
 } = require("./src/utils/build-collections");
+const { createNetlifyHeaders } = require("./src/utils/cache-headers");
 const rehypeFixDomNesting = require("./rehype-fix-dom-nesting");
 
 const isDevelopment = process.env.NODE_ENV === "development";
@@ -79,14 +80,9 @@ module.exports = {
     {
       resolve: "gatsby-plugin-netlify",
       options: {
-        headers: {
-          "/*": [
-            "X-Frame-Options: SAMEORIGIN",
-            "Content-Security-Policy: frame-ancestors 'self'",
-          ],
-        },
+        headers: createNetlifyHeaders(),
         mergeSecurityHeaders: true,
-        mergeCachingHeaders: true,
+        mergeCachingHeaders: false,
       },
     },
     ...(process.env.ANALYZE_BUNDLE
@@ -100,6 +96,7 @@ module.exports = {
           },
         ]
       : []),
+    ...(process.env.PERF_BUDGETS ? ["gatsby-plugin-perf-budgets"] : []),
     {
       resolve: "gatsby-plugin-sitemap",
       options: {
@@ -302,8 +299,7 @@ module.exports = {
                   }
                 }
                 allMdx(
-                  sort: {frontmatter: {date: DESC}}
-                  limit: 100
+                  sort: {fields: {dateForSort: DESC}}
                   filter: {
                     frontmatter: {
                       published: { eq: true }
@@ -575,19 +571,6 @@ module.exports = {
       },
     },
     "gatsby-plugin-image",
-
-    {
-      resolve: "gatsby-plugin-manifest",
-      options: {
-        name: "gatsby-starter-default",
-        short_name: "starter",
-        start_url: "/",
-        background_color: "#3c494f",
-        theme_color: "#00b39f",
-        display: "minimal-ui",
-        icon: "src/assets/images/favicon.webp", // This path is relative to the root of the site.
-      },
-    },
     {
       resolve: "gatsby-redirect-from",
       options: {
@@ -602,7 +585,7 @@ module.exports = {
               host: siteRootUrl,
               sitemap: `${siteRootUrl}/sitemap-index.xml`,
               policy: [
-                { userAgent: "*", allow: "/", disallow: ["/pr-preview/"] },
+                { userAgent: "*", allow: "/", disallow: ["/pr-preview/", "/hugo-preview/"] },
               ],
             },
           },

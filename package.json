@@ -28,7 +28,7 @@
     "lint": "eslint --fix .",
     "checklint": "eslint .",
     "check:contributing-versions": "node .github/scripts/check-contributing-versions.cjs",
-    "test:unit": "node --test src/utils/build-collections.test.js src/utils/page-path-guard.test.js",
+    "test:unit": "node --test src/sections/Kanvas/Kanvas-visualize/observe-feature-cards.node-test.js src/utils/build-collections.test.js src/utils/cache-headers.test.js src/utils/page-path-guard.test.js src/utils/resources-url.test.js src/components/ContactForm/emailValidation.node-test.js src/components/MarketingForm/client.node-test.js src/sections/Community/Event-single/eventDate.node-test.js src/sections/Community/Web-based-from/pictureValidation.node-test.js src/sections/Community/Web-based-from/socialUrlPatterns.node-test.js src/sections/Meshery/Meshery-integrations/integration-search-fields.test.js .github/scripts/label-commenter.test.cjs src/sections/Home/CloudNativeManagement/hero-image.test.js",
     "pretest": "eslint --ignore-path .gitignore .",
     "deploy": "gatsby build && gh-pages -d public -b master",
     "noIndex": "gatsby build && echo 'User-agent: *\nDisallow: /' > public/robots.txt",
@@ -75,7 +75,6 @@
     "gatsby-plugin-anchor-links": "^1.2.1",
     "gatsby-plugin-feed": "^5.16.0",
     "gatsby-plugin-image": "^3.16.0",
-    "gatsby-plugin-manifest": "^5.16.0",
     "gatsby-plugin-mdx": "^5.16.0",
     "gatsby-plugin-netlify": "^5.1.1",
     "gatsby-plugin-robots-txt": "^1.8.0",
@@ -89,6 +88,7 @@
     "gbimage-bridge": "^0.2.2",
     "gsap": "^3.12.2",
     "js-search": "^2.0.0",
+    "js-yaml": "^4.3.3",
     "lodash": "^4.17.21",
     "prism-react-renderer": "^2.0.6",
     "prop-types": "^15.8.1",
@@ -129,6 +129,7 @@
     "eslint-mdx": "^3.7.0",
     "eslint-plugin-mdx": "^3.6.2",
     "eslint-plugin-react": "^7.37.5",
+    "gatsby-plugin-perf-budgets": "^0.0.18",
     "gatsby-plugin-webpack-bundle-analyser-v2": "^1.1.32",
     "gh-pages": "^6.0.0",
     "globals": "^17.0.0",
@@ -140,6 +141,7 @@
   },
   "overrides": {
     "sharp": "$sharp",
-    "punycode": "^2.3.1"
+    "punycode": "^2.3.1",
+    "lmdb": "2.9.4"
   }
 }

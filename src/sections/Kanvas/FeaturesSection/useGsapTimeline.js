@@ -16,7 +16,7 @@ const useGsapTimeline = ({ trigger, featureContainerName,yPercent }) => {
   useIsomorphicLayoutEffect(() => {
     let mm = gsap.matchMedia();
 
-    mm.add("(min-width: 800px)", () => {
+    mm.add("(min-width: 992px)", () => {
       const context = gsap.context(() => {
         const _timeline = gsap.timeline({
           defaults: {
@@ -48,7 +48,8 @@ const useGsapTimeline = ({ trigger, featureContainerName,yPercent }) => {
 
     });
 
-  },[]);
+    return () => mm.revert();
+  }, [trigger, featureContainerName, yPercent]);
 
 };
 

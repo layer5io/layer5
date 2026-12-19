@@ -121,7 +121,7 @@ const CTA_Bottom = ({
           $url={
             category ? Categories[category]["Link"] : url ? url : defaultURL
           }
-          external={
+          $external={
             category
               ? Categories[category]["Link_external"]
               : external_link
