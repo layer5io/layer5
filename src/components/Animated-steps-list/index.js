@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { navigate } from "gatsby";
 import { useLocation } from "@gatsbyjs/reach-router";
-import { isSidebarPush } from "./sidebar-navigation";
+import { isSidebarPush, stepVisibilityThreshold } from "./sidebar-navigation";
 import useScrollPosition from "./scroll-position";
 import StepsList from "./Steps-list";
 import StepsIndicator from "./Steps-indicator";
@@ -36,6 +36,16 @@ const calculateCurrentFrame = (terminalSteps, currentIndex, scrollPosition) => {
   return Math.max(0, percentage * (totalFrames - 1));
 };
 
+const findVisibleStepIndex = (stepIds) =>
+  stepIds.findIndex((id) => {
+    const element = document.getElementById(id);
+    if (!element) return false;
+    const { top, bottom, height } = element.getBoundingClientRect();
+    const visibleHeight =
+      Math.min(bottom, window.innerHeight) - Math.max(top, 0);
+    return height > 0 && visibleHeight / height >= stepVisibilityThreshold;
+  });
+
 const AnimatedStepsList = ({ terminalHeroState, steps }) => {
   const location = useLocation();
   const scrollPosition = useScrollPosition();
@@ -63,6 +73,11 @@ const AnimatedStepsList = ({ terminalHeroState, steps }) => {
   // Platform selection can recreate step content without changing its targets.
   // Keep that re-render from taking the user's scroll position and focus.
   const stepIdsKey = JSON.stringify(identifiedSteps.map((step) => step.id));
+
+  useEffect(() => {
+    const visibleIndex = findVisibleStepIndex(JSON.parse(stepIdsKey));
+    if (visibleIndex !== -1) setIndicatorIndex(visibleIndex);
+  }, [scrollPosition, stepIdsKey]);
 
   const scrollToStep = (step, behavior) => {
     const element = document.getElementById(step.id);
@@ -112,14 +127,7 @@ const AnimatedStepsList = ({ terminalHeroState, steps }) => {
         if (!id) {
           // Back may restore a manually scrolled, fragment-free URL. Match the
           // observer's visibility threshold instead of always selecting Install.
-          const visibleIndex = stepIds.findIndex((stepId) => {
-            const element = document.getElementById(stepId);
-            if (!element) return false;
-            const { top, bottom, height } = element.getBoundingClientRect();
-            const visibleHeight =
-              Math.min(bottom, window.innerHeight) - Math.max(top, 0);
-            return height > 0 && visibleHeight / height >= 0.4;
-          });
+          const visibleIndex = findVisibleStepIndex(stepIds);
           setIndicatorIndex(visibleIndex === -1 ? 0 : visibleIndex);
           return;
         }

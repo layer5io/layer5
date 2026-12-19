@@ -201,7 +201,9 @@ async function checkPlatformSelection(page) {
   }
 }
 
-async function checkInterruptedNavigation(page) {
+async function checkInterruptedNavigation(page, destination) {
+  const startsWithPatternsVisible = destination === "Patterns";
+  const hash = `#${destination.toLowerCase()}`;
   await page.goto(`${baseURL}${path}`);
   const positions = await page.evaluate(() => {
     const patterns = document.getElementById("patterns").getBoundingClientRect();
@@ -211,8 +213,11 @@ async function checkInterruptedNavigation(page) {
       installOnly: patternsTop - window.innerHeight - 1,
     };
   });
-  await page.evaluate((y) => window.scrollTo(0, y), positions.both);
-  await page.waitForFunction(() => {
+  await page.evaluate(
+    (y) => window.scrollTo(0, y),
+    startsWithPatternsVisible ? positions.both : positions.installOnly,
+  );
+  await page.waitForFunction((patternsVisible) => {
     const visibleHeight = (id) => {
       const { top, bottom, height } = document
         .getElementById(id)
@@ -220,26 +225,32 @@ async function checkInterruptedNavigation(page) {
       return (Math.min(bottom, window.innerHeight) - Math.max(top, 0)) / height;
     };
     return (
-      visibleHeight("install") >= 0.4 && visibleHeight("patterns") >= 0.4 &&
+      visibleHeight("install") >= 0.4 &&
+      (visibleHeight("patterns") >= 0.4) === patternsVisible &&
+      visibleHeight("performance") < 0.4 &&
       document.querySelector(".indicator-link[aria-current=step]")?.hash === "#install"
     );
-  });
+  }, startsWithPatternsVisible);
 
-  await page.evaluate(() => {
-    const patterns = document.getElementById("patterns");
-    const scrollIntoView = patterns.scrollIntoView;
-    patterns.scrollIntoView = function (options) {
+  await page.evaluate((id) => {
+    const target = document.getElementById(id);
+    const scrollIntoView = target.scrollIntoView;
+    target.scrollIntoView = function (options) {
       const y = window.scrollY;
       scrollIntoView.call(this, options);
       window.scrollTo({ top: y, behavior: "instant" });
     };
-  });
-  await page.getByRole("link", { name: "Scroll to Patterns step", exact: true }).click();
-  await page.waitForFunction(() =>
-    document.activeElement?.textContent === "Patterns" &&
-    document.querySelector(".indicator-link[aria-current=step]")?.hash === "#patterns",
+  }, destination.toLowerCase());
+  await page.getByRole("link", { name: `Scroll to ${destination} step`, exact: true }).click();
+  await page.waitForFunction(
+    ({ destination, hash }) =>
+      document.activeElement?.textContent === destination && window.location.hash === hash,
+    { destination, hash },
   );
-  await page.evaluate((y) => window.scrollTo(0, y), positions.installOnly);
+  await page.evaluate(
+    (y) => window.scrollTo(0, y),
+    startsWithPatternsVisible ? positions.installOnly : positions.installOnly - 16,
+  );
   await page.waitForFunction(() =>
     document.querySelector(".indicator-link[aria-current=step]")?.hash === "#install",
   );
@@ -247,7 +258,7 @@ async function checkInterruptedNavigation(page) {
     hash: window.location.hash,
     focus: document.activeElement?.textContent,
   }));
-  assert.deepEqual(state, { hash: "#patterns", focus: "Patterns" });
+  assert.deepEqual(state, { hash, focus: destination });
 }
 
 (async () => {
@@ -270,7 +281,8 @@ async function checkInterruptedNavigation(page) {
       viewport: { width: 1440, height: 1200 },
       reducedMotion: "no-preference",
     });
-    await checkInterruptedNavigation(tallPage);
+    await checkInterruptedNavigation(tallPage, "Patterns");
+    await checkInterruptedNavigation(tallPage, "Performance");
     await tallPage.close();
     console.log(
       "Sidebar history, motion, platform selection, and interrupted navigation passed",
