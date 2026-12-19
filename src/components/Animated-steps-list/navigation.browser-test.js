@@ -201,6 +201,55 @@ async function checkPlatformSelection(page) {
   }
 }
 
+async function checkInterruptedNavigation(page) {
+  await page.goto(`${baseURL}${path}`);
+  const positions = await page.evaluate(() => {
+    const patterns = document.getElementById("patterns").getBoundingClientRect();
+    const patternsTop = window.scrollY + patterns.top;
+    return {
+      both: patternsTop - window.innerHeight + patterns.height * 0.6,
+      installOnly: patternsTop - window.innerHeight - 1,
+    };
+  });
+  await page.evaluate((y) => window.scrollTo(0, y), positions.both);
+  await page.waitForFunction(() => {
+    const visibleHeight = (id) => {
+      const { top, bottom, height } = document
+        .getElementById(id)
+        .getBoundingClientRect();
+      return (Math.min(bottom, window.innerHeight) - Math.max(top, 0)) / height;
+    };
+    return (
+      visibleHeight("install") >= 0.4 && visibleHeight("patterns") >= 0.4 &&
+      document.querySelector(".indicator-link[aria-current=step]")?.hash === "#install"
+    );
+  });
+
+  await page.evaluate(() => {
+    const patterns = document.getElementById("patterns");
+    const scrollIntoView = patterns.scrollIntoView;
+    patterns.scrollIntoView = function (options) {
+      const y = window.scrollY;
+      scrollIntoView.call(this, options);
+      window.scrollTo({ top: y, behavior: "instant" });
+    };
+  });
+  await page.getByRole("link", { name: "Scroll to Patterns step", exact: true }).click();
+  await page.waitForFunction(() =>
+    document.activeElement?.textContent === "Patterns" &&
+    document.querySelector(".indicator-link[aria-current=step]")?.hash === "#patterns",
+  );
+  await page.evaluate((y) => window.scrollTo(0, y), positions.installOnly);
+  await page.waitForFunction(() =>
+    document.querySelector(".indicator-link[aria-current=step]")?.hash === "#install",
+  );
+  const state = await page.evaluate(() => ({
+    hash: window.location.hash,
+    focus: document.activeElement?.textContent,
+  }));
+  assert.deepEqual(state, { hash: "#patterns", focus: "Patterns" });
+}
+
 (async () => {
   const browser = await chromium.launch({
     headless: true,
@@ -217,8 +266,14 @@ async function checkPlatformSelection(page) {
       await checkPlatformSelection(page);
       await page.close();
     }
+    const tallPage = await browser.newPage({
+      viewport: { width: 1440, height: 1200 },
+      reducedMotion: "no-preference",
+    });
+    await checkInterruptedNavigation(tallPage);
+    await tallPage.close();
     console.log(
-      "Sidebar history, motion, and platform-selection compatibility passed in both motion modes",
+      "Sidebar history, motion, platform selection, and interrupted navigation passed",
     );
   } finally {
     await browser.close();
