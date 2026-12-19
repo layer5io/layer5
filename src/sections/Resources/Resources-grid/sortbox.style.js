@@ -5,7 +5,7 @@ export const Field = styled.label`
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  width: 120px;
+  width: 140px;
   min-width: 0;
 
   select {
@@ -55,7 +55,7 @@ export const Field = styled.label`
   }
 
   @media only screen and (max-width:991px){
-    width: 100px;
+    width: 120px;
     select{
      padding: 10px 2rem 10px 10px;
     }
