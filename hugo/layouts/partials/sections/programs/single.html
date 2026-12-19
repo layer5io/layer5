@@ -1,7 +1,7 @@
 {{- /*
   sections/programs/single.html — a program edition (src/templates/program-multiple.js → src/sections/Careers/Careers-Programs-single):
   "Go Back" to /careers/programs, the edition picker (every program page with the same `program`, title Z→A, shown when
-  there are two or more; assets/js/sections/programs.js navigates on change), the title and the body (ProgramsWrapper).
+  there are two or more), the title and the body (ProgramsWrapper).
   Context: the edition page. Used by layouts/programs/single.html and layouts/_default/program-latest.html.
 */ -}}
 {{- $page := . -}}
@@ -18,10 +18,10 @@
           <span class="program-single__value">{{ $page.Title }}</span>
           <svg class="program-single__indicator" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.516 7.548a.75.75 0 0 1 1.06-.06L10 11.43l4.424-3.942a.75.75 0 1 1 1 1.123l-4.95 4.41a.75.75 0 0 1-1 0l-4.95-4.41a.75.75 0 0 1-.008-1.063Z" /></svg>
         </summary>
-        <ul class="program-single__menu" role="listbox">
+        <ul class="program-single__menu">
           {{- range $editions }}
-          <li role="option"{{ if eq . $page }} aria-current="true"{{ end }}>
-            <a class="program-single__option{{ if eq . $page }} is-selected{{ end }}" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <li>
+            <a class="program-single__option{{ if eq . $page }} is-selected{{ end }}" href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .Title }}</a>
           </li>
           {{- end }}
         </ul>
