@@ -522,7 +522,6 @@ const NavigationWrap = styled.header`
       align-items: center;
     }
     .logo {
-      // width: 100%;
       display: block;
       margin-top: 7px;
       svg {
