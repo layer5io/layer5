@@ -102,3 +102,23 @@ test("navigation decisions (#8663): Migration link removed and mobile Playground
   assert.match(navYaml, /Playground,\s*path:\s*"https:\/\/playground\.meshery\.io",\s*mobile_path:\s*"https:\/\/play\.meshery\.io"/);
   assert.match(header, /\.mobile_path \| default \.path/);
 });
+
+test("Community mega menu event thumbnails contain banners without cropping (#8962)", () => {
+  const aside = read("layouts/partials/nav/aside.html");
+  assert.match(aside, /mega__thumb--event/);
+  const mainCss = read("assets/css/main.css");
+  assert.match(mainCss, /\.mega__thumb img\s*\{[^}]*object-fit:\s*cover/);
+  assert.match(mainCss, /\.mega__thumb--event img\s*\{[^}]*object-fit:\s*contain;[^}]*object-position:\s*center/);
+  if (process.env.HUGO_PUBLIC) {
+    const html = fs.readFileSync(path.join(process.env.HUGO_PUBLIC, "index.html"), "utf8");
+    const commStart = html.indexOf("id=\"nav-menu-community\"") !== -1
+      ? html.indexOf("id=\"nav-menu-community\"")
+      : html.indexOf("id=nav-menu-community");
+    const resStart = html.indexOf("id=\"nav-menu-resources\"") !== -1
+      ? html.indexOf("id=\"nav-menu-resources\"")
+      : html.indexOf("id=nav-menu-resources");
+    assert.ok(commStart !== -1 && resStart !== -1 && commStart < resStart);
+    const commPanel = html.slice(commStart, resStart);
+    assert.equal((commPanel.match(/mega__thumb--event/g) || []).length, 2);
+  }
+});
