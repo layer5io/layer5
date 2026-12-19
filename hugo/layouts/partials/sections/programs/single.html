@@ -14,7 +14,7 @@
       </div>
       {{- if gt (len $editions) 1 }}
       <details class="program-single__select">
-        <summary class="program-single__control">
+        <summary class="program-single__control" aria-label="Select Year of Program: {{ $page.Title }}">
           <span class="program-single__value">{{ $page.Title }}</span>
           <svg class="program-single__indicator" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.516 7.548a.75.75 0 0 1 1.06-.06L10 11.43l4.424-3.942a.75.75 0 1 1 1 1.123l-4.95 4.41a.75.75 0 0 1-1 0l-4.95-4.41a.75.75 0 0 1-.008-1.063Z" /></svg>
         </summary>
