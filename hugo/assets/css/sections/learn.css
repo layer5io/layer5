@@ -594,4 +594,5 @@
 .l5-book-single__body .book .two-buttons { display: flex; flex-direction: row; justify-content: space-evenly; }
 .l5-book-single__body div.center { margin: 1rem 0; text-align: center; }
 .l5-book-single__body .card { position: relative; margin: .5rem 0 1rem; padding: 0; background: none; border-radius: 2px; box-shadow: none; transition: box-shadow .25s; }
+@media (max-width: 767px) { .l5-book-single__body :is(ul, ol) { padding-left: 1.5rem; } }
 @media (max-width: 568px) { .l5-book-single__body .book { float: inherit; } }
