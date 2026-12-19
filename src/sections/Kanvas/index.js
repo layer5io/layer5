@@ -34,6 +34,7 @@ import Alex from "../../sections/Pricing/reviews/alex-hokanson.jpeg";
 import TeaserModal from "../../components/TeaserModal";
 import GuyM from "./images/guym.jpg";
 import Abdechakour from "../../sections/Pricing/reviews/abdechakour-h.jpeg";
+import CaseStudyBanner from "../../components/Case-study-banner";
 
 
 const Kanvas = (props) => {
@@ -56,6 +57,7 @@ const Kanvas = (props) => {
                       src="../../assets/images/kanvas/KanvasDesigner.webp"
                       alt="Designer Mode"
                       className="designer-img modes-image"
+                      objectFit="contain"
                       style={{ aspectRatio: "16/9" }}
                     />
                   ),
@@ -69,6 +71,7 @@ const Kanvas = (props) => {
                       src="../../assets/images/kanvas/KanvasVisualizer.webp"
                       alt="Operator Mode"
                       className="modes-image"
+                      objectFit="contain"
                       style={{ aspectRatio: "16/9" }}
                     />
                   ),
@@ -296,6 +299,7 @@ const Kanvas = (props) => {
           />
         </Container>
       </div>
+      <CaseStudyBanner caseStudy="infor" />
       <>
         <Reviews />
         <TeaserModal title="Kanvas Teaser" open={props?.teaser} />

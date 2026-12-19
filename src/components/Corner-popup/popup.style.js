@@ -48,7 +48,11 @@ const CornerPopupWrapper = styled.div`
     cursor: pointer;
     width: 24px;
     height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
     color: ${(props) => props.theme.whiteToBlack};
+    display: block;
     svg {
       width: 100%;
       height: 100%;
@@ -60,6 +64,8 @@ const CornerPopupWrapper = styled.div`
     }
   }
   .popup-image {
+    max-width: 100%;
+    height: auto;
     border: 1px solid ${(props) => props.theme.whiteToBlack};
     border-radius: 3%;
   }

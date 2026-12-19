@@ -90,7 +90,7 @@ const BannerSectionWrapper = styled.section`
         display: block;
         width: 100%;
         max-width: 100%;
-        height: auto;
+        height: 100%;
         object-fit: cover;
         box-shadow: -0.25rem 0.25rem 1.25rem rgba(0, 0, 0, 0.25);
         border-top-left-radius: 0.5rem;
@@ -98,9 +98,39 @@ const BannerSectionWrapper = styled.section`
     }
     .vidHero {
         aspect-ratio: 16 / 9;
+        width: 100%;
         object-fit: cover;
         position: relative;
         box-shadow: -0.25rem 0.25rem 1.25rem rgba(0, 0, 0, 0.25);
+    }
+    .embedVideo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+    }
+    .video-poster {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        z-index: 2;
+
+        &:focus-visible {
+            outline-offset: -3px;
+        }
+
+        &.behind-player {
+            z-index: 0;
+            pointer-events: none;
+            cursor: default;
+        }
     }
     .section-title {
         padding: 3rem 8rem;
@@ -122,10 +152,14 @@ const BannerSectionWrapper = styled.section`
 
     .playBtn {
         position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
         border-radius: 50%;
         height: 4rem;
         width: 4rem;
     }
+    .video-poster:hover .playBtn,
     .vidHero:hover .playBtn { 
         box-shadow: 0px 0px 16px 3px #00B39F;
     }
