@@ -1,7 +1,7 @@
 {{- /*
   sections/events/upcoming.html — the "upcoming events" slider (src/components/UpcomingEventCard, Swiper).
-  Context: the events with `upcoming: true`, newest first. Renders every slide; the first is shown. The carousel island
-  (swap mode, declared by events/list.html) runs the prev/next arrows, dots, swipe and the arrow keys.
+  Context: the events with `upcoming: true`, newest first. Renders every slide in a horizontal scroll track; the carousel
+  island (scroll mode with loop, declared by events/list.html) runs the prev/next arrows, dots, swipe and arrow keys.
 */ -}}
 {{- with . }}
 <div class="upcoming" data-island="events-upcoming" role="region" aria-roledescription="carousel" aria-label="Upcoming events" data-carousel="scroll" data-carousel-loop data-carousel-slides=".upcoming__slide" data-carousel-arrows>
