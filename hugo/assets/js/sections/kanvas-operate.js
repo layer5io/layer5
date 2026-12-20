@@ -48,32 +48,3 @@
   );
   targets.forEach((el) => io.observe(el));
 })();
-
-// Scroll-linked parallax & fade for Kanvas Designer locator pin, Zoom Levels funnel, and Integrations diagram (smooth down & up).
-(() => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const hero = document.querySelector(".kd-hero__image");
-  const locator = hero?.querySelector(".kd-hero__locator");
-  const views = document.querySelector(".op-views__image");
-  const levels = views?.querySelector(".op-views__levels");
-  const diagram = document.querySelector(".dd__diagram");
-  if ((!hero || !locator) && (!views || !levels) && !diagram) return;
-  let raf = 0;
-  const update = () => {
-    raf = 0;
-    const vh = window.innerHeight || 1;
-    if (diagram) {
-      const rect = diagram.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.75)));
-      const scale = 0.9 + 0.1 * progress;
-      diagram.style.opacity = String(progress.toFixed(3));
-      diagram.style.transform = `scale(${scale.toFixed(3)})`;
-    }
-  };
-  const onScroll = () => {
-    if (!raf) raf = requestAnimationFrame(update);
-  };
-  update();
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll, { passive: true });
-})();
