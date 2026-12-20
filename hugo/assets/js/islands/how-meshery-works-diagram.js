@@ -48,9 +48,17 @@ whenVisible(
         if (i !== -1 && i !== active) {
           active = i;
           render();
+        } else if (
+          i === -1 &&
+          features[0] &&
+          features[0].getBoundingClientRect().top > 0 &&
+          active !== 0
+        ) {
+          active = 0;
+          render();
         }
       },
-      { threshold: 0.8 },
+      { rootMargin: "-15% 0px -15% 0px", threshold: 0 },
     );
     features.forEach((f) => io.observe(f));
   },
