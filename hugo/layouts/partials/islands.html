@@ -12,13 +12,11 @@
 {{- range $names | uniq | sort -}}
   {{- $src := or (resources.Get (printf "js/islands/%s.js" .)) (resources.Get (printf "js/islands/%s.jsx" .)) -}}
   {{- if not $src }}{{ errorf "islands.html: no assets/js/islands/%s.js (page %s)" . $.RelPermalink }}{{ end -}}
-  {{- $shims := dict "path" $shim "process" $shim "url" $shim "@mui/icons-material" "js/islands/sistent/shims/mui-icons-material.js" -}}
-  {{- if eq . "footer-social-tooltip" }}{{ $shims = merge $shims (dict "js-yaml" "js/islands/sistent/shims/js-yaml.js") }}{{ end -}}
   {{- $opts := dict
     "targetPath" (printf "js/islands/%s.js" .)
     "format" "esm" "target" "es2019" "minify" true "jsx" "automatic"
     "defines" (dict "process.env.NODE_ENV" `"production"`)
-    "shims" $shims
+    "shims" (dict "path" $shim "process" $shim "url" $shim "@mui/icons-material" "js/islands/sistent/shims/mui-icons-material.js")
   -}}
   {{- $js := $src | js.Build $opts | fingerprint }}
 <script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" data-island-script="{{ . }}"></script>

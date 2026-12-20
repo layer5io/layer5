@@ -849,13 +849,27 @@ th { color: var(--muted); font-weight: 600; }
 .footer-head__social { flex: 0 0 75%; max-width: 75%; }
 .footer-logo { display: block; max-width: 200px; height: auto; }
 .footer-social { display: flex; flex-wrap: wrap; justify-content: flex-end; }
-.footer-social a { display: block; width: 32px; margin: 0 .3rem; filter: grayscale(1) invert(.25); transition: filter .2s; }
-.footer-social a:hover { filter: none; }
-.footer-social .footer-social__twitter { filter: grayscale(1) invert(.5); }
-.footer-social .footer-social__twitter:hover,
-.footer-social .footer-social__twitter:focus-visible { filter: grayscale(0) invert(1); }
-.footer-social .footer-social__github { filter: grayscale(1.5) invert(.38); }
-.footer-social .footer-social__github:hover { filter: grayscale(0) invert(1); }
+.footer-social a { display: block; width: 32px; margin: 0 .3rem; }
+.footer-social a img { filter: grayscale(1) invert(.25); transition: filter .2s; }
+.footer-social a[data-tooltip] { position: relative; }
+.footer-social a[data-tooltip]::after {
+  content: attr(data-tooltip); position: absolute; z-index: 20; left: 50%; bottom: calc(100% + .375rem);
+  padding: .375rem .5rem; border-radius: 4px; background: #37454b; color: #ffffff;
+  font-size: .7rem; font-weight: 400; line-height: 1.2; white-space: nowrap; pointer-events: none;
+  opacity: 0; visibility: hidden; transform: translate(-50%, .2rem); transition: opacity .12s ease, transform .12s ease, visibility 0s linear .12s;
+}
+.footer-social a[data-tooltip]:hover::after,
+.footer-social a[data-tooltip]:focus-visible::after {
+  opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: .1s;
+}
+.footer-social a:hover img,
+.footer-social a:focus-visible img { filter: none; }
+.footer-social .footer-social__twitter img { filter: grayscale(1) invert(.5); }
+.footer-social .footer-social__twitter:hover img,
+.footer-social .footer-social__twitter:focus-visible img { filter: grayscale(0) invert(1); }
+.footer-social .footer-social__github img { filter: grayscale(1.5) invert(.38); }
+.footer-social .footer-social__github:hover img,
+.footer-social .footer-social__github:focus-visible img { filter: grayscale(0) invert(1); }
 .footer-social .footer-social__mail_keppel img { padding: .1rem; border-radius: .25rem; }
 .footer-social img { display: inline; width: 2rem; height: 30px; }
 .footer-logo-link img { display: inline; }
