@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "gatsby";
-import Card from "./Card";
+import Card from "./Card/Card";
 import { IoIosArrowRoundForward } from "@react-icons/all-files/io/IoIosArrowRoundForward";
 import loadable from "@loadable/component";
 const KanvasCard = loadable(() => import("./KanvasCard"));
