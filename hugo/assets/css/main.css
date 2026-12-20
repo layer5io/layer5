@@ -456,7 +456,20 @@ html:not([data-theme="dark"]) .theme-toggle__icon {
   .brand__logo { width: 130px; }
   .mobile-nav-toggle:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0 24px 0 0; padding: 0; border: 0; background: transparent; color: var(--menu-color); cursor: pointer; transition: color var(--ease-theme); }
   .mobile-nav-toggle .icon-close, .mobile-nav-toggle[aria-expanded="true"] .icon-bars { display: none; }
-  .mobile-nav-toggle[aria-expanded="true"] .icon-close { display: block; }
+  .mobile-nav-toggle .icon-bars { animation: open-icon 0.3s ease-in; }
+  .mobile-nav-toggle[aria-expanded="true"] .icon-close { display: block; animation: close-icon 0.3s ease-in; }
+  @keyframes open-icon {
+    from { opacity: 0; }
+    to { opacity: 1; }
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+  }
+  @keyframes close-icon {
+    from { opacity: 0; }
+    to { opacity: 1; }
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(180deg); }
+  }
   .tools { order: 3; margin-right: 0; }
   .tools .btn-nav, .header-search { display: none; }
   .account { margin: 0 .5rem 0 0; }
