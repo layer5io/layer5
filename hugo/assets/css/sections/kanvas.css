@@ -370,11 +370,14 @@
   color: #ececec;
   transition: color 0.5s;
 }
-.cnm--kanvas .kanvas-fs__arrow { width: auto; height: 40px; transition: transform 0.5s ease-in-out; }
-.cnm--kanvas .kanvas-fs__arrow--hover { display: none; }
-.cnm--kanvas .kanvas-fs__heading:hover .kanvas-fs__more span { color: #ffffff; }
-.cnm--kanvas .kanvas-fs__heading:hover .kanvas-fs__arrow { display: none; }
-.cnm--kanvas .kanvas-fs__heading:hover .kanvas-fs__arrow--hover { display: block; transform: translateX(0.4rem); }
+.cnm--kanvas .kanvas-fs__arrow { width: auto; height: 40px; transition: opacity 0.35s ease, transform 0.5s ease-in-out; }
+.cnm--kanvas .kanvas-fs__arrow--hover { position: absolute; right: 0; opacity: 0; transform: translateX(0); pointer-events: none; }
+.cnm--kanvas .kanvas-fs__heading:hover .kanvas-fs__more span,
+.cnm--kanvas .kanvas-fs__heading:focus-within .kanvas-fs__more span { color: #ffffff; }
+.cnm--kanvas .kanvas-fs__heading:hover .kanvas-fs__arrow:not(.kanvas-fs__arrow--hover),
+.cnm--kanvas .kanvas-fs__heading:focus-within .kanvas-fs__arrow:not(.kanvas-fs__arrow--hover) { opacity: 0; }
+.cnm--kanvas .kanvas-fs__heading:hover .kanvas-fs__arrow--hover,
+.cnm--kanvas .kanvas-fs__heading:focus-within .kanvas-fs__arrow--hover { opacity: 1; transform: translateX(0.4rem); }
 .cnm--kanvas .kanvas-fs__container:hover .kanvas-fs__heading { background: var(--kv-saffron); }
 .cnm--kanvas .kanvas-fs__container:hover .kanvas-fs__content { border-color: var(--kv-saffron); }
 .cnm--kanvas .kanvas-fs--collaborator .kanvas-fs__heading:hover { background: var(--cnm-keppel); }
