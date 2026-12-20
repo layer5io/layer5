@@ -35,7 +35,6 @@ import {
   step,
   stackOffset,
   ms,
-  easeInOutCubic,
 } from "./lib/carousel-core.mjs";
 
 const mq = (q) => !q || window.matchMedia(q).matches;
@@ -557,7 +556,6 @@ function carousel(root) {
   let touched = 0;
   let visible = true;
   function interact() {
-    cancelScroll();
     touched = Date.now();
     if (has("stop-on-interact")) stopped = true;
   }
