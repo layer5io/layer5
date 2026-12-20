@@ -151,6 +151,94 @@
 .case-study-banner__ribbon span::before, .case-study-banner__ribbon span::after { content: ""; position: absolute; top: 100%; z-index: -1; border: 3px solid transparent; border-top-color: var(--csb-accent); }
 .case-study-banner__ribbon span::before { left: 0; border-left-color: var(--csb-accent); }
 .case-study-banner__ribbon span::after { right: 0; border-right-color: var(--csb-accent); }
+
+/* Gatsby's home Subscribe markup is shared by the non-home Subscribe wrappers too. */
+.home-subscribe {
+  --home-subscribe-bg: #fafafa;
+  background-color: var(--home-subscribe-bg);
+  padding: 3.125rem 0.625rem;
+  overflow: hidden;
+  min-height: 200px;
+  position: relative;
+  width: 100%;
+  text-align: center;
+  transition: background-color var(--ease-theme);
+}
+[data-theme="dark"] .home-subscribe { --home-subscribe-bg: #1d1d1d; }
+.home-subscribe .g-row { display: flex; margin-inline: -15px; }
+.home-subscribe .g-row--vcenter { align-items: center; }
+.home-subscribe .g-col { position: relative; width: 100%; padding-inline: 15px; box-sizing: border-box; }
+.home-subscribe .home-subscribe__title h2 {
+  margin: 1.25rem 0;
+  color: var(--g-text, var(--color-text));
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 50px;
+}
+.home-subscribe .home-subscribe__title h2 span { color: var(--g-primary, var(--color-primary)); font-weight: 600; }
+.home-subscribe #mce-EMAIL {
+  display: block;
+  box-sizing: border-box;
+  width: 90%;
+  height: 3rem;
+  margin: 1.5625rem;
+  padding: 0.9375rem;
+  border: 1px solid #000;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #000000;
+  font-family: "Qanelas Soft", sans-serif;
+  font-size: 1rem;
+  transition: 450ms all;
+}
+.home-subscribe #mce-EMAIL:is(:hover, :focus) { border-color: #00b39f; }
+.home-subscribe #mc-embedded-subscribe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+  height: 3rem;
+  margin: 1.5625rem 0.3125rem 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 5px;
+  background: #00b39f;
+  color: #ffffff;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 28px;
+  text-align: center;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: 450ms all;
+}
+.home-subscribe #mc-embedded-subscribe:hover,
+.home-subscribe #mc-embedded-subscribe:focus-visible { background: var(--color-brand); color: #ffffff; box-shadow: var(--shadow-button-hover); }
+.home-subscribe__email-cont { flex-wrap: wrap; }
+.home-subscribe .form-status { flex-basis: 100%; margin: 0.5rem calc(15px + 1.5625rem) 0; font-size: 1rem; text-align: left; }
+.home-subscribe .form-status:empty { display: none; }
+@media (min-width: 315px) { .home-subscribe .g-col--xs-12 { flex: 0 0 100%; max-width: 100%; } }
+@media (min-width: 768px) {
+  .home-subscribe .g-col--md-6 { flex: 0 0 50%; max-width: 50%; }
+}
+@media (max-width: 760px) { .home-subscribe .g-row { flex-wrap: wrap; } }
+@media (max-width: 1050px) {
+  .home-subscribe__email-cont { justify-content: center; }
+  .home-subscribe .form-status { margin: 0.75rem 15px 0; text-align: center; }
+}
+@media (max-width: 912px) {
+  .home-subscribe form { padding: 0 1.875rem; }
+  .home-subscribe .home-subscribe__title h2 { margin: 1.5625rem 0; font-size: 1.75rem; line-height: 35px; }
+  .home-subscribe #mce-EMAIL, .home-subscribe #mc-embedded-subscribe { height: 3.125rem; }
+}
+@media (max-width: 568px) { .home-subscribe #mce-EMAIL { margin-bottom: 30px; } }
+@media (min-width: 768px) and (max-width: 800px) {
+  .home-subscribe #mce-EMAIL { width: 100%; margin: 1.5625rem 0; }
+  .home-subscribe__email-cont { align-items: center; }
+  .home-subscribe #mc-embedded-subscribe { margin: 0 0.3125rem; }
+  .home-subscribe__email-cont > div { width: 50%; padding: 0; }
+}
+@media (max-width: 500px) { .home-subscribe #mce-EMAIL { width: 100%; margin: 1.5625rem 0; } }
 .case-study-banner__small { display: none; text-align: center; align-items: center; justify-content: center; flex-direction: column; margin: 1.5rem 0; }
 .case-study-banner__small-desc { width: 80%; }
 .case-study-banner .case-study-banner__small-desc h2 { font-size: 1.15rem; margin-bottom: .75rem; }
