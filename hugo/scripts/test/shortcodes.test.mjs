@@ -121,6 +121,12 @@ test("pricing currency dropdown options set explicit dark/light surface and text
   assert.match(pricingCss, /\[data-theme="dark"\] \.pricing-currency select option\s*\{[^}]*background-color:[^}]*color:/);
 });
 
+test("pricing reviews keep mobile bq-section padding for testimonial card spacing", () => {
+  const pricingCss = read("assets/css/sections/pricing.css");
+  assert.match(pricingCss, /\.pricing-reviews \.bq-section\s*\{[^}]*padding:\s*30px\b/);
+  assert.doesNotMatch(pricingCss, /\.pricing-reviews \.bq-section\s*\{[^}]*padding:\s*0\b/);
+});
+
 test("secondary button rest and hover match Gatsby $secondary and caribbeanGreenColor", () => {
   const mainCss = read("assets/css/main.css");
   const rest = /\.btn-secondary[^{]*\{([^}]*)\}/.exec(mainCss);

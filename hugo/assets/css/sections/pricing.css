@@ -512,7 +512,6 @@ main:has(> .osp-page) { padding-block: 0; }
   .type-three-quote-base { padding-left: 40px; padding-right: 40px; }
   .type-three-quote-meta { flex-direction: column; text-align: center; }
   .type-three-quote-userpic { margin: 0 auto 10px; }
-  .pricing-reviews .bq-section { padding: 0; }
   .type-one-quote-base, .type-two-quote-base { padding-left: 30px; padding-right: 30px; }
 }
 
