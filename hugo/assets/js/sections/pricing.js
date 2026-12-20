@@ -12,7 +12,10 @@
       const desc = document.getElementById(
         toggle.getAttribute("aria-controls"),
       );
-      if (desc) desc.hidden = !open;
+      if (desc) {
+        desc.classList.toggle("is-open", open);
+        desc.setAttribute("aria-hidden", String(!open));
+      }
     }
   });
 

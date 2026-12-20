@@ -48,7 +48,7 @@
             <div class="feature-details__row">
               <button type="button" class="feature-details__toggle" aria-expanded="false" aria-controls="pa-feature-{{ $s.id }}"><svg class="feature-details__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.17 12 8.22 7.05l1.42-1.41L16 12l-6.36 6.36-1.42-1.41z"/></svg><span class="feature-details__name">{{ $s.name }}</span></button>
             </div>
-            <div class="feature-details__desc" id="pa-feature-{{ $s.id }}" hidden>
+            <div class="feature-details__desc" id="pa-feature-{{ $s.id }}" aria-hidden="true">
               <p>{{ $s.description }}</p>
               <ul class="pa-chips">{{ range $s.features }}<li class="pa-chip">{{ $check | partial "content.html" }}<span>{{ . }}</span></li>{{ end }}</ul>
             </div>
