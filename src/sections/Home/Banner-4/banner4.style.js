@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import videoThumbnail from "./meshery-infrastructure-as-diagram.webp";
 
 const Banner1SectionWrapper = styled.section`
     display: none;
@@ -49,58 +50,32 @@ const Banner1SectionWrapper = styled.section`
         background: ${props => props.theme.DarkTheme ? "rgba(0, 0, 0, 0.2)" : "rgba(0, 0, 0, 0.05)"};
         box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
         
-        /* Loading placeholder */
-        &::before {
-            content: "";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: ${props => props.theme.DarkTheme ? "#ffffff80" : "#00000080"};
-            z-index: 0; /* Lower z-index so it doesn't block interactions */
-            opacity: 0.7;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .video-wrapper > * {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: inherit;
+    }
+
+    .video-poster {
+        display: grid;
+        place-items: center;
+        background: center / cover no-repeat url("${videoThumbnail}");
+        cursor: pointer;
+
+        &:focus-visible {
+            outline-offset: -4px;
         }
-        
-        &.video-loaded::before {
-            opacity: 0;
-            visibility: hidden; /* Completely hide the element */
+
+        &:hover .playBtn {
+            box-shadow: 0 0 16px 3px #00B39F;
         }
     }
-    
-    .embedVideo {
-        position: absolute !important;
-        top: 0;
-        left: 0;
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover;
-        z-index: 1; /* Ensure video player is above the loading message */
 
-        .react-player__preview {
-            border-radius: 8px;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            background-size: cover;
-            z-index: 2; /* Ensure preview is clickable */
-        }
-
-        .react-player__play-icon {
-            transform: scale(3, 3);
-        }
-
-        iframe {
-            border-radius: 8px;
-        }
-
-        &:hover {
-            .playBtn {
-                box-shadow: 0px 0px 16px 3px #00B39F;
-            }
-        }
-    }
-    
     .kanvasVideo {
         position: relative;
         min-width:25%;
@@ -157,11 +132,9 @@ const Banner1SectionWrapper = styled.section`
     }
 
     .playBtn {
-        position: absolute;
         border-radius: 50%;
         height: 4rem;
         width: 4rem;
-        z-index: 3; /* Highest z-index to ensure it's clickable */
     }
     @media only screen and (max-width: 1200px) {
         .section-title {
