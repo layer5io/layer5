@@ -150,6 +150,7 @@
 }
 .academy__swiper-slide[data-i="1"] { --k: 1; --dir: 1; --s: 0.923; }
 .academy__swiper-slide[data-i="2"] { --k: 1; --dir: -1; --s: 0.923; z-index: 8; }
+.academy__swiper-slide[data-i="3"] { --k: 2; --dir: -1; --s: 0.857; z-index: 7; }
 .academy__swiper-slide[data-i="3"] { --k: 3; --s: 0.8; }
 .academy__swiper-slide:not([data-i="0"]) .academy__swiper-card { filter: brightness(0.85); }
 .academy__swiper-card {
