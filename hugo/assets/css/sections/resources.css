@@ -39,10 +39,9 @@
 .rn-card:hover { box-shadow: var(--rn-card-shadow-hover); }
 .rn-card__thumb { overflow: hidden; flex-shrink: 0; width: 100%; aspect-ratio: 16 / 9; border-radius: .5rem .5rem 0 0; }
 .rn-card__thumb .themed-img, .rn-card__thumb picture { display: block; width: 100%; height: 100%; }
-.rn-card__thumb img { display: block; width: 100%; height: 100%; margin: 0 auto; object-fit: contain; object-position: center; }
+.rn-card__thumb img { display: block; width: 100%; height: 100%; margin: 0 auto; object-fit: contain; object-position: center; transition: transform .3s ease-in; }
+.rn-card:hover .rn-card__thumb img { transform: scale3d(1.1, 1.1, 1); }
 .rn-card--fit .rn-card__thumb { display: flex; align-items: center; justify-content: center; padding: 2rem; }
-.rn-card--fit .rn-card__thumb img { transition: transform .3s ease-in; }
-.rn-card--fit:hover .rn-card__thumb img { transform: scale3d(1.1, 1.1, 1); }
 .rn-card__content { display: flex; flex: 1; flex-direction: column; justify-content: space-between; min-height: 10rem; padding: 1rem 2rem 1.5rem; }
 .rn-card__title {
   display: -webkit-box; overflow: hidden; margin: 0 0 .5rem; padding: 0;
