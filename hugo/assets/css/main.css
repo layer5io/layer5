@@ -564,7 +564,7 @@ kbd { font: .75rem var(--mono); border: 1px solid var(--color-border); border-ra
   border-color: transparent;
 }
 .btn-primary:hover, .btn--primary:hover, .btn-primary:focus-visible, .btn--primary:focus-visible {
-  background-color: var(--color-highlight-hover);
+  background-color: var(--color-highlight);
   color: #000000;
   box-shadow: var(--shadow-button-hover);
   text-decoration: none;
