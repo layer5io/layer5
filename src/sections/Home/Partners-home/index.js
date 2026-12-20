@@ -1,14 +1,12 @@
 import React, { useState, useEffect } from "react";
+import Button from "../../../reusecore/Button";
 import { Container, Row } from "../../../reusecore/Layout";
 import SectionTitle from "../../../reusecore/SectionTitle";
 import PartnerItemWrapper from "./partnerSection.style";
 import { Link } from "gatsby";
 import { partners } from "./partners-home-data";
-import loadable from "@loadable/component";
 import { useInView } from "react-intersection-observer";
 import "slick-carousel/slick/slick.css";
-
-const Slider = loadable(() => import("react-slick"));
 
 const settings = {
   initialSlide: 1,
@@ -67,6 +65,9 @@ const Projects = () => {
     fallbackInView: true,
   });
   const [isWide, setIsWide] = useState(false);
+  const [Slider, setSlider] = useState(null);
+  const [carouselFailed, setCarouselFailed] = useState(false);
+  const showCarousel = isWide && inView;
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 1401px)");
@@ -75,6 +76,29 @@ const Projects = () => {
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
+
+  useEffect(() => {
+    if (!showCarousel || Slider) return;
+
+    if (carouselFailed) {
+      const retry = () => setCarouselFailed(false);
+      window.addEventListener("online", retry);
+      return () => window.removeEventListener("online", retry);
+    }
+
+    let active = true;
+    import("react-slick").then(
+      ({ default: LoadedSlider }) => {
+        if (active) setSlider(() => LoadedSlider);
+      },
+      () => {
+        if (active) setCarouselFailed(true);
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [showCarousel, Slider, carouselFailed]);
 
   const cards = partners.map((partner) => {
     const logo = (
@@ -93,8 +117,6 @@ const Projects = () => {
       </div>
     );
   });
-  const staticLogos = <div className="partner-slider">{cards}</div>;
-
   return (
     <PartnerItemWrapper ref={ref}>
       <Container>
@@ -108,9 +130,19 @@ const Projects = () => {
           </SectionTitle>
         </Row>
       </Container>
-      {isWide && inView ? (
-        <Slider {...settings} fallback={staticLogos}>{cards}</Slider>
-      ) : staticLogos}
+      {showCarousel && Slider ? (
+        <Slider {...settings}>{cards}</Slider>
+      ) : (
+        <div className="partner-slider partner-slider--static">{cards}</div>
+      )}
+      {showCarousel && carouselFailed && (
+        <Button
+          className="partner-carousel-retry"
+          type="button"
+          title="Retry partner carousel"
+          onClick={() => setCarouselFailed(false)}
+        />
+      )}
     </PartnerItemWrapper>
   );
 };
