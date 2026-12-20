@@ -27,3 +27,24 @@
   update();
   media.addEventListener("change", update);
 })();
+
+// Bidirectional scroll-reveal for the zoom levels funnel, Kanvas Designer locator/map, and integrations diagram.
+(() => {
+  const targets = document.querySelectorAll(
+    ".op-views__image, .kd-hero__image, .dd__diagram",
+  );
+  if (!targets.length) return;
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-in-view"));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        e.target.classList.toggle("is-in-view", e.isIntersecting);
+      });
+    },
+    { threshold: 0.2 },
+  );
+  targets.forEach((el) => io.observe(el));
+})();
