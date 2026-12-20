@@ -396,6 +396,11 @@
     };
     document.head.append(js);
   };
+  /* Hydrate obfuscated mailto links so SSR HTML avoids Cloudflare email-decode script injection. */
+  $$("a[data-email-user][data-email-domain]").forEach((a) => {
+    a.href = `mailto:${a.dataset.emailUser}@${a.dataset.emailDomain}`;
+  });
+
   document.addEventListener("focusin", loadForms);
   document.addEventListener("submit", loadForms);
 })();

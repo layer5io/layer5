@@ -30,7 +30,10 @@
         </div>
       </div>
     </div>
-    <img class="home-banner__poster" src="{{ $poster.RelPermalink }}" alt="" aria-hidden="true" loading="eager">
+    <picture>
+      <source media="(max-width: 767px)" srcset="{{ $poster.RelPermalink }}">
+      <img class="home-banner__poster" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true" loading="lazy">
+    </picture>
   </div>
 </section>
 {{ partial "sections/home/banners-alt.html" . }}

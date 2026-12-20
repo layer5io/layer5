@@ -3,7 +3,17 @@
 {{- $names := slice -}}
 {{- with .Store.Get "islands" }}{{ range $k, $_ := . }}{{ $names = $names | append $k }}{{ end }}{{ end -}}
 {{- with .Params.islands }}{{ $names = $names | append . }}{{ end -}}
-{{- range $names | uniq | sort }}{{ with resources.Get (printf "css/islands/%s.css" .) }}
-{{- $s := . | resources.Minify | resources.Fingerprint }}
-<link rel="stylesheet" href="{{ $s.RelPermalink }}" integrity="{{ $s.Data.Integrity }}">
+{{- $islandCss := slice -}}
+{{- $islandKeys := slice -}}
+{{- range $names | uniq | sort }}{{ $name := . }}{{ with resources.Get (printf "css/islands/%s.css" $name) }}
+{{- $islandCss = $islandCss | append . -}}
+{{- $islandKeys = $islandKeys | append $name -}}
 {{- end }}{{ end -}}
+{{- if eq (len $islandCss) 1 -}}
+{{- $s := index $islandCss 0 | resources.Minify | resources.Fingerprint -}}
+<link rel="stylesheet" href="{{ $s.RelPermalink }}" integrity="{{ $s.Data.Integrity }}">
+{{- else if gt (len $islandCss) 1 -}}
+{{- $bundleName := printf "css/islands/bundle-%s.css" (substr (delimit $islandKeys "|" | md5) 0 12) -}}
+{{- $s := $islandCss | resources.Concat $bundleName | resources.Minify | resources.Fingerprint -}}
+<link rel="stylesheet" href="{{ $s.RelPermalink }}" integrity="{{ $s.Data.Integrity }}">
+{{- end -}}

@@ -19,42 +19,48 @@
 {{- /* Live preloads the two Qanelas Soft faces it ships (Regular 400, SemiBold 600). */}}
 <link rel="preload" href="{{ "fonts/qanelas-soft/QanelasSoftRegular.woff2" | partial "functions/rel.html" }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/qanelas-soft/QanelasSoftSemiBold.woff2" | partial "functions/rel.html" }}" as="font" type="font/woff2" crossorigin>
-{{ $css := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- $globalCss := slice -}}
+{{- range slice "css/main.css" "css/quotes-callouts.css" "css/collections.css" "css/components.css" "css/layouts.css" -}}
+  {{- with resources.Get . }}{{ $globalCss = $globalCss | append . }}{{ end -}}
+{{- end -}}
+{{- with resources.Match "css/islands/global/*.css" }}{{ range . }}{{ $globalCss = $globalCss | append . }}{{ end }}{{ end -}}
+{{- with $globalCss }}
+{{- $siteCss := . | resources.Concat "css/site.css" | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ $siteCss.RelPermalink }}" integrity="{{ $siteCss.Data.Integrity }}">
+{{- end }}
 {{- with resources.Get "images/home/features/cursor.svg" }}
 {{- $cardCursor := . | resources.Fingerprint }}
 {{/* Inline style (not a CSS file) so the fingerprinted cursor URL resolves under subpath previews. */}}
 <style>:root { --l5-card-cursor: url("{{ $cardCursor.RelPermalink }}"), auto; }</style>
 {{- end }}
-{{ $quotesCss := resources.Get "css/quotes-callouts.css" | resources.Minify | resources.Fingerprint }}
-<link rel="stylesheet" href="{{ $quotesCss.RelPermalink }}" integrity="{{ $quotesCss.Data.Integrity }}">
-{{ $collectionsCss := resources.Get "css/collections.css" | resources.Minify | resources.Fingerprint }}
-<link rel="stylesheet" href="{{ $collectionsCss.RelPermalink }}" integrity="{{ $collectionsCss.Data.Integrity }}">
-{{ $componentsCss := resources.Get "css/components.css" | resources.Minify | resources.Fingerprint }}
-<link rel="stylesheet" href="{{ $componentsCss.RelPermalink }}" integrity="{{ $componentsCss.Data.Integrity }}">
-{{ $layoutsCss := resources.Get "css/layouts.css" | resources.Minify | resources.Fingerprint }}
-<link rel="stylesheet" href="{{ $layoutsCss.RelPermalink }}" integrity="{{ $layoutsCss.Data.Integrity }}">
-{{- /* Island styles (P4-00). css/islands/global/*.css (the search dialog, forms and the video facade, which any page can
-     show) are one stylesheet on every page. css/islands/<name>.css loads only on pages that declare island <name>: the
-     head renders before the body declares its islands, so templates.Defer runs partials/island-styles.html after the
-     page is rendered and fills in the links. Data passed to Defer must be plain values, hence the page path. */}}
-{{- with resources.Match "css/islands/global/*.css" }}
-{{- $islandsCss := . | resources.Concat "css/islands.css" | resources.Minify | resources.Fingerprint }}
-<link rel="stylesheet" href="{{ $islandsCss.RelPermalink }}" integrity="{{ $islandsCss.Data.Integrity }}">
-{{- end }}
+{{- /* Island styles (P4-00). css/islands/global/*.css are bundled above into css/site.css. css/islands/<name>.css
+     loads only on pages that declare island <name>: the head renders before the body declares its islands, so
+     templates.Defer runs partials/island-styles.html after the page is rendered and fills in the links. Data passed
+     to Defer must be plain values, hence the page path. */}}
 {{- $path := .Path }}
 {{- $key := printf "island-styles:%s" $path }}
 {{- with (templates.Defer (dict "key" $key "data" (dict "path" $path))) }}
 {{- with site.GetPage .path }}{{ partial "island-styles.html" . }}{{ end }}
 {{- end }}
 {{- /* Phase 3 page styles: assets/css/sections/<name>.css for the page's section, type and layout, plus any names
-     listed in front matter `styles: [...]`. Each Phase 3 area owns its own file, so pages load only what they use. */}}
+     listed in front matter `styles: [...]`. When a page needs multiple section stylesheets, concatenate them into one
+     bundle so they don't add parallel render-blocking stylesheet round-trips. */}}
 {{- $styleNames := slice (cond .IsHome "home" .Section) .Type .Layout -}}
 {{- with .Params.styles }}{{ $styleNames = $styleNames | append . }}{{ end -}}
-{{- range $styleNames | uniq }}{{ with . }}{{ with resources.Get (printf "css/sections/%s.css" .) }}
-{{- $s := . | resources.Minify | resources.Fingerprint }}
+{{- $sectionCss := slice -}}
+{{- $sectionKeys := slice -}}
+{{- range $styleNames | uniq }}{{ with . }}{{ $name := . }}{{ with resources.Get (printf "css/sections/%s.css" $name) }}
+{{- $sectionCss = $sectionCss | append . -}}
+{{- $sectionKeys = $sectionKeys | append $name -}}
+{{- end }}{{ end }}{{ end -}}
+{{- if eq (len $sectionCss) 1 }}
+{{- $s := index $sectionCss 0 | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $s.RelPermalink }}" integrity="{{ $s.Data.Integrity }}">
-{{- end }}{{ end }}{{ end }}
+{{- else if gt (len $sectionCss) 1 }}
+{{- $bundleName := printf "css/sections/bundle-%s.css" (substr (delimit $sectionKeys "|" | md5) 0 12) }}
+{{- $s := $sectionCss | resources.Concat $bundleName | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ $s.RelPermalink }}" integrity="{{ $s.Data.Integrity }}">
+{{- end }}
 {{ partial "seo.html" . }}
 {{- /* Icons and web manifest: the set gatsby-plugin-manifest generates from src/assets/images/favicon.webp. */}}
 {{ with site.Params.theme_color }}<meta name="theme-color" content="{{ . }}">{{ end }}

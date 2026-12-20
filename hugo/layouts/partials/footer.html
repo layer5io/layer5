@@ -16,7 +16,12 @@
       <div class="footer-head__social">
         <ul class="footer-social plain" aria-label="Layer5 elsewhere">
           {{- range $f.social }}
-          <li><a class="footer-social__{{ strings.TrimSuffix ".svg" .icon }}" href="{{ partial "functions/href.html" .path }}"{{ if not (hasPrefix .path "mailto:") }} target="_blank" rel="noopener noreferrer"{{ end }} aria-label="{{ .name }}" title="{{ .name }}"><img src="{{ printf "images/chrome/social/%s" .icon | partial "functions/rel.html" }}" alt="" width="32" height="30"></a></li>
+          {{- if and (hasPrefix .path "mailto:") (strings.Contains .path "@") }}
+          {{- $parts := split (strings.TrimPrefix "mailto:" .path) "@" }}
+          <li><a class="footer-social__{{ strings.TrimSuffix ".svg" .icon }}" href="{{ partial "functions/href.html" "/company/contact" }}" data-email-user="{{ index $parts 0 }}" data-email-domain="{{ index $parts 1 }}" aria-label="{{ .name }}" title="{{ .name }}"><img src="{{ printf "images/chrome/social/%s" .icon | partial "functions/rel.html" }}" alt="" width="32" height="30"></a></li>
+          {{- else }}
+          <li><a class="footer-social__{{ strings.TrimSuffix ".svg" .icon }}" href="{{ partial "functions/href.html" .path }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }}" title="{{ .name }}"><img src="{{ printf "images/chrome/social/%s" .icon | partial "functions/rel.html" }}" alt="" width="32" height="30"></a></li>
+          {{- end }}
           {{- end }}
         </ul>
       </div>
