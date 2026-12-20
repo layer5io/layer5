@@ -218,7 +218,10 @@
             primaryNav.classList.add("nav-open");
             try {
               const saved = sessionStorage.getItem(NAV_SCROLL_KEY);
-              if (saved !== null) primaryNav.scrollTop = Number(saved) || 0;
+              if (saved !== null) {
+                primaryNav.scrollTop = Number(saved) || 0;
+                sessionStorage.removeItem(NAV_SCROLL_KEY);
+              }
             } catch {}
           }
         });
