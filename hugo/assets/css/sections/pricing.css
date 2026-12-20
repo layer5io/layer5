@@ -319,6 +319,23 @@ main:has(> .osp-page) { padding-block: 0; }
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .feature-details__toggle[aria-expanded="true"] .feature-details__icon { transform: rotate(90deg); }
+.feature-details__desc {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s ease, opacity 0.25s ease, visibility 0s 0.3s;
+}
+.feature-details__desc.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 0.3s ease, opacity 0.25s ease, visibility 0s;
+}
+.feature-details__desc-inner {
+  min-height: 0;
+  overflow: hidden;
+}
 .feature-details__desc p {
   margin: 0.5rem 0 1rem;
   padding: 0.5rem;
@@ -327,6 +344,9 @@ main:has(> .osp-page) { padding-block: 0; }
   color: var(--pr-feature);
   font-size: 0.85rem;
   line-height: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-details__desc, .feature-details__desc.is-open { transition: none; }
 }
 
 /* ---------- Enterprise add-ons (components/Pricing/PricingAddons, initial state) ---------- */
