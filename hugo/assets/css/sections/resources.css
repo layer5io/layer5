@@ -83,7 +83,9 @@
 .rn-header__subtitle { margin: 0; font-weight: 400; }
 .rn-header__image { min-height: 250px; }
 .rn-header__image img { width: 100%; max-width: 500px; height: auto; margin-inline: auto; object-fit: contain; } /* gatsbyImageData width 500, CONSTRAINED */
-.rn-header__byline { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem; margin-top: 1.5rem; }
+.rn-header__byline { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: .75rem 2rem; margin-top: 1.5rem; }
+.rn-header__meta-item { display: inline-flex; align-items: baseline; gap: .4rem; }
+.rn-header__byline .rn-header__label { margin: 0; }
 .rn-header__label { margin: 0 .1rem 0 .4rem; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 300; opacity: .7; }
 @media (max-width: 480px) { .rn-header__image img { max-height: 250px; } }
 
