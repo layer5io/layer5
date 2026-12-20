@@ -537,7 +537,7 @@ main:has(> .osp-page) { padding-block: 0; }
   transition: background-color 450ms ease, color 450ms ease, box-shadow 450ms ease;
 }
 .pricing-oss-banner__btn svg { width: 21px; height: 21px; fill: currentColor; }
-.pricing-oss-banner__btn:hover, .pricing-oss-banner__btn:focus-visible { color: #000000; background: var(--color-highlight-hover); box-shadow: var(--shadow-button-hover); }
+.pricing-oss-banner__btn:hover, .pricing-oss-banner__btn:focus-visible { color: #000000; background: var(--pr-saffron); box-shadow: var(--shadow-button-hover); }
 
 /* ---------- FAQ (sections/General/Faq) ---------- */
 .pricing-faq { position: relative; overflow: hidden; margin: 2.5rem auto; }
@@ -560,7 +560,7 @@ main:has(> .osp-page) { padding-block: 0; }
 }
 .pricing-btn[hidden] { display: none; }
 .pricing-btn--primary { background: var(--pr-saffron); color: #000000; }
-.pricing-btn--primary:hover, .pricing-btn--primary:focus-visible { background: var(--color-highlight-hover); color: #000000; }
+.pricing-btn--primary:hover, .pricing-btn--primary:focus-visible { background: var(--pr-saffron); color: #000000; }
 .pricing-btn--secondary { background: var(--pr-teal); color: #ffffff; }
 .pricing-btn--secondary:hover, .pricing-btn--secondary:focus-visible { background: var(--color-brand); color: #ffffff; }
 .pricing-btn:hover, .pricing-btn:focus-visible { box-shadow: var(--shadow-button-hover); }

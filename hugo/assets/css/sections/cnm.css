@@ -147,7 +147,7 @@ body.section-cloud-native-management .site-footer { margin-top: 0; }
 .cnm-btn:focus-visible { outline: 3px solid var(--cnm-secondary); outline-offset: 3px; }
 .cnm-btn__icon { width: 21px; height: 21px; margin-right: 8px; flex: none; fill: currentColor; }
 .cnm-btn--primary { color: #000000; background: var(--color-highlight); }
-.cnm-btn--primary:hover, .cnm-btn--primary:focus-visible { color: #000000; background: var(--color-highlight-hover); }
+.cnm-btn--primary:hover, .cnm-btn--primary:focus-visible { color: #000000; background: var(--color-highlight); box-shadow: var(--shadow-button-hover); }
 .cnm-btn--primary:active { background: var(--color-highlight); }
 .cnm-btn--secondary { color: #ffffff; background: var(--cnm-secondary); }
 .cnm-btn--secondary:hover, .cnm-btn--secondary:focus-visible { color: #ffffff; background: var(--cnm-keppel); }
