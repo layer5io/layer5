@@ -13,8 +13,9 @@
 .spe .spe-header__detail { display: flex; flex-direction: column; flex-basis: 45%; flex-grow: 1; }
 .spe .spe-header__title { color: var(--g-primary); padding-right: 80px; margin-bottom: 20px; font-size: 3.125rem; font-weight: 700; }
 .spe .spe-header__desc { color: var(--g-tertiary); font-weight: 400; font-size: 1.438rem; line-height: 2rem; padding-right: 80px; margin-bottom: 30px; }
-.spe-header__buttons { display: flex; gap: 2rem; flex-wrap: wrap; }
-.spe-header__doc-btn { font-weight: 400; padding: 14px; }
+.spe-header__buttons { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+.spe-header__doc-btn { display: inline-flex; align-items: center; padding: 14px; color: var(--g-tertiary); font-weight: 400; text-decoration: none; transition: color 0.2s ease; }
+.spe-header__doc-btn:hover, .spe-header__doc-btn:focus-visible { color: var(--g-secondary); text-decoration: none; }
 .spe .spe-header__image { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; cursor: zoom-in; }
 .spe-header__image img { width: 100%; max-width: 100%; height: auto; }
 @media screen and (max-width: 992px) {
