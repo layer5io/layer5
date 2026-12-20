@@ -4,7 +4,9 @@
    so every heading sets its own size here. Theme pairs from src/theme/app/themeStyles.js. */
 .cnm--kanvas {
   --kv-text: #000000;            /* text */
+  --kv-inv-text: #ffffff;        /* blackToWhite */
   --kv-primary: #3c494f;         /* primaryColor */
+  --kv-svg-link: var(--cnm-secondary); /* linkColor */
   --kv-saffron: #ebc017;         /* saffronColor */
   --kv-grey-333: #333333;        /* greyDDDDDDToGrey333333 */
   --kv-line: #b3b3b3;            /* green00B39FToGreyB3B3B3 */
@@ -14,7 +16,9 @@
 }
 [data-theme="dark"] .cnm--kanvas {
   --kv-text: #ffffff;
+  --kv-inv-text: #000000;
   --kv-primary: #ffffff;
+  --kv-svg-link: var(--cnm-keppel);
   --kv-grey-333: #dddddd;
   --kv-line: #00b39f;
   --kv-quote-fade: #121212;
@@ -378,9 +382,10 @@
 .cnm--kanvas .kanvas-fs__heading:focus-within .kanvas-fs__arrow:not(.kanvas-fs__arrow--hover) { opacity: 0; }
 .cnm--kanvas .kanvas-fs__heading:hover .kanvas-fs__arrow--hover,
 .cnm--kanvas .kanvas-fs__heading:focus-within .kanvas-fs__arrow--hover { opacity: 1; transform: translateX(0.4rem); }
-.cnm--kanvas .kanvas-fs__container:hover .kanvas-fs__heading { background: var(--kv-saffron); }
-.cnm--kanvas .kanvas-fs__container:hover .kanvas-fs__content { border-color: var(--kv-saffron); }
-.cnm--kanvas .kanvas-fs--collaborator .kanvas-fs__heading:hover { background: var(--cnm-keppel); }
+.cnm--kanvas .kanvas-fs--designer .kanvas-fs__container:hover .kanvas-fs__heading,
+.cnm--kanvas .kanvas-fs--visualizer .kanvas-fs__container:hover .kanvas-fs__heading { background: var(--kv-saffron); }
+.cnm--kanvas .kanvas-fs--designer .kanvas-fs__container:hover .kanvas-fs__content,
+.cnm--kanvas .kanvas-fs--visualizer .kanvas-fs__container:hover .kanvas-fs__content { border-color: var(--kv-saffron); }
 .cnm--kanvas .kanvas-fs__link:focus-visible { outline: 3px solid var(--cnm-secondary); outline-offset: 3px; }
 .cnm--kanvas .kanvas-fs__content {
   position: relative;
@@ -423,8 +428,13 @@
   color: var(--kv-grey-333);
 }
 .cnm--kanvas .kanvas-fs__mobile-img { max-width: 90%; margin: 2rem auto 0 0; }
-.cnm--kanvas .kanvas-fs__mobile-img.is-shifted .themed-img { transform: translateX(-2rem); }
-.cnm--kanvas .kanvas-fs__avatar img { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; }
+.cnm--kanvas .kanvas-fs__mobile-img svg { color: var(--kv-text); transition: color var(--ease-theme); }
+.cnm--kanvas .kanvas-fs__mobile-img.is-shifted > svg { transform: translateX(-2rem); }
+.cnm--kanvas .kanvas-fs__avatar { display: flex; justify-content: center; }
+.cnm--kanvas .kanvas-fs__avatar img { width: 48px; height: 48px; object-fit: cover; }
+.cnm--kanvas .kanvas-fs__avatar-img--avatar1 { object-position: 100% 50%; }
+.cnm--kanvas .kanvas-fs__avatar-img--avatar2 { object-position: 45.67% 50%; }
+.cnm--kanvas .kanvas-fs__avatar-img--avatar3 { object-position: 0% 50%; }
 .cnm--kanvas .kanvas-fs__diagram {
   position: relative;
   z-index: 0;
@@ -435,6 +445,7 @@
 }
 .cnm--kanvas .kanvas-fs--visualizer .kanvas-fs__diagram { z-index: -1; }
 .cnm--kanvas .kanvas-fs--collaborator .kanvas-fs__diagram { z-index: 0; min-width: 47rem; }
+.cnm--kanvas .kanvas-fs__diagram svg { color: var(--kv-text); transition: color var(--ease-theme); }
 .cnm--kanvas .kanvas-fs__frames {
   display: grid;
   grid-template: 1fr / 1fr;
@@ -445,6 +456,7 @@
 .cnm--kanvas .kanvas-fs--collaborator .kanvas-fs__frames { min-width: 41rem; }
 .cnm--kanvas .kanvas-fs__frame {
   grid-area: 1 / 1;
+  width: 100%;
   max-width: 90%;
   visibility: hidden;
   opacity: 0;
@@ -452,7 +464,12 @@
 }
 .cnm--kanvas .kanvas-fs--collaborator .kanvas-fs__frames .kanvas-fs__frame { max-width: 100%; }
 .cnm--kanvas .kanvas-fs__frame.is-active { visibility: visible; opacity: 1; }
-.cnm--kanvas .kanvas-fs__frame img { width: 100%; height: auto; }
+.cnm--kanvas .kanvas-fs__frame img,
+.cnm--kanvas .kanvas-fs__frame svg { width: 100%; height: auto; }
+.cnm--kanvas .kanvas-fs__svg .kanvas-fs__pill-text {
+  fill: var(--kv-inv-text);
+  transition: fill var(--ease-theme);
+}
 .cnm--kanvas .kanvas-fs__transitions { display: flex; flex-direction: column; align-items: center; }
 .cnm--kanvas .kanvas-fs__avatars {
   display: grid;
@@ -467,6 +484,7 @@
   .cnm--kanvas .kanvas-fs__content { max-height: 600px; }
   .cnm--kanvas .kanvas-fs__text { margin: 10rem 0; }
   .cnm--kanvas .kanvas-fs__mobile-img { display: none; }
+  .cnm--kanvas .kanvas-fs--collaborator .kanvas-fs__heading:hover { background: var(--cnm-keppel); }
   /* Static first state: only the first feature is "in view" (live fades the others in while scrolling). */
   .cnm--kanvas .kanvas-fs__item:not(:first-child) .kanvas-fs__text { opacity: 0; }
 }
@@ -514,6 +532,11 @@
   .cnm--kanvas .kanvas-fs__text h3 { font-size: 1.25rem; }
   .cnm--kanvas .kanvas-fs__container:hover .kanvas-fs__heading h2,
 .cnm--kanvas .kanvas-fs__container:hover .kanvas-fs__more span { color: #000000; }
+  .cnm--kanvas .kanvas-fs--collaborator .kanvas-fs__container:hover .kanvas-fs__heading { background: var(--kv-saffron); }
+  .cnm--kanvas .kanvas-fs--designer .kanvas-fs__mobile-img svg,
+  .cnm--kanvas .kanvas-fs--visualizer .kanvas-fs__mobile-img svg { color: var(--kv-svg-link); }
+  .cnm--kanvas .kanvas-fs--designer .kanvas-fs__link:hover .kanvas-fs__mobile-img svg,
+  .cnm--kanvas .kanvas-fs--visualizer .kanvas-fs__link:hover .kanvas-fs__mobile-img svg { color: var(--kv-primary); }
 }
 @media (max-width: 670px) {
   .cnm--kanvas .kanvas-fs__text { padding-inline: 1rem; }
@@ -523,6 +546,16 @@
 }
 @media (max-width: 450px) {
   .cnm--kanvas .kanvas-fs__more span { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cnm--kanvas .kanvas-fs__heading,
+  .cnm--kanvas .kanvas-fs__more span,
+  .cnm--kanvas .kanvas-fs__arrow,
+  .cnm--kanvas .kanvas-fs__content,
+  .cnm--kanvas .kanvas-fs__item,
+  .cnm--kanvas .kanvas-fs__diagram svg,
+  .cnm--kanvas .kanvas-fs__mobile-img svg,
+  .cnm--kanvas .kanvas-fs__svg .kanvas-fs__pill-text { transition: none; }
 }
 
 /* ---------- kanvas-feature.js ("Discover Kanvas Capabilities") ---------- */
