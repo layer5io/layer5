@@ -166,6 +166,7 @@ main:has(> .g-page) { padding: 0; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   font-family: inherit;
   font-size: 16px;
   line-height: 28px;
