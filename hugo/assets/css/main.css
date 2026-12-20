@@ -229,6 +229,9 @@ a {
 a:hover {
   color: var(--color-primary);
 }
+a:not([class]):hover {
+  color: var(--color-primary);
+}
 
 :focus-visible {
   outline: 3px solid var(--color-brand-strong);
