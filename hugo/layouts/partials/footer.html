@@ -16,7 +16,7 @@
       <div class="footer-head__social">
         <ul class="footer-social plain" aria-label="Layer5 elsewhere" data-island="footer-social-tooltip">
           {{- range $f.social }}
-          <li><a class="footer-social__{{ strings.TrimSuffix ".svg" .icon }}" href="{{ partial "functions/href.html" .path }}"{{ if not (hasPrefix .path "mailto:") }} target="_blank" rel="noopener noreferrer"{{ end }} aria-label="{{ .name }}"><img src="{{ printf "images/chrome/social/%s" .icon | partial "functions/rel.html" }}" alt="" width="32" height="30"></a></li>
+          <li><a class="footer-social__{{ strings.TrimSuffix ".svg" .icon }}" href="{{ partial "functions/href.html" .path }}"{{ if not (hasPrefix .path "mailto:") }} target="_blank" rel="noopener noreferrer"{{ end }} aria-label="{{ .name }}" title="{{ .name }}"><img src="{{ printf "images/chrome/social/%s" .icon | partial "functions/rel.html" }}" alt="" width="32" height="30"></a></li>
           {{- end }}
         </ul>
         {{ partial "island.html" (dict "page" $page "name" "footer-social-tooltip") }}
