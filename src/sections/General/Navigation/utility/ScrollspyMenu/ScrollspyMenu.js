@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { Link } from "gatsby";
-import Card from "./Card/Card";
+import Card from "../Card/Card";
 import { IoIosArrowRoundForward } from "@react-icons/all-files/io/IoIosArrowRoundForward";
 import loadable from "@loadable/component";
-const KanvasCard = loadable(() => import("./KanvasCard"));
+const KanvasCard = loadable(() => import("../KanvasCard/KanvasCard"));
 
 const ScrollspyMenu = ({ menuItems, ...props }) => {
   const { blogData, className } = props;
