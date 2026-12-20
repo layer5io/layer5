@@ -59,6 +59,7 @@
 .events-grid .l5-card__thumb { display: flex; align-items: center; justify-content: center; padding: 2rem; }
 .events-grid .l5-card__thumb img { object-fit: contain; }
 .events-grid .l5-card__title { font-weight: 400; text-align: center; }
+.events-grid .l5-card__external svg { width: 22px; height: 22px; }
 .events-page .l5-pager { margin: 0 0 2rem; }
 .events-page .l5-pager a { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 400; }
 .events-page .l5-pager a span { font-size: 1.5rem; }

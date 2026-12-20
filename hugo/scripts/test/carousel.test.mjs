@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { stops, nearest, step, stackOffset, ms, easeInOutCubic } from "../../assets/js/islands/lib/carousel-core.mjs";
+import { stops, nearest, step, swipeStep, stackOffset, ms, easeInOutCubic } from "../../assets/js/islands/lib/carousel-core.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
@@ -37,6 +37,23 @@ test("step wraps with loop and clamps without", () => {
   assert.equal(step(2, 1, 3, false), 2);
   assert.equal(step(0, -1, 3, false), 0);
   assert.equal(step(1, 1, 3, false), 2);
+});
+
+test("swipeStep detects horizontal swipes and ignores taps, small drags, and vertical scrolls", () => {
+  assert.equal(swipeStep(-60, 0), 1);
+  assert.equal(swipeStep(-60, 20), 1);
+  assert.equal(swipeStep(60, -15), -1);
+  assert.equal(swipeStep(0, 0), 0);
+  assert.equal(swipeStep(-25, 0), 0);
+  assert.equal(swipeStep(20, 5), 0);
+  assert.equal(swipeStep(-40, 40), 0);
+  assert.equal(swipeStep(-35, -120), 0);
+});
+
+test("swap and stack carousels allow vertical touch scrolling while handling horizontal swipes", () => {
+  const css = read("assets/css/islands/carousel.css");
+  assert.match(css, /\[data-carousel="swap"\][^{]*\{[^}]*touch-action:\s*pan-y/);
+  assert.match(css, /\[data-carousel="stack"\][^{]*\{[^}]*touch-action:\s*pan-y/);
 });
 
 test("stackOffset: the top card is 0 and the card shown before it goes to the back", () => {
@@ -85,7 +102,7 @@ test("every data-carousel root is declared with the carousel island and is confi
     const includers = files.filter((g) => read(g).includes(`"${name}.html"`) || read(g).includes(`"${name}"`));
     assert.ok(declares(src) || includers.some((g) => declares(read(g))), `${f}: no {{ partial "island.html" (dict … "name" "carousel") }}`);
   }
-  assert.ok(all.includes("data-carousel-media=\"(min-width: 1401px)\""), "home partners slide at 1401px and above (Gatsby carousel, unslick below)");
+  assert.doesNotMatch(read("layouts/partials/sections/home/partners.html"), /data-carousel-media=/, "home partners carousel runs at all viewport widths");
 });
 
 test("no Phase 3 stand-in sliders are left (one carousel implementation)", () => {

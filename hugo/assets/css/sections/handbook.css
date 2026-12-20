@@ -99,6 +99,7 @@ main:has(> .hb-page) { padding-block: 0; }
 .hb-intra ul { margin: 0; padding-left: 40px; list-style: none; }
 .hb-intra li { padding-block: .5rem; line-height: 1.75rem; }
 .hb-intra a { color: var(--hb-green); }
+.hb-intra a:hover { color: var(--hb-text); text-decoration: none; }
 @media (min-width: 1280px) { .hb-intra { display: block; } }
 
 /* ---------- prev / next (TocPagination.style.js) */

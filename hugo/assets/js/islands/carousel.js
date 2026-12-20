@@ -33,15 +33,16 @@ import {
   stops,
   nearest,
   step,
+  swipeStep,
   stackOffset,
   ms,
-  easeInOutCubic,
 } from "./lib/carousel-core.mjs";
 
 const mq = (q) => !q || window.matchMedia(q).matches;
 let uid = 0;
 
 function carousel(root) {
+  if (root.classList.contains("c-ready")) return;
   const opt = (n) => root.getAttribute(`data-carousel-${n}`);
   const has = (n) => root.hasAttribute(`data-carousel-${n}`);
   const mode = root.dataset.carousel || "scroll";
@@ -280,12 +281,12 @@ function carousel(root) {
   /* Scroll mode with loop: move the slide at one end to the other end using an anchor delta so variable-width tracks
      stay pixel-aligned, with scroll-snap temporarily paused to prevent browser jump/cancel glitches. */
   let tweenRaf = 0;
+  let tweenTarget = null;
   const cancelScroll = () => {
     if (tweenRaf) {
       cancelAnimationFrame(tweenRaf);
       tweenRaf = 0;
     }
-    track.style.scrollSnapType = "";
   };
   const rotate = (dir) => {
     const els = measure();
@@ -298,31 +299,47 @@ function carousel(root) {
     if (dir > 0) track.append(els[0]);
     else track.prepend(els[els.length - 1]);
     const delta = anchor.getBoundingClientRect().left - before;
-    if (delta) track.scrollLeft += delta;
+    if (delta) {
+      track.scrollLeft += delta;
+      if (tweenTarget !== null) tweenTarget += delta;
+    }
     if (keep && keep !== document.activeElement && root.contains(keep))
       keep.focus({ preventScroll: true });
     track.style.scrollSnapType = prevSnap;
     measure();
   };
   const scrollTo = (t) => {
-    cancelScroll();
+    if (tweenRaf) {
+      cancelAnimationFrame(tweenRaf);
+      tweenRaf = 0;
+    }
     if (rm) {
+      tweenTarget = null;
+      track.style.scrollSnapType = "";
       track.scrollTo({ left: t, behavior: "auto" });
       return;
     }
     const from = track.scrollLeft;
     const dist = t - from;
-    if (Math.abs(dist) < 1) return;
-    const duration = ms(opt("speed")) || 500;
+    if (Math.abs(dist) < 1) {
+      tweenTarget = null;
+      track.style.scrollSnapType = "";
+      return;
+    }
+    const duration = ms(opt("speed")) || 350;
     const t0 = performance.now();
+    tweenTarget = t;
     track.style.scrollSnapType = "none";
     const frame = (now) => {
       const p = Math.min(1, (now - t0) / duration);
-      track.scrollLeft = from + dist * easeInOutCubic(p);
+      // Ease-out starts moving on frame 1 so rapid clicks feel immediate instead of stalling in an ease-in dead zone.
+      const eased = 1 - (1 - p) ** 3;
+      track.scrollLeft = from + dist * eased;
       if (p < 1) {
         tweenRaf = requestAnimationFrame(frame);
       } else {
         tweenRaf = 0;
+        tweenTarget = null;
         track.style.scrollSnapType = "";
         update();
       }
@@ -332,9 +349,9 @@ function carousel(root) {
 
   function move(delta, auto) {
     if (scroll) {
-      cancelScroll();
       let els = measure();
-      let k = scrollIndex();
+      let k =
+        tweenTarget !== null ? nearest(list, tweenTarget) : scrollIndex();
       if (loop && delta > 0) {
         const trLeft = track.getBoundingClientRect().left;
         let guard = 0;
@@ -345,12 +362,12 @@ function carousel(root) {
         ) {
           rotate(1);
           els = measure();
-          k = scrollIndex();
+          k = tweenTarget !== null ? nearest(list, tweenTarget) : scrollIndex();
           guard += 1;
         }
       } else if (loop && delta < 0 && k === 0) {
         rotate(-1);
-        k = scrollIndex();
+        k = tweenTarget !== null ? nearest(list, tweenTarget) : scrollIndex();
       }
       const t = step(k, delta, list.length, false);
       if (t === k && auto && has("rewind")) scrollTo(0);
@@ -424,20 +441,33 @@ function carousel(root) {
     let lastX = 0;
     let lastY = 0;
     let activeId = null;
+    const resetSwipe = () => {
+      x0 = null;
+      activeId = null;
+    };
     const finishSwipe = (x, y) => {
       if (x0 === null) return;
       const dx = x - x0;
       const dy = y - y0;
-      x0 = null;
-      activeId = null;
-      swiped = Math.abs(dx) > 25 && Math.abs(dx) > Math.abs(dy);
+      resetSwipe();
+      const dir = swipeStep(dx, dy);
+      swiped = dir !== 0;
       if (swiped) {
         interact();
-        move(dx < 0 ? 1 : -1);
+        move(dir);
       }
     };
     root.addEventListener("pointerdown", (e) => {
-      if (activeId !== null) return;
+      if (!live()) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      swiped = false;
+      if (
+        e.target.closest(
+          "[data-carousel-dot], [data-carousel-prev], [data-carousel-next]",
+        )
+      )
+        return;
+      if (activeId !== null && e.pointerId !== activeId) return;
       activeId = e.pointerId;
       x0 = lastX = e.clientX;
       y0 = lastY = e.clientY;
@@ -451,19 +481,37 @@ function carousel(root) {
         } catch {}
       }
     });
-    root.addEventListener("pointermove", (e) => {
+    window.addEventListener("pointermove", (e) => {
       if (x0 === null || e.pointerId !== activeId) return;
+      if (e.pointerType === "mouse" && e.buttons === 0) {
+        resetSwipe();
+        return;
+      }
       lastX = e.clientX;
       lastY = e.clientY;
     });
-    root.addEventListener("pointerup", (e) => {
-      if (e.pointerId === activeId) finishSwipe(e.clientX, e.clientY);
+    window.addEventListener("pointerup", (e) => {
+      if (x0 !== null && e.pointerId === activeId)
+        finishSwipe(e.clientX, e.clientY);
     });
-    root.addEventListener("pointercancel", (e) => {
-      if (e.pointerId === activeId) finishSwipe(lastX, lastY);
+    window.addEventListener("pointercancel", (e) => {
+      if (x0 === null || e.pointerId !== activeId) return;
+      if (mode === "stack") finishSwipe(lastX, lastY);
+      else resetSwipe();
     });
-    if (mode === "stack")
-      root.addEventListener("dragstart", (e) => e.preventDefault());
+    root.addEventListener("dragstart", (e) => e.preventDefault());
+    root.addEventListener(
+      "click",
+      (e) => {
+        if (!swiped) return;
+        swiped = false;
+        if (e.detail > 0) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true,
+    );
   }
   if (has("click"))
     slides.forEach((s) =>
@@ -539,7 +587,6 @@ function carousel(root) {
   let touched = 0;
   let visible = true;
   function interact() {
-    cancelScroll();
     touched = Date.now();
     if (has("stop-on-interact")) stopped = true;
   }

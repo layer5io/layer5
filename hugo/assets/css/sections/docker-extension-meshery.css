@@ -25,7 +25,7 @@
 .docker-ext .docker-ext__logo { height: 12rem; width: auto; }
 @media screen and (max-width: 768px) {
   .docker-ext__header { min-height: 20rem; text-align: center; justify-content: center; align-items: center; }
-  .docker-ext .docker-ext__logo { display: block; margin: auto; height: 5rem; width: auto; }
+  .docker-ext .docker-ext__logo { display: block; margin: 1rem auto; height: 5rem; width: auto; }
 }
 
 /* ---------- Body ---------- */
