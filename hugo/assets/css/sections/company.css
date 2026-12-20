@@ -397,7 +397,7 @@ html[data-theme="dark"] .brand-page .project__block__inner:hover { box-shadow: 0
   background: #00b39f; color: #ffffff; transition: var(--ease-theme);
 }
 .faq__item summary::-webkit-details-marker { display: none; }
-.faq__item[open]:not(.is-closing) summary { background: #8c8c8c; }
+.faq__item[open]:not(.is-closing) summary { background: #555555; }
 [data-theme="dark"] .faq__item[open]:not(.is-closing) summary { background: #1e2117; }
 .faq__question { flex: 1; font-size: 18px; font-weight: 700; line-height: normal; }
 /* Live: the chevron is absolutely placed, so the question text uses the full row width. */
