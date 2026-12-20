@@ -226,12 +226,8 @@ a:hover {
 }
 
 ::selection {
-  background-color: var(--color-brand-strong);
+  background-color: #00b39f;
   color: #ffffff;
-}
-/* Dark theme: --color-brand-strong is Keppel; white on it is 2.64:1 (DESIGN.md §10.1), so use the on-accent ink. */
-html[data-theme="dark"] ::selection {
-  color: var(--on-accent);
 }
 
 h1, h2, h3, h4, h5, h6 {
