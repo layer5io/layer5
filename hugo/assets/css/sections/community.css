@@ -41,6 +41,8 @@ main:has(> .cm-page) { padding-block: 0; }
 .cm-page h1, .cm-page h2, .cm-page h3, .cm-page h4, .cm-page h5 { margin: 0; line-height: normal; letter-spacing: normal; }
 .cm-page h2 { font-size: 2.125rem; font-weight: 600; }
 .cm-page p { margin: 0 0 1rem; }
+:where(.cm-page) a:not(.btn) { color: var(--cm-green); }
+:where(html[data-theme="dark"] .cm-page) a:not(.btn) { color: var(--cm-keppel); }
 .cm-page .btn { font-weight: 400; text-transform: capitalize; }
 .cm-h1 { font-size: 3.125rem !important; font-weight: 700 !important; }
 .cm-kicker { margin: .5rem 0 !important; font-family: var(--font-heading); font-size: 1.75rem; font-weight: 500; line-height: normal; }
