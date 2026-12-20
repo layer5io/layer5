@@ -15,7 +15,8 @@
   .kv-btns { flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
 }
 
-/* kanvas-design-hero.js (final, in-view state: the locator has dropped onto the visible map) */
+/* kanvas-design-hero.js: the locator drops onto the map and the map fades in while the map is in view (script in
+   KanvasHeroSection.html). Without JS or with reduced motion it stays in the final, in-view state. */
 .kd-hero {
   display: flex;
   flex-direction: row;
@@ -39,7 +40,11 @@
 .kd-hero__image img { display: inline; height: auto; }
 .kd-hero__image .themed-img { display: contents; }
 .kd-hero__locator { z-index: 1; transform: translateY(5rem); transition: 1s; }
-.kd-hero__map { z-index: 0; opacity: 1; }
+.kd-hero__map { z-index: 0; opacity: 1; transition: opacity 1s ease 0.5s; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .kd-hero__image[data-animate]:not(.is-visible) .kd-hero__locator { transform: none; }
+  .kd-hero__image[data-animate]:not(.is-visible) .kd-hero__map { opacity: 0; transition: opacity 0.5s ease; }
+}
 @media (max-width: 767px) {
   .kd-hero { flex-direction: column-reverse; text-align: center; }
   .kd-hero__text { max-width: 100%; margin-top: 15%; }
