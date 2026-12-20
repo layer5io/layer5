@@ -30,6 +30,9 @@
   transition: var(--ease-theme);
   --c-arrow-x: .5rem; --c-arrow-size: 3.5rem;
 }
+.upcoming__slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.upcoming__slides::-webkit-scrollbar { display: none; }
+.upcoming__slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
 .upcoming__img { display: flex; align-items: center; justify-content: center; height: 18rem; max-height: min(20rem, 45vh); padding: .75rem; overflow: hidden; }
 .upcoming__img a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 .upcoming__img img { width: 100%; height: 100%; object-fit: contain; transition: transform .4s ease; }

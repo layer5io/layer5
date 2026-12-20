@@ -4,10 +4,10 @@
   (swap mode, declared by events/list.html) runs the prev/next arrows, dots, swipe and the arrow keys.
 */ -}}
 {{- with . }}
-<div class="upcoming" data-island="events-upcoming" role="region" aria-roledescription="carousel" aria-label="Upcoming events" data-carousel="swap" data-carousel-slides=".upcoming__slide" data-carousel-arrows>
-  <div class="upcoming__slides">
+<div class="upcoming" data-island="events-upcoming" role="region" aria-roledescription="carousel" aria-label="Upcoming events" data-carousel="scroll" data-carousel-loop data-carousel-slides=".upcoming__slide" data-carousel-arrows>
+  <div class="upcoming__slides" data-carousel-track>
     {{- range $i, $p := . }}
-    <div class="upcoming__slide" id="upcoming-{{ $i }}" role="group" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ len $ }}"{{ if $i }} hidden{{ end }}>
+    <div class="upcoming__slide" id="upcoming-{{ $i }}" role="group" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ len $ }}">
       <div class="upcoming__img">
         <a href="{{ .RelPermalink }}" aria-label="View event: {{ .Title }}">{{ partial "image-thumbnail.html" (dict "page" . "alt" .Title "eager" (eq $i 0) "sizes" "(min-width: 50rem) 480px, 90vw") }}</a>
       </div>
