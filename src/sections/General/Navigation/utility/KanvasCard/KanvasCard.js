@@ -9,7 +9,8 @@ import SupportingArrows from "../../../../sections/Kanvas/Kanvas-collaborate/ima
 import EmptyLight from "../../../../sections/Kanvas/Kanvas-collaborate/images/banner-transitions/empty-light.svg";
 import EmptyDark from "../../../../sections/Kanvas/Kanvas-collaborate/images/banner-transitions/empty-dark.svg";
 import { useInView } from "react-intersection-observer";
-import { useStyledDarkMode } from "../../../../theme/app/useStyledDarkMode";
+import { useStyledDarkMode } from "../../../../../theme/app/useStyledDarkMode";
+import KanvasCardWrapper from "./kanvasCard.style";
 
 const KanvasCard = () => {
   const { isDark } = useStyledDarkMode();
@@ -26,7 +27,7 @@ const KanvasCard = () => {
   }, [inView, imageInView]);
 
   return (
-    <div className="transition-container" ref={transitionRef}>
+  <KanvasCardWrapper className="transition-container" ref={transitionRef}>
       <img className="canvas" src={isDark ? EmptyDark : EmptyLight} alt="" />
       <ServiceIntefaceImage className="service-interface" alt="ServiceIntefaceImage" />
       <IngressGatewayImage alt="IngressGatewayImage" className={imageInView ? "ingress-gateway-transition ingress-gateway" : "ingress-gateway"} />
@@ -34,7 +35,7 @@ const KanvasCard = () => {
       <PodImage className={imageInView ? "pod-transition pod" : "pod"} alt="PodImage" />
       <PrometheusImage className={imageInView ? "prometheus-transition prometheus" : "prometheus"} alt="PrometheusImage" />
       <img className={imageInView ? "supporting-arrows-transition supporting-arrows" : "supporting-arrows"} src={SupportingArrows} alt="" />
-    </div>
+  </KanvasCardWrapper>
   );
 };
 
