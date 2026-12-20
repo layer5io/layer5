@@ -9,7 +9,8 @@
 [data-carousel="scroll"] [data-carousel-track] > * { scroll-snap-align: start; }
 [data-carousel-center] [data-carousel-track] > * { scroll-snap-align: center; }
 [data-carousel] :focus-visible, [data-carousel]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-[data-carousel="stack"] { touch-action: pan-y; cursor: grab; user-select: none; }
+[data-carousel="swap"], [data-carousel="stack"] { touch-action: pan-y; }
+[data-carousel="stack"] { cursor: grab; user-select: none; }
 /* Swap mode: the slide that comes in fades in (react-slick slid it; no motion under reduced motion). */
 @media (prefers-reduced-motion: no-preference) {
   [data-carousel="swap"].c-anim .c-slide:not([hidden]) { animation: c-in .4s ease; }
