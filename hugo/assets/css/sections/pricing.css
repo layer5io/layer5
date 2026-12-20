@@ -73,8 +73,9 @@ main:has(> .osp-page) { padding-block: 0; }
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 25rem;
+  height: 22rem;
 }
+@media (min-width: 1400px) { .pricing-headers { height: 25rem; } }
 @media (min-width: 2048px) { .pricing-headers { height: 30rem; } }
 .pricing-page .pricing-headers__title {
   margin: 2rem 0 1rem;
@@ -102,8 +103,8 @@ main:has(> .osp-page) { padding-block: 0; }
    It needs a real line-height (0-height legends do not notch) and the same inset as the live site. */
 .pricing-currency {
   position: relative;
-  width: 140px;
-  min-width: 140px;
+  width: 150px;
+  min-width: 150px;
   height: 54px;
   /* 54px plus the -8px offset lines the fieldset up with the 46px hero toggle, legend notch included. */
   margin: -8px 0 0;
@@ -138,8 +139,50 @@ main:has(> .osp-page) { padding-block: 0; }
   line-height: 1.4375em;
   cursor: pointer;
 }
-.pricing-currency select option { background-color: var(--pr-card); color: #000000; }
-[data-theme="dark"] .pricing-currency select option { background-color: var(--pr-card); color: var(--pr-heading); }
+.pricing-currency select option {
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 6px 16px;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+}
+.pricing-currency select option:checked { background: rgb(25 118 210 / 0.12); color: #000000; }
+.pricing-currency select option:hover { background: rgb(0 0 0 / 0.04); }
+@supports (appearance: base-select) {
+  .pricing-currency select { appearance: base-select; }
+  .pricing-currency select::picker-icon { display: none; }
+  .pricing-currency select::picker(select) {
+    appearance: base-select;
+    margin-block-start: 0;
+    padding: 8px 0;
+    border: 1px solid rgb(0 0 0 / 0.12);
+    border-radius: 4px;
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 5px 5px -3px rgb(0 0 0 / 0.2), 0 8px 10px 1px rgb(0 0 0 / 0.14), 0 3px 14px 2px rgb(0 0 0 / 0.12);
+  }
+  .pricing-currency select option {
+    box-sizing: border-box;
+    min-height: 36px;
+    padding: 6px 16px;
+    background: transparent;
+    color: #000000;
+    font-family: Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+  }
+  .pricing-currency select option::checkmark { display: none; }
+  .pricing-currency select option:hover { background: rgb(0 0 0 / 0.04); }
+  .pricing-currency select option:checked { background: rgb(25 118 210 / 0.12); color: #000000; }
+  .pricing-currency select option:checked:hover { background: rgb(25 118 210 / 0.16); }
+  .pricing-currency select option:focus-visible {
+    outline: none;
+    border: 0;
+    box-shadow: none;
+    background: rgb(0 0 0 / 0.08);
+  }
+}
 
 /* Monthly / Yearly toggle (PricingAddons/styles.js toggleButtonStyles + index.js custom overrides) */
 .period-toggle {
@@ -242,23 +285,29 @@ main:has(> .osp-page) { padding-block: 0; }
   line-height: normal;
   text-align: center;
 }
-.price-container { max-width: 100%; }
+.price-container { max-width: 100%; container-type: inline-size; }
 .price-container .price {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
+  max-width: 100%;
   row-gap: 0.2rem;
   font-weight: bold;
   color: var(--pr-primary);
 }
-.price-container .price-amount { font-size: clamp(1.45rem, 2.1vw, 2.35rem); color: var(--pr-primary); }
+.price-container .price-amount {
+  max-width: 100%;
+  font-size: clamp(1.45rem, 24cqw, 3rem);
+  white-space: nowrap;
+  color: var(--pr-primary);
+}
 .price-container .price-amount > sup { font-size: 1rem; font-weight: 200; }
 .price-container .currency { font-size: 0.65rem; font-weight: normal; }
 .price-container .price-per {
   margin-left: 0.25rem;
   align-self: center;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 200;
   letter-spacing: -0.025rem;
 }
