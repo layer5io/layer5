@@ -197,6 +197,12 @@
       primaryNav.hidden = true;
     };
 
+    const NAV_SCROLL_KEY = "l5-nav-scroll";
+    primaryNav.addEventListener("click", (event) => {
+      if (event.target.closest("a[href]")) {
+        try { sessionStorage.setItem(NAV_SCROLL_KEY, String(primaryNav.scrollTop)); } catch {}
+      }
+    });
     const setNavigationOpen = (open, immediate = false) => {
       mobileNavButton.setAttribute("aria-expanded", String(open));
       mobileNavButton.setAttribute(
@@ -210,6 +216,10 @@
         requestAnimationFrame(() => {
           if (mobileNavButton.getAttribute("aria-expanded") === "true") {
             primaryNav.classList.add("nav-open");
+            try {
+              const saved = sessionStorage.getItem(NAV_SCROLL_KEY);
+              if (saved !== null) primaryNav.scrollTop = Number(saved) || 0;
+            } catch {}
           }
         });
         return;
