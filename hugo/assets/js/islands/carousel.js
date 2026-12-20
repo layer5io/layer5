@@ -33,6 +33,7 @@ import {
   stops,
   nearest,
   step,
+  swipeStep,
   stackOffset,
   ms,
   easeInOutCubic,
@@ -42,6 +43,7 @@ const mq = (q) => !q || window.matchMedia(q).matches;
 let uid = 0;
 
 function carousel(root) {
+  if (root.classList.contains("c-ready")) return;
   const opt = (n) => root.getAttribute(`data-carousel-${n}`);
   const has = (n) => root.hasAttribute(`data-carousel-${n}`);
   const mode = root.dataset.carousel || "scroll";
@@ -424,20 +426,33 @@ function carousel(root) {
     let lastX = 0;
     let lastY = 0;
     let activeId = null;
+    const resetSwipe = () => {
+      x0 = null;
+      activeId = null;
+    };
     const finishSwipe = (x, y) => {
       if (x0 === null) return;
       const dx = x - x0;
       const dy = y - y0;
-      x0 = null;
-      activeId = null;
-      swiped = Math.abs(dx) > 25 && Math.abs(dx) > Math.abs(dy);
+      resetSwipe();
+      const dir = swipeStep(dx, dy);
+      swiped = dir !== 0;
       if (swiped) {
         interact();
-        move(dx < 0 ? 1 : -1);
+        move(dir);
       }
     };
     root.addEventListener("pointerdown", (e) => {
-      if (activeId !== null) return;
+      if (!live()) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      swiped = false;
+      if (
+        e.target.closest(
+          "[data-carousel-dot], [data-carousel-prev], [data-carousel-next]",
+        )
+      )
+        return;
+      if (activeId !== null && e.pointerId !== activeId) return;
       activeId = e.pointerId;
       x0 = lastX = e.clientX;
       y0 = lastY = e.clientY;
@@ -451,19 +466,37 @@ function carousel(root) {
         } catch {}
       }
     });
-    root.addEventListener("pointermove", (e) => {
+    window.addEventListener("pointermove", (e) => {
       if (x0 === null || e.pointerId !== activeId) return;
+      if (e.pointerType === "mouse" && e.buttons === 0) {
+        resetSwipe();
+        return;
+      }
       lastX = e.clientX;
       lastY = e.clientY;
     });
-    root.addEventListener("pointerup", (e) => {
-      if (e.pointerId === activeId) finishSwipe(e.clientX, e.clientY);
+    window.addEventListener("pointerup", (e) => {
+      if (x0 !== null && e.pointerId === activeId)
+        finishSwipe(e.clientX, e.clientY);
     });
-    root.addEventListener("pointercancel", (e) => {
-      if (e.pointerId === activeId) finishSwipe(lastX, lastY);
+    window.addEventListener("pointercancel", (e) => {
+      if (x0 === null || e.pointerId !== activeId) return;
+      if (mode === "stack") finishSwipe(lastX, lastY);
+      else resetSwipe();
     });
-    if (mode === "stack")
-      root.addEventListener("dragstart", (e) => e.preventDefault());
+    root.addEventListener("dragstart", (e) => e.preventDefault());
+    root.addEventListener(
+      "click",
+      (e) => {
+        if (!swiped) return;
+        swiped = false;
+        if (e.detail > 0) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true,
+    );
   }
   if (has("click"))
     slides.forEach((s) =>
