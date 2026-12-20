@@ -16,6 +16,7 @@
 .spe-header__buttons { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
 .spe-header__doc-btn { display: inline-flex; align-items: center; padding: 14px; color: var(--g-tertiary); font-weight: 400; text-decoration: none; transition: color 0.2s ease; }
 .spe-header__doc-btn:hover, .spe-header__doc-btn:focus-visible { color: var(--g-secondary); text-decoration: none; }
+.spe-header__doc-btn:focus-visible { outline: 3px solid var(--g-secondary); outline-offset: 3px; border-radius: 4px; }
 .spe .spe-header__image { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; cursor: zoom-in; }
 .spe-header__image img { width: 100%; max-width: 100%; height: auto; }
 @media screen and (max-width: 992px) {
