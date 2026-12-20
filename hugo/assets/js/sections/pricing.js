@@ -15,6 +15,7 @@
       if (desc) {
         desc.classList.toggle("is-open", open);
         desc.setAttribute("aria-hidden", String(!open));
+        desc.inert = !open;
       }
     }
   });

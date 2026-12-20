@@ -323,27 +323,30 @@ main:has(> .osp-page) { padding-block: 0; }
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition: grid-template-rows 0.3s ease, opacity 0.25s ease;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s ease, opacity 0.25s ease, visibility 0s 0.3s;
 }
 .feature-details__desc.is-open {
   grid-template-rows: 1fr;
   opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 0.3s ease, opacity 0.25s ease, visibility 0s;
 }
-.feature-details__desc p {
+.feature-details__desc-inner {
   min-height: 0;
   overflow: hidden;
-  margin: 0;
-  padding: 0 0.5rem;
+}
+.feature-details__desc p {
+  margin: 0.5rem 0 1rem;
+  padding: 0.5rem;
   border-radius: 0.25rem;
   background: var(--pr-feature-desc-bg);
   color: var(--pr-feature);
   font-size: 0.85rem;
   line-height: 1rem;
-  transition: margin 0.3s ease, padding 0.3s ease;
 }
-.feature-details__desc.is-open p {
-  margin: 0.5rem 0 1rem;
-  padding: 0.5rem;
+@media (prefers-reduced-motion: reduce) {
+  .feature-details__desc, .feature-details__desc.is-open { transition: none; }
 }
 
 /* ---------- Enterprise add-ons (components/Pricing/PricingAddons, initial state) ---------- */
