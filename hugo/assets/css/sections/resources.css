@@ -154,8 +154,10 @@
 .rn-toolbar__sort { flex: 0 0 30%; min-width: 0; }
 .rn-toolbar__search { flex: 0 0 50%; min-width: 0; }
 @media (max-width: 990px) {
+  .rn-hub__row { position: relative; }
   .rn-toolbar { flex-direction: column; align-items: stretch; }
-  .rn-toolbar__sort, .rn-toolbar__search { flex: 0 0 100%; width: 100%; max-width: 100%; }
+  .rn-toolbar__sort { position: absolute; top: 0; right: 15px; width: auto; }
+  .rn-toolbar__search { flex: 0 0 100%; width: 100%; max-width: 100%; }
 }
 .rn-sort { position: relative; display: flex; width: 120px; }
 .rn-sort select {
