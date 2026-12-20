@@ -5,6 +5,10 @@
   overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: auto;
   scrollbar-width: none;
 }
+/* Desktop mouse/trackpad: advance scroll carousels via arrows/dots only; keep native swipe on touch devices. */
+@media (hover: hover) and (pointer: fine) {
+  [data-carousel="scroll"] [data-carousel-track] { overflow-x: hidden; }
+}
 [data-carousel="scroll"] [data-carousel-track]::-webkit-scrollbar { display: none; }
 [data-carousel="scroll"] [data-carousel-track] > * { scroll-snap-align: start; }
 [data-carousel-center] [data-carousel-track] > * { scroll-snap-align: center; }
