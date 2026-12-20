@@ -226,12 +226,8 @@ a:hover {
 }
 
 ::selection {
-  background-color: var(--color-brand-strong);
+  background-color: #00b39f;
   color: #ffffff;
-}
-/* Dark theme: --color-brand-strong is Keppel; white on it is 2.64:1 (DESIGN.md §10.1), so use the on-accent ink. */
-html[data-theme="dark"] ::selection {
-  color: var(--on-accent);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -376,6 +372,8 @@ html[data-theme="dark"] .mega { --mega-ink: #ffffff; --mega-bg: #121212; --mega-
 .mega__thumb { display: block; height: 160px; max-width: 100%; margin: 0 auto; overflow: hidden; border-radius: 10px; }
 .mega__thumb img { display: block; width: 240px; max-width: 100%; height: 160px; object-fit: cover; }
 .mega__thumb--logo img { width: auto; max-width: 240px; object-fit: contain; }
+.mega__thumb--event { display: flex; align-items: center; justify-content: center; width: 240px; }
+.mega__thumb--event img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .mega__post-title {
   display: -webkit-box; margin: 20px 0; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   font-size: 16px; font-weight: 600; line-height: 28px; color: var(--mega-title); transition: color var(--ease-theme);
@@ -454,7 +452,20 @@ html:not([data-theme="dark"]) .theme-toggle__icon {
   .brand__logo { width: 130px; }
   .mobile-nav-toggle:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0 24px 0 0; padding: 0; border: 0; background: transparent; color: var(--menu-color); cursor: pointer; transition: color var(--ease-theme); }
   .mobile-nav-toggle .icon-close, .mobile-nav-toggle[aria-expanded="true"] .icon-bars { display: none; }
-  .mobile-nav-toggle[aria-expanded="true"] .icon-close { display: block; }
+  .mobile-nav-toggle .icon-bars { animation: open-icon 0.3s ease-in; }
+  .mobile-nav-toggle[aria-expanded="true"] .icon-close { display: block; animation: close-icon 0.3s ease-in; }
+  @keyframes open-icon {
+    from { opacity: 0; }
+    to { opacity: 1; }
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+  }
+  @keyframes close-icon {
+    from { opacity: 0; }
+    to { opacity: 1; }
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(180deg); }
+  }
   .tools { order: 3; margin-right: 0; }
   .tools .btn-nav, .header-search { display: none; }
   .account { margin: 0 .5rem 0 0; }
@@ -1331,12 +1342,6 @@ textarea:focus {
 }
 .scroll-to-top[hidden] {
   display: none;
-}
-.scroll-to-top:hover {
-  background-color: var(--color-brand-strong);
-}
-:where(html[data-theme="dark"]) .scroll-to-top:hover {
-  color: var(--on-accent);
 }
 .scroll-to-top:focus-visible {
   outline: 3px solid var(--color-brand-strong);

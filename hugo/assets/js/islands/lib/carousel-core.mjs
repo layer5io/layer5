@@ -27,6 +27,15 @@ export function step(cur, delta, count, loop) {
   return Math.max(0, Math.min(count - 1, n));
 }
 
+/* Direction of a completed pointer swipe (1 = next, -1 = previous, 0 = ignore small moves and vertical drags). */
+export function swipeStep(dx, dy, threshold = 25) {
+  return Math.abs(dx) > threshold && Math.abs(dx) > Math.abs(dy)
+    ? dx < 0
+      ? 1
+      : -1
+    : 0;
+}
+
 /* Stack ("cards") offset of slide i when slide active is on top: 0 = top, 1 = next card behind it, … */
 export const stackOffset = (i, active, count) => ((i - active) % count + count) % count;
 

@@ -56,7 +56,25 @@
   color: var(--dg-muted);
 }
 .cnm--cnm-diagram .fh__image { padding: 0 1rem; perspective: 1000px; }
-.cnm--cnm-diagram .fh__image img { display: block; width: 100%; margin: 2rem auto; }
+.cnm--cnm-diagram .fh__image img {
+  display: block;
+  width: 100%;
+  margin: 2rem auto;
+  transform: rotateX(0deg);
+  transform-origin: top center;
+  transition: transform 0.3s ease-out;
+}
+@supports (animation-timeline: view()) {
+  .cnm--cnm-diagram .fh__image img {
+    animation: cnm-hero-backward 1s linear both;
+    animation-timeline: view(block);
+    animation-range: entry 100% exit 100%;
+  }
+}
+@keyframes cnm-hero-backward {
+  from { transform: rotateX(0deg); }
+  to { transform: rotateX(-18deg); }
+}
 @media (max-width: 768px) {
   .cnm--cnm-diagram .fh__heading { font-size: 2.75rem; }
   .cnm--cnm-diagram .fh__text { font-size: 1.25rem; line-height: 1.5rem; }
@@ -136,6 +154,9 @@
   font-size: 1.5rem;
   font-weight: 400;
   text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cnm--cnm-diagram .fh__image img { animation: none; transform: none; transition: none; }
 }
 @media (max-width: 62rem) {
   .cnm--cnm-diagram .rp h2 { font-size: 1.75rem; }

@@ -500,7 +500,7 @@ main:has(> .osp-page) { padding-block: 0; }
 .type-three-quote-base { padding: 60px; border-radius: 10px; background: linear-gradient(250deg, rgb(71 126 150) 0%, rgb(0 179 159) 35%, rgb(60 73 79) 100%); color: #ffffff; font-weight: bold; }
 .type-three-quote-meta { display: flex; margin-top: 30px; padding-top: 20px; border-top: 2px dotted #ffffff; }
 .type-three-quote-source { font-size: 10pt; }
-.type-three-quote-qmark { position: absolute; top: 140px; right: 5px; font-size: 280pt; line-height: normal; color: #ffffff; opacity: 0.18; user-select: none; pointer-events: none; }
+.type-three-quote-qmark { position: absolute; top: 140px; right: 5px; font-family: var(--font-body); font-size: 280pt; line-height: 28px; color: #ffffff; opacity: 0.18; user-select: none; pointer-events: none; }
 .type-three-quote-userpic { width: 90px; height: 90px; margin-right: 20px; }
 
 @media (max-width: 768px) {
@@ -512,7 +512,6 @@ main:has(> .osp-page) { padding-block: 0; }
   .type-three-quote-base { padding-left: 40px; padding-right: 40px; }
   .type-three-quote-meta { flex-direction: column; text-align: center; }
   .type-three-quote-userpic { margin: 0 auto 10px; }
-  .pricing-reviews .bq-section { padding: 0; }
   .type-one-quote-base, .type-two-quote-base { padding-left: 30px; padding-right: 30px; }
 }
 
