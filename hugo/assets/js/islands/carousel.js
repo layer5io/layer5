@@ -285,8 +285,6 @@ function carousel(root) {
       cancelAnimationFrame(tweenRaf);
       tweenRaf = 0;
     }
-    tweenTarget = null;
-    track.style.scrollSnapType = "";
   };
   const rotate = (dir) => {
     const els = measure();
