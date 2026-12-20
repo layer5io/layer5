@@ -594,6 +594,9 @@ main:has(> .osp-page) { padding-block: 0; }
   transition: visibility 0s;
 }
 .pricing-faq__filters[hidden] .pricing-faq__filters-inner { visibility: hidden; transition: visibility 0s 0.35s; }
+@media (prefers-reduced-motion: reduce) {
+  .pricing-faq__filters, .pricing-faq__filters-inner, .pricing-faq__answer { transition: none; }
+}
 .pricing-faq__filters fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .pricing-faq .filter-title { display: block; width: 100%; margin-bottom: 1rem; padding-bottom: 0.5rem; color: var(--pr-primary); font-family: var(--font-heading); font-size: 1.75rem; font-weight: 500; text-align: center; }
 .pricing-faq .filter-options { display: flex; flex-wrap: wrap; gap: 1rem; }
