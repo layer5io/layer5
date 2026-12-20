@@ -208,6 +208,7 @@
 .dd__diagram { align-self: center; width: 100%; opacity: 0; transform: scale(0.92) translateY(16px); transition: opacity 1.2s ease-out, transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); will-change: transform, opacity; }
 .dd__diagram.is-in-view { opacity: 1; transform: scale(1) translateY(0); }
 .dd__diagram img { display: block; width: 100%; }
+.dd__diagram.is-in-view img { animation: dd-float 6s ease-in-out infinite; }
 @keyframes dd-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
