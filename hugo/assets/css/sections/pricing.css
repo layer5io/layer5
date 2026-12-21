@@ -319,6 +319,23 @@ main:has(> .osp-page) { padding-block: 0; }
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .feature-details__toggle[aria-expanded="true"] .feature-details__icon { transform: rotate(90deg); }
+.feature-details__desc {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s ease, opacity 0.25s ease, visibility 0s 0.3s;
+}
+.feature-details__desc.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 0.3s ease, opacity 0.25s ease, visibility 0s;
+}
+.feature-details__desc-inner {
+  min-height: 0;
+  overflow: hidden;
+}
 .feature-details__desc p {
   margin: 0.5rem 0 1rem;
   padding: 0.5rem;
@@ -327,6 +344,9 @@ main:has(> .osp-page) { padding-block: 0; }
   color: var(--pr-feature);
   font-size: 0.85rem;
   line-height: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-details__desc, .feature-details__desc.is-open { transition: none; }
 }
 
 /* ---------- Enterprise add-ons (components/Pricing/PricingAddons, initial state) ---------- */
@@ -566,14 +586,37 @@ main:has(> .osp-page) { padding-block: 0; }
 .pricing-btn:hover, .pricing-btn:focus-visible { box-shadow: var(--shadow-button-hover); }
 .pricing-faq__filters {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 24px;
+  grid-template-rows: 1fr;
   margin-bottom: 24px;
   padding: 24px;
   border: 1px solid var(--pr-addon-divider);
   border-radius: 8px;
+  opacity: 1;
+  overflow: hidden;
+  transition: grid-template-rows 0.35s ease, opacity 0.3s ease, margin-bottom 0.35s ease, padding 0.35s ease, border-width 0.35s ease;
 }
-.pricing-faq__filters[hidden] { display: none; }
+.pricing-faq__filters[hidden] {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-bottom: 0;
+  padding-block: 0;
+  border-width: 0;
+  pointer-events: none;
+}
+.pricing-faq__filters-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  min-height: 0;
+  overflow: hidden;
+  visibility: visible;
+  transition: visibility 0s;
+}
+.pricing-faq__filters[hidden] .pricing-faq__filters-inner { visibility: hidden; transition: visibility 0s 0.35s; }
+@media (prefers-reduced-motion: reduce) {
+  .pricing-faq__filters, .pricing-faq__filters-inner, .pricing-faq__answer { transition: none; }
+}
 .pricing-faq__filters fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .pricing-faq .filter-title { display: block; width: 100%; margin-bottom: 1rem; padding-bottom: 0.5rem; color: var(--pr-primary); font-family: var(--font-heading); font-size: 1.75rem; font-weight: 500; text-align: center; }
 .pricing-faq .filter-options { display: flex; flex-wrap: wrap; gap: 1rem; }
@@ -601,11 +644,13 @@ main:has(> .osp-page) { padding-block: 0; }
   transition: background 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .pricing-faq__item summary::-webkit-details-marker { display: none; }
-.pricing-faq__item[open] summary { background: var(--pr-faq-open); }
+.pricing-faq__item[open]:not(.is-closing) summary { background: var(--pr-faq-open); }
 .pricing-faq__q { flex: 1; padding-right: 2rem; color: #ffffff; font-family: "Qanelas Soft", "Qanelas Soft", sans-serif; font-size: 18px; font-weight: 700; line-height: 22px; }
 .pricing-faq__item summary svg { position: absolute; right: 1.5rem; top: 50%; width: 22px; height: 22px; fill: #ffffff; transform: translateY(-50%); transition: transform 0.25s ease-in-out; }
-.pricing-faq__item[open] summary svg { transform: translateY(-50%) rotate(180deg); }
-.pricing-faq__answer { padding: 0 0.625rem; }
+.pricing-faq__item[open]:not(.is-closing) summary svg { transform: translateY(-50%) rotate(180deg); }
+.pricing-faq__answer { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.35s ease, opacity 0.25s ease; }
+.pricing-faq__item[open]:not(.is-closing) .pricing-faq__answer { grid-template-rows: 1fr; opacity: 1; }
+.pricing-faq__answer-inner { min-height: 0; overflow: hidden; padding: 0 0.625rem; }
 .pricing-faq__answer ul { margin: 1rem 0; }
 .pricing-faq__answer p { font-size: 16px; font-weight: 300; }
 .pricing-faq .faqbutton { margin-bottom: 1.25rem; text-align: center; }

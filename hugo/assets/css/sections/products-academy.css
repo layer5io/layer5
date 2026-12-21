@@ -139,16 +139,18 @@
 .academy__swiper-stack { position: relative; display: grid; list-style: none; margin: 0; padding: 0; }
 .academy__swiper-slide {
   --k: 0;
+  --dir: 1;
   grid-area: 1 / 1;
   border-radius: 20px;
   z-index: calc(10 - var(--k));
   --s: 1;
-  /* EffectCards: offset (8 - 0.75k)% * k, rotate 2deg * k, translateZ(-100px * k) under 1200px perspective. */
-  transform: translateX(calc((8% - 0.75% * var(--k)) * var(--k))) rotate(calc(2deg * var(--k))) scale(var(--s));
+  /* EffectCards: fan cards on both left and right behind the active card. */
+  transform: translateX(calc((8% - 0.75% * var(--k)) * var(--k) * var(--dir))) rotate(calc(2deg * var(--k) * var(--dir))) scale(var(--s));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
-.academy__swiper-slide[data-i="1"] { --k: 1; --s: 0.923; }
-.academy__swiper-slide[data-i="2"] { --k: 2; --s: 0.857; }
-.academy__swiper-slide[data-i="3"] { --k: 3; --s: 0.8; }
+.academy__swiper-slide[data-i="1"] { --k: 1; --dir: 1; --s: 0.923; }
+.academy__swiper-slide[data-i="2"] { --k: 1; --dir: -1; --s: 0.923; z-index: 8; }
+.academy__swiper-slide[data-i="3"] { --k: 2; --dir: -1; --s: 0.857; z-index: 7; }
 .academy__swiper-slide:not([data-i="0"]) .academy__swiper-card { filter: brightness(0.85); }
 .academy__swiper-card {
   display: flex; flex-direction: column; align-items: center; justify-content: center;

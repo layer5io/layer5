@@ -15,8 +15,8 @@
   {{- with .Params.author }}
   {{- $m := index (where (where site.RegularPages "Section" "members") "Params.name" .) 0 }}
   <div class="rn-header__byline">
-    <span class="rn-header__label">By:</span> <span>{{ with $m }}<a href="{{ .RelPermalink }}">{{ $.Params.author }}</a>{{ else }}{{ . }}{{ end }}</span>
-    {{- if not $.Date.IsZero }} <span class="rn-header__label">On:</span> <span><time datetime="{{ $.Date.Format "2006-01-02" }}">{{ partial "sections/resources/date.html" (dict "date" $.Date "style" "long") }}</time></span>{{ end }}
+    <div class="rn-header__meta-item"><span class="rn-header__label">By:</span> <span>{{ with $m }}<a href="{{ .RelPermalink }}">{{ $.Params.author }}</a>{{ else }}{{ . }}{{ end }}</span></div>
+    {{- if not $.Date.IsZero }}<div class="rn-header__meta-item"><span class="rn-header__label">On:</span> <span><time datetime="{{ $.Date.Format "2006-01-02" }}">{{ partial "sections/resources/date.html" (dict "date" $.Date "style" "long") }}</time></span></div>{{ end }}
   </div>
   {{- end }}
 </header>

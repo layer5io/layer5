@@ -142,7 +142,14 @@
 .op-views h4 { max-width: 90%; }
 .op-views__image { position: relative; display: flex; justify-content: center; flex: 0 0 50%; max-width: 50%; }
 .op-views__image img { width: 70%; height: auto; }
-.op-views__image .op-views__levels { position: absolute; top: 0; left: 15%; }
+.op-views__image .op-views__levels { position: absolute; top: 0; left: 15%; opacity: 0; transform: translateY(24px); transition: opacity 1.2s ease-out, transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); will-change: opacity, transform; }
+.op-views__image.is-in-view .op-views__levels { opacity: 1; transform: translateY(0); }
+
+/* Kanvas Designer hero locator drops smoothly onto the Meshery hub on enter (from above or below). */
+.kd-hero__image .kd-hero__locator { transform: translateY(0); transition: transform 1.25s cubic-bezier(0.2, 0.8, 0.2, 1); will-change: transform; }
+.kd-hero__image.is-in-view .kd-hero__locator { transform: translateY(6.25rem); }
+.kd-hero__image .kd-hero__map { opacity: 0; transform: scale(0.92); transform-origin: center center; transition: opacity 1.1s ease-out 0.15s, transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s; }
+.kd-hero__image.is-in-view .kd-hero__map { opacity: 1; transform: scale(1); }
 @media (max-width: 767px) {
   .op-views__section { flex-direction: column-reverse; text-align: center; }
   .op-views__text { max-width: 100%; justify-content: center; text-align: center; }
@@ -198,8 +205,21 @@
 }
 .dd__description { margin-top: 1rem; }
 .cnm--kanvas-operate .dd__description p { color: inherit; }
-.dd__diagram { align-self: center; width: 100%; }
+.dd__diagram { align-self: center; width: 100%; opacity: 0; transform: scale(0.92) translateY(16px); transition: opacity 1.2s ease-out, transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); will-change: transform, opacity; }
+.dd__diagram.is-in-view { opacity: 1; transform: scale(1) translateY(0); }
 .dd__diagram img { display: block; width: 100%; }
+.dd__diagram.is-in-view img { animation: dd-float 6s ease-in-out infinite; }
+@keyframes dd-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op-views__image .op-views__levels,
+  .kd-hero__image .kd-hero__locator,
+  .kd-hero__image .kd-hero__map,
+  .dd__diagram { opacity: 1; transform: none; transition: none; }
+  .dd__diagram.is-in-view img { animation: none; }
+}
 @media (max-width: 1600px) {
   .dd__section { margin: 0 auto; }
   .dd .dd__left-col { flex: 0 0 75%; max-width: 85%; }

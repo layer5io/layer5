@@ -330,25 +330,6 @@ main:has(> .cm-adventures) { padding-block: 0; }
 .cm-adventures__band h1 { line-height: 10rem; }
 .hb-card--static:hover { scale: 1.07; }
 
-/* subscribe band (sections/subscribe/subscribe.style.js) */
-.cm-subscribe { position: relative; width: 100%; min-height: 200px; padding: 3.125rem .625rem; overflow: hidden; background-color: #fafafa; }
-html[data-theme="dark"] .cm-subscribe { background-color: #1d1d1d; }
-.cm-subscribe__form { display: flex; flex-wrap: wrap; align-items: center; max-width: 1170px; margin: auto; padding-inline: 15px; }
-.cm-subscribe__title { text-align: center; flex: 0 0 50%; max-width: 50%; margin: 1.25rem 0; padding-inline: 15px; font-family: var(--font-heading); font-size: 1.875rem; font-weight: 600; line-height: normal; color: var(--color-text); }
-.cm-subscribe__title span { color: var(--color-primary); }
-.cm-subscribe__fields { display: flex; flex: 0 0 50%; max-width: 50%; flex-wrap: wrap; align-items: center; }
-.cm-subscribe__fields input { flex: 0 0 calc(50% - 3.125rem); height: 3rem; margin: 1.5625rem; padding: .9375rem; border: 1px solid #000; border-radius: 5px; font: inherit; font-size: 1rem; background: var(--color-bg); color: var(--color-text); }
-.cm-subscribe__fields input:hover, .cm-subscribe__fields input:focus { border-color: #00b39f; }
-.cm-subscribe__fields .btn { margin: 0 .3125rem; font-weight: 400; }
-.cm-subscribe__fields .form-status { flex-basis: 100%; margin: 0 1.5625rem; }
-.cm-subscribe__fields .form-status:empty { display: none; }
-@media (max-width: 912px) { .cm-subscribe__title { font-size: 1.75rem; } }
-@media (max-width: 767px) {
-  .cm-subscribe__title, .cm-subscribe__fields { flex-basis: 100%; max-width: 100%; }
-  .cm-subscribe__fields { justify-content: center; }
-  .cm-subscribe__fields input { flex: 1 1 100%; margin: 1.5625rem 0; }
-}
-
 /* ---------- /community/open-source-program/ (Open-Source-Program/index.style.js, signup-form.js) */
 .cm-osp { position: relative; }
 .cm-osp__container { padding-top: 11rem; }
