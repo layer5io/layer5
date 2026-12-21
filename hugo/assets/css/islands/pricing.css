@@ -10,7 +10,7 @@
 .pa-field__outline legend span { display: inline-block; padding: 0 5px; }
 .pa-field.is-filled legend, .pa-field.is-open legend { max-width: 100%; }
 .pa-field:hover .pa-field__outline { border-color: var(--pa-strong); }
-.pa-field.is-open .pa-field__outline, .pricing_addons__select:focus-visible ~ .pa-field__outline { border: 2px solid var(--pr-teal); }
+.pa-field.is-open .pa-field__outline, .pricing-addons__select:focus-visible ~ .pa-field__outline { border: 2px solid var(--pr-teal); }
 .pa-field.is-open .pa-field__label { color: var(--pr-teal); }
 .pricing-addons { font-family: "Qanelas Soft", "Open Sans", sans-serif; }
 .pricing-addons .pricing-addons__select { width: 100%; min-height: 61px; padding: 16.5px 7px 16.5px 14px; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }

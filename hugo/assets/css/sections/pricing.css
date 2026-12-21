@@ -12,7 +12,7 @@ main:has(> .osp-page) { padding-block: 0; }
   --pr-teal: #00b39f;             /* secondaryColor */
   --pr-saffron: #ebc017;
   --pr-card: #ffffff;             /* grey212121ToWhite */
-  --pr-tier: #3b3b3b;             /* greyDCDCDCToGrey3B3B3 */
+  --pr-tier: #3b3b3b;             /* greyDCDCDCToGrey3B3B3B */
   --pr-byline: #477e96;           /* blueE0FFFCToBlue477E96 */
   --pr-feature: #1e2117;          /* greyD3D7DBToGreen1E2117 */
   --pr-feature-desc-bg: #e6e6e6;  /* grey1D1817ToGreyE6E6E6 */

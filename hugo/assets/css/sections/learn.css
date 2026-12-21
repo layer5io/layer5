@@ -517,6 +517,7 @@
 .l5-lab-single__content a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { display: inline-flex; color: var(--color-link); }
 .l5-lab-single__content > div[style*="background-color: black"] a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { display: inline; }
 .l5-lab-single__content a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: #ffffff; }
+.l5-lab-single .l5-labs__community h2 { font-size: 3.125rem; }
 
 /* ---------- /learn/service-mesh-books/ (Books-grid) */
 .l5-books { padding-top: 2.5rem; }
