@@ -25,9 +25,6 @@
 .pj .nighthawk-page .explain-2 .text h2 { font-weight: 700; font-size: 40px; padding: 1.25rem 0; }
 .nighthawk-page .explain-2 img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; object-fit: contain; }
 .nighthawk-page .explain-2 .btn { margin: 1.25rem 0; }
-@media (min-width: 768px) {
-  .nighthawk-page .explain-2 .align > .col--md-6 > img { margin-top: 0; }
-}
 
 .nighthawk-page .list { padding: 1.875rem 0; }
 .pj .nighthawk-page .list .text h2 { font-size: 2rem; font-weight: 700; padding: 1.25rem 0; }

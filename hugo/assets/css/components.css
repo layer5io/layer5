@@ -154,8 +154,7 @@
 
 /* Gatsby's home Subscribe markup is shared by the non-home Subscribe wrappers too. */
 .home-subscribe {
-  --home-subscribe-bg: #fafafa;
-  background-color: var(--home-subscribe-bg);
+  background-color: var(--color-subscribe-bg);
   padding: 3.125rem 0.625rem;
   overflow: hidden;
   min-height: 200px;
@@ -164,7 +163,6 @@
   text-align: center;
   transition: background-color var(--ease-theme);
 }
-[data-theme="dark"] .home-subscribe { --home-subscribe-bg: #1d1d1d; }
 .home-subscribe .g-row { display: flex; margin-inline: -15px; }
 .home-subscribe .g-row--vcenter { align-items: center; }
 .home-subscribe .g-col { position: relative; width: 100%; padding-inline: 15px; box-sizing: border-box; }
@@ -183,15 +181,15 @@
   height: 3rem;
   margin: 1.5625rem;
   padding: 0.9375rem;
-  border: 1px solid #000;
+  border: 1px solid var(--color-subscribe-field-border);
   border-radius: 5px;
-  background: #ffffff;
-  color: #000000;
+  background: var(--color-subscribe-field-bg);
+  color: var(--color-subscribe-field-text);
   font-family: "Qanelas Soft", sans-serif;
   font-size: 1rem;
   transition: 450ms all;
 }
-.home-subscribe #mce-EMAIL:is(:hover, :focus) { border-color: #00b39f; }
+.home-subscribe #mce-EMAIL:is(:hover, :focus) { border-color: var(--color-subscribe-accent); }
 .home-subscribe #mc-embedded-subscribe {
   display: inline-flex;
   align-items: center;
@@ -202,8 +200,8 @@
   padding: 0 14px;
   border: 0;
   border-radius: 5px;
-  background: #00b39f;
-  color: #ffffff;
+  background: var(--color-subscribe-accent);
+  color: var(--color-subscribe-on-accent);
   font: inherit;
   font-size: 1rem;
   line-height: 28px;
@@ -213,7 +211,7 @@
   transition: 450ms all;
 }
 .home-subscribe #mc-embedded-subscribe:hover,
-.home-subscribe #mc-embedded-subscribe:focus-visible { background: var(--color-brand); color: #ffffff; box-shadow: var(--shadow-button-hover); }
+.home-subscribe #mc-embedded-subscribe:focus-visible { background: var(--color-brand); color: var(--color-subscribe-on-accent); box-shadow: var(--shadow-button-hover); }
 .home-subscribe__email-cont { flex-wrap: wrap; }
 .home-subscribe .form-status { flex-basis: 100%; margin: 0.5rem calc(15px + 1.5625rem) 0; font-size: 1rem; text-align: left; }
 .home-subscribe .form-status:empty { display: none; }

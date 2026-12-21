@@ -71,6 +71,14 @@
   --color-border: #d6d6d6;
   --color-scrollbar: #3c494f;
 
+  /* Shared Subscribe section (white input retained in both themes). */
+  --color-subscribe-bg: #fafafa;
+  --color-subscribe-field-bg: #ffffff;
+  --color-subscribe-field-border: #000000;
+  --color-subscribe-field-text: #000000;
+  --color-subscribe-accent: #00b39f;
+  --color-subscribe-on-accent: var(--color-subscribe-field-bg);
+
   /* Typography tokens */
   --font-heading: "Qanelas Soft", sans-serif;
   --font-body: "Qanelas Soft", "Open Sans", sans-serif;
@@ -146,6 +154,9 @@ html[data-theme="dark"],
   --color-warning: #ebc017;
   --color-border: #424242;
   --color-scrollbar: #00d3a9;
+
+  --color-subscribe-bg: #1d1d1d;
+  --color-subscribe-field-border: #ffffff;
 
   --shadow-card: 0 2px 6px rgb(0 0 0 / 0.5);
   --shadow-card-hover: 0 2px 15px 4px rgb(0 0 0 / 0.7);

@@ -19,7 +19,6 @@ exclude_selectors:
   - ".rn-back"
   - ".ev-cta"
   - ".ev-learn-cta"
-  - ".ev-subscribe"
   - ".ig-related"
   - ".ig-how"
   - ".ig-book"
