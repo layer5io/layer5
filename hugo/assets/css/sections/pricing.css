@@ -150,6 +150,7 @@ main:has(> .osp-page) { padding-block: 0; }
 }
 .pricing-currency select option:checked { background: rgb(25 118 210 / 0.12); color: #000000; }
 .pricing-currency select option:hover { background: rgb(0 0 0 / 0.04); }
+/* The currency dropdown intentionally matches Gatsby's white dropdown in both themes. */
 @supports (appearance: base-select) {
   .pricing-currency select { appearance: base-select; }
   .pricing-currency select::picker-icon { display: none; }
