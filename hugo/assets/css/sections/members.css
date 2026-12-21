@@ -32,8 +32,8 @@
 @media (max-width: 62rem) { .members-page__subtitle { font-size: 1.5rem; } }
 
 /* react-select look-alike (Dropdown.js selectStyles + dropdownTheme). The control stays white in both themes, as live. */
-.members-filter { position: relative; display: flex; justify-content: flex-end; margin-bottom: 1.75rem; font-family: var(--font-heading); }
-.members-filter__control { display: flex; align-items: center; min-width: 200px; min-height: 44px; padding: 2px 0 2px 8px; background: #fff; border: 1px solid #ccc; color: #333; cursor: pointer; }
+.members-filter { position: relative; display: flex; justify-content: flex-end; width: fit-content; max-width: 100%; margin-left: auto; margin-bottom: 1.75rem; font-family: var(--font-heading); }
+.members-filter__control { display: flex; align-items: center; min-width: 202px; max-width: 100%; min-height: 44px; padding: 2px 0 2px 8px; background: #fff; border: 1px solid #ccc; color: #333; cursor: pointer; box-sizing: border-box; }
 .members-filter__control:hover { border-color: #b3b3b3; }
 .members-filter.is-open .members-filter__control { border-color: #00b39f; box-shadow: 0 0 0 1px #00b39f; }
 .members-filter__values { display: flex; flex-wrap: wrap; flex: 1; gap: 2px 0; align-items: center; min-height: 34px; }
@@ -46,11 +46,11 @@
 .members-filter__clear:hover, .members-filter__toggle:hover { color: #999; }
 .members-filter__clear[hidden] { display: none; }
 .members-filter__sep { align-self: stretch; width: 1px; margin: 6px 0; background: #ccc; }
-.members-filter__menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 30; min-width: 200px; max-height: 300px; overflow-y: auto; padding: 4px 0; background: #fff; border-radius: 0; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 4px 11px rgb(0 0 0 / 0.1); }
+.members-filter__menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 30; width: 100%; min-width: 202px; max-height: 300px; overflow-y: auto; padding: 4px 0; background: #fff; border-radius: 0; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 4px 11px rgb(0 0 0 / 0.1); box-sizing: border-box; }
 .members-filter__menu[hidden] { display: none; }
 .members-filter__heading { margin: 0; padding: 8px 12px 4px 10px; color: #000; font-weight: 700; font-size: 1rem; line-height: 1.5; }
 .members-filter__option { display: flex; align-items: center; width: 100%; padding: 0 12px 0 50px; border: 0; background: #fff var(--icon, none) no-repeat 15px 70% / 20px; color: grey; font: inherit; font-size: medium; line-height: 1.9; text-align: left; cursor: pointer; }
-.members-filter__option::before { content: ""; display: block; width: 10px; height: 10px; margin: 0 12px 0 5px; border-radius: 10px; }
+.members-filter__option::before { content: ""; display: none; }
 .members-filter__option[hidden] { display: none; }
 .members-filter__option:hover, .members-filter__option:focus-visible { background-color: rgb(11 177 158 / 0.3); outline: none; }
 .members-filter__option[data-filter-option="inactive"]:hover, .members-filter__option[data-filter-option="inactive"]:focus-visible { background-color: rgb(171 171 171 / 0.3); }
