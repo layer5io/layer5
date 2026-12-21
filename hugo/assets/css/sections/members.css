@@ -89,6 +89,7 @@
 .members-about__media .members-about__badge { width: 22rem; max-width: none; margin-left: 1.8rem; } /* keeps the 3rem side padding, as on live */
 .members-about__details { flex-grow: 1; width: 60%; }
 .members-about__details a:not(.btn) { color: var(--member-accent); }
+.members-about__details a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
 .members-about__ask { margin-top: 2rem; color: gray; font-style: italic; }
 .members-about__actions { position: relative; display: inline-block; }
 .members-about__actions::before { content: var(--vintage, none); position: absolute; right: -45px; bottom: -30px; }
@@ -137,6 +138,7 @@
 .member-links__item { position: relative; display: block; padding: 10px; border-radius: 100%; transition: box-shadow .3s, background-color .3s; }
 .member-links__item:hover { background: #fff; box-shadow: 0 1px 1.5px 0 rgb(0 0 0 / 0.12), 0 1px 1px 0 rgb(0 0 0 / 0.24); }
 .member-links__item a { display: block; color: var(--member-icon); }
+.member-links__item a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--member-accent); }
 .member-links__item img, .member-links__item svg { display: block; width: 2rem; height: 2rem; max-width: none; }
 .member-links__item svg { transition: color var(--ease-theme); }
 .member-links__item:hover .member-links__github { color: #211f1f; }

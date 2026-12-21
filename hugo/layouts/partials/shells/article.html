@@ -33,6 +33,5 @@
     {{ if .Params.toc }}<aside class="l5-article__toc">{{ partial "toc.html" . }}</aside>{{ end }}
   </div>
   {{ with partial "shells/hook.html" (merge $hook (dict "name" "after-content")) }}{{ partial . $page }}{{ end }}
-  <p class="l5-article__edit">{{ partial "edit-link.html" . }}</p>
 </article>
 {{- end -}}

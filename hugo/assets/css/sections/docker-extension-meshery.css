@@ -25,7 +25,7 @@
 .docker-ext .docker-ext__logo { height: 12rem; width: auto; }
 @media screen and (max-width: 768px) {
   .docker-ext__header { min-height: 20rem; text-align: center; justify-content: center; align-items: center; }
-  .docker-ext .docker-ext__logo { display: block; margin: auto; height: 5rem; width: auto; }
+  .docker-ext .docker-ext__logo { display: block; margin: 1rem auto; height: 5rem; width: auto; }
 }
 
 /* ---------- Body ---------- */
@@ -60,9 +60,9 @@
   background: transparent;
   box-shadow: 0 -2px 5px 2px var(--dx-form-shadow);
 }
-.docker-ext .docker-ext__form form { display: block; width: 100%; margin: 0 0 1rem; padding: 0 1rem 1rem; font-size: 0.9rem; }
+.docker-ext .docker-ext__form form { display: block; width: 100%; margin: 0 0 1rem; padding: 1rem; font-size: 0.9rem; }
 .docker-ext .docker-ext__form form h2 {
-  margin: 0 -1rem 2rem;
+  margin: 0 0 2rem;
   padding: 1rem;
   background: #00b39f;
   color: #ffffff;
