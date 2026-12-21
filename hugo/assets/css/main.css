@@ -229,9 +229,6 @@ a {
 a:hover {
   color: var(--color-primary);
 }
-a:not([class]):hover {
-  color: var(--color-primary);
-}
 
 :focus-visible {
   outline: 3px solid var(--color-brand-strong);
@@ -516,7 +513,6 @@ html:not([data-theme="dark"]) .theme-toggle__icon {
   .mega__action { padding: 0 20px 0 30px; }
   .nav__mobile-extra { display: block; padding: 1px; }
   .nav__mobile-extra .btn-nav { min-width: 170px; margin: 1rem 0 .5rem 20px; padding: 14px; font-weight: 400; } /* reusecore Button */
-  .nav__link--extra { padding: 1px 20px; border: 0; background: none; font-family: inherit; cursor: pointer; text-align: left; }
 }
 /* navigation.style.js @keyframes bobble (0.3s) on open. */
 @keyframes mega-in {

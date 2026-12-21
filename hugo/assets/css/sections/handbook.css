@@ -227,7 +227,8 @@ html[data-theme="dark"] .hb-content .channels-img--docker { fill: #FFFDFA; }
 .hb-faq__item[open] .hb-faq__icon { transform: rotate(180deg); }
 .hb-faq__body { padding: 0 .625rem; }
 .hb-faq__body p { margin: 0; font-size: 16px; font-weight: 300; line-height: 1.6; }
-.hb-faq__body a { color: var(--hb-green); }
+.hb-faq__body a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { color: var(--hb-green); }
+.hb-faq__body a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
 .hb-faq__body ul, .hb-faq__body ol { margin: .5rem 0; padding-left: 1.5rem; }
 .hb-faq__body li { margin-bottom: .5rem; line-height: 1.6; }
 .hb-faq__body li:last-child { margin-bottom: 0; }

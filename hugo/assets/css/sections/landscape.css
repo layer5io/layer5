@@ -79,6 +79,7 @@ main:has(> .landscape-page) { padding-block: 0; }
   text-align: center; color: var(--color-heading);
 }
 .landscape-page .landscape-section-sub-heading a { color: #00b39f; }
+.landscape-page .landscape-section-sub-heading a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
 [data-theme="dark"] .landscape-page .landscape-section-sub-heading a { color: var(--color-brand); }
 
 /* Comparison of Service Mesh Strengths */

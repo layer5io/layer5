@@ -140,7 +140,8 @@
 .blog-post__meta > div { display: flex; align-items: center; }
 .blog-post__meta dt { display: inline-block; margin: 0 .4rem; opacity: .7; color: var(--color-heading); font-family: var(--font-heading); font-size: 20px; font-weight: 300; line-height: normal; }
 .blog-post__meta dd { display: inline-block; margin: 0; font-size: 18px; }
-.blog-post__meta a { color: #00b39f; }
+.blog-post__meta a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { color: #00b39f; }
+.blog-post__meta a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
 .blog-team { display: inline-flex; align-items: center; gap: .25rem; }
 .blog-team img { width: 85px; height: auto; }
 
@@ -155,7 +156,8 @@
 .blog-post__content h2 { margin: 0 0 1rem; font-size: 34px; font-weight: 600; line-height: normal; }
 .blog-post__content h3 { margin: .75rem 0; font-size: 28px; font-weight: 500; line-height: normal; }
 .blog-post__content h4 { margin: .75rem 0; line-height: 1.2; }
-.blog-post__content a:not(.btn) { color: #00b39f; }
+.blog-post__content a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { color: #00b39f; }
+.blog-post__content a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
 .blog-post__content img { margin-bottom: 1.5rem; }
 @media (max-width: 991.98px) {
   .blog-post, .blog-post__content { font-size: 16px; }

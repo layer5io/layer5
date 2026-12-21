@@ -842,3 +842,4 @@
 /* ---------- pages/cloud-native-management/kanvas/index.js trailing paragraph ---------- */
 .cnm--kanvas .kanvas__compare { margin: 2rem 1rem; text-align: center; }
 .cnm--kanvas .kanvas__compare a { color: var(--cnm-secondary); }
+.cnm--kanvas .kanvas__compare a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }

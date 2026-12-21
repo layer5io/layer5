@@ -12,7 +12,7 @@ main:has(> .osp-page) { padding-block: 0; }
   --pr-teal: #00b39f;             /* secondaryColor */
   --pr-saffron: #ebc017;
   --pr-card: #ffffff;             /* grey212121ToWhite */
-  --pr-tier: #3b3b3b;             /* greyDCDCDCToGrey3B3B3B */
+  --pr-tier: #3b3b3b;             /* greyDCDCDCToGrey3B3B3 */
   --pr-byline: #477e96;           /* blueE0FFFCToBlue477E96 */
   --pr-feature: #1e2117;          /* greyD3D7DBToGreen1E2117 */
   --pr-feature-desc-bg: #e6e6e6;  /* grey1D1817ToGreyE6E6E6 */
@@ -709,8 +709,9 @@ main:has(> .osp-page) { padding-block: 0; }
 .osp__body p { margin: 0 0 1.875rem; }
 .osp__body p:has(+ ul) { margin-bottom: 0; }
 .osp__body ul { margin: 0 0 1rem; padding-left: 40px; }
-.osp__body a { color: #00b39f; }
-[data-theme="dark"] .osp__body a { color: #00d3a9; }
+.osp__body a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { color: #00b39f; }
+.osp__body a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
+[data-theme="dark"] .osp__body a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { color: #00d3a9; }
 @media (max-width: 480px) {
   .osp__container { padding-top: 5rem; }
   .osp__signup { margin: 3.125rem -15px 5.875rem; }
