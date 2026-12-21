@@ -1,16 +1,14 @@
 /* Events (P3-04): /community/events/ list + pagers (src/sections/Events, src/components/UpcomingEventCard) and event pages
-   (src/sections/Community/Event-single, src/collections/events/Event.style.js, CTA_Bottom, Learn-Service-Mesh-CTA, subscribe). */
+  (src/sections/Community/Event-single, src/collections/events/Event.style.js, CTA_Bottom, Learn-Service-Mesh-CTA). */
 :root {
   --ev-accent: #00b39f;                 /* theme.secondaryColor */
   --ev-band: #fafafa;                   /* grey141414ToGreyFAFAFA */
-  --ev-subscribe-bg: #fafafa;           /* grey1D1D1DToGreyFAFAFA */
   --ev-soft-text: rgb(0 0 0 / 0.7);     /* whiteSevenToBlackSeven */
   --ev-tab-line: #bec2c5;
   --ev-cta-bg: rgb(201 252 246 / 0.3);
 }
 [data-theme="dark"] {
   --ev-band: #141414;
-  --ev-subscribe-bg: #1d1d1d;
   --ev-soft-text: rgb(255 255 255 / 0.7);
 }
 
@@ -121,28 +119,3 @@
   .ev-learn-cta__image { display: flex; justify-content: center; margin-bottom: 2rem; }
 }
 
-/* subscribe band */
-.ev-subscribe { min-height: 200px; padding: 3.125rem .625rem; overflow: hidden; background: var(--ev-subscribe-bg); transition: var(--ease-theme); }
-.ev-subscribe__form { display: flex; flex-wrap: wrap; align-items: center; max-width: 1170px; margin: 0 auto; }
-.ev-subscribe__title, .ev-subscribe__fields { flex: 0 0 50%; max-width: 50%; padding-inline: 15px; }
-.ev-subscribe__title h2 { margin: 1.25rem 0; font-size: 1.875rem; font-weight: 600; color: var(--color-text); }
-.ev-subscribe__title h2 span { color: var(--color-primary); }
-.ev-subscribe__fields { display: flex; flex-wrap: wrap; align-items: center; }
-#ev-sub-email {
-  display: block; width: 47%; height: 3rem; margin: 1.5625rem; padding: .9375rem; font: inherit; font-size: 1rem;
-  border: 1px solid #000; border-radius: 5px; background: var(--color-bg); color: var(--color-text); transition: 450ms all;
-}
-[data-theme="dark"] #ev-sub-email { border-color: #fff; }
-#ev-sub-email:hover, #ev-sub-email:focus { border-color: var(--ev-accent); }
-.ev-subscribe .ev-subscribe__submit { margin: 1.5625rem .3125rem; background: #00b39f; color: #fff; font-weight: 400; }
-.ev-subscribe .ev-subscribe__submit:hover, .ev-subscribe .ev-subscribe__submit:focus-visible { background: var(--color-brand); color: var(--color-on-brand); box-shadow: var(--shadow-button-hover); }
-.ev-subscribe__fields .form-status { flex-basis: 100%; margin: 0 1.5625rem; }
-@media (max-width: 912px) {
-  .ev-subscribe__form { padding: 0 1.875rem; }
-  .ev-subscribe__title h2 { font-size: 1.75rem; margin: 1.5625rem 0; }
-  .ev-subscribe__fields { justify-content: center; }
-}
-@media (max-width: 767px) {
-  .ev-subscribe__title, .ev-subscribe__fields { flex-basis: 100%; max-width: 100%; }
-  #ev-sub-email { width: 90%; height: 3.125rem; margin: 1.5625rem auto 30px; }
-}

@@ -290,42 +290,6 @@ main:has(> .landscape-page) { padding-block: 0; }
   .landscape-page .AboutLandscape > img { margin: 0 auto .25rem; }
 }
 
-/* Subscribe band */
-.landscape-subscribe {
-  position: relative; width: 100%; min-height: 200px; padding: 3.125rem .625rem; overflow: hidden; background: var(--ls-subscribe-bg);
-  transition: background-color var(--ease-theme);
-}
-.landscape-subscribe__row { display: flex; align-items: center; margin-inline: -15px; }
-.landscape-subscribe__col { position: relative; flex: 0 0 50%; max-width: 50%; padding-inline: 15px; }
-.landscape-subscribe h2 { margin: 1.25rem 0; font-size: 1.875rem; font-weight: 600; line-height: 50px; text-align: center; color: var(--ls-text); }
-.landscape-subscribe .meshy { color: var(--ls-subscribe-accent); }
-.landscape-subscribe__fields { display: flex; margin-inline: -15px; }
-.landscape-subscribe__inputcol { flex: 0 0 50%; max-width: 50%; padding-inline: 15px; }
-.landscape-subscribe input.subscribe-email:not(#ls-x) {
-  display: block; width: 90%; height: 3rem; margin: 1.5625rem; padding: .9375rem; border: 1px solid #000; border-radius: 5px;
-  font: inherit; font-size: 1rem; line-height: normal; color: #000; background: #fff; box-shadow: none; outline-offset: 1px; transition: border-color 450ms;
-}
-.landscape-subscribe input.subscribe-email:not(#ls-x):is(:hover, :focus) { border-color: #00b39f; }
-.landscape-subscribe .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.landscape-subscribe__btn.btn { min-width: 170px; margin: 1.5625rem .3125rem 0; padding: 14px; font-family: inherit; font-size: 1rem; font-weight: 400; line-height: normal; color: #fff; background: #00b39f; }
-.landscape-subscribe__btn.btn:hover, .landscape-subscribe__btn.btn:focus-visible { color: #fff; background: var(--color-brand); box-shadow: 0 2px 10px rgb(0 0 0 / .4); }
-.landscape-subscribe .form-status { margin: 0 1.5625rem; font-size: 1rem; }
-.landscape-subscribe .form-status:empty { display: none; }
-@media (max-width: 1050px) { .landscape-subscribe__fields { justify-content: center; } }
-@media (max-width: 912px) {
-  .landscape-subscribe__form { padding: 0 1.875rem; }
-  .landscape-subscribe h2 { margin: 1.5625rem 0; font-size: 1.75rem; }
-  .landscape-subscribe input.subscribe-email:not(#ls-x) { height: 3.125rem; }
-}
-@media (max-width: 760px) {
-  .landscape-subscribe__row, .landscape-subscribe__fields { flex-wrap: wrap; }
-}
-@media (max-width: 767px) {
-  .landscape-subscribe__col, .landscape-subscribe__inputcol { flex: 0 0 100%; max-width: 100%; }
-}
-@media (max-width: 568px) { .landscape-subscribe input.subscribe-email:not(#ls-x) { margin-bottom: 30px; } }
-@media (max-width: 500px) { .landscape-subscribe input.subscribe-email:not(#ls-x) { width: 100%; margin: 1.5625rem 0; } }
-
 /* Gatsby GlobalStyle type scale below 62rem (headings and body copy step down). */
 @media (max-width: 62rem) {
   .landscape-page { font-size: 1rem; }
