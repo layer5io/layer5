@@ -709,8 +709,9 @@ main:has(> .osp-page) { padding-block: 0; }
 .osp__body p { margin: 0 0 1.875rem; }
 .osp__body p:has(+ ul) { margin-bottom: 0; }
 .osp__body ul { margin: 0 0 1rem; padding-left: 40px; }
-.osp__body a { color: #00b39f; }
-[data-theme="dark"] .osp__body a { color: #00d3a9; }
+.osp__body a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { color: #00b39f; }
+.osp__body a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
+[data-theme="dark"] .osp__body a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { color: #00d3a9; }
 @media (max-width: 480px) {
   .osp__container { padding-top: 5rem; }
   .osp__signup { margin: 3.125rem -15px 5.875rem; }

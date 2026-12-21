@@ -158,6 +158,7 @@
 /* ---------- back links */
 .l5-learn-back, .l5-course__back { display: flex; align-items: center; margin: 4.5rem 0 0 3rem; }
 .l5-learn-back a { display: inline-flex; align-items: center; color: var(--learn-text); font-size: 1.5rem; font-weight: 500; white-space: nowrap; }
+.l5-learn-back a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
 .l5-learn-back .l5-learn-icon { font-size: 1.5rem; }
 .l5-learn-back a:hover { color: var(--color-primary); }
 @media (max-width: 745px) { .l5-learn-back, .l5-course__back { margin: 4rem 0 0 1rem; } }
@@ -177,6 +178,7 @@
 .l5-prereq__desc { margin: 1rem; }
 .l5-prereq__cards { display: flex; }
 .l5-prereq__cards > a { margin: 1rem; color: var(--learn-text); }
+.l5-prereq__cards > a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
 .l5-prereq__card { max-width: 20rem; min-height: 21.5rem; padding: 2rem; background: var(--learn-panel); border-radius: 10px; transition: var(--ease-theme); }
 .l5-prereq__card:hover { box-shadow: rgb(0 211 169) 0 0 7px; }
 .l5-prereq__head { display: flex; flex: auto; }
@@ -219,6 +221,7 @@
 /* ---------- course overview (Course-Overview) */
 .l5-course__back { padding-bottom: 1rem; }
 .l5-course__back a { display: flex; align-items: center; color: var(--learn-text); }
+.l5-course__back a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
 .l5-course__back .l5-learn-icon { font-size: 1.15rem; }
 .l5-course__back span { margin: 0 .5rem; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 500; line-height: 1.75rem; }
 .l5-course__hero { display: flex; justify-content: center; align-items: center; }
@@ -364,7 +367,7 @@
 .l5-chapter .chapter-style :where(h2, h3, h4) { margin: 0; }
 .l5-chapter .chapter-style .chapter-sub-heading, .l5-chapter .chapter-style .chapter-sub-heading a { color: var(--learn-subheading); }
 .l5-chapter .chapter-style .chapter-alt-heading, .l5-chapter .chapter-style .chapter-alt-heading a { color: gray; }
-.l5-chapter .chapter-style a:hover { color: var(--color-primary); }
+.l5-chapter .chapter-style a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
 .l5-chapter .chapter-style .image-design-icons { object-fit: contain !important; }
 .l5-chapter .chapter-style .chapter-image { display: block; width: 100%; max-width: 750px; height: auto; }
 .l5-chapter .chapter-style img { max-width: 100%; }
@@ -513,9 +516,9 @@
 @media (max-width: 992px) { .l5-lab-single__back { display: none; } }
 .l5-lab-single__content { margin: 0 5rem; color: #ffffff; }
 .l5-lab-single__content > div[style*="background-color: black"] { display: block !important; text-align: left; }
-.l5-lab-single__content a { display: inline-flex; color: var(--color-link); }
-.l5-lab-single__content > div[style*="background-color: black"] a { display: inline; }
-.l5-lab-single__content a:hover { color: #ffffff; }
+.l5-lab-single__content a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { display: inline-flex; color: var(--color-link); }
+.l5-lab-single__content > div[style*="background-color: black"] a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { display: inline; }
+.l5-lab-single__content a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: #ffffff; }
 .l5-lab-single .l5-labs__community h2 { font-size: 3.125rem; }
 
 /* ---------- /learn/service-mesh-books/ (Books-grid) */

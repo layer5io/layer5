@@ -63,7 +63,8 @@
 .program-body p { line-height: 29px; letter-spacing: .2px; }
 .program-body p + p { margin-top: 30px; }
 .program-body [id] { scroll-margin-top: calc(100px - 5rem); }
-.program-body a { color: var(--prog-link); font-size: .95rem; text-decoration: none; overflow-wrap: break-word; }
+.program-body a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { color: var(--prog-link); font-size: .95rem; text-decoration: none; overflow-wrap: break-word; }
+.program-body a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
 .program-body ul { margin: 0; padding-left: 1.2rem; }
 .program-body li { margin: .3rem 0; list-style: disc; }
 .program-body img { float: right; width: 19vw; margin: 0 0 30px 40px; }
