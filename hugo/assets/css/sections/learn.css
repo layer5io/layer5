@@ -51,6 +51,8 @@
 .l5-learn :where(ul, ol, figure) { margin: 0; }
 .l5-learn :where(p) { margin: 0 0 1rem; }
 .l5-learn a:hover { text-decoration: none; }
+:where(.l5-learn) a:not(.btn) { color: var(--learn-green); }
+:where(html[data-theme="dark"] .l5-learn) a:not(.btn) { color: #00d3a9; }
 .l5-learn .btn { font-family: var(--font-heading); }
 /* Gatsby pages start right under the header (measured against live at 1280). */
 .l5-learn { margin-top: -2.5rem; }
