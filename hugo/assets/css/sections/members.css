@@ -28,7 +28,7 @@
 /* ---------- Directory ---------- */
 .members-page__header { margin-bottom: 2rem; }
 .members-page__header h1 { margin-bottom: 0; }
-.members-page__subtitle { margin: 0; font-size: 1.75rem; font-weight: 400; line-height: normal; color: var(--color-heading); }
+.members-page__subtitle { margin: 0; font-size: 1.75rem; font-weight: 400; line-height: 1.15; color: var(--color-heading); }
 @media (max-width: 62rem) { .members-page__subtitle { font-size: 1.5rem; } }
 
 /* react-select look-alike (Dropdown.js selectStyles + dropdownTheme). The control stays white in both themes, as live. */
@@ -50,8 +50,7 @@
 .members-filter__menu[hidden] { display: none; }
 .members-filter__heading { margin: 0; padding: 8px 12px 4px 10px; color: #000; font-weight: 700; font-size: 1rem; line-height: 1.5; }
 .members-filter__option { display: flex; align-items: center; width: 100%; padding: 0 12px 0 50px; border: 0; background: #fff var(--icon, none) no-repeat 15px 70% / 20px; color: grey; font: inherit; font-size: medium; line-height: 1.9; text-align: left; cursor: pointer; }
-.members-filter__option::before { content: ""; display: none; width: 10px; height: 10px; margin: 0 12px 0 5px; border-radius: 10px; }
-.members-filter__option--noicon::before { display: none; }
+.members-filter__option::before { content: ""; display: none; }
 .members-filter__option[hidden] { display: none; }
 .members-filter__option:hover, .members-filter__option:focus-visible { background-color: rgb(11 177 158 / 0.3); outline: none; }
 .members-filter__option[data-filter-option="inactive"]:hover, .members-filter__option[data-filter-option="inactive"]:focus-visible { background-color: rgb(171 171 171 / 0.3); }
