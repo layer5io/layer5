@@ -50,7 +50,8 @@
 .products__card-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 20px; }
 .products .products__card-logo { flex-shrink: 0; height: 3rem; width: auto; }
 .products .products__card-title { font-size: 32px; font-weight: 700; margin: 0; line-height: 28px; }
-.products__card-icons { display: flex; gap: 1rem; margin-left: auto; }
+.products__card-icons { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
+.products__card-icons img { width: 24px; height: 24px; object-fit: contain; }
 .products .products__card-text { padding-bottom: 2rem; margin: 0; font-size: 16px; font-weight: 400; color: var(--g-white-black); }
 .products__card-bottom { border-top: 2px solid #2c2c2c; display: flex; align-items: flex-end; justify-content: space-between; margin: 0; }
 .products .products__learn { font-size: 1rem; margin: 10px 0; cursor: pointer; color: var(--g-white-black); }

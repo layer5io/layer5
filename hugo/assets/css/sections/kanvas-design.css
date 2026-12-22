@@ -93,6 +93,11 @@
   margin: 5% 0;
 }
 .kd-integrations__image img { width: 100%; height: auto; }
+.js .kd-integrations__image { opacity: 0; transition: opacity 0.5s ease-out; }
+.js .kd-integrations__image.is-in-view { opacity: 1; transition: opacity 0.5s ease-in; }
+@media (prefers-reduced-motion: reduce) {
+  .js .kd-integrations__image { opacity: 1; transition: none; }
+}
 .cnm--kanvas-design .kd-integrations__underline { width: 20%; }
 .kd-integrations__btn { margin: 1.5rem 0; }
 @media (max-width: 767px) {

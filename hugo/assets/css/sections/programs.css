@@ -60,6 +60,7 @@
 .program-single__wrapper { padding: 50px 0 0; }
 
 .program-body { color: var(--color-text); }
+.program-body hr, .program-body h2 { clear: both; }
 .program-body p { line-height: 29px; letter-spacing: .2px; }
 .program-body p + p { margin-top: 30px; }
 .program-body [id] { scroll-margin-top: calc(100px - 5rem); }

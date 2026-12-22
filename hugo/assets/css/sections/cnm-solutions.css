@@ -581,7 +581,7 @@
   transition: all 0.3s ease;
 }
 .cnm--cnm-solutions .sol-next__cta::after { content: "\2192"; font-size: 1.2rem; transition: transform 0.3s ease; }
-.cnm--cnm-solutions .sol-next__cta:hover { gap: 1rem; color: #1a1a1a; }
+.cnm--cnm-solutions .sol-next__cta:hover { gap: 1rem; color: #0b3d36; }
 .cnm--cnm-solutions .sol-next__cta:hover::after { transform: translateX(5px); }
 @media (max-width: 992px) {
   .cnm--cnm-solutions .sol-next__inner { flex-direction: column; gap: 3rem; padding: 0 2rem; }

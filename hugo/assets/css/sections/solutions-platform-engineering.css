@@ -55,7 +55,7 @@
 /* PlatformSection rows */
 .spe .spe-benefit { display: flex; flex-direction: row; padding: 5rem 0; gap: 2rem; color: var(--g-tertiary); }
 .spe .spe-benefit--reverse { flex-direction: row-reverse; }
-@media (max-width: 768px) { .spe .spe-benefit, .spe .spe-benefit--reverse { flex-direction: column; padding: 2rem 0; } }
+@media (max-width: 767px) { .spe .spe-benefit, .spe .spe-benefit--reverse { flex-direction: column; padding: 2rem 0; } }
 .spe-benefit__detail { display: flex; flex-direction: column; justify-content: center; }
 @media (max-width: 767px) { .spe-benefit__detail { order: 1; } }
 .spe .spe-benefit__heading { font-size: 3.125rem; line-height: 3.813rem; font-weight: 600; color: var(--g-tertiary); margin-bottom: 2rem; }

@@ -125,6 +125,8 @@
   .cnm--kanvas .kanvas-platform__mobile { display: block; }
 }
 .cnm--kanvas .kanvas-fc { width: 100%; min-height: 400px; padding-bottom: 2rem; }
+.cnm--kanvas .kanvas-fc__track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; }
+.cnm--kanvas .kanvas-fc__slide { min-width: 0; }
 .cnm--kanvas .kanvas-fc__heading {
   margin: 0 0 2rem;
   font-size: 1.75rem;
