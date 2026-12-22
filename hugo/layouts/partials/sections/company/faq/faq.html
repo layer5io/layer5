@@ -11,7 +11,7 @@
         {{ partial "button.html" (dict "text" "Show Filters" "style" "primary" "class" "faq__toggle" "aria_label" "Show filters") }}
         {{ partial "button.html" (dict "text" "Reset Filters" "style" "secondary" "class" "faq__reset") }}
       </div>
-      <div class="faq__filters" id="faq-filters" hidden>
+      <div class="faq__filters" id="faq-filters" aria-hidden="true" inert>
         <div class="faq__filters-inner">
           <fieldset>
             <legend class="faq__filter-title">Filter by Category</legend>

@@ -360,19 +360,19 @@ html[data-theme="dark"] .brand-page .project__block__inner:hover { box-shadow: 0
 .faq__reset { display: none; }
 .faq.is-filtered .faq__reset { display: inline-flex; }
 .faq__filters {
-  display: grid; grid-template-rows: 1fr; margin-bottom: 24px; padding: 24px;
-  border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg); text-align: left;
-  opacity: 1; overflow: hidden;
+  display: grid; grid-template-rows: 0fr; margin-bottom: 0; padding: 0 24px;
+  border: 0 solid var(--color-border); border-radius: 8px; background: var(--color-bg); text-align: left;
+  opacity: 0; overflow: hidden; pointer-events: none;
   transition: grid-template-rows .35s ease, opacity .3s ease, margin-bottom .35s ease, padding .35s ease, border-width .35s ease;
 }
-.faq__filters[hidden] {
-  display: grid; grid-template-rows: 0fr; opacity: 0; margin-bottom: 0; padding-block: 0; border-width: 0; pointer-events: none;
+.faq__filters.is-open {
+  grid-template-rows: 1fr; opacity: 1; margin-bottom: 24px; padding: 24px; border-width: 1px; pointer-events: auto;
 }
 .faq__filters-inner {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; min-height: 0; overflow: hidden;
-  visibility: visible; transition: visibility 0s;
+  visibility: hidden; transition: visibility 0s .35s;
 }
-.faq__filters[hidden] .faq__filters-inner { visibility: hidden; transition: visibility 0s .35s; }
+.faq__filters.is-open .faq__filters-inner { visibility: visible; transition: visibility 0s; }
 @media (prefers-reduced-motion: reduce) {
   .faq__filters, .faq__filters-inner { transition: none; }
 }
@@ -397,8 +397,8 @@ html[data-theme="dark"] .brand-page .project__block__inner:hover { box-shadow: 0
   background: #00b39f; color: #ffffff; transition: var(--ease-theme);
 }
 .faq__item summary::-webkit-details-marker { display: none; }
-.faq__item[open]:not(.is-closing) summary { background: #555555; }
-[data-theme="dark"] .faq__item[open]:not(.is-closing) summary { background: #1e2117; }
+.faq__item[open]:not(.is-closing) summary { background: #1e2117; }
+[data-theme="dark"] .faq__item[open]:not(.is-closing) summary { background: #8c8c8c; }
 .faq__question { flex: 1; font-size: 18px; font-weight: 700; line-height: normal; }
 /* Live: the chevron is absolutely placed, so the question text uses the full row width. */
 .faq__item summary svg { position: absolute; top: 50%; right: 1.5rem; width: 22px; height: 22px; transform: translateY(-50%); transition: transform .3s; }

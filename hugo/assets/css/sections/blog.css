@@ -170,8 +170,8 @@
 @media (max-width: 480px) { .blog-post__hero img { max-height: 250px; } }
 /* PageHeader keeps Category / By / On on one row; on phones each label sits above its value. */
 @media (max-width: 576px) {
-  .blog-post__meta { flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 0.75rem 1.25rem; }
-  .blog-post__meta > div { flex-direction: column; align-items: center; min-width: 0; }
+  .blog-post__meta { flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 1rem; }
+  .blog-post__meta > div { flex-direction: row; align-items: center; min-width: 0; }
 }
 .blog-post__content ul { list-style: none; }
 .blog-post__content ul li::before { content: "•"; display: inline-block; width: 1em; margin-left: -1em; color: var(--color-text); font-weight: bold; }

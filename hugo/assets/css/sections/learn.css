@@ -153,6 +153,7 @@
 .l5-join-community__text h2 { font-size: 3.125rem; font-weight: 700; color: #ffffff; }
 .l5-join-community__text p { max-width: 20rem; margin: auto; color: #ffffff; }
 .l5-join-community__text .btn { margin-top: 1.5rem; }
+.l5-join-community__text .btn-secondary:hover, .l5-join-community__text .btn-secondary:focus-visible { background-color: #00b39f; color: #ffffff; box-shadow: var(--shadow-button-hover); }
 @media (max-width: 62rem) { .l5-join-community__text h2 { font-size: 2.125rem; } }
 
 /* ---------- back links */
@@ -515,9 +516,9 @@
 .l5-lab-single__back { display: flex; margin: 5rem 0 0 5rem; }
 @media (max-width: 992px) { .l5-lab-single__back { display: none; } }
 .l5-lab-single__content { margin: 0 5rem; color: #ffffff; }
-.l5-lab-single__content > div[style*="background-color: black"] { display: block !important; text-align: left; }
+.l5-lab-single__content > div[style*="background-color"] { display: block !important; text-align: center; }
 .l5-lab-single__content a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { display: inline-flex; color: var(--color-link); }
-.l5-lab-single__content > div[style*="background-color: black"] a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { display: inline; }
+.l5-lab-single__content > div[style*="background-color"] a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { display: inline; }
 .l5-lab-single__content a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: #ffffff; }
 .l5-lab-single .l5-labs__community h2 { font-size: 3.125rem; }
 

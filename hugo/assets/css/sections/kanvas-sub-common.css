@@ -39,7 +39,15 @@
 .kd-hero__image img { display: inline; height: auto; }
 .kd-hero__image .themed-img { display: contents; }
 .kd-hero__locator { z-index: 1; transform: translateY(5rem); transition: 1s; }
-.kd-hero__map { z-index: 0; opacity: 1; }
+.kd-hero__map { z-index: 0; opacity: 1; transition: opacity ease 0.5s; }
+.js .kd-hero__locator { transform: translateY(0); }
+.js .kd-hero__map { opacity: 0; }
+.js .kd-hero__image.is-in-view .kd-hero__locator { transform: translateY(5rem); }
+.js .kd-hero__image.is-in-view .kd-hero__map { opacity: 1; transition: opacity 1s ease 0.5s; }
+@media (prefers-reduced-motion: reduce) {
+  .js .kd-hero__locator { transform: translateY(5rem); transition: none; }
+  .js .kd-hero__map { opacity: 1; transition: none; }
+}
 @media (max-width: 767px) {
   .kd-hero { flex-direction: column-reverse; text-align: center; }
   .kd-hero__text { max-width: 100%; margin-top: 15%; }
