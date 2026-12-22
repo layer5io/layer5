@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-const ScrollspyWrap = styled.ul`
+const ScrollspyWrapper = styled.ul`
   &.collapsed {
     margin: 2rem 0 2rem 0;
   }
@@ -231,4 +231,4 @@ const ScrollspyWrap = styled.ul`
   }
 `;
 
-export default ScrollspyWrap;
+export default ScrollspyWrapper;
