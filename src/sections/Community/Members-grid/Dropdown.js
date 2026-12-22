@@ -7,6 +7,7 @@ import Select from "react-select";
 import { Container } from "../../../reusecore/Layout";
 import PageHeader from "../../../reusecore/PageHeader";
 import { selectStyles, dropdownTheme } from "./membersGrid.style";
+import { DropdownWrapper } from "../../../components/dropdownLayouts/labels.style";
 
 const Dropdown = (props) => {
   return (
@@ -33,6 +34,11 @@ const Dropdown = (props) => {
             value={props.members}
             onChange={props.handleChange}
             theme={dropdownTheme}
+            formatOptionLabel={(option) => (
+              <DropdownWrapper>
+                <div className={option.className}>{option.label}</div>
+              </DropdownWrapper>
+            )}
             isMulti
           />
         </div>

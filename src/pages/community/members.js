@@ -3,10 +3,9 @@ import React, { useState } from "react";
 // Components
 import SEO from "../../components/seo";
 
-
 import MultipleMembers from "../../sections/Community/Members-grid/MemberList";
 import Dropdown from "../../sections/Community/Members-grid/Dropdown";
-import { DropdownWrapper } from "../../components/dropdownLayouts/labels.style";
+// import { DropdownWrapper } from "../../components/dropdownLayouts/labels.style";
 // Assets + Icons
 import lighttheme from "../../theme/app/themeStyles";
 import writerIcon from "../../assets/images/writer-program/writer-program-badge.svg";
@@ -235,11 +234,11 @@ const options = [
   },
 ].map((obj) => ({
   ...obj,
-  label: (
-    <DropdownWrapper>
-      <div className={obj.className}>{obj.label}</div>
-    </DropdownWrapper>
-  ),
+  // label: (
+  //   <DropdownWrapper>
+  //     <div className={obj.className}>{obj.label}</div>
+  //   </DropdownWrapper>
+  // ),
   color: `${obj.color}`,
   icon: obj.icon && `url(${obj.icon})`,
 }));
@@ -254,25 +253,32 @@ const MembersPage = () => {
   const handleChange = (selection, { action, option }) => {
     const selected = selection ?? [];
     if (action === "select-option" && memberStatuses.has(option?.value)) {
-      setMembers(selected.filter(({ value }) =>
-        !memberStatuses.has(value) || value === option.value
-      ));
+      setMembers(
+        selected.filter(
+          ({ value }) => !memberStatuses.has(value) || value === option.value,
+        ),
+      );
       return;
     }
     setMembers(selected);
   };
   return (
     <>
-      <Dropdown options={options} members={members} handleChange={handleChange} />
+      <Dropdown
+        options={options}
+        members={members}
+        handleChange={handleChange}
+      />
       <MultipleMembers members={members} />
-
     </>
   );
 };
 export default MembersPage;
 export const Head = () => {
-  return <SEO
-    title="Members"
-    description="An award-winning open source community with a warm and welcoming collection of contributors."
-  />;
+  return (
+    <SEO
+      title="Members"
+      description="An award-winning open source community with a warm and welcoming collection of contributors."
+    />
+  );
 };
