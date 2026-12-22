@@ -512,7 +512,7 @@
 @media (max-width: 62rem) { .l5-labs__community h2 { font-size: 2.125rem; } }
 
 /* ---------- lab single */
-.l5-lab-single { display: block; margin-bottom: 4rem; }
+.l5-lab-single { display: block; margin-top: 0; margin-bottom: 4rem; }
 .l5-lab-single__back { display: flex; margin: 5rem 0 0 5rem; }
 @media (max-width: 992px) { .l5-lab-single__back { display: none; } }
 .l5-lab-single__content { margin: 0 5rem; color: #ffffff; }

@@ -115,7 +115,7 @@ a.ig-hex:hover .ig-hex__title, a.ig-hex:focus-visible .ig-hex__title { height: a
 .ig-cards__card .btn-secondary:hover, .ig-cards__card .btn-secondary:focus-visible { background: #00d3a9; color: #fff; }
 /* The FAQ sits inside Gatsby's IntegrationsWrapper (centered text, Qanelas Soft). */
 .ig-faq { max-width: 75rem; margin: 0 auto 3rem; font-family: var(--font-heading); text-align: center; }
-.ig-faq .faq__summary, .ig-faq .faq__item, .ig-faq .faq__filters, .ig-faq .faq__controls { text-align: left; }
+.ig-faq .faq__item, .ig-faq .faq__filters, .ig-faq .faq__controls { text-align: left; }
 .ig-faq .faq__question { font-family: var(--font-heading); }
 
 /* ---------- Integration page ---------- */

@@ -383,7 +383,7 @@ html[data-theme="dark"] .brand-page .project__block__inner:hover { box-shadow: 0
 .faq__option input { margin: 0 .5rem 0 0; accent-color: #00b39f; cursor: pointer; }
 .faq__filter-message { margin: .5rem 0; padding: .5rem; font-size: .9rem; font-style: italic; opacity: .8; }
 .faq__filter-message[hidden] { display: none; }
-.faq__summary { margin-bottom: 1.5rem; padding: .75rem 1rem; border-left: 4px solid #00b39f; border-radius: 4px; background: #fafafa; }
+.faq__summary { margin-bottom: 1.5rem; padding: .75rem 1rem; border-left: 4px solid #00b39f; border-radius: 4px; background: #fafafa; text-align: center; }
 [data-theme="dark"] .faq__summary { background: #000000; }
 .faq__summary p { margin: 0; font-size: .8rem; }
 .faq__summary strong { color: #00b39f; }

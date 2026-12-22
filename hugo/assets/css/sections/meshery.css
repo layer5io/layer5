@@ -382,7 +382,9 @@
 @media (min-width: 768px) { .mshr .mshr-fc__carousel{ display: none; } }
 .mshr .mshr-fc__carousel img{ object-fit: contain; margin-left: auto; margin-right: auto; }
 .mshr .mshr-fc__carousel .main-heading{ margin-bottom: 2rem; text-align: center; }
-.mshr .mshr-fc__slide[hidden], .mshr .mshr-fc__panel[hidden]{ display: none; }
+.mshr .mshr-fc__slides{ display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; }
+.mshr .mshr-fc__slide{ min-width: 0; }
+.mshr .mshr-fc__panel[hidden]{ display: none; }
 .mshr .mshr-fc .mshr-fc__carousel .feature{ border-left: none; padding-left: 0; margin: 40px 0 17px; }
 .mshr .mshr-fc .mshr-fc__carousel .feature p{ margin: 8px 0 0; }
 .mshr .mshr-fc__carousel .body{ opacity: 1; max-height: none; }
