@@ -1165,7 +1165,11 @@ exports.onCreateWebpackConfig = ({ actions, stage, getConfig }) => {
     if (miniCssExtractPlugin) {
       miniCssExtractPlugin.options.ignoreOrder = true;
     }
-
+    // Let each page load only the CSS it imports
+    if (stage === "build-javascript") {
+      const cacheGroups = config.optimization?.splitChunks?.cacheGroups;
+      if (cacheGroups) delete cacheGroups.styles;
+    }
     actions.replaceWebpackConfig(config);
   }
 };
