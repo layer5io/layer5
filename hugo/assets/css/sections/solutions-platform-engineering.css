@@ -14,9 +14,11 @@
 .spe .spe-header__title { color: var(--g-primary); padding-right: 80px; margin-bottom: 20px; font-size: 3.125rem; font-weight: 700; }
 .spe .spe-header__desc { color: var(--g-tertiary); font-weight: 400; font-size: 1.438rem; line-height: 2rem; padding-right: 80px; margin-bottom: 30px; }
 .spe-header__buttons { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
-.spe-header__doc-btn { display: inline-flex; align-items: center; padding: 14px; color: var(--g-tertiary); font-weight: 400; text-decoration: none; transition: color 0.2s ease; }
-.spe-header__doc-btn:hover, .spe-header__doc-btn:focus-visible { color: var(--g-secondary); text-decoration: none; }
-.spe-header__doc-btn:focus-visible { outline: 3px solid var(--g-secondary); outline-offset: 3px; border-radius: 4px; }
+.spe-header__buttons .see-doc-link { display: flex; gap: 0.5rem; align-items: center; }
+.spe-header__buttons .see-doc-link a { color: var(--g-text); text-decoration: none; transition: padding 0.5s ease; }
+.spe-header__buttons .see-doc-link a:hover { padding-right: 5px; }
+.spe-header__buttons .see-doc-link a:focus-visible { outline: 3px solid var(--g-secondary); outline-offset: 3px; border-radius: 4px; }
+.spe-header__buttons .see-doc-link svg { display: flex; margin: auto; }
 .spe .spe-header__image { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; cursor: zoom-in; }
 .spe-header__image img { width: 100%; max-width: 100%; height: auto; }
 @media screen and (max-width: 992px) {

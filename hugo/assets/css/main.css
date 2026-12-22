@@ -458,7 +458,7 @@ html:not([data-theme="dark"]) .theme-toggle__icon {
 /* <= 1100px: menu button + floating card (Gatsby .mobile-dropdown). */
 @media (max-width: 1100px) {
   .site-header { padding: 15px 20px; }
-  .site-header__inner { min-height: 50px; }
+  .site-header__inner.container { min-height: 50px; max-width: 100%; padding-inline: 0; }
   .brand { flex: 1 1 auto; }
   .brand__logo { width: 130px; }
   .mobile-nav-toggle:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0 24px 0 0; padding: 0; border: 0; background: transparent; color: var(--menu-color); cursor: pointer; transition: color var(--ease-theme); }
@@ -1349,7 +1349,11 @@ textarea:focus {
   color: #ffffff;
   box-shadow: 0 2px 5px 0 rgb(0 0 0 / 0.26);
   cursor: pointer;
+  transition: box-shadow 250ms ease;
   animation: scroll-to-top-in 250ms ease-out;
+}
+.scroll-to-top:hover {
+  box-shadow: var(--shadow-button-hover);
 }
 .scroll-to-top[hidden] {
   display: none;

@@ -60,7 +60,7 @@
   background: transparent;
   box-shadow: 0 -2px 5px 2px var(--dx-form-shadow);
 }
-.docker-ext .docker-ext__form form { display: block; width: 100%; margin: 0 0 1rem; padding: 1rem; font-size: 0.9rem; }
+.docker-ext .docker-ext__form form { display: block; width: 100%; margin: 0 0 1rem; padding: 0 1rem 1rem; font-size: 0.9rem; }
 .docker-ext .docker-ext__form form h2 {
   margin: 0 0 2rem;
   padding: 1rem;

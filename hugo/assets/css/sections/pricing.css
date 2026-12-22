@@ -586,23 +586,23 @@ main:has(> .osp-page) { padding-block: 0; }
 .pricing-btn:hover, .pricing-btn:focus-visible { box-shadow: var(--shadow-button-hover); }
 .pricing-faq__filters {
   display: grid;
-  grid-template-rows: 1fr;
-  margin-bottom: 24px;
-  padding: 24px;
-  border: 1px solid var(--pr-addon-divider);
+  grid-template-rows: 0fr;
+  margin-bottom: 0;
+  padding: 0 24px;
+  border: 0 solid var(--pr-addon-divider);
   border-radius: 8px;
-  opacity: 1;
+  opacity: 0;
   overflow: hidden;
+  pointer-events: none;
   transition: grid-template-rows 0.35s ease, opacity 0.3s ease, margin-bottom 0.35s ease, padding 0.35s ease, border-width 0.35s ease;
 }
-.pricing-faq__filters[hidden] {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  margin-bottom: 0;
-  padding-block: 0;
-  border-width: 0;
-  pointer-events: none;
+.pricing-faq__filters.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-bottom: 24px;
+  padding: 24px;
+  border-width: 1px;
+  pointer-events: auto;
 }
 .pricing-faq__filters-inner {
   display: grid;
@@ -610,10 +610,10 @@ main:has(> .osp-page) { padding-block: 0; }
   gap: 24px;
   min-height: 0;
   overflow: hidden;
-  visibility: visible;
-  transition: visibility 0s;
+  visibility: hidden;
+  transition: visibility 0s 0.35s;
 }
-.pricing-faq__filters[hidden] .pricing-faq__filters-inner { visibility: hidden; transition: visibility 0s 0.35s; }
+.pricing-faq__filters.is-open .pricing-faq__filters-inner { visibility: visible; transition: visibility 0s; }
 @media (prefers-reduced-motion: reduce) {
   .pricing-faq__filters, .pricing-faq__filters-inner, .pricing-faq__answer { transition: none; }
 }
