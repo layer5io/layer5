@@ -99,9 +99,9 @@ html[data-theme="dark"] .c-arrow--slick { color: var(--c-arrow-dark, #ffffff); }
 /* Swap carousels whose live slider keeps the tallest slide's height (react-slick / Swiper without adaptive height): the
    slides share one grid cell, the hidden ones keep their space, so autoplay never moves the content below. The -2rem
    cancels the heading's bottom margin that the first slide's 40px top margin used to collapse with. */
-.mshr-fc__slides, .kanvas-fc__track, .upcoming__slides { display: grid; grid-template-columns: minmax(0, 1fr); }
-:is(.mshr-fc__slides, .kanvas-fc__track, .upcoming__slides) > * { grid-area: 1 / 1; }
-:is(.mshr-fc__slides, .kanvas-fc__track, .upcoming__slides) > [hidden] { display: block !important; visibility: hidden; }
+.kanvas-fc__track, .upcoming__slides { display: grid; grid-template-columns: minmax(0, 1fr); }
+:is(.kanvas-fc__track, .upcoming__slides) > * { grid-area: 1 / 1; }
+:is(.kanvas-fc__track, .upcoming__slides) > [hidden] { display: block !important; visibility: hidden; }
 /* …at once: section transitions (e.g. `transition: all .8s` on headings) would keep a hidden slide's text visible. */
-:is(.mshr-fc__slides, .kanvas-fc__track, .upcoming__slides) > [hidden] * { transition: none !important; }
+:is(.kanvas-fc__track, .upcoming__slides) > [hidden] * { transition: none !important; }
 .mshr-fc__slides, .kanvas-fc__track { margin-top: -2rem; }

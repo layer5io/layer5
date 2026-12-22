@@ -516,9 +516,9 @@
 .l5-lab-single__back { display: flex; margin: 5rem 0 0 5rem; }
 @media (max-width: 992px) { .l5-lab-single__back { display: none; } }
 .l5-lab-single__content { margin: 0 5rem; color: #ffffff; }
-.l5-lab-single__content > div[style*="background-color"] { display: block !important; text-align: center; }
+.l5-lab-single__content > div[style*="background-color"] { display: block !important; text-align: left; }
 .l5-lab-single__content a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { display: inline-flex; color: var(--color-link); }
-.l5-lab-single__content > div[style*="background-color"] a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { display: inline; }
+.l5-lab-single__content > div[style*="background-color"] a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { display: inline; color: var(--learn-green); }
 .l5-lab-single__content a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: #ffffff; }
 .l5-lab-single .l5-labs__community h2 { font-size: 3.125rem; }
 

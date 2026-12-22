@@ -115,10 +115,11 @@ test("footer X (Twitter) social icon inverts to white on hover against black foo
   assert.match(mainCss, /\.footer-social__twitter:hover[^{]*\{[^}]*filter:\s*grayscale\(0\)\s*invert\(1\)/);
 });
 
-test("pricing currency dropdown options set explicit dark/light surface and text colors", () => {
+test("pricing currency dropdown options set explicit white surface and black text colors", () => {
   const pricingCss = read("assets/css/sections/pricing.css");
-  assert.match(pricingCss, /\.pricing-currency select option\s*\{[^}]*background-color:[^}]*color:/);
-  assert.match(pricingCss, /\[data-theme="dark"\] \.pricing-currency select option\s*\{[^}]*background-color:[^}]*color:/);
+  assert.match(pricingCss, /\.pricing-currency select option\s*\{[^}]*background-color:\s*#ffffff;[^}]*color:\s*#000000;/);
+  assert.match(pricingCss, /\.pricing-currency select::picker\(select\)\s*\{[^}]*background:\s*#ffffff;[^}]*color:\s*#000000;/);
+  assert.doesNotMatch(pricingCss, /\[data-theme="dark"\] \.pricing-currency select option/);
 });
 
 test("pricing reviews keep mobile bq-section padding for testimonial card spacing", () => {
