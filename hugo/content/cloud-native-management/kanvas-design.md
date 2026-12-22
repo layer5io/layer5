@@ -5,4 +5,5 @@ url: /cloud-native-management/kanvas/design/
 type: page
 layout: kanvas-design
 styles: [cnm, cnm-common, cnm-reviews, kanvas-sub-common]
+scripts: [kanvas-hero]
 ---
