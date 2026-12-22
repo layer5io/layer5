@@ -9,6 +9,9 @@
     "node": ">=20",
     "npm": ">=10"
   },
+  "browserslist": [
+    "defaults and supports es6-module"
+  ],
   "repository": {
     "type": "git",
     "url": "https://layer5.io"
