@@ -5,7 +5,6 @@ import SEO from "../../components/seo";
 
 import MultipleMembers from "../../sections/Community/Members-grid/MemberList";
 import Dropdown from "../../sections/Community/Members-grid/Dropdown";
-// import { DropdownWrapper } from "../../components/dropdownLayouts/labels.style";
 // Assets + Icons
 import lighttheme from "../../theme/app/themeStyles";
 import writerIcon from "../../assets/images/writer-program/writer-program-badge.svg";
@@ -234,11 +233,7 @@ const options = [
   },
 ].map((obj) => ({
   ...obj,
-  // label: (
-  //   <DropdownWrapper>
-  //     <div className={obj.className}>{obj.label}</div>
-  //   </DropdownWrapper>
-  // ),
+ 
   color: `${obj.color}`,
   icon: obj.icon && `url(${obj.icon})`,
 }));
