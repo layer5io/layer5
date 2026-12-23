@@ -2,6 +2,9 @@ import { Link } from "gatsby";
 import styled from "styled-components";
 
 const CardWrapper = styled(Link)`
+  &:before {
+    content: none;
+  }
  .post-block {
     display: flex;
     flex-direction: column;

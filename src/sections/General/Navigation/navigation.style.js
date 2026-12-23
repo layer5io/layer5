@@ -153,10 +153,6 @@ const NavigationWrap = styled.header`
     font-size: 20px;
     font-weight: 600;
   }
-  // .arrow-icon {
-  //   background: #00b39f;
-  //   border-radius: 25%;
-  // }
   .dropDown {
     float: left;
     transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -198,18 +194,6 @@ const NavigationWrap = styled.header`
   .dropDown-content a:hover {
     color: ${(props) => props.theme.menuHoverColor};
   }
-
-  // @keyframes nav-bar-anim {
-  //   0% {
-  //     opacity: 0;
-  //     transform: translate3d(0px, 0px, 0px) scale(0.5, 0.5);
-  //   }
-
-  //   100% {
-  //     transform: translate3d(0px, 0px, 200px) scale(1, 1);
-  //     opacity: 1;
-  //   }
-  // }
   nav {
     ul {
       margin: 0;
