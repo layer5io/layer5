@@ -1,5 +1,5 @@
 /* Shared by the Kanvas sub-pages (design, operate, collaborate): Kanvas buttons (sections/Kanvas/kanvas-buttons.js)
-   and the Kanvas Designer hero (sections/Kanvas/Kanvas-design/kanvas-design-hero.js, used on design + operate).
+   and the Kanvas Designer hero (kanvas-hero.js on design, kanvas-operate.js on operate).
    Listed in the pages' front matter `styles:`. */
 .cnm--kanvas-design, .cnm--kanvas-operate, .cnm--kanvas-collaborate {
   --kv-bg: #ffffff;          /* grey121212ToWhite */
