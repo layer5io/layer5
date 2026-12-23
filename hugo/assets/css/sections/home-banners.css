@@ -28,7 +28,7 @@ html[data-home-banner="4"] .home-rb--4 { display: block; }
 .home-rb .g-btn { margin: 0 .5rem; line-height: normal; }
 .home-rb--3 .g-vintage { display: inline-flex; flex-wrap: nowrap; align-items: center; max-width: 100%; }
 .home-rb--3 .g-btn { white-space: nowrap; }
-.home-rb--4 .g-vintage { display: flex; flex-wrap: wrap; gap: 0 15px; }
+.home-rb--4 .g-vintage { display: inline-flex; flex-wrap: wrap; gap: 0 15px; max-width: 100%; }
 .home-rb--4 .g-btn { margin: 0 0 1rem; }
 .home-rb .home-rb__btn--one { background: var(--g-highlight, #ebc017); }
 .home-rb .home-rb__btn--one:hover, .home-rb .home-rb__btn--one:focus-visible { background: #ead07d; }
