@@ -1,4 +1,4 @@
-/* @font-face {
+@font-face {
     font-family: "Qanelas Soft Black";
     src: url('./static/fonts/qanelas-soft/QanelasSoftBlack.woff2') format('woff2'),
          url('./static/fonts/qanelas-soft/QanelasSoftBlack.otf') format('opentype');
@@ -29,8 +29,8 @@
     font-weight: 900;
     font-style: italic;
     font-display: swap;
-} */
-/* 
+} 
+ 
 @font-face {
     font-family: "Qanelas Soft ExtraBold";
     src: url('./static/fonts/qanelas-soft/QanelasSoftExtraBold.woff2') format('woff2'),
@@ -46,9 +46,9 @@
     font-weight: 800;
     font-style: italic;
     font-display: swap;
-} */
+} 
 
-/* @font-face {
+@font-face {
     font-family: "Qanelas Soft Bold";
     src: url('./static/fonts/qanelas-soft/QanelasSoftBold.woff2') format('woff2'),
          url('./static/fonts/qanelas-soft/QanelasSoftBold.otf') format('opentype');
@@ -63,7 +63,7 @@
     font-weight: bold;
     font-style: italic;
     font-display: swap;
-} */
+}
 
 @font-face {
     font-family: "Qanelas Soft";
@@ -73,7 +73,7 @@
     font-display: swap;
 }
 
-/* @font-face {
+@font-face {
     font-family: "Qanelas Soft SemiBold Italic";
     src: url('./static/fonts/qanelas-soft/QanelasSoftSemiBoldItalic.woff2') format('woff2'),
          url('./static/fonts/qanelas-soft/QanelasSoftSemiBoldItalic.otf') format('opentype');
@@ -97,7 +97,7 @@
     font-weight: 500;
     font-style: italic;
     font-display: swap;
-} */
+}
 
 @font-face {
     font-family: "Qanelas Soft";
@@ -106,7 +106,7 @@
     font-weight: 400;
     font-display: swap;
 }
-/* 
+
 @font-face {
     font-family: "Qanelas Soft Regular Italic";
     src: url('./static/fonts/qanelas-soft/QanelasSoftRegularItalic.woff2') format('woff2'),
@@ -165,7 +165,7 @@
     font-weight: 100;
     font-style: italic;
     font-display: swap;
-} */
+} 
 @font-face {
   font-family: "Open Sans";
   font-style: normal;
