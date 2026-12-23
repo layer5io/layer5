@@ -28,7 +28,6 @@ import kanvasIcon from "../../assets/images/kanvas/badges/kanvas.svg";
 import sistentIcon from "../../assets/images/sistent/badges/sistent-contributor.svg";
 /**
  * Array containing a list of categories to be shown in the dropdown.
- * The map function in the end wraps the label property with a component.
  */
 const options = [
   {
@@ -232,8 +231,7 @@ const options = [
     className: "allOptions",
   },
 ].map((obj) => ({
-  ...obj,
- 
+  ...obj, 
   color: `${obj.color}`,
   icon: obj.icon && `url(${obj.icon})`,
 }));
