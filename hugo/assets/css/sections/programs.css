@@ -59,7 +59,7 @@
 .program-single__header h1 { padding-top: 1.5rem; }
 .program-single__wrapper { padding: 50px 0 0; }
 
-.program-body { color: var(--color-text); }
+.program-body { display: flow-root; color: var(--color-text); }
 .program-body hr, .program-body h2 { clear: both; }
 .program-body p { line-height: 29px; letter-spacing: .2px; }
 .program-body p + p { margin-top: 30px; }
@@ -70,7 +70,10 @@
 .program-body li { margin: .3rem 0; list-style: disc; }
 .program-body img { float: right; width: 19vw; margin: 0 0 30px 40px; }
 .program-body img.hacktoberfest-img { width: 50%; }
-@media (max-width: 768px) { .program-body img.hacktoberfest-img { width: 27vw; } }
+@media (max-width: 768px) {
+  .program-body img.hacktoberfest-img { width: 27vw; }
+  .program-body img[src*="hacktoberfest"][src*="badge"] { display: block; float: none; margin: 1rem 0; }
+}
 .program-body .flex-div { flex-grow: .25; }
 .program-body .lfx-layout { display: flex; align-items: flex-start; gap: 2rem; }
 @media (max-width: 900px) { .program-body .lfx-layout { flex-direction: column-reverse; } }

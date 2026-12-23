@@ -175,7 +175,7 @@ main:has(> .hb-page) { padding-block: 0; }
 .hb-content td, .hb-content th { border: .05rem solid var(--hb-line); text-align: left; padding: .5rem; vertical-align: middle; overflow-wrap: normal; word-break: normal; transition: border-color var(--ease-theme); }
 .hb-content th { font-weight: 700; color: inherit; }
 .hb-content tbody:nth-child(even),
-.hb-content tbody tr:nth-child(odd) { background-color: var(--hb-row-alt); }
+.hb-content table:not(.table) tbody tr:nth-child(odd) { background-color: var(--hb-row-alt); }
 .hb-content .table-container { width: 100%; margin-bottom: 2rem; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--hb-line) transparent; }
 .hb-content .table-container table { min-width: 650px; width: 100%; margin: 1rem 0; }
 @media (max-width: 900px) {

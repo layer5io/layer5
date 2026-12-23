@@ -116,7 +116,9 @@
         return by[f].indexOf(el.dataset[f]) >= 0;
       });
     });
-    if (sort !== "recent") {
+    if (sort === "oldest") {
+      list = list.slice().reverse();
+    } else if (sort !== "recent") {
       list = list.slice().sort(function (a, b) {
         var c = a
           .querySelector(".rn-card__title")

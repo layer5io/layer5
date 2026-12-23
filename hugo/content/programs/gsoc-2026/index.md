@@ -107,6 +107,8 @@ url: /programs/gsoc/2026/
 
 ### Cloud Native Playground
 
+The [Cloud Native Playground](https://play.meshery.io/) provides a browser-based environment for exploring Meshery and cloud native technologies without a local Meshery installation.
+
 <a href="https://play.meshery.io">
 <img src="./meshery-playground-alt-4.webp" alt="the cncf playground mockup" style="width: 40%" />
 </a>
