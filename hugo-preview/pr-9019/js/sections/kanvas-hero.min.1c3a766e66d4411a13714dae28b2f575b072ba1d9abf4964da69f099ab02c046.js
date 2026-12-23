@@ -1,0 +1,1 @@
+(()=>{const e=(e,t)=>{const n=document.querySelector(e);if(!n)return;if(!("IntersectionObserver"in window)){n.classList.add("is-in-view");return}const s=new IntersectionObserver(e=>{e.forEach(e=>{e.target.classList.toggle("is-in-view",e.isIntersecting)})},{threshold:t});s.observe(n)};e(".kd-hero__image",.8),e(".kd-integrations__image",.6)})()
