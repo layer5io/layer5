@@ -14,7 +14,9 @@ const MultiValueRemove = (props) => (
     {...props}
     innerProps={{
       ...props.innerProps,
-      "aria-label": `Remove ${props.data.label}`,
+      "aria-label": props.data?.label
+        ? `Remove ${props.data.label}`
+        : props.innerProps?.["aria-label"],
     }}
   />
 );
