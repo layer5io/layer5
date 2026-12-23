@@ -1,15 +1,11 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState } from "react";
 import { withPrefix } from "gatsby";
-// import { Link } from "gatsby";
 
 import { Container, Row, Col } from "../../../reusecore/Layout";
 import SectionTitle from "../../../reusecore/SectionTitle";
 import Button from "../../../reusecore/Button";
 import VintageBox from "../../../reusecore/VintageBox";
 import BGImg from "../../../components/BGImage";
-import ReactPlayer from "react-player/youtube";
-// import mesheryPlayground from "./meshery-playground-kanvas.png";
-import videoThumbnail from "./meshery-infrastructure-as-diagram.webp";
 
 import { FaMapMarkedAlt } from "@react-icons/all-files/fa/FaMapMarkedAlt";
 import { BsArrowUpRight } from "@react-icons/all-files/bs/BsArrowUpRight";
@@ -17,47 +13,15 @@ import playIcon from "../../../assets/images/homePage-images/play-button.webp";
 
 import Banner1SectionWrapper from "./banner4.style";
 
-// import kanvasVideo from "../../../assets/video/meshery/kanvas/kanvas-short-consul.mp4";
-import useHasMounted from "../../../utils/useHasMounted";
-
 const heroImageSrc = withPrefix("/images/lite/poster.webp");
+const videoTitle = "Meshery infrastructure as a diagram";
+
+const focusVideo = (iframe) => {
+  iframe?.focus({ preventScroll: true });
+};
 
 const Banner1 = (props) => {
-  const [videoReady, setVideoReady] = useState(false);
-  const thumbnailRef = useRef(null);
-
-  const hasMounted = useHasMounted();
-
-  // Set video as ready immediately after mount to avoid loading message
-  useEffect(() => {
-    if (hasMounted) {
-      // Force the video to be marked as ready after a short delay
-      // This ensures that even if events don't fire, the loading message will disappear
-      const timer = setTimeout(() => {
-        setVideoReady(true);
-      }, 1000);
-
-      // Preload the thumbnail
-      const img = new Image();
-      img.src = videoThumbnail;
-      img.onload = () => {
-        // Mark video as ready when thumbnail loads
-        setVideoReady(true);
-      };
-
-      return () => clearTimeout(timer);
-    }
-  }, [hasMounted]);
-
-  // Multiple handlers to ensure the video gets marked as ready
-  const handleVideoReady = () => {
-    setVideoReady(true);
-  };
-
-  const handleThumbnailClick = () => {
-    // Set ready when user clicks on thumbnail
-    setVideoReady(true);
-  };
+  const [showVideo, setShowVideo] = useState(false);
 
   return (
     <Banner1SectionWrapper {...props}>
@@ -87,49 +51,28 @@ const Banner1 = (props) => {
               </span>
             </Container>
           </Col>
-          {hasMounted && window.innerWidth > 760 && (
-            <Col $sm={4} $lg={6} className="section-title-wrapper video-col">
-              <div
-                className={`video-wrapper ${videoReady ? "video-loaded" : ""}`}
-                ref={thumbnailRef}
-                onClick={handleThumbnailClick}
-              >
-                <ReactPlayer
-                  url="https://youtu.be/034nVaQUyME?si=Yya8m6i7JUoSdZm4"
-                  playing
-                  controls
-                  light={videoThumbnail}
-                  playIcon={
-                    <img
-                      src={playIcon}
-                      className="playBtn"
-                      loading="eager"
-                      alt="Play"
-                      role="button"
-                      aria-label="Play"
-                      style={{ fontSize: "24px" }}
-                    />
-                  }
-                  width="100%"
-                  height="100%"
-                  className="embedVideo"
-                  onReady={handleVideoReady}
-                  onStart={handleVideoReady}
-                  onPlay={handleVideoReady}
-                  onBufferEnd={handleVideoReady}
-                  onClickPreview={handleVideoReady}
-                  config={{
-                    youtube: {
-                      playerVars: {
-                        rel: 0,
-                        modestbranding: 1,
-                      }
-                    }
-                  }}
+          <Col $sm={4} $lg={6} className="section-title-wrapper video-col">
+            <div className="video-wrapper">
+              {showVideo ? (
+                <iframe
+                  ref={focusVideo}
+                  src="https://www.youtube.com/embed/034nVaQUyME?autoplay=1&rel=0"
+                  title={videoTitle}
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
                 />
-              </div>
-            </Col>
-          )}
+              ) : (
+                <button
+                  type="button"
+                  className="video-poster"
+                  aria-label={`Play video: ${videoTitle}`}
+                  onClick={() => setShowVideo(true)}
+                >
+                  <img src={playIcon} className="playBtn" loading="lazy" alt="" />
+                </button>
+              )}
+            </div>
+          </Col>
         </Row>
       </BGImg>
     </Banner1SectionWrapper>

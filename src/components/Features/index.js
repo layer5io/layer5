@@ -1,4 +1,5 @@
-import React, { useRef, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useInView } from "react-intersection-observer";
 import { Link } from "gatsby";
 import {
   Container,
@@ -15,61 +16,52 @@ import person4 from "./images/cursor-4.svg";
 import wave from "./images/wave.svg";
 
 const Features = (props) => {
-  const containerRef = useRef(null);
+  const { ref, entry, inView } = useInView({
+    skip: props.cursor !== false,
+    fallbackInView: false,
+  });
+  const container = entry?.target;
   const [waveStart, setWaveStart] = useState(false);
   function getPerson(index) {
     const persons = [person1, person2, person3, person4];
     return persons[index];
   }
   useEffect(() => {
-    if (props.cursor !== undefined) {
-      const container = containerRef.current;
-
-      const moveRandomly = (element) => {
-        const rect = container.getBoundingClientRect();
-
-        const maxX = rect.width - element.clientWidth - 50;
-        const maxY = rect.height - element.clientHeight - 50;
-        const randomX = Math.floor(Math.random() * maxX);
-        const randomY = Math.floor(Math.random() * (maxY + 1));
-
-        element.style.transition = "transform 3s ease";
-        element.style.transform = `translate(${randomX}px, ${randomY}px)`;
-
-        setTimeout(() => {
-          element.style.transition = "";
-        }, 3000);
-      };
-
-      const setInitialRandomPosition = (element) => {
-        const rect = container.getBoundingClientRect();
-        const maxX = rect.width - element.clientWidth - 50;
-        const maxY = rect.height - element.clientHeight - 50;
-        const randomX = Math.floor(Math.random() * maxX);
-        const randomY = Math.floor(Math.random() * maxY);
-
-        element.style.transform = `translate(${randomX}px, ${randomY}px)`;
-      };
-
-      const person1Element = container.querySelector(".person1");
-      const person2Element = container.querySelector(".person2");
-      setInitialRandomPosition(person1Element);
-      setInitialRandomPosition(person2Element);
-
-      const movePersonsRandomly = () => {
-        moveRandomly(person1Element);
-        setTimeout(() => {
-          moveRandomly(person2Element);
-        }, 3000);
-      };
-
-      movePersonsRandomly();
-
-      const intervalId = setInterval(movePersonsRandomly, 6000);
-
-      return () => clearInterval(intervalId);
+    if (!inView || !container || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
     }
-  }, [props.cursor]);
+
+    const cursors = [...container.querySelectorAll(".person1, .person2")];
+    const randomPosition = (element, width, height) => {
+      const x = Math.random() * Math.max(0, width - element.clientWidth - 50);
+      const y = Math.random() * Math.max(0, height - element.clientHeight - 50);
+      return `translate(${x}px, ${y}px)`;
+    };
+
+    // Read both cursor positions before changing styles to avoid repeated layouts.
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+    const positions = cursors.map((element) => randomPosition(element, width, height));
+    cursors.forEach((element, index) => {
+      element.style.transform = positions[index];
+    });
+
+    let nextCursor = 0;
+    const interval = window.setInterval(() => {
+      const element = cursors[nextCursor];
+      const position = randomPosition(element, container.clientWidth, container.clientHeight);
+      element.style.transition = "transform 3s ease";
+      element.style.transform = position;
+      nextCursor = (nextCursor + 1) % cursors.length;
+    }, 3000);
+
+    return () => {
+      window.clearInterval(interval);
+      cursors.forEach((element) => {
+        element.style.transition = "";
+      });
+    };
+  }, [container, inView]);
   function mouseEnterEvent() {
     setWaveStart(true);
     setTimeout(() => {
@@ -102,7 +94,7 @@ const Features = (props) => {
           </div>)}
       </ContentWrapper>
       {props.animationOne ? (
-        <ImageWrapper ref={containerRef}>
+        <ImageWrapper ref={ref}>
           <SvgRandomWrapper
             className="person1"
             style={{ display: props.cursor ? "none" : "" }}
@@ -128,7 +120,7 @@ const Features = (props) => {
           </Link>
         </ImageWrapper>
       ) : (
-        <ImageWrapperTwo ref={containerRef}>
+        <ImageWrapperTwo ref={ref}>
           <SvgRandomWrapper
             className="person1"
             style={{ display: props.cursor ? "none" : "" }}

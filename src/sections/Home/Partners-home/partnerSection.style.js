@@ -23,6 +23,14 @@ const PartnerItemWrapper = styled.section`
             flex-wrap: wrap;
         }
     }
+    .partner-slider--static {
+        overflow-x: auto;
+        justify-content: safe center;
+    }
+    .partner-carousel-retry {
+        display: block;
+        margin: 1rem auto 0;
+    }
 		.slick-dots li button:before{
 			color: ${props => props.theme.blue477E96ToGreen00B39F};
             transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
