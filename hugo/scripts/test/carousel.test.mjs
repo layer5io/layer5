@@ -102,7 +102,11 @@ test("every data-carousel root is declared with the carousel island and is confi
     const includers = files.filter((g) => read(g).includes(`"${name}.html"`) || read(g).includes(`"${name}"`));
     assert.ok(declares(src) || includers.some((g) => declares(read(g))), `${f}: no {{ partial "island.html" (dict … "name" "carousel") }}`);
   }
-  assert.doesNotMatch(read("layouts/partials/sections/home/partners.html"), /data-carousel-media=/, "home partners carousel runs at all viewport widths");
+  assert.match(
+    read("layouts/partials/sections/home/partners.html"),
+    /data-carousel-media="\(min-width: 1400px\), \(max-width: 767px\)"/,
+    "home partners carousel runs on desktop and mobile, unslicked on tablet",
+  );
 });
 
 test("no Phase 3 stand-in sliders are left (one carousel implementation)", () => {
