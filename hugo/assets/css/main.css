@@ -1131,13 +1131,15 @@ textarea:focus {
 /* ==========================================================================
    Case Studies Bespoke Components
    ========================================================================== */
-.case-study-intro { display: flex; padding: 1.5rem 2rem; font-style: italic; font-size: 1.4rem; color: var(--color-text); border-top: 1px dashed var(--color-border); border-bottom: 1px dashed var(--color-border); margin-bottom: 1.5rem; background: var(--color-bg); }
-.case-study-facts { width: 100%; background-color: var(--color-surface); border-radius: var(--radius); margin-bottom: 1.5rem; color: var(--color-text); border: 1px solid var(--color-border); border-collapse: collapse; }
-.case-study-facts tr:first-child th, .case-study-facts tr:first-child td { background-color: var(--color-brand); color: var(--on-accent); padding: .6rem; text-align: center; }
-.case-study-facts tr:first-child h4 { color: var(--on-accent); margin: 0; }
-.case-study-facts td { padding: 1rem; color: var(--color-text); border-bottom: 1px solid var(--color-border); }
-.case-study-facts td img { display: inline-block; margin-right: .5rem; vertical-align: middle; }
-.case-study-benefits { border: 1px solid var(--color-brand); border-radius: var(--radius); padding: 1.75rem; box-shadow: rgba(0, 179, 159, 0.2) 0px 10px 25px; color: var(--color-text); background: var(--color-surface); margin-block: 1rem; }
+.case-study-intro { display: flex; padding: 1.5rem 3rem; font-style: italic; font-size: 1.5rem; color: var(--color-text); border-top: 1px dashed var(--color-text); border-bottom: 1px dashed var(--color-text); margin-bottom: 1rem; background: var(--color-bg); }
+.case-study-facts { width: 100%; background-color: #ffffff; border-radius: 0.5rem; margin-bottom: 1rem; color: var(--color-text); border: 1px solid #b3b3b3; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+html[data-theme="dark"] .case-study-facts { background-color: #212121; border-color: #2c2c2c; }
+.case-study-facts tr:first-child th, .case-study-facts tr:first-child td { background-color: #00b39f; color: #ffffff; padding: .5rem; text-align: center; border: none; }
+.case-study-facts tr:first-child h4 { color: #ffffff; margin: 0; font-weight: 500; }
+.case-study-facts td { padding: 1rem; color: var(--color-text); border-bottom: none; width: 50%; }
+.case-study-facts td img { display: block; margin-right: .5rem; margin-bottom: 0; padding-bottom: 0; border-radius: 0; }
+.case-study-benefits { border: 1px solid #00b39f; border-radius: 0; padding: 2rem; box-shadow: rgba(0, 179, 159, 0.2) 0px 10px 25px; color: var(--color-text); background: var(--color-bg); margin-block: 1rem; line-height: 1.7; }
+.case-study-benefits br { display: block; content: ""; margin-top: 0.75rem; }
 
 /* ==========================================================================
    CTAs & FAQ
