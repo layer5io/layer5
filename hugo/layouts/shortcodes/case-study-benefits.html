@@ -1,4 +1,6 @@
+{{- $html := .Inner | markdownify | partial "content.html" -}}
+{{- $html = replaceRE `(?i)<br\s*/?>` `<span class="case-study-benefits__gap" aria-hidden="true"></span>` $html -}}
 <div class="case-study-benefits">
-  {{ .Inner | markdownify | partial "content.html" }}
+  {{ $html | safeHTML }}
 </div>
 

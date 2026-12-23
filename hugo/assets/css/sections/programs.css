@@ -59,7 +59,8 @@
 .program-single__header h1 { padding-top: 1.5rem; }
 .program-single__wrapper { padding: 50px 0 0; }
 
-.program-body { color: var(--color-text); }
+.program-body { display: flow-root; color: var(--color-text); }
+.program-body hr, .program-body h2 { clear: both; }
 .program-body p { line-height: 29px; letter-spacing: .2px; }
 .program-body p + p { margin-top: 30px; }
 .program-body [id] { scroll-margin-top: calc(100px - 5rem); }
@@ -69,7 +70,10 @@
 .program-body li { margin: .3rem 0; list-style: disc; }
 .program-body img { float: right; width: 19vw; margin: 0 0 30px 40px; }
 .program-body img.hacktoberfest-img { width: 50%; }
-@media (max-width: 768px) { .program-body img.hacktoberfest-img { width: 27vw; } }
+@media (max-width: 768px) {
+  .program-body img.hacktoberfest-img { width: 27vw; }
+  .program-body img[src*="hacktoberfest"][src*="badge"] { display: block; float: none; margin: 1rem 0; }
+}
 .program-body .flex-div { flex-grow: .25; }
 .program-body .lfx-layout { display: flex; align-items: flex-start; gap: 2rem; }
 @media (max-width: 900px) { .program-body .lfx-layout { flex-direction: column-reverse; } }
@@ -95,6 +99,7 @@
   .program-body img, .program-body img.hacktoberfest-img, .program-body .mlh_logo, .program-body .sca_logo, .program-body .lfx_logo {
     display: block; float: none; width: 35vw; margin: 0 auto 40px;
   }
+  .program-body img[src*="meshery-playground"] { width: 100% !important; max-width: 100%; margin: 1rem auto 2rem; }
   .program-body img.hacktoberfest-img { width: 50vw; }
   [data-theme="dark"] .program-body .mlh_logo--light { display: none; }
   .program-body .iframe-container { float: none; margin-left: 0; overflow: hidden; }

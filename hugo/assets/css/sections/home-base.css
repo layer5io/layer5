@@ -254,6 +254,10 @@ main:has(> .g-page) { padding: 0; }
 .home-partners__card[href*="VMware"]:hover .home-partners__img { filter: brightness(10%); }
 /* Static first state of the carousel: initialSlide 1, so the first logo moves to the end. */
 .home-partners:not(.c-ready) .home-partners__card:first-child { order: 1; }
+@media (min-width: 768px) and (max-width: 1399px) {
+  .home-partners__slider { flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; }
+  .home-partners:not(.c-ready) .home-partners__card:first-child { order: 0; }
+}
 @media (max-width: 800px) { .home-partners .home-partners__img { min-width: 5.5rem; } }
 @media only screen and (max-width: 575px) { .home-partners { margin: 2rem auto; } }
 

@@ -23,11 +23,11 @@
 {{- end -}}
 <div class="mshr-fc" data-island="features-carousel">
   {{ partial "island.html" (dict "page" .page "name" "carousel") }}
-  <div class="mshr-fc__carousel" data-carousel="swap" data-carousel-slides=".mshr-fc__slide" data-carousel-loop data-carousel-autoplay="3500" data-carousel-media="(max-width: 767px)" data-carousel-label="{{ .heading | default "Features" }}">
+  <div class="mshr-fc__carousel" data-carousel="scroll" data-carousel-slides=".mshr-fc__slide" data-carousel-loop data-carousel-autoplay="3500" data-carousel-media="(max-width: 767px)" data-carousel-label="{{ .heading | default "Features" }}">
     <h2 class="main-heading">{{ .heading | default "Features" }}</h2>
-    <div class="mshr-fc__slides">
+    <div class="mshr-fc__slides" data-carousel-track>
     {{- range $i, $f := .features }}
-    <div class="mshr-fc__slide" id="{{ $id }}-slide-{{ $i }}"{{ if $i }} hidden{{ end }}>
+    <div class="mshr-fc__slide" id="{{ $id }}-slide-{{ $i }}">
       <div class="feature active-feature">
         <span class="heading">{{ $f.title }}</span>
         <div class="body"><p>{{ $f.description }}</p></div>

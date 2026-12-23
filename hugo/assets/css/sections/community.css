@@ -177,6 +177,7 @@ html[data-theme="dark"] .cm-meshmate-link:hover .cm-meshmate-link__icon { backgr
 .cm-join__body h2 { color: #fff; font-size: 3.125rem; font-weight: 700; }
 .cm-join__body p { max-width: 20rem; margin: auto !important; color: #fff; }
 .cm-join__body .btn { margin-top: 1.5rem; }
+.cm-join__body .btn-secondary:hover, .cm-join__body .btn-secondary:focus-visible { background-color: #00b39f; color: #fff; box-shadow: var(--shadow-button-hover); }
 @media (max-width: 62rem) { .cm-join__body h2 { font-size: 2.125rem; } }
 
 /* ---------- Discuss + Adventures callouts */
@@ -189,7 +190,7 @@ html[data-theme="dark"] .cm-meshmate-link:hover .cm-meshmate-link__icon { backgr
 }
 .cm-callout:hover { transform: translateY(.03rem); box-shadow: 0 2px 10px #00d3a9; color: #fff; text-decoration: none; }
 .cm-callout__title { display: block; margin-top: 1rem; padding-bottom: 1rem; font-size: 28px; font-weight: 500; line-height: 1.2; text-transform: uppercase; color: #fff; }
-.cm-callout__text { display: block; padding: 0 3.125rem; font-size: 16px; line-height: 1.75; }
+.cm-callout__text { display: block; padding: 0 3.125rem; font-size: 16px; line-height: 1.75; color: #fff; }
 .cm-callout__logo { display: inline-block; margin-top: 1rem; padding: .2em 1em; border: 2px solid #1e2117; }
 .cm-callout__discuss { width: 200px; }
 .cm-callout__five { width: 100%; max-width: 100%; height: auto; margin-top: 1rem; border-radius: 12px; object-fit: contain; }

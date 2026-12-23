@@ -67,8 +67,10 @@
   };
 
   showBtn.addEventListener("click", () => {
-    const open = panel.hidden;
-    panel.hidden = !open;
+    const open = !panel.classList.contains("is-open");
+    panel.classList.toggle("is-open", open);
+    panel.setAttribute("aria-hidden", String(!open));
+    panel.inert = !open;
     showBtn.setAttribute("aria-expanded", String(open));
     showBtn.textContent = open ? "Hide Filters" : "Show Filters";
   });

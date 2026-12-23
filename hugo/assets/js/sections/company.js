@@ -35,8 +35,10 @@
   toggle.setAttribute("aria-controls", "faq-filters");
   toggle.setAttribute("aria-expanded", "false");
   toggle.addEventListener("click", () => {
-    const open = panel.hidden;
-    panel.hidden = !open;
+    const open = !panel.classList.contains("is-open");
+    panel.classList.toggle("is-open", open);
+    panel.setAttribute("aria-hidden", String(!open));
+    panel.inert = !open;
     toggle.textContent = open ? "Hide Filters" : "Show Filters";
     toggle.setAttribute("aria-label", open ? "Hide filters" : "Show filters");
     toggle.setAttribute("aria-expanded", String(open));

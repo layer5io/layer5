@@ -29,8 +29,9 @@
   width: min(591px, 48%);
   max-width: 100%;
   flex: none;
+  align-self: flex-start;
   position: sticky;
-  top: calc(50vh - 249px); /* stretched to the row height as in Gatsby, so the diagram stays beside the first features */
+  top: calc(50vh - 249px);
 }
 .mshr .mshr-hmw__diagram-img { display: block; width: 100%; height: auto; }
 @media (max-width: 900px) {

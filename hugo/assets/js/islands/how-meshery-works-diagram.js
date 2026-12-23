@@ -1,8 +1,9 @@
 /* "How Meshery Manages Cloud Native Infra" diagram (Gatsby sections/Meshery/How-meshery-works): the integrations around
    Meshery appear one by one as the features beside the sticky diagram scroll by. The server renders the diagram's final
    state as an <img>; when the section nears the viewport this inlines the same SVG (a cache hit), whose reveal groups
-   carry data-hmw-step="<feature index>", and shows each group once the feature at that index (80% in view, the last
-   such feature wins) has been reached. Reduced motion keeps the static final diagram. */
+   carry data-hmw-step="<feature index>", and shows each group once the feature at that index enters the middle viewport
+   band (rootMargin "-15% 0px -15% 0px", resetting to step 0 when scrolled back above the first feature). Reduced motion
+   keeps the static final diagram. */
 import { $, $$, reducedMotion, whenVisible } from "./lib/dom.js";
 
 whenVisible(
@@ -48,9 +49,17 @@ whenVisible(
         if (i !== -1 && i !== active) {
           active = i;
           render();
+        } else if (
+          i === -1 &&
+          features[0] &&
+          features[0].getBoundingClientRect().top > 0 &&
+          active !== 0
+        ) {
+          active = 0;
+          render();
         }
       },
-      { threshold: 0.8 },
+      { rootMargin: "-15% 0px -15% 0px", threshold: 0 },
     );
     features.forEach((f) => io.observe(f));
   },

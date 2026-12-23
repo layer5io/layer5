@@ -85,7 +85,7 @@
 /* ---------- page header bits (src/reusecore/PageHeader) */
 .rn-header__subtitle { margin: 0; font-weight: 400; }
 .rn-header__image { min-height: 250px; }
-.rn-header__image img { width: 100%; max-width: 500px; height: auto; margin-inline: auto; object-fit: contain; } /* gatsbyImageData width 500, CONSTRAINED */
+.rn-header__image img { width: 100%; max-width: 100%; height: auto; margin-inline: auto; object-fit: contain; }
 .rn-header__byline { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: .75rem 2rem; margin-top: 1.5rem; }
 .rn-header__meta-item { display: inline-flex; align-items: baseline; gap: .4rem; }
 .rn-header__byline .rn-header__label { margin: 0; }
@@ -209,7 +209,9 @@
 @media (max-width: 991px) {
   .rn-filters { margin-left: 1.5rem; }
   .rn-filters__menu { display: flex; }
-  .rn-filters__heading { display: flex; justify-content: flex-start; align-items: center; gap: .75rem; padding-right: 136px; border: 0; }
+  .rn-filters__heading { display: flex; justify-content: flex-start; align-items: center; gap: .75rem; min-height: 44px; padding-right: 136px; border: 0; }
+  .rn-filters__toggle { min-height: 44px; padding: .5rem .75rem; }
+  .rn-sort select { height: 44px; padding: 0 2.25rem 0 15px; line-height: 42px; }
   .rn-filters__name strong { display: none; }
   .rn-filters__clear { float: none; }
   .rn-filters__boxes { display: none; }

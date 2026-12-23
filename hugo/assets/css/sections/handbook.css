@@ -171,12 +171,16 @@ main:has(> .hb-page) { padding-block: 0; }
 }
 
 /* tables */
-.hb-content table { border-collapse: collapse; width: 98%; margin: 1rem 0 2rem; font-size: inherit; }
-.hb-content td, .hb-content th { border: .05rem solid var(--hb-line); text-align: left; padding: .5rem; vertical-align: middle; transition: border-color var(--ease-theme); }
+.hb-content table { border-collapse: collapse; width: 98%; margin: 1rem 0 2rem; font-size: inherit; overflow-wrap: normal; }
+.hb-content td, .hb-content th { border: .05rem solid var(--hb-line); text-align: left; padding: .5rem; vertical-align: middle; overflow-wrap: normal; word-break: normal; transition: border-color var(--ease-theme); }
 .hb-content th { font-weight: 700; color: inherit; }
-.hb-content tbody:nth-child(even) { background-color: var(--hb-row-alt); }
+.hb-content tbody:nth-child(even),
+.hb-content table:not(.table) tbody tr:nth-child(odd) { background-color: var(--hb-row-alt); }
 .hb-content .table-container { width: 100%; margin-bottom: 2rem; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--hb-line) transparent; }
 .hb-content .table-container table { min-width: 650px; width: 100%; margin: 1rem 0; }
+@media (max-width: 900px) {
+  .hb-content table { display: block; width: 100%; max-width: 100%; overflow-x: auto; }
+}
 .hb-content .linkscol { text-align: center; width: 8%; min-width: 50px; }
 
 /* repository overview */
@@ -207,10 +211,8 @@ html[data-theme="dark"] .hb-content .channels-img--docker { fill: #FFFDFA; }
 /* recognition badges */
 .hb-mb-half { margin-bottom: .5rem !important; }
 .hb-badges table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; }
-.hb-badges thead tr { border-bottom: 2px solid #ddd; background-color: rgb(0 0 0 / 0.05); }
-.hb-badges th, .hb-badges td { border: 0; padding: 12px; }
+.hb-badges th, .hb-badges td { padding: 12px; }
 .hb-badges th { font-weight: 600; }
-.hb-badges tbody:nth-child(even) { background: none; }
 .hb-badges img { display: inline-block; height: 50px; width: 50px; vertical-align: middle; object-fit: contain; }
 
 /* FAQ accordion (faq-wrapper.style.js + reusecore/Accordion) */
@@ -285,7 +287,7 @@ html[data-theme="dark"] .hb-content .listed path { stroke: #00d3a9; }
 .hb-content .content_type img { height: 60px; width: auto; margin-inline: auto; }
 .hb-content .content_type h5 { margin: .5rem 0 auto; font-weight: 700; color: var(--hb-green); }
 .hb-content .content_type p { font-weight: 300; color: var(--hb-text); }
-.hb-content .process { margin: 10px auto; padding: 0 20px; border-left: solid 2px var(--hb-tertiary); }
+.hb-content .process { margin: 10px 0 10px 12px; padding: 0 20px; border-left: solid 2px var(--hb-tertiary); }
 .hb-content .process .item { position: relative; padding: 10px; font-size: 16px; line-height: 1.7; }
 .hb-content .process .item::before {
   content: ""; position: absolute; top: 25px; left: -32px; display: block; width: 20px; height: 20px;

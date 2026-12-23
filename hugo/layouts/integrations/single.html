@@ -36,7 +36,7 @@
       <div class="ig-overview__actions">
         {{ partial "button.html" (dict "url" "/cloud-native-management/meshery/getting-started" "text" "Get Started" "style" "primary" "class" "ig-btn") }}
         {{- with .Params.docURL }}
-        {{ partial "button.html" (dict "url" . "text" "See Documentation" "style" "secondary" "class" "ig-btn" "aria_label" (printf "See Documentation for %s" $.Title)) }}
+        <span class="see-doc-link"><a href="{{ partial "functions/href.html" . }}" target="_blank" rel="noopener noreferrer" aria-label="See Documentation for {{ $.Title }}">See Documentation</a><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
         {{- end }}
       </div>
     </div>

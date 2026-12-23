@@ -16,22 +16,22 @@
     {{- $imgSrc = $image | partial "functions/rel.html" -}}
   {{- end -}}
 {{- end -}}
-<figure class="inline-quote">
-  {{- with $imgSrc }}
-  <div class="inline-quote__media">
-    <img src="{{ partial "functions/href.html" . }}" alt="{{ $person | default "Quote author" }}" loading="lazy">
-  </div>
-  {{- end }}
-  <div class="inline-quote__body">
-    <blockquote class="inline-quote__quote">
-      <p>{{ $quote }}</p>
-    </blockquote>
-    {{- if or $person $title }}
-    <figcaption class="inline-quote__cite">
-      {{- with $person }}<cite class="inline-quote__person">{{ . }}</cite>{{ end -}}
-      {{- if and $person $title }}<span class="inline-quote__sep" aria-hidden="true"> — </span>{{ end -}}
-      {{- with $title }}<span class="inline-quote__title">{{ . }}</span>{{ end -}}
+{{- $hasAuthor := or $imgSrc $person $title -}}
+<figure class="sq-quote{{ if not $hasAuthor }} sq-quote--only{{ end }}" data-island="inline-quote">
+  <div class="sq-quote__box">
+    <blockquote class="sq-quote__text"><p>&#10077; {{ $quote }} &#10078;</p></blockquote>
+    {{- if $hasAuthor }}
+    <hr aria-hidden="true">
+    <figcaption class="sq-quote__author">
+      {{- with $imgSrc }}
+      <img class="sq-quote__img" src="{{ partial "functions/href.html" . }}" alt="{{ $person | default "Quote author" }}" loading="lazy">
+      {{- end }}
+      <div class="sq-quote__source">
+        {{- with $person }}<cite class="sq-quote__person">{{ . }}</cite>{{ end }}
+        {{- with $title }}<p>{{ . }}</p>{{ end }}
+      </div>
     </figcaption>
     {{- end }}
   </div>
 </figure>
+{{- partial "island.html" (dict "page" .Page "name" "inline-quote") -}}

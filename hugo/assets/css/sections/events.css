@@ -56,7 +56,8 @@
 
 /* Gatsby Card with fitContainer: contained thumbnail with 2rem padding, centered title, min-height 23rem. */
 .events-grid { gap: 0 1.875rem; }
-.events-grid .l5-card { margin-bottom: 2rem; min-height: 23rem; }
+.events-grid .l5-card { margin-bottom: 2rem; min-height: 23rem; cursor: var(--l5-card-cursor, auto); }
+.events-grid .l5-card * { cursor: inherit; }
 .events-grid .l5-card__thumb { display: flex; align-items: center; justify-content: center; padding: 2rem; }
 .events-grid .l5-card__thumb img { object-fit: contain; }
 .events-grid .l5-card__title { font-weight: 400; text-align: center; }
