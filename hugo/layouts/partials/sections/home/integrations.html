@@ -65,9 +65,16 @@
       {{- end }}
       {{- end }}
     </ul>
-    <div class="honeycomb__empty" data-ig-empty hidden>
-      <p class="honeycomb__empty-title">No matching integrations</p>
-      <p>Try searching again.</p>
+    <div class="honeycomb__empty no-resources-page" data-ig-empty hidden>
+      <div class="empty-state-row">
+        <div class="empty-state-media">
+          {{ partial "image.html" (dict "src" "service-mesh-icons/service-mesh.svg" "alt" "service meshes" "class" "mesh") }}
+        </div>
+        <div class="error-text">
+          <p class="honeycomb__empty-title errorMessage">No matching integrations</p>
+          <p class="errorSubtitle">Try searching again.</p>
+        </div>
+      </div>
     </div>
   </div>
   <div class="home-integrations__see-all">

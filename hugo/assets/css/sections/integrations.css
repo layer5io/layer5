@@ -102,8 +102,6 @@ a.ig-hex:hover .ig-hex__title, a.ig-hex:focus-visible .ig-hex__title { height: a
   .ig-hex__title { font-size: 0.5625rem; line-height: 1.05; }
   a.ig-hex:hover .ig-hex__title, a.ig-hex:focus-visible .ig-hex__title { padding: 1px; }
 }
-.ig-empty { margin: 3rem auto; text-align: center; }
-.ig-empty__title { margin-bottom: .25rem; font-size: 1.5rem; font-weight: 600; }
 .ig-empty[hidden] { display: none; }
 
 /* ---------- "Missing an Integration?" cards ---------- */

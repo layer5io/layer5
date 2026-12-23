@@ -45,8 +45,15 @@
   <ul class="plain ig-honeycomb" data-ig-honeycomb aria-label="Integrations">
     {{- range .items }}{{ partial "sections/integrations/hexagon.html" . }}{{ end }}
   </ul>
-  <div class="ig-empty" data-ig-empty hidden>
-    <p class="ig-empty__title">No matching integrations</p>
-    <p>Try searching again.</p>
+  <div class="ig-empty no-resources-page" data-ig-empty hidden>
+    <div class="empty-state-row">
+      <div class="empty-state-media">
+        {{ partial "image.html" (dict "src" "service-mesh-icons/service-mesh.svg" "alt" "service meshes" "class" "mesh") }}
+      </div>
+      <div class="error-text">
+        <p class="ig-empty__title honeycomb__empty-title errorMessage">No matching integrations</p>
+        <p class="errorSubtitle">Try searching again.</p>
+      </div>
+    </div>
   </div>
 </div>
