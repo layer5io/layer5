@@ -96,6 +96,7 @@
   .program-body img, .program-body img.hacktoberfest-img, .program-body .mlh_logo, .program-body .sca_logo, .program-body .lfx_logo {
     display: block; float: none; width: 35vw; margin: 0 auto 40px;
   }
+  .program-body img[src*="meshery-playground"] { width: 100% !important; max-width: 100%; margin: 1rem auto 2rem; }
   .program-body img.hacktoberfest-img { width: 50vw; }
   [data-theme="dark"] .program-body .mlh_logo--light { display: none; }
   .program-body .iframe-container { float: none; margin-left: 0; overflow: hidden; }
