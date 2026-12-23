@@ -12,16 +12,35 @@ import PageHeader from "../../reusecore/PageHeader";
 import RssFeedIcon from "../../assets/images/socialIcons/rss-sign.svg";
 
 const sortOptions = [
+  { value: "relevance", label: "Relevance" },
   { value: "recent", label: "Recent" },
+  { value: "oldest", label: "Oldest" },
   { value: "az", label: "A-Z" },
   { value: "za", label: "Z-A" },
 ];
 const MembersPage = ({ location }) => {
-  const [sortBy, setSortBy] = useState("recent");
+  const [searchQuery, setSearchQuery] = useState("");
+  const query = searchQuery.trim();
+  const hasQuery = Boolean(query);
+  // A manual choice only lasts until the query changes. Otherwise fall back
+  // to the default: search ranking while searching, newest first when not.
+  const [choice, setChoice] = useState(null);
+  useEffect(() => {
+    setChoice(null);
+  }, [query]);
+  const sortBy =
+    choice && choice.query === query
+      ? choice.value
+      : hasQuery
+        ? "relevance"
+        : "recent";
   const handleSortByChange = (value) => {
-    setSortBy(value);
+    setChoice({ value, query });
     setCurrentPage(1);
   };
+  const availableSortOptions = sortOptions.map((option) =>
+    option.value === "relevance" ? { ...option, disabled: !hasQuery } : option,
+  );
 
   const [filter, setFilter] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
@@ -73,10 +92,10 @@ const MembersPage = ({ location }) => {
         }}
         >
           <Col $xs={12} $lg={3}>
-            <ResourcesNavigation handleChange={handleChange} clear={clear} sortOptions={sortOptions} sortBy={sortBy} handleSortByChange={handleSortByChange} resources={filter} />
+            <ResourcesNavigation handleChange={handleChange} clear={clear} sortOptions={availableSortOptions} sortBy={sortBy} handleSortByChange={handleSortByChange} resources={filter} />
           </Col>
           <Col $xs={12} $lg={9}>
-            <ResourcesList location={location} resource={filter} currentPage={currentPage} postsPerPage={postsPerPage} setCurrentPage={setCurrentPage} sortOptions={sortOptions} sortBy={sortBy} handleSortByChange={handleSortByChange} />
+            <ResourcesList location={location} resource={filter} currentPage={currentPage} postsPerPage={postsPerPage} setCurrentPage={setCurrentPage} searchQuery={searchQuery} setSearchQuery={setSearchQuery} sortOptions={availableSortOptions} sortBy={sortBy} handleSortByChange={handleSortByChange} />
           </Col>
         </Row>
         <ServiceMeshFocused bookName={"service-mesh-patterns"} />
