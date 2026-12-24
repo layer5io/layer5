@@ -1,8 +1,7 @@
-import { Link } from "gatsby";
 import styled from "styled-components";
 
-const CardWrapper = styled(Link)`
-  &:before {
+const CardWrapper = styled.div`
+ .anchor::before {
     content: none;
   }
  .post-block {
