@@ -457,11 +457,11 @@ html:not([data-theme="dark"]) .theme-toggle__icon {
 
 /* <= 1100px: menu button + floating card (Gatsby .mobile-dropdown). */
 @media (max-width: 1100px) {
-  .site-header { padding: 15px 20px; }
+  .site-header { padding: 15px 0; }
   .site-header__inner { min-height: 50px; }
-  .brand { flex: 1 1 auto; }
+  .brand { flex: none; }
   .brand__logo { width: 130px; }
-  .mobile-nav-toggle:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0 24px 0 0; padding: 0; border: 0; background: transparent; color: var(--menu-color); cursor: pointer; transition: color var(--ease-theme); }
+  .mobile-nav-toggle:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0 24px 0 auto; padding: 0; border: 0; background: transparent; color: var(--menu-color); cursor: pointer; transition: color var(--ease-theme); }
   .mobile-nav-toggle .icon-close, .mobile-nav-toggle[aria-expanded="true"] .icon-bars { display: none; }
   .mobile-nav-toggle .icon-bars { animation: open-icon 0.3s ease-in; }
   .mobile-nav-toggle[aria-expanded="true"] .icon-close { display: block; animation: close-icon 0.3s ease-in; }
