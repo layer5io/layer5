@@ -118,8 +118,8 @@
   "a7ae287b.js": "a7ae287b-a9109d8e4bd2592415a0.js",
   "aaa5778d.js": "aaa5778d-3d35b8f9b62b6cf6a146.js",
   "ac581ebe.js": "ac581ebe-d8f297aa0b7917a0edd2.js",
-  "app-1ad6b06f1798c49f934d.js.LICENSE.txt": "app-1ad6b06f1798c49f934d.js.LICENSE.txt",
-  "app.js": "app-1ad6b06f1798c49f934d.js",
+  "app-d9f5e5fd42035b1e275a.js.LICENSE.txt": "app-d9f5e5fd42035b1e275a.js.LICENSE.txt",
+  "app.js": "app-d9f5e5fd42035b1e275a.js",
   "b5f6012b.js": "b5f6012b-0d788a08c9a6ff5be2b5.js",
   "b94c7d6e898e669bbfd99da21b2e9e67976b8f68.js": "b94c7d6e898e669bbfd99da21b2e9e67976b8f68-d20fd8c8f8a837f42733.js",
   "ba5828f4dac0658416d102e02536a23fbd61d3fb.js": "ba5828f4dac0658416d102e02536a23fbd61d3fb-7fe673ea35f5bcb6a13a.js",
@@ -188,7 +188,7 @@
   "component---src-pages-deploy-service-mesh-js.js": "component---src-pages-deploy-service-mesh-js-56be37e3058e9943674c.js",
   "component---src-pages-docker-extension-meshery-js.js": "component---src-pages-docker-extension-meshery-js-8108bbf653edf7df988d.js",
   "component---src-pages-embed-js.js": "component---src-pages-embed-js-50daa11f4a0cc9d1a6ae.js",
-  "component---src-pages-index-js.js": "component---src-pages-index-js-3db2fda440eb500d920d.js",
+  "component---src-pages-index-js.js": "component---src-pages-index-js-fd12c0ed998381e83083.js",
   "component---src-pages-learn-academy-js.js": "component---src-pages-learn-academy-js-a6884107f7ef3ab12fc1.js",
   "component---src-pages-learn-index-js.js": "component---src-pages-learn-index-js-07240743f526c69b74da.js",
   "component---src-pages-learn-kanvas-labs-js.js": "component---src-pages-learn-kanvas-labs-js-09cf6aba2f501f74b90e.js",
@@ -2188,5 +2188,5 @@
   "static/yash-sharma.webp": "static/yash-sharma-54aa26b6e5743f0557cfc76aa9797f2d.webp",
   "static/yogi.webp": "static/yogi-d00ca1cc48ab74938a23d4359ef3fb01.webp",
   "styles.css": "styles.0f55ea97eac2792d1ff5.css",
-  "webpack-runtime.js": "webpack-runtime-98b42297a7a0292101ea.js"
+  "webpack-runtime.js": "webpack-runtime-7708e8ba6cb636cc1c73.js"
 }
