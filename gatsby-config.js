@@ -90,8 +90,31 @@ module.exports = {
           {
             resolve: "gatsby-plugin-webpack-bundle-analyser-v2",
             options: {
-              analyzerMode: "server",
-              openAnalyzer: true,
+              // A static report and stats file can be shared and compared
+              // between builds. Paths are relative to public/, so both land in
+              // .bundle-analysis/ at the repository root and are never deployed.
+              analyzerMode: "static",
+              openAnalyzer: false,
+              reportFilename: "../.bundle-analysis/report.html",
+              generateStatsFile: true,
+              statsFilename: "../.bundle-analysis/stats.json",
+              // webpack's full stats for this site exceed a gigabyte. Keep only
+              // what webpack-bundle-analyzer reads back, cached entries
+              // included because Gatsby reuses webpack's persistent cache.
+              statsOptions: {
+                all: false,
+                assets: true,
+                cachedAssets: true,
+                cachedModules: true,
+                children: true,
+                chunks: true,
+                chunkModules: true,
+                dependentModules: true,
+                depth: true,
+                entrypoints: true,
+                ids: true,
+                nestedModules: true,
+              },
             },
           },
         ]
