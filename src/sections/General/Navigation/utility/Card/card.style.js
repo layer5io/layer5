@@ -1,6 +1,9 @@
 import styled from "styled-components";
 
 const CardWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
  .anchor::before {
     content: none;
   }

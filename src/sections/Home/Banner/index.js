@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from "react";
-import loadable from "@loadable/component";
-
-const Banner1 = loadable(() => import("../Banner-1"));
-const Banner2 = loadable(() => import("../Banner-2"));
-const Banner3 = loadable(() => import("../Banner-3"));
-const Banner4 = loadable(() => import("../Banner-4"));
+import Banner1 from "../Banner-1";
+import Banner2 from "../Banner-2";
+import Banner3 from "../Banner-3";
+import Banner4 from "../Banner-4";
 
 const BannersCount = 4;
 
