@@ -44,7 +44,7 @@ To experiment with mTLS, let's do so by logging into the sidecar proxy of the `p
 kubectl exec -it $(kubectl get pod | grep productpage | awk '{ print $1 }') -c istio-proxy -- /bin/bash
 ```
 
-We are now in the proxy of the `productpage` pod. Check that all the ceritificates are loaded in this proxy:
+We are now in the proxy of the `productpage` pod. Check that all the certificates are loaded in this proxy:
 
 ```sh
 ls /etc/certs/
