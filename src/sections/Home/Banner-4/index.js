@@ -89,7 +89,7 @@ const Banner1 = (props) => {
                 <source media="(max-width: 767px)" srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
                 <img src={videoThumbnail} className="embedVideo" fetchPriority="high" alt="" />
               </picture>
-              {hasMounted && window.innerWidth > 760 && (
+              {hasMounted && window.innerWidth > 767 && (
                 <ReactPlayer
                   url="https://youtu.be/034nVaQUyME?si=Yya8m6i7JUoSdZm4"
                   playing
