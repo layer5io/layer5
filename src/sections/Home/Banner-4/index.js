@@ -37,14 +37,6 @@ const Banner1 = (props) => {
         setVideoReady(true);
       }, 1000);
 
-      // Preload the thumbnail
-      const img = new Image();
-      img.src = videoThumbnail;
-      img.onload = () => {
-        // Mark video as ready when thumbnail loads
-        setVideoReady(true);
-      };
-
       return () => clearTimeout(timer);
     }
   }, [hasMounted]);
@@ -87,13 +79,17 @@ const Banner1 = (props) => {
               </span>
             </Container>
           </Col>
-          {hasMounted && window.innerWidth > 760 && (
-            <Col $sm={4} $lg={6} className="section-title-wrapper video-col">
-              <div
-                className={`video-wrapper ${videoReady ? "video-loaded" : ""}`}
-                ref={thumbnailRef}
-                onClick={handleThumbnailClick}
-              >
+          <Col $sm={4} $lg={6} className="section-title-wrapper video-col">
+            <div
+              className={`video-wrapper ${videoReady ? "video-loaded" : ""}`}
+              ref={thumbnailRef}
+              onClick={handleThumbnailClick}
+            >
+              <picture>
+                <source media="(max-width: 767px)" srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+                <img src={videoThumbnail} className="embedVideo" fetchPriority="high" alt="" />
+              </picture>
+              {hasMounted && window.innerWidth > 760 && (
                 <ReactPlayer
                   url="https://youtu.be/034nVaQUyME?si=Yya8m6i7JUoSdZm4"
                   playing
@@ -127,9 +123,9 @@ const Banner1 = (props) => {
                     }
                   }}
                 />
-              </div>
-            </Col>
-          )}
+              )}
+            </div>
+          </Col>
         </Row>
       </BGImg>
     </Banner1SectionWrapper>
