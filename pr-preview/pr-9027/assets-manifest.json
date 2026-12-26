@@ -119,9 +119,9 @@
   "a7ae287b.js": "a7ae287b-a9109d8e4bd2592415a0.js",
   "aaa5778d.js": "aaa5778d-ee68883ec920f098183d.js",
   "ac581ebe.js": "ac581ebe-d8f297aa0b7917a0edd2.js",
-  "app-319bcfc7cce28080fd18.js.LICENSE.txt": "app-319bcfc7cce28080fd18.js.LICENSE.txt",
+  "app-c3d03a5c22b4e0366aab.js.LICENSE.txt": "app-c3d03a5c22b4e0366aab.js.LICENSE.txt",
   "app.css": "app.21b8db7b84a1fe7e70f3.css",
-  "app.js": "app-319bcfc7cce28080fd18.js",
+  "app.js": "app-c3d03a5c22b4e0366aab.js",
   "b5f6012b.js": "b5f6012b-0d788a08c9a6ff5be2b5.js",
   "b94c7d6e898e669bbfd99da21b2e9e67976b8f68.js": "b94c7d6e898e669bbfd99da21b2e9e67976b8f68-d20fd8c8f8a837f42733.js",
   "ba5828f4dac0658416d102e02536a23fbd61d3fb.js": "ba5828f4dac0658416d102e02536a23fbd61d3fb-7fe673ea35f5bcb6a13a.js",
@@ -208,7 +208,7 @@
   "component---src-pages-docker-extension-meshery-js.js": "component---src-pages-docker-extension-meshery-js-c50ab596d9885f4a7ab8.js",
   "component---src-pages-embed-js.js": "component---src-pages-embed-js-50daa11f4a0cc9d1a6ae.js",
   "component---src-pages-index-js.css": "component---src-pages-index-js.cb9abb9b9b46b0253e3d.css",
-  "component---src-pages-index-js.js": "component---src-pages-index-js-4220f0f5a6be95d2110b.js",
+  "component---src-pages-index-js.js": "component---src-pages-index-js-66977e0cf0c6191d79d4.js",
   "component---src-pages-learn-academy-js.css": "component---src-pages-learn-academy-js.2ef269ddd0ced9dfc665.css",
   "component---src-pages-learn-academy-js.js": "component---src-pages-learn-academy-js-a6884107f7ef3ab12fc1.js",
   "component---src-pages-learn-index-js.css": "component---src-pages-learn-index-js.ce9f8e0c46da7e8ddb09.css",
@@ -2116,7 +2116,7 @@
   "framework-68cec114a4c8cc45b448.js.LICENSE.txt": "framework-68cec114a4c8cc45b448.js.LICENSE.txt",
   "framework.js": "framework-68cec114a4c8cc45b448.js",
   "icon-library.gif": "static/icon-library-7a9eca699194351110d483fc21317036.gif",
-  "integration-image-colorMode.svg": "static/integration-image-colorMode.90d3dccb.svg",
+  "integration-image-colorMode.svg": "static/integration-image-colorMode.154ef79b.svg",
   "kubernetes.svg": "static/kubernetes.1984069f.svg",
   "layer5-products-overview-dark.svg": "static/layer5-products-overview-dark.e3465d19.svg",
   "layer5-products-overview.svg": "static/layer5-products-overview.e3465d19.svg",
@@ -2822,5 +2822,5 @@
   "static/yash-sharma-meshery-maintainer.webp": "static/yash-sharma-meshery-maintainer-62a94a733ff030b1bc7244e9eb737354.webp",
   "static/yash-sharma.webp": "static/yash-sharma-54aa26b6e5743f0557cfc76aa9797f2d.webp",
   "static/yogi.webp": "static/yogi-d00ca1cc48ab74938a23d4359ef3fb01.webp",
-  "webpack-runtime.js": "webpack-runtime-99c6769758352dbbdafa.js"
+  "webpack-runtime.js": "webpack-runtime-941abd54bd8997feafd2.js"
 }
