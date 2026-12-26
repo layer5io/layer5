@@ -29,8 +29,8 @@
     font-weight: 900;
     font-style: italic;
     font-display: swap;
-} 
- 
+}
+
 @font-face {
     font-family: "Qanelas Soft ExtraBold";
     src: url('./static/fonts/qanelas-soft/QanelasSoftExtraBold.woff2') format('woff2'),
@@ -46,7 +46,7 @@
     font-weight: 800;
     font-style: italic;
     font-display: swap;
-} 
+}
 
 @font-face {
     font-family: "Qanelas Soft Bold";
@@ -165,7 +165,7 @@
     font-weight: 100;
     font-style: italic;
     font-display: swap;
-} 
+}
 @font-face {
   font-family: "Open Sans";
   font-style: normal;
