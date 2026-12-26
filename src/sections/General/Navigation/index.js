@@ -10,7 +10,7 @@ import { useStyledDarkMode } from "../../../theme/app/useStyledDarkMode";
 // import smp_light_text from "../../../assets/images/service-mesh-performance/stacked/smp-light-text.svg";
 import kanvas_color from "../../../assets/images/kanvas/icon-only/kanvas-icon-color.svg";
 import Data from "./utility/menu-items.js";
-import ScrollspyMenu from "./utility/ScrollspyMenu.js";
+import ScrollspyMenu from "./utility/ScrollspyMenu/ScrollspyMenu.js";
 import { ReactComponent as Logo } from "../../../assets/images/app/layer5-colorMode.svg";
 import NavigationWrap from "./navigation.style";
 import DefaultAvatar from "./utility/DefaultAvatar.js";
