@@ -109,5 +109,5 @@ const KanvasCardWrapper = styled.div`
     opacity: 1;
   }
 
-`
+`;
 export default KanvasCardWrapper;

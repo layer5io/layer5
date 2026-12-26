@@ -93,6 +93,6 @@ const CardWrapper = styled.div`
     }
   }
 
-`
+`;
 
 export default CardWrapper;
