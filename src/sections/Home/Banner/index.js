@@ -20,16 +20,11 @@ const RotationalBanner = () => {
     } catch (error) {
       console.error("sessionStorage error:", error);
     }
-    for (let i = 1; i <= BannersCount; i++) {
-      document.body.classList.remove(`banner${i}`);
-    }
-    document.body.classList.add(`banner${val}`);
     setCurrent(val);
   }, []);
 
-
   const Current = banners[current];
-  return <Current className={`banner${current}`} />;
+  return <Current />;
 };
 
 export default RotationalBanner;
