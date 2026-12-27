@@ -30,7 +30,7 @@ const ContactFormModal = (props) => {
       <Modal
         isOpen={modalIsOpen}
         onRequestClose={closeModal}
-        className="Modal" //Styles for this have been applied to global CSS, app.style.js file.
+        className="Modal contact-modal" // Styles are applied in app.style.js.
         overlayClassName="Overlay" // Same as above
         ariaHideApp={false}
         contentLabel="Contact Form"
