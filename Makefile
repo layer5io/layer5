@@ -98,10 +98,11 @@ site-custom:
 	@echo "   Example:  BUILD_COLLECTIONS_EXCLUDE=members,events make site-custom"
 	@npm run develop:custom
 
-## Analyze webpack bundle composition (opens browser with interactive bundle breakdown).
+## Analyze webpack bundle composition (writes a static report and stats file to .bundle-analysis/).
 site-analyze:
 	@echo "🏗️  Building site with webpack bundle analyzer..."
-	ANALYZE_BUNDLE=true npm run build
+	@npm run build:analyze
+	@echo "Report written to .bundle-analysis/report.html; raw stats are in .bundle-analysis/stats.json."
 
 ## Build layer5.io with gatsby-plugin-perf-budgets and write a page resource report to public/_report.html (override: BUILD_FULL_SITE=true).
 site-perf-budgets:
