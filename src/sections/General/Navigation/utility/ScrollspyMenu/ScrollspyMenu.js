@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { Link } from "gatsby";
-import Card from "./Card";
+import Card from "../Card/Card";
 import { IoIosArrowRoundForward } from "@react-icons/all-files/io/IoIosArrowRoundForward";
 import loadable from "@loadable/component";
-const KanvasCard = loadable(() => import("./KanvasCard"));
+const KanvasCard = loadable(() => import("../KanvasCard/KanvasCard"));
+import ScrollspyWrapper from "./scrollspyMenu.style"
 
 const ScrollspyMenu = ({ menuItems, ...props }) => {
   const { blogData, className } = props;
@@ -32,7 +33,7 @@ const ScrollspyMenu = ({ menuItems, ...props }) => {
   };
 
   return (
-    <ul className={addAllClasses.join(" ")} onMouseEnter={wrapDisplay} onMouseLeave={wrapNone}>
+    <ScrollspyWrapper className={addAllClasses.join(" ")} onMouseEnter={wrapDisplay} onMouseLeave={wrapNone}>
       {menuItems.map((menu, index) => (
         <li
           key={index}
@@ -147,7 +148,7 @@ const ScrollspyMenu = ({ menuItems, ...props }) => {
           {isWrapVisible && <div className="wrap" style={{ zIndex: "100", display: isWrapVisible ? "block" : "none" }} />}
         </React.Fragment>
       )}
-    </ul>
+    </ScrollspyWrapper>
   );
 };
 

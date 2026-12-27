@@ -14,7 +14,7 @@ import {
 const service_mesh_img =
   "../../assets/images/service-mesh-icons/service-mesh.svg";
 
-const ContactCard = () => {
+const ContactCard = ({ token = "" }) => {
   const { status, message, handleSubmit } = useMarketingForm("unsubscribe");
 
   return (
@@ -44,6 +44,9 @@ const ContactCard = () => {
                     id="mce-EMAIL"
                     required
                   />
+                  {token ? (
+                    <input type="hidden" name="token" value={token} />
+                  ) : null}
                 </Col>
               </Row>
               <MarketingHoneypot />

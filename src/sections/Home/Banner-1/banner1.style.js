@@ -1,7 +1,6 @@
 import styled from "styled-components";
 
 const Banner1SectionWrapper = styled.section`
-    display: none;
     padding: 7rem 0;
     background-color: ${props => props.theme.body};
     transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);

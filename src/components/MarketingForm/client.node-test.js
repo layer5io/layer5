@@ -160,6 +160,20 @@ test("rejects an unknown form type", () => {
   );
 });
 
+test("forwards an unsubscribe ownership token", () => {
+  const formData = new FormData();
+  formData.append("EMAIL", "ada@example.com");
+  formData.append("token", "ownership-token");
+  const request = buildMarketingRequest(
+    "unsubscribe",
+    fieldsFromFormData(formData),
+  );
+  assert.equal(request.url.endsWith("/api/marketing/forms/unsubscribe"), true);
+  assert.equal(request.body.email, "ada@example.com");
+  assert.equal(request.body.token, "ownership-token");
+  assert.equal(request.body.company_website, "");
+});
+
 test("posts JSON and reports success and error states", async () => {
   const seen = [];
   const ok = await submitMarketingForm(
@@ -240,6 +254,29 @@ test("posts JSON and reports success and error states", async () => {
   );
 });
 
+test("surfaces a MeshKit error field when descriptions are absent", async () => {
+  await assert.rejects(
+    () =>
+      submitMarketingForm(
+        "unsubscribe",
+        { EMAIL: "ada@example.com" },
+        {
+          fetchImpl: async () => ({
+            ok: false,
+            status: 400,
+            json: async () => ({
+              code: "meshery_cloud-3760",
+              error: "The marketing request could not be accepted",
+            }),
+          }),
+        },
+      ),
+    (error) =>
+      error.code === "http-400" &&
+      error.message === "The marketing request could not be accepted",
+  );
+});
+
 test("builds the preference center URL from the cloud host", () => {
   const previous = process.env.GATSBY_MESHERY_CLOUD_BASE;
   process.env.GATSBY_MESHERY_CLOUD_BASE = "https://cloud.example.test/";
@@ -269,6 +306,10 @@ test("describes community registration and unsubscribe", () => {
   assert.equal(
     submissionMessage("unsubscribe", { status: "unsubscribed" }),
     "You have been unsubscribed.",
+  );
+  assert.equal(
+    submissionMessage("unsubscribe", { status: "accepted" }),
+    "Thanks. We received your submission.",
   );
   assert.equal(
     submissionMessage("footer-subscribe", { status: "suppressed" }),

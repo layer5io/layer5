@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { ReactComponent as IngressGatewayImage } from "../../../../sections/Kanvas/Kanvas-collaborate/images/banner-transitions/ingress-gateway-partial-colorMode.svg";
-import { ReactComponent as KubernetesImage } from "../../../../sections/Kanvas/Kanvas-collaborate/images/banner-transitions/kubernetes-navbar.svg";
-import { ReactComponent as KubernetesImage1 } from "../../../../sections/Kanvas/Kanvas-collaborate/images/banner-transitions/kubernetes-navbar-light.svg";
-import { ReactComponent as PodImage } from "../../../../sections/Kanvas/Kanvas-collaborate/images/banner-transitions/pod-partial-colorMode.svg";
-import { ReactComponent as PrometheusImage } from "../../../../sections/Kanvas/Kanvas-collaborate/images/banner-transitions/prometheus-partial-colorMode.svg";
-import { ReactComponent as ServiceIntefaceImage } from "../../../../sections/Kanvas/Kanvas-collaborate/images/banner-transitions/service-interface-partial-colorMode.svg";
-import SupportingArrows from "../../../../sections/Kanvas/Kanvas-collaborate/images/banner-transitions/supporting-arrows.svg";
-import EmptyLight from "../../../../sections/Kanvas/Kanvas-collaborate/images/banner-transitions/empty-light.svg";
-import EmptyDark from "../../../../sections/Kanvas/Kanvas-collaborate/images/banner-transitions/empty-dark.svg";
+import { ReactComponent as IngressGatewayImage } from "../../../../Kanvas/Kanvas-collaborate/images/banner-transitions/ingress-gateway-partial-colorMode.svg";
+import { ReactComponent as KubernetesImage } from "../../../../Kanvas/Kanvas-collaborate/images/banner-transitions/kubernetes-navbar.svg";
+import { ReactComponent as KubernetesImage1 } from "../../../../Kanvas/Kanvas-collaborate/images/banner-transitions/kubernetes-navbar-light.svg";
+import { ReactComponent as PodImage } from "../../../../Kanvas/Kanvas-collaborate/images/banner-transitions/pod-partial-colorMode.svg";
+import { ReactComponent as PrometheusImage } from "../../../../Kanvas/Kanvas-collaborate/images/banner-transitions/prometheus-partial-colorMode.svg";
+import { ReactComponent as ServiceIntefaceImage } from "../../../../Kanvas/Kanvas-collaborate/images/banner-transitions/service-interface-partial-colorMode.svg";
+import SupportingArrows from "../../../../Kanvas/Kanvas-collaborate/images/banner-transitions/supporting-arrows.svg";
+import EmptyLight from "../../../../Kanvas/Kanvas-collaborate/images/banner-transitions/empty-light.svg";
+import EmptyDark from "../../../../Kanvas/Kanvas-collaborate/images/banner-transitions/empty-dark.svg";
 import { useInView } from "react-intersection-observer";
-import { useStyledDarkMode } from "../../../../theme/app/useStyledDarkMode";
+import { useStyledDarkMode } from "../../../../../theme/app/useStyledDarkMode";
+import KanvasCardWrapper from "./kanvasCard.style";
 
 const KanvasCard = () => {
   const { isDark } = useStyledDarkMode();
@@ -26,7 +27,7 @@ const KanvasCard = () => {
   }, [inView, imageInView]);
 
   return (
-    <div className="transition-container" ref={transitionRef}>
+  <KanvasCardWrapper className="transition-container" ref={transitionRef}>
       <img className="canvas" src={isDark ? EmptyDark : EmptyLight} alt="" />
       <ServiceIntefaceImage className="service-interface" alt="ServiceIntefaceImage" />
       <IngressGatewayImage alt="IngressGatewayImage" className={imageInView ? "ingress-gateway-transition ingress-gateway" : "ingress-gateway"} />
@@ -34,7 +35,7 @@ const KanvasCard = () => {
       <PodImage className={imageInView ? "pod-transition pod" : "pod"} alt="PodImage" />
       <PrometheusImage className={imageInView ? "prometheus-transition prometheus" : "prometheus"} alt="PrometheusImage" />
       <img className={imageInView ? "supporting-arrows-transition supporting-arrows" : "supporting-arrows"} src={SupportingArrows} alt="" />
-    </div>
+  </KanvasCardWrapper>
   );
 };
 

@@ -4,7 +4,8 @@ import UpcomingEventsWrapper from "./EventCard.style";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Mousewheel } from "swiper/modules";
 import { Link } from "gatsby";
-import "swiper/css/bundle";
+import "swiper/css";
+import "swiper/css/pagination";
 import Button from "../../reusecore/Button";
 import slugify from "../../utils/slugify";
 
