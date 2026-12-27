@@ -28,7 +28,6 @@
         {{- if lt $i (sub (len $list) 1) }}{{ partial "button.html" (dict "url" (index $list (add $i 1)).RelPermalink "text" "Next →" "style" "primary" "class" "l5-doc__next" "aria_label" (printf "Next: %s" (index $list (add $i 1)).LinkTitle)) }}{{ end -}}
       </div>
       {{- end }}
-      <p class="l5-article__edit">{{ partial "edit-link.html" . }}</p>
     </article>
     <aside class="l5-doc__toc">{{ partial "toc.html" . }}</aside>
   </div>

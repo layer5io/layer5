@@ -49,7 +49,7 @@
 .home-banner .home-banner__title h2 { margin: 0 0 20px; color: var(--g-text); font-size: 40px; font-weight: 300; line-height: 50px; }
 .home-banner__buttons { display: flex; }
 .home-banner__buttons .g-vintage { margin: auto; display: flex; flex-direction: row; text-align: center; }
-.home-banner .home-banner__btn { margin: 0 .5rem; }
+.home-banner .home-banner__btn { margin: 0 .5rem; line-height: normal; }
 .home-banner .home-banner__btn--two { background: var(--g-secondary); color: #fff; }
 .home-banner .home-banner__btn--two:hover, .home-banner .home-banner__btn--two:focus-visible { background: var(--g-keppel); }
 .home-banner__video {
@@ -91,6 +91,7 @@
 @media only screen and (max-width: 480px) {
   .home-banner .home-banner__title h1 { font-size: 1.95rem; line-height: 2.35rem; max-width: 12ch; }
   .home-banner .home-banner__title h2 { font-size: 1.1rem; }
+  .home-banner .home-banner__btn { font-size: 14px; min-width: 127px; padding: 12px; }
 }
 @media only screen and (max-width: 430px) {
   .home-banner { padding: 1.2rem 0 0; }
@@ -276,6 +277,11 @@
 .home-integrations .honeycomb__chips .items:hover { opacity: .8; box-shadow: 0 0 6px -2px rgb(60 73 79); }
 .home-integrations .honeycomb__chips .items:focus-visible { outline: 3px solid var(--color-brand-strong); outline-offset: 2px; }
 .home-integrations .honeycomb__chips .items.selected { background-color: #1e2117; color: #fff; }
+@media (max-width: 767px) {
+  .home-integrations .honeycomb__chips { scroll-snap-type: x mandatory; }
+  .home-integrations .honeycomb__chips > li { max-width: 100%; scroll-snap-align: start; }
+  .home-integrations .honeycomb__chips .items { white-space: normal; }
+}
 .honeycomb__arrow {
   position: absolute; top: 1.5rem; transform: translateY(-50%); width: 2rem; height: 3rem; padding: 0; border: 0; background: none;
   color: var(--g-white-black); font-size: 4rem; line-height: 0; cursor: pointer; transition: .8s cubic-bezier(0.2, 0.8, 0.2, 1);

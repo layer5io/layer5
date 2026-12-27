@@ -38,6 +38,7 @@ categories:
 dark_logo_slugs:
   - actions-runner-controller-arc
   - aerospike-kubernetes-operator
+  - amd-gpu
   - awx-operator
   - chaosblade
   - cloudnativepg

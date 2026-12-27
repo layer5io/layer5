@@ -5,11 +5,16 @@
   overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: auto;
   scrollbar-width: none;
 }
+/* Desktop mouse/trackpad: advance scroll carousels via arrows/dots only; keep native swipe on touch devices. */
+@media (hover: hover) and (pointer: fine) {
+  [data-carousel="scroll"] [data-carousel-track] { overflow-x: hidden; }
+}
 [data-carousel="scroll"] [data-carousel-track]::-webkit-scrollbar { display: none; }
 [data-carousel="scroll"] [data-carousel-track] > * { scroll-snap-align: start; }
 [data-carousel-center] [data-carousel-track] > * { scroll-snap-align: center; }
 [data-carousel] :focus-visible, [data-carousel]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-[data-carousel="stack"] { touch-action: pan-y; cursor: grab; user-select: none; }
+[data-carousel="swap"], [data-carousel="stack"] { touch-action: pan-y; }
+[data-carousel="stack"] { cursor: grab; user-select: none; }
 /* Swap mode: the slide that comes in fades in (react-slick slid it; no motion under reduced motion). */
 @media (prefers-reduced-motion: no-preference) {
   [data-carousel="swap"].c-anim .c-slide:not([hidden]) { animation: c-in .4s ease; }

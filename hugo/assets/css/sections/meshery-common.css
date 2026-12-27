@@ -51,7 +51,10 @@
 @media (max-width: 62rem) {
   .mshr p { font-size: 1rem; }
 }
-.mshr p a, .mshr li a { color: var(--color-link); }
+.mshr p a:not(.btn):not(.g-btn):not(.button):not([role="button"]),
+.mshr li a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { color: var(--color-link); }
+.mshr p a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover,
+.mshr li a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
 .mshr img, .mshr svg { display: inline-block; }
 .mshr .cnm-btn { font-family: "Qanelas Soft", sans-serif; line-height: normal; } /* Gatsby: a <button> (line-height normal) inside the link */
 .mshr .cnm-btn:hover { text-decoration: none; }

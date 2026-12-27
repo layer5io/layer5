@@ -22,11 +22,11 @@ slug: github-organization
 url: /community/handbook/github-organization-membership/
 ---
 
-<a id="top"><h2>GitHub Organization Membership</h2></a>
+<h2 id="top">GitHub Organization Membership</h2>
 
 Membership to the GitHub organizations is a significant milestone for contributors who have shown persistent commitment and dedication to Layer5 projects. It is not solely about writing code but rather the consistency of engagement and alignment of mentality.
 
-<a id="Requirements"><h4><strong>Membership Requirements</strong></h4></a>
+<h4 id="Requirements"><strong>Membership Requirements</strong></h4>
 
 <p>
 Contributors who may be invited typically:
@@ -39,17 +39,17 @@ Contributors who may be invited typically:
 <li>Show a genuine desire to improve themselves, others, and the projects</li>
 </ul></p>
 
-<a id="InvitationProcess"><h4><strong>Invitation Process</strong></h4></a>
+<h4 id="InvitationProcess"><strong>Invitation Process</strong></h4>
 
 Depending on the number and quality of contributions made across the five GitHub organizations of Layer5, contributors can receive an invitation to any or all of these orgs. The process involves:
    1. Sending a group DM
 2. Executing Slack slash command in #community-management <p/>
 
-<a id="TemplateMessage"><h4><strong>Group Message for Invitations</strong></h4></a>
+<h4 id="TemplateMessage"><strong>Group Message for Invitations</strong></h4>
 
 When you identify a worthy contributor, send a message in a group DM that includes the individual and other maintainers/appropriate members: look in Community Managers' docs to see some examples.
 
-<a id="SendingInvitation"><h4><strong>Sending the GitHub Invitation</strong></h4></a>
+<h4 id="SendingInvitation"><strong>Sending the GitHub Invitation</strong></h4>
 
 To send the invitation to join the GitHub organization, use the following slash command in #community-management channel:
 

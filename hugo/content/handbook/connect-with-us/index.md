@@ -25,7 +25,7 @@ slug: connect-with-us
 url: /community/handbook/connect-with-us/
 ---
 
-<a id="Newsletter"><h2>Subscribe to Newsletter</h2></a>
+<h2 id="Newsletter">Subscribe to Newsletter</h2>
 
 Don't miss out on anything, sign up to receive updates on our newest releases, latest blog posts and any relevant information.
 
@@ -33,7 +33,7 @@ Don't miss out on anything, sign up to receive updates on our newest releases, l
 - <a href="https://layer5.io/subscribe">Layer5 mailing list</a>
 - <a href="https://smp-spec.io/subscribe">Cloud Native Performance mailing list</a>
 
-<a id="Mailing Lists"><h2>Mailing Lists</h2></a>
+<h2 id="Mailing Lists">Mailing Lists</h2>
 
 - <a href="mailto:maintainers@layer5.io">Layer5 Maintainers</a>
 - <a href="mailto:discuss-moderators@layer5.io">Discussion Forum Moderators</a>
@@ -51,11 +51,11 @@ Don't miss out on anything, sign up to receive updates on our newest releases, l
 - <a href="mailto:user-group@smp-spec.io">Cloud Native Performance Users</a>
 - <a href="mailto:community-managers@layer5.io">Layer5 Community Managers</a>
 
-<a id="Calendar"><h2>Calendar</h2></a>
+<h2 id="Calendar">Calendar</h2>
 
 Don't miss out on any of the activities in the community. Join any or all of the weekly meetings subscribing to the <a href="https://layer5.io/community/calendar#meetings">community calendar .</a>
 
-<a id="Slack Community"><h2>Slack Community</h2></a>
+<h2 id="Slack Community">Slack Community</h2>
 
 We are a community of like-minded people with thousands of members.
 
@@ -74,7 +74,7 @@ Join our <a href="https://slack.layer5.io/">Slack Workspace</a> introduce yourse
   <p><a href="https://layer5io.slack.com/archives/C015QJKUMPU">#websites</a> - For discussions related to the UI/UX of <a href="http://layer5.io/">Layer 5</a> project sites.</p>
 </div>
 
-<a id="Discussion Forum"><h2>Discussion Forum</h2></a>
+<h2 id="Discussion Forum">Discussion Forum</h2>
 
 Join us on our cloud native community's <a href="https://discuss.meshery.io">Discussion Forum</a>
 
@@ -84,7 +84,7 @@ Join us on our cloud native community's <a href="https://discuss.meshery.io">Dis
   </ul>
 </div>
 
-<a id="Social Media"><h2>Social Media</h2></a>
+<h2 id="Social Media">Social Media</h2>
 
 Layer5 is dedicated to empowering engineers and supporting the open source community that create them. Learn more about Layer5 and connect with the community by following and engaging with us on our social media accounts.
 

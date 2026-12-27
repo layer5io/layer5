@@ -107,11 +107,16 @@
 .cnm--kanvas-design .kd-swiper > h2 { margin: 0 0 1rem; }
 .cnm--kanvas-design .kd-swiper > h6 { margin: 10px 0 2.5rem; }
 .kd-swiper__stack { display: grid; }
-.kd-swiper__slide { grid-area: 1 / 1; border-radius: 20px; transform-origin: center bottom; }
-.kd-swiper__slide--0 { z-index: 4; }
-.kd-swiper__slide--1 { z-index: 3; transform: translateX(8%) rotate(2deg); }
-.kd-swiper__slide--2 { z-index: 2; transform: translateX(16%) rotate(4deg); }
-.kd-swiper__slide--3 { z-index: 1; transform: translateX(24%) rotate(6deg); }
+.kd-swiper__slide {
+  grid-area: 1 / 1;
+  border-radius: 20px;
+  transform-origin: center bottom;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+.kd-swiper__slide--0 { z-index: 4; transform: translateX(0) rotate(0deg) scale(1); }
+.kd-swiper__slide--1 { z-index: 3; transform: translateX(8%) rotate(2deg) scale(0.95); }
+.kd-swiper__slide--2 { z-index: 2; transform: translateX(-8%) rotate(-2deg) scale(0.95); }
+.kd-swiper__slide--3 { z-index: 1; transform: translateX(-14%) rotate(-4deg) scale(0.9); }
 .kd-swiper__card {
   display: flex;
   flex-direction: column;

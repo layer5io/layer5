@@ -14,9 +14,31 @@
     (partial "image.html" (dict "src" "kanvas/features-section/link-arrow.svg" "decorative" true "class" "kanvas-fs__arrow kanvas-fs__arrow--hover")) -}}
 {{- $diagram := "" -}}
 {{- $imgs := "" -}}
+{{- $list := "" -}}
 {{- range $i, $f := $d.features -}}
-  {{- $imgs = printf `%s<div class="kanvas-fs__frame%s">%s</div>` $imgs (cond (eq $i 0) " is-active" "")
-      (partial "image.html" (dict "src" (printf "%s/%s.svg" $dir $f.image) "dark" (printf "%s/%s-dark.svg" $dir $f.image) "alt" $f.title)) -}}
+  {{- $desktopSvg := "" -}}
+  {{- $mobileSvg := "" -}}
+  {{- range $slot := slice "d" "m" -}}
+    {{- $isDesktop := eq $slot "d" -}}
+    {{- $svg := partial "image.html" (dict
+        "src" (printf "%s/%s.svg" $dir $f.image)
+        "decorative" $isDesktop
+        "alt" (cond $isDesktop "" $f.title)
+        "inline" true
+        "class" "kanvas-fs__svg") | string -}}
+    {{- $pfx := printf "kanvas-%s-%s-%d-" $kind $slot $i -}}
+    {{- $svg = replaceRE `\bid="([^"]+)"` (printf `id="%s${1}"` $pfx) $svg -}}
+    {{- $svg = replaceRE `url\(#([^)]+)\)` (printf `url(#%s${1})` $pfx) $svg -}}
+    {{- $svg = replaceRE `(href="#)([^"]+)"` (printf `${1}%s${2}"` $pfx) $svg -}}
+    {{- if $isDesktop }}{{ $desktopSvg = $svg }}{{ else }}{{ $mobileSvg = $svg }}{{ end -}}
+  {{- end -}}
+  {{- $imgs = printf `%s<div class="kanvas-fs__frame%s">%s</div>` $imgs (cond (eq $i 0) " is-active" "") $desktopSvg -}}
+  {{- $media := $mobileSvg -}}
+  {{- with $f.avatar -}}
+    {{- $avClass := printf "kanvas-fs__avatar-img kanvas-fs__avatar-img--%s" (replaceRE `\.webp$` "" .) -}}
+    {{- $media = printf `<span class="kanvas-fs__avatar">%s</span>%s` (partial "image.html" (dict "src" (printf "%s/%s" $dir .) "decorative" true "sizes" "48px" "class" $avClass)) $media -}}
+  {{- end -}}
+  {{- $list = printf `%s<li class="kanvas-fs__item"><div class="kanvas-fs__text"><h3>%s</h3><hr><p>%s</p><div class="kanvas-fs__mobile-img%s">%s</div></div></li>` $list (htmlEscape $f.title) (htmlEscape $f.description) (cond (default false $f.shift) " is-shifted" "") $media -}}
 {{- end -}}
 {{- if eq $kind "collaborator" -}}
   {{- $avatars := "" -}}
@@ -27,12 +49,6 @@
   {{- $diagram = printf `<div class="kanvas-fs__transitions"><div class="kanvas-fs__avatars">%s</div><div class="kanvas-fs__frames">%s</div></div>` $avatars $imgs -}}
 {{- else -}}
   {{- $diagram = printf `<div class="kanvas-fs__frames">%s</div>` $imgs -}}
-{{- end -}}
-{{- $list := "" -}}
-{{- range $i, $f := $d.features -}}
-  {{- $media := partial "image.html" (dict "src" (printf "%s/%s.svg" $dir $f.image) "dark" (printf "%s/%s-dark.svg" $dir $f.image) "alt" $f.title) -}}
-  {{- with $f.avatar }}{{ $media = printf `<span class="kanvas-fs__avatar">%s</span>%s` (partial "image.html" (dict "src" (printf "%s/%s" $dir .) "decorative" true "sizes" "48px")) $media }}{{ end -}}
-  {{- $list = printf `%s<li class="kanvas-fs__item"><div class="kanvas-fs__text"><h3>%s</h3><hr><p>%s</p><div class="kanvas-fs__mobile-img%s">%s</div></div></li>` $list (htmlEscape $f.title) (htmlEscape $f.description) (cond (default false $f.shift) " is-shifted" "") $media -}}
 {{- end -}}
 <section class="kanvas-fs kanvas-fs--{{ $kind }}" data-island="kanvas-feature-scroll">
   <div class="kanvas-fs__container">

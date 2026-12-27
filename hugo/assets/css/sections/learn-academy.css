@@ -202,18 +202,20 @@ main:has(> .academy-page) { padding-block: 0; }
 .academy-page .ac-swiper__stack { position: relative; display: grid; }
 .academy-page .ac-swiper__slide {
   --n: 0;
+  --dir: 1;
   grid-area: 1 / 1;
   position: relative;
   border-radius: 20px;
   z-index: calc(10 - var(--n));
-  transform: translateX(calc(6% * var(--n))) rotate(calc(2deg * var(--n))) scale(calc(1 - 0.02 * var(--n)));
+  transform: translateX(calc(6% * var(--n) * var(--dir))) rotate(calc(2deg * var(--n) * var(--dir))) scale(calc(1 - 0.03 * var(--n)));
   transform-origin: center bottom;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 /* Swiper "cards" effect: slides behind the active one only show their shaded edge. */
 .academy-page .ac-swiper__slide:not(.ac-swiper__slide--0) .ac-swiper__card > * { visibility: hidden; }
-.academy-page .ac-swiper__slide--1 { opacity: 0.85; }
-.academy-page .ac-swiper__slide--2 { opacity: 0.45; }
-.academy-page .ac-swiper__slide--3 { opacity: 0.2; }
+.academy-page .ac-swiper__slide--1 { --n: 1; --dir: 1; opacity: 0.85; }
+.academy-page .ac-swiper__slide--2 { --n: 1; --dir: -1; z-index: 8; opacity: 0.85; }
+.academy-page .ac-swiper__slide--3 { --n: 2; --dir: -1; z-index: 7; opacity: 0.45; }
 .academy-page .ac-swiper__slide::after {
   content: "";
   position: absolute;
@@ -222,9 +224,6 @@ main:has(> .academy-page) { padding-block: 0; }
   background: rgb(0 0 0 / calc(0.2 * var(--n)));
   pointer-events: none;
 }
-.academy-page .ac-swiper__slide--1 { --n: 1; }
-.academy-page .ac-swiper__slide--2 { --n: 2; }
-.academy-page .ac-swiper__slide--3 { --n: 3; }
 .academy-page .ac-swiper__card {
   height: 70vh;
   padding: 1rem;

@@ -15,7 +15,7 @@
   {{- /* Gatsby Navigation query "Community": events, published == true, date DESC, limit 2. Hugo drops the
        `published` key on import (every migrated event was published), so only an explicit false is skipped. */ -}}
   {{- range first 2 (where (where site.RegularPages "Section" "events") "Params.published" "ne" false).ByDate.Reverse -}}
-    {{- $cards = $cards | append (dict "title" .Title "href" .RelPermalink "page" . "src" (.Params.thumbnail | default .Params.thumbnail_svg)) -}}
+    {{- $cards = $cards | append (dict "title" .Title "href" .RelPermalink "page" . "src" (.Params.thumbnail | default .Params.thumbnail_svg) "event" true) -}}
   {{- end -}}
 {{- else if eq $a.type "cards" -}}
   {{- range $a.cards -}}
@@ -42,7 +42,7 @@
 <div class="mega__aside mega__cards">
   {{- range $c := $cards }}
   <a class="mega__post" href="{{ partial "functions/href.html" .href }}">
-    <span class="mega__thumb{{ if .logo }} mega__thumb--logo{{ end }}">
+    <span class="mega__thumb{{ if .logo }} mega__thumb--logo{{ else if .event }} mega__thumb--event{{ end }}">
       {{- with .src }}{{ partial "image.html" (dict "page" $c.page "src" . "dark" $c.dark "decorative" true "sizes" "240px") }}{{ end -}}
     </span>
     <span class="mega__post-title">{{ .title }}</span>

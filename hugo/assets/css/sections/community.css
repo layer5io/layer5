@@ -41,6 +41,8 @@ main:has(> .cm-page) { padding-block: 0; }
 .cm-page h1, .cm-page h2, .cm-page h3, .cm-page h4, .cm-page h5 { margin: 0; line-height: normal; letter-spacing: normal; }
 .cm-page h2 { font-size: 2.125rem; font-weight: 600; }
 .cm-page p { margin: 0 0 1rem; }
+:where(.cm-page) a:not(.btn) { color: var(--cm-green); }
+:where(html[data-theme="dark"] .cm-page) a:not(.btn) { color: var(--cm-keppel); }
 .cm-page .btn { font-weight: 400; text-transform: capitalize; }
 .cm-h1 { font-size: 3.125rem !important; font-weight: 700 !important; }
 .cm-kicker { margin: .5rem 0 !important; font-family: var(--font-heading); font-size: 1.75rem; font-weight: 500; line-height: normal; }
@@ -204,7 +206,7 @@ html[data-theme="dark"] .cm-meshmate-link:hover .cm-meshmate-link__icon { backgr
 .cm-meshmates__kicker { margin: 2.5rem 0 0 !important; font-size: 1.25rem; font-weight: 600; line-height: normal; color: var(--color-heading); }
 .cm-meshmates__hero h1 { font-size: 3.125rem; font-weight: 700; }
 .cm-meshmates__lead { margin: 1.875rem auto 1rem !important; }
-.cm-meshmates__logo { display: flex; justify-content: center; background-color: var(--cm-tint); border-radius: 4.375rem; overflow: clip; }
+.cm-meshmates__logo { display: flex; justify-content: center; background-color: var(--cm-tint); border-bottom-left-radius: 4.375rem; border-bottom-right-radius: 4.375rem; overflow: clip; }
 .cm-meshmates__logo svg { height: 25rem; max-width: 100%; min-width: 0; width: auto; }
 @media (max-width: 991px) { .cm-meshmates__hero { flex-wrap: wrap; } }
 @media (max-width: 62rem) { .cm-meshmates__hero h1 { font-size: 2.125rem; } }
@@ -261,7 +263,7 @@ html[data-theme="dark"] .cm-meshmate-link:hover .cm-meshmate-link__icon { backgr
 .cm-book-container { display: flex; align-items: center; justify-content: center; perspective: 600px; }
 .cm-book { position: relative; display: block; min-width: 200px; min-height: 300px; transform-style: preserve-3d; transform: rotateY(-30deg); transition: 1s ease; animation: 1s ease 0s 1 cm-book-in; }
 .cm-book:hover, .cm-book-container:focus-visible .cm-book { transform: rotateY(0deg); }
-.cm-book > img { position: absolute; top: 0; left: 0; width: 200px; height: 300px; transform: translateZ(25px); background-color: #171a12; border-radius: 0 2px 2px 0; object-fit: cover; }
+.cm-book > img { position: absolute; top: 0; left: 0; width: 200px; height: 300px; transform: translateZ(25px); background-color: #171a12; border-radius: 0 2px 2px 0; object-fit: fill; }
 .cm-book::before {
   content: " "; position: absolute; left: 0; top: 3px; width: 48px; height: 294px; transform: translateX(172px) rotateY(90deg);
   background: repeating-linear-gradient(90deg, #fff 0, #fff 5%, #f9f9f9 5%, #f9f9f9 10%);
@@ -329,25 +331,6 @@ main:has(> .cm-adventures) { padding-block: 0; }
 .cm-adventures__band { height: 10rem; padding: 0; }
 .cm-adventures__band h1 { line-height: 10rem; }
 .hb-card--static:hover { scale: 1.07; }
-
-/* subscribe band (sections/subscribe/subscribe.style.js) */
-.cm-subscribe { position: relative; width: 100%; min-height: 200px; padding: 3.125rem .625rem; overflow: hidden; background-color: #fafafa; }
-html[data-theme="dark"] .cm-subscribe { background-color: #1d1d1d; }
-.cm-subscribe__form { display: flex; flex-wrap: wrap; align-items: center; max-width: 1170px; margin: auto; padding-inline: 15px; }
-.cm-subscribe__title { text-align: center; flex: 0 0 50%; max-width: 50%; margin: 1.25rem 0; padding-inline: 15px; font-family: var(--font-heading); font-size: 1.875rem; font-weight: 600; line-height: normal; color: var(--color-text); }
-.cm-subscribe__title span { color: var(--color-primary); }
-.cm-subscribe__fields { display: flex; flex: 0 0 50%; max-width: 50%; flex-wrap: wrap; align-items: center; }
-.cm-subscribe__fields input { flex: 0 0 calc(50% - 3.125rem); height: 3rem; margin: 1.5625rem; padding: .9375rem; border: 1px solid #000; border-radius: 5px; font: inherit; font-size: 1rem; background: var(--color-bg); color: var(--color-text); }
-.cm-subscribe__fields input:hover, .cm-subscribe__fields input:focus { border-color: #00b39f; }
-.cm-subscribe__fields .btn { margin: 0 .3125rem; font-weight: 400; }
-.cm-subscribe__fields .form-status { flex-basis: 100%; margin: 0 1.5625rem; }
-.cm-subscribe__fields .form-status:empty { display: none; }
-@media (max-width: 912px) { .cm-subscribe__title { font-size: 1.75rem; } }
-@media (max-width: 767px) {
-  .cm-subscribe__title, .cm-subscribe__fields { flex-basis: 100%; max-width: 100%; }
-  .cm-subscribe__fields { justify-content: center; }
-  .cm-subscribe__fields input { flex: 1 1 100%; margin: 1.5625rem 0; }
-}
 
 /* ---------- /community/open-source-program/ (Open-Source-Program/index.style.js, signup-form.js) */
 .cm-osp { position: relative; }

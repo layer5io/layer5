@@ -45,8 +45,9 @@
 .terms-content { padding: 3rem 15px 0 17px; min-width: 0; font-size: 1.125rem; line-height: 28px; }
 .terms-content p { margin: 0 0 1rem; }
 .terms-content small { font-size: 15px; }
-.terms-content a { color: #00b39f; }
-[data-theme="dark"] .terms-content a { color: var(--color-brand); }
+.terms-content a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { color: #00b39f; }
+.terms-content a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
+[data-theme="dark"] .terms-content a:not(.btn):not(.g-btn):not(.button):not([role="button"]) { color: var(--color-brand); }
 .terms-content h2 {
   margin: 46px 0 20px; width: 90%; font-size: 2.125rem; font-weight: 600; letter-spacing: normal; line-height: normal; text-align: left;
 }

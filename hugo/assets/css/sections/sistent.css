@@ -82,6 +82,7 @@
 .sistent-shell--baseline p:not(.MuiTypography-root) { font-size: 18px; line-height: 1.5; color: var(--sistent-text); }
 .sistent-shell--baseline .sistent-main li { color: var(--sistent-text); font-size: 18px; }
 .sistent-shell .sistent-main a:not([class]) { color: var(--sistent-keppel); }
+.sistent-shell .sistent-main a:not([class]):not([role="button"]):hover { color: var(--color-primary); }
 .sistent-main--tabbed { padding-top: 1rem; }
 .sistent-main > :first-child > h2:first-of-type { padding-top: 1rem; }
 .sistent-main .highlight { font-weight: 600; }
@@ -105,6 +106,7 @@
 .sistent-intra ul { position: sticky; top: 17rem; display: flex; flex-direction: column; margin: 17rem 1rem 0 0; padding: 0 2rem 5rem 2.5rem; list-style: none; }
 .sistent-intra li { padding: 0.5rem 0; }
 .sistent-intra a { color: var(--sistent-keppel); text-decoration: none; }
+.sistent-intra a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
 @media (min-width: 1280px) { .sistent-intra { display: block; } }
 
 /* Markdown content (component docs): tables, demo showcases, collapsible code (CodeBlock collapsible). */

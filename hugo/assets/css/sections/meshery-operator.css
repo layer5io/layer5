@@ -101,40 +101,4 @@
   .mshr .mshr-op__explain { padding-top: 1.125rem; }
 }
 
-/* Subscribe (src/sections/subscribe) */
-.mshr .mshr-subscribe {
-  --mshr-sub-bg: #fafafa; /* grey1D1D1DToGreyFAFAFA */
-  background-color: var(--mshr-sub-bg);
-  padding: 3.125rem 0.625rem;
-  overflow: hidden;
-  min-height: 200px;
-  position: relative;
-  width: 100%;
-  transition: var(--mshr-ease);
-}
-[data-theme="dark"] .mshr .mshr-subscribe { --mshr-sub-bg: #1d1d1d; }
-.mshr .mshr-subscribe__title { text-align: center; font-weight: 600; font-size: 1.875rem; line-height: 50px; margin: 1.25rem 0; color: var(--mshr-text); }
-.mshr .mshr-subscribe__title span { color: var(--mshr-primary); font-weight: 600; }
-.mshr #mshr-subscribe-email {
-  display: block; padding: 0.9375rem; width: 90%; height: 3rem; font-family: "Qanelas Soft", sans-serif; font-size: 1rem;
-  border-radius: 5px; box-shadow: none; transition: 450ms all; border: 1px solid #000000; margin: 1.5625rem;
-  background: #ffffff; color: #000000;
-}
-.mshr #mshr-subscribe-email:hover, .mshr #mshr-subscribe-email:focus { border-color: var(--mshr-secondary); }
-.mshr .mshr-subscribe__btn { margin: 1.5625rem 0.3125rem 0; }
-.mshr .mshr-subscribe__status { flex-basis: 100%; margin: 0.5rem 15px 0; font-size: 1rem; }
-.mshr .mshr-subscribe__status:empty { display: none; }
-@media only screen and (max-width: 1050px) { .mshr .mshr-subscribe__email { justify-content: center; } }
-@media only screen and (max-width: 912px) {
-  .mshr .mshr-subscribe form { padding: 0 1.875rem; }
-  .mshr .mshr-subscribe__title { font-size: 1.75rem; line-height: 35px; margin: 1.5625rem 0; }
-  .mshr #mshr-subscribe-email { height: 3.125rem; }
-}
-@media only screen and (max-width: 568px) { .mshr #mshr-subscribe-email { margin-bottom: 30px; } }
-@media only screen and (min-width: 768px) and (max-width: 800px) {
-  .mshr #mshr-subscribe-email { margin: 1.5625rem 0; width: 100%; }
-  .mshr .mshr-subscribe__email { align-items: center; }
-  .mshr .mshr-subscribe__btn { margin: 0 0.3125rem; }
-  .mshr .mshr-subscribe__email > div { padding: 0; width: 50%; }
-}
-@media only screen and (max-width: 500px) { .mshr #mshr-subscribe-email { margin: 1.5625rem 0; width: 100%; } }
+/* Shared Subscribe styles live in components.css. */

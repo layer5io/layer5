@@ -28,6 +28,7 @@ html[data-theme="dark"] .cm-webform__option:focus-visible { outline-color: #00b3
 .cm-webform__black-box h3 { margin: 1rem 0 2rem; font-size: 1.25rem; }
 .cm-webform__black-box p { margin-top: .85rem; }
 .cm-webform__black-box a:not(.btn) { color: #00d3a9; }
+.cm-webform__black-box a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
 .cm-webform__btn-box .btn { margin: .65rem; }
 @media (max-width: 600px) { .cm-webform__choices { margin: 40px 0; } .cm-webform__black-box { margin: 3rem 0; } }
 @media (prefers-reduced-motion: reduce) { .cm-webform .cm-timeline__status, .cm-webform .cm-timeline__status::before { transition: none; } }

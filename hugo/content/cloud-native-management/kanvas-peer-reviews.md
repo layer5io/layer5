@@ -1,5 +1,5 @@
 ---
-title: "Peer Reviews"
+title: "Brainstorm with Comments"
 description: ""
 url: /cloud-native-management/kanvas/collaborate/peer-reviews/
 type: page

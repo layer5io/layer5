@@ -83,6 +83,7 @@
 .pa-slider--academy .pa-mark__sub { margin: 0 0 12px; font-size: 14.4px; font-weight: 700; line-height: 20.6px; }
 .pa-slider__note { margin: 56px 0 32px; color: var(--pa-text); font-size: .875rem; font-style: italic; line-height: 20px; text-align: center; }
 .pa-slider__note a { color: var(--pr-teal); }
+.pa-slider__note a:not(.btn):not(.g-btn):not(.button):not([role="button"]):hover { color: var(--color-primary); }
 /* Subtotal / total panel (MUI Paper) */
 .pa-summary { max-width: 600px; margin: 16px auto 0; padding: 20px; border: 1px solid var(--pr-teal); border-radius: 8px; background-image: linear-gradient(135deg, rgba(0, 179, 159, .08) 0%, rgba(0, 179, 159, .12) 100%); color: var(--pa-text); font-family: "Qanelas Soft", "Open Sans", sans-serif; line-height: 24px; box-shadow: 0 2px 1px -1px rgba(0, 0, 0, .2), 0 1px 1px 0 rgba(0, 0, 0, .14), 0 1px 3px 0 rgba(0, 0, 0, .12); }
 @media (max-width: 632px) { .pa-summary { margin-inline: 16px; } }

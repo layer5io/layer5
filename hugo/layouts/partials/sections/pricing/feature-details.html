@@ -13,6 +13,6 @@
     {{- end }}
   </div>
   {{- with .desc }}
-  <div class="feature-details__desc" id="{{ $.id }}" hidden><p>{{ . | partial "content.html" }}</p></div>
+  <div class="feature-details__desc" id="{{ $.id }}" aria-hidden="true" inert><div class="feature-details__desc-inner"><p>{{ . | partial "content.html" }}</p></div></div>
   {{- end }}
 </div>

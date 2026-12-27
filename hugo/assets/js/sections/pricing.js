@@ -12,7 +12,11 @@
       const desc = document.getElementById(
         toggle.getAttribute("aria-controls"),
       );
-      if (desc) desc.hidden = !open;
+      if (desc) {
+        desc.classList.toggle("is-open", open);
+        desc.setAttribute("aria-hidden", String(!open));
+        desc.inert = !open;
+      }
     }
   });
 
@@ -75,4 +79,27 @@
     apply();
   });
   panel.addEventListener("change", apply);
+
+  // Smooth open/close animation for <details class="pricing-faq__item">.
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  faq.addEventListener("click", (e) => {
+    const summary = e.target.closest(".pricing-faq__item > summary");
+    if (!summary || reducedMotion.matches) return;
+    const item = summary.parentElement;
+    if (!item.open) return;
+    e.preventDefault();
+    item.classList.add("is-closing");
+    const body = item.querySelector(".pricing-faq__answer");
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      item.open = false;
+      item.classList.remove("is-closing");
+    };
+    body?.addEventListener("transitionend", (ev) => {
+      if (ev.target === body) finish();
+    }, { once: true });
+    setTimeout(finish, 400);
+  });
 })();

@@ -16,14 +16,14 @@
 .nighthawk-page .explain-1 { padding-top: 5rem; text-align: center; }
 .nighthawk-page .explain-1 > p { padding: 0 3.125rem; }
 .pj .nighthawk-page .explain-1 .nh-big { padding: 1.25rem 0; }
-.nighthawk-page .explain-1 > img { display: block; margin: 0 auto; width: 80%; padding: 1.875rem 0; }
+.nighthawk-page .explain-1 > img { display: block; margin: 0 auto; width: min(100%, 57rem); height: auto; padding: 1.875rem 0; }
 .nighthawk-page .cards { margin: 3.125rem 0; width: 100%; min-height: 500px; padding: 5rem 1.25rem; border-radius: 25px; box-sizing: border-box; }
 
 .nighthawk-page .explain-2 { padding: 25px 0; }
-.nighthawk-page .explain-2 .align { align-items: flex-start; } /* Gatsby: baseline, which lines up with the top of its image wrapper */
+.nighthawk-page .explain-2 .align { align-items: center; }
 .nighthawk-page .explain-2 .text { padding: 1.25rem 1.25rem 0; }
 .pj .nighthawk-page .explain-2 .text h2 { font-weight: 700; font-size: 40px; padding: 1.25rem 0; }
-.nighthawk-page .explain-2 img { display: block; margin: 0 auto; }
+.nighthawk-page .explain-2 img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; object-fit: contain; }
 .nighthawk-page .explain-2 .btn { margin: 1.25rem 0; }
 
 .nighthawk-page .list { padding: 1.875rem 0; }

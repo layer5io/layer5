@@ -133,8 +133,6 @@
   box-shadow: -20px 3px 20px rgba(0, 0, 0, 0.5);
   transform: translateZ(-1000px) scale(1.1, 1.1) perspective(125vw) rotateX(-10deg) rotateY(20deg); transform-origin: 50% 50%;
 }
-@media only screen and (max-width: 992px) { .sol-page .sol-smf__book { padding: 1rem; } }
-@media only screen and (max-width: 786px) { .sol-page .sol-smf__book { padding: 0; } }
 .sol-page .sol-smf__quote-icon {
   display: block; width: 10vw; min-width: 60px; opacity: 0.3; margin-bottom: -4rem;
   filter: invert(85%) sepia(6%) saturate(66%) hue-rotate(341deg) brightness(88%) contrast(78%);
