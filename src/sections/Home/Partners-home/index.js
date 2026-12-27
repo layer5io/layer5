@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from "react";
-import Button from "../../../reusecore/Button";
 import { Container, Row } from "../../../reusecore/Layout";
 import SectionTitle from "../../../reusecore/SectionTitle";
 import PartnerItemWrapper from "./partnerSection.style";
 import { Link } from "gatsby";
 import { partners } from "./partners-home-data";
-import { useInView } from "react-intersection-observer";
+import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 
 const settings = {
@@ -20,13 +19,19 @@ const settings = {
   autoplay: true,
   autoplaySpeed: 1500,
   className: "partner-slider",
+  responsive: [
+    {
+      breakpoint: 1400,
+      settings: "unslick"
+    }
+  ]
 };
 
-const LazyPartnerImage = ({ partner, shouldLoad }) => {
+const LazyPartnerImage = ({ partner }) => {
   const [imageSrc, setImageSrc] = useState(partner.imageSrc || "");
 
   useEffect(() => {
-    if (!shouldLoad || partner.imageSrc || !partner.imageLink) {
+    if (partner.imageSrc || !partner.imageLink) {
       return;
     }
     let isMounted = true;
@@ -38,13 +43,14 @@ const LazyPartnerImage = ({ partner, shouldLoad }) => {
     return () => {
       isMounted = false;
     };
-  }, [partner.imageSrc, partner.imageLink, shouldLoad]);
+  }, [partner.imageSrc, partner.imageLink]);
 
   return (
     <img
       className="partner-image"
       id={partner.name}
-      loading="lazy"
+      loading={partner.imageSrc ? "eager" : "lazy"}
+      fetchPriority={partner.imageSrc ? "low" : undefined}
       decoding="async"
       src={
         imageSrc ||
@@ -58,67 +64,8 @@ const LazyPartnerImage = ({ partner, shouldLoad }) => {
 };
 
 const Projects = () => {
-  // Keep the links in the initial HTML and delay carousel layout until needed.
-  const { ref, inView } = useInView({
-    rootMargin: "300px 0px",
-    triggerOnce: true,
-    fallbackInView: true,
-  });
-  const [isWide, setIsWide] = useState(false);
-  const [Slider, setSlider] = useState(null);
-  const [carouselFailed, setCarouselFailed] = useState(false);
-  const showCarousel = isWide && inView;
-
-  useEffect(() => {
-    const media = window.matchMedia("(min-width: 1401px)");
-    const update = () => setIsWide(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
-    if (!showCarousel || Slider) return;
-
-    if (carouselFailed) {
-      const retry = () => setCarouselFailed(false);
-      window.addEventListener("online", retry);
-      return () => window.removeEventListener("online", retry);
-    }
-
-    let active = true;
-    import("react-slick").then(
-      ({ default: LoadedSlider }) => {
-        if (active) setSlider(() => LoadedSlider);
-      },
-      () => {
-        if (active) setCarouselFailed(true);
-      },
-    );
-    return () => {
-      active = false;
-    };
-  }, [showCarousel, Slider, carouselFailed]);
-
-  const cards = partners.map((partner) => {
-    const logo = (
-      <div className={partner.innerDivStyle}>
-        <LazyPartnerImage partner={partner} shouldLoad={inView} />
-      </div>
-    );
-
-    return partner.imageRoute ? (
-      <Link className="partner-card" to={partner.imageRoute} key={partner.name}>
-        {logo}
-      </Link>
-    ) : (
-      <div className="partner-card" key={partner.name}>
-        {logo}
-      </div>
-    );
-  });
   return (
-    <PartnerItemWrapper ref={ref}>
+    <PartnerItemWrapper>
       <Container>
         <Row>
           <SectionTitle
@@ -130,19 +77,25 @@ const Projects = () => {
           </SectionTitle>
         </Row>
       </Container>
-      {showCarousel && Slider ? (
-        <Slider {...settings}>{cards}</Slider>
-      ) : (
-        <div className="partner-slider partner-slider--static">{cards}</div>
-      )}
-      {showCarousel && carouselFailed && (
-        <Button
-          className="partner-carousel-retry"
-          type="button"
-          title="Retry partner carousel"
-          onClick={() => setCarouselFailed(false)}
-        />
-      )}
+      <Slider {...settings}>
+        {partners.map((partner) => {
+          const logo = (
+            <div className={partner.innerDivStyle}>
+              <LazyPartnerImage partner={partner} />
+            </div>
+          );
+
+          return partner.imageRoute ? (
+            <Link className="partner-card" to={partner.imageRoute} key={partner.name}>
+              {logo}
+            </Link>
+          ) : (
+            <div className="partner-card" key={partner.name}>
+              {logo}
+            </div>
+          );
+        })}
+      </Slider>
     </PartnerItemWrapper>
   );
 };
