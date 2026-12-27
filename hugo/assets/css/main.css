@@ -457,7 +457,7 @@ html:not([data-theme="dark"]) .theme-toggle__icon {
 
 /* <= 1100px: menu button + floating card (Gatsby .mobile-dropdown). */
 @media (max-width: 1100px) {
-  .site-header { padding: 15px 0; }
+  .site-header { padding: 15px 0 15px 20px; }
   .site-header__inner { min-height: 50px; }
   .brand { flex: none; }
   .brand__logo { width: 130px; }
@@ -489,6 +489,7 @@ html:not([data-theme="dark"]) .theme-toggle__icon {
   html.js .nav:not(.nav-open) { opacity: 0; visibility: hidden; }
   /* No JS (html lacks .js, set by the inline script in head.html): no menu button, so the menu is a plain block. */
   html:not(.js) .site-header__inner { flex-wrap: wrap; }
+  html:not(.js) .tools { margin-left: auto; }
   html:not(.js) .nav { position: static; order: 4; flex: 0 0 100%; margin-top: 15px; box-shadow: none; max-height: none; }
   .nav__item, .nav__item--dev { display: block; padding: 1px; }
   .nav__item:not([data-menu], .nav__item--dev)::after { content: ""; display: block; width: 40%; height: 1px; margin: 10px; background: var(--menu-rule); } /* live: rule after Integrations too */
