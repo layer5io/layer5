@@ -293,80 +293,20 @@ const LitePlaceholder = ({ pageContext, location }) => {
           ))}
         </div>
 
-        {/* ── À la carte picker ─────────────────────────────────────────────── */}
-        <div
-          style={{
-            marginTop: "2rem",
-            padding: "1.25rem 1.5rem",
-            border: "1px solid rgba(128,128,128,0.25)",
-            borderRadius: "8px",
-          }}
-        >
-          <p style={{ fontWeight: 600, marginBottom: "0.9rem" }}>
-            Build collections à la carte
-          </p>
-          <p style={{ fontSize: "0.8rem", opacity: 0.6, marginBottom: "1rem" }}>
-            Check the collections you want included, then copy the generated
-            command.
-          </p>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3, auto)",
-              justifyContent: "center",
-              gap: "0.55rem 1.5rem",
-              textAlign: "left",
-            }}
-          >
-            {ALL_COLLECTIONS.map((name) => (
-              <label
-                key={name}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.4rem",
-                  cursor: "pointer",
-                  fontSize: "0.875rem",
-                }}
-              >
-                <input
-                  type="checkbox"
-                  checked={included.has(name)}
-                  onChange={() => toggle(name)}
-                  style={{ accentColor: "#00b39f", cursor: "pointer" }}
-                />
-                {name}
-                {COLLECTION_WEIGHT[name] === "full" && (
-                  <span
-                    title="Skipped in both core and content profiles - only make site-full includes this"
-                    style={{
-                      fontSize: "0.65rem",
-                      opacity: 0.45,
-                      fontStyle: "italic",
-                    }}
-                  >
-                    (heavy)
-                  </span>
-                )}
-              </label>
-            ))}
-          </div>
-
-          <div style={{ marginTop: "1.25rem" }}>
-            <CommandLine cmd={customCommand} />
-            {customCommand.startsWith("BUILD_COLLECTIONS_EXCLUDE") && (
-              <p
-                style={{
-                  fontSize: "0.72rem",
-                  opacity: 0.5,
-                  marginTop: "0.25rem",
-                }}
-              >
-                Uses <code>make site-custom</code> which starts with no preset
-                exclusions, then applies only what you specify.
-              </p>
-            )}
-          </div>
+        <div style={{ marginTop: "1.25rem" }}>
+          <CommandLine cmd={customCommand} />
+          {customCommand.startsWith("BUILD_COLLECTIONS_EXCLUDE") && (
+            <p
+              style={{
+                fontSize: "0.72rem",
+                opacity: 0.5,
+                marginTop: "0.25rem",
+              }}
+            >
+              Uses <code>make site-custom</code> which starts with no preset
+              exclusions, then applies only what you specify.
+            </p>
+          )}
         </div>
       </div>
 
