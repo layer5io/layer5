@@ -25,6 +25,7 @@ const PartnerItemWrapper = styled.section`
   }
   .partner-slider--static {
     overflow-x: auto;
+    justify-content: flex-start;
     justify-content: safe center;
   }
   .partner-carousel-retry {
