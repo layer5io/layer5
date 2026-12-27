@@ -17,7 +17,7 @@ import wave from "./images/wave.svg";
 
 const Features = (props) => {
   const { ref, entry, inView } = useInView({
-    skip: props.cursor !== false,
+    skip: Boolean(props.cursor),
     fallbackInView: false,
   });
   const container = entry?.target;
