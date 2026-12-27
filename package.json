@@ -18,6 +18,7 @@
   },
   "scripts": {
     "build": "cross-env BUILD_FULL_SITE=true node scripts/run-gatsby.js build",
+    "build:analyze": "cross-env ANALYZE_BUNDLE=true BUILD_FULL_SITE=true node scripts/run-gatsby.js build",
     "build:gh-pages": "cross-env BUILD_FULL_SITE=true node scripts/run-gatsby.js build --prefix-paths",
     "build:preview": "cross-env BUILD_FULL_SITE=true GATSBY_PREVIEW=true node scripts/run-gatsby.js build --prefix-paths",
     "clean": "gatsby clean",
