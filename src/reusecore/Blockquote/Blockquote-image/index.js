@@ -14,7 +14,7 @@ const Customers = (props) => {
                 <img src={props.image} alt={props.person || ""}></img>
               </div>
 
-              <div className="pricing-testimonial-qmark">&#10077;</div>
+              <div className="pricing-testimonial-qmark" aria-hidden="true">&#10077;</div>
 
               <div className="pricing-testimonial-body">
                 <div className="pricing-testimonial-content">
