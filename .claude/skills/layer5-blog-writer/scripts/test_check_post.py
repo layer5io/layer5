@@ -177,6 +177,30 @@ class CheckPostTest(unittest.TestCase):
         self.assertIn("Blockquote", joined)
         self.assertIn("call to action", joined)
 
+    def test_partial_slug_link_text_still_flagged(self):
+        body = ('<p>See <a href="https://github.com/meshery/meshery">'
+                'meshery/mesh</a>.</p>')
+        findings = self.check_body(body)
+        self.assertTrue(any("Meshery" in m for m in self.messages(findings)),
+                        findings)
+
+    def test_structure_only_in_multiline_jsx_comment_reports_missing(self):
+        inner = ("{/*\n<div className=\"intro\">x</div>\n"
+                 "<Blockquote quote=\"x\" />\n<CTA_FullWidth />\n"
+                 "<div className=\"outro\">y</div>\n*/}")
+        findings = self.check_inner(inner)
+        joined = " | ".join(self.messages(findings))
+        self.assertIn("intro", joined)
+        self.assertIn("outro", joined)
+        self.assertIn("Blockquote", joined)
+        self.assertIn("call to action", joined)
+
+    def test_intro_attr_order_and_quote_style_accepted(self):
+        inner = BASE_INNER.replace('<div className="intro">',
+                                   "<div id=\"lede\" className='intro'>")
+        inner = inner.replace("BODY_HERE", "<p>Clean body.</p>")
+        self.assertEqual(self.check_inner(inner), [])
+
     def test_intro_with_extra_attr_accepted(self):
         inner = BASE_INNER.replace('<div className="intro">',
                                    '<div className="intro" id="lede">')

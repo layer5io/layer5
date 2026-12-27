@@ -105,11 +105,11 @@ TEXT_ATTR_RE = re.compile(
     r"""\b(?:quote|heading|content|alt|title)=\{?["']([^"']*)["']\}?"""
 )
 FRONTMATTER_PROSE_RE = re.compile(r"^(title|subtitle|description)\s*:")
-INTRO_RE = re.compile(r'<div\s+className="intro"')
-OUTRO_RE = re.compile(r'<div\s+className="outro"')
+INTRO_RE = re.compile(r"<div\b(?=[^>]*\bclassName=[\"']intro[\"'])[^>]*>")
+OUTRO_RE = re.compile(r"<div\b(?=[^>]*\bclassName=[\"']outro[\"'])[^>]*>")
 BLOCKQUOTE_RE = re.compile(r"<Blockquote(?=[\s>/])")
 CTA_RE = re.compile(r"<(?:CTA_FullWidth|KanvasCTA)(?=[\s>/])")
-JSX_COMMENT_RE = re.compile(r"\{/\*.*?\*/\}")
+JSX_COMMENT_RE = re.compile(r"\{/\*.*?\*/\}", re.S)
 
 
 def mask_repo_link_text(line):
@@ -121,8 +121,7 @@ def mask_repo_link_text(line):
         path = re.sub(r"^https?://[^/]+", "", match.group(1).lower()).rstrip("/")
         slugs = [s for s in path.split("/") if s]
         lowered = text.strip().lower()
-        is_slug = "/" in text.strip() and lowered in match.group(1).lower()
-        is_slug = is_slug or (bool(slugs) and lowered == slugs[-1])
+        is_slug = bool(slugs) and lowered == slugs[-1]
         is_slug = is_slug or (len(slugs) >= 2 and lowered == "/".join(slugs[-2:]))
         if not is_slug:
             return match.group(0)
@@ -299,8 +298,8 @@ def check(path):
             in_code = not in_code
             continue
         if not in_code:
-            prose_lines.append(JSX_COMMENT_RE.sub(" ", body_line))
-    body = "\n".join(prose_lines)
+            prose_lines.append(body_line)
+    body = JSX_COMMENT_RE.sub(" ", "\n".join(prose_lines))
     for pattern, label in [
         (INTRO_RE, 'opening lede wrapped in <div className="intro">'),
         (OUTRO_RE, 'closing next-steps wrapped in <div className="outro">'),
