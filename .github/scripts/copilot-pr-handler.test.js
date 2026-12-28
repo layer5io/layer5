@@ -2,101 +2,97 @@
 
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 
-/**
- * Builds the list of status action strings for the Copilot PR Handler comment.
- * Matches the logic in .github/workflows/copilot-pr-handler.yml
- */
-function buildStatusActions({
-  markedReadyRaw = "",
-  wasDraftRaw = "",
-  approvedCountRaw = "",
-  pendingCountRaw = "",
-} = {}) {
-  const actions = [];
+const {
+  buildStatusActions,
+  runApproveRunsStep,
+  runMarkReadyStep,
+} = require("./copilot-pr-handler.cjs");
 
-  // Readiness check
-  if (markedReadyRaw === "true") {
-    actions.push("- ✅ Marked as ready for review (converted from draft)");
-  } else if (wasDraftRaw === "true" && markedReadyRaw !== "true") {
-    actions.push("- ⚠️ Failed to mark PR as ready for review");
-  } else if (wasDraftRaw === "false") {
-    actions.push("- ℹ️ PR was already ready for review");
-  } else {
-    actions.push("- ⚠️ PR draft/readiness status could not be determined");
+const repoRoot = path.resolve(__dirname, "..", "..");
+const workflowPath = path.join(repoRoot, ".github", "workflows", "copilot-pr-handler.yml");
+const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+
+function extractWorkflowStep(workflowText, marker) {
+  const lines = workflowText.split(/\r?\n/);
+  const markerIndex = lines.findIndex((line) => line.includes(marker));
+  assert.notEqual(markerIndex, -1, `Expected workflow step matching "${marker}"`);
+
+  let stepStart = markerIndex;
+  while (stepStart >= 0 && !/^\s{6}-\s+name:/.test(lines[stepStart])) {
+    stepStart -= 1;
+  }
+  assert.ok(stepStart >= 0, `Could not locate start of step for "${marker}"`);
+
+  let stepEnd = markerIndex + 1;
+  while (stepEnd < lines.length && !/^\s{6}-\s+name:/.test(lines[stepEnd])) {
+    stepEnd += 1;
   }
 
-  // Workflow approval check
-  if (pendingCountRaw !== "" && approvedCountRaw !== "") {
-    const pendingCount = parseInt(pendingCountRaw, 10);
-    const approvedCount = parseInt(approvedCountRaw, 10);
-
-    if (pendingCount === 0) {
-      actions.push("- ℹ️ No pending workflow runs required approval");
-    } else if (approvedCount === pendingCount) {
-      actions.push(`- ✅ Approved ${approvedCount} pending workflow run(s)`);
-    } else if (approvedCount > 0) {
-      actions.push(`- ⚠️ Approved ${approvedCount} of ${pendingCount} pending workflow run(s)`);
-    } else {
-      actions.push(`- ⚠️ Failed to approve ${pendingCount} pending workflow run(s)`);
-    }
-  } else {
-    actions.push("- ⚠️ Pending workflow runs status could not be determined");
-  }
-
-  return actions;
+  return lines.slice(stepStart, stepEnd);
 }
 
-/**
- * Simulates the mark_ready step execution in copilot-pr-handler.yml
- */
-async function runMarkReadyStep({ github, core, context, prNumberInput }) {
-  const prNumber = context.payload?.pull_request?.number || parseInt(prNumberInput, 10) || null;
+function extractStepScript(workflowText, marker) {
+  const stepLines = extractWorkflowStep(workflowText, marker);
+  const scriptHeaderIndex = stepLines.findIndex((line) => /^\s+script:\s*\|/.test(line));
+  assert.notEqual(scriptHeaderIndex, -1, `Expected "script: |" in step "${marker}"`);
 
-  if (!prNumber) {
-    core.info("No PR number available, skipping ready for review step");
-    return;
+  const scriptHeaderIndent = stepLines[scriptHeaderIndex].match(/^(\s*)/)[1].length;
+  const rawBodyLines = [];
+  for (let i = scriptHeaderIndex + 1; i < stepLines.length; i += 1) {
+    const line = stepLines[i];
+    if (line.trim() === "") {
+      rawBodyLines.push("");
+      continue;
+    }
+    const lineIndent = line.match(/^(\s*)/)[1].length;
+    if (lineIndent <= scriptHeaderIndent) {
+      break;
+    }
+    rawBodyLines.push(line);
   }
 
-  core.info(`Processing PR #${prNumber}`);
+  const nonEmptyIndents = rawBodyLines
+    .filter((line) => line.trim() !== "")
+    .map((line) => line.match(/^(\s*)/)[1].length);
+  const baseIndent = Math.min(...nonEmptyIndents);
+
+  return rawBodyLines
+    .map((line) => (line.trim() === "" ? "" : line.slice(baseIndent)))
+    .join("\n");
+}
+
+async function runWorkflowScript(script, { github, core, context, env = {} }) {
+  const previousEnv = {};
+  const nextEnv = {
+    GITHUB_WORKSPACE: repoRoot,
+    ...env,
+  };
+
+  for (const [key, value] of Object.entries(nextEnv)) {
+    previousEnv[key] = Object.prototype.hasOwnProperty.call(process.env, key)
+      ? process.env[key]
+      : undefined;
+    if (value === undefined) {
+      delete process.env[key];
+    } else {
+      process.env[key] = value;
+    }
+  }
 
   try {
-    const { data: pr } = await github.rest.pulls.get({
-      owner: context.repo.owner,
-      repo: context.repo.repo,
-      pull_number: prNumber,
-    });
-
-    core.info(`PR #${prNumber} draft status: ${pr.draft}`);
-    core.setOutput("was_draft", pr.draft ? "true" : "false");
-
-    if (pr.draft) {
-      core.info(`Marking PR #${prNumber} as ready for review...`);
-
-      await github.graphql(
-        `
-        mutation($pullRequestId: ID!) {
-          markPullRequestReadyForReview(input: {pullRequestId: $pullRequestId}) {
-            pullRequest {
-              isDraft
-            }
-          }
-        }
-      `,
-        {
-          pullRequestId: pr.node_id,
-        },
-      );
-
-      core.info(`✅ PR #${prNumber} has been marked as ready for review`);
-      core.setOutput("marked_ready", "true");
-    } else {
-      core.info(`PR #${prNumber} is already marked as ready for review`);
-      core.setOutput("marked_ready", "false");
+    const fn = new AsyncFunction("require", "github", "core", "context", script);
+    await fn(require, github, core, context);
+  } finally {
+    for (const [key, prev] of Object.entries(previousEnv)) {
+      if (prev === undefined) {
+        delete process.env[key];
+      } else {
+        process.env[key] = prev;
+      }
     }
-  } catch (error) {
-    core.warning(`Failed to mark PR as ready for review: ${error.message}`);
-    core.setOutput("marked_ready", "false");
   }
 }
 
@@ -172,81 +168,52 @@ describe("copilot-pr-handler readiness comment logic", () => {
   });
 });
 
-/**
- * Simulates the approve_runs step execution in copilot-pr-handler.yml
- */
-async function runApproveRunsStep({ github, core, context, prNumberInput }) {
-  const prNumber = context.payload?.pull_request?.number || parseInt(prNumberInput, 10) || null;
-  let headSha = context.payload?.pull_request?.head?.sha || null;
+describe("copilot-pr-handler mark_ready step execution", () => {
+  it("marks a draft PR ready for review on manual dispatch", async () => {
+    const outputs = {};
+    let requestedPullNumber = null;
+    let mutationVariables = null;
 
-  // In manual runs (workflow_dispatch), context.payload.pull_request is undefined.
-  // Fetch PR metadata using prNumber if head info is missing.
-  if (!headSha && prNumber) {
-    try {
-      const { data: pr } = await github.rest.pulls.get({
-        owner: context.repo.owner,
-        repo: context.repo.repo,
-        pull_number: prNumber,
-      });
-      headSha = headSha || pr.head?.sha || null;
-    } catch (prError) {
-      core.warning(`Failed to fetch PR details for #${prNumber}: ${prError.message}`);
-    }
-  }
+    const mockCore = {
+      setOutput: (key, val) => {
+        outputs[key] = val;
+      },
+      info: () => {},
+      warning: () => {},
+    };
 
-  if (!headSha) {
-    core.info("No head SHA available, skipping workflow approval step");
-    return;
-  }
+    const mockGithub = {
+      rest: {
+        pulls: {
+          get: async ({ pull_number }) => {
+            requestedPullNumber = pull_number;
+            return { data: { draft: true, node_id: "PR_manual_456" } };
+          },
+        },
+      },
+      graphql: async (_query, variables) => {
+        mutationVariables = variables;
+      },
+    };
 
-  core.info(`Looking for pending workflow runs for PR #${prNumber || "N/A"}`);
-  core.info(`Head SHA: ${headSha || "N/A"}`);
+    const mockContext = {
+      repo: { owner: "layer5io", repo: "layer5" },
+      payload: {},
+    };
 
-  try {
-    const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
-      owner: context.repo.owner,
-      repo: context.repo.repo,
-      status: "action_required",
-      per_page: 100,
+    await runMarkReadyStep({
+      github: mockGithub,
+      core: mockCore,
+      context: mockContext,
+      prNumberInput: "456",
     });
 
-    core.info(`Found ${runs.length} workflow run(s) awaiting approval across all pages`);
+    assert.equal(requestedPullNumber, 456);
+    assert.deepEqual(mutationVariables, { pullRequestId: "PR_manual_456" });
+    assert.equal(outputs.was_draft, "true");
+    assert.equal(outputs.marked_ready, "true");
+  });
 
-    // Filter runs strictly for this PR's head SHA
-    const pendingRuns = runs.filter((run) => run.head_sha === headSha);
-
-    core.info(`Found ${pendingRuns.length} pending run(s) for this PR`);
-
-    let approvedCount = 0;
-    // Approve each pending run
-    for (const run of pendingRuns) {
-      core.info(`Approving workflow run: ${run.name} (ID: ${run.id})`);
-
-      try {
-        await github.rest.actions.approveWorkflowRun({
-          owner: context.repo.owner,
-          repo: context.repo.repo,
-          run_id: run.id,
-        });
-        core.info(`✅ Approved workflow run: ${run.name} (ID: ${run.id})`);
-        approvedCount++;
-      } catch (approvalError) {
-        core.warning(`Failed to approve run ${run.id}: ${approvalError.message}`);
-      }
-    }
-
-    core.setOutput("pending_count", pendingRuns.length.toString());
-    core.setOutput("approved_count", approvedCount.toString());
-
-    if (pendingRuns.length === 0) {
-      core.info("No pending workflow runs found for this PR");
-    }
-  } catch (error) {
-    core.warning(`Failed to approve workflow runs: ${error.message}`);
-  }
-}
-
-describe("copilot-pr-handler mark_ready step execution", () => {
   it("sets was_draft=true and marked_ready=false when GraphQL conversion throws an error", async () => {
     const outputs = {};
     const warnings = [];
@@ -516,5 +483,168 @@ describe("copilot-pr-handler approve_runs step execution and comment logic", () 
       actions.includes("- ✅ Approved 2 pending workflow run(s)"),
       "Should report 2 approved workflow runs",
     );
+  });
+
+  it("fetches PR head SHA and approves pending runs on manual dispatch", async () => {
+    const outputs = {};
+    const approvedIds = [];
+    let requestedPullNumber = null;
+
+    const mockCore = {
+      setOutput: (key, val) => {
+        outputs[key] = val;
+      },
+      info: () => {},
+      warning: () => {},
+    };
+
+    const mockGithub = {
+      rest: {
+        pulls: {
+          get: async ({ pull_number }) => {
+            requestedPullNumber = pull_number;
+            return { data: { head: { sha: "manual_sha_789" } } };
+          },
+        },
+        actions: {
+          listWorkflowRunsForRepo: {},
+          approveWorkflowRun: async ({ run_id }) => {
+            approvedIds.push(run_id);
+          },
+        },
+      },
+      paginate: async () => [
+        { id: 2001, head_sha: "manual_sha_789", name: "Checks" },
+        { id: 2002, head_sha: "other_sha", name: "Build" },
+      ],
+    };
+
+    const mockContext = {
+      repo: { owner: "layer5io", repo: "layer5" },
+      payload: {},
+    };
+
+    await runApproveRunsStep({
+      github: mockGithub,
+      core: mockCore,
+      context: mockContext,
+      prNumberInput: "789",
+    });
+
+    assert.equal(requestedPullNumber, 789);
+    assert.deepEqual(approvedIds, [2001]);
+    assert.equal(outputs.pending_count, "1");
+    assert.equal(outputs.approved_count, "1");
+  });
+});
+
+describe("copilot-pr-handler workflow YAML wiring", () => {
+  it("checks out only trusted .github/scripts without checking out PR head", () => {
+    const workflowText = fs.readFileSync(workflowPath, "utf8");
+    const checkoutLines = extractWorkflowStep(workflowText, "uses: actions/checkout@");
+    const checkoutBlock = checkoutLines.join("\n");
+
+    assert.match(checkoutBlock, /persist-credentials:\s*false/);
+    assert.match(checkoutBlock, /\.github\/scripts/);
+    assert.doesNotMatch(checkoutBlock, /pull_request\.head/);
+  });
+
+  it("executes mark_ready, approve_runs, and status comment scripts from the workflow on manual dispatch", async () => {
+    const workflowText = fs.readFileSync(workflowPath, "utf8");
+    const markReadyStepText = extractWorkflowStep(workflowText, "id: mark_ready").join("\n");
+    const approveRunsStepText = extractWorkflowStep(workflowText, "id: approve_runs").join("\n");
+    const commentStepText = extractWorkflowStep(workflowText, "- name: 📢 Post Status Comment").join("\n");
+
+    assert.match(markReadyStepText, /INPUT_PR_NUMBER:\s*\$\{\{\s*inputs\.pr_number\s*\}\}/);
+    assert.match(approveRunsStepText, /INPUT_PR_NUMBER:\s*\$\{\{\s*inputs\.pr_number\s*\}\}/);
+    assert.match(commentStepText, /JOB_STATUS:\s*\$\{\{\s*job\.status\s*\}\}/);
+    assert.match(commentStepText, /MARKED_READY:\s*\$\{\{\s*steps\.mark_ready\.outputs\.marked_ready\s*\}\}/);
+    assert.match(commentStepText, /WAS_DRAFT:\s*\$\{\{\s*steps\.mark_ready\.outputs\.was_draft\s*\}\}/);
+    assert.match(commentStepText, /APPROVED_COUNT:\s*\$\{\{\s*steps\.approve_runs\.outputs\.approved_count\s*\}\}/);
+    assert.match(commentStepText, /PENDING_COUNT:\s*\$\{\{\s*steps\.approve_runs\.outputs\.pending_count\s*\}\}/);
+
+    const outputs = {};
+    const approvedIds = [];
+    let postedComment = null;
+
+    const mockCore = {
+      setOutput: (key, val) => {
+        outputs[key] = val;
+      },
+      info: () => {},
+      warning: () => {},
+    };
+
+    const mockGithub = {
+      rest: {
+        pulls: {
+          get: async ({ pull_number }) => ({
+            data: {
+              number: pull_number,
+              draft: true,
+              node_id: "PR_yaml_321",
+              head: { sha: "yaml_sha_321" },
+            },
+          }),
+        },
+        actions: {
+          listWorkflowRunsForRepo: {},
+          approveWorkflowRun: async ({ run_id }) => {
+            approvedIds.push(run_id);
+          },
+        },
+        issues: {
+          createComment: async (params) => {
+            postedComment = params;
+          },
+        },
+      },
+      graphql: async () => {},
+      paginate: async () => [
+        { id: 9001, head_sha: "yaml_sha_321", name: "Checks" },
+      ],
+    };
+
+    const manualContext = {
+      repo: { owner: "layer5io", repo: "layer5" },
+      payload: {},
+    };
+
+    await runWorkflowScript(extractStepScript(workflowText, "id: mark_ready"), {
+      github: mockGithub,
+      core: mockCore,
+      context: manualContext,
+      env: { INPUT_PR_NUMBER: "321" },
+    });
+
+    await runWorkflowScript(extractStepScript(workflowText, "id: approve_runs"), {
+      github: mockGithub,
+      core: mockCore,
+      context: manualContext,
+      env: { INPUT_PR_NUMBER: "321" },
+    });
+
+    await runWorkflowScript(extractStepScript(workflowText, "- name: 📢 Post Status Comment"), {
+      github: mockGithub,
+      core: mockCore,
+      context: manualContext,
+      env: {
+        INPUT_PR_NUMBER: "321",
+        JOB_STATUS: "success",
+        MARKED_READY: outputs.marked_ready,
+        WAS_DRAFT: outputs.was_draft,
+        APPROVED_COUNT: outputs.approved_count,
+        PENDING_COUNT: outputs.pending_count,
+      },
+    });
+
+    assert.equal(outputs.was_draft, "true");
+    assert.equal(outputs.marked_ready, "true");
+    assert.deepEqual(approvedIds, [9001]);
+    assert.equal(outputs.pending_count, "1");
+    assert.equal(outputs.approved_count, "1");
+    assert.equal(postedComment.issue_number, 321);
+    assert.match(postedComment.body, /Marked as ready for review \(converted from draft\)/);
+    assert.match(postedComment.body, /Approved 1 pending workflow run\(s\)/);
   });
 });
