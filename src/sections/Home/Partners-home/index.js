@@ -150,7 +150,7 @@ const Projects = () => {
         </Row>
       </Container>
       {renderCarousel && Slider ? (
-        <Slider {...settings}>{cards}</Slider>
+        <Slider {...settings} autoplay={showCarousel && !focusWithin}>{cards}</Slider>
       ) : (
         <div className="partner-slider partner-slider--static">{cards}</div>
       )}
