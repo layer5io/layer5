@@ -17,7 +17,9 @@ const settings = {
   speed: 500,
   centerMode: true,
   variableWidth: true,
+  autoplay: true,
   autoplaySpeed: 1500,
+  pauseOnHover: false,
   className: "partner-slider",
 };
 
@@ -66,11 +68,12 @@ const Projects = () => {
   const [Slider, setSlider] = useState(null);
   const [carouselFailed, setCarouselFailed] = useState(false);
   const [focusWithin, setFocusWithin] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const [retryFocused, setRetryFocused] = useState(false);
   const [renderCarousel, setRenderCarousel] = useState(false);
   const sliderRef = useRef(null);
   const showCarousel = isWide && inView;
-  const autoplay = showCarousel && !focusWithin;
+  const autoplay = showCarousel && !focusWithin && !hovered;
 
   // Replacing the cards would discard the focused link. Defer the switch
   // until focus has left the section, including during viewport changes.
@@ -78,7 +81,7 @@ const Projects = () => {
     if (!focusWithin) setRenderCarousel(Boolean(showCarousel && Slider));
   }, [focusWithin, showCarousel, Slider]);
 
-  // Stop Slick's running timer even when the focused layout stays mounted.
+  // Manage hover and focus together so neither can restart the other's pause.
   useEffect(() => {
     if (!renderCarousel || !sliderRef.current) return;
     if (autoplay) sliderRef.current.slickPlay();
@@ -158,11 +161,15 @@ const Projects = () => {
       </Container>
       {/* Slick removes its links from the tab order. Keep one keyboard-accessible
           list and reveal it in place of the carousel as soon as it gets focus. */}
-      <div className={renderCarousel ? "partner-layout partner-layout--carousel" : "partner-layout"}>
+      <div
+        className={renderCarousel ? "partner-layout partner-layout--carousel" : "partner-layout"}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
         <div className="partner-slider partner-slider--static">{cards}</div>
         {renderCarousel && Slider && (
           <div className="partner-carousel" aria-hidden="true">
-            <Slider {...settings} ref={sliderRef} autoplay={autoplay}>{cards}</Slider>
+            <Slider {...settings} ref={sliderRef}>{cards}</Slider>
           </div>
         )}
       </div>
