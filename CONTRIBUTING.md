@@ -611,7 +611,7 @@ sharp concurrency, and V8 heap ceiling from them. There is nothing to tune by
 hand, and you should not need to set `NODE_OPTIONS` yourself. If you do set any
 of `GATSBY_CPU_COUNT`, `SHARP_CONCURRENCY`, or `NODE_OPTIONS`, your value wins.
 
-If you run Gatsby in WSL on Windows, use the following settings:
+On Windows, two things matter beyond the repository itself:
 
 1. **Clone into the WSL filesystem, not `/mnt/c`.** Gatsby watches thousands of
    files; across the `/mnt/c` 9p bridge every one of those stat calls crosses a
