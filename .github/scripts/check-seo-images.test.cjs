@@ -77,6 +77,17 @@ test("reports a missing local asset with its source line", (context) => {
   assert.match(failures[0], /missing local SEO image \/images\/missing\.webp/);
 });
 
+test("rejects a directory used as an image", (context) => {
+  const fixture = createFixture();
+  context.after(() => fs.rmSync(fixture.repoRoot, { recursive: true, force: true }));
+  writeFile(fixture.sourceRoot, "page.js", '<SEO image="/images/" />');
+  fs.mkdirSync(path.join(fixture.assetRoots[0], "images"));
+
+  const failures = validateSeoImages(fixture);
+  assert.equal(failures.length, 1);
+  assert.match(failures[0], /missing local SEO image \/images\//);
+});
+
 test("rejects a relative local image path", (context) => {
   const fixture = createFixture();
   context.after(() => fs.rmSync(fixture.repoRoot, { recursive: true, force: true }));

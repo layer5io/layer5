@@ -112,7 +112,10 @@ function validateSeoImages({ repoRoot, sourceRoot, assetRoots }) {
       }
 
       const candidates = assetRoots.map((root) => path.join(root, relativeAsset));
-      if (!candidates.some((candidate) => fs.existsSync(candidate))) {
+      const hasFile = candidates.some((candidate) =>
+        fs.statSync(candidate, { throwIfNoEntry: false })?.isFile(),
+      );
+      if (!hasFile) {
         failures.push(
           `${relativeSource}:${reference.line} missing local SEO image ${reference.imagePath} (expected ${path.relative(repoRoot, candidates[0])} or ${path.relative(repoRoot, candidates[1])})`,
         );
