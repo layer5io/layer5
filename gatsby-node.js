@@ -10,6 +10,7 @@ const fs = require("fs");
 const slugify = require("./src/utils/slugify");
 const { paginate } = require("gatsby-awesome-pagination");
 const { createFilePath } = require("gatsby-source-filesystem");
+const RelatedPostsFactory = require("./src/components/Related-Posts/relatedPostsFactory");
 const config = require("./gatsby-config");
 const {
   getExcludedCollections,
@@ -24,6 +25,7 @@ const isCollectionEnabled = (collection) =>
   !excludedCollections.has(collection);
 
 const { loadRedirects } = require("./src/utils/redirects.js");
+const { createPagePathGuard } = require("./src/utils/page-path-guard");
 const dev404PageSource =
   require.resolve("gatsby/dist/internal-plugins/dev-404-page/raw_dev-404-page.js");
 
@@ -51,7 +53,16 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
   const redirects = loadRedirects();
   redirects.forEach((redirect) => createRedirect(redirect)); // Handles all hardcoded ones dynamically
   // Create Pages
-  const { createPage } = actions;
+  const findDuplicatePage = createPagePathGuard();
+  const createPage = (page) => {
+    const previous = findDuplicatePage(page);
+    if (previous) {
+      reporter.panicOnBuild(
+        `Duplicate page path "${page.path}" from ${previous} and ${page.component}. Give one of them a unique title or permalink.`,
+      );
+    }
+    return actions.createPage(page);
+  };
 
   const envCreatePage = (props) => {
     const pageProps = {
@@ -110,12 +121,18 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
   const res = await graphql(`
     {
       blogPosts: allMdx(
+        sort: { fields: { dateForSort: DESC } }
         filter: {
           fields: { collection: { eq: "blog" } }
           frontmatter: { published: { eq: true } }
         }
       ) {
         nodes {
+          frontmatter {
+            author
+            category
+            tags
+          }
           fields {
             slug
           }
@@ -429,11 +446,19 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
 
   if (isCollectionEnabled("blog")) {
     blogs.forEach((blog) => {
+      const relatedPosts = new RelatedPostsFactory(blogs, blog.fields.slug)
+        .setMaxPosts(6)
+        .setCategory(blog.frontmatter.category)
+        .setTags(blog.frontmatter.tags)
+        .getPosts();
+
       envCreatePage({
         path: blog.fields.slug,
         component: `${blogPostTemplate}?__contentFilePath=${blog.internal.contentFilePath}`,
         context: {
           slug: blog.fields.slug,
+          relatedSlugs: relatedPosts.map(({ post }) => post.fields.slug),
+          author: blog.frontmatter.author || "",
         },
       });
     });
@@ -454,12 +479,19 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
 
   const BlogTags = res.data.blogTags.group;
   if (isCollectionEnabled("blog")) {
+    // Tags differing only by case (e.g. "DevOps" and "devops") share one page.
+    const tagsBySlug = new Map();
     BlogTags.forEach((tag) => {
+      const slug = slugify(tag.fieldValue);
+      tagsBySlug.set(slug, [...(tagsBySlug.get(slug) || []), tag.fieldValue]);
+    });
+    tagsBySlug.forEach((tags, slug) => {
       envCreatePage({
-        path: `/blog/tag/${slugify(tag.fieldValue)}`,
+        path: `/blog/tag/${slug}`,
         component: blogTagListTemplate,
         context: {
-          tag: tag.fieldValue,
+          tag: tags[0],
+          tags,
         },
       });
     });
@@ -584,7 +616,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
         component: `${integrationTemplate}?__contentFilePath=${integration.internal.contentFilePath}`,
         context: {
           slug: integration.fields.slug,
-          name: "_images/" + integration.fields.slug.split("/")[2],
+          name: "integrations/_images/" + integration.fields.slug.split("/")[2],
         },
       });
     });
@@ -635,6 +667,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           heading: "Member profiles disabled in lite mode",
           description:
             "The members collection is intentionally skipped when BUILD_FULL_SITE=false to keep local builds fast.",
+          enabledBy: "full",
         },
       },
       {
@@ -646,6 +679,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           heading: "Integrations disabled in lite mode",
           description:
             "Integrations are heavy to source, so this route shows a placeholder during lightweight builds.",
+          enabledBy: "full",
         },
       },
       {
@@ -657,6 +691,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           heading: "Blog posts disabled in lite mode",
           description:
             "The default lightweight build skips the blog collection to keep local builds responsive.",
+          enabledBy: "content",
         },
       },
       {
@@ -668,6 +703,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           heading: "News posts disabled in lite mode",
           description:
             "The default lightweight build skips the news collection to reduce local memory consumption.",
+          enabledBy: "content",
         },
       },
       {
@@ -679,6 +715,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           heading: "Resources disabled in lite mode",
           description:
             "The default lightweight build skips the resources collection to reduce local memory consumption.",
+          enabledBy: "content",
         },
       },
       {
@@ -690,6 +727,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           heading: "Events disabled in lite mode",
           description:
             "The default lightweight build skips the events collection to keep local builds responsive.",
+          enabledBy: "content",
         },
       },
     ];
@@ -700,7 +738,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
         envCreatePage({
           path: page.path,
           matchPath: page.matchPath,
-          context: page.context,
+          context: { ...page.context, collection: page.collection },
           component: LitePlaceholderTemplate,
         }),
       );
@@ -1108,7 +1146,23 @@ exports.onCreateWebpackConfig = ({ actions, stage, getConfig }) => {
         __dirname,
         "src/shims/mui-icons-material.js",
       ),
+      punycode: require.resolve("punycode/"),
     };
+
+    // Gatsby's build-html (SSR) stage marks every Node builtin -- including the
+    // deprecated `punycode` -- as a webpack external, so the SSR bundle emits
+    // `require("punycode")` and Node loads its deprecated core module (DEP0040).
+    // webpack consults `externals` before `resolve.alias`, so the alias above is
+    // ignored for SSR. Drop punycode from externals here so it is bundled from the
+    // userland `punycode` package (via the alias) instead of the core module.
+    if (Array.isArray(config.externals)) {
+      for (const external of config.externals) {
+        if (external && typeof external === "object") {
+          delete external.punycode;
+          delete external["node:punycode"];
+        }
+      }
+    }
 
     const miniCssExtractPlugin = config.plugins.find(
       (plugin) => plugin.constructor.name === "MiniCssExtractPlugin",
@@ -1117,7 +1171,11 @@ exports.onCreateWebpackConfig = ({ actions, stage, getConfig }) => {
     if (miniCssExtractPlugin) {
       miniCssExtractPlugin.options.ignoreOrder = true;
     }
-
+    // Let each page load only the CSS it imports
+    if (stage === "build-javascript") {
+      const cacheGroups = config.optimization?.splitChunks?.cacheGroups;
+      if (cacheGroups) delete cacheGroups.styles;
+    }
     actions.replaceWebpackConfig(config);
   }
 };

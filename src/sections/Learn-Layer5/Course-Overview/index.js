@@ -18,6 +18,7 @@ const CourseOverview = ({ course, chapters, serviceMeshesList, children }) => {
   const [hasBookmark, setHasBookmark] = useState(false);
   const [bookmarkUrl, setBookmarkUrl] = useState("");
   const [showNotification, setShowNotification] = useState(true);
+  const courseKey = course.fields.slug.split("/")[3];
   const serviceMeshImages = course.frontmatter.meshesYouLearn || [];
   const getChapterTitle = (chapter, chapterList) => {
     for (let i = 0; i < chapterList.length; i++) {
@@ -77,20 +78,28 @@ const CourseOverview = ({ course, chapters, serviceMeshesList, children }) => {
 
       return (
         <div className="service-mesh-courses" key={index}>
-          <Image {...meshImage.imagepath} className="docker" alt={sm} />
+          <Image
+            {...meshImage.imagepath}
+            className="docker"
+            alt={sm}
+            fitContainer
+          />
         </div>
       );
     });
 
   useEffect(() => {
-    let bookmarkPath = localStorage.getItem(
-      "bookmarkpath-" + course.fields.slug.split("/")[3],
-    );
+    const bookmarkPath = localStorage.getItem(`bookmarkpath-${courseKey}`);
     if (bookmarkPath) {
       setHasBookmark(true);
       setBookmarkUrl(bookmarkPath);
+    } else {
+      // Reset so a previous course's Resume button does not linger when this
+      // component stays mounted across courses.
+      setHasBookmark(false);
+      setBookmarkUrl("");
     }
-  });
+  }, [courseKey]);
 
   return (
     <CourseOverviewWrapper>
@@ -143,7 +152,7 @@ const CourseOverview = ({ course, chapters, serviceMeshesList, children }) => {
       </div>
       <div className="content-section-container" id="toc">
         <Row className="content-section">
-          <Col $md={12} $lg={8} $xl={7}>
+          <Col $md={12} $lg={12} $xl={7}>
             <h2 className="overview">Overview</h2>
             <SRLWrapper>{children}</SRLWrapper>
             <h2 className="course-toc">Table Of Contents</h2>
@@ -160,7 +169,7 @@ const CourseOverview = ({ course, chapters, serviceMeshesList, children }) => {
               );
             })}
           </Col>
-          <Col $md={12} $lg={4} $xl={5}>
+          <Col $md={12} $lg={12} $xl={5}>
             <div className="service-meshes-you-can-learn">
               {console.log(
                 "lenght of the service mesh array: ",

@@ -94,7 +94,7 @@ export const ImageWrapper = styled.div`
 
   & > img {
     width: 100%;
-    height: 100%;
+    height: auto;
     object-fit: contain;
   }
 
@@ -128,7 +128,7 @@ export const ImageWrapperTwo = styled.div`
 
   & > img {
     width: 100%;
-    height: 100%;
+    height: auto;
     object-fit: contain;
   }
 

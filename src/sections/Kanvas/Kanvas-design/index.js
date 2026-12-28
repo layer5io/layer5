@@ -7,6 +7,7 @@ import { KanvasMobileSwiper } from "./Kanvas_Mobile_swiper/KanvasMobileSwiper";
 import KanvasDesignFeatureCarousel from "./kanvas-design-features-carousel";
 
 import Reviews from "../../Pricing/review-slider";
+import CaseStudyBanner from "../../../components/Case-study-banner";
 
 
 const KanvasDesign = () => {
@@ -18,6 +19,7 @@ const KanvasDesign = () => {
       <KanvasIntegrationsSection/>
       <KanvasMobileSwiper/>
       <KanvasDesignFeatureCarousel />
+      <CaseStudyBanner caseStudy="tcs" />
       <Reviews />
     </KanvasDesignWrapper>
   );

@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PREVIEW_RETENTION_LIMIT: 3
+  PREVIEW_RETENTION_LIMIT: 1
 
 jobs:
   manage-preview:
@@ -141,11 +141,6 @@ jobs:
 
       - name: Prune old PR previews
         id: prune-previews
-        # Pruning is best-effort housekeeping on the shared gh-pages branch.
-        # Many preview runs write to gh-pages at once, so it must never be
-        # the reason a preview is reported as failed: the push is retried against
-        # the freshest state, and the step is continue-on-error as a backstop.
-        continue-on-error: true
         run: |
           cd gh-pages-maintenance
           git config user.name "github-actions[bot]"
@@ -171,6 +166,13 @@ jobs:
             git fetch --quiet origin gh-pages
             git reset --quiet --hard FETCH_HEAD
             mkdir -p pr-preview
+
+            # Remove orphan CNAME-only stub directories left by partial removals.
+            while IFS= read -r stub; do
+              if [ -f "pr-preview/$stub/CNAME" ] && [ "$(find "pr-preview/$stub" -type f | wc -l)" -eq 1 ]; then
+                rm -rf "pr-preview/$stub"
+              fi
+            done < <(find pr-preview -mindepth 1 -maxdepth 1 -type d -name 'pr-*' -printf '%f\n')
 
             mapfile -t previews < <(
               while IFS= read -r preview; do
@@ -208,8 +210,8 @@ jobs:
           done
 
           if [ -z "$outcome" ]; then
-            echo "::warning::Could not prune old PR previews after ${attempts} attempts due to concurrent gh-pages updates; a later run will retry. Not failing the preview."
-            removed_prs=()
+            echo "::error::Could not prune old PR previews after ${attempts} attempts due to concurrent gh-pages updates."
+            exit 1
           fi
 
           if [ "${#removed_prs[@]}" -eq 0 ]; then

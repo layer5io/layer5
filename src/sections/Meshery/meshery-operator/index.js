@@ -3,11 +3,14 @@ import React from "react";
 import MesheryOperatorWrapper from "./mesheryoperator.style";
 import { Container, Row, Col } from "../../../reusecore/Layout";
 import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "../../../assets/css/slick-theme-lite.css";
 
 import SubscribeSection from "../../../sections/subscribe/subscribe";
 import Deployment from "./deployment.svg";
 import Initialization from "./initialization.svg";
 import OperatorLogo from "../../../assets/images/meshery-operator/meshery-operator.svg";
+import CaseStudyBanner from "../../../components/Case-study-banner";
 
 const MesheryOperatorPage = () => {
   return (
@@ -120,6 +123,7 @@ const MesheryOperatorPage = () => {
           </Container>
         </div>
       </MesheryOperatorWrapper>
+      <CaseStudyBanner caseStudy="tcs" />
       <SubscribeSection />
     </>
   );

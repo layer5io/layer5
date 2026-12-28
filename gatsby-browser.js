@@ -1,6 +1,4 @@
 import "./fonts.css";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 
 export const disableCorePrefetching = () =>
   process.env.NODE_ENV === "development";
@@ -50,11 +48,30 @@ function initGTM() {
   document.head.appendChild(script);
 }
 
-window.addEventListener("cookie-consent-changed", (event) => {
-  if (event.detail === "accepted") {
+function handleConsentChange(consent) {
+  if (consent === "accepted") {
     initGTM();
+  } else if (window.gtmDidInit) {
+    // GTM can't be unloaded once running, so reload to stop it.
+    window.location.reload();
+  }
+}
+
+window.addEventListener("cookie-consent-changed", (event) => {
+  handleConsentChange(event.detail);
+});
+// A choice made in another tab only reaches this one through the storage event.
+window.addEventListener("storage", (event) => {
+  if (event.key === STORAGE_KEY) {
+    handleConsentChange(event.newValue);
   }
 });
 
-export { wrapRootElement } from "./root-wrapper";
+import {
+  preloadDeferredMdxComponents,
+  wrapRootElement,
+} from "./root-wrapper";
+
+export const onClientEntry = () => preloadDeferredMdxComponents();
+export { wrapRootElement };
 export { wrapPageElement } from "./page-wrapper";

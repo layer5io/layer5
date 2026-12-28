@@ -2,6 +2,8 @@ import React, { useRef, useState, useLayoutEffect } from "react";
 import styled from "styled-components";
 import Customers from "../../reusecore/Blockquote/Blockquote-image";
 import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "../../assets/css/slick-theme-lite.css";
 import Maxi from "../../collections/members/maximiliano-churichi/Maximiliano-Churichi.webp";
 import Otto from "../../collections/members/otto-van-der-schaaf/otto-van-der-schaaf.webp";
 import Nic from "../../collections/members/nicholas-jackson/nic-jackson.webp";

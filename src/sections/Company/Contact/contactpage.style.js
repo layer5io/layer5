@@ -33,7 +33,7 @@ const ContactPageWrapper = styled.section`
   }
 
   .contact-form {
-    display: flex;
+    display: none;
     transition: height ease-in-out 0.75s;
     flex: auto;
     justify-content: center;
