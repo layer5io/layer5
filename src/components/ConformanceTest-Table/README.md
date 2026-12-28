@@ -2,7 +2,7 @@
 The **ConformanceTestTable** component is a used to display a table with sorting options
 
 ### How to use the CTA:
-To use this CTA simply specify colums and data
+To use this CTA simply specify columns and data
 ```
 const columns = [
     {

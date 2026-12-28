@@ -226,6 +226,8 @@ const lighttheme = {
   bannerDescriptionGradient: "linear-gradient(122.25deg, #007D6E 26.92%, #195E4A 46.51%, #1F787D 74.85%)",
   borderGradientTransitionBefore: "linear-gradient(to right bottom, #00b39f, #fff 110%)",
   borderGradientTransitionAfter: "linear-gradient(to left top, #00b39f, #fff 120%)",
+  featureImageMinHeight: "250px",
+  resourceFeatureImageMaxHeight: "220px",
 
   //DarkTheme
   DarkTheme: false,
@@ -465,6 +467,8 @@ export const darktheme = {
   bannerDescriptionGradient: "#121212",
   borderGradientTransitionBefore: "linear-gradient(to right top, #00b39f, #121212 80%)",
   borderGradientTransitionAfter: "linear-gradient(to left top, #00b39f, #121212 100%)",
+  featureImageMinHeight: "250px",
+  resourceFeatureImageMaxHeight: "220px",
   //DarkTheme
   DarkTheme: true,
 

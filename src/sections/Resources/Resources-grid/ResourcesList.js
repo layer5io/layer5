@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 
 // Components
 import ResourcesGrid from "./index";
@@ -7,7 +7,7 @@ import { options } from "./options";
 import useDataList from "../../../utils/usedataList";
 
 const ResourcesList = (props) => {
-  const [searchQuery, setSearchQuery] = useState("");
+  const { searchQuery, setSearchQuery } = props;
   const { queryResults, searchData, searchByText, isLoading } = useDataList(
     props.allResources.allMdx.nodes,
     setSearchQuery,

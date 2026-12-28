@@ -265,6 +265,40 @@ section{
     margin: auto -1rem;
 }
 
+/* Keep the contact form reachable even on short or narrow viewports. */
+.Modal.contact-modal {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    box-sizing: border-box;
+    width: min(37.5rem, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .modal-heading {
+        flex-shrink: 0;
+        margin: 0 2rem 1rem;
+    }
+
+    .contact-form {
+        min-height: 0;
+        margin: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .form-frame {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+}
+
 .teaser-modal {
   margin: 1rem -2rem;
 }

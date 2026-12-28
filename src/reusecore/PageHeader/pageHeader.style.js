@@ -31,6 +31,7 @@ const PageHeaderWrapper = styled.div`
     justify-content: center;
     align-items: center;
     width: 100%;
+    min-height: ${(props) => props.theme.featureImageMinHeight};
     max-width: 700px; 
     margin: 0 auto; 
     padding: 0 1rem; 
@@ -44,6 +45,10 @@ const PageHeaderWrapper = styled.div`
       object-fit: fill; 
       display: block;
     }
+
+    &.resource-feature-image img {
+      max-height: ${(props) => props.theme.resourceFeatureImageMaxHeight};
+    }
   }
 
   .breadcrumbs {
@@ -51,10 +56,12 @@ const PageHeaderWrapper = styled.div`
     justify-content: center;
     margin-top: 1.5rem;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
 
     h5 {
       display: inline-block;
-      margin: 0 0.4rem;
+      margin: 0 0.4rem 0 0;
       opacity: 0.7;
     }
 
