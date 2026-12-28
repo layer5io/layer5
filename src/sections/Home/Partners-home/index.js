@@ -67,7 +67,16 @@ const Projects = () => {
   const [isWide, setIsWide] = useState(false);
   const [Slider, setSlider] = useState(null);
   const [carouselFailed, setCarouselFailed] = useState(false);
+  const [focusWithin, setFocusWithin] = useState(false);
+  const [retryFocused, setRetryFocused] = useState(false);
+  const [renderCarousel, setRenderCarousel] = useState(false);
   const showCarousel = isWide && inView;
+
+  // Replacing the cards would discard the focused link. Defer the switch
+  // until focus has left the section, including during viewport changes.
+  useEffect(() => {
+    if (!focusWithin) setRenderCarousel(Boolean(showCarousel && Slider));
+  }, [focusWithin, showCarousel, Slider]);
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 1401px)");
@@ -122,27 +131,36 @@ const Projects = () => {
     );
   });
   return (
-    <PartnerItemWrapper ref={ref}>
+    <PartnerItemWrapper
+      ref={ref}
+      onFocusCapture={() => setFocusWithin(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocusWithin(false);
+      }}
+    >
       <Container>
         <Row>
           <SectionTitle
             className="section-title"
             $leftAlign={true}
-            $UniWidth="75%">
+            $UniWidth="75%"
+          >
             <h4>ENGAGING AND COLLABORATING WITH</h4>
           </SectionTitle>
         </Row>
       </Container>
-      {showCarousel && Slider ? (
+      {renderCarousel && Slider ? (
         <Slider {...settings}>{cards}</Slider>
       ) : (
         <div className="partner-slider partner-slider--static">{cards}</div>
       )}
-      {showCarousel && carouselFailed && (
+      {((showCarousel && carouselFailed) || retryFocused) && (
         <Button
           className="partner-carousel-retry"
           type="button"
           title="Retry partner carousel"
+          onFocus={() => setRetryFocused(true)}
+          onBlur={() => setRetryFocused(false)}
           onClick={() => setCarouselFailed(false)}
         />
       )}
