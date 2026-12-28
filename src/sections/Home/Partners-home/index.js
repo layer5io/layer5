@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Button from "../../../reusecore/Button";
 import { Container, Row } from "../../../reusecore/Layout";
 import SectionTitle from "../../../reusecore/SectionTitle";
@@ -68,13 +68,22 @@ const Projects = () => {
   const [focusWithin, setFocusWithin] = useState(false);
   const [retryFocused, setRetryFocused] = useState(false);
   const [renderCarousel, setRenderCarousel] = useState(false);
+  const sliderRef = useRef(null);
   const showCarousel = isWide && inView;
+  const autoplay = showCarousel && !focusWithin;
 
   // Replacing the cards would discard the focused link. Defer the switch
   // until focus has left the section, including during viewport changes.
   useEffect(() => {
     if (!focusWithin) setRenderCarousel(Boolean(showCarousel && Slider));
   }, [focusWithin, showCarousel, Slider]);
+
+  // Stop Slick's running timer even when the focused layout stays mounted.
+  useEffect(() => {
+    if (!renderCarousel || !sliderRef.current) return;
+    if (autoplay) sliderRef.current.slickPlay();
+    else sliderRef.current.slickPause();
+  }, [renderCarousel, autoplay]);
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 1401px)");
@@ -153,7 +162,7 @@ const Projects = () => {
         <div className="partner-slider partner-slider--static">{cards}</div>
         {renderCarousel && Slider && (
           <div className="partner-carousel" aria-hidden="true">
-            <Slider {...settings} autoplay={showCarousel && !focusWithin}>{cards}</Slider>
+            <Slider {...settings} ref={sliderRef} autoplay={autoplay}>{cards}</Slider>
           </div>
         )}
       </div>
