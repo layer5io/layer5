@@ -32,6 +32,24 @@ const CardOutlineWrapper = styled.div`
             right: 0;
         }
 
+        .card-link:focus-visible {
+            outline: none;
+        }
+
+        .card-link:focus-visible::after {
+            outline: 2px solid ${props => props.theme.secondaryColor};
+            outline-offset: 4px;
+        }
+
+        button.card-link {
+            background: none;
+            border: 0;
+            padding: 0;
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
+        }
+
         .card-content {
             color: ${props => props.theme.whiteSevenToBlackSeven};
             transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);

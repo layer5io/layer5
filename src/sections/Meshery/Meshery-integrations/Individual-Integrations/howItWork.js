@@ -1,6 +1,8 @@
 import React from "react";
 import { Row, Col } from "../../../../reusecore/Layout";
 import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "../../../../assets/css/slick-theme-lite.css";
 import styled from "styled-components";
 
 const HowIntegrationWorksWrapper = styled.section`

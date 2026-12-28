@@ -174,8 +174,14 @@ async function runApproveRunsStep({ github, core, context, prNumberInput }) {
 
     core.info(`Found ${runs.length} workflow run(s) awaiting approval across all pages`);
 
-    // Filter runs strictly for this PR's head SHA
-    const pendingRuns = runs.filter((run) => run.head_sha === headSha);
+    // Filter runs strictly for this PR's head SHA within the same repository,
+    // so a fork branch or external run is never approved.
+    const expectedRepo = `${context.repo.owner}/${context.repo.repo}`;
+    const pendingRuns = runs.filter((run) => {
+      const isSameRepo = run.head_repository?.full_name === expectedRepo;
+      const matchesSha = run.head_sha === headSha;
+      return isSameRepo && matchesSha;
+    });
 
     core.info(`Found ${pendingRuns.length} pending run(s) for this PR`);
 

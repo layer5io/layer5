@@ -29,6 +29,10 @@ const BannerSectionWrapper = styled.section`
         padding-right: 0px;
         flex: 0 0 49%;
         max-width: 49%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
     h2.statement {
         color: ${props => props.theme.offWhiteColor};
@@ -83,19 +87,50 @@ const BannerSectionWrapper = styled.section`
         font-weight: 600;
     }
     .imgHero {
-        margin: auto;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
         object-fit: cover;
-        width: inherit;
         box-shadow: -0.25rem 0.25rem 1.25rem rgba(0, 0, 0, 0.25);
         border-top-left-radius: 0.5rem;
         border-bottom-left-radius: 0.5rem;
     }
     .vidHero {
+        aspect-ratio: 16 / 9;
+        width: 100%;
         object-fit: cover;
         position: relative;
-        top: 50%;
-        transform: translate(0, -50%);
         box-shadow: -0.25rem 0.25rem 1.25rem rgba(0, 0, 0, 0.25);
+    }
+    .embedVideo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+    }
+    .video-poster {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        z-index: 2;
+
+        &:focus-visible {
+            outline-offset: -3px;
+        }
+
+        &.behind-player {
+            z-index: 0;
+            pointer-events: none;
+            cursor: default;
+        }
     }
     .section-title {
         padding: 3rem 8rem;
@@ -117,10 +152,14 @@ const BannerSectionWrapper = styled.section`
 
     .playBtn {
         position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
         border-radius: 50%;
         height: 4rem;
         width: 4rem;
     }
+    .video-poster:hover .playBtn,
     .vidHero:hover .playBtn { 
         box-shadow: 0px 0px 16px 3px #00B39F;
     }
@@ -175,10 +214,6 @@ const BannerSectionWrapper = styled.section`
         .right-col {
             flex: 0 0 100%;
             max-width: 100%;
-        }
-        .vidHero {
-            height: 25rem !important;
-            transform: translate(0, -52%);
         }
         .join-community {
             text-align: center;

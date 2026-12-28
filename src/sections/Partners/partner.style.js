@@ -154,7 +154,6 @@ const PartnerWrapper = styled.section`
         min-width: 240px;
         max-width: 300px;
         width: 100%;
-        float: center;
     }
     .btn-section {
         display: flex;

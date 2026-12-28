@@ -5,6 +5,7 @@ import ScenarioCard from "../../../components/ScenarioCard";
 import { Container, Row, Col } from "../../../reusecore/Layout";
 import Button from "../../../reusecore/Button";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
+import "react-tabs/style/react-tabs.css";
 import { data } from "./courseData";
 
 

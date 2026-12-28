@@ -5,10 +5,12 @@ import SEO from "../components/seo";
 import ContactUnSubscribeSection from "../components/ContactCard-unsubscribe";
 import KanvasCTA from "../sections/Kanvas/kanvas-cta";
 
-const UnSubscribeSection = () => {
+const UnSubscribeSection = ({ location }) => {
+  const params = new URLSearchParams(location && location.search ? location.search : "");
+  const token = params.get("token") || "";
   return (
     <>
-      <ContactUnSubscribeSection />
+      <ContactUnSubscribeSection token={token} />
       <KanvasCTA />
 
     </>

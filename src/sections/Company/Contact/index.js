@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useState } from "react";
 import { Container, Row, Col } from "../../../reusecore/Layout";
 import PageHeader from "../../../reusecore/PageHeader";
 import Jobs_Icon from "../../../assets/images/contact/job.svg";
@@ -10,9 +10,9 @@ import ContactPageWrapper from "./contactpage.style";
 import CommonForm from "../../../components/CommonForm";
 
 const ContactPage = () => {
-  const expandForm = useRef();
+  const [isFormOpen, setIsFormOpen] = useState(false);
   const toggleForm = () => {
-    expandForm.current.classList.toggle("showForm");
+    setIsFormOpen((open) => !open);
   };
 
   return (
@@ -52,19 +52,21 @@ const ContactPage = () => {
           flexWrap: "wrap"
         }} className="contact-form-row"
         >
-          <Row
-            onClick={function () {
-              toggleForm();
-            }}
-          >
+          <Row>
             <CardOutline
+              onClick={toggleForm}
+              expanded={isFormOpen}
+              controls="contact-form"
               img={Contact_Icon}
               alt="Contact"
               title="Contact"
               content="We are here to help"
             />
           </Row>
-          <div className="contact-form" ref={expandForm}>
+          <div
+            id="contact-form"
+            className={isFormOpen ? "contact-form showForm" : "contact-form"}
+          >
             <Container>
               <Col $lg={5} $md={6} $sm={12} style={{ padding: "0", marginLeft: "auto", marginRight: "auto" }}>
                 <CommonForm

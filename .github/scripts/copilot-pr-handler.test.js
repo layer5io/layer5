@@ -12,13 +12,22 @@ const {
 } = require("./copilot-pr-handler.cjs");
 
 const repoRoot = path.resolve(__dirname, "..", "..");
-const workflowPath = path.join(repoRoot, ".github", "workflows", "copilot-pr-handler.yml");
+const workflowPath = path.join(
+  repoRoot,
+  ".github",
+  "workflows",
+  "copilot-pr-handler.yml",
+);
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
 function extractWorkflowStep(workflowText, marker) {
   const lines = workflowText.split(/\r?\n/);
   const markerIndex = lines.findIndex((line) => line.includes(marker));
-  assert.notEqual(markerIndex, -1, `Expected workflow step matching "${marker}"`);
+  assert.notEqual(
+    markerIndex,
+    -1,
+    `Expected workflow step matching "${marker}"`,
+  );
 
   let stepStart = markerIndex;
   while (stepStart >= 0 && !/^\s{6}-\s+name:/.test(lines[stepStart])) {
@@ -36,10 +45,17 @@ function extractWorkflowStep(workflowText, marker) {
 
 function extractStepScript(workflowText, marker) {
   const stepLines = extractWorkflowStep(workflowText, marker);
-  const scriptHeaderIndex = stepLines.findIndex((line) => /^\s+script:\s*\|/.test(line));
-  assert.notEqual(scriptHeaderIndex, -1, `Expected "script: |" in step "${marker}"`);
+  const scriptHeaderIndex = stepLines.findIndex((line) =>
+    /^\s+script:\s*\|/.test(line),
+  );
+  assert.notEqual(
+    scriptHeaderIndex,
+    -1,
+    `Expected "script: |" in step "${marker}"`,
+  );
 
-  const scriptHeaderIndent = stepLines[scriptHeaderIndex].match(/^(\s*)/)[1].length;
+  const scriptHeaderIndent =
+    stepLines[scriptHeaderIndex].match(/^(\s*)/)[1].length;
   const rawBodyLines = [];
   for (let i = scriptHeaderIndex + 1; i < stepLines.length; i += 1) {
     const line = stepLines[i];
@@ -83,7 +99,13 @@ async function runWorkflowScript(script, { github, core, context, env = {} }) {
   }
 
   try {
-    const fn = new AsyncFunction("require", "github", "core", "context", script);
+    const fn = new AsyncFunction(
+      "require",
+      "github",
+      "core",
+      "context",
+      script,
+    );
     await fn(require, github, core, context);
   } finally {
     for (const [key, prev] of Object.entries(previousEnv)) {
@@ -106,7 +128,9 @@ describe("copilot-pr-handler readiness comment logic", () => {
     });
 
     assert.ok(
-      actions.includes("- ✅ Marked as ready for review (converted from draft)"),
+      actions.includes(
+        "- ✅ Marked as ready for review (converted from draft)",
+      ),
       "Should include successful conversion message",
     );
   });
@@ -162,7 +186,9 @@ describe("copilot-pr-handler readiness comment logic", () => {
     });
 
     assert.ok(
-      actions.includes("- ⚠️ PR draft/readiness status could not be determined"),
+      actions.includes(
+        "- ⚠️ PR draft/readiness status could not be determined",
+      ),
       "Should report undetermined status",
     );
   });
@@ -253,7 +279,9 @@ describe("copilot-pr-handler mark_ready step execution", () => {
 
     assert.equal(outputs.was_draft, "true");
     assert.equal(outputs.marked_ready, "false");
-    assert.ok(warnings.some((w) => w.includes("GraphQL mutation failed: Forbidden")));
+    assert.ok(
+      warnings.some((w) => w.includes("GraphQL mutation failed: Forbidden")),
+    );
 
     // Verify status action comment with these outputs
     const actions = buildStatusActions({
@@ -317,7 +345,9 @@ describe("copilot-pr-handler approve_runs step execution and comment logic", () 
     });
 
     assert.ok(
-      actions.includes("- ⚠️ Pending workflow runs status could not be determined"),
+      actions.includes(
+        "- ⚠️ Pending workflow runs status could not be determined",
+      ),
       "Should distinguish failed lookup from 0 pending approvals",
     );
   });
@@ -370,7 +400,9 @@ describe("copilot-pr-handler approve_runs step execution and comment logic", () 
     });
 
     assert.ok(
-      actions.includes("- ⚠️ Pending workflow runs status could not be determined"),
+      actions.includes(
+        "- ⚠️ Pending workflow runs status could not be determined",
+      ),
       "Should report undetermined when listing runs fails",
     );
   });
@@ -389,7 +421,12 @@ describe("copilot-pr-handler approve_runs step execution and comment logic", () 
 
     const mockGithub = {
       paginate: async () => [
-        { id: 1, head_sha: "other_sha", name: "Build" },
+        {
+          id: 1,
+          head_sha: "other_sha",
+          head_repository: { full_name: "layer5io/layer5" },
+          name: "Build",
+        },
       ],
       rest: {
         actions: {
@@ -441,9 +478,24 @@ describe("copilot-pr-handler approve_runs step execution and comment logic", () 
 
     const mockGithub = {
       paginate: async () => [
-        { id: 1001, head_sha: "my_sha_123", name: "CI" },
-        { id: 1002, head_sha: "other_sha", name: "Lint" },
-        { id: 1003, head_sha: "my_sha_123", name: "E2E" },
+        {
+          id: 1001,
+          head_sha: "my_sha_123",
+          head_repository: { full_name: "layer5io/layer5" },
+          name: "CI",
+        },
+        {
+          id: 1002,
+          head_sha: "other_sha",
+          head_repository: { full_name: "layer5io/layer5" },
+          name: "Lint",
+        },
+        {
+          id: 1003,
+          head_sha: "my_sha_123",
+          head_repository: { full_name: "layer5io/layer5" },
+          name: "E2E",
+        },
       ],
       rest: {
         actions: {
@@ -514,8 +566,18 @@ describe("copilot-pr-handler approve_runs step execution and comment logic", () 
         },
       },
       paginate: async () => [
-        { id: 2001, head_sha: "manual_sha_789", name: "Checks" },
-        { id: 2002, head_sha: "other_sha", name: "Build" },
+        {
+          id: 2001,
+          head_sha: "manual_sha_789",
+          head_repository: { full_name: "layer5io/layer5" },
+          name: "Checks",
+        },
+        {
+          id: 2002,
+          head_sha: "other_sha",
+          head_repository: { full_name: "layer5io/layer5" },
+          name: "Build",
+        },
       ],
     };
 
@@ -536,12 +598,70 @@ describe("copilot-pr-handler approve_runs step execution and comment logic", () 
     assert.equal(outputs.pending_count, "1");
     assert.equal(outputs.approved_count, "1");
   });
+
+  it("ignores pending runs from fork repositories even when head SHA matches", async () => {
+    const outputs = {};
+    const approvedIds = [];
+
+    const mockCore = {
+      setOutput: (key, val) => {
+        outputs[key] = val;
+      },
+      info: () => {},
+      warning: () => {},
+    };
+
+    const mockGithub = {
+      paginate: async () => [
+        {
+          id: 3001,
+          head_sha: "shared_sha_999",
+          head_repository: { full_name: "fork-user/layer5" },
+          name: "CI",
+        },
+        {
+          id: 3002,
+          head_sha: "shared_sha_999",
+          head_repository: { full_name: "layer5io/layer5" },
+          name: "CI",
+        },
+      ],
+      rest: {
+        actions: {
+          listWorkflowRunsForRepo: {},
+          approveWorkflowRun: async ({ run_id }) => {
+            approvedIds.push(run_id);
+          },
+        },
+      },
+    };
+
+    const mockContext = {
+      repo: { owner: "layer5io", repo: "layer5" },
+      payload: {
+        pull_request: { number: 101, head: { sha: "shared_sha_999" } },
+      },
+    };
+
+    await runApproveRunsStep({
+      github: mockGithub,
+      core: mockCore,
+      context: mockContext,
+    });
+
+    assert.deepEqual(approvedIds, [3002]);
+    assert.equal(outputs.pending_count, "1");
+    assert.equal(outputs.approved_count, "1");
+  });
 });
 
 describe("copilot-pr-handler workflow YAML wiring", () => {
   it("checks out only trusted .github/scripts without checking out PR head", () => {
     const workflowText = fs.readFileSync(workflowPath, "utf8");
-    const checkoutLines = extractWorkflowStep(workflowText, "uses: actions/checkout@");
+    const checkoutLines = extractWorkflowStep(
+      workflowText,
+      "uses: actions/checkout@",
+    );
     const checkoutBlock = checkoutLines.join("\n");
 
     assert.match(checkoutBlock, /persist-credentials:\s*false/);
@@ -551,17 +671,44 @@ describe("copilot-pr-handler workflow YAML wiring", () => {
 
   it("executes mark_ready, approve_runs, and status comment scripts from the workflow on manual dispatch", async () => {
     const workflowText = fs.readFileSync(workflowPath, "utf8");
-    const markReadyStepText = extractWorkflowStep(workflowText, "id: mark_ready").join("\n");
-    const approveRunsStepText = extractWorkflowStep(workflowText, "id: approve_runs").join("\n");
-    const commentStepText = extractWorkflowStep(workflowText, "- name: 📢 Post Status Comment").join("\n");
+    const markReadyStepText = extractWorkflowStep(
+      workflowText,
+      "id: mark_ready",
+    ).join("\n");
+    const approveRunsStepText = extractWorkflowStep(
+      workflowText,
+      "id: approve_runs",
+    ).join("\n");
+    const commentStepText = extractWorkflowStep(
+      workflowText,
+      "- name: 📢 Post Status Comment",
+    ).join("\n");
 
-    assert.match(markReadyStepText, /INPUT_PR_NUMBER:\s*\$\{\{\s*inputs\.pr_number\s*\}\}/);
-    assert.match(approveRunsStepText, /INPUT_PR_NUMBER:\s*\$\{\{\s*inputs\.pr_number\s*\}\}/);
+    assert.match(
+      markReadyStepText,
+      /INPUT_PR_NUMBER:\s*\$\{\{\s*inputs\.pr_number\s*\}\}/,
+    );
+    assert.match(
+      approveRunsStepText,
+      /INPUT_PR_NUMBER:\s*\$\{\{\s*inputs\.pr_number\s*\}\}/,
+    );
     assert.match(commentStepText, /JOB_STATUS:\s*\$\{\{\s*job\.status\s*\}\}/);
-    assert.match(commentStepText, /MARKED_READY:\s*\$\{\{\s*steps\.mark_ready\.outputs\.marked_ready\s*\}\}/);
-    assert.match(commentStepText, /WAS_DRAFT:\s*\$\{\{\s*steps\.mark_ready\.outputs\.was_draft\s*\}\}/);
-    assert.match(commentStepText, /APPROVED_COUNT:\s*\$\{\{\s*steps\.approve_runs\.outputs\.approved_count\s*\}\}/);
-    assert.match(commentStepText, /PENDING_COUNT:\s*\$\{\{\s*steps\.approve_runs\.outputs\.pending_count\s*\}\}/);
+    assert.match(
+      commentStepText,
+      /MARKED_READY:\s*\$\{\{\s*steps\.mark_ready\.outputs\.marked_ready\s*\}\}/,
+    );
+    assert.match(
+      commentStepText,
+      /WAS_DRAFT:\s*\$\{\{\s*steps\.mark_ready\.outputs\.was_draft\s*\}\}/,
+    );
+    assert.match(
+      commentStepText,
+      /APPROVED_COUNT:\s*\$\{\{\s*steps\.approve_runs\.outputs\.approved_count\s*\}\}/,
+    );
+    assert.match(
+      commentStepText,
+      /PENDING_COUNT:\s*\$\{\{\s*steps\.approve_runs\.outputs\.pending_count\s*\}\}/,
+    );
 
     const outputs = {};
     const approvedIds = [];
@@ -601,7 +748,12 @@ describe("copilot-pr-handler workflow YAML wiring", () => {
       },
       graphql: async () => {},
       paginate: async () => [
-        { id: 9001, head_sha: "yaml_sha_321", name: "Checks" },
+        {
+          id: 9001,
+          head_sha: "yaml_sha_321",
+          head_repository: { full_name: "layer5io/layer5" },
+          name: "Checks",
+        },
       ],
     };
 
@@ -617,26 +769,32 @@ describe("copilot-pr-handler workflow YAML wiring", () => {
       env: { INPUT_PR_NUMBER: "321" },
     });
 
-    await runWorkflowScript(extractStepScript(workflowText, "id: approve_runs"), {
-      github: mockGithub,
-      core: mockCore,
-      context: manualContext,
-      env: { INPUT_PR_NUMBER: "321" },
-    });
-
-    await runWorkflowScript(extractStepScript(workflowText, "- name: 📢 Post Status Comment"), {
-      github: mockGithub,
-      core: mockCore,
-      context: manualContext,
-      env: {
-        INPUT_PR_NUMBER: "321",
-        JOB_STATUS: "success",
-        MARKED_READY: outputs.marked_ready,
-        WAS_DRAFT: outputs.was_draft,
-        APPROVED_COUNT: outputs.approved_count,
-        PENDING_COUNT: outputs.pending_count,
+    await runWorkflowScript(
+      extractStepScript(workflowText, "id: approve_runs"),
+      {
+        github: mockGithub,
+        core: mockCore,
+        context: manualContext,
+        env: { INPUT_PR_NUMBER: "321" },
       },
-    });
+    );
+
+    await runWorkflowScript(
+      extractStepScript(workflowText, "- name: 📢 Post Status Comment"),
+      {
+        github: mockGithub,
+        core: mockCore,
+        context: manualContext,
+        env: {
+          INPUT_PR_NUMBER: "321",
+          JOB_STATUS: "success",
+          MARKED_READY: outputs.marked_ready,
+          WAS_DRAFT: outputs.was_draft,
+          APPROVED_COUNT: outputs.approved_count,
+          PENDING_COUNT: outputs.pending_count,
+        },
+      },
+    );
 
     assert.equal(outputs.was_draft, "true");
     assert.equal(outputs.marked_ready, "true");
@@ -644,7 +802,10 @@ describe("copilot-pr-handler workflow YAML wiring", () => {
     assert.equal(outputs.pending_count, "1");
     assert.equal(outputs.approved_count, "1");
     assert.equal(postedComment.issue_number, 321);
-    assert.match(postedComment.body, /Marked as ready for review \(converted from draft\)/);
+    assert.match(
+      postedComment.body,
+      /Marked as ready for review \(converted from draft\)/,
+    );
     assert.match(postedComment.body, /Approved 1 pending workflow run\(s\)/);
   });
 });

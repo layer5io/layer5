@@ -16,6 +16,7 @@ import Features from "./Meshery-features";
 import InlineQuotes from "../../components/Inline-quotes";
 import Maximiliano from "../../collections/members/maximiliano-churichi/Maximiliano-Churichi.webp";
 import Nic from "../../collections/members/nicholas-jackson/nic-jackson.webp";
+import CaseStudyBanner from "../../components/Case-study-banner";
 
 const MesheryPage = () => {
   return (
@@ -78,6 +79,7 @@ const MesheryPage = () => {
           image={Maximiliano}
         />
       </Container>
+      <CaseStudyBanner caseStudy="hpe" />
     </MesheryWrapper>
 
   );
