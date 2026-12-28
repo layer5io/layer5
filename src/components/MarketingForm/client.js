@@ -139,6 +139,8 @@ const CANONICAL = {
   website: "website",
   goal: "goal",
   company_website: "company_website",
+  token: "token",
+  TOKEN: "token",
 };
 
 const CHECKED = new Set(["true", "on", "1", "yes"]);
@@ -391,7 +393,8 @@ async function meshkitMessage(response) {
     (data.long_description ||
       data.longDescription ||
       data.short_description ||
-      data.shortDescription);
+      data.shortDescription ||
+      data.error);
   if (typeof detail !== "string") {
     return "";
   }

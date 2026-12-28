@@ -1,12 +1,25 @@
 import React from "react";
 
 // Libraries
-import Select from "react-select";
+import Select, { components } from "react-select";
 
 // Components
 import { Container } from "../../../reusecore/Layout";
 import PageHeader from "../../../reusecore/PageHeader";
+import { DropdownWrapper } from "../../../components/dropdownLayouts/labels.style";
 import { selectStyles, dropdownTheme } from "./membersGrid.style";
+
+const MultiValueRemove = (props) => (
+  <components.MultiValueRemove
+    {...props}
+    innerProps={{
+      ...props.innerProps,
+      "aria-label": props.data?.label
+        ? `Remove ${props.data.label}`
+        : props.innerProps?.["aria-label"],
+    }}
+  />
+);
 
 const Dropdown = (props) => {
   return (
@@ -33,6 +46,12 @@ const Dropdown = (props) => {
             value={props.members}
             onChange={props.handleChange}
             theme={dropdownTheme}
+            components={{ MultiValueRemove }}
+            formatOptionLabel={(option) => (
+              <DropdownWrapper>
+                <div className={option.className}>{option.label}</div>
+              </DropdownWrapper>
+            )}
             isMulti
           />
         </div>

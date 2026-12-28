@@ -65,6 +65,9 @@ typings/
 .cache/
 public
 
+# webpack-bundle-analyzer output (make site-analyze)
+.bundle-analysis/
+
 # Mac files
 .DS_Store
 

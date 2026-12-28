@@ -5,27 +5,18 @@ import Pagination from "./paginate";
 import SearchBox from "../../../reusecore/Search";
 import SortBox from "./sortbox";
 import EmptyResources from "../Resources-error/emptyStateTemplate";
+import { sortResources, paginateResources } from "../../../utils/resource-sort";
 
 import { ResourcePageWrapper } from "./resourceGrid.style";
 
 const ResourceGrid = (props) => {
-  const sortedData = [...props.data].sort((a, b) => {
-    const titleA = a.frontmatter?.title ?? "";
-    const titleB = b.frontmatter?.title ?? "";
-    const dateA = new Date(a.frontmatter?.date).getTime() || 0;
-    const dateB = new Date(b.frontmatter?.date).getTime() || 0;
-    if (props.sortBy === "az") return titleA.localeCompare(titleB);
-    if (props.sortBy === "za") return titleB.localeCompare(titleA);
-    return dateB - dateA;
-  });
-
   // Get current posts
-  const indexOfLastPost = props.currentPage * props.postsPerPage;
-  const indexOfFirstPost = indexOfLastPost - props.postsPerPage;
-  const searchedResource =
-    props.postsPerPage > 0
-      ? sortedData.slice(indexOfFirstPost, indexOfLastPost)
-      : sortedData;
+  const sortedData = sortResources(props.data, props.sortBy);
+  const searchedResource = paginateResources(
+    sortedData,
+    props.currentPage,
+    props.postsPerPage,
+  );
 
   const paginate = (pageNumber) => {
     props.setCurrentPage(pageNumber);

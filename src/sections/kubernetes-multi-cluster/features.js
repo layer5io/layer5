@@ -170,7 +170,7 @@ const Feature = () => {
           <Col md={6} className="catalog-detail">
             <h2 className="heading">MeshSync</h2>
             <p className="caption">
-             MeshSync was designed from the ground up to perform tiered discovery of your Kubernetes enviroment. MeshSync's working snapshot of the state of each cluster is stored in-memory and continuously refreshed.
+             MeshSync was designed from the ground up to perform tiered discovery of your Kubernetes environment. MeshSync's working snapshot of the state of each cluster is stored in-memory and continuously refreshed.
             </p>
           </Col>
         </Row>
