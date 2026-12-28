@@ -118,9 +118,9 @@
   "a7ae287b.js": "a7ae287b-a9109d8e4bd2592415a0.js",
   "aaa5778d.js": "aaa5778d-510d9d85b3082e1759f1.js",
   "ac581ebe.js": "ac581ebe-d8f297aa0b7917a0edd2.js",
-  "app-1e400f139af246a8ff4b.js.LICENSE.txt": "app-1e400f139af246a8ff4b.js.LICENSE.txt",
+  "app-a799ecb9c787222e6c13.js.LICENSE.txt": "app-a799ecb9c787222e6c13.js.LICENSE.txt",
   "app.css": "app.13e6a9b106d0d77a9e2a.css",
-  "app.js": "app-1e400f139af246a8ff4b.js",
+  "app.js": "app-a799ecb9c787222e6c13.js",
   "b5f6012b.js": "b5f6012b-0d788a08c9a6ff5be2b5.js",
   "b94c7d6e898e669bbfd99da21b2e9e67976b8f68.js": "b94c7d6e898e669bbfd99da21b2e9e67976b8f68-d20fd8c8f8a837f42733.js",
   "ba5828f4dac0658416d102e02536a23fbd61d3fb.js": "ba5828f4dac0658416d102e02536a23fbd61d3fb-7fe673ea35f5bcb6a13a.js",
@@ -202,7 +202,7 @@
   "component---src-pages-company-legal-sub-processors-js-32a2c17d64e3469ff227.js.LICENSE.txt": "component---src-pages-company-legal-sub-processors-js-32a2c17d64e3469ff227.js.LICENSE.txt",
   "component---src-pages-company-legal-sub-processors-js.js": "component---src-pages-company-legal-sub-processors-js-32a2c17d64e3469ff227.js",
   "component---src-pages-company-legal-terms-of-service-js.js": "component---src-pages-company-legal-terms-of-service-js-dab84db970969b6b1613.js",
-  "component---src-pages-company-news-js.js": "component---src-pages-company-news-js-a756f7ea988e8c8310c5.js",
+  "component---src-pages-company-news-js.js": "component---src-pages-company-news-js-ac673c3edc30cad7c222.js",
   "component---src-pages-deploy-service-mesh-js.js": "component---src-pages-deploy-service-mesh-js-ad97ae1744d41727a9f3.js",
   "component---src-pages-docker-extension-meshery-js.js": "component---src-pages-docker-extension-meshery-js-53fb043ec22fd77cacd3.js",
   "component---src-pages-embed-js.js": "component---src-pages-embed-js-50daa11f4a0cc9d1a6ae.js",
@@ -2821,5 +2821,5 @@
   "static/yash-sharma-meshery-maintainer.webp": "static/yash-sharma-meshery-maintainer-62a94a733ff030b1bc7244e9eb737354.webp",
   "static/yash-sharma.webp": "static/yash-sharma-54aa26b6e5743f0557cfc76aa9797f2d.webp",
   "static/yogi.webp": "static/yogi-d00ca1cc48ab74938a23d4359ef3fb01.webp",
-  "webpack-runtime.js": "webpack-runtime-51aa56e3a46449625895.js"
+  "webpack-runtime.js": "webpack-runtime-8796b6b143bf0f33d954.js"
 }
