@@ -28,6 +28,18 @@ const PartnerItemWrapper = styled.section`
     justify-content: flex-start;
     justify-content: safe center;
   }
+  .partner-layout--carousel {
+    position: relative;
+    .partner-slider--static:not(:focus-within) {
+      position: absolute;
+      width: 100%;
+      clip-path: inset(50%);
+      pointer-events: none;
+    }
+    .partner-slider--static:focus-within + .partner-carousel {
+      display: none;
+    }
+  }
   .partner-carousel-retry {
     display: block;
     margin: 1rem auto 0;
@@ -57,7 +69,7 @@ const PartnerItemWrapper = styled.section`
       }
     }
 
-    #VMware:hover {
+    img[alt="VMware"]:hover {
       filter: brightness(10%);
     }
 

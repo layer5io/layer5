@@ -17,7 +17,6 @@ const settings = {
   speed: 500,
   centerMode: true,
   variableWidth: true,
-  autoplay: true,
   autoplaySpeed: 1500,
   className: "partner-slider",
 };
@@ -43,7 +42,6 @@ const LazyPartnerImage = ({ partner, shouldLoad }) => {
   return (
     <img
       className="partner-image"
-      id={partner.name}
       loading="lazy"
       decoding="async"
       src={
@@ -149,11 +147,16 @@ const Projects = () => {
           </SectionTitle>
         </Row>
       </Container>
-      {renderCarousel && Slider ? (
-        <Slider {...settings} autoplay={showCarousel && !focusWithin}>{cards}</Slider>
-      ) : (
+      {/* Slick removes its links from the tab order. Keep one keyboard-accessible
+          list and reveal it in place of the carousel as soon as it gets focus. */}
+      <div className={renderCarousel ? "partner-layout partner-layout--carousel" : "partner-layout"}>
         <div className="partner-slider partner-slider--static">{cards}</div>
-      )}
+        {renderCarousel && Slider && (
+          <div className="partner-carousel" aria-hidden="true">
+            <Slider {...settings} autoplay={showCarousel && !focusWithin}>{cards}</Slider>
+          </div>
+        )}
+      </div>
       {((showCarousel && carouselFailed) || retryFocused) && (
         <Button
           className="partner-carousel-retry"
