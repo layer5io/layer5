@@ -288,6 +288,7 @@ section{
         min-height: 0;
         margin: 0;
         overflow-y: auto;
+        overscroll-behavior: contain;
     }
 
     .form-frame {
