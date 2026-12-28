@@ -7,6 +7,7 @@ import EventPageWrapper from "./EventSingle.style";
 import Button from "../../../reusecore/Button";
 import CTA_Bottom from "../../../components/Call-To-Actions/CTA_Bottom";
 import EventForm from "../../../components/CommonForm/events";
+import { isEventPassed } from "./eventDate";
 
 const checkSpeaker = (speaker) => {
 
@@ -51,14 +52,10 @@ const EventSingle = ({ data, children }) => {
 
   //const frontmatter = ({speakers = []});
   const { frontmatter } = data.mdx;
-  const isEventPassed = () => {
-    const eventDate = new Date(frontmatter.date);
-    const currentDate = new Date();
-    return eventDate < currentDate;
-  };
+  const eventPassed = isEventPassed(frontmatter.date);
   const isEventUrlSpecified = !!frontmatter.eurl;
-  const showJoinUsButton = !isEventPassed() && isEventUrlSpecified;
-  const showRegisterForm = frontmatter.register && !isEventPassed();
+  const showJoinUsButton = !eventPassed && isEventUrlSpecified;
+  const showRegisterForm = frontmatter.register && !eventPassed;
   return (
     <EventPageWrapper>
       <PageHeader

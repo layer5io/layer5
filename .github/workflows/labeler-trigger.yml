@@ -1,0 +1,24 @@
+# First half of the pull request labeler. See labeler.yml for the second half.
+#
+# Since 2026-12-02 GitHub blocks pull_request_target in public repositories
+# unless an Actions event policy allows it, so labeling is split in two:
+# this workflow runs on pull_request with no permissions and no code, and its
+# completion triggers labeler.yml through workflow_run, which runs from the
+# default branch with a write token and applies the labels.
+name: Pull Request Labeler Trigger
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hand off to the Pull Request Labeler workflow
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          echo "Labels for PR #$PR_NUMBER are applied by the Pull Request Labeler workflow when this run completes."

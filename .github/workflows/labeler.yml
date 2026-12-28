@@ -1,14 +1,67 @@
+# Second half of the pull request labeler. See labeler-trigger.yml for the first half.
+#
+# Since 2026-12-02 GitHub blocks pull_request_target in public repositories
+# unless an Actions event policy allows it, and every run of the old
+# pull_request_target labeler ended in startup_failure. This is the fix from
+# meshery/schemas#1476: the workflow runs on workflow_run after "Pull Request
+# Labeler Trigger" completes. workflow_run always runs the default branch's copy
+# of this file, so it gets a write token without running pull request code.
+#
+# It checks out nothing: actions/labeler reads .github/labeler.yml and the
+# changed files through the API, so the label rules come from the default
+# branch and the pull request's code is never executed.
 name: "Pull Request Labeler"
+
 on:
-- pull_request_target
+  workflow_run:
+    workflows: ["Pull Request Labeler Trigger"]
+    types: [completed]
+
+permissions:
+  contents: read          # read .github/labeler.yml and the changed files
+  pull-requests: write    # add labels
 
 jobs:
   triage:
-    permissions:
-      contents: read
-      pull-requests: write
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/labeler@v6
-      with:
-        repo-token: "${{ secrets.GITHUB_TOKEN }}"
+      # workflow_run.pull_requests is empty for pull requests from forks, so
+      # find the open pull request by its head repository, branch and commit.
+      # Branch names are untrusted input: they reach the shell only via env.
+      - name: Resolve the pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Unexpected head SHA '$HEAD_SHA' in the workflow_run event."
+            exit 1
+          fi
+          number=$(gh api --method GET "repos/$REPO/pulls" \
+            -f state=open -f head="$HEAD_OWNER:$HEAD_BRANCH" -f per_page=100 \
+            --jq "map(select(.head.sha == \"$HEAD_SHA\"))[0].number // empty")
+          if [[ -z "$number" ]]; then
+            # The pull request was closed, or a newer push superseded this
+            # commit; the run for that newer commit applies the labels.
+            echo "::notice::No open pull request has head $HEAD_OWNER:$HEAD_BRANCH at $HEAD_SHA; nothing to label."
+            exit 0
+          fi
+          if ! [[ "$number" =~ ^[0-9]+$ ]]; then
+            echo "::error::Unexpected pull request number '$number'."
+            exit 1
+          fi
+          echo "Labeling pull request #$number."
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Label PR based on changed paths
+        if: steps.pr.outputs.number != ''
+        uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7
+        with:
+          repo-token: ${{ github.token }}
+          pr-number: ${{ steps.pr.outputs.number }}

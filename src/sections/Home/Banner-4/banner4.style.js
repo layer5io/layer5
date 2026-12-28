@@ -1,7 +1,7 @@
 import styled from "styled-components";
+import videoThumbnail from "./meshery-infrastructure-as-diagram.webp";
 
 const Banner1SectionWrapper = styled.section`
-    display: none;
     min-height: 600px; /* Add explicit min-height */
     position: relative; /* Add position for better layout control */
     width: 100%; /* Add explicit width */
@@ -49,58 +49,32 @@ const Banner1SectionWrapper = styled.section`
         background: ${props => props.theme.DarkTheme ? "rgba(0, 0, 0, 0.2)" : "rgba(0, 0, 0, 0.05)"};
         box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
         
-        /* Loading placeholder */
-        &::before {
-            content: "";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: ${props => props.theme.DarkTheme ? "#ffffff80" : "#00000080"};
-            z-index: 0; /* Lower z-index so it doesn't block interactions */
-            opacity: 0.7;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .video-wrapper > * {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: inherit;
+    }
+
+    .video-poster {
+        display: grid;
+        place-items: center;
+        background: center / cover no-repeat url("${videoThumbnail}");
+        cursor: pointer;
+
+        &:focus-visible {
+            outline-offset: -4px;
         }
-        
-        &.video-loaded::before {
-            opacity: 0;
-            visibility: hidden; /* Completely hide the element */
+
+        &:hover .playBtn {
+            box-shadow: 0 0 16px 3px #00B39F;
         }
     }
-    
-    .embedVideo {
-        position: absolute !important;
-        top: 0;
-        left: 0;
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover;
-        z-index: 1; /* Ensure video player is above the loading message */
 
-        .react-player__preview {
-            border-radius: 8px;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            background-size: cover;
-            z-index: 2; /* Ensure preview is clickable */
-        }
-
-        .react-player__play-icon {
-            transform: scale(3, 3);
-        }
-
-        iframe {
-            border-radius: 8px;
-        }
-
-        &:hover {
-            .playBtn {
-                box-shadow: 0px 0px 16px 3px #00B39F;
-            }
-        }
-    }
-    
     .kanvasVideo {
         position: relative;
         min-width:25%;
@@ -157,11 +131,9 @@ const Banner1SectionWrapper = styled.section`
     }
 
     .playBtn {
-        position: absolute;
         border-radius: 50%;
         height: 4rem;
         width: 4rem;
-        z-index: 3; /* Highest z-index to ensure it's clickable */
     }
     @media only screen and (max-width: 1200px) {
         .section-title {
@@ -221,31 +193,41 @@ const Banner1SectionWrapper = styled.section`
         }
     }
     @media only screen and (max-width: 767px) {
-        min-height: 320px;
-        padding: 1.2rem 0 1.5rem 0;
+        min-height: auto;
+        padding: 1.5rem 0 0 0;
         .video-wrapper {
             width: 100%;
             padding-bottom: 56.25%; /* Maintain 16:9 aspect ratio */
         }
         .section-title-wrapper {
             min-width: 100%;
+            text-align: center;
         }
         .video-col{
             display: none;
         }
         .section-title {
+            text-align: center !important;
             h1 {
-                margin: 0rem;
-                font-size: 1.82rem;
+                margin: 0 auto 0.6rem auto;
+                font-size: 2.1rem;
+                line-height: 2.5rem;
+                max-width: 18ch;
+                text-align: center !important;
             }
             h2 {
-                font-size: 1.15rem;
-                width: 80%;
+                font-size: 1.2rem;
+                width: 100%;
+                margin: 0 auto 1.2rem auto;
+                text-align: center !important;
             }
         }
         p {
             font-size: 1.1rem;
             width:60%;
+        }
+        .vintage-box-container {
+            justify-content: center;
         }
         .vintage-box{
              &:before{
@@ -257,13 +239,27 @@ const Banner1SectionWrapper = styled.section`
     }
     }
     @media only screen and (max-width: 480px) {
-        min-height: 180px;
-        padding: 0.7rem 0 1rem 0;
+        min-height: auto;
+        padding: 1.5rem 0 0 0;
         .video-wrapper {
             width: 100%;
             padding-bottom: 60%;
         }
-        padding: 2rem 0;
+        .section-title {
+            h1 {
+                margin: 0 auto 0.6rem auto;
+                font-size: 1.95rem;
+                line-height: 2.35rem;
+                max-width: 12ch;
+                text-align: center !important;
+            }
+            h2 {
+                font-size: 1.1rem;
+                width: 100%;
+                margin: 0 auto 1.2rem auto;
+                text-align: center !important;
+            }
+        }
         .vintage-box{
             &:before{
                 content: none;
@@ -271,15 +267,20 @@ const Banner1SectionWrapper = styled.section`
         }
 	}
     @media only screen and (max-width: 430px) {
-        padding: 1rem 0;
+        padding: 1.2rem 0 0 0;
         .section-title {
             h1 {
-                margin: 0rem;
-                font-size: 1.8rem;
+                margin: 0 auto 0.6rem auto;
+                font-size: 1.85rem;
+                line-height: 2.25rem;
+                max-width: 12ch;
+                text-align: center !important;
             }
             h2 {
-                font-size: 1rem;
-                width: 80%;
+                font-size: 1.05rem;
+                width: 100%;
+                margin: 0 auto 1.2rem auto;
+                text-align: center !important;
             }
         }
         p {
@@ -300,13 +301,17 @@ const Banner1SectionWrapper = styled.section`
      @media only screen and (max-width: 380px) {
         .section-title{
             h1 {
-                font-size: 1.6rem;
-                line-height: 1.7rem;
+                margin: 0 auto 0.6rem auto;
+                font-size: 1.65rem;
+                line-height: 2rem;
+                max-width: 12ch;
+                text-align: center !important;
                 /* margin: 0 0 30px 0; */
             }
             h2 {
                 font-size: 1rem;
                 width:100%;
+                text-align: center !important;
             }
         }
         p {
@@ -321,8 +326,11 @@ const Banner1SectionWrapper = styled.section`
      @media only screen and (max-width: 330px) {
         .section-title{
             h1 {
+                margin: 0 auto 0.6rem auto;
                 font-size: 23px;
-                line-height: 35px;
+                line-height: 30px;
+                max-width: 12ch;
+                text-align: center !important;
             }
         }
      }

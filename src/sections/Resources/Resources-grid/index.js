@@ -3,18 +3,20 @@ import Card from "../../../components/Card";
 import { Row, Col } from "../../../reusecore/Layout";
 import Pagination from "./paginate";
 import SearchBox from "../../../reusecore/Search";
+import SortBox from "./sortbox";
 import EmptyResources from "../Resources-error/emptyStateTemplate";
+import { sortResources, paginateResources } from "../../../utils/resource-sort";
 
 import { ResourcePageWrapper } from "./resourceGrid.style";
 
 const ResourceGrid = (props) => {
   // Get current posts
-  const indexOfLastPost = props.currentPage * props.postsPerPage;
-  const indexOfFirstPost = indexOfLastPost - props.postsPerPage;
-  const searchedResource =
-    props.postsPerPage > 0
-      ? props.data.slice(indexOfFirstPost, indexOfLastPost)
-      : props.data;
+  const sortedData = sortResources(props.data, props.sortBy);
+  const searchedResource = paginateResources(
+    sortedData,
+    props.currentPage,
+    props.postsPerPage,
+  );
 
   const paginate = (pageNumber) => {
     props.setCurrentPage(pageNumber);
@@ -23,13 +25,20 @@ const ResourceGrid = (props) => {
       left: 100,
       behavior: "smooth",
     });
-
   };
 
   return (
     <ResourcePageWrapper>
       <div className="resource-grid-wrapper">
         <div className="search">
+          <div className="sort-by">
+            <SortBox
+              id="resource-sort"
+              value={props.sortBy}
+              onChange={props.handleSortByChange}
+              options={props.sortOptions}
+            />
+          </div>
           <div className="searchBox">
             <SearchBox
               searchQuery={props.searchQuery}
@@ -37,24 +46,43 @@ const ResourceGrid = (props) => {
               paginate={paginate}
               currentPage={props.currentPage}
               focusSearch={true}
+              ariaLabel="Search resources"
+              id="resource-search"
+              name="resource-search"
             />
           </div>
         </div>
-        <Row style={{
-          flexWrap: "wrap"
-        }}
+        <Row
+          style={{
+            flexWrap: "wrap",
+          }}
         >
-          {props.data.length < 1 && <EmptyResources errorMessage={"No matching resources"} errorSubtitle={"Try removing one or more filters to broaden your results."} />}
+          {props.data.length < 1 && (
+            <EmptyResources
+              errorMessage={"No matching resources"}
+              errorSubtitle={
+                "Try removing one or more filters to broaden your results."
+              }
+            />
+          )}
 
-          {searchedResource.map(({ id, frontmatter, fields }) => (
-            <Col key={id} $xs={12} $sm={6} $xl={4}>
-              <Card
-                frontmatter={frontmatter}
-                fields={fields}
-                fitContainer={frontmatter.type === "Article"}
-              />
-            </Col>
-          ))}
+          {searchedResource.map(({ id, frontmatter, fields }) => {
+            // Keep date out of Card props so the ISO sort timestamp is not rendered on cards
+            const cardFrontmatter = { ...frontmatter };
+            delete cardFrontmatter.date;
+            return (
+              <Col key={id} $xs={12} $sm={6} $xl={4}>
+                <Card
+                  frontmatter={cardFrontmatter}
+                  fields={fields}
+                  fitContainer={
+                    cardFrontmatter.type === "Article" ||
+                    cardFrontmatter.type === "Comparison"
+                  }
+                />
+              </Col>
+            );
+          })}
         </Row>
       </div>
       {searchedResource.length > 0 && (

@@ -17,8 +17,13 @@ const JoinCommunityWrapper = styled.div`
         top: 6.5rem;
         height: 13rem;
         text-align: center;
-        h1{
+        h2{
             color: white;
+            font-size: 3.125rem;
+            font-weight: 700;
+            @media (max-width: 62rem) {
+                font-size: 2.125rem;
+            }
         }
         p{
             margin: auto;
@@ -38,7 +43,7 @@ const JoinCommunity = (props) => {
     <JoinCommunityWrapper image={props.image}>
       <div className="join-community">
         <div className="join-community_text-and_button">
-          <h1>{props.header ? props.header : "Join the community!"}</h1>
+          <h2>{props.header ? props.header : "Join the community!"}</h2>
           <p>{props.text ? props.text : "Checkout the Layer5 community by joining us on Slack"}</p>
           {props.btn_primary ? <Button $primary title="Join Our Talented Community" $url="https://slack.layer5.io/" $external={true}/>
             : <Button $secondary title="Join Our Talented Community" $url="https://slack.layer5.io/" $external={true} />}

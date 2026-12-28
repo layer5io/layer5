@@ -219,6 +219,16 @@ section{
     max-height: 40rem;
     overflow-y: hidden;
 
+    @media screen and (max-height: 800px), screen and (max-width: 768px) {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    @media screen and (max-width: 500px) {
+        max-width: 95vw;
+        padding: 1rem 0.5rem;
+    }
+
     &:focus:not(:focus-visible) {
         outline: none;
     }
@@ -255,6 +265,40 @@ section{
     margin: auto -1rem;
 }
 
+/* Keep the contact form reachable even on short or narrow viewports. */
+.Modal.contact-modal {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    box-sizing: border-box;
+    width: min(37.5rem, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .modal-heading {
+        flex-shrink: 0;
+        margin: 0 2rem 1rem;
+    }
+
+    .contact-form {
+        min-height: 0;
+        margin: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .form-frame {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+}
+
 .teaser-modal {
   margin: 1rem -2rem;
 }
@@ -263,7 +307,7 @@ section{
     height: 36rem;
     width: 35rem;
     border: none;
-    overflow: hidden;
+    overflow: auto;
 }
 
 /* Modal CSS Ends */
@@ -291,16 +335,23 @@ section{
 .fa-sun {
   color: yellow;
 }
+@media screen and (max-height: 800px) {
+    .form-frame {
+        height: min(30rem, 75vh);
+    }
+}
 @media screen and (max-width: 765px) {
     .form-frame {
         width: 25rem;
-        height: 30rem;
+        max-width: 90vw;
+        height: min(30rem, 75vh);
     }
 }
 @media screen and (max-width: 500px) {
     .form-frame {
-        width: 22rem;
-        height: 26rem;
+        width: 100%;
+        max-width: calc(95vw - 1rem);
+        height: min(26rem, 70vh);
     }
 }
 

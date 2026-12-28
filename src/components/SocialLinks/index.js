@@ -20,12 +20,12 @@ const SocialLinks = () => {
             target="_blank"
             rel="noreferrer"
           >
-            <img height="40 px" src={mail_icon} alt="mail" loading="lazy" />
+            <img height="40" src={mail_icon} alt="mail" loading="lazy" />
           </a>
           <a href="https://slack.layer5.io/" target="_blank" rel="noreferrer">
             <img
               className="slack"
-              height="40 px"
+              height="40"
               src={slack_icon}
               alt="slack"
               loading="lazy"
@@ -34,7 +34,7 @@ const SocialLinks = () => {
           <a href="https://x.com/layer5" target="_blank" rel="noreferrer">
             <img
               className="twitter"
-              height="40 px"
+              height="40"
               src={twitter_icon}
               alt="twitter"
               loading="lazy"
@@ -48,7 +48,7 @@ const SocialLinks = () => {
           >
             <img
               className="bluesky"
-              height="40 px"
+              height="40"
               src={bluesky_icon}
               alt="bluesky"
               loading="lazy"
@@ -61,7 +61,7 @@ const SocialLinks = () => {
           >
             <img
               className="github"
-              height="40 px"
+              height="40"
               src={github_icon}
               alt="github"
               loading="lazy"
@@ -75,7 +75,7 @@ const SocialLinks = () => {
           >
             <img
               className="youtube"
-              height="40 px"
+              height="40"
               src={youtube_icon}
               alt="youtube"
               loading="lazy"
@@ -89,7 +89,7 @@ const SocialLinks = () => {
           >
             <img
               className="docker"
-              height="40 px"
+              height="40"
               src={docker_icon}
               alt="docker"
               loading="lazy"

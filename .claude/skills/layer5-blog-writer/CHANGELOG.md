@@ -5,7 +5,115 @@ the major number moves when a generated artifact or a CLI contract changes shape
 
 The canonical copy lives at `.claude/skills/layer5-blog-writer/` in the
 [layer5io/layer5](https://github.com/layer5io/layer5) repo. `scripts/sync_skill.sh` mirrors it to
-`~/.claude/skills/` and `~/.agents/skills/`.
+`~/.claude/skills/`, `~/.agents/skills/`, and any vendored copy passed to it (the koopverse/firstmate
+fleet pack, layer5io/meshery-cloud's `.agents/skills/`).
+
+## 2.1
+
+### Brand checks stop flagging repo slugs and start checking the visible copy
+
+`check_post.py` flagged `meshery/meshery` in link text on the 10,000-stars post:
+`mask_prose` blanked the `href` attribute but not the visible text repeating the
+same slug. Link text that matches the href's trailing path is now masked before
+brand rules run; prose link text is still checked.
+
+The same pass closed two gaps on the other side. Frontmatter `title`, `subtitle`,
+and `description` were skipped wholesale, and `ATTR_RE` blanked every JSX
+attribute value, so a lowercase brand in a title or a `<Blockquote quote="...">`
+passed silently. Both are now checked as prose. Route and file-path attributes
+(`to="/community/meshmates"`) stay exempt.
+
+### Hero titles and subtitles warn instead of truncating silently
+
+The renderer sliced titles to 3 lines and subtitles to 2 with `[:3]`/`[:2]`,
+the same silent truncation 2.0.1 removed from sign text. Wrapping now lives in
+`fit_title`/`fit_subtitle`, which return the dropped words: the generator warns
+on stderr naming them, and `check_post.py` fails on the same condition through
+the same helpers, so the two cannot disagree. Its first run found five
+over-long titles/subtitles already on `master`.
+
+### Structural checks ignore fenced code and tolerate extra attributes
+
+`intro`/`outro`/`<Blockquote>`/CTA matching read the whole body including
+fenced code blocks, so a post quoting those tags in a sample passed without any
+of them. The check now strips fences and JSX comments first, and the
+intro/outro match is a regex, so `<div className="intro" id="lede">` no longer
+reports "missing".
+
+### Failed runs leave nothing behind, and `.svg` is refused before mkdir
+
+2.0.1 cleaned the temp working directory on success but leaked one `/tmp` dir
+per failed run. The working SVG now lives in a `TemporaryDirectory`, which
+removes itself on both paths; the failure message points at `--keep-svg` for
+inspecting it instead of naming a deleted path. The `.svg` output refusal also
+moved ahead of directory creation, so a refused invocation creates nothing.
+
+### Step 8 no longer claims a fast-forward
+
+`gh pr merge --merge` creates a merge commit, which the repo history confirms;
+SKILL.md called it "regular fast-forward" in three places. It now says merge
+commit, and the `TITLE=` assignment carries a quoting note for titles
+containing `"`, `$`, backticks, or `\`.
+
+### Tests
+
+`scripts/test_check_post.py` and `scripts/test_generate_hero_image.py` (27
+tests, stdlib `unittest`, no Chrome or Pillow needed) cover every fix above.
+Run with `python3 -m unittest discover -s scripts` from the skill root.
+
+## 2.0.1
+
+### Sign text is centered on the sign, and never silently truncated
+
+`--sign-text` rendered too high on both blank-signage poses: two-line text on `blank-signpost` ran
+through the top edge of the board. Two causes compounded. `build_sign_text_overlay` centered each
+line's SVG `y`, which is the alphabetic baseline, so every block sat half a cap height above its
+slot. And both zones in `mesh_palette.SIGN_TEXT_ZONES` had been eyeballed: each was wider than the
+surface it sits on and centered above it. The zones are now measured from a per-row dark-pixel
+profile of each pose rendered at viewBox size (signpost board x 198-405, y 266-346; book pages
+x 195-372, y 208-355), and carry a `max_height` and `min_font_size`.
+
+Text that did not fit used to be cut to its first three lines with no message. The generator now
+shrinks the font toward `min_font_size` until the block fits, and exits with an error naming the
+zone when it cannot.
+
+### A missing Pillow fails before anything lands in the post directory
+
+Without Pillow, a `.jpg` run wrote `hero-image.png`, exited 1 anyway, and wrote the working SVG to
+`hero-image.svg` beside it - the exact filename every 1.x post committed, so it was one `git add`
+away from shipping the broken format 2.0.0 removed. SKILL.md described the same case as "a PNG plus
+a warning". The Pillow check now runs before Chrome launches, nothing is written on failure, and
+the working SVG stays in its temp directory. The temp directory is also removed after a successful
+run; it previously leaked on every invocation.
+
+### sync_skill.sh checks content, refuses to run from a copy, and covers vendored copies
+
+- `--check` compared size and mtime, so an identical copy checked out by git read as drifted. It
+  now compares checksums.
+- The script is mirrored with everything else, and running a stale copy's sync would overwrite the
+  current copies. It now refuses to run anywhere but `<layer5 repo>/.claude/skills/`.
+- Symlinked targets are resolved and de-duplicated; `~/.claude/skills` is often a symlink to
+  `~/.agents/skills`, which was synced and reported twice.
+- Extra directories can be passed to sync or check vendored copies in other repos.
+- The header claimed the project copy shadows the user-level copy inside the layer5 repo. It does
+  not reliably: a session in this repo loaded the stale 1.x user-level copy and shipped an SVG hero
+  in an open PR before the drift was caught.
+
+### The hero image no longer appears twice
+
+`references/blog-structure.md` imported `heroImage` and placed it in the body of its post template,
+and SKILL.md's checklist asked for "at least one in-body image". The blog template already renders
+`thumbnail` above the title, so every post that followed the template showed the same image twice
+in a row. The template no longer imports the hero, the checklist asks for alt text on genuine
+in-body images instead, and `check_post.py` flags any body `<img>` whose source is the thumbnail
+file. Its first run found two posts on `master` doing this (AGENTS.md: One File to Guide Them All,
+and Meshery Hits 10,000 GitHub Stars); both are fixed in the same change.
+
+### Docs
+
+- SKILL.md no longer links `src/utils/build-collections.js` by a relative path that only resolves
+  inside the layer5 repo, so vendored copies are byte-identical to this one.
+- Em dashes removed from SKILL.md and `references/`, which the skill's own voice rules forbid.
 
 ## 2.0.0
 

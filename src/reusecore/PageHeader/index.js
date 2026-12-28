@@ -30,21 +30,22 @@ const PageHeader = ({
   thumbnail,
   superscript,
   date,
-  featureImageClassName,
+  featureImageClassName = "",
 }) => {
-  let isSlugAvailable = false;
-  if (author) {
-    const validMembers = useStaticQuery(graphql`
-      query validMemberss {
-        allMdx(filter: { fields: { collection: { eq: "members" } } }) {
-          nodes {
-            frontmatter {
-              name
-            }
+  const validMembers = useStaticQuery(graphql`
+    query validMemberss {
+      allMdx(filter: { fields: { collection: { eq: "members" } } }) {
+        nodes {
+          frontmatter {
+            name
           }
         }
       }
-    `);
+    }
+  `);
+
+  let isSlugAvailable = false;
+  if (author) {
     isSlugAvailable = validMembers.allMdx.nodes.some(
       (matter) => matter.frontmatter.name == author.name,
     );
@@ -53,10 +54,7 @@ const PageHeader = ({
     <PageHeaderWrapper>
       <div className="page-header">
         {thumbnail && (
-          <div
-            className={`feature-image ${featureImageClassName || ""}`}
-            style={{ minHeight: "250px" }}
-          >
+          <div className={`feature-image ${featureImageClassName}`.trim()}>
             <Image
               {...thumbnail}
               imgStyle={{ objectFit: "contain" }}

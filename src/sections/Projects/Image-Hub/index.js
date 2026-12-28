@@ -7,6 +7,8 @@ import ImageHubWrapper from "./imageHub.style";
 import { Container } from "../../../reusecore/Layout";
 import Button from "../../../reusecore/Button";
 import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "../../../assets/css/slick-theme-lite.css";
 import VintageBox from "../../../reusecore/VintageBox";
 
 
