@@ -8,40 +8,16 @@ import playIcon from "../../../assets/images/homePage-images/play-button.webp";
 
 import BannerSectionWrapper from "./statement.style";
 import imgHero from "../../../assets/images/meshery-dashboard-hero-image.webp";
-import imgHero750 from "../../../assets/images/meshery-dashboard-hero-image-750w.webp";
-import imgHero1080 from "../../../assets/images/meshery-dashboard-hero-image-1080w.webp";
+import PlayerErrorBoundary from "../../../components/PlayerErrorBoundary";
 
 // Defer loading react-player until the user hovers, touches, focuses, or clicks play.
 const ReactPlayer = loadable(() => import("react-player/youtube"), {
   ssr: false,
 });
 
-class PlayerErrorBoundary extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { hasError: false };
-  }
-
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-
-  componentDidCatch() {
-    if (this.props.onError) {
-      this.props.onError();
-    }
-  }
-
-  render() {
-    if (this.state.hasError) {
-      return null;
-    }
-    return this.props.children;
-  }
-}
-
 const BannerDefault = () => {
   const [showPlayer, setShowPlayer] = useState(false);
+  const [playerReady, setPlayerReady] = useState(false);
   const videoWrapperRef = useRef(null);
   const posterRef = useRef(null);
 
@@ -50,12 +26,20 @@ const BannerDefault = () => {
     Promise.resolve(ReactPlayer.preload()).catch(() => {});
   };
 
-  const handlePlayerFailure = () => setShowPlayer(false);
+  const failPlayer = () => {
+    setShowPlayer(false);
+    setPlayerReady(false);
+  };
 
-  // Move focus into the player iframe once mounted so keyboard Tab reaches controls,
-  // and restore the poster if the player fails to appear.
+  const startPlayer = () => {
+    setPlayerReady(false);
+    setShowPlayer(true);
+  };
+
+  // Move focus into the player iframe once it is ready for keyboard input.
+  // Until then the poster stays on top and in the Tab order.
   useEffect(() => {
-    if (!showPlayer) return undefined;
+    if (!playerReady) return undefined;
     const wrapper = videoWrapperRef.current;
     if (!wrapper) return undefined;
 
@@ -75,7 +59,7 @@ const BannerDefault = () => {
     const timeoutId = window.setTimeout(() => {
       if (observer) observer.disconnect();
       if (!wrapper.querySelector("iframe")) {
-        setShowPlayer(false);
+        failPlayer();
       }
     }, 15000);
 
@@ -93,7 +77,7 @@ const BannerDefault = () => {
       window.clearTimeout(timeoutId);
       if (observer) observer.disconnect();
     };
-  }, [showPlayer]);
+  }, [playerReady]);
 
   return (
     <BannerSectionWrapper>
@@ -121,17 +105,23 @@ const BannerDefault = () => {
                       </div> */}
                       <div className="description">
                         <p>
-                          A cloud native manager that enables the design and management of all Kubernetes-based infrastructure and applications (multi-cloud).
+                          A cloud native manager that enables the design and
+                          management of all Kubernetes-based infrastructure and
+                          applications (multi-cloud).
                         </p>
                         <p>
-                          Among other features, As an extensible platform, Meshery offers visual and collaborative GitOps, freeing you from the chains of YAML while managing Kubernetes multi-cluster deployments.
+                          Among other features, As an extensible platform,
+                          Meshery offers visual and collaborative GitOps,
+                          freeing you from the chains of YAML while managing
+                          Kubernetes multi-cluster deployments.
                         </p>
                       </div>
                     </div>
                   </h3>
                   <div className="join-community">
                     <Button
-                      $primary                      className="join-community-button"
+                      $primary
+                      className="join-community-button"
                       title="Extend your control"
                       $url="/cloud-native-management/meshery"
                     />
@@ -143,7 +133,7 @@ const BannerDefault = () => {
           <Col $sm={12} $md={6} $lg={6} className="right-col">
             <div className="vidHero" ref={videoWrapperRef}>
               {showPlayer && (
-                <PlayerErrorBoundary onError={handlePlayerFailure}>
+                <PlayerErrorBoundary onError={failPlayer}>
                   <ReactPlayer
                     url="https://youtu.be/qaoYRP3oLok"
                     playing
@@ -151,7 +141,8 @@ const BannerDefault = () => {
                     width="100%"
                     height="100%"
                     className="embedVideo"
-                    onError={handlePlayerFailure}
+                    onReady={() => setPlayerReady(true)}
+                    onError={failPlayer}
                   />
                 </PlayerErrorBoundary>
               )}
@@ -160,30 +151,28 @@ const BannerDefault = () => {
               <button
                 type="button"
                 ref={posterRef}
-                className={`video-poster${showPlayer ? " behind-player" : ""}`}
-                aria-label="Play video: Kanvas designer"
-                tabIndex={showPlayer ? -1 : undefined}
+                className={`video-poster${playerReady ? " behind-player" : ""}`}
+                aria-label={
+                  showPlayer
+                    ? "Loading video. Click again to retry."
+                    : "Play video: Kanvas designer"
+                }
+                tabIndex={playerReady ? -1 : undefined}
+                aria-hidden={playerReady || undefined}
                 onMouseEnter={preloadPlayer}
                 onTouchStart={preloadPlayer}
                 onFocus={preloadPlayer}
-                onClick={() => setShowPlayer(true)}
+                onClick={startPlayer}
               >
                 <img
                   className="imgHero"
                   src={imgHero}
-                  srcSet={`${imgHero750} 750w, ${imgHero1080} 1080w, ${imgHero} 1690w`}
-                  sizes="(max-width: 767px) 100vw, (max-width: 1200px) 60vw, (max-width: 1600px) 55vw, 49vw"
                   loading="lazy"
                   alt="kanvas designer"
-                  width="1690"
-                  height="994"
+                  width="100%"
+                  height="100%"
                 />
-                <img
-                  src={playIcon}
-                  className="playBtn"
-                  loading="lazy"
-                  alt=""
-                />
+                <img src={playIcon} className="playBtn" loading="lazy" alt="" />
               </button>
             </div>
           </Col>
