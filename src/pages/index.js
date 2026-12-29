@@ -5,6 +5,7 @@ import Partners from "../sections/Home/Partners-home";
 import Banner from "../sections/Home/Banner";
 import loadable from "@loadable/component";
 import CornerPopup from "../components/Corner-popup";
+import videoThumbnail from "../sections/Home/Banner-4/meshery-infrastructure-as-diagram.webp";
 const CloudNativeManagement = loadable(() => import("../sections/Home/CloudNativeManagement"));
 const SubscribeSection = loadable(() => import("../sections/subscribe/subscribe"));
 // const ServiceMeshFocussed = loadable(() => import("../sections/Home/Service-mesh-focussed"));
@@ -62,7 +63,9 @@ export const Head = () => {
   return (
     <SEO title="Layer5" description="Layer5 is the steward of the Meshery and creator of Kanvas, the collaborative canvas for cloud-native infrastructure. We bridge the gap between design and operation, allowing engineers to create, configure, and deploy orchestratable diagrams in real time. Whether managing Kubernetes or multi-cloud environments, Layer5 provides the tooling needed to oversee modern infrastructure with confidence."
       schemaMarkup={schema}
-    />
+    >
+      <link rel="preload" as="image" href={videoThumbnail} media="(min-width: 768px)" fetchpriority="high" />
+    </SEO>
   );
 };
 export default IndexPage;
