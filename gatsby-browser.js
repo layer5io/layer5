@@ -1,6 +1,13 @@
 import "./fonts.css";
 import { isSidebarPush } from "./src/components/Animated-steps-list/sidebar-navigation";
 
+const GETTING_STARTED_PATH = "/cloud-native-management/meshery/getting-started";
+const GETTING_STARTED_STEP_HASHES = ["#install", "#patterns", "#performance"];
+
+const isGettingStartedStep = ({ pathname, hash }) =>
+  pathname.replace(/\/$/, "") === GETTING_STARTED_PATH &&
+  GETTING_STARTED_STEP_HASHES.includes(hash);
+
 export const disableCorePrefetching = () =>
   process.env.NODE_ENV === "development";
 
@@ -10,18 +17,12 @@ export const shouldUpdateScroll = ({ prevRouterProps, routerProps }) => {
     isSidebarPush(location) &&
     prevRouterProps?.location.pathname === location.pathname &&
     prevRouterProps.location.search === location.search &&
-    location.pathname.replace(/\/$/, "") ===
-      "/cloud-native-management/meshery/getting-started" &&
-    ["#install", "#patterns", "#performance"].includes(location.hash)
+    isGettingStartedStep(location)
   );
 };
 
 export const onPreRouteUpdate = ({ location }) => {
-  if (
-    location.pathname.replace(/\/$/, "") ===
-      "/cloud-native-management/meshery/getting-started" &&
-    ["#install", "#patterns", "#performance"].includes(location.hash)
-  ) {
+  if (isGettingStartedStep(location)) {
     // gatsby-plugin-anchor-links otherwise starts a second animation with its
     // global -50px offset. These steps handle their own offset and focus.
     // The plugin consumes and clears this override in onRouteUpdate.
@@ -93,10 +94,7 @@ window.addEventListener("storage", (event) => {
   }
 });
 
-import {
-  preloadDeferredMdxComponents,
-  wrapRootElement,
-} from "./root-wrapper";
+import { preloadDeferredMdxComponents, wrapRootElement } from "./root-wrapper";
 
 export const onClientEntry = () => preloadDeferredMdxComponents();
 export { wrapRootElement };
