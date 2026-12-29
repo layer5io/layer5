@@ -53,6 +53,14 @@ jobs:
         if: github.event.action != 'closed'
         run: npm ci
 
+      - name: Check local SEO image references
+        if: github.event.action != 'closed'
+        run: npm run check:seo-images
+
+      - name: Test local SEO image validation
+        if: github.event.action != 'closed'
+        run: npm run test:seo-images
+
       - name: Unit tests
         if: github.event.action != 'closed'
         run: npm run test:unit
