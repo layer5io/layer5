@@ -30,10 +30,11 @@ export const selectStyles = {
     zIndex: 900,
     minWidth: "200px",
   }),
-  option: (styles, { data, isFocused, isSelected }) => ({
+  option: (styles, { data, isDisabled, isFocused, isSelected }) => ({
     ...styles,
 
     alignItems: "left",
+    cursor: isDisabled ? "default" : "pointer",
     marginTop: "0.0em",
     marginBottom: "0.0em",
     paddingTop: "0.0em",

@@ -5,6 +5,7 @@ import SEO from "../../components/seo";
 
 import MultipleMembers from "../../sections/Community/Members-grid/MemberList";
 import Dropdown from "../../sections/Community/Members-grid/Dropdown";
+import { getNextMemberSelection } from "../../sections/Community/Members-grid/memberSelection";
 // Assets + Icons
 import lighttheme from "../../theme/app/themeStyles";
 import writerIcon from "../../assets/images/writer-program/writer-program-badge.svg";
@@ -34,7 +35,6 @@ const options = [
     label: "BADGES",
     value: "",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: null,
     className: "category",
   },
@@ -42,7 +42,6 @@ const options = [
     label: "Community",
     value: "community",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: communityIcon,
     className: "allOptions",
   },
@@ -50,7 +49,6 @@ const options = [
     label: "Writer",
     value: "writer",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: writerIcon,
     className: "allOptions",
   },
@@ -58,7 +56,6 @@ const options = [
     label: "Landscape",
     value: "landscape",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: landscapeIcon,
     className: "allOptions",
   },
@@ -66,7 +63,6 @@ const options = [
     label: "Docker Extension",
     value: "docker-extension",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: dockerExtensionIcon,
     className: "allOptions",
   },
@@ -74,7 +70,6 @@ const options = [
     label: "Image Hub",
     value: "image-hub",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: hubIcon,
     className: "allOptions",
   },
@@ -82,7 +77,6 @@ const options = [
     label: "Docs",
     value: "docs",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: docsIcon,
     className: "allOptions",
   },
@@ -90,7 +84,6 @@ const options = [
     label: "Meshery",
     value: "meshery",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: mesheryIcon,
     className: "allOptions",
   },
@@ -98,7 +91,6 @@ const options = [
     label: "Meshery Catalog",
     value: "meshery-catalog",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: mesheryCatalogIcon,
     className: "allOptions",
   },
@@ -106,7 +98,6 @@ const options = [
     label: "Meshery Operator",
     value: "meshery-operator",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: mesheryOpIcon,
     className: "allOptions",
   },
@@ -114,7 +105,6 @@ const options = [
     label: "Kanvas",
     value: "kanvas",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: kanvasIcon,
     className: "allOptions",
   },
@@ -122,7 +112,6 @@ const options = [
     label: "Sistent",
     value: "sistent",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: sistentIcon,
     className: "allOptions",
   },
@@ -130,7 +119,6 @@ const options = [
     label: "Cloud Native Performance",
     value: "smp",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: smpIcon,
     className: "allOptions",
   },
@@ -138,7 +126,6 @@ const options = [
     label: "Nighthawk",
     value: "nighthawk",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: hawkIcon,
     className: "allOptions",
   },
@@ -146,7 +133,6 @@ const options = [
     label: "Cloud Native Patterns",
     value: "patterns",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: patternsIcon,
     className: "allOptions",
   },
@@ -154,7 +140,6 @@ const options = [
     label: "UI/UX'er",
     value: "ui-ux",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: uiuxrIcon,
     className: "allOptions",
   },
@@ -162,7 +147,6 @@ const options = [
     label: "Employee",
     value: "employee",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: icon5,
     className: "allOptions",
   },
@@ -170,7 +154,6 @@ const options = [
     label: "STATUS",
     value: "",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: null,
     className: "category",
   },
@@ -178,7 +161,6 @@ const options = [
     label: "All Members",
     value: "all",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: null,
     className: "allOptions",
   },
@@ -186,7 +168,6 @@ const options = [
     label: "Active",
     value: "active",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: activeIcon,
     className: "allOptions",
   },
@@ -194,7 +175,6 @@ const options = [
     label: "Inactive",
     value: "inactive",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: inactiveIcon,
     className: "allOptions",
   },
@@ -202,7 +182,6 @@ const options = [
     label: "ROLE",
     value: "",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: null,
     className: "category",
   },
@@ -210,7 +189,6 @@ const options = [
     label: "Maintainers",
     value: "maintainers",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: icon5,
     className: "allOptions",
   },
@@ -218,7 +196,6 @@ const options = [
     label: "Meshmates",
     value: "meshmates",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: meshmateIcon,
     className: "allOptions",
   },
@@ -226,16 +203,15 @@ const options = [
     label: "Community Managers",
     value: "community_managers",
     color: lighttheme.linkColor,
-    isFixed: true,
     icon: communityIcon,
     className: "allOptions",
   },
 ].map((obj) => ({
-  ...obj, 
+  ...obj,
+  isDisabled: obj.value === "",
   color: `${obj.color}`,
   icon: obj.icon && `url(${obj.icon})`,
 }));
-const memberStatuses = new Set(["active", "inactive", "all"]);
 const activeMember = options.find(({ value }) => value === "active");
 
 const MembersPage = () => {
@@ -243,17 +219,8 @@ const MembersPage = () => {
    * state storing the currently selected categories.
    */
   const [members, setMembers] = useState(activeMember ? [activeMember] : []);
-  const handleChange = (selection, { action, option }) => {
-    const selected = selection ?? [];
-    if (action === "select-option" && memberStatuses.has(option?.value)) {
-      setMembers(
-        selected.filter(
-          ({ value }) => !memberStatuses.has(value) || value === option.value,
-        ),
-      );
-      return;
-    }
-    setMembers(selected);
+  const handleChange = (selection, actionMeta) => {
+    setMembers(getNextMemberSelection(selection, actionMeta));
   };
   return (
     <>
