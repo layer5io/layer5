@@ -121,9 +121,9 @@
   "aaa5778d.js": "aaa5778d-cb5dc6e0f9e67c1a010d.js",
   "ac581ebe.js": "ac581ebe-d8f297aa0b7917a0edd2.js",
   "acf8f1d7eae75e3466fba11dc4ad63bf7bf526ff.js": "acf8f1d7eae75e3466fba11dc4ad63bf7bf526ff-7c5db52b552f8af51364.js",
-  "app-891c352b2315838949c6.js.LICENSE.txt": "app-891c352b2315838949c6.js.LICENSE.txt",
+  "app-2a6d4fcce9f46bbab2b4.js.LICENSE.txt": "app-2a6d4fcce9f46bbab2b4.js.LICENSE.txt",
   "app.css": "app.13e6a9b106d0d77a9e2a.css",
-  "app.js": "app-891c352b2315838949c6.js",
+  "app.js": "app-2a6d4fcce9f46bbab2b4.js",
   "b5f6012b.js": "b5f6012b-0d788a08c9a6ff5be2b5.js",
   "b94c7d6e898e669bbfd99da21b2e9e67976b8f68.js": "b94c7d6e898e669bbfd99da21b2e9e67976b8f68-d20fd8c8f8a837f42733.js",
   "ba5828f4dac0658416d102e02536a23fbd61d3fb.js": "ba5828f4dac0658416d102e02536a23fbd61d3fb-736a86af9bf34d911511.js",
@@ -208,7 +208,7 @@
   "component---src-pages-docker-extension-meshery-js.js": "component---src-pages-docker-extension-meshery-js-53fb043ec22fd77cacd3.js",
   "component---src-pages-embed-js.js": "component---src-pages-embed-js-50daa11f4a0cc9d1a6ae.js",
   "component---src-pages-index-js.css": "component---src-pages-index-js.cb9abb9b9b46b0253e3d.css",
-  "component---src-pages-index-js.js": "component---src-pages-index-js-1834091bfeb87208b031.js",
+  "component---src-pages-index-js.js": "component---src-pages-index-js-43c3cf2aa25bf866f305.js",
   "component---src-pages-learn-academy-js.css": "component---src-pages-learn-academy-js.2ef269ddd0ced9dfc665.css",
   "component---src-pages-learn-academy-js.js": "component---src-pages-learn-academy-js-a6884107f7ef3ab12fc1.js",
   "component---src-pages-learn-index-js.css": "component---src-pages-learn-index-js.ce9f8e0c46da7e8ddb09.css",
@@ -2821,5 +2821,5 @@
   "static/yash-sharma-meshery-maintainer.webp": "static/yash-sharma-meshery-maintainer-62a94a733ff030b1bc7244e9eb737354.webp",
   "static/yash-sharma.webp": "static/yash-sharma-54aa26b6e5743f0557cfc76aa9797f2d.webp",
   "static/yogi.webp": "static/yogi-d00ca1cc48ab74938a23d4359ef3fb01.webp",
-  "webpack-runtime.js": "webpack-runtime-8961c7cc99d408e3ebcc.js"
+  "webpack-runtime.js": "webpack-runtime-8e5ae706dbb1e8f0316d.js"
 }
