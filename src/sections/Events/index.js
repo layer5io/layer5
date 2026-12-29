@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { withPrefix } from "gatsby";
 import { MeetupStyle } from "./meetups.style";
 import Card from "../../components/Card";
@@ -13,11 +13,13 @@ const Meetups = ({ data, pageContext }) => {
   const [active, setActive] = useState("all");
   const [filters, setFilters] = useState(null);
   const [loadFailed, setLoadFailed] = useState(false);
+  const filtersRequested = useRef(false);
 
   const selectFilter = async (filter) => {
     setActive(filter);
-    if (filters) return;
+    if (filtersRequested.current) return;
 
+    filtersRequested.current = true;
     setLoadFailed(false);
     try {
       const response = await fetch(
@@ -27,6 +29,7 @@ const Meetups = ({ data, pageContext }) => {
       setFilters(await response.json());
     } catch (error) {
       console.error("Failed to load event filters:", error);
+      filtersRequested.current = false;
       setLoadFailed(true);
     }
   };
@@ -102,7 +105,7 @@ const Meetups = ({ data, pageContext }) => {
                 <Col $xs={12}>
                   <p role="status">
                     {loadFailed
-                      ? "Unable to load events. Please try again."
+                      ? "Unable to load events. Click a filter to try again."
                       : "Loading events..."}
                   </p>
                 </Col>
