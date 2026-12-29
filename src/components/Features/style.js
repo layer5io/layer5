@@ -66,6 +66,9 @@ export const Container = styled.div`
 export const SvgRandomWrapper = styled.div`
   position: absolute;
   z-index: 1;
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
 `;
 export const ContentWrapper = styled.div`
   position: relative;
