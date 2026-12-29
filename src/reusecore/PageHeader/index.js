@@ -30,6 +30,7 @@ const PageHeader = ({
   thumbnail,
   superscript,
   date,
+  featureImageClassName = "",
 }) => {
   const validMembers = useStaticQuery(graphql`
     query validMemberss {
@@ -53,7 +54,7 @@ const PageHeader = ({
     <PageHeaderWrapper>
       <div className="page-header">
         {thumbnail && (
-          <div className="feature-image" style={{ minHeight: "250px" }}>
+          <div className={`feature-image ${featureImageClassName}`.trim()}>
             <Image
               {...thumbnail}
               imgStyle={{ objectFit: "contain" }}

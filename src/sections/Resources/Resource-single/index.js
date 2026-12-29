@@ -73,6 +73,7 @@ const ResourceSingle = ({ data, children }) => {
         subtitle={frontmatter.subtitle}
 
         thumbnail={frontmatter.thumbnail || frontmatter.thumbnail_svg}
+        featureImageClassName="resource-feature-image"
       />
       <div className="single-resource-wrapper">
         <Container>

@@ -48,6 +48,84 @@ const ensureDev404PageCache = (siteRoot) => {
   fs.copyFileSync(dev404PageSource, dev404PageDestination);
 };
 
+// The filter tabs on /community/events need every event, so their data is written
+// to one shared file that is fetched on demand, not added to each paginated page.
+const writeEventFilters = async ({ graphql, reporter }) => {
+  const result = await graphql(`
+    {
+      events: allMdx(
+        filter: {
+          fields: { collection: { eq: "events" } }
+          frontmatter: { type: { eq: "Event" }, published: { eq: true } }
+        }
+      ) {
+        nodes {
+          ...EventCard
+        }
+      }
+      workshops: allMdx(
+        filter: {
+          fields: { collection: { eq: "events" } }
+          frontmatter: { type: { eq: "Workshop" }, published: { eq: true } }
+        }
+      ) {
+        nodes {
+          ...EventCard
+        }
+      }
+      meetups: allMdx(
+        sort: { frontmatter: { date: DESC } }
+        filter: {
+          fields: { collection: { eq: "events" } }
+          frontmatter: { type: { eq: "Meetups" }, published: { eq: true } }
+        }
+      ) {
+        nodes {
+          ...EventCard
+          frontmatter {
+            type
+          }
+        }
+      }
+    }
+
+    fragment EventCard on Mdx {
+      id
+      fields {
+        slug
+      }
+      frontmatter {
+        title
+        eurl
+        date(formatString: "MMM Do, YYYY")
+        thumbnail {
+          ...EventThumbnail
+        }
+        darkthumbnail {
+          ...EventThumbnail
+        }
+      }
+    }
+
+    fragment EventThumbnail on File {
+      publicURL
+      extension
+      childImageSharp {
+        gatsbyImageData(width: 480, layout: CONSTRAINED)
+      }
+    }
+  `);
+
+  if (result.errors) {
+    reporter.panicOnBuild("Error while querying event filters.", result.errors);
+    return;
+  }
+
+  const outputPath = path.resolve("public/community/events/filters.json");
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+  fs.writeFileSync(outputPath, JSON.stringify(result.data));
+};
+
 exports.createPages = async ({ actions, graphql, reporter }) => {
   const { createRedirect } = actions;
   const redirects = loadRedirects();
@@ -442,6 +520,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
       pathPrefix: "/community/events",
       component: EventsTemplate,
     });
+    await writeEventFilters({ graphql, reporter });
   }
 
   if (isCollectionEnabled("blog")) {
@@ -667,6 +746,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           heading: "Member profiles disabled in lite mode",
           description:
             "The members collection is intentionally skipped when BUILD_FULL_SITE=false to keep local builds fast.",
+          enabledBy: "full",
         },
       },
       {
@@ -678,6 +758,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           heading: "Integrations disabled in lite mode",
           description:
             "Integrations are heavy to source, so this route shows a placeholder during lightweight builds.",
+          enabledBy: "full",
         },
       },
       {
@@ -689,6 +770,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           heading: "Blog posts disabled in lite mode",
           description:
             "The default lightweight build skips the blog collection to keep local builds responsive.",
+          enabledBy: "content",
         },
       },
       {
@@ -700,6 +782,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           heading: "News posts disabled in lite mode",
           description:
             "The default lightweight build skips the news collection to reduce local memory consumption.",
+          enabledBy: "content",
         },
       },
       {
@@ -711,6 +794,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           heading: "Resources disabled in lite mode",
           description:
             "The default lightweight build skips the resources collection to reduce local memory consumption.",
+          enabledBy: "content",
         },
       },
       {
@@ -722,6 +806,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
           heading: "Events disabled in lite mode",
           description:
             "The default lightweight build skips the events collection to keep local builds responsive.",
+          enabledBy: "content",
         },
       },
     ];
@@ -732,7 +817,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
         envCreatePage({
           path: page.path,
           matchPath: page.matchPath,
-          context: page.context,
+          context: { ...page.context, collection: page.collection },
           component: LitePlaceholderTemplate,
         }),
       );
@@ -1165,7 +1250,11 @@ exports.onCreateWebpackConfig = ({ actions, stage, getConfig }) => {
     if (miniCssExtractPlugin) {
       miniCssExtractPlugin.options.ignoreOrder = true;
     }
-
+    // Let each page load only the CSS it imports
+    if (stage === "build-javascript") {
+      const cacheGroups = config.optimization?.splitChunks?.cacheGroups;
+      if (cacheGroups) delete cacheGroups.styles;
+    }
     actions.replaceWebpackConfig(config);
   }
 };
