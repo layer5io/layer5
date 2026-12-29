@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import { withPrefix } from "gatsby";
 import { MeetupStyle } from "./meetups.style";
 import Card from "../../components/Card";
 import { Col, Container, Row } from "../../reusecore/Layout";
@@ -10,6 +11,28 @@ import RssFeedIcon from "../../assets/images/socialIcons/rss-sign.svg";
 
 const Meetups = ({ data, pageContext }) => {
   const [active, setActive] = useState("all");
+  const [filters, setFilters] = useState(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const filtersRequested = useRef(false);
+
+  const selectFilter = async (filter) => {
+    setActive(filter);
+    if (filtersRequested.current) return;
+
+    filtersRequested.current = true;
+    setLoadFailed(false);
+    try {
+      const response = await fetch(
+        withPrefix("/community/events/filters.json"),
+      );
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      setFilters(await response.json());
+    } catch (error) {
+      console.error("Failed to load event filters:", error);
+      filtersRequested.current = false;
+      setLoadFailed(true);
+    }
+  };
 
   const sortEvents = (nodes) => {
     return nodes
@@ -20,6 +43,9 @@ const Meetups = ({ data, pageContext }) => {
           new Date(first.frontmatter.date.replace(/(st|nd|rd|th),/g, "")),
       );
   };
+
+  const visibleEvents =
+    active === "all" ? data.allCategories.nodes : filters?.[active].nodes;
 
   return (
     <MeetupStyle>
@@ -46,37 +72,27 @@ const Meetups = ({ data, pageContext }) => {
             />
             <Button
               className={active === "events" ? "active" : ""}
-              onClick={() => setActive("events")}
+              onClick={() => selectFilter("events")}
               title="Events"
               aria-pressed={active === "events"}
             />
             <Button
               className={active === "workshops" ? "active" : ""}
-              onClick={() => setActive("workshops")}
+              onClick={() => selectFilter("workshops")}
               title="Workshops"
               aria-pressed={active === "workshops"}
             />
             <Button
               className={active === "meetups" ? "active" : ""}
-              onClick={() => setActive("meetups")}
+              onClick={() => selectFilter("meetups")}
               title="MeetUps"
               aria-pressed={active === "meetups"}
             />
           </div>
           <div>
             <Row style={{ flexWrap: "wrap" }}>
-              {active === "all" &&
-                sortEvents(data.allCategories.nodes).map((category) => (
-                  <Col $xs={12} $sm={6} $lg={4} key={category.id}>
-                    <Card
-                      frontmatter={category.frontmatter}
-                      fields={category.fields}
-                      fitContainer={true}
-                    />
-                  </Col>
-                ))}
-              {active === "events" &&
-                sortEvents(data.allEvents.nodes).map((event) => (
+              {visibleEvents ? (
+                sortEvents(visibleEvents).map((event) => (
                   <Col $xs={12} $sm={6} $lg={4} key={event.id}>
                     <Card
                       frontmatter={event.frontmatter}
@@ -84,27 +100,16 @@ const Meetups = ({ data, pageContext }) => {
                       fitContainer={true}
                     />
                   </Col>
-                ))}
-              {active === "workshops" &&
-                sortEvents(data.allWorkshops.nodes).map((workshop) => (
-                  <Col $xs={12} $sm={6} $lg={4} key={workshop.id}>
-                    <Card
-                      frontmatter={workshop.frontmatter}
-                      fields={workshop.fields}
-                      fitContainer={true}
-                    />
-                  </Col>
-                ))}
-              {active === "meetups" &&
-                sortEvents(data.allMeetups.nodes).map((meetup) => (
-                  <Col $xs={12} $sm={6} $lg={4} key={meetup.id}>
-                    <Card
-                      frontmatter={meetup.frontmatter}
-                      fields={meetup.fields}
-                      fitContainer={true}
-                    />
-                  </Col>
-                ))}
+                ))
+              ) : (
+                <Col $xs={12}>
+                  <p role="status">
+                    {loadFailed
+                      ? "Unable to load events. Click a filter to try again."
+                      : "Loading events..."}
+                  </p>
+                </Col>
+              )}
             </Row>
           </div>
           {active === "all" && (

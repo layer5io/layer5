@@ -88,6 +88,7 @@ module.exports = [
       "no-trailing-spaces": "error",
       "object-curly-spacing": ["error", "always"],
       "react/display-name": 0,
+      "react/no-unknown-property": ["error", { ignore: ["fetchpriority"] }],
       "react/prop-types": 0,
       "react/no-unescaped-entities": [0],
       "react/jsx-no-duplicate-props": [0],

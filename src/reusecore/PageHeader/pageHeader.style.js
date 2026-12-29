@@ -31,6 +31,7 @@ const PageHeaderWrapper = styled.div`
     justify-content: center;
     align-items: center;
     width: 100%;
+    min-height: ${(props) => props.theme.featureImageMinHeight};
     max-width: 700px; 
     margin: 0 auto; 
     padding: 0 1rem; 
@@ -43,6 +44,10 @@ const PageHeaderWrapper = styled.div`
       height: 100%; 
       object-fit: fill; 
       display: block;
+    }
+
+    &.resource-feature-image img {
+      max-height: ${(props) => props.theme.resourceFeatureImageMaxHeight};
     }
   }
 
