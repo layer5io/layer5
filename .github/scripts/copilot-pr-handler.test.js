@@ -7,6 +7,7 @@ const path = require("node:path");
 
 const {
   buildStatusActions,
+  resolvePrNumber,
   runApproveRunsStep,
   runMarkReadyStep,
 } = require("./copilot-pr-handler.cjs");
@@ -117,6 +118,95 @@ async function runWorkflowScript(script, { github, core, context, env = {} }) {
     }
   }
 }
+
+describe("copilot-pr-handler PR number validation", () => {
+  it("accepts positive integer numbers and strictly numeric strings", () => {
+    assert.equal(resolvePrNumber({}, 8178), 8178);
+    assert.equal(resolvePrNumber({}, "8178"), 8178);
+    assert.equal(resolvePrNumber({}, " 8178 "), 8178);
+    assert.equal(
+      resolvePrNumber({ payload: { pull_request: { number: 42 } } }, "bad"),
+      42,
+    );
+  });
+
+  it("rejects malformed, zero, negative, or non-integer PR number inputs", () => {
+    for (const invalid of [
+      "123abc",
+      "12.3",
+      "0",
+      "-5",
+      "+5",
+      "1e3",
+      "0x10",
+      "12 34",
+      "",
+      "   ",
+      "99999999999999999999",
+      0,
+      -1,
+      1.5,
+      null,
+      undefined,
+      ["123"],
+    ]) {
+      assert.equal(
+        resolvePrNumber({}, invalid),
+        null,
+        `Expected ${JSON.stringify(invalid)} to be rejected`,
+      );
+    }
+  });
+
+  it("skips GitHub API calls when manual dispatch PR number is malformed", async () => {
+    let apiCalled = false;
+    const logs = [];
+
+    const mockCore = {
+      setOutput: () => {},
+      info: (msg) => logs.push(msg),
+      warning: () => {},
+    };
+
+    const mockGithub = {
+      rest: {
+        pulls: {
+          get: async () => {
+            apiCalled = true;
+            return { data: {} };
+          },
+        },
+      },
+    };
+
+    const mockContext = {
+      repo: { owner: "layer5io", repo: "layer5" },
+      payload: {},
+    };
+
+    await runMarkReadyStep({
+      github: mockGithub,
+      core: mockCore,
+      context: mockContext,
+      prNumberInput: "123abc",
+    });
+
+    await runApproveRunsStep({
+      github: mockGithub,
+      core: mockCore,
+      context: mockContext,
+      prNumberInput: "123abc",
+    });
+
+    assert.equal(apiCalled, false);
+    assert.ok(
+      logs.includes("No PR number available, skipping ready for review step"),
+    );
+    assert.ok(
+      logs.includes("No head SHA available, skipping workflow approval step"),
+    );
+  });
+});
 
 describe("copilot-pr-handler readiness comment logic", () => {
   it("reports successful conversion when marked_ready is true", () => {

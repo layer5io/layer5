@@ -8,12 +8,27 @@
  */
 function resolvePrNumber(context, prNumberInput) {
   const payloadNumber = context?.payload?.pull_request?.number;
-  if (Number.isInteger(payloadNumber) && payloadNumber > 0) {
+  if (Number.isSafeInteger(payloadNumber) && payloadNumber > 0) {
     return payloadNumber;
   }
 
-  const parsed = Number.parseInt(prNumberInput, 10);
-  return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
+  if (typeof prNumberInput === "number") {
+    return Number.isSafeInteger(prNumberInput) && prNumberInput > 0
+      ? prNumberInput
+      : null;
+  }
+
+  if (typeof prNumberInput !== "string") {
+    return null;
+  }
+
+  const trimmed = prNumberInput.trim();
+  if (!/^\d+$/.test(trimmed)) {
+    return null;
+  }
+
+  const parsed = Number.parseInt(trimmed, 10);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
 }
 
 /**
