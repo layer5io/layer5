@@ -8,7 +8,7 @@ import CornerPopup from "../components/Corner-popup";
 const CloudNativeManagement = loadable(() => import("../sections/Home/CloudNativeManagement"));
 const SubscribeSection = loadable(() => import("../sections/subscribe/subscribe"));
 // const ServiceMeshFocussed = loadable(() => import("../sections/Home/Service-mesh-focussed"));
-const CaseStudyBanner = loadable(() => import("../components/Case-study-banner"));
+const RotationalCaseStudyBanner = loadable(() => import("../components/Case-study-banner/RotationalCaseStudyBanner"));
 // const EngineerEnabler = loadable(() => import("../sections/Home/Engineer-enabler"));
 // const SoSpecial = loadable(() => import("../sections/Home/So-Special-Section"));
 const MesheryIntegration = loadable(() => import("../sections/Meshery/Meshery-integrations"));
@@ -37,7 +37,7 @@ const IndexPage = () => {
       {/*<ContactCard />*/}
       {/* <SoSpecial  /> */}
       {/* <CloudNativeLeaders /> */}
-      <CaseStudyBanner caseStudy="hpe" />
+      <RotationalCaseStudyBanner />
       {/* <ServiceMeshFocussed bookName={"enterprise-path"} /> */}
       {/* <EngineerEnabler /> */}
       <SubscribeSection />

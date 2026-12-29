@@ -36,3 +36,13 @@ Custom case study or override props:
   ribbonText="Case Study"
 />
 ```
+
+### Rotational Case Study Banner:
+To rotate through all presets in `CASE_STUDY_PRESETS` on each refresh/visit (mirroring `src/sections/Home/Banner/index.js` using `sessionStorage` key `caseStudy`):
+```jsx
+import RotationalCaseStudyBanner from "../components/Case-study-banner/RotationalCaseStudyBanner";
+
+<RotationalCaseStudyBanner />
+```
+
+To add a new case study to the rotation, add a new entry to `CASE_STUDY_PRESETS` in `src/components/Case-study-banner/index.js`. The rotation count is derived automatically from `Object.keys(CASE_STUDY_PRESETS).length`.
