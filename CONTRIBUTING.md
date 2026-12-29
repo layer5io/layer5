@@ -596,6 +596,13 @@ collections (members, integrations, blog, news, events, resources) so that the
 data layer stays small. Use `make site-full` only when you are changing one of
 those collections — it is several times more expensive.
 
+#### Running Gatsby on native Windows
+
+The Gatsby wrapper used by `npm run develop` and `npm run build` checks for
+`gatsby.cmd`, `gatsby.exe`, and `gatsby.bunx` in `node_modules/.bin`, in that order.
+If it reports that no Gatsby Windows launcher was found, install the project
+dependencies and retry.
+
 #### Running on a memory-constrained machine
 
 `make site` and `npm run build` go through `scripts/run-gatsby.js`, which reads
