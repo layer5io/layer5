@@ -8,6 +8,8 @@ import playIcon from "../../../assets/images/homePage-images/play-button.webp";
 
 import BannerSectionWrapper from "./statement.style";
 import imgHero from "../../../assets/images/meshery-dashboard-hero-image.webp";
+import imgHero750 from "../../../assets/images/meshery-dashboard-hero-image-750w.webp";
+import imgHero1080 from "../../../assets/images/meshery-dashboard-hero-image-1080w.webp";
 import PlayerErrorBoundary from "../../../components/PlayerErrorBoundary";
 
 // Defer loading react-player until the user hovers, touches, focuses, or clicks play.
@@ -18,6 +20,7 @@ const ReactPlayer = loadable(() => import("react-player/youtube"), {
 const BannerDefault = () => {
   const [showPlayer, setShowPlayer] = useState(false);
   const [playerReady, setPlayerReady] = useState(false);
+  const [playerAttempt, setPlayerAttempt] = useState(0);
   const videoWrapperRef = useRef(null);
   const posterRef = useRef(null);
 
@@ -33,8 +36,27 @@ const BannerDefault = () => {
 
   const startPlayer = () => {
     setPlayerReady(false);
+    setPlayerAttempt((attempt) => attempt + 1);
     setShowPlayer(true);
   };
+
+  // Start the load timeout as soon as playback is requested, so a player that
+  // never becomes ready cannot stay in the loading state forever.
+  useEffect(() => {
+    if (!showPlayer || playerReady) return undefined;
+    const wrapper = videoWrapperRef.current;
+    if (!wrapper) return undefined;
+
+    const timeoutId = window.setTimeout(() => {
+      if (!wrapper.querySelector("iframe")) {
+        failPlayer();
+      }
+    }, 15000);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
+  }, [showPlayer, playerAttempt, playerReady]);
 
   // Move focus into the player iframe once it is ready for keyboard input.
   // Until then the poster stays on top and in the Tab order.
@@ -133,7 +155,7 @@ const BannerDefault = () => {
           <Col $sm={12} $md={6} $lg={6} className="right-col">
             <div className="vidHero" ref={videoWrapperRef}>
               {showPlayer && (
-                <PlayerErrorBoundary onError={failPlayer}>
+                <PlayerErrorBoundary key={playerAttempt} onError={failPlayer}>
                   <ReactPlayer
                     url="https://youtu.be/qaoYRP3oLok"
                     playing
@@ -167,10 +189,12 @@ const BannerDefault = () => {
                 <img
                   className="imgHero"
                   src={imgHero}
+                  srcSet={`${imgHero750} 750w, ${imgHero1080} 1080w, ${imgHero} 1690w`}
+                  sizes="(max-width: 767px) 100vw, (max-width: 1200px) 60vw, (max-width: 1600px) 55vw, 49vw"
                   loading="lazy"
                   alt="kanvas designer"
-                  width="100%"
-                  height="100%"
+                  width="1690"
+                  height="994"
                 />
                 <img src={playIcon} className="playBtn" loading="lazy" alt="" />
               </button>
