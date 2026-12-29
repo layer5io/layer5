@@ -2,6 +2,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const babel = require("@babel/core");
 
 const sourceExtensions = new Set([".js", ".jsx", ".ts", ".tsx", ".mdx"]);
 
@@ -14,71 +15,54 @@ function walk(directory) {
   });
 }
 
-function lineNumberAt(source, index) {
-  return source.slice(0, index).split(/\r?\n/).length;
-}
+function seoElements(source, filename) {
+  if (!source.includes("<SEO")) return [];
 
-function findSeoOpeningTags(source) {
-  const tags = [];
-  const startPattern = /<SEO(?=[\s/>])/g;
+  const extension = path.extname(filename);
+  const plugins = ["jsx"];
+  if (extension === ".ts" || extension === ".tsx") plugins.push("typescript");
 
-  for (const startMatch of source.matchAll(startPattern)) {
-    const start = startMatch.index || 0;
-    let quote = null;
-    let escaped = false;
-    let braceDepth = 0;
+  const ast = extension === ".mdx"
+    ? require("eslint-mdx").parse(source, { filePath: filename })
+    : babel.parseSync(source, {
+        filename,
+        babelrc: false,
+        configFile: false,
+        parserOpts: { plugins },
+      });
 
-    for (let index = start + startMatch[0].length; index < source.length; index++) {
-      const character = source[index];
-
-      if (quote) {
-        if (escaped) {
-          escaped = false;
-        } else if (character === "\\") {
-          escaped = true;
-        } else if (character === quote) {
-          quote = null;
-        }
-        continue;
-      }
-
-      if (character === '"' || character === "'" || character === "`") {
-        quote = character;
-      } else if (character === "{") {
-        braceDepth++;
-      } else if (character === "}" && braceDepth > 0) {
-        braceDepth--;
-      } else if (character === ">" && braceDepth === 0) {
-        tags.push({
-          index: start,
-          text: source.slice(start, index + 1),
-        });
-        break;
-      }
+  const elements = [];
+  babel.types.traverseFast(ast, (node) => {
+    if (node.type === "JSXOpeningElement" && node.name.name === "SEO") {
+      elements.push(node);
     }
-  }
-
-  return tags;
+  });
+  return elements;
 }
 
-function findLocalSeoImages(source) {
+function findSeoOpeningTags(source, filename = "page.jsx") {
+  return seoElements(source, filename).map(({ start, end }) => ({
+    index: start,
+    text: source.slice(start, end),
+  }));
+}
+
+function findLocalSeoImages(source, filename = "page.jsx") {
   const references = [];
-  const imagePropPattern =
-    /\bimage\s*=\s*(?:"([^"]+)"|'([^']+)'|\{\s*["']([^"']+)["']\s*\})/;
+  for (const element of seoElements(source, filename)) {
+    const prop = element.attributes.find(
+      (attribute) => attribute.type === "JSXAttribute" && attribute.name.name === "image",
+    );
+    const value = prop?.value;
+    const literal = value?.type === "JSXExpressionContainer" ? value.expression : value;
+    // Babel uses StringLiteral and the MDX parser uses ESTree Literal.
+    if (literal?.type !== "StringLiteral" && literal?.type !== "Literal") continue;
 
-  for (const tag of findSeoOpeningTags(source)) {
-    const imageMatch = tag.text.match(imagePropPattern);
-    if (!imageMatch) continue;
-
-    const imagePath = imageMatch[1] || imageMatch[2] || imageMatch[3];
+    const imagePath = literal.value;
+    if (typeof imagePath !== "string" || !imagePath) continue;
     if (/^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(imagePath)) continue;
-
-    references.push({
-      imagePath,
-      line: lineNumberAt(source, tag.index),
-    });
+    references.push({ imagePath, line: element.loc.start.line });
   }
-
   return references;
 }
 
@@ -91,7 +75,7 @@ function validateSeoImages({ repoRoot, sourceRoot, assetRoots }) {
     const source = fs.readFileSync(sourceFile, "utf8");
     const relativeSource = path.relative(repoRoot, sourceFile);
 
-    for (const reference of findLocalSeoImages(source)) {
+    for (const reference of findLocalSeoImages(source, sourceFile)) {
       if (!reference.imagePath.startsWith("/")) {
         failures.push(
           `${relativeSource}:${reference.line} invalid local SEO image ${reference.imagePath} (use a root-relative path backed by static or public)`,

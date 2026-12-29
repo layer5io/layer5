@@ -47,10 +47,43 @@ export const Head = () => (
 
 test("ignores external and dynamic SEO image props", () => {
   const source = `
+<>
 <SEO image="https://example.com/image.webp" />
-<SEO image={dynamicImage} />`;
+<SEO image={dynamicImage} />
+</>`;
 
   assert.deepEqual(findLocalSeoImages(source), []);
+});
+
+test("skips commented-out SEO tags and strings but keeps live references", () => {
+  const source = `// <SEO image="/line.webp" />
+/* <SEO image="/block.webp" /> */
+const example = '<SEO image="/example.webp" />';
+const head = <>
+  {/* <SEO image="/jsx.webp" /> */}
+  <SEO image="/live.webp" />
+</>;`;
+  assert.deepEqual(findLocalSeoImages(source), [
+    { imagePath: "/live.webp", line: 6 },
+  ]);
+});
+
+test("only reads an exact image prop, even after misleading attributes", () => {
+  const source = `<>
+  <SEO data-image="/ignored.webp" />
+  <SEO title='image="/example.webp"' />
+  <SEO data-image="/other.webp" title='a > b image="/text.webp"' image="/real.webp" />
+</>`;
+  assert.deepEqual(findLocalSeoImages(source), [
+    { imagePath: "/real.webp", line: 4 },
+  ]);
+});
+
+test("ignores MDX code examples and validates an actual SEO element", () => {
+  const source = '# Title\n\n`<SEO image="/example.webp" />`\n\n<SEO image="/live.webp" />';
+  assert.deepEqual(findLocalSeoImages(source, "page.mdx"), [
+    { imagePath: "/live.webp", line: 5 },
+  ]);
 });
 
 test("accepts an existing root-relative asset", (context) => {
