@@ -48,6 +48,84 @@ const ensureDev404PageCache = (siteRoot) => {
   fs.copyFileSync(dev404PageSource, dev404PageDestination);
 };
 
+// The filter tabs on /community/events need every event, so their data is written
+// to one shared file that is fetched on demand, not added to each paginated page.
+const writeEventFilters = async ({ graphql, reporter }) => {
+  const result = await graphql(`
+    {
+      events: allMdx(
+        filter: {
+          fields: { collection: { eq: "events" } }
+          frontmatter: { type: { eq: "Event" }, published: { eq: true } }
+        }
+      ) {
+        nodes {
+          ...EventCard
+        }
+      }
+      workshops: allMdx(
+        filter: {
+          fields: { collection: { eq: "events" } }
+          frontmatter: { type: { eq: "Workshop" }, published: { eq: true } }
+        }
+      ) {
+        nodes {
+          ...EventCard
+        }
+      }
+      meetups: allMdx(
+        sort: { frontmatter: { date: DESC } }
+        filter: {
+          fields: { collection: { eq: "events" } }
+          frontmatter: { type: { eq: "Meetups" }, published: { eq: true } }
+        }
+      ) {
+        nodes {
+          ...EventCard
+          frontmatter {
+            type
+          }
+        }
+      }
+    }
+
+    fragment EventCard on Mdx {
+      id
+      fields {
+        slug
+      }
+      frontmatter {
+        title
+        eurl
+        date(formatString: "MMM Do, YYYY")
+        thumbnail {
+          ...EventThumbnail
+        }
+        darkthumbnail {
+          ...EventThumbnail
+        }
+      }
+    }
+
+    fragment EventThumbnail on File {
+      publicURL
+      extension
+      childImageSharp {
+        gatsbyImageData(width: 480, layout: CONSTRAINED)
+      }
+    }
+  `);
+
+  if (result.errors) {
+    reporter.panicOnBuild("Error while querying event filters.", result.errors);
+    return;
+  }
+
+  const outputPath = path.resolve("public/community/events/filters.json");
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+  fs.writeFileSync(outputPath, JSON.stringify(result.data));
+};
+
 exports.createPages = async ({ actions, graphql, reporter }) => {
   const { createRedirect } = actions;
   const redirects = loadRedirects();
@@ -442,6 +520,7 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
       pathPrefix: "/community/events",
       component: EventsTemplate,
     });
+    await writeEventFilters({ graphql, reporter });
   }
 
   if (isCollectionEnabled("blog")) {
