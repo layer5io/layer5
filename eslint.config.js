@@ -13,10 +13,15 @@ const compat = new FlatCompat({
   allConfig: js.configs.all,
 });
 
-// Browser globals for MDX, without the capitalized ones (Text, Image, Option...).
-// Those share names with components, so allowing them would hide missing imports.
+// Browser globals for MDX, without the ones that would hide real mistakes:
+// capitalized names (Text, Image, Option...) match component names, and the
+// ones listed below are common variable names.
 const mdxBrowserGlobals = Object.fromEntries(
-  Object.entries(globals.browser).filter(([name]) => /^[a-z]/.test(name)),
+  Object.entries(globals.browser).filter(
+    ([name]) =>
+      /^[a-z]/.test(name) &&
+      !["event", "length", "name", "status", "top"].includes(name),
+  ),
 );
 
 module.exports = [

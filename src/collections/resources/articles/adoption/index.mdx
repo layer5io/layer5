@@ -26,21 +26,21 @@ import Traffic from "./figure1.webp";
 <p>
   Many organisations wish to take advantage of auto-instrumented observability
   first, taking baby steps toward a full-service mesh after achieving first
-  success and operational comfort, to better understand what's going on across
+  success and operational comfort, to better understand what's going on across
   their distributed infrastructure. It's a high-value, relatively safe first
   step to use a service mesh for its ability to provide enhanced observability.
   First steps for others might be on a parallel path. For example, a financial
-  organisation might seek improved security with strong identity (per-service
-  certificates) and strong encryption via mutual TLS between each service.
+  organisation might seek improved security with strong identity (per-service
+  certificates) and strong encryption via mutual TLS between each service.
   Others, on the other hand, may begin with an ingress proxy as a stepping stone
   to a larger service mesh deployment.
 </p>
 <p>
-  Consider an organisation with hundreds of existing services running on virtual
-  machines (VMs) external to the service mesh that have little to no
+  Consider an organisation with hundreds of existing services running on virtual
+  machines (VMs) external to the service mesh that have little to no
   service-to-service traffic, with practically all traffic flowing from the
-  client to the service and back to the client. Without immediately deploying
-  hundreds of service proxies, this organisation can deploy a service mesh
+  client to the service and back to the client. Without immediately deploying
+  hundreds of service proxies, this organisation can deploy a service mesh
   ingress (e.g., Istio Ingress Gateway) to gain granular traffic control (e.g.,
   path rewrites) and detailed service monitoring.
 </p>
@@ -69,7 +69,7 @@ import Traffic from "./figure1.webp";
   Let's take a look at how the second path manifests itself, because it's the
   path that most people will face (those with existing services) and the
   approach that most organisations take. In this method, incremental steps are
-  taken. When teams are comfortable with their understanding of the deployment,
+  taken. When teams are comfortable with their understanding of the deployment,
   have gained operational expertise, and derived substantial value, another step
   toward a full mesh is usually accomplished. Since n ot all components of a
   full service mesh are helpful to teams based on their focus or current pain
@@ -81,11 +81,11 @@ import Traffic from "./figure1.webp";
 <p>
   Which applications should be constructed from the ground up or transformed
   using a new service mesh architecture depends on engineering maturity and
-  skill set. You don't have to use all of the features; use the ones you need.
+  skill set. You don't have to use all of the features; use the ones you need.
   Given that some service meshes provide a path to partial adoption, the best
   way may be to mitigate risk, baby-step it, and show incremental triumphs. Some
   service meshes can be deployed and digested in a single step. Even if this is
-  the case, you might find that you enable only a subset of its capabilities.
+  the case, you might find that you enable only a subset of its capabilities.
   Presence of a service mesh’s capabilities is separate from whether those
   capabilities are actively engaged.
 </p>
@@ -93,14 +93,14 @@ import Traffic from "./figure1.webp";
   Observability is at the top of the list of reasons why most organizations
   deploy a service mesh initially. You usually obtain a service dependency graph
   in addition to metrics, logs, and traces. These graphs visually identify how
-  much traffic is coming from one service and going to the next.   You'll feel
-  as if you're running blind if you don't have a visible topology or service
+  much traffic is coming from one service and going to the next.   You'll feel
+  as if you're running blind if you don't have a visible topology or service
   graph.
 </p>
 <p>
-  Alternatively, it could be your current load balancer that is running blind. 
+  Alternatively, it could be your current load balancer that is running blind.
   Most service mesh proxies will come in handy if you're running gRPC services
-  and have a load balancer ignorant of gRPC and treats this traffic like any
+  and have a load balancer ignorant of gRPC and treats this traffic like any
   other TCP traffic. Modern service proxies will support HTTP/2 and, as such,
   might provide a gRPC bridge from HTTP/1.1 to HTTP/2.
 </p>
@@ -108,12 +108,12 @@ import Traffic from "./figure1.webp";
 <h3>Security</h3>
 
 <p>
-  Organizations usually prioritise security last.  They may not want strong
+  Organizations usually prioritise security last.  They may not want strong
   authentication and encryption when they ultimately do look into security.
   Although it is best practise to secure everything using strongly authenticated
   and authorised services, some organisations fail to do so, resulting in soft,
   gooey centres in their microservices deployments. Some teams are content to
-  secure the edge of their network, but they still want the observability and
+  secure the edge of their network, but they still want the observability and
   control that a service mesh can provide.
 </p>
 <div className="fact">
@@ -125,19 +125,19 @@ import Traffic from "./figure1.webp";
 </div>
 <p>
   Why aren't certain organizations interested in using Service Mesh's managed
-  certificate authority? Because it is another thing to operate? When
+  certificate authority? Because it is another thing to operate? When
   connections are established, encryption consumes resources (CPU cycles) and
-  can inject a few microseconds of latency. Given this, and to aid adoption,
+  can inject a few microseconds of latency. Given this, and to aid adoption,
   some service meshes prominently display installation options that include a
   certificate authority (CA) and installation configurations that do not. Maybe
   you consider the “gooey center” of your mesh to be secure because there is
   little to no ingress/egress traffic to/from the cluster and access is provided
-  only via VPN into the cluster. Depending on workload, wallet, and sensitivity
+  only via VPN into the cluster. Depending on workload, wallet, and sensitivity
   to latency, you might find that you don’t want the overhead of running
   encryption between all of your services.
 </p>
 <p>
-  Maybe you're just searching for authorization checks, and you're deploying
+  Maybe you're just searching for authorization checks, and you're deploying
   monoliths rather than microservices. You don't need any further monitoring
   integrations because you already have API management. Perhaps you use IP
   addresses (subnets) for network security zones. Using identities and
@@ -145,7 +145,7 @@ import Traffic from "./figure1.webp";
   enforced by policy you specify, a service mesh can help you get rid of network
   partitions and firewalling on Layer 3 (L3) boundaries. You can flatten your
   internal network by policy enforcing, authorization checks across your
-  monoliths, making services broadly reachable while granularly controlling
+  monoliths, making services broadly reachable while granularly controlling
   which requests are authorized. The power of service mesh to analyse and reason
   over details of request traffic much beyond IP addresses and ports (Layer 3/4)
   provides significantly more flexibility.
@@ -181,7 +181,7 @@ import Traffic from "./figure1.webp";
   With the adoption of a service mesh, organisations can get observability
   (e.g., metrics, logs, and traces) as well as dependency or service graphs for
   all of their services (micro or not). The only change required within the
-  service with respect to tracing is to forward certain HTTP headers. With the
+  service with respect to tracing is to forward certain HTTP headers. With the
   least amount of code change, service meshes are effective for retrofitting
   uniform and ubiquitous observability tracing into existing infrastructures.
 </p>

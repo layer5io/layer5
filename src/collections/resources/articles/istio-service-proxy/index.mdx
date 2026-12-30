@@ -27,7 +27,7 @@ Remember that Pilot configures traffic policy and service proxies implement it. 
 </p>
 
 <h3>Envoy Proxy Overview</h3>
-<p>The versatile and performant Envoy has evolved as an open source, application-level service proxy, living up to its tagline as the universal data plane API. Lyft developed Envoy in order to solve major distributed systems problems. Envoy has had broad reuse and has been integrated into the cloud native ecosystem.</p>
+<p>The versatile and performant Envoy has evolved as an open source, application-level service proxy, living up to its tagline as the universal data plane API. Lyft developed Envoy in order to solve major distributed systems problems. Envoy has had broad reuse and has been integrated into the cloud native ecosystem.</p>
 <h4>Why Envoy?</h4>
 <p>
 Envoy was originally intended to be used as an edge proxy rather than a sidecar. Envoy transitioned to the sidecar pattern over time.
@@ -59,7 +59,7 @@ There are two steps to adding a service proxy: sidecar injection and network cap
 
 <h4>Manual Sidecar Injection</h4>
 <p>
-<code>Istioctl</code> can be used to manually inject the Envoy sidecar definition into Kubernetes manifests manually. Use <code>istioctl</code>’s <code>kube-inject</code> capability to manually inject the sidecar into deployment manifests by manipulating yaml.
+<code>Istioctl</code> can be used to manually inject the Envoy sidecar definition into Kubernetes manifests manually. Use <code>istioctl</code>’s <code>kube-inject</code> capability to manually inject the sidecar into deployment manifests by manipulating yaml.
 </p>
 
 ```
@@ -80,7 +80,7 @@ If you don’t have the source manifests available, you can update an existing K
 $ kubectl get deployment -o yaml | istioctl kube-inject -f - | kubectl apply -f -
 ```
 <p>
-Let's look at an example of an existing application being onboarded onto the mesh. Let's use a freshly installed copy of BookInfo as an example of a Kubernetes application that isn't deployed on the service mesh yet. We'll start with exploring BookInfo's pods.
+Let's look at an example of an existing application being onboarded onto the mesh. Let's use a freshly installed copy of BookInfo as an example of a Kubernetes application that isn't deployed on the service mesh yet. We'll start with exploring BookInfo's pods.
 </p>
 
 ```
@@ -94,7 +94,7 @@ reviews-v2-6677766d47-2qz2g       1/1     Running   0          43m
 reviews-v3-79f9bcc54c-sjndp       1/1     Running   0          43m
 ```
 <p>
-The atomic unit of deployment in Kubernetes is a Pod.  Since a Pod is a collection of containers, it can be one or more containers deployed atomically together. In our example, we can see that each of BookInfo's pods is only executing one container. When <code>istioctl kube-inject</code> is run against  on BookInfo's manifests, it adds another container to the Pod specification but does not deploy anything yet.
+The atomic unit of deployment in Kubernetes is a Pod.  Since a Pod is a collection of containers, it can be one or more containers deployed atomically together. In our example, we can see that each of BookInfo's pods is only executing one container. When <code>istioctl kube-inject</code> is run against  on BookInfo's manifests, it adds another container to the Pod specification but does not deploy anything yet.
 </p>
 <p>
 <code>istioctl kube-inject</code> supports modification of Pod-based Kubernetes objects (Job, DaemonSet, ReplicaSet, Pod and Deployment) that may be embedded into long yaml files containing other Kubernetes objects. <code>Istioctl kube-inject</code> will parse the other Kubernetes objects without modification. Unsupported resources are left unmodified so it is safe to run kube-inject over a single file that contains multiple Service, ConfigMap, Deployment, etc. definitions for a complex application. It is best to do this when the resource is initially created.
@@ -215,7 +215,7 @@ webhooks:
 ```
 
 <p>
-If the namespace contains the <code>istio-injection=enabled</code> label, Kubernetes will transmit all Pod creation events to the <code>istio-sidecar-injector</code> service (in the istio-system namespace) if this mutating webhook is registered. The injector service will then modify the PodSpec to include two more containers, one for the init-container to configure traffic rules and the other for istio-proxy (Envoy) to perform proxying.  The sidecar injector service uses a template to add these two additional containers; the template may be found in the <code>istio-sidecar-injector configmap</code>.
+If the namespace contains the <code>istio-injection=enabled</code> label, Kubernetes will transmit all Pod creation events to the <code>istio-sidecar-injector</code> service (in the istio-system namespace) if this mutating webhook is registered. The injector service will then modify the PodSpec to include two more containers, one for the init-container to configure traffic rules and the other for istio-proxy (Envoy) to perform proxying.  The sidecar injector service uses a template to add these two additional containers; the template may be found in the <code>istio-sidecar-injector configmap</code>.
 </p>
 <p>
 Kubernetes lifecycle allows customization of resources before they are committed to the etcd store, the ‘source of truth’ for Kubernetes configuration. When an individual Pod is created (either via kubectl or a Deployment resource), it goes through this same lifecycle, hitting mutating admission webhooks which modify the pod before it actually gets applied.
