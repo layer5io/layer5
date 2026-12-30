@@ -13,6 +13,12 @@ const compat = new FlatCompat({
   allConfig: js.configs.all,
 });
 
+// Browser globals for MDX, without the capitalized ones (Text, Image, Option...).
+// Those share names with components, so allowing them would hide missing imports.
+const mdxBrowserGlobals = Object.fromEntries(
+  Object.entries(globals.browser).filter(([name]) => /^[a-z]/.test(name)),
+);
+
 module.exports = [
   ...compat.extends("eslint:recommended", "plugin:react/recommended"),
   {
@@ -159,8 +165,14 @@ module.exports = [
     },
   },
   {
-    files: ["content-learn/**/*.mdx", "src/pages/**/*.mdx"],
+    files: ["content-learn/**/*.mdx", "src/collections/**/*.mdx"],
     languageOptions: {
+      globals: {
+        ...mdxBrowserGlobals,
+        // MDX adds the React import at compile time. Importing it again in an
+        // .mdx file breaks the build with a duplicate declaration.
+        React: "readonly",
+      },
       parser: mdxParser,
       parserOptions: {
         ecmaVersion: 2018,
@@ -179,6 +191,25 @@ module.exports = [
       "react/no-unescaped-entities": "off",
       "react/display-name": "off",
       "react/prop-types": "off",
+      "react/jsx-no-undef": ["error", { allowGlobals: true }],
+      "no-unused-vars": "warn",
+    },
+  },
+  {
+    // Sistent docs use these components without importing them. They come from
+    // the MDXProvider shortcodes in src/templates/sistent-component.js, so keep
+    // this list in sync with that object.
+    files: ["src/collections/sistent/**/*.mdx"],
+    languageOptions: {
+      globals: {
+        SistentThemeProvider: "readonly",
+        ThemeWrapper: "readonly",
+        Button: "readonly",
+        Col: "readonly",
+        Row: "readonly",
+        CodeBlock: "readonly",
+        FaArrowRight: "readonly",
+      },
     },
   },
   {
