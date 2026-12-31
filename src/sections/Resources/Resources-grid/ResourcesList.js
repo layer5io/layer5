@@ -5,6 +5,7 @@ import ResourcesGrid from "./index";
 import DataWrapper from "./DataWrapper";
 import { options } from "./options";
 import useDataList from "../../../utils/usedataList";
+import { matchesProduct } from "../../../utils/resource-products";
 
 const ResourcesList = (props) => {
   const { searchQuery, setSearchQuery } = props;
@@ -120,11 +121,9 @@ const ResourcesList = (props) => {
         }
       });
 
-      products.map((product) => {
-        if (resources.frontmatter.product === product) {
-          productData.push(resources);
-        }
-      });
+      if (totalProducts > 0 && matchesProduct(resources.frontmatter.product, products)) {
+        productData.push(resources);
+      }
 
       tech.map((tech) => {
         if (resources.frontmatter.technology === tech) {
