@@ -73,7 +73,7 @@ const getBlogYearFilter = ({
   excludedCollections = getExcludedCollections({
     isFullSiteBuild: shouldBuildFullSite,
   }),
-  availableYears = listBlogYears(),
+  availableYears: suppliedYears,
 } = {}) => {
   const years = parseBlogYears(blogYear);
   const inactive = (reason) => ({ years: [], ignoreGlobs: [], inactiveReason: reason });
@@ -88,6 +88,7 @@ const getBlogYearFilter = ({
     return inactive("the blog collection is excluded from this build");
   }
 
+  const availableYears = suppliedYears ?? listBlogYears();
   const missing = years.filter((year) => !availableYears.includes(year));
   if (missing.length > 0) {
     throw new Error(
