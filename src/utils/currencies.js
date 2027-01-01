@@ -51,11 +51,7 @@ export const formatSliderPrice = (price, currency) => {
     
     const convertedPrice = price * rate;
     
-    const formattedPrice = convertedPrice.toFixed(2);
-    
-    if (formattedPrice.endsWith(".00")) {
-        return `${symbol}${Math.floor(convertedPrice)}`;
-    }
-    
+    const formattedPrice = convertedPrice.toFixed(2).replace(/\.00$/, "");
+
     return `${symbol}${formattedPrice}`;
 };
