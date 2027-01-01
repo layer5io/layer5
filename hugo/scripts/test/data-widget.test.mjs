@@ -105,6 +105,8 @@ test("currency formatting matches src/utils/currencies.js", () => {
   assert.equal(planPrice(16, cur("INR")), "1413.12");
   assert.equal(planPrice(0, cur("EUR")), "0");
   assert.equal(sliderPrice(64, cur("USD")), "$64");
+  assert.equal(sliderPrice(1.275 * 100, cur("USD")), "$127.50");
+  assert.equal(sliderPrice(1.275 * 200, cur("USD")), "$255");
   assert.equal(sliderPrice(1.08, cur("EUR")), "€0.93");
   assert.equal(sliderPrice(2 * 1.08, cur("EUR")), "€1.86");
 });

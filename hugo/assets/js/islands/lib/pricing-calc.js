@@ -19,7 +19,7 @@ export const planPrice = (usd, cur) =>
 export function sliderPrice(usd, cur) {
   const v = usd * cur.rate;
   const s = v.toFixed(2);
-  return `${cur.symbol}${s.endsWith(".00") ? Math.floor(v) : s}`;
+  return `${cur.symbol}${s.replace(/\.00$/, "")}`;
 }
 
 const per = (opt, yearly) => (yearly ? opt.yearly : opt.monthly);
