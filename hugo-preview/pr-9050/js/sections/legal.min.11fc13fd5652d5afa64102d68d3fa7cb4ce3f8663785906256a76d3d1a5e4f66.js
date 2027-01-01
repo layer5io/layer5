@@ -1,1 +1,0 @@
-(()=>{const e=document.querySelector(".legal-toc__toggle"),t=document.getElementById("legal-toc-list");if(!e||!t)return;e.addEventListener("click",()=>{const n=e.getAttribute("aria-expanded")!=="true";e.setAttribute("aria-expanded",String(n)),e.setAttribute("aria-label",n?"Hide legal pages":"Show legal pages"),t.classList.toggle("is-open",n)})})()
