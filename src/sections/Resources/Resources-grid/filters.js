@@ -5,6 +5,7 @@ import { IoClose } from "@react-icons/all-files/io5/IoClose";
 import { FiFilter } from "@react-icons/all-files/fi/FiFilter";
 import { options } from "./options";
 import { graphql, useStaticQuery } from "gatsby";
+import { countProducts } from "../../../utils/resource-products";
 import SortBox from "./sortbox";
 
 
@@ -56,11 +57,16 @@ const Navigation = (props) => {
 
   const data = React.useMemo(() => options);
   let typeOptions = data.filter((data) => data.category === "Type");
-  let productOptions = data.filter((data) => data.category === "Product");
+  const productCounts = React.useMemo(
+    () => countProducts(counting.product.group),
+    [counting.product.group]
+  );
+  const productOptions = data
+    .find((group) => group.category === "Product")
+    .subdata.filter((option) => productCounts.has(option.value));
   let techOptions = data.filter((data) => data.category === "Technology");
   let meshOptions = data.filter((data) => data.category === "Service Mesh");
   const types = counting.type.group;
-  const products = counting.product.group;
   const technologies = [...new Set(counting.technology.group)];
   const meshes = counting.mesh.group;
 
@@ -160,18 +166,17 @@ const Navigation = (props) => {
             </button>
             <div className="list">
               <ul id="filter-product-list" className={`ul ${expandProduct ? "ul-open" : ""}`}>
-                {productOptions[0].subdata.map((x) => (
-                  <li key={x.id}>
+                {productOptions.map(({ id, value, label }) => (
+                  <li key={id}>
                     <label>
-                      { products && products.map(product => (
-
-                        product.fieldValue === x.value &&
-                         <>
-                           <input type="checkbox" value={x.value} checked={props.resources.includes(x.value)} onChange={props.handleChange} />
-                           <span> {x.label}</span>
-                           <span key={x.id}  className="total">({product.totalCount})</span>
-                         </>
-                      ))}
+                      <input
+                        type="checkbox"
+                        value={value}
+                        checked={props.resources.includes(value)}
+                        onChange={props.handleChange}
+                      />
+                      <span> {label}</span>
+                      <span className="total">({productCounts.get(value)})</span>
                     </label>
                   </li>
                 ))}
