@@ -5,6 +5,11 @@ module.exports = {
     `npx prettier --write ${filenames.map((f) => `'${f.replace(/'/g, "'\\''")}'`).join(" ")}`,
   ],
 
+  // Lint MDX files. No --max-warnings here, so unused imports in existing posts
+  // do not block a commit.
+  "**/*.mdx": (filenames) =>
+    `npx eslint ${filenames.map((f) => `'${f.replace(/'/g, "'\\''")}'`).join(" ")}`,
+
   // Prettify only Markdown and JSON files
   "**/*.(md|json)": (filenames) =>
     `npx prettier --write ${filenames.map((f) => `'${f.replace(/'/g, "'\\''")}'`).join(" ")}`,

@@ -26,21 +26,21 @@ Istio is a massive project with a wide range of capabilities and deployment opti
 
 ### Preparing Your Environment for Istio
 
-In addition to Istio, we'll be deploying BookInfo, its sample application. Our Istio and BookInfo deployments will lay down several containers. We will use Kubernetes as the platform to manage these containers. Kubernetes is a robust container orchestration system capable of forming clusters (a collection of nodes) and scheduling containers across nodes within the fleet of host machines (nodes) that form the cluster. Nodes are Linux or Windows servers that can run containers with a Kubernetes agent, kubelet, installed. Kubernetes is the first and best supported underlying platform among a variety of to-be-supported underlying systems. As a result, we'll be using Kubernetes throughout our examples. To be clear, Istio is not dependent on Kubernetes. Istio is designed to be platform agnostic and supports multiple deployment platforms including those without a container orchestrator.
+In addition to Istio, we'll be deploying BookInfo, its sample application. Our Istio and BookInfo deployments will lay down several containers. We will use Kubernetes as the platform to manage these containers. Kubernetes is a robust container orchestration system capable of forming clusters (a collection of nodes) and scheduling containers across nodes within the fleet of host machines (nodes) that form the cluster. Nodes are Linux or Windows servers that can run containers with a Kubernetes agent, kubelet, installed. Kubernetes is the first and best supported underlying platform among a variety of to-be-supported underlying systems. As a result, we'll be using Kubernetes throughout our examples. To be clear, Istio is not dependent on Kubernetes. Istio is designed to be platform agnostic and supports multiple deployment platforms including those without a container orchestrator.
 
 #### Docker Desktop as the Installation Environment
 
-We can deploy Kubernetes in a variety of ways. We'll utilize Docker Desktop as a convenient tool for this. Docker Desktop is an easy-to-install application for your Mac or Windows environment that allows you to run Kubernetes and Istio on your local machine.
+We can deploy Kubernetes in a variety of ways. We'll utilize Docker Desktop as a convenient tool for this. Docker Desktop is an easy-to-install application for your Mac or Windows environment that allows you to run Kubernetes and Istio on your local machine.
 
 Install Docker Desktop and verify that you have a functional Docker environment by running `$ docker run hello-world` on the command line. If you get a “Hello from Docker!” message, you’ve confirmed that Docker isable to pull images, create new instances, and run as expected.
 
-We'll run Kubernetes on Docker Desktop and leverage Kubernetes as the platform to deploy Istio. The Docker Desktop managed Kubernetes server is a single-node Kubernetes cluster that runs locally within your Docker instance. It is not configurable.
+We'll run Kubernetes on Docker Desktop and leverage Kubernetes as the platform to deploy Istio. The Docker Desktop managed Kubernetes server is a single-node Kubernetes cluster that runs locally within your Docker instance. It is not configurable.
 
 The Docker Desktop for Mac Kubernetes integration provides the Kubernetes CLI executable at `/usr/local/bin/kubectl`. The Docker Desktop for Windows Kubernetes integration provides the Kubernetes CLI executable at `C:\>Program Files\Docker\Docker\Resources\bin\kubectl.exe`. This location may not be in your shell’s `PATH` variable, so you may need to type the full path of the command or add it to the `PATH`. For more information about `kubectl`, see the official `kubectl` documentation.
 
 #### Configuring Docker Desktop
 
-To make sure your Docker Desktop virtual machine has enough memory to run Kubernetes, Istio, and Istio's sample application, BookInfo, you'll need to set it up with at least 4GiB of RAM. All Istio and BookInfo services require this amount of memory to operate effectively.  Pilot, in particular, may have problems running as it requests 2048Mi of memory in an Istio deployment with default settings (see <Link to="/resources/service-mesh/istio-v15-at-a-glance"> Istio v1.5 at a Glance</Link> for a quick overview of Pilot's purpose). Considering 2048Mi is also the default limit for Docker Desktop, Pilot may refuse to start due to insufficient resources if this limit is not increased in your Docker installation.
+To make sure your Docker Desktop virtual machine has enough memory to run Kubernetes, Istio, and Istio's sample application, BookInfo, you'll need to set it up with at least 4GiB of RAM. All Istio and BookInfo services require this amount of memory to operate effectively.  Pilot, in particular, may have problems running as it requests 2048Mi of memory in an Istio deployment with default settings (see <Link to="/resources/service-mesh/istio-v15-at-a-glance"> Istio v1.5 at a Glance</Link> for a quick overview of Pilot's purpose). Considering 2048Mi is also the default limit for Docker Desktop, Pilot may refuse to start due to insufficient resources if this limit is not increased in your Docker installation.
 
 Instead of increasing the amount of memory allocated to your Docker Desktop installation, you may limit the amount of memory that Pilot requests of your Kubernetes cluster.  Depending on whether you're utilizing a package manager like Helm or directly using Kubernetes spec files, there are a couple of options.
 
@@ -91,7 +91,7 @@ docker-desktop   Ready    master   32m   v1.13.0
 
 #### Install Kubernetes Dashboard
 
-The Kubernetes dashboard is a web-based user interface that allows you to manage your cluster and its resources. Containerized applications can be deployed and troubleshooted. The Kubernetes dashboard shows the current state of Kubernetes resources in your cluster as well as any faults that may have occurred. The Kubernetes dashboard can be used to reinforce your understanding of how Istio runs. The easiest and most common way to access the cluster is through `kubectl proxy`, which creates a local web server that securely proxies data to the Kubernetes dashboard through the Kubernetes API server. Execute the following command to deploy the Kubernetes dashboard:
+The Kubernetes dashboard is a web-based user interface that allows you to manage your cluster and its resources. Containerized applications can be deployed and troubleshooted. The Kubernetes dashboard shows the current state of Kubernetes resources in your cluster as well as any faults that may have occurred. The Kubernetes dashboard can be used to reinforce your understanding of how Istio runs. The easiest and most common way to access the cluster is through `kubectl proxy`, which creates a local web server that securely proxies data to the Kubernetes dashboard through the Kubernetes API server. Execute the following command to deploy the Kubernetes dashboard:
 
 ``` 
 $ kubectl create -f https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended/kubernetes-dashboard.yaml
@@ -149,7 +149,7 @@ If you would like to fetch a particular version of Istio, specify the desired ve
 $ curl -L https://git.io/getLatestIstio | ISTIO_VERSION=1.1.0 sh -
 ```
 
-Istio can also be downloaded from the [Istio release page](https://github.com/istio/istio/releases). There are versions for Windows, MacOS, and Linux to pick from. After downloading the distribution for your operating system, extract the compressed file to a directory and acquaint yourself with the contents of the distribution, regardless of the operating system you're using.
+Istio can also be downloaded from the [Istio release page](https://github.com/istio/istio/releases). There are versions for Windows, MacOS, and Linux to pick from. After downloading the distribution for your operating system, extract the compressed file to a directory and acquaint yourself with the contents of the distribution, regardless of the operating system you're using.
 
 Each release includes `istioctl`, configuration samples, a sample application and platform-specific installation resources. `istioctl` is a command line utility for service operators to debug and diagnose their Istio service mesh. Alternatively, `istioctl` can be installed via your preferred  package manager.
 
@@ -274,7 +274,7 @@ Once Istio’s custom resources are registered with Kubernetes, Istio control pl
 
 #### Installing Istio Control Plane Components
 
-The istio-demo.yaml specification file contains Istio configuration that allows services to run in mutual TLS permissive mode. If you have existing services or applications in your Kubernetes cluster, it is recommended to use mTLS permissive mode. If you're setting up a fresh cluster, security best practises recommend using `istio-demo-auth.yaml` to encrypt service traffic between sidecars.
+The istio-demo.yaml specification file contains Istio configuration that allows services to run in mutual TLS permissive mode. If you have existing services or applications in your Kubernetes cluster, it is recommended to use mTLS permissive mode. If you're setting up a fresh cluster, security best practises recommend using `istio-demo-auth.yaml` to encrypt service traffic between sidecars.
 
 ```
 $ kubectl apply -f install/kubernetes/istio-demo.yaml
@@ -345,9 +345,9 @@ We've only deployed half of the service mesh so far, the control plane. You may 
 
 #### Deploy Sample Application
 
-Let's get started by deploying our first set of services (an application) to the service mesh. We'll utilise BookInfo, an Istio sample application that demonstrates many aspects of the value proposition of service meshes. The Kubernetes manifest files for BookInfo may be found in the `samples/bookinfo/` subdirectory in your release distribution folder.  Let's take a moment to familiarise with this application.
+Let's get started by deploying our first set of services (an application) to the service mesh. We'll utilise BookInfo, an Istio sample application that demonstrates many aspects of the value proposition of service meshes. The Kubernetes manifest files for BookInfo may be found in the `samples/bookinfo/` subdirectory in your release distribution folder.  Let's take a moment to familiarise with this application.
 
-To populate the page, users call the `productpage` microservice, which then calls the `details` and `reviews` microservices. The book information can be found in the `details` microservice. The `reviews` microservice contains book reviews and subsequently calls the `ratings` microservice to retrieve reviews. The `ratings` microservice contains book ranking in the form of a 1 to 5 star book review.  There are three versions of the `reviews` microservice:
+To populate the page, users call the `productpage` microservice, which then calls the `details` and `reviews` microservices. The book information can be found in the `details` microservice. The `reviews` microservice contains book reviews and subsequently calls the `ratings` microservice to retrieve reviews. The `ratings` microservice contains book ranking in the form of a 1 to 5 star book review.  There are three versions of the `reviews` microservice:
 Each of the four application services are written in a different language - Python, Ruby, Java, Nodejs, which further demonstrates the value of a service mesh.
 
 - reviews v1 has no ratings (does not call the ratings service).
@@ -426,7 +426,7 @@ NAME               AGE
 bookinfo-gateway   7m
 ```
 
-Find where the `productpage` has been exposed as a service available to handle requests from outside of the cluster to interact with the freshly deployed application.
+Find where the `productpage` has been exposed as a service available to handle requests from outside of the cluster to interact with the freshly deployed application.
 
 ```
 $ echo "http://$(kubectl get nodes -o template --template='{{range.items}}{{range.status.addresses}}{{if eq .type "InternalIP"}}{{.address}}{{end}}{{end}}{{end}}'):$(kubectl get svc istio-ingressgateway -n istio-system -o jsonpath='{.spec.ports[0].nodePort}')/productpage"
@@ -436,7 +436,7 @@ http://x.x.x.x:31380/productpage
 
 #### Uninstall Istio
 
-It's a common mistake to assume that deleting the istio-system namespace will uninstall Istio. Deleting the istio-system removes Istio’s control plane components, but leaves CRDs, sidecars and other artifacts resident in your cluster. Uninstalling Istio is as simple as executing this command from within your istio release folder:
+It's a common mistake to assume that deleting the istio-system namespace will uninstall Istio. Deleting the istio-system removes Istio’s control plane components, but leaves CRDs, sidecars and other artifacts resident in your cluster. Uninstalling Istio is as simple as executing this command from within your istio release folder:
 
 ```
 $ kubectl delete -f install/kubernetes/istio-demo.yaml
