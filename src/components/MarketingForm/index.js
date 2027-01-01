@@ -16,7 +16,7 @@ const honeypotStyle = {
   overflow: "hidden",
 };
 
-export const MarketingHoneypot = ({ as:Input = "input", value, onChange }) => {
+export const MarketingHoneypot = ({ as: Input = "input", value, onChange }) => {
   const id = useId();
   const controlled = value !== undefined;
   const inputProps = {
