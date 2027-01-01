@@ -1,0 +1,27 @@
+## Created with gatsby-plugin-netlify
+
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-XSS-Protection: 1; mode=block
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin
+  Content-Security-Policy: frame-ancestors 'self'
+  Cache-Control: public, max-age=0, must-revalidate
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+/app-data.json
+  Cache-Control: public, max-age=0, must-revalidate
+/page-data/*
+  Cache-Control: public, max-age=0, must-revalidate
+/embed-test/*
+  Cache-Control: public, max-age=0, must-revalidate
+/~partytown/*
+  Cache-Control: public, max-age=0, must-revalidate
