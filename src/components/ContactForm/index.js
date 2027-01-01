@@ -215,7 +215,7 @@ const ContactForm = ({ embedded = false }) => {
                   <span>Subscribe to our newsletter</span>
                 </label>
               </div>
-              <MarketingHoneypot formik />
+              <MarketingHoneypot as={Field} />
               <MarketingStatus
                 status={status}
                 message={status === "error" ? message : ""}

@@ -102,7 +102,7 @@ const EventForm = ({ form, title, submit_title, submit_body }) => {
               </label>
               <Field type="text" className="text-field" id="org" name="org" />
 
-              <MarketingHoneypot formik />
+              <MarketingHoneypot as={Field} />
               <MarketingStatus
                 status={status}
                 message={status === "error" ? message : ""}

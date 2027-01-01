@@ -1,5 +1,4 @@
 import React, { useId, useState } from "react";
-import { Field } from "formik";
 import {
   fieldsFromFormData,
   marketingPreferencesUrl,
@@ -17,7 +16,7 @@ const honeypotStyle = {
   overflow: "hidden",
 };
 
-export const MarketingHoneypot = ({ formik = false, value, onChange }) => {
+export const MarketingHoneypot = ({ as: Input = "input", value, onChange }) => {
   const id = useId();
   const controlled = value !== undefined;
   const inputProps = {
@@ -28,11 +27,10 @@ export const MarketingHoneypot = ({ formik = false, value, onChange }) => {
     autoComplete: "off",
     ...(controlled ? { value, onChange } : {}),
   };
-
   return (
     <div style={honeypotStyle} aria-hidden="true">
       <label htmlFor={id}>Company website</label>
-      {formik ? <Field {...inputProps} /> : <input {...inputProps} />}
+      <Input {...inputProps} />
     </div>
   );
 };
