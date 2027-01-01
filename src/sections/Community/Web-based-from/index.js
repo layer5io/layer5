@@ -438,7 +438,7 @@ const WebBasedForm = () => {
                   {errors.picture}
                 </div>
               )}
-              <MarketingHoneypot formik />
+              <MarketingHoneypot as={Field} />
               <p className="para label">
                 Please provide a link to your profile photo. Profile photos are
                 used for{" "}
