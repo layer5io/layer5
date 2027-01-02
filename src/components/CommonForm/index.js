@@ -536,7 +536,7 @@ const CommonForm = ({
                 </>
               )}
 
-              <MarketingHoneypot formik />
+              <MarketingHoneypot as={Field} />
               <MarketingStatus
                 status={status}
                 message={status === "error" ? message : ""}

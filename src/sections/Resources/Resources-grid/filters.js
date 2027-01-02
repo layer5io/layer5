@@ -5,48 +5,67 @@ import { IoClose } from "@react-icons/all-files/io5/IoClose";
 import { FiFilter } from "@react-icons/all-files/fi/FiFilter";
 import { options } from "./options";
 import { graphql, useStaticQuery } from "gatsby";
+import { countProducts } from "../../../utils/resource-products";
 import SortBox from "./sortbox";
-
 
 import ResourceNavigationWrapper from "./filters.style";
 const Navigation = (props) => {
-
-  const counting = useStaticQuery(
-    graphql`query allFilters {
-  type: allMdx(
-    filter: {fields: {collection: {in: ["blog", "resources", "news", "events"]}}, frontmatter: {published: {eq: true}, resource: {eq: true}}}
-  ) {
-    group(field: {frontmatter: {type: SELECT}}) {
-      fieldValue
-      totalCount
+  const counting = useStaticQuery(graphql`
+    query allFilters {
+      type: allMdx(
+        filter: {
+          fields: {
+            collection: { in: ["blog", "resources", "news", "events"] }
+          }
+          frontmatter: { published: { eq: true }, resource: { eq: true } }
+        }
+      ) {
+        group(field: { frontmatter: { type: SELECT } }) {
+          fieldValue
+          totalCount
+        }
+      }
+      product: allMdx(
+        filter: {
+          fields: {
+            collection: { in: ["blog", "resources", "news", "events"] }
+          }
+          frontmatter: { published: { eq: true }, resource: { eq: true } }
+        }
+      ) {
+        group(field: { frontmatter: { product: SELECT } }) {
+          fieldValue
+          totalCount
+        }
+      }
+      technology: allMdx(
+        filter: {
+          fields: {
+            collection: { in: ["blog", "resources", "news", "events"] }
+          }
+          frontmatter: { published: { eq: true }, resource: { eq: true } }
+        }
+      ) {
+        group(field: { frontmatter: { technology: SELECT } }) {
+          fieldValue
+          totalCount
+        }
+      }
+      mesh: allMdx(
+        filter: {
+          fields: {
+            collection: { in: ["blog", "resources", "news", "events"] }
+          }
+          frontmatter: { published: { eq: true }, resource: { eq: true } }
+        }
+      ) {
+        group(field: { frontmatter: { mesh: SELECT } }) {
+          fieldValue
+          totalCount
+        }
+      }
     }
-  }
-  product: allMdx(
-    filter: {fields: {collection: {in: ["blog", "resources", "news", "events"]}}, frontmatter: {published: {eq: true}, resource: {eq: true}}}
-  ) {
-    group(field: {frontmatter: {product: SELECT}}) {
-      fieldValue
-      totalCount
-    }
-  }
-  technology: allMdx(
-    filter: {fields: {collection: {in: ["blog", "resources", "news", "events"]}}, frontmatter: {published: {eq: true}, resource: {eq: true}}}
-  ) {
-    group(field: {frontmatter: {technology: SELECT}}) {
-      fieldValue
-      totalCount
-    }
-  }
-  mesh: allMdx(
-    filter: {fields: {collection: {in: ["blog", "resources", "news", "events"]}}, frontmatter: {published: {eq: true}, resource: {eq: true}}}
-  ) {
-    group(field: {frontmatter: {mesh: SELECT}}) {
-      fieldValue
-      totalCount
-    }
-  }
-}`
-  );
+  `);
 
   const [expandFilter, setExpandFilter] = useState(false);
   const [expandType, setExpandType] = useState(true);
@@ -56,14 +75,18 @@ const Navigation = (props) => {
 
   const data = React.useMemo(() => options);
   let typeOptions = data.filter((data) => data.category === "Type");
-  let productOptions = data.filter((data) => data.category === "Product");
+  const productCounts = React.useMemo(
+    () => countProducts(counting.product.group),
+    [counting.product.group],
+  );
+  const productOptions = data
+    .find((group) => group.category === "Product")
+    .subdata.filter((option) => productCounts.has(option.value));
   let techOptions = data.filter((data) => data.category === "Technology");
   let meshOptions = data.filter((data) => data.category === "Service Mesh");
   const types = counting.type.group;
-  const products = counting.product.group;
   const technologies = [...new Set(counting.technology.group)];
   const meshes = counting.mesh.group;
-
 
   return (
     <ResourceNavigationWrapper>
@@ -79,9 +102,15 @@ const Navigation = (props) => {
                 onClick={() => setExpandFilter(!expandFilter)}
               >
                 {expandFilter ? (
-                  <IoClose className="filter-icon filter-close" aria-hidden="true" />
+                  <IoClose
+                    className="filter-icon filter-close"
+                    aria-hidden="true"
+                  />
                 ) : (
-                  <FiFilter className="filter-icon filter-open" aria-hidden="true" />
+                  <FiFilter
+                    className="filter-icon filter-open"
+                    aria-hidden="true"
+                  />
                 )}
                 <span>Filters</span>
               </button>
@@ -94,7 +123,7 @@ const Navigation = (props) => {
                 onClick={props.clear}
                 disabled={props.resources.length === 0}
               >
-              Clear Filters
+                Clear Filters
               </button>
               {expandFilter && (
                 <button
@@ -103,13 +132,16 @@ const Navigation = (props) => {
                   onClick={props.clear}
                   disabled={props.resources.length === 0}
                 >
-                Clear Filters
+                  Clear Filters
                 </button>
               )}
             </p>
           </div>
 
-          <div className="filters-boxes" id={expandFilter ? "filters-boxes" : undefined}>
+          <div
+            className="filters-boxes"
+            id={expandFilter ? "filters-boxes" : undefined}
+          >
             <button
               type="button"
               className="toggle-btn"
@@ -117,27 +149,44 @@ const Navigation = (props) => {
               aria-controls="filter-type-list"
               onClick={() => setExpandType(!expandType)}
             >
-              <span><strong>Type</strong></span>
+              <span>
+                <strong>Type</strong>
+              </span>
               {expandType ? (
                 <HiOutlineChevronUp className="menu-icon" aria-hidden="true" />
               ) : (
-                <HiOutlineChevronDown className="menu-icon" aria-hidden="true" />
+                <HiOutlineChevronDown
+                  className="menu-icon"
+                  aria-hidden="true"
+                />
               )}
             </button>
             <div className="list">
-              <ul id="filter-type-list" className={`ul ${expandType ? "ul-open" : ""}`}>
+              <ul
+                id="filter-type-list"
+                className={`ul ${expandType ? "ul-open" : ""}`}
+              >
                 {typeOptions[0].subdata.map((x) => (
                   <li key={x.id}>
                     <label>
-                      { types && types.map(type => (
-
-                        type.fieldValue === x.value &&
-                          <>
-                            <input type="checkbox" value={x.value} checked={props.resources.includes(x.value)} onChange={props.handleChange} />
-                            <span> {x.label}</span>
-                            <span key={x.id}  className="total">({type.totalCount})</span>
-                          </>
-                      ))}
+                      {types &&
+                        types.map(
+                          (type) =>
+                            type.fieldValue === x.value && (
+                              <>
+                                <input
+                                  type="checkbox"
+                                  value={x.value}
+                                  checked={props.resources.includes(x.value)}
+                                  onChange={props.handleChange}
+                                />
+                                <span> {x.label}</span>
+                                <span key={x.id} className="total">
+                                  ({type.totalCount})
+                                </span>
+                              </>
+                            ),
+                        )}
                     </label>
                   </li>
                 ))}
@@ -151,27 +200,36 @@ const Navigation = (props) => {
               aria-controls="filter-product-list"
               onClick={() => setExpandProduct(!expandProduct)}
             >
-              <span><strong>Product</strong></span>
+              <span>
+                <strong>Product</strong>
+              </span>
               {expandProduct ? (
                 <HiOutlineChevronUp className="menu-icon" aria-hidden="true" />
               ) : (
-                <HiOutlineChevronDown className="menu-icon" aria-hidden="true" />
+                <HiOutlineChevronDown
+                  className="menu-icon"
+                  aria-hidden="true"
+                />
               )}
             </button>
             <div className="list">
-              <ul id="filter-product-list" className={`ul ${expandProduct ? "ul-open" : ""}`}>
-                {productOptions[0].subdata.map((x) => (
-                  <li key={x.id}>
+              <ul
+                id="filter-product-list"
+                className={`ul ${expandProduct ? "ul-open" : ""}`}
+              >
+                {productOptions.map(({ id, value, label }) => (
+                  <li key={id}>
                     <label>
-                      { products && products.map(product => (
-
-                        product.fieldValue === x.value &&
-                         <>
-                           <input type="checkbox" value={x.value} checked={props.resources.includes(x.value)} onChange={props.handleChange} />
-                           <span> {x.label}</span>
-                           <span key={x.id}  className="total">({product.totalCount})</span>
-                         </>
-                      ))}
+                      <input
+                        type="checkbox"
+                        value={value}
+                        checked={props.resources.includes(value)}
+                        onChange={props.handleChange}
+                      />
+                      <span> {label}</span>
+                      <span className="total">
+                        ({productCounts.get(value)})
+                      </span>
                     </label>
                   </li>
                 ))}
@@ -185,28 +243,44 @@ const Navigation = (props) => {
               aria-controls="filter-tech-list"
               onClick={() => setExpandTech(!expandTech)}
             >
-              <span><strong>Technology</strong></span>
+              <span>
+                <strong>Technology</strong>
+              </span>
               {expandTech ? (
                 <HiOutlineChevronUp className="menu-icon" aria-hidden="true" />
               ) : (
-                <HiOutlineChevronDown className="menu-icon" aria-hidden="true" />
+                <HiOutlineChevronDown
+                  className="menu-icon"
+                  aria-hidden="true"
+                />
               )}
             </button>
             <div className="list">
-              <ul id="filter-tech-list" className={`ul ${expandTech ? "ul-open" : ""}`}>
+              <ul
+                id="filter-tech-list"
+                className={`ul ${expandTech ? "ul-open" : ""}`}
+              >
                 {techOptions[0].subdata.map((x) => (
                   <li key={x.id}>
                     <label>
-                      { technologies && technologies.map(technology => (
-
-                        technology.fieldValue === x.value &&
-                         <>
-                           <input type="checkbox" value={x.value} checked={props.resources.includes(x.value)} onChange={props.handleChange} />
-                           <span> {x.label}</span>
-                           <span key={x.id}  className="total">({technology.totalCount})</span>
-                         </>
-                      ))}
-
+                      {technologies &&
+                        technologies.map(
+                          (technology) =>
+                            technology.fieldValue === x.value && (
+                              <>
+                                <input
+                                  type="checkbox"
+                                  value={x.value}
+                                  checked={props.resources.includes(x.value)}
+                                  onChange={props.handleChange}
+                                />
+                                <span> {x.label}</span>
+                                <span key={x.id} className="total">
+                                  ({technology.totalCount})
+                                </span>
+                              </>
+                            ),
+                        )}
                     </label>
                   </li>
                 ))}
@@ -220,36 +294,50 @@ const Navigation = (props) => {
               aria-controls="filter-mesh-list"
               onClick={() => setExpandMesh(!expandMesh)}
             >
-              <span><strong>Service Mesh</strong></span>
+              <span>
+                <strong>Service Mesh</strong>
+              </span>
               {expandMesh ? (
                 <HiOutlineChevronUp className="menu-icon" aria-hidden="true" />
               ) : (
-                <HiOutlineChevronDown className="menu-icon" aria-hidden="true" />
+                <HiOutlineChevronDown
+                  className="menu-icon"
+                  aria-hidden="true"
+                />
               )}
             </button>
             <div className="list">
-              <ul id="filter-mesh-list" className={`ul ${expandMesh ? "ul-open" : ""}`}>
+              <ul
+                id="filter-mesh-list"
+                className={`ul ${expandMesh ? "ul-open" : ""}`}
+              >
                 {meshOptions[0].subdata.map((x) => (
                   <li key={x.id}>
                     <label>
-                      { meshes && meshes.map(mesh => (
-
-                        mesh.fieldValue === x.value &&
-                         <>
-                           <input type="checkbox" value={x.value} checked={props.resources.includes(x.value)} onChange={props.handleChange} />
-                           <span> {x.label}</span>
-                           <span key={x.id}  className="total">({mesh.totalCount})</span>
-                         </>
-                      ))}
-
+                      {meshes &&
+                        meshes.map(
+                          (mesh) =>
+                            mesh.fieldValue === x.value && (
+                              <>
+                                <input
+                                  type="checkbox"
+                                  value={x.value}
+                                  checked={props.resources.includes(x.value)}
+                                  onChange={props.handleChange}
+                                />
+                                <span> {x.label}</span>
+                                <span key={x.id} className="total">
+                                  ({mesh.totalCount})
+                                </span>
+                              </>
+                            ),
+                        )}
                     </label>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-
-
         </div>
         <div className="sort-by">
           <SortBox
