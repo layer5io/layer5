@@ -74,6 +74,29 @@ describe("getBlogYearFilter", () => {
     }
   });
 
+  it("does not read the blog directory unless year filtering is active", (t) => {
+    const readBlog = t.mock.method(fs, "readdirSync", () => {
+      throw Object.assign(new Error("Missing blog directory"), { code: "ENOENT" });
+    });
+
+    const withoutBlog = (overrides) => filter({ ...overrides, availableYears: undefined });
+
+    assert.equal(withoutBlog({ blogYear: "" }).inactiveReason, null);
+    assert.match(
+      withoutBlog({ blogYear: "2026", isFullSiteBuild: true }).inactiveReason,
+      /BUILD_FULL_SITE/,
+    );
+    assert.match(
+      withoutBlog({ blogYear: "2026", excludedCollections: ["blog"] }).inactiveReason,
+      /blog collection is excluded/,
+    );
+    assert.equal(readBlog.mock.callCount(), 0);
+    assert.throws(
+      () => withoutBlog({ blogYear: "2026" }),
+      { code: "ENOENT" },
+    );
+  });
+
   it("ignores every other year directory for a single year", () => {
     assert.deepEqual(filter({ blogYear: "2026" }), {
       years: ["2026"],
