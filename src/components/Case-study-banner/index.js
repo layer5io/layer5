@@ -14,7 +14,7 @@ import MesheryAndHPE from "../../collections/resources/case-study/hpes-adoption-
 import InforMeshery from "../../collections/resources/case-study/infors-adoption-of-meshery-and-kanvas/infor-meshery.svg";
 import TCSMeshery from "../../collections/resources/case-study/tcs-labs-adoption-of-meshery-and-kanvas/tcs-labs-meshery.svg";
 
-const CASE_STUDY_PRESETS = {
+export const CASE_STUDY_PRESETS = {
   hpe: {
     title: "Discover how HPE uses Meshery to manage SPIRE",
     link: "/resources/case-study/hpes-adoption-of-meshery-and-kanvas",
