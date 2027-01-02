@@ -14,7 +14,7 @@ const ResourcesList = (props) => {
     setSearchQuery,
     searchQuery,
     ["frontmatter", "title"],
-    "id"
+    "id",
   );
 
   const searchRestored = useRef(false);
@@ -79,7 +79,7 @@ const ResourcesList = (props) => {
   let productOptions = optionData.filter((data) => data.category === "Product");
   let techOptions = optionData.filter((data) => data.category === "Technology");
   let meshOptions = optionData.filter(
-    (data) => data.category === "Service Mesh"
+    (data) => data.category === "Service Mesh",
   );
 
   //mapping all filters to separate individual category filters
@@ -121,7 +121,10 @@ const ResourcesList = (props) => {
         }
       });
 
-      if (totalProducts > 0 && matchesProduct(resources.frontmatter.product, products)) {
+      if (
+        totalProducts > 0 &&
+        matchesProduct(resources.frontmatter.product, products)
+      ) {
         productData.push(resources);
       }
 
@@ -142,8 +145,8 @@ const ResourcesList = (props) => {
       if (totalTech === 0) techData = all;
       if (totalMesh === 0) meshData = all;
 
-      (result = [typeData, productData, techData, meshData]),
-      (data = result.reduce((a, b) => a.filter((c) => b.includes(c))));
+      ((result = [typeData, productData, techData, meshData]),
+        (data = result.reduce((a, b) => a.filter((c) => b.includes(c)))));
     });
   } else {
     queryResults.forEach((resources) => {

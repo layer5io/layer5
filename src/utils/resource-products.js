@@ -1,5 +1,10 @@
 const productNames = (value) =>
-  new Set((value || "").split(",").map((name) => name.trim()).filter(Boolean));
+  new Set(
+    (value || "")
+      .split(",")
+      .map((name) => name.trim())
+      .filter(Boolean),
+  );
 
 const matchesProduct = (value, selected) => {
   if (!value) return false;
